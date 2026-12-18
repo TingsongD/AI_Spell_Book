@@ -10,9 +10,9 @@ export const fieldIds=Object.keys(fields);
 export const normalize=(value)=>value.normalize("NFKD").replace(/\p{M}+/gu,"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const titleKey=title=>normalize(title).replaceAll(" ","");
 const starterByTitle=new Map(seed.map(c=>[titleKey(c.title),c]));
-export const catalog=Object.entries(fields).flatMap(([fieldId, rows])=>rows.map(([topic,title,definition,method,art])=>{
+export const catalog=Object.entries(fields).flatMap(([fieldId, rows])=>rows.map(([topic,title,definition,method,art,source])=>{
   const original=starterByTitle.get(titleKey(title));
-  return {...original,id:original?.id||fieldId+":"+normalize(title).replaceAll(" ","-"),title,fieldId,field:t.fieldLabels[fieldId],topic,definition,method,art:original?.art||art,topicArt:art,tags:original?.tags||"",isCatalog:true,worked:!!original};
+  return {...original,id:original?.id||fieldId+":"+normalize(title).replaceAll(" ","-"),title,fieldId,field:t.fieldLabels[fieldId],topic,definition,method,source:original?.source||source,art:original?.art||art,topicArt:art,tags:original?.tags||"",isCatalog:true,worked:!!original};
 }));
 const catalogById=new Map(catalog.map(c=>[c.id,c]));
 export const starter=seed.map(c=>catalogById.get(c.id)||c);

@@ -5,13 +5,14 @@ import {catalog,fields,fieldIds,browseTopics,findCards,library,normalize,starter
 import {compile,match} from "../core.js";
 import {t} from "../locales/en.js";
 
-test("500 complete globally unique entries, 100 per field and 10 per topic",()=>{
-  assert.equal(catalog.length,500);assert.equal(fieldIds.length,5);
-  assert.equal(new Set(catalog.map(c=>normalize(c.title).replaceAll(" ",""))).size,500);
-  assert.equal(new Set(catalog.map(c=>c.id)).size,500);
+test("528 globally unique entries with 128 in Video Direction",()=>{
+  assert.equal(catalog.length,528);assert.equal(fieldIds.length,5);
+  assert.equal(new Set(catalog.map(c=>normalize(c.title).replaceAll(" ",""))).size,528);
+  assert.equal(new Set(catalog.map(c=>c.id)).size,528);
   for(const id of fieldIds){
-    assert.equal(fields[id].length,100);assert.equal(browseTopics(id).length,10);
-    for(const topic of browseTopics(id))assert.equal(findCards({field:id,topic}).length,10);
+    assert.equal(fields[id].length,id==="video"?128:100);
+    assert.equal(browseTopics(id).length,id==="video"?11:10);
+    for(const topic of browseTopics(id))assert.ok(findCards({field:id,topic}).length>= (topic==="Generative Video"?7:10));
   }
   for(const c of catalog){
     assert.ok(c.definition.length>12&&c.method.length>14);
@@ -42,4 +43,17 @@ test("new terms feed the compiler without guessing from weak overlap",()=>{
   assert.ok(!compile("Apply the concept to the approved docs",[],auto,t).includes("undefined"));
   assert.equal(match(library,t.sampleAsk).id,"matched");
   assert.equal(match(library,"Help me make this less dull"),null);
+});
+
+test("Muse terms are linked, searchable and usable as lenses",()=>{
+  const added=catalog.filter(c=>c.source?.startsWith("https://github.com/apimodels/muse-video-prompts/"));
+  assert.equal(added.length,28);
+  assert.ok(added.every(c=>c.fieldId==="video" && /\/MV\d+\.md$/.test(c.source)));
+  assert.equal(findCards({field:"video",topic:"Generative Video"}).length,7);
+  for(const query of ["Whip pan","Orbit shot","First-frame conditioning","Clip chaining"]){
+    const card=findCards({query,field:"video"})[0];
+    assert.equal(card.title,query);
+    assert.equal(match(library,"Use "+query+" in this shot").id,card.id);
+    assert.ok(compile("Plan the scene",[],card,t).includes(card.method));
+  }
 });
