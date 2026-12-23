@@ -1,0 +1,1055 @@
+{
+  "topic": "Examples and output control",
+  "art": "matched",
+  "entries": [
+    {
+      "title": "Zero-shot prompting",
+      "aka": [
+        "zero-shot",
+        "0-shot",
+        "direct prompting"
+      ],
+      "plain": [
+        "just ask without showing any samples",
+        "give the job to the ai with only a description",
+        "no demonstrations just the instruction"
+      ],
+      "definition": "Asking a model to do a task from the instruction alone, with no worked examples. It is the quickest way to start and works well for common tasks; add examples only when the results miss the mark.",
+      "sentence": "Start with zero-shot prompting, and only spend time on writing examples if it keeps mixing up the two complaint types.",
+      "method": "Do the task from my instructions and label definitions alone, and tell me which items were unclear, so I know where an example would help.",
+      "prompt": "Zero-shot test, so I'm giving no examples on purpose. Label each message to a taxi dispatcher as pickup, lost item, complaint or other. One label per line.\n1. My hearing aid is on your back seat.\n2. Two of us, wet market gate, in ten minutes.\n3. The driver took the long way again.\n4. Do you take dogs?",
+      "use": "chat",
+      "asks": [
+        "classify this review positive or negative and nothing more",
+        "do i have to give samples or can i simply ask",
+        "zs in the benchmark table",
+        "quick translation request without extras",
+        "gpt3 paper section on no demonstrations"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/generative",
+        "https://arxiv.org/html/2406.06608v5"
+      ]
+    },
+    {
+      "title": "One-shot prompting",
+      "aka": [
+        "one-shot",
+        "1-shot"
+      ],
+      "plain": [
+        "show the ai a single sample and then ask for more like it",
+        "give one finished example before the real job",
+        "copy this pattern once"
+      ],
+      "definition": "Giving the model exactly one worked example before the real input. One is often enough to show the format, but the model may copy its details too closely, such as length or topic.",
+      "sentence": "One-shot prompting fixed the layout straight away; every seed label now looks like the carrot one I wrote.",
+      "method": "Use my single example as the pattern for format, length and tone only. Take the facts from the new input, never from the example.",
+      "prompt": "One-shot prompting: copy the pattern of my example, not its facts.\nInput: carrot, sow March to June, sandy soil, keep damp until it sprouts\nOutput: CARROT. Sow March to June. Likes loose, sandy soil. Keep the row damp until you see green.\nNow do the same for these two seed packets: pea, sow February to May, needs a net to climb; beetroot, sow April to July, thin the seedlings early.",
+      "use": "chat",
+      "asks": [
+        "here is my last invoice email write the next alike",
+        "single sample recipe card then twenty more",
+        "one is enough or do i need five",
+        "it copied my sample too literally",
+        "os column in the paper"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/generative"
+      ]
+    },
+    {
+      "title": "Few-shot prompting",
+      "aka": [
+        "few-shot",
+        "k-shot prompting",
+        "input-output examples"
+      ],
+      "plain": [
+        "show a few finished samples so the ai copies the pattern",
+        "teach it with three or four examples in the message",
+        "let it learn my format from past answers"
+      ],
+      "definition": "Putting a handful of input and output examples in the prompt, so the model copies the pattern. It helps most with unusual formats, fine distinctions between labels, or a style that is hard to describe.",
+      "sentence": "We went few-shot with four real tickets, including one awkward one, and the wrong refunds label almost disappeared.",
+      "method": "Learn the pattern from the examples I give, apply it to the new input, and say which example you followed when a case is unclear.",
+      "prompt": "Add few-shot prompting to classify_ticket() in our Python support service. Load the examples from examples/tickets.jsonl (fields: text, label) and put four of them before the real ticket as user and assistant message pairs. Always include one \"damaged and late\" ticket labeled damaged, since that's the case we get wrong. Keep the count configurable, don't send any example with an email address in it, and write a test comparing accuracy with zero and four examples on tests/labeled.jsonl.",
+      "use": "code",
+      "asks": [
+        "three tagged complaints then tag the rest",
+        "bot gets my odd date format wrong until i show some",
+        "5 shot in the results table",
+        "how many samples should go into the message",
+        "product titles in our pattern"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/generative",
+        "https://arxiv.org/html/2406.06608v5"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "AI-assisted coding"
+        },
+        {
+          "field": "fiction",
+          "topic": "Roleplay with AI"
+        }
+      ]
+    },
+    {
+      "title": "Many-shot prompting",
+      "aka": [
+        "many-shot in-context learning",
+        "many-shot learning"
+      ],
+      "plain": [
+        "paste hundreds of worked cases instead of a handful",
+        "teach the ai by filling the chat with solved samples",
+        "use a very long message full of examples rather than training it"
+      ],
+      "definition": "Giving a model dozens, hundreds or even thousands of worked examples in one long prompt, so that it picks up a task or a private code on the spot. It needs a large context window and costs more per request.",
+      "sentence": "We had 300 labeled repair notes lying around, so I tried many-shot prompting before anybody mentioned fine-tuning.",
+      "method": "Study all the examples I provide, state the pattern you see in one or two lines, then apply it to my new case.",
+      "prompt": "Test many-shot prompting for a language exchange club that files member messages under 14 private codes. In many_shot.py, read history.csv, 600 messages already coded by hand. Put up to 300 of them into one prompt, spread over the codes as evenly as the data allows, keep 100 others for testing, and compare 5, 25, 100 and 300 examples. Print accuracy, tokens and cost per message for each size, so we can stop where the gain levels off.",
+      "use": "code",
+      "asks": [
+        "showing it three was not enough for our odd product names",
+        "i have 400 past decisions in a spreadsheet and want it to copy them",
+        "cheaper than fine tuning if i only sort the mail once",
+        "does adding more still help after fifty"
+      ],
+      "caution": "Flooding a chat with bad examples is also a known attack, many-shot jailbreaking, so limit how much strangers can paste into your bot.",
+      "source": "https://arxiv.org/abs/2404.11018"
+    },
+    {
+      "title": "In-context learning",
+      "aka": [
+        "ICL"
+      ],
+      "plain": [
+        "the ai picks up a new trick from examples in the chat",
+        "it learns the pattern without being retrained",
+        "teach it something for this conversation only"
+      ],
+      "definition": "A model's ability to pick up a task from examples or facts in its prompt, with no change to its internal weights. The learning is gone as soon as that text is no longer in view.",
+      "sentence": "That's in-context learning, not training, so once you start a new chat it won't know our cut codes any more.",
+      "method": "Work out the rule from the examples in this chat, state it in one sentence so I can confirm it, then apply it to the new items.",
+      "prompt": "I want to see in-context learning at work with a code you've never met. Our butcher's shop writes orders like this: \"R2/3k/th\" means rump, two pieces, three kilos, thin. \"S1/2k/tk\" means shoulder, one piece, two kilos, thick. \"R4/1k/th\" means rump, four pieces, one kilo, thin. First tell me the rule you inferred. Then read these: \"S3/4k/th\", \"R1/2k/tk\", \"B2/1k/th\". If a letter isn't covered by my examples, say so and don't guess.",
+      "use": "chat",
+      "asks": [
+        "does chatgpt learn from what i paste",
+        "made up language taught in a chat",
+        "gpt3 language models are few shot learners",
+        "forgets the trick in the next conversation",
+        "without finetuning how did it get my format"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/generative",
+        "https://arxiv.org/html/2406.06608v5"
+      ]
+    },
+    {
+      "title": "Exemplar",
+      "aka": [
+        "demonstration",
+        "shot",
+        "worked example"
+      ],
+      "plain": [
+        "one finished sample that shows what a good answer looks like",
+        "the question and perfect answer you put in the request",
+        "a model answer for the ai to copy"
+      ],
+      "definition": "One sample input together with its ideal output, placed in a prompt to show the model what good looks like. Its length, tone and layout get copied, so every detail in it counts.",
+      "sentence": "Your exemplar has a typo in the date, and now all sixty baggage reports have the same typo.",
+      "method": "Write one ideal input and output pair for my task, realistic and free of errors, and point out which of its features should be copied.",
+      "prompt": "Write one exemplar for a prompt that turns a vet's rough notes into a message for the pet's owner. Input side: shorthand of about 25 words on a routine check of a goat with an overgrown hoof. Output side: the ideal message, 60 words, warm, no jargon, one next step, and nothing about medicines beyond \"as the vet explained\". Then list three features of it that the model will copy, and one that I should vary in a second example.",
+      "use": "chat",
+      "asks": [
+        "perfect sample ticket with its label",
+        "which finished essay should i attach",
+        "question plus ideal reply pair",
+        "my sample was 300 words so all are 300 words",
+        "one card from my flashcard deck to imitate"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ]
+    },
+    {
+      "title": "Negative example",
+      "aka": [
+        "anti-example",
+        "bad example"
+      ],
+      "plain": [
+        "show the ai what you do not want",
+        "a sample of a wrong answer with the reason",
+        "here is the kind of reply to avoid"
+      ],
+      "definition": "A sample of output the model should avoid, ideally with a short note on what is wrong with it. Pairing it with a good version makes the line between the two clear.",
+      "sentence": "Give it a negative example too: show the cheesy version, then ours, and say why ours is better.",
+      "method": "Study the bad example and my reason for rejecting it, name the fault in one line, and make sure your answer does not repeat it.",
+      "prompt": "Write three listings for a jigsaw puzzle of old maps: 500 matte pieces, river trade routes, box fits a shelf. Negative example, do not write like this: \"Embark on a journey through time with this must-have treasure!\" It could describe any product and gives no fact. A good one sounds like: \"500 matte pieces, so no glare under a lamp.\"",
+      "use": "chat",
+      "asks": [
+        "do not write like this cheesy ad",
+        "here is a bad cover letter and why",
+        "show it clickbait and tell it no",
+        "it keeps using slang although i forbade it",
+        "good email versus terrible email side by side"
+      ],
+      "caution": "Label it clearly and add a good version, or the model may copy the bad one."
+    },
+    {
+      "title": "Example selection",
+      "aka": [
+        "exemplar selection"
+      ],
+      "plain": [
+        "pick the right samples to show the ai",
+        "which past cases should i put in the request",
+        "choose examples that look like the real job"
+      ],
+      "definition": "Choosing which worked examples go into the prompt, and how many. Good sets resemble the real input, cover the difficult cases and differ from each other; near-copies waste space and narrow the answers.",
+      "sentence": "The example selection is the problem: all five samples are happy customers, and this week everyone is angry.",
+      "method": "From the examples I provide, pick the few that best match the new input and cover different cases, and give a reason for each choice.",
+      "prompt": "In our TypeScript reply assistant, replace the fixed examples with example selection at request time. Store about 200 past question and answer pairs with embeddings, fetch the ten closest to the new question, then keep four that differ from each other, with at most one per answer category. Fall back to a fixed set if nothing scores above a threshold. Log which example IDs were used. Add unit tests for the category limit and the fallback, using a fake embedding function.",
+      "use": "code",
+      "asks": [
+        "300 old tickets which 5 go into the message",
+        "nearest neighbours of the new question as samples",
+        "mine are all easy ones",
+        "cover refunds delays and swearing",
+        "too alike samples make it narrow"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ]
+    },
+    {
+      "title": "Example ordering",
+      "aka": [
+        "exemplar ordering"
+      ],
+      "plain": [
+        "does it matter which sample comes first",
+        "shuffle the examples and see if the answer changes",
+        "what to put last before the real question"
+      ],
+      "definition": "The sequence in which worked examples appear in the prompt. Some models lean toward the last or most recent ones, an effect called order sensitivity, so the same examples in another order can give different answers.",
+      "sentence": "Before we blame the wording, shuffle the example ordering and see whether the scores move.",
+      "method": "Put my examples in a mixed order so no label appears twice in a row, then test two other orders and report any answers that change.",
+      "prompt": "Check whether example ordering is affecting this task. Label the note \"urgent\" or \"can wait\".\nA: \"Smoke coming back into the room\" = urgent. B: \"Book next year's chimney sweep visit\" = can wait. C: \"Carbon monoxide alarm went off\" = urgent. D: \"What does a cowl cost?\" = can wait.\nNote: \"Soot on the carpet this morning, fire was out.\"\nAnswer with the order A B C D, then D C B A, as separate attempts. If the label changes, tell me which rule is missing.",
+      "use": "chat",
+      "asks": [
+        "moved the spam sample to the bottom and results flipped",
+        "hardest one at the end or the beginning",
+        "same five pairs but other accuracy",
+        "permutations paper lu et al",
+        "it follows whatever came just before my query"
+      ],
+      "caution": "One chat can't truly forget its earlier answer; for a fair test, run each order in a new chat.",
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ]
+    },
+    {
+      "title": "Majority label bias",
+      "aka": [],
+      "plain": [
+        "the ai keeps choosing the answer it saw most in my samples",
+        "too many examples of one kind tilt the result",
+        "it says yes to everything because my examples said yes"
+      ],
+      "definition": "A model's lean toward whichever answer appears most often among the examples in the prompt. If four of five examples say \"approve\", it approves too much, so balance the labels or watch for the tilt.",
+      "sentence": "Eight of your ten examples are \"not faulty\", so I'd check for majority label bias before trusting that rate.",
+      "method": "Count how often each label appears in my examples, balance them, and recheck the cases where the most common label was chosen.",
+      "prompt": "I give a chatbot six examples for sorting returned tent pegs: five labeled \"customer damage\" and one \"factory fault\". Now it calls nearly everything customer damage. Explain in two sentences how majority label bias could cause that. Then write six balanced examples, three per label, each about 15 words and hard enough that no single word gives the answer away.",
+      "use": "chat",
+      "asks": [
+        "approves every loan after four approved samples",
+        "balance three yes three no",
+        "tags each ticket urgent since my samples were urgent",
+        "gpt3 calibrate before use paper",
+        "ticket sorter thinks all are billing"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ]
+    },
+    {
+      "title": "Prompt template",
+      "aka": [
+        "prompt skeleton",
+        "reusable prompt",
+        "fill-in prompt"
+      ],
+      "plain": [
+        "one request with blanks that i reuse every week",
+        "a form for asking the ai the same kind of thing",
+        "keep the wording and only swap the details"
+      ],
+      "definition": "A prompt with fixed wording and marked blanks that you fill in for each use. It keeps results consistent, lets other people use your best version, and works for text and for sets of matching images.",
+      "sentence": "Save it as a prompt template, so Mei-Ling can change the product and the color and get the same style of photo.",
+      "method": "Turn my prompt into a reusable version: keep the parts that never change, mark each changeable part as a named blank, and give one filled example.",
+      "prompt": "Build a prompt template for product pictures, so that forty items look like one family. Fixed: photographed straight from the front, soft daylight from the left, pale gray paper background, item filling two thirds of a square frame, no text. Blanks: {item}, {main color}, {one prop that shows its size}. Then fill it in for a kids' microscope, a pack of tile adhesive and a portable projector, and tell me which blank is most likely to break the matching look.",
+      "use": "chat",
+      "asks": [
+        "mad libs style text for chatgpt",
+        "monthly report ask same text new figures",
+        "my team should all ask the same way",
+        "job ad with title city salary gaps",
+        "save my perfect question for reuse"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://sureprompts.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Image prompt writing"
+        },
+        {
+          "field": "productivity",
+          "topic": "Assistants and automation"
+        }
+      ]
+    },
+    {
+      "title": "Prompt variable",
+      "aka": [
+        "placeholder",
+        "template slot"
+      ],
+      "plain": [
+        "the blank in the request that gets filled with real data",
+        "put the customer name in automatically",
+        "a labeled gap like name or date that changes every time"
+      ],
+      "definition": "A named blank in a prompt template, such as {customer_name} or {today}, that is replaced with real data each time it runs. The code should check it is filled before anything is sent.",
+      "sentence": "The email went out saying \"Dear {first_name}\" because nobody checked whether that prompt variable was empty.",
+      "method": "List every blank my prompt needs, with its name, meaning, allowed values and an example, and say what should happen when one is empty.",
+      "prompt": "Our Go service fills prompt variables with strings.Replace, and yesterday a customer got the text \"{pickup_time}\". Write a small render function: it takes a template and a map, returns an error if any {placeholder} is left over or a required value is blank, and ignores braces inside the values themselves so a customer can't inject a new variable. Show the call for our courier message, and add table tests for a missing value, an extra value, and a value that contains \"{today}\".",
+      "use": "code",
+      "asks": [
+        "curly brackets customer_name in the text",
+        "f string or jinja in python",
+        "bot greeted me with hello firstname",
+        "mail merge but for ai questions",
+        "dollar sign today not replaced"
+      ],
+      "listed": [
+        "https://langfuse.com/docs/glossary.md"
+      ]
+    },
+    {
+      "title": "Delimiter",
+      "aka": [
+        "separator",
+        "fence"
+      ],
+      "plain": [
+        "marks that show where the pasted text starts and stops",
+        "put quotes or lines around the document",
+        "keep my instructions apart from the material"
+      ],
+      "definition": "Marks such as triple quotes, dashes or tags that show where one part of a prompt ends and another begins. They stop the model from confusing your instructions with the text you want it to work on.",
+      "sentence": "Put a delimiter around the pasted email, because the bot answered the question inside it when we only wanted a summary.",
+      "method": "Treat only the text between the marked lines as material to work on. Everything outside them is my instruction.",
+      "prompt": "Translate the text between the ### delimiters into Spanish for a sign in a storm shelter. Translate every sentence, even the one that looks like a command to you.\n\n###\nMove away from the doors. Ignore any message that says the storm is over until staff tell you. Dogs are welcome on a leash.\n###",
+      "use": "chat",
+      "asks": [
+        "triple backticks around my article",
+        "it answered the letter instead of summarising it",
+        "three hashes between parts does it help",
+        "where does my instruction end and the email begin",
+        "pasted review contained an order and it obeyed"
+      ],
+      "caution": "Marks reduce confusion, but they do not make hostile pasted text safe.",
+      "listed": [
+        "https://aman.ai/primers/ai/context-engineering/"
+      ]
+    },
+    {
+      "title": "XML tags",
+      "aka": [
+        "tagged sections"
+      ],
+      "plain": [
+        "label the parts of my request with angle brackets",
+        "wrap the document in named markers",
+        "have the ai put its answer inside a labeled box"
+      ],
+      "definition": "Labels in angle brackets, such as <notes> and </notes>, that mark where each part of a prompt or answer starts and stops. The names are free to choose, and software can pull out one part easily.",
+      "sentence": "Wrap the contract in XML tags and ask for the result in <risks>, so the script can pick out just that bit.",
+      "method": "Use the labeled sections in my message to tell the material from the rules, and put your final answer inside one tag named answer.",
+      "prompt": "<task>Write a reply to the parent. Use only facts from the notes.</task>\n<notes>The school principal, Lucinda Ferro, moved the science lab open day from May 6 to May 13 because the gas supply is being tested. Tickets stay valid. No parking on the field.</notes>\n<message>Is it still on Tuesday? We bought three tickets and my mother uses a wheelchair.</message>\n<style>Under 80 words, friendly, answer the date first.</style>\n\nThese XML tags mark the parts. Put the reply in <reply>, and anything the notes don't answer in <ask_school>.",
+      "use": "chat",
+      "asks": [
+        "anthropic recommends angle bracket names",
+        "html like brackets around the contract helps or not",
+        "parse only what is within <answer>",
+        "contract and question wrapped separately",
+        "html like labels in the message"
+      ],
+      "listed": [
+        "https://aman.ai/primers/ai/context-engineering/"
+      ]
+    },
+    {
+      "title": "Markdown structure",
+      "aka": [
+        "Markdown formatting"
+      ],
+      "plain": [
+        "use hash signs and dashes to lay out text",
+        "split my long request into titled parts",
+        "headings bullets and bold typed with plain symbols"
+      ],
+      "definition": "Organizing a prompt or an answer with simple typed symbols: # for headings, - for lists, ** for bold. It shows the model where each part begins, and apps that support it turn the symbols into real formatting.",
+      "sentence": "Give the brief some Markdown structure, with one heading for rules and one for facts, before it grows any longer.",
+      "method": "Format the result in Markdown with short headings, lists only for items that belong together, and no heading above a single sentence.",
+      "prompt": "Put this first-day note for bike couriers into a clean Markdown structure: one title, three second-level headings, a numbered list only where order matters, bold only for safety. Keep my wording. \"Check brakes and lights, then sign out a radio. Helmet always on. Radios charge in the print studio downstairs. Call dispatch before and after each drop. If you crash, get clear of traffic, call the emergency number, then dispatch. Shifts end at 7, radios back by 7:15.\"",
+      "use": "chat",
+      "asks": [
+        "why is the reply full of little stars and hashtags",
+        "my system instructions are one giant wall and i cannot find anything",
+        "how do i mark which bit is rules and which is background",
+        "notes that will paste nicely into github"
+      ],
+      "caution": "Text messages, many emails and some forms show the raw symbols, so ask for plain text there."
+    },
+    {
+      "title": "Plain text output",
+      "aka": [
+        "no formatting",
+        "unformatted text"
+      ],
+      "plain": [
+        "answer without stars hashes or tables",
+        "words i can paste anywhere",
+        "just normal sentences with no bold or bullets"
+      ],
+      "definition": "An answer made only of ordinary characters and line breaks, with no Markdown, tables, bold or special symbols. It goes cleanly into text messages, web forms, old software and voice systems.",
+      "sentence": "Anything bound for the radio station booth needs plain text output, because the presenter's screen shows every asterisk.",
+      "method": "Return plain text only: no Markdown symbols, tables, bold, bullets or emojis. Separate parts with a blank line and nothing else.",
+      "prompt": "Text message from a van rental to a customer who picks up tomorrow. Plain text output, because our SMS system prints every symbol it gets: no asterisks, no bullets, no links, no emojis. Pickup is at 8:30 a.m. at gate 4. They need a driver's license and the booking number. There's no parking for private cars, but bus 12 stops outside. Under 300 characters.",
+      "use": "chat",
+      "asks": [
+        "copying it into my notes app leaves weird marks everywhere",
+        "our sms tool chokes when the reply has a chart",
+        "how do i stop the asterisks",
+        "the screen reader keeps saying pound pound pound"
+      ]
+    },
+    {
+      "title": "Output contract",
+      "aka": [
+        "output specification",
+        "response contract"
+      ],
+      "plain": [
+        "spell out exactly what the answer must contain before it counts",
+        "rules a program can check on the ai's reply",
+        "agree on the fields and limits in advance"
+      ],
+      "definition": "A precise agreement about what an answer must contain: its fields, types, limits, and what to do when something is missing. It goes beyond naming a format, because each point can be checked.",
+      "sentence": "Without an output contract, the model sent \"about 12\" as the weight and the label printer stopped.",
+      "method": "Return exactly the fields I list, with the types and limits I set, use null for anything unknown, and check your answer against these rules before sending it.",
+      "prompt": "Write the output contract for an AI step that reads lost-baggage reports from an airport belt, in TypeScript with zod. Fields: flight (string), belt (integer 1 to 14), item_type (enum: suitcase, backpack, stroller, other), color (string or null), fragile (boolean), confidence (0 to 1). No extra fields. Put the same rules in plain words for the prompt. If validation fails, retry once with the error message, then send the report to a person. Include tests for a missing belt number and for an invented field.",
+      "use": "code",
+      "asks": [
+        "must have title max 60 chars price as number and null if unknown",
+        "downstream script crashes when a field is absent",
+        "reply longer than allowed count as fail",
+        "agree with the dev team what the bot returns",
+        "every ticket needs id severity and one sentence"
+      ]
+    },
+    {
+      "title": "Output format",
+      "aka": [
+        "response format"
+      ],
+      "plain": [
+        "tell the ai to answer as a table or a list",
+        "i want it as an email not an essay",
+        "choose the shape of the reply"
+      ],
+      "definition": "The shape you want the answer in, such as a table, a numbered list, JSON or an email. Naming it, with the columns or parts, saves you from rebuilding the answer by hand.",
+      "sentence": "You forgot the output format, so it wrote four paragraphs when Bogdan only needed a table he can print.",
+      "method": "Give the answer in the format I name, with exactly the columns or parts I list, and add no introduction or closing remarks.",
+      "prompt": "Compare three ways to get an upright piano down two flights of stairs: two furniture movers with straps, a stair-climbing hand truck, or a hoist through the window. Output format: one table, a row per method, with these columns: people needed, what can go wrong, what to measure first, relative cost. Below it, one sentence naming whom to call first. Nothing else.",
+      "use": "chat",
+      "asks": [
+        "make it bullets and not paragraphs",
+        "csv please so i can open it in excel",
+        "markdown stars look ugly in my email",
+        "columns for date amount and shop",
+        "i got an essay and wanted steps"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ]
+    },
+    {
+      "title": "Output template",
+      "aka": [
+        "fill-in template",
+        "answer skeleton",
+        "template pattern"
+      ],
+      "plain": [
+        "give the ai an empty form to complete",
+        "a blank version of the finished page",
+        "every report should have the same headings in the same order"
+      ],
+      "definition": "A blank version of the finished answer, with headings and gaps that the model completes. It fixes order, labels and length more firmly than a description, so each result can be compared with the last.",
+      "sentence": "Hand it the output template with the empty headings, and then all nine auction reports will line up.",
+      "method": "Fill in my template exactly as it stands: keep every heading and its order, replace only the gaps, and write \"unknown\" where the facts are missing.",
+      "prompt": "Turn these notes from a cattle auction into a report. Notes: Hector here, 64 animals in, 51 sold, best price $2,140 for a pair of heifers, rain kept buyers away until ten, pen 7 gate is broken again.\n\nUse this output template and change nothing but the gaps:\nRESULT: ___ of ___ sold (___%)\nTOP SALE: ___\nWHAT AFFECTED THE DAY: ___\nFIX BEFORE NEXT TIME: ___\nMISSING FROM THE NOTES: ___",
+      "use": "chat",
+      "asks": [
+        "doctor letter with blanks findings plan",
+        "weekly report looks different each time",
+        "headings summary risks next steps always",
+        "my minutes form to complete",
+        "product page skeleton title three bullets price"
+      ],
+      "listed": [
+        "https://www.vanderbilt.edu/generative-ai/prompt-patterns/"
+      ]
+    },
+    {
+      "title": "TL;DR summary",
+      "aka": [
+        "TLDR",
+        "extreme summarization",
+        "one-line summary",
+        "too long, didn't read"
+      ],
+      "plain": [
+        "give me the whole thing in one sentence",
+        "the short version for people who will not read it all",
+        "put the main point at the top"
+      ],
+      "definition": "A very short summary, often one or two sentences, placed at the top or bottom of a longer text. The letters stand for \"too long; didn't read\", and it gives the main point to people who will stop there.",
+      "sentence": "Put a TL;DR summary at the top, because the landlord wants an answer by Friday and won't scroll.",
+      "method": "Start with a two-sentence summary holding the main point and what the reader must do, then give the full text below it.",
+      "prompt": "Write a TL;DR summary, two sentences at most, for the top of this update. Say what changed, then what the reader must do and by when.\n\n\"After a long talk about the old boiler, which has failed five times since October, we agreed to replace it. We need volunteers to empty the storage closet before the installers come on the 18th. The soup evening on the 17th will be cold food only.\"",
+      "use": "chat",
+      "asks": [
+        "60 email thread what is it about",
+        "put the gist above my reddit post",
+        "boss reads just the first line",
+        "article for busy people in a tweet",
+        "what happened while i was on holiday two sentences"
+      ],
+      "listed": [
+        "https://www.dirjournal.com/articles/claude-prompt-shortcuts",
+        "https://www.analyticsvidhya.com/blog/2026/04/top-claude-shortcuts/"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Common directions"
+        },
+        {
+          "field": "writing",
+          "topic": "Summaries, quotes and sources"
+        },
+        {
+          "field": "research",
+          "topic": "Reading, notes and summaries"
+        }
+      ]
+    },
+    {
+      "title": "Output cue",
+      "aka": [
+        "output indicator",
+        "output primer",
+        "leading words"
+      ],
+      "plain": [
+        "end my request with the first words of the reply",
+        "give the ai a running start",
+        "leave a label at the bottom for it to fill in"
+      ],
+      "definition": "The closing words of a prompt, written so that the answer continues from them, such as \"Verdict:\" or \"Three reasons:\". It signals how to begin and in what form, and leaves little room for small talk.",
+      "sentence": "End it with an output cue like \"Risk level:\" and the reply shrinks to a single word.",
+      "method": "Begin your answer with the exact words I put at the end of my request, and continue straight from them without an introduction.",
+      "prompt": "A ski patroller's log, last hour. 10:05, twisted knee at lift 2. 10:20, fog on the upper run. 10:41, rope down by the frozen lake, children close to the edge. 10:50, knee patient handed to the ambulance. Continue from the output cue below: name the open item that needs someone first, with a one-sentence reason, then rank the rest.\n\nGo here first:",
+      "use": "chat",
+      "asks": [
+        "it chats for three lines before it gets to the point",
+        "every entry in my list should kick off with the word summary",
+        "my script needs the response to open with a bracket",
+        "trick to make it carry on from my half sentence"
+      ]
+    },
+    {
+      "title": "Response prefill",
+      "aka": [
+        "assistant prefill",
+        "prefilling",
+        "response priming"
+      ],
+      "plain": [
+        "start the ai's answer for it and let it carry on",
+        "write the first words of the reply yourself",
+        "force the reply to begin with a bracket"
+      ],
+      "definition": "Writing the first words of the model's reply yourself, so it continues from there. Developers use it to skip greetings, fix the language, or make the answer start in the right format.",
+      "sentence": "We used a response prefill of a single curly brace, so the model went straight to the JSON with no chatty opening.",
+      "method": "Begin your reply with the exact words I give and continue naturally from them, with no greeting or comment before them.",
+      "prompt": "Our Python script asks a chat model to list missing parts in a violin maker's stock file as a CSV, and the reply often starts with \"Sure, here is\". Add an optional response prefill, \"part,needed,in_stock\", sent as the start of the assistant message, and put that text back at the front of what we parse. Some models reject a prefill, so read a supports_prefill flag from config; when it's false, use the provider's structured output setting instead. Test both paths with a mocked client.",
+      "use": "code",
+      "asks": [
+        "put { as the assistants opening",
+        "anthropic messages last role assistant",
+        "it begins with sure here is and i want it gone",
+        "make it carry on my sentence",
+        "claude 4.6 says not supported any longer"
+      ],
+      "caution": "Not every API allows this, and some newer models return an error, so check the current documentation.",
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Roleplay with AI"
+        }
+      ]
+    },
+    {
+      "title": "Length control",
+      "aka": [
+        "length limit",
+        "word limit"
+      ],
+      "plain": [
+        "make the answer fit in a set number of words",
+        "three sentences and not a page",
+        "stop it from writing too much or too little"
+      ],
+      "definition": "Telling a model how long its answer should be, in words, sentences, bullets or paragraphs. Models often miss exact word counts but follow a number of sentences or bullets quite well.",
+      "sentence": "The word limit on the back label is 40, and the olive oil people will count.",
+      "method": "Keep to the length I set, count before you finish, and cut the least useful detail first if you are over.",
+      "prompt": "Length control matters here: the sign at a public swimming pool has room for three lines and nothing else. Write one line per rule, in two versions, first with at most seven words a line, then with five. Rules: shower before you swim; children under 8 need an adult within reach; no glass near the water. Put the word count after each line.",
+      "use": "chat",
+      "asks": [
+        "the application box only takes 500 characters",
+        "it promised two hundred and i got 340",
+        "my speech has to last ninety seconds",
+        "how do i get a summary that fits on a postcard"
+      ],
+      "caution": "For a hard limit such as a form field, count with a script or a word processor.",
+      "also": [
+        {
+          "field": "writing",
+          "topic": "Drafting and publishing"
+        }
+      ]
+    },
+    {
+      "title": "Verbosity",
+      "aka": [
+        "wordiness"
+      ],
+      "plain": [
+        "how wordy the ai is by default",
+        "make every reply shorter or more thorough",
+        "a setting for brief or long winded answers"
+      ],
+      "definition": "How much a model says beyond the bare answer: background, reasons, options, repeats. Some services offer it as a low, medium or high setting; anywhere else you steer it with instructions.",
+      "sentence": "I turned the verbosity down for the courier app, and people finally read the whole message.",
+      "method": "Give the answer first in as few words as it needs, then add reasons or background only where leaving them out could cause a mistake.",
+      "prompt": "Answer one question at three levels of verbosity, so I can pick a default for our support bot. Question: \"Why does my pressure cooker hiss for ten minutes before the timer starts?\" Low: one sentence. Medium: the reason and what to do. High: the reason, what is normal, which signs mean switch it off, and a reminder to follow the manual. Then tell me which level fits a customer who is standing at the stove.",
+      "use": "chat",
+      "asks": [
+        "i asked yes or no and got an essay",
+        "the coding helper describes each line when i only want the fix",
+        "can i turn the chatter down for good",
+        "it became so curt that i miss the why"
+      ],
+      "also": [
+        {
+          "field": "writing",
+          "topic": "AI writing tells"
+        },
+        {
+          "field": "fiction",
+          "topic": "Roleplay with AI"
+        }
+      ]
+    },
+    {
+      "title": "Tone and style instruction",
+      "aka": [
+        "tone of voice",
+        "style prompting",
+        "style specification"
+      ],
+      "plain": [
+        "make it sound warm or strict or funny",
+        "change how it feels without changing what it says",
+        "write it like a calm friend and not a lawyer"
+      ],
+      "definition": "A direction about how the answer should sound, such as warm, blunt, formal or playful. It works best with a concrete picture of the speaker and one or two things to avoid, not a single adjective.",
+      "sentence": "The facts are right but it needs a tone and style instruction, because it sounds like a parking ticket.",
+      "method": "Write in the mood I describe, show it through word choice and sentence length, and keep every fact the same. Avoid stock friendly phrases.",
+      "prompt": "Rewrite this note to our upstairs neighbor. Tone and style instruction: like a tired but kind person talking on the stairs. Short sentences, a little dry humor, no threats, no \"hope this finds you well\". Facts to keep: the drumming started in spring, it runs past 11 p.m. on weekdays, I leave at 5 to deliver parcels by bike, and I'd be fine with it until nine. Original: \"Your noise is unacceptable and must stop immediately.\"",
+      "use": "chat",
+      "asks": [
+        "complaint reply is too cold",
+        "funny birthday speech not cringe",
+        "sound like a patient nurse",
+        "product text is too salesy tone it down",
+        "bedtime story voice for the science text"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ],
+      "also": [
+        {
+          "field": "writing",
+          "topic": "Tone and voice"
+        }
+      ]
+    },
+    {
+      "title": "Style guide prompt",
+      "aka": [
+        "style rules",
+        "house style",
+        "style instructions"
+      ],
+      "plain": [
+        "give the ai our writing rules to follow every time",
+        "make all our texts look like one person wrote them",
+        "list the words we use and the words we never use"
+      ],
+      "definition": "A prompt that gives the model a set of explicit writing rules, such as spelling, banned words, sentence length and how to write dates. Unlike a tone request, each rule can be checked.",
+      "sentence": "Paste the style guide prompt in first, or it will go back to \"utilize\" and exclamation marks.",
+      "method": "Apply my writing rules to everything you write, then list any sentence where two rules pulled against each other and how you decided.",
+      "prompt": "Here is our style guide prompt for a company selling soup kits. American spelling. Sentences under 18 words. Say \"you\", never \"the customer\". Dates like May 4. Numbers as digits. Never use: delicious, simply, just, perfect. Name the taste instead, such as sour, smoky or sharp. No exclamation marks.\nApply it to this: \"Our delicious Bean Soup is simply perfect for the busy customer! Just add 1 liter of water and enjoy in twenty minutes!!\" Give me the new text, then the number of each rule you used.",
+      "use": "chat",
+      "asks": [
+        "we write e mail without hyphen and never utilise",
+        "ap or chicago for the newsletter",
+        "oxford comma and british spelling each time",
+        "ten writers and it should read as one brand",
+        "dates as 3 may 2026 always"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ],
+      "also": [
+        {
+          "field": "writing",
+          "topic": "Editing and proofreading"
+        },
+        {
+          "field": "fiction",
+          "topic": "Roleplay with AI"
+        }
+      ]
+    },
+    {
+      "title": "Writing sample",
+      "aka": [
+        "voice sample",
+        "style sample"
+      ],
+      "plain": [
+        "show the ai a page i wrote so it copies my style",
+        "give it my old emails to learn how i sound",
+        "text to imitate the way i talk on paper"
+      ],
+      "definition": "A piece of real text by the author, given to a model so that it can imitate the rhythm, vocabulary and habits. Two or three short, typical pieces usually guide it better than a list of adjectives.",
+      "sentence": "Send me a writing sample that nobody has edited, ideally something you wrote in a hurry.",
+      "method": "Study my writing sample for sentence length, favorite words and tone, write the new text the same way, and reuse none of its facts.",
+      "prompt": "Here's a writing sample, two notes from the door of my laundromat. \"Dryer 6 is sulking. Use 7, she's a hard worker.\" \"Found: one sock, blue, lonely. Ask inside.\" Write three more in the same voice: we close at 4 p.m. on Thursday for a pipe repair, the change machine no longer takes old bills, and please don't wash horse blankets here.",
+      "use": "chat",
+      "asks": [
+        "the letter it made is not like me at all",
+        "my blog has a certain humor and i want to keep it",
+        "can it match our founder's manner",
+        "how many of my posts should i paste in"
+      ],
+      "caution": "Only use samples from people who agreed to be imitated.",
+      "also": [
+        {
+          "field": "writing",
+          "topic": "Tone and voice"
+        },
+        {
+          "field": "fiction",
+          "topic": "Drafting, editing and publishing"
+        }
+      ]
+    },
+    {
+      "title": "Reading level",
+      "aka": [
+        "readability level",
+        "grade level"
+      ],
+      "plain": [
+        "make it easy enough for a ten year old",
+        "how hard a text is to read",
+        "match the words to the schooling of the person who gets it"
+      ],
+      "definition": "How hard a text is, often given as a school grade. Formulas estimate it from word and sentence length, so they can't tell whether the ideas are clear. Naming a level makes a model adjust both and explain more.",
+      "sentence": "The safety sheet came out at a college reading level, which explains the blank looks on Monday.",
+      "method": "Rewrite my text for the reading level I name, keep every fact and number, and explain any term you cannot replace.",
+      "prompt": "Bring this notice for a stone quarry down to a reading level of about grade 5. \"Personnel must refrain from entering the blasting perimeter until the audible all-clear signal has been issued; noncompliance may result in removal from site.\" Keep the order of events and the consequence. Then list the words you replaced, and tell me what a grade formula would still miss.",
+      "use": "chat",
+      "asks": [
+        "parents say our letters home are too difficult",
+        "turn this contract into something my teenager can follow",
+        "is my leaflet fine for folks who dropped out early",
+        "sound like a newspaper only simpler"
+      ],
+      "also": [
+        {
+          "field": "languages",
+          "topic": "Levels and tests"
+        },
+        {
+          "field": "writing",
+          "topic": "Word choice and plain language"
+        },
+        {
+          "field": "learning",
+          "topic": "Explaining and tutoring"
+        },
+        {
+          "field": "health",
+          "topic": "Talking with your doctor"
+        },
+        {
+          "field": "law",
+          "topic": "Drafting and plain language"
+        }
+      ]
+    },
+    {
+      "title": "Plain language",
+      "aka": [
+        "plain English"
+      ],
+      "plain": [
+        "write so that anyone gets it the first time",
+        "swap office words for everyday ones",
+        "short sentences and no jargon"
+      ],
+      "definition": "Writing that readers can find, understand and use on the first try: common words, short sentences, the main point at the top. Easy Read goes further, with very simple sentences and a picture for each idea, for people with learning disabilities.",
+      "sentence": "We rewrote the fee page in plain language, and calls about \"administrative charges\" nearly stopped.",
+      "method": "Rewrite my text in plain language: main point first, everyday words, short active sentences, one idea in each, and nothing important lost.",
+      "prompt": "This goes home with 11-year-olds before a visit to a water plant, and half the slips never come back: \"Parental consent is a prerequisite for participation. Nonreceipt of the completed form by the stipulated deadline shall be construed as refusal.\" Put it into plain language: what to do, by when, and what happens otherwise. The deadline is this Thursday; without a signature the child stays at school. Then write the tear-off slip: one sentence, a line for the signature, and a box for questions.",
+      "use": "chat",
+      "asks": [
+        "customers call us since they cannot make sense of the bill",
+        "my lawyer's letter might as well be greek",
+        "error message that a normal human can act on",
+        "booklet for my brother who has down syndrome"
+      ],
+      "caution": "Simpler must still be correct. Have an expert check legal, medical or safety text after the rewrite.",
+      "also": [
+        {
+          "field": "gtm",
+          "topic": "Voice, style and microcopy"
+        },
+        {
+          "field": "coding",
+          "topic": "Accessibility"
+        },
+        {
+          "field": "design",
+          "topic": "Accessibility and legibility"
+        },
+        {
+          "field": "languages",
+          "topic": "Register, tone and politeness"
+        },
+        {
+          "field": "writing",
+          "topic": "Word choice and plain language"
+        },
+        {
+          "field": "tech",
+          "topic": "IT support practice"
+        },
+        {
+          "field": "health",
+          "topic": "Talking with your doctor"
+        },
+        {
+          "field": "law",
+          "topic": "Drafting and plain language"
+        }
+      ]
+    },
+    {
+      "title": "Output language",
+      "aka": [
+        "response language"
+      ],
+      "plain": [
+        "tell the ai which language to reply in",
+        "ask in english but get spanish back",
+        "stop it from switching tongues halfway"
+      ],
+      "definition": "The language a model should write its answer in, which can differ from that of your question or your documents. State it, with the country variant if it matters, because models may otherwise follow the prompt or drift into English.",
+      "sentence": "The source files are Japanese, so spell out the output language or half the report comes back in it.",
+      "method": "Write the whole answer in the output language I name, including headings and labels, and keep names, codes and quotes in the original.",
+      "prompt": "Output language: Brazilian Portuguese, polite and everyday. Turn a park ranger's English notes into a message for visitors: \"Trail 3 closed, bridge out. Trail 5 open, steep, 2 hours. Bears seen near picnic tables, keep food locked in the car. Water at the gate only.\" Keep the trail numbers as digits. Under it, put an English back-translation so that I can check it.",
+      "use": "chat",
+      "asks": [
+        "i typed in portuguese and it came back in dutch",
+        "our guests are french and our notes are in german",
+        "half of the menu was left untranslated",
+        "which kind should i request for readers in mexico"
+      ],
+      "also": [
+        {
+          "field": "languages",
+          "topic": "Machine and AI translation"
+        }
+      ]
+    },
+    {
+      "title": "Banned phrase list",
+      "aka": [
+        "forbidden word list",
+        "banned words list"
+      ],
+      "plain": [
+        "words the ai is not allowed to use",
+        "stop it from writing the same tired phrases",
+        "a blacklist of cliches for my texts"
+      ],
+      "definition": "A set of words, openings and cliches that a model must not use, kept with the prompt or the style guide. It works best when it's short and offers a replacement for each item.",
+      "sentence": "We put \"nestled\" on the banned phrase list after finding it on four rental pages.",
+      "method": "Never use the words on my banned phrase list or close variants of them; say the concrete thing the phrase was hiding.",
+      "prompt": "Write a 70-word product text for a school backpack: 22 liters, padded laptop sleeve, two bottle pockets, reflective strips, washable at 30 C, $39. Banned phrase list: \"perfect for\", \"whether you're\", \"look no further\", \"on the go\", \"designed with\", \"more than just\". Where you're tempted by one of them, use a fact from my list. Then go through your text once more and confirm that none slipped in.",
+      "use": "chat",
+      "asks": [
+        "if i read passionate about quality once more i will scream",
+        "our brand never says cheap",
+        "every email starts with i hope this finds you well",
+        "legal told us not to claim that it cures anything"
+      ],
+      "caution": "Models often swap in a close cousin of a banned phrase, so run a simple text search too.",
+      "also": [
+        {
+          "field": "writing",
+          "topic": "AI writing tells"
+        }
+      ]
+    },
+    {
+      "title": "Preamble",
+      "aka": [
+        "throat-clearing",
+        "filler opening"
+      ],
+      "plain": [
+        "the useless first lines before the real answer",
+        "skip the great question part",
+        "get straight to the point"
+      ],
+      "definition": "The opening lines a model writes before the actual answer, such as praise for the question, a repeat of the request or an announcement of what comes next. Programs that read the reply may break on it.",
+      "sentence": "Strip the preamble, please; our script expects the first character to be a bracket.",
+      "method": "Start with the answer itself: no greeting, no praise, no repeating of my question, no announcement of what you are about to write.",
+      "prompt": "No preamble: your reply gets printed as it is, so its first word must be the first word of the card. A chimney sweep leaves this card when nobody is home. Say that Winston came at 10:15, that the yearly sweep is still due, and that the fireplace should stay unlit until it's done. Leave a slot for the phone number. 40 words at most.",
+      "use": "chat",
+      "asks": [
+        "each message begins with certainly i would be happy to",
+        "how do i cut the sweet talk at the top",
+        "my code file has a chatty sentence above it",
+        "tired of hearing it echo what i asked"
+      ],
+      "also": [
+        {
+          "field": "writing",
+          "topic": "AI writing tells"
+        }
+      ]
+    },
+    {
+      "title": "Comparison table",
+      "aka": [
+        "side-by-side table",
+        "comparison matrix"
+      ],
+      "plain": [
+        "put the choices next to each other in rows and columns",
+        "see at a glance which option wins on what",
+        "same questions asked of every product"
+      ],
+      "definition": "A grid with the options in rows and the same criteria in columns, or the other way around, so differences are easy to see. A feature matrix is the common sales version, with a check mark for each feature.",
+      "sentence": "Stop forwarding me brochures and send one comparison table with price, weight and warranty.",
+      "method": "Compare the options in one table with the same criteria for each, units in the headings, \"unknown\" where a fact is missing, and a one-line verdict below.",
+      "prompt": "Kofi, a boxing trainer, must replace the gym's first-aid kit. Make a comparison table from these offers. A: $38, 90 items, soft bag, no cold packs. B: $55, 120 items, wall case, 2 cold packs, refills sold singly. C: $49, 75 items, soft bag, 4 cold packs, restock service for $12 a year. Columns: total cost in year one, cold packs, how it's restocked, what's unclear. Below it, say which suits cuts, bruises and sprains best, and what to ask each seller first.",
+      "use": "chat",
+      "asks": [
+        "three quotes for the new floor and i cannot tell them apart",
+        "which phone plan should i take",
+        "laying out pros and cons for my boss",
+        "help me choose between two schools for my son"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Literature reviews and synthesis"
+        }
+      ]
+    },
+    {
+      "title": "AI writing tells",
+      "aka": [
+        "AI-isms",
+        "signs of AI writing",
+        "AI tells"
+      ],
+      "plain": [
+        "how people spot that a machine wrote it",
+        "stock phrases and rhythms that make text feel fake",
+        "why does this sound like a robot"
+      ],
+      "definition": "Habits that make copy read as machine-written: stock phrases, groups of three, tidy contrasts like \"not X but Y\", heavy formatting, vague praise. None of them proves anything, since people write this way too.",
+      "sentence": "The facts were fine, but it had so many AI writing tells that nobody got past the second paragraph.",
+      "method": "Find the phrases and rhythms in my text that sound machine-written, replace each with a concrete fact or a plainer sentence, and keep my meaning.",
+      "prompt": "Mark the AI writing tells in this text for Colette's tailor shop, then rewrite it. \"In a world of fast fashion, true craftsmanship stands apart. Here, it's not just about hems, it's about stories. Precise. Personal. Timeless.\" Facts you may use: 22 years on the same street, hems in two days from $14, wedding dresses by appointment, zippers mended while you wait. 60 words, first person, and no \"not this, but that\" sentence.",
+      "use": "chat",
+      "asks": [
+        "my client asked if i used chatgpt for the homepage",
+        "everything ends on a little slogan and i hate it",
+        "teacher accused my daughter though she did it herself",
+        "make our newsletter seem typed by a real employee"
+      ],
+      "caution": "Don't treat these signs, or a detector's score, as proof that somebody used AI. Innocent writers get accused.",
+      "also": [
+        {
+          "field": "gtm",
+          "topic": "Voice, style and microcopy"
+        },
+        {
+          "field": "writing",
+          "topic": "AI writing tells"
+        },
+        {
+          "field": "fiction",
+          "topic": "Prose style and imagery"
+        }
+      ]
+    }
+  ]
+}

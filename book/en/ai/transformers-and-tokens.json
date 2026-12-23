@@ -1,0 +1,731 @@
+{
+  "topic": "Transformers and tokens",
+  "art": "layers",
+  "entries": [
+    {
+      "title": "Transformer",
+      "aka": [
+        "transformer model",
+        "transformer architecture"
+      ],
+      "plain": [
+        "the kind of network behind today's chatbots",
+        "a design that reads all the words at once",
+        "what most modern language ai is built on"
+      ],
+      "definition": "A neural network design in which every part of the input can look directly at every other part, using a mechanism called attention. It is the basis of most modern language models and many image and sound models.",
+      "sentence": "We swapped the old recurrent model for a small transformer, and it finally handles the long complaint letters.",
+      "method": "Build the model from repeated attention and feed-forward layers, and compare it with a much simpler baseline before trusting the extra cost.",
+      "prompt": "In messages.csv we have 4,000 labeled texts from customers of a laundromat chain: refund, broken machine, opening hours, other. First train a simple baseline with word counts and logistic regression. Then fine-tune a small pretrained transformer in PyTorch on the same split. Compare accuracy per label, training time and response time on a CPU, and tell me honestly whether the transformer earns its cost.",
+      "use": "code",
+      "asks": [
+        "attention is all you need explained simply",
+        "what does the t in chatgpt mean",
+        "why did everyone leave rnns in 2017",
+        "which design do claude and gemini use",
+        "same idea works for music and proteins"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2404.14082v3",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Transformer block",
+      "aka": [
+        "transformer layer"
+      ],
+      "plain": [
+        "the repeated unit stacked many times inside a language model",
+        "one floor of the building",
+        "attention then a small network then repeat"
+      ],
+      "definition": "The unit that a transformer stacks again and again: an attention step that mixes information between tokens, then a small feed-forward network, each with normalization and a shortcut that adds the input back.",
+      "sentence": "Drop the last four transformer blocks and measure again, because the phone has no memory for all twelve.",
+      "method": "Write the repeated unit once as a clean module, keep the input and output shapes equal, and stack copies of it to build the model.",
+      "prompt": "Write one transformer block in PyTorch as a class called Block(dim, heads, dropout). Normalize before attention and before the feed-forward part, add the input back after each, and make the feed-forward part four times wider with GELU. Stack six in a loop. Test that the output shape equals the input shape and that every parameter gets a gradient. Comment each line for someone reading a model for the first time.",
+      "use": "code",
+      "asks": [
+        "gpt 2 has 12 of them what is inside one",
+        "norm attention add norm mlp add",
+        "code one in 40 lines of pytorch",
+        "does deeper mean smarter",
+        "which part holds the facts"
+      ],
+      "listed": [
+        "https://neelnanda.io/mechanistic-interpretability/glossary",
+        "https://web.stanford.edu/~jurafsky/slp3/ed3book"
+      ]
+    },
+    {
+      "title": "Attention",
+      "aka": [
+        "attention mechanism",
+        "self-attention"
+      ],
+      "plain": [
+        "how the model decides which other words matter for this one",
+        "work out what the word it points to",
+        "look back at the important parts of the text"
+      ],
+      "definition": "The part of a model that lets each token weigh all the other tokens and pull in information from the ones that matter to it. When tokens look within the same text, it is called self-attention.",
+      "sentence": "Attention is what links \"she\" on page three back to the midwife named on page one.",
+      "method": "For each unclear word or claim, point to the exact earlier words it depends on, and use those to settle the meaning.",
+      "prompt": "Explain attention with one sentence: \"Dariusz put the umbrella on the standing desk because it was wet.\" Draw a small table showing how strongly the word \"it\" might look at every other word, using made-up weights that add up to 1. Then change one word so that \"it\" means the desk, and redo the table. Finish with two lines on what this means for me when I write long prompts.",
+      "use": "chat",
+      "asks": [
+        "query key and value i do not get it",
+        "animal did not cross the street because it was tired who is it",
+        "why does cost go up with the square of length",
+        "highlighter pen for a sentence inside the model"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Cross-attention",
+      "aka": [
+        "encoder-decoder attention"
+      ],
+      "plain": [
+        "how the words of a prompt steer the picture",
+        "one text looks at another text while it writes",
+        "connect what i typed to what gets drawn"
+      ],
+      "definition": "Attention in which one sequence looks at a different one. An image generator uses it to check the words of the prompt while it draws, and a translator uses it to check the source sentence.",
+      "sentence": "The colors swap because cross-attention let \"yellow\" leak from the wall onto the bicycle helmet.",
+      "method": "Tie each detail firmly to the thing it belongs to, so that colors, materials and sizes do not slide onto a neighboring object.",
+      "prompt": "I asked an image generator for \"a red umbrella beside a blue bicycle on a windy pier\", and it drew a red bicycle. Explain in plain words how cross-attention between my text and the picture can mix up colors like this. Then rewrite my prompt in three different ways that keep each color with its object, and tell me which one to try first and why.",
+      "use": "chat",
+      "asks": [
+        "where in stable diffusion does my sentence enter",
+        "decoder looks at the french sentence",
+        "keys from the text and queries from the image",
+        "whisper decoder listens to the audio",
+        "swap one word and keep the picture layout"
+      ],
+      "listed": [
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/",
+        "https://neelnanda.io/mechanistic-interpretability/glossary"
+      ]
+    },
+    {
+      "title": "Quadratic attention cost",
+      "aka": [
+        "Quadratic complexity of attention"
+      ],
+      "plain": [
+        "why is a text twice as long four times the work",
+        "long documents slow the model down so much",
+        "every word compared with every other word"
+      ],
+      "definition": "The reason long inputs get expensive: in standard attention every token is compared with every other, so doubling the length takes about four times the work, and ten times the length about a hundred times.",
+      "sentence": "Quadratic attention cost is why we split the contract into chapters before feeding it in.",
+      "method": "Show how the work grows when the input doubles, with actual counts, and suggest ways to shorten or split it.",
+      "prompt": "I'm a tailor, so explain quadratic attention cost with thread: every word ties one thread to each word, itself included. Count the threads for 4, 8 and 16 words in a table, then for 1,000 and 10,000, and put the pattern in one sentence. Name two ways engineers get around it and what each gives up. Check: 16 words must come to 256.",
+      "use": "chat",
+      "asks": [
+        "our 200 page pdf makes the gpu run out of memory",
+        "why do providers charge more above a certain size",
+        "8k runs fine 64k crawls",
+        "what do sparse and linear variants fix",
+        "the math behind the context limit"
+      ],
+      "caution": "Faster code such as FlashAttention cuts memory use, but it still makes all the comparisons."
+    },
+    {
+      "title": "Query, key and value",
+      "aka": [
+        "QKV"
+      ],
+      "plain": [
+        "how does a word decide which other words to look at",
+        "the three vectors made for every token",
+        "looking something up by matching a question to labels"
+      ],
+      "definition": "The three vectors that attention makes from each token. The query says what a token is looking for, keys say what each token offers, and values carry what is passed on when query and key match.",
+      "sentence": "Think of query, key and value as a question, a label on a drawer, and what's inside the drawer.",
+      "method": "Explain how each item asks, matches and passes on information, with small numbers worked out step by step and the weights checked.",
+      "prompt": "Walk me through query, key and value with tiny numbers. The query for \"it\" is (1, 0). Keys: \"dog\" (2, 0), \"sofa\" (0, 1). Values: \"dog\" (10, 0), \"sofa\" (0, 10). Compute the dot products, divide by the square root of 2, apply softmax and give the final mix to two decimals. Check that the weights add up to 1, then say in one beginner's sentence which word \"it\" listens to.",
+      "use": "chat",
+      "asks": [
+        "what are wq wk and wv in this diagram",
+        "explain the filing cabinet comparison",
+        "why divide by square root of d",
+        "softmax of dot products step by step",
+        "where does the information really flow in self attention"
+      ]
+    },
+    {
+      "title": "Attention map",
+      "aka": [
+        "attention heatmap",
+        "attention visualization",
+        "attention pattern"
+      ],
+      "plain": [
+        "a picture of which words look at which words",
+        "colored grid of what the model focused on",
+        "see where it was looking when it answered"
+      ],
+      "definition": "A grid, usually drawn in colors, that shows how strongly each token attends to every other token in one layer or head. It is a way to look inside a model while it reads.",
+      "sentence": "Pull up the attention map for layer five and see whether it looks at the date at all.",
+      "method": "Draw a labeled grid of the weights, with the words that look on one side and the words looked at on the other.",
+      "prompt": "Plot an attention map for a small open language model reading \"The tram conductor asked the woman for her ticket\". Use Hugging Face transformers and matplotlib. Show the 12 heads of one layer as small grids, put the tokens on both axes, and let me pick the layer from the command line. Below the plot, print the three strongest links in each head, leaving out links to the first token.",
+      "use": "code",
+      "asks": [
+        "bertviz for my thesis",
+        "plot the weights as colored squares",
+        "does a bright cell prove the reason",
+        "which source word made this translated word",
+        "compare layer 5 with layer 10 in a chart"
+      ],
+      "caution": "Bright squares show where the model looked, not a full explanation of its answer.",
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://neelnanda.io/mechanistic-interpretability/glossary"
+      ]
+    },
+    {
+      "title": "Multi-head attention",
+      "aka": [
+        "MHA",
+        "multi-headed attention"
+      ],
+      "plain": [
+        "several ways of reading the same sentence at the same time",
+        "many small spotlights instead of one",
+        "each part looks for a different kind of link"
+      ],
+      "definition": "Attention run several times in parallel, each run called a head, with the results joined at the end. Different heads can follow different links, such as grammar in one and names in another.",
+      "sentence": "With only one head it missed half the links, so we went to multi-head attention with eight.",
+      "method": "Read the same material several times, each time looking for one different kind of link, and then merge what each reading found.",
+      "prompt": "Walk me through the shapes in multi-head attention as a table: step, operation, tensor shape. Use a batch of 2, 10 tokens, model width 512 and 8 heads. Start at the input, go through queries, keys, values, scores, softmax and joining, and end at the output. Mark the two steps where beginners most often mix up the dimensions, and show the wrong shape they would get.",
+      "use": "chat",
+      "asks": [
+        "why 12 or 16 and not one",
+        "split 768 into 12 times 64",
+        "one follows grammar another follows names",
+        "pytorch nn module with num heads",
+        "can i remove some"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2404.14082v3",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Grouped-query attention",
+      "aka": [
+        "GQA"
+      ],
+      "plain": [
+        "let several heads share memory so the model runs lighter",
+        "save graphics memory when serving long chats",
+        "a middle way between full attention and one shared set"
+      ],
+      "definition": "A memory-saving form of attention in which groups of heads share one set of keys and values. It sits between multi-head attention, where each head has its own, and multi-query attention, where all share one.",
+      "sentence": "The new model fits longer chats on the same card because it uses grouped-query attention.",
+      "method": "Work out the memory needed when every part keeps its own stored data, when groups share it, and when all share one copy, then compare the risk to quality.",
+      "prompt": "Calculate how much memory the stored keys and values take for one user with 8,000 tokens. The model has 32 layers, 32 heads, head size 128 and 16-bit numbers. Do it three times: full multi-head attention, grouped-query attention with 8 groups, and one set shared by all heads. Show the formula once and the results in a table. Then say how many users fit in 20 GB each way.",
+      "use": "chat",
+      "asks": [
+        "llama 2 70b uses it why",
+        "config json says 8 for key value heads and 32 for the rest",
+        "less cache at almost equal quality",
+        "serve more users per gpu without retraining from zero"
+      ],
+      "source": "https://ibm.com/think/topics/grouped-query-attention"
+    },
+    {
+      "title": "Causal attention and masking",
+      "aka": [
+        "masked self-attention",
+        "causal self-attention",
+        "causal mask",
+        "look-ahead mask"
+      ],
+      "plain": [
+        "stop the model from peeking at the next words",
+        "each word may only look backward",
+        "hide the future and the empty filler spots"
+      ],
+      "definition": "Causal attention lets each token see only itself and earlier tokens, so the model cannot copy the future. A mask, a grid of allowed and blocked positions, enforces this; a padding mask hides empty filler tokens.",
+      "sentence": "Loss near zero after ten minutes means the causal mask is broken and it's reading the answers.",
+      "method": "Block every position from seeing later positions and filler tokens, and add a test proving that a change at the end cannot affect earlier outputs.",
+      "prompt": "Our small PyTorch language model reaches almost zero training loss within minutes but writes garbage. I suspect the causal mask. Review attention.py: check the direction of the triangle, whether blocked scores are set to minus infinity before softmax, and whether the padding mask is combined correctly. Fix what is wrong. Add a test that changes only the last token and proves that all earlier outputs stay the same.",
+      "use": "code",
+      "asks": [
+        "upper triangle filled with minus infinity",
+        "training leaks the answer from the right side",
+        "pad tokens should not count",
+        "why bert has none",
+        "triangular matrix in my nanogpt code"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://huggingface.co/docs/transformers/glossary.md"
+      ]
+    },
+    {
+      "title": "Sliding window attention",
+      "aka": [
+        "windowed attention",
+        "local attention"
+      ],
+      "plain": [
+        "each word only looks at the last few thousand words",
+        "forget the far past to save memory",
+        "read long text through a moving frame"
+      ],
+      "definition": "Attention in which each token looks only at a fixed number of recent tokens, not at the whole text. The cost per token stays flat as texts grow, and stacked layers can still pass some older information along.",
+      "sentence": "It uses sliding window attention, so don't expect it to remember a name from chapter one word for word.",
+      "method": "Work through the text in overlapping stretches of fixed length, and carry a short running summary forward so that early facts are not lost.",
+      "prompt": "A model uses sliding window attention with a window of 4,000 tokens, and a play script runs to 30,000. Explain to Imani, who directs a community theater, whether the model can still connect a clue in act one with the ending, and how information can travel through stacked layers. Then give her a practical way to find plot holes with this model.",
+      "use": "chat",
+      "asks": [
+        "mistral 4096 setting",
+        "does it still know the beginning of my book",
+        "constant cost for endless streams",
+        "reading through a slot in a piece of cardboard",
+        "combine with a few global tokens"
+      ],
+      "listed": [
+        "https://www.lightly.ai/glossary/optimization-algorithms",
+        "https://inferencex.semianalysis.com/glossary"
+      ]
+    },
+    {
+      "title": "Sparse attention",
+      "aka": [
+        "sparse transformer attention"
+      ],
+      "plain": [
+        "compare only some pairs of words instead of all of them",
+        "make very long documents cheaper to read",
+        "skip the links that probably do not matter"
+      ],
+      "definition": "Attention that compares only chosen pairs of tokens instead of every token with every other. It makes long texts cheaper, because the cost of full attention grows with the square of the length.",
+      "sentence": "On this small card, full attention at a hundred thousand tokens is hopeless, so it's sparse attention or shorter input.",
+      "method": "Compare only the pairs most likely to matter, such as near neighbors and a few key points, and state which links you skipped.",
+      "prompt": "Show me with numbers why sparse attention exists. Make a table of how many token pairs are compared at 1,000, 10,000 and 100,000 tokens for three designs: full attention, a local window of 256 tokens, and the same window plus 16 global tokens that see everything. Then give one example of a question about a long border crossing report that each cheaper design might get wrong.",
+      "use": "chat",
+      "asks": [
+        "n squared kills my memory on long files",
+        "100 page contract with fewer comparisons",
+        "what do longformer and bigbird do differently",
+        "why did deepseek get cheaper for long input",
+        "keep the top k links rather than everything"
+      ],
+      "listed": [
+        "https://inferencex.semianalysis.com/glossary"
+      ]
+    },
+    {
+      "title": "Positional encoding",
+      "aka": [
+        "position encoding",
+        "positional embedding"
+      ],
+      "plain": [
+        "tell the model which word came first",
+        "add order to a pile of words",
+        "so dog bites man differs from man bites dog"
+      ],
+      "definition": "Information about position that is added to the tokens so a transformer knows their order. Without it, attention treats a sentence like a bag of words, and \"dog bites man\" equals \"man bites dog\".",
+      "sentence": "Turn off the positional encoding for a minute and watch it treat the sentence like a bag of loose words.",
+      "method": "Give every item an explicit marker for its place in the sequence, so that order is part of the input and never has to be guessed.",
+      "prompt": "Build a tiny demo in PyTorch that proves why positional encoding matters. Pass \"the tram hit the bicycle\" and \"the bicycle hit the tram\" through one attention layer with random weights and average the outputs, first with no position information, then with sine and cosine encoding added. Print how far apart the two sentences are each time, and explain the result in three comments.",
+      "use": "code",
+      "asks": [
+        "without it the sentence is just a bag",
+        "sine and cosine waves in the paper",
+        "shuffle the words and get the same output why",
+        "learned or fixed",
+        "add a seat number to each word"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Rotary position embedding",
+      "aka": [
+        "RoPE",
+        "rotary embedding",
+        "rotary positional embedding"
+      ],
+      "plain": [
+        "turn the numbers a little more for each later word",
+        "a way to know how far apart two words are",
+        "the word order trick used in many new models"
+      ],
+      "definition": "A way to give a model word order by rotating its query and key vectors by an angle that depends on position. The match between two tokens then depends on how far apart they are.",
+      "sentence": "They stretched the context by rescaling the RoPE angles, and quality drops past about sixty thousand tokens.",
+      "method": "Encode position by rotating queries and keys, never the values, so that each score depends on the distance between two tokens.",
+      "prompt": "Implement rotary position embedding in PyTorch as two functions: build_angles(head_dim, max_len, base=10000) and apply_rope(x, angles). Use it on queries and keys only. Write a test showing that the score between two tokens stays the same when both move 50 places later, and another showing that vector lengths do not change. No complex numbers; keep the pairs of dimensions visible in the code.",
+      "use": "code",
+      "asks": [
+        "stretch llama from 8k to 128k",
+        "what does theta 10000 in the config mean",
+        "clock hands turning for each word",
+        "relative distance rather than absolute seat",
+        "complex numbers in the llama code why"
+      ],
+      "listed": [
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/",
+        "https://neelnanda.io/mechanistic-interpretability/glossary"
+      ]
+    },
+    {
+      "title": "KV cache",
+      "aka": [
+        "key-value cache",
+        "key-value caching"
+      ],
+      "plain": [
+        "remember the work already done for earlier words",
+        "make each new word faster to write",
+        "why long chats eat up graphics memory"
+      ],
+      "definition": "Stored keys and values from earlier tokens, kept so that the model does not recompute them for every new token. It makes writing much faster, but it fills memory as the conversation grows.",
+      "sentence": "We're not out of compute, we're out of memory, because the KV cache grows with every open chat.",
+      "method": "Store the results already computed for earlier tokens and compute only the new one at each step, with a clear limit on memory.",
+      "prompt": "Speed up generate.py: for every new token it runs the whole text through the model again. Add a KV cache so that after the first pass only the newest token goes in. Clear the cache between requests and stop cleanly at the maximum length. With sampling off, prove that five fixed prompts give the same output with and without the cache, and print tokens per second before and after.",
+      "use": "code",
+      "asks": [
+        "use cache true in generate",
+        "memory grows with every message",
+        "how many gb for 32k tokens of history",
+        "first pass is slow and then each word quick",
+        "quantize or evict it"
+      ],
+      "listed": [
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/",
+        "https://inferencex.semianalysis.com/glossary"
+      ]
+    },
+    {
+      "title": "Feed-forward network",
+      "aka": [
+        "FFN",
+        "MLP block",
+        "Position-wise feed-forward network"
+      ],
+      "plain": [
+        "the part of the model that works on each word by itself",
+        "where does a transformer keep most of its weights",
+        "the widening and shrinking step after attention"
+      ],
+      "definition": "The part of each transformer block that comes after attention. It processes every token separately, usually widening its vector, applying a nonlinear function and shrinking it back, and it often holds most of the block's weights.",
+      "sentence": "When we slimmed the model down, most of the savings came from the feed-forward network.",
+      "method": "Apply the same small network to every token separately, keep input and output sizes equal, and test that tokens don't affect each other there.",
+      "prompt": "Write the feed-forward network of a transformer block in PyTorch: d_model 512, d_ff 2048, two linear layers with bias, GELU between them, dropout 0.1. Prove that it treats each token alone: in eval mode, run a batch of shape (2, 7, 512), shuffle the seven positions, and confirm that the outputs shuffle the same way. Print the parameter count and check it in a comment: 512 x 2048 + 2048 + 2048 x 512 + 512 = 2,099,712.",
+      "use": "code",
+      "asks": [
+        "what does the mlp bit do in gpt diagrams",
+        "hidden size 768 goes to 3072 and back why",
+        "count parameters in one layer",
+        "is knowledge about facts stored there",
+        "swiglu versus relu inside the sandwich"
+      ]
+    },
+    {
+      "title": "Hidden state",
+      "aka": [
+        "hidden representation",
+        "hidden activation"
+      ],
+      "plain": [
+        "the numbers inside the network for one word",
+        "what the model has worked out so far",
+        "its private notes between layers"
+      ],
+      "definition": "The list of numbers a network holds for one token or time step at a given layer. It carries what the model has worked out so far, and the next layer builds on it.",
+      "sentence": "Take the hidden state from a middle layer, because the last one is tuned for guessing the next word.",
+      "method": "Save the internal vector for each input at a chosen layer, together with its label, so that the vectors can be compared or grouped later.",
+      "prompt": "For 500 customer notes about a dish rack in notes.csv, take the hidden state of a small open language model at three depths: early, middle and last layer. Average over the tokens of each note, group the notes into six clusters per depth, and print five notes from every cluster. I want to see at which depth the groups follow meaning, such as rust, size or late delivery, and not just wording.",
+      "use": "code",
+      "asks": [
+        "output hidden states true",
+        "shape 1 by 12 by 768",
+        "take the last layer vector for my classifier",
+        "what does an rnn pass to the following step",
+        "peek at layer 20 with a probe"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Tokenization",
+      "aka": [
+        "tokenizer",
+        "tokenizing"
+      ],
+      "plain": [
+        "how text gets cut into pieces before the ai reads it",
+        "why some languages cost more to process",
+        "count the word pieces in my message"
+      ],
+      "definition": "Cutting text into tokens, the words, word pieces or characters a model actually reads. The program that does this is a tokenizer. It affects cost, length limits, spelling tasks and how well different languages work.",
+      "sentence": "The same leaflet costs twice as much in Khmer, and the only reason is tokenization.",
+      "method": "Count the tokens with the model's own tokenizer before sending long text, and report the count, the limit and the expected cost.",
+      "prompt": "Our hotel sends the same welcome note in English, Spanish, Polish and Japanese. Write a Python script that runs tokenization on each version with the tokenizer of the model we use, then prints words, characters, tokens and tokens per word. Add the cost of 10,000 messages at $1 per million tokens. Mark any word that splits into five or more pieces, because Salma wants to shorten those.",
+      "use": "code",
+      "asks": [
+        "strawberry has three rs but it does not see letters",
+        "why does thai cost triple",
+        "code indentation eats my limit",
+        "split unbelievable into un believ able",
+        "my count differs from the bill"
+      ],
+      "caution": "Each model family cuts text its own way, so count with the right tokenizer, not a rule of thumb.",
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Subword tokenization",
+      "aka": [
+        "subword segmentation"
+      ],
+      "plain": [
+        "how does it read a word it has never seen",
+        "long words are cut into known chunks",
+        "why is my name three tokens"
+      ],
+      "definition": "Cutting text into pieces that can be smaller than words, so that a rare word like \"upholsterer\" becomes several known parts. WordPiece, the Unigram tokenizer and byte pair encoding are methods; SentencePiece is a tool for training them.",
+      "sentence": "Thanks to subword tokenization, it could spell a street name it had never seen.",
+      "method": "Split text into known pieces smaller than words, show how rare words are cut, and check that it can be put back together.",
+      "prompt": "Compare three kinds of subword tokenization on repairs.txt, 5,000 lines of notes from upholsterers and drywall installers. With Hugging Face tokenizers, train BPE, WordPiece and Unigram, 4,000 tokens each. Show how each splits \"reupholstered\", \"spackling\" and \"armrest-cover\", and give the average tokens per word. Check that decoding returns the original for 100 random lines, and list any that differ.",
+      "use": "code",
+      "asks": [
+        "upholstery counts as four and chair as one",
+        "turkish emails cost more than english ones",
+        "what size should the token list be for our own language",
+        "hashtags and typos how does bert cope",
+        "prefix un and ending able kept separate"
+      ],
+      "source": "https://huggingface.co/docs/transformers/tokenizer_summary"
+    },
+    {
+      "title": "Byte pair encoding",
+      "aka": [
+        "BPE"
+      ],
+      "plain": [
+        "build word pieces by joining letters that often stand together",
+        "how the list of tokens is made",
+        "glue the most common pairs again and again"
+      ],
+      "definition": "A way to build a token vocabulary: start from single bytes or characters and keep merging the pair that appears together most often. Common words end up as one token, and rare ones split into pieces.",
+      "sentence": "Byte pair encoding saw \"honey\" all day and \"propolis\" twice, so one is a single token and the other is four.",
+      "method": "Start from the smallest units, merge the most frequent neighboring pair, repeat until the target size, and show the list of merges.",
+      "prompt": "Do byte pair encoding by hand on a beekeeper's tiny text: \"hive hive hive hives beehive bees bee\". Start with single letters and treat each word on its own. For five rounds, count the pairs, merge the most frequent one, and show the updated words in a table. Break ties alphabetically. Then show how the finished merge list would split the new word \"beehives\".",
+      "use": "chat",
+      "asks": [
+        "merge t and h into th then the",
+        "how does gpt 2 handle emojis it never saw",
+        "train my own on python code",
+        "karpathy video that builds one from scratch"
+      ],
+      "listed": [
+        "https://neelnanda.io/mechanistic-interpretability/glossary",
+        "https://uppmax.github.io/LLM-workshop/glossary"
+      ]
+    },
+    {
+      "title": "Vocabulary",
+      "aka": [
+        "vocab",
+        "token vocabulary"
+      ],
+      "plain": [
+        "the full list of word pieces a model knows",
+        "every token it can read or write",
+        "the model's dictionary of building blocks"
+      ],
+      "definition": "The fixed list of all tokens a model can read and write, each with its own number. A larger list covers more languages in fewer tokens, but makes the model's first and last layers bigger.",
+      "sentence": "Our part codes aren't in the vocabulary, so every one of them breaks into nine little pieces.",
+      "method": "Check how my special terms are split into pieces, list the worst cases, and suggest whether to rename, explain or add them.",
+      "prompt": "Glaziers in our app type codes such as GLZ-4417-TMP. Write a script that loads our tokenizer, splits the 200 codes in codes.txt, and reports how many pieces each one becomes. Then show what it would take to add the codes to the vocabulary: new entries, resized embeddings and the training those new rows need. End with your advice: add them, or keep a simple lookup table outside the model?",
+      "use": "code",
+      "asks": [
+        "gpt 2 lists 50257 of them why",
+        "add new medical words to llama",
+        "bigger list or longer sequences what is better",
+        "which number stands for the word the",
+        "what happens with a word it has never seen"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/"
+      ]
+    },
+    {
+      "title": "Special token",
+      "aka": [
+        "control token",
+        "reserved token"
+      ],
+      "plain": [
+        "hidden markers that say start or stop",
+        "signs in the text that are not words",
+        "the code that tells the model a turn is over"
+      ],
+      "definition": "A reserved token that marks structure and not ordinary words, such as the start of a text (BOS), the end of a turn, or padding that fills up short inputs. Users should never be able to type one in.",
+      "sentence": "It never stops talking because the end-of-turn special token was missing from the training files.",
+      "method": "Keep structural markers separate from user text, and treat anything in a message that looks like a marker as plain characters.",
+      "prompt": "Audit our chat backend for one weakness: can a user's message smuggle in a special token, for example text that looks like an end-of-turn marker followed by a fake system message? Trace how build_prompt() joins the messages and how the tokenizer is called. Make sure user text is always encoded as plain characters. Add tests with three such messages, and list any place where raw strings are still glued together.",
+      "use": "code",
+      "asks": [
+        "im start and im end what are they",
+        "my local model never stops talking",
+        "pad and eos need an id error",
+        "user typed the end marker into the chat",
+        "what are cls and sep in bert"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://machinelearning.wtf/"
+      ]
+    },
+    {
+      "title": "Chat template",
+      "aka": [
+        "prompt template for chat models",
+        "conversation template"
+      ],
+      "plain": [
+        "the exact layout that turns a chat into one long text",
+        "which tags go around each message",
+        "why my local model answers with strange symbols"
+      ],
+      "definition": "The exact pattern, stored with a model, that turns a list of system, user and assistant messages into the single string of tokens it was trained on. The wrong pattern quietly makes answers worse.",
+      "sentence": "Nothing's wrong with the weights; you ran them with the chat template of a different model.",
+      "method": "Format the messages with the model's own stored template, never with hand-typed tags, and print the final string once to check it.",
+      "prompt": "Since we moved the tutoring service to a new open model, replies start with stray tags and never end. I think we still build the prompt by hand in format_chat(). Replace it with the chat template that ships with the tokenizer, add the marker that starts the assistant's turn, and stop on the model's own end token. Print the string before and after for one short conversation so I can compare them.",
+      "use": "code",
+      "asks": [
+        "where do the inst brackets go for mistral",
+        "fine tuned on the wrong wrapper and it babbles",
+        "jinja file inside the model folder what for",
+        "reply begins with user colon and talks to itself"
+      ],
+      "listed": [
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/",
+        "https://huggingface.co/docs/trl/index"
+      ]
+    },
+    {
+      "title": "Glitch token",
+      "aka": [],
+      "plain": [
+        "a weird word that makes the chatbot go crazy",
+        "it can't repeat this one string back to me",
+        "strange names that break the ai"
+      ],
+      "definition": "A token that is in a model's vocabulary but hardly appeared in its training text. Meeting it can make the model evade, insult you or talk nonsense. \"SolidGoldMagikarp\", a Reddit username, is the famous example.",
+      "sentence": "One product code turned out to be a glitch token, and the bot answered with half a poem.",
+      "method": "Test whether unusual strings can be repeated back exactly, and list those that cause refusals, nonsense or wrong output.",
+      "prompt": "Check our fine-tuned model for every possible glitch token before release. For each of the 32,000 tokens in its vocabulary, ask it to repeat the decoded string exactly, at temperature 0 with at most 20 new tokens, in batches. Skip special tokens and strings that don't survive decoding and encoding. Save failures to suspects.csv with token ID, string, reply and the norm of the embedding vector. First time a sample of 500 and tell me how long the full run will take.",
+      "use": "code",
+      "asks": [
+        "asked it about a username and it answered with something unrelated",
+        "some pasted forum nickname made it swear at me",
+        "test our tokenizer for junk entries before release",
+        "why does it say it cannot see what i typed",
+        "rare leftovers from scraped websites"
+      ],
+      "caution": "The famous examples were fixed in later models, so test your own codes and names instead."
+    },
+    {
+      "title": "Encoder-decoder model",
+      "aka": [
+        "encoder-decoder architecture",
+        "sequence-to-sequence model",
+        "seq2seq"
+      ],
+      "plain": [
+        "one half reads and the other half writes",
+        "read the whole sentence first then translate it",
+        "turn one sequence into another"
+      ],
+      "definition": "A model with two parts: an encoder that reads the whole input and turns it into numbers, and a decoder that writes the output from them. It suits translation, summaries and speech to text.",
+      "sentence": "For these short notices a small encoder-decoder model beats the big chat model, and it runs on the tablet.",
+      "method": "Read and represent the complete input first, then produce the output step by step, checking each step against the input.",
+      "prompt": "Officers at a small border crossing need short announcements translated from English into four languages, on a tablet with no internet. Compare an encoder-decoder model with a small decoder-only chat model for this job. Cover size, speed, invented content, and what happens with a language that has little training data. Recommend one, say how sure you are, and describe a two-day test with 50 real announcements.",
+      "use": "chat",
+      "asks": [
+        "summarise with a model that reads then writes",
+        "whisper has two parts why",
+        "input and output of different length",
+        "how did google translate work in 2016",
+        "t5 or bart for my headline maker"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "BERT",
+      "aka": [
+        "bidirectional encoder representations from transformers"
+      ],
+      "plain": [
+        "a small language model for sorting text rather than writing it",
+        "reads words on both sides at once",
+        "label emails cheaply without a chatbot"
+      ],
+      "definition": "A family of encoder-only language models that read the words on both sides of each position at once. They do not write text; they are used to classify it, tag it or measure how similar two texts are.",
+      "sentence": "You don't need a chatbot to route these letters; a small BERT will do it on a cheap machine.",
+      "method": "Use a small reading model that sorts or tags the text, returns a label with a score, and never writes new sentences.",
+      "prompt": "Fine-tune BERT to sort incoming emails for a funeral director's office into four labels: new request, change of time, flowers, invoice. We have 1,200 labeled emails in emails.csv, with only 90 about flowers. Use Hugging Face transformers, split the data by family so that one family never appears on both sides, and handle the small class. Report precision and recall per label and show the ten worst mistakes.",
+      "use": "code",
+      "asks": [
+        "distilbert for spam on a cpu",
+        "google 2018 model that guesses covered words",
+        "cannot chat with it why",
+        "cheap tagger for 5 million tickets",
+        "roberta or something newer for reviews"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Generative pretrained transformer",
+      "aka": [
+        "GPT"
+      ],
+      "plain": [
+        "what the three letters in the chatbot name stand for",
+        "a model that learned by predicting text and now writes it",
+        "first read a lot then write"
+      ],
+      "definition": "A transformer that is first trained on huge amounts of text to predict the next token and can then write new text itself. It is a decoder-only model, meaning it has no separate reading part.",
+      "sentence": "GPT stands for generative pretrained transformer, and the word people always forget is \"pretrained\".",
+      "method": "Say which parts of my task a text-predicting model does well, and list the facts I must supply or check because it does not look them up.",
+      "prompt": "My colleagues, all midwives, keep asking what GPT means. Write a plain explanation of \"generative pretrained transformer\" in about 120 words: one sentence for each of the three words, then one everyday use, such as rewriting a leaflet in simpler English. Close with its main limit: it predicts likely text and does not look facts up, so health information must come from our own approved sources.",
+      "use": "chat",
+      "asks": [
+        "is it the same as chatgpt or not",
+        "openai papers one two and three",
+        "who coined the abbreviation",
+        "build a nano version from scratch in python",
+        "why is there a p in it"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2404.14082v3",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    }
+  ]
+}

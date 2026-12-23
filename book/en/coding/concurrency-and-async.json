@@ -1,0 +1,1231 @@
+{
+  "topic": "Concurrency and async",
+  "art": "timeline",
+  "entries": [
+    {
+      "title": "Concurrency",
+      "aka": [
+        "concurrent programming"
+      ],
+      "plain": [
+        "work on several things in the same period by switching between them",
+        "don't sit and wait for one site before asking the next",
+        "one clerk serving three people a bit at a time"
+      ],
+      "definition": "Having several tasks in progress in the same period, by switching between them or running them side by side. It helps most when tasks spend their time waiting, and one core is enough. Parallelism means truly running at the same instant.",
+      "sentence": "The script is only waiting for replies, so a little concurrency will cut six minutes to under one.",
+      "method": "Start other tasks while one is waiting instead of doing everything in a line. Limit how many run at once, and keep one failure from stopping the rest.",
+      "prompt": "My Python script checks 200 supplier websites for tile adhesive prices, one after another, and takes six minutes. Nearly all of that is waiting. Add concurrency with asyncio and httpx: at most 10 requests in progress, a 15 second timeout, two tries per site. One dead site must not stop the others. Print the results in the original order and compare the total time with the old version. Skip any page that a site's robots.txt disallows.",
+      "use": "code",
+      "asks": [
+        "download 200 web pages quicker in python",
+        "async await what is it good for",
+        "cook pasta and chop salad meanwhile",
+        "server chats with a thousand clients on one core"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science"
+      ]
+    },
+    {
+      "title": "Parallelism",
+      "aka": [
+        "parallel programming",
+        "parallel computing"
+      ],
+      "plain": [
+        "use all eight cores at the same moment",
+        "split the heavy calculation between several processors",
+        "one part of the chip does everything while the others do nothing"
+      ],
+      "definition": "Doing several pieces of work at the very same moment, on several processor cores or machines. It shortens heavy calculations that can be split into independent parts, but the part that cannot be split still limits the speed.",
+      "sentence": "We get real parallelism here, since each strip of the map can go to its own core.",
+      "method": "Split the heavy work into independent parts, run them on all available cores, and check that the combined result matches the one-core version.",
+      "prompt": "Bram's survey script works out the slope of 4 million squares of land in pure Python, and one core sweats while seven sit idle. Cut the grid into strips and use parallelism with ProcessPoolExecutor. Why processes and not threads here? Show how neighboring strips share their edge rows, and make sure the result matches the one-core version exactly. Print timings for 1, 2, 4 and 8 processes, and explain why eight isn't eight times faster.",
+      "use": "code",
+      "asks": [
+        "my 16 core machine shows 6 percent usage",
+        "render video frames on all cpus",
+        "ten painters on ten walls",
+        "python script crunches files one after another on a big workstation"
+      ],
+      "listed": [
+        "https://computer.org/education/bodies-of-knowledge/software-engineering/topics"
+      ]
+    },
+    {
+      "title": "Process",
+      "aka": [
+        "operating system process",
+        "OS process"
+      ],
+      "plain": [
+        "a running program with its own private memory",
+        "start a separate program so a crash there can't hurt mine",
+        "the thing I see in the task manager list"
+      ],
+      "definition": "A running program with its own private memory, kept apart from others by the operating system. If one crashes, the rest carry on. One that is started by another program is called a child process or subprocess.",
+      "sentence": "Run the video conversion in its own process, so if it blows up, the booking server doesn't notice.",
+      "method": "Run risky or heavy work as a separate program with its own memory, set a time limit, collect its errors, and clean it up when the main program stops.",
+      "prompt": "Our Node server freezes whenever someone uploads a video of a driving lesson, because it calls ffmpeg with execSync. Run ffmpeg as a separate process with spawn. Pass the file name in an argument list, never inside a command string. Stop it after five minutes and keep its error output. When the server shuts down, no child process may stay behind.",
+      "use": "code",
+      "asks": [
+        "chrome has thirty entries in activity monitor",
+        "what am I killing when I type kill and a number",
+        "one browser tab crashes but the others survive",
+        "does my program see the variables of the other program"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Thread",
+      "aka": [
+        "thread of execution",
+        "OS thread"
+      ],
+      "plain": [
+        "let one part of the program work while the window stays alive",
+        "two workers inside one program sharing the same memory",
+        "read the scale in the background without freezing the screen"
+      ],
+      "definition": "One line of execution inside a process. A process can have many, all sharing its memory, which makes teamwork easy and mistakes easy too. Using several at once is called multithreading.",
+      "sentence": "Give the scale its own thread, and the window won't freeze every time the cable is slow.",
+      "method": "Move slow work to the background so the program stays responsive, protect any data that both sides use, and stop the background work cleanly on exit.",
+      "prompt": "My C++ program reads a parcel scale over a serial cable and shows the weight in a window. When the scale is slow, the window hangs. Put the reading in its own thread and hand each new weight to the window safely. Show how that thread is told to stop and how we wait for it, since closing the window crashes today. C++20, std::jthread, Qt 6. Mark the data that both threads touch.",
+      "use": "code",
+      "asks": [
+        "window says not responding while it copies files",
+        "two loops at once in java homework",
+        "printed lines come out mixed up",
+        "play music while the game loads its level"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Thread pool",
+      "aka": [
+        "worker pool",
+        "executor"
+      ],
+      "plain": [
+        "a fixed team of helpers who take the next job when free",
+        "stop starting a new worker for every single order",
+        "limit how many background jobs run at once"
+      ],
+      "definition": "A fixed group of threads that stay alive and take jobs from a queue one after another. It saves the cost of starting a new thread for every job and keeps a busy moment from overloading the machine.",
+      "sentence": "Friday took us down with 4,000 threads, so from now on orders go through a thread pool of fifty.",
+      "method": "Reuse a fixed number of workers that take jobs from a waiting line. Set a limit on that line, and decide what happens when it is full.",
+      "prompt": "Every order for frozen dumplings starts a new thread in our Java 17 service. On Friday we reached 4,000 of them and fell over. Switch to a thread pool with a fixed size, a queue with a limit, and a clear rule for when the queue is full. Our jobs mostly wait for a slow payment service, so reason out loud about the right size. Give the threads readable names, and shut down without losing orders.",
+      "use": "code",
+      "asks": [
+        "machine dies when 5000 requests each spawn something",
+        "six cooks for sixty orders and nobody new gets hired",
+        "how many should I configure in my java service",
+        "reuse instead of create and destroy every time"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "Green thread",
+      "aka": [
+        "virtual thread",
+        "user-level thread",
+        "lightweight thread"
+      ],
+      "plain": [
+        "a super cheap worker managed by the language and not by the system",
+        "run a hundred thousand waiting tasks without eating all the memory",
+        "thousands of simple workers on a few real ones"
+      ],
+      "definition": "A thread scheduled by the language runtime instead of the operating system. Thousands can share a few system threads, because one that waits is set aside. Java calls them virtual threads; Go's goroutines are similar.",
+      "sentence": "With virtual threads we deleted the whole pool setup and just start one per request.",
+      "method": "Use cheap runtime-managed threads for tasks that mostly wait, limit access to scarce resources separately, and keep heavy calculation out of them.",
+      "prompt": "Our Java 21 service polls 4,000 parking meters. Each call blocks for about two seconds, and the pool of 200 threads can't keep up. Switch to virtual threads with newVirtualThreadPerTaskExecutor(). The database still accepts only 20 connections, so guard it with a semaphore. Find any synchronized block that waits inside, since that can pin the carrier thread on this version. Measure before and after.",
+      "use": "code",
+      "asks": [
+        "spring server dies when too many clients connect",
+        "how can go start a million little jobs",
+        "each visitor needs its own worker but ram runs out",
+        "can i keep simple blocking code and still serve crowds"
+      ],
+      "caution": "They help when tasks wait. For heavy calculation, the number of processor cores is still the limit."
+    },
+    {
+      "title": "Context switch",
+      "aka": [
+        "context switching"
+      ],
+      "plain": [
+        "the processor stops one job and picks up another",
+        "time lost each time the computer changes what it is working on",
+        "too many workers fighting for a few cores"
+      ],
+      "definition": "The moment a processor core saves the state of one thread and loads another's. Each one is quick, but it costs time and leaves caches cold, so too many of them eat into real work.",
+      "sentence": "Half of that CPU graph is context switches, which is why adding threads made things worse.",
+      "method": "Measure how often the processor changes between threads, separate waiting from being pushed aside, and suggest fewer threads or larger batches of work.",
+      "prompt": "Our C++ order server starts 2,000 threads on an 8-core Linux machine. vmstat shows about 180,000 context switches a second, and 40 percent of CPU time goes to the kernel. Which commands show the switches per thread and whether they're voluntary, and how do I read them? Then propose a design with far fewer threads and a small load test that proves whether it helped.",
+      "use": "code",
+      "asks": [
+        "vmstat column cs shows a giant number",
+        "adding more threads made my server slower",
+        "cpu is busy but hardly any work gets done",
+        "why is one process per connection expensive"
+      ],
+      "caution": "Office talk uses the same word for people jumping between tasks. Say which one you mean."
+    },
+    {
+      "title": "Scheduler",
+      "aka": [
+        "task scheduler",
+        "process scheduler"
+      ],
+      "plain": [
+        "who decides which program gets the processor next",
+        "share one processor fairly between many jobs",
+        "start the report every night at two"
+      ],
+      "definition": "The part of a system that decides which task runs next and for how long. An operating system does this many times a second. Tools that start jobs at set times, such as cron, go by the same name.",
+      "sentence": "The scheduler gives each program a tiny turn, so it only looks as if they all run together.",
+      "method": "Decide explicitly which job runs next, by which rule, and how long it may run, and make sure no job waits forever.",
+      "prompt": "Write a toy scheduler in Python so I can see how one processor gets shared. Four jobs need 5, 2, 8 and 1 units of time. Run them three ways: first come first served, shortest first, and round robin with turns of 2. Print each timeline as letters, like AABBCC. Which one feels fairest to someone who has just clicked a button?",
+      "use": "code",
+      "asks": [
+        "how does linux pick between two busy programs",
+        "airflow or cron who starts my script",
+        "why does music stutter when the cpu is busy",
+        "two games and a download want the same chip"
+      ],
+      "listed": [
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "Round-robin scheduling",
+      "aka": [
+        "round robin"
+      ],
+      "plain": [
+        "everyone gets a turn, one after the other, then start again",
+        "hand out jobs in a circle",
+        "share the work equally by taking turns"
+      ],
+      "definition": "Giving each task, server or worker one turn in a fixed order and then starting over. It is simple and fair when jobs are about equal, but it ignores how busy or fast each one is.",
+      "sentence": "Round robin was fine until we bought a printer that's four times faster than the others.",
+      "method": "Hand out work in a fixed rotation, skip anyone who is unavailable without losing the order, and make it safe for several callers at once.",
+      "prompt": "A print shop has three printers. Write a Python class PrinterPool whose next() returns them with round-robin scheduling, safe for several threads. Printers can be switched off and on while it runs, and offline ones are skipped. With A, B and C and B offline, four calls give A, C, A, C. If all are offline, raise NoPrinterAvailable.",
+      "use": "code",
+      "asks": [
+        "split incoming calls evenly between five agents",
+        "which server should get the next visitor",
+        "assign new leads to the sales team fairly",
+        "first a then b then c then a again"
+      ]
+    },
+    {
+      "title": "Embarrassingly parallel",
+      "aka": [
+        "perfectly parallel",
+        "pleasingly parallel"
+      ],
+      "plain": [
+        "work that splits into pieces that never need to talk to each other",
+        "a thousand photos that can each be handled alone",
+        "easy to speed up by adding more computers"
+      ],
+      "definition": "Describes a job that divides into fully independent parts, with no order to keep and no data to share while running. Such work speeds up almost in line with the number of workers, until something like the disk becomes the limit.",
+      "sentence": "Scoring each exam is embarrassingly parallel, so just throw sixteen workers at it.",
+      "method": "Check that the pieces of work are truly independent, run them at the same time on all cores, and let one failed piece not stop the others.",
+      "prompt": "Our shell script runs ImageMagick on 6,000 photos of upholstered chairs, one by one, three sizes each, and takes 50 minutes. That job is embarrassingly parallel. Rewrite it with xargs -P so every core is busy, log failed files to errors.txt and carry on. A second run does only the photos still missing. How can I tell whether the disk or the processor sets the limit now?",
+      "use": "code",
+      "asks": [
+        "shrink all our catalog pictures before lunch",
+        "will eight cores finish this batch eight times sooner",
+        "render each movie frame on a separate machine",
+        "can i run these simulations side by side"
+      ]
+    },
+    {
+      "title": "Vectorization",
+      "aka": [
+        "SIMD",
+        "single instruction, multiple data"
+      ],
+      "plain": [
+        "do the same sum on a whole list in one go",
+        "replace my slow loop with one operation on the entire column",
+        "the chip adds eight numbers with a single command"
+      ],
+      "definition": "Working on many values with one operation instead of looping over them one by one. In processors this is SIMD, one instruction for several numbers. In NumPy or pandas it means writing whole-array operations that run in fast compiled code.",
+      "sentence": "Vectorization took that loop from nine seconds to a tenth of a second, and the code got shorter.",
+      "method": "Replace loops over single values with operations on whole arrays. Check that the results match, and watch how much extra memory the new version uses.",
+      "prompt": "total = 0\nfor x in readings:\n    if x > 0:\n        total += x * 0.25\n\nreadings is a NumPy array of 5 million elevator vibration samples, and this loop takes several seconds. Speed it up with vectorization. Explain what the processor now does with several values at once, avoid big temporary arrays where you can, and time both versions. The totals must agree to six decimals.",
+      "use": "code",
+      "asks": [
+        "numpy is a hundred times quicker than my for statement why",
+        "pandas apply crawls on a million rows",
+        "brighten all pixels of a photo in one step",
+        "multiply price by quantity for whole columns"
+      ],
+      "caution": "In AI work the same word often means turning text into lists of numbers. Say which one you need.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "GPU computing",
+      "aka": [
+        "general-purpose GPU computing",
+        "GPGPU"
+      ],
+      "plain": [
+        "use the graphics card for calculations instead of games",
+        "run the same small sum on millions of numbers together",
+        "make a giant grid calculation finish in seconds"
+      ],
+      "definition": "Using a graphics processor for general calculations. Its thousands of simple cores do the same step on many numbers together, which suits matrices, images and simulations, but copying data to and from the card costs time.",
+      "sentence": "I doubt GPU computing will help, because this job spends most of its time waiting for the database.",
+      "method": "Move large, uniform calculations to the graphics card, keep the data there between steps, and include the copying time when you measure the gain.",
+      "prompt": "This NumPy script smooths a 4,000 by 4,000 temperature grid 2,000 times, averaging each cell with its four neighbors. It takes six minutes. Port it to GPU computing with CuPy for a card with 8 GB. Work out how much memory the float32 grids need, and copy to the card once and back once. Time the copying and the calculation separately. Results should agree with the old version to within 0.001 degrees.",
+      "use": "code",
+      "asks": [
+        "can my gaming pc speed up this science script",
+        "what is cuda good for",
+        "weather model on a big map is crawling",
+        "when is moving work off the processor not worth it"
+      ]
+    },
+    {
+      "title": "Amdahl's law",
+      "aka": [],
+      "plain": [
+        "the part that can't be split up sets the limit",
+        "ten times more workers don't make it ten times faster",
+        "how much speed can more cores really bring"
+      ],
+      "definition": "Gene Amdahl's rule for how much faster a task can get with more processors. The part that must run one step at a time sets the ceiling: with 10 percent of it serial, no machine gets beyond ten times faster.",
+      "sentence": "Amdahl's law says our ceiling is six times faster, so please don't order the big machine yet.",
+      "method": "Measure which share of the task can't run in parallel, calculate the best possible speedup for several core counts, and attack that serial share first.",
+      "prompt": "A nightly report takes 100 minutes on one core: 15 minutes read and write a single file in order, and the other 85 can be split perfectly. Use Amdahl's law to give the total time and speedup for 2, 4, 8, 16 and 64 cores, and the limit with endless cores. A 64-core machine costs $3.10 an hour and an 8-core one $0.40. Which is the better deal here? What changes if I get the serial part down to 5 minutes?",
+      "use": "chat",
+      "asks": [
+        "we rented a huge machine and it is barely quicker than the old one",
+        "is a bigger server worth the money for this report",
+        "one step has to run alone and everything waits for it",
+        "what is the best speedup possible here"
+      ],
+      "caution": "It assumes a fixed amount of work and no overhead. With more data on more cores, the picture can look better."
+    },
+    {
+      "title": "Race condition",
+      "aka": [
+        "race",
+        "race hazard"
+      ],
+      "plain": [
+        "it only goes wrong when two people click at the same second",
+        "two buyers got the last pair in stock",
+        "the bug that disappears when I try to watch it"
+      ],
+      "definition": "A bug in which the result depends on which task happens to run first. It may pass a thousand tests and fail on a busy day. A data race is a special kind: threads touching the same memory without protection.",
+      "sentence": "Stock went to minus one on Saturday, which smells like a race condition between two checkouts.",
+      "method": "Find places where two tasks can change the same data at once, write a test that makes it fail, then fix it so the order no longer matters.",
+      "prompt": "Two people bought the last pair of trail shoes in the same second, and our stock says minus one. I suspect a race condition in reserve_item(): it reads the stock, subtracts one in Python, then saves. We use Django and PostgreSQL. First write a test with two threads that makes it fail every time, because I don't trust a fix I can't see fail. Then repair it in the database, with a conditional UPDATE or select_for_update, and say why you chose that one. Last, look for the same mistake elsewhere in the shop.",
+      "use": "code",
+      "asks": [
+        "counter shows 998 instead of 1000",
+        "last concert ticket sold to two fans",
+        "test fails one in fifty runs",
+        "bank balance wrong after simultaneous withdrawals",
+        "adding a print makes it vanish"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Time-of-check to time-of-use",
+      "aka": [
+        "TOCTOU",
+        "check-then-act bug"
+      ],
+      "plain": [
+        "it was fine when I looked but changed before I used it",
+        "someone swaps the file between the test and the opening",
+        "the seat was free a second ago"
+      ],
+      "definition": "A bug, often a security hole, in which something is checked and then used a moment later, and it changes in between. The cure is to do both in one step, or to check the very thing you already hold open.",
+      "sentence": "You check the path and then open it, so there's a time-of-check to time-of-use gap an attacker could slip through.",
+      "method": "Combine each check with the action that depends on it, so nothing can change in between. List every place where the two are separate steps.",
+      "prompt": "Review restore.py, which runs as root on a courthouse file server. It checks that a path is a normal file we own, and opens it a moment later. Someone with an ordinary account could swap the file in between. List every time-of-check to time-of-use gap like this, with the lines. Then write a safer version: open first, check the open file itself, refuse symbolic links, and work in a private folder. A patch and tests only, no attack script.",
+      "use": "code",
+      "asks": [
+        "checked that the file exists and then opening failed",
+        "username was available and a moment later taken",
+        "coupon looked unused but got redeemed twice",
+        "hacker slips in a link after my permission test"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Lost update",
+      "aka": [
+        "read-modify-write race"
+      ],
+      "plain": [
+        "two people save at the same time and one change vanishes",
+        "both read the old number and both write their own result",
+        "the counter ends up lower than the real number"
+      ],
+      "definition": "A bug in which two processes read the same value, each changes it, and the second write covers the first. No error appears, one change is simply gone. A single atomic step or a version check prevents it.",
+      "sentence": "We both had the form open, so your note fell victim to a lost update.",
+      "method": "Find places that read a value, change it and write it back, and replace them with one atomic update or a check that the value hasn't changed.",
+      "prompt": "The screen at our fundraising fair shows $4,970, but the paper receipts add up to $5,000. Two tablets take donations, and this Node code with Mongoose saves them:\nconst fund = await Fund.findById(id);\nfund.total += amount;\nawait fund.save();\nShow how the lost update happens as a timeline, with two $30 gifts at the same moment. Fix it with a single $inc. Then write a test that adds 100 gifts of $1 at once and fails on the old code.",
+      "use": "code",
+      "asks": [
+        "stock is wrong when both cash registers ring up together",
+        "my edit disappeared after a colleague saved",
+        "my post got 900 likes but shows only 880",
+        "balance off by one payment on busy days"
+      ]
+    },
+    {
+      "title": "Mutex",
+      "aka": [
+        "mutual exclusion",
+        "lock",
+        "mutex lock"
+      ],
+      "plain": [
+        "only one at a time may touch this",
+        "like a key to a single bathroom",
+        "make the others wait until I have finished changing the list"
+      ],
+      "definition": "A lock that only one thread can hold at a time. Whoever holds it may touch the shared data, and everyone else waits. The code it protects is called a critical section, and it should be short.",
+      "sentence": "Take the mutex, update the map, let go, and don't you dare call the network while you're holding it.",
+      "method": "Let only one task at a time change shared data, hold that right as briefly as possible, and release it even when an error happens.",
+      "prompt": "\"fatal error: concurrent map writes\" is how our Go service dies when two elevator technicians report a fault at once. Protect the faults map with a mutex. Keep it in the same struct, lock only around the map itself, and never during a network call. List every place that touches the map unprotected today, then prove the fix with go test -race.",
+      "use": "code",
+      "asks": [
+        "two threads append to the same array and it breaks",
+        "talking stick for my workers",
+        "protect the bank balance while one of them edits it",
+        "what does synchronized do in java"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/",
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "Read-write lock",
+      "aka": [
+        "readers-writer lock",
+        "shared-exclusive lock",
+        "RWLock"
+      ],
+      "plain": [
+        "many can look at once but only one can change it",
+        "let everyone read together and make them wait only during an update",
+        "settings read all day and changed twice"
+      ],
+      "definition": "A lock with two modes: many tasks may read at the same time, but a writer gets the data alone. It helps when reading is very common and changes are rare; otherwise a plain lock is often just as good.",
+      "sentence": "Prices change twice a day and get read all day long, so a read-write lock fits better than a plain mutex.",
+      "method": "Let many tasks read shared data together, but give a writer exclusive access. Make sure a steady stream of readers cannot keep the writer waiting forever.",
+      "prompt": "Settings in our print shop server are read thousands of times a second and changed twice a day, yet a plain mutex makes every reader wait in line. Change config.rs, our Rust module, to a read-write lock. Hold it only long enough to clone an Arc of the settings. Could a waiting writer starve while readers keep coming? Answer for the standard library's RwLock, then measure both versions with 16 reader threads.",
+      "use": "code",
+      "asks": [
+        "hundred readers of the config and rare edits",
+        "library reading room but for data",
+        "my lock makes lookups wait although nobody is writing",
+        "price list is fetched constantly and altered at midnight"
+      ],
+      "listed": [
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "File lock",
+      "aka": [
+        "file locking"
+      ],
+      "plain": [
+        "stop two scripts writing the same file together",
+        "the second copy should notice that the first one is still running",
+        "keep others out of the spreadsheet file while I save"
+      ],
+      "definition": "A mark that lets one program claim a file so others wait or give up. On Linux and Mac it is usually advisory: it works only if every program asks for it first. It is often used to stop a script from running twice.",
+      "sentence": "Take a file lock at the top of the script, and the ten o'clock run can't trip over the nine fifty one.",
+      "method": "Make sure only one copy of the program writes this file at a time. If another copy is busy, log one line and exit instead of waiting forever.",
+      "prompt": "Cron starts our report script every ten minutes. Sometimes the last run is still going, and two copies write totals.csv together. Add a file lock to this Bash script with flock: if another copy holds it, log one line and exit with code 0. If the script crashes, the lock must free itself. Show me how to test it with two terminals, and warn me about folders on a network drive.",
+      "use": "code",
+      "asks": [
+        "cron started again before the previous finished",
+        "excel says document is in use by another person",
+        "two instances of my bot write one json",
+        "leftover .lock thing after a crash can I erase it"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Busy waiting",
+      "aka": [
+        "spinning",
+        "busy loop"
+      ],
+      "plain": [
+        "asking are we there yet over and over without a pause",
+        "a loop that does nothing but check",
+        "the program burns a full core while it waits"
+      ],
+      "definition": "Checking a condition again and again in a tight loop instead of sleeping until it changes. It wastes processor time and power, though very short waits inside locks, called spinlocks, use it on purpose.",
+      "sentence": "One thread has been spinning since breakfast and keeps a whole core at 100 percent.",
+      "method": "Replace loops that only check a condition with a proper wait or notification, and add a time limit so nothing waits forever.",
+      "prompt": "Our radio booth software waits for the next playlist like this, in C#:\nwhile (!File.Exists(path)) { }\nIt eats a whole core and never gives up. Remove the busy waiting: use FileSystemWatcher, handle a file that was already there, and make sure it's completely written before reading it. Give up after 10 minutes with a clear message. Make the method async and cancelable.",
+      "use": "code",
+      "asks": [
+        "fan goes crazy while my script waits for a file",
+        "while not done pass uses 100 percent",
+        "laptop battery drains when the app is idle",
+        "how do i sleep until the other thread is ready"
+      ]
+    },
+    {
+      "title": "Semaphore",
+      "aka": [
+        "counting semaphore"
+      ],
+      "plain": [
+        "let in at most eight and make the rest wait outside",
+        "a counter of free places like a parking lot sign",
+        "never send more than a few requests together"
+      ],
+      "definition": "A counter that limits how many tasks may do something at once. Each one takes a permit before it starts and gives it back at the end; when none are left, the next one waits.",
+      "sentence": "The map service bans us above eight calls, so put a semaphore of eight around it.",
+      "method": "Allow only a set number of tasks to use the limited resource at once, make the rest wait, and always give the place back, even after an error.",
+      "prompt": "Our surveyors' map service allows eight requests at once and bans us when we send more. The C# import starts 300. Put a SemaphoreSlim of eight around the call, and release it in a finally block, so a failure never uses up a place for good. In two sentences, how would a semaphore with a count of one differ from a lock?",
+      "use": "code",
+      "asks": [
+        "python asyncio only ten downloads together",
+        "three charging spots and twelve cars",
+        "dijkstra p and v homework",
+        "api allows five connections how do I hold back the rest"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Lock contention",
+      "aka": [
+        "contention"
+      ],
+      "plain": [
+        "everyone is waiting in line for the same key",
+        "more processors but it is not any faster",
+        "the threads spend their day waiting for each other"
+      ],
+      "definition": "The slowdown you get when many threads want the same lock and spend their time waiting in line. A typical sign is a program that gets no faster on a bigger machine while its processors sit half idle.",
+      "sentence": "Sixteen cores and no speedup usually means lock contention, so check who's fighting over the stock table.",
+      "method": "Find what the tasks are waiting for, measure how long they wait, then hold shared resources for less time or split them up.",
+      "prompt": "The server behind our winter tire shops got sixteen cores instead of four and runs no faster. Processor use stays around 25 percent. I suspect lock contention in StockStore.java. Find the locks that every request passes through, and tell me how to confirm it with thread dumps or Java Flight Recorder before we change a line. Then rank three cures for this code: hold the lock for less time, split it per shop, or use a concurrent map. Name the risk of each.",
+      "use": "code",
+      "asks": [
+        "added cores and it got slower",
+        "profiler shows waiting on synchronized",
+        "one global dictionary all workers fight over",
+        "single cash register with ten cooks"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Optimistic and pessimistic locking",
+      "aka": [
+        "optimistic locking",
+        "pessimistic locking",
+        "optimistic concurrency control"
+      ],
+      "plain": [
+        "let both people edit and check at the end, or make one wait",
+        "tell me if somebody changed this record while I had it open",
+        "keep others out until i am finished"
+      ],
+      "definition": "Two ways to protect data from simultaneous changes. The optimistic way lets everyone work and rejects a save if the record changed meanwhile; the pessimistic way locks the record first, so others must wait.",
+      "sentence": "Go with optimistic locking here, since two people hardly ever edit the same customer.",
+      "method": "Choose between checking for changes when saving and locking beforehand, based on how often conflicts happen and how costly a retry is.",
+      "prompt": "Spring Boot, JPA, PostgreSQL, software for a driving school. Case one: two office staff open the same student's record for ten minutes, with a real conflict about twice a week. Case two: lesson credits are deducted by several devices, with conflicts all day. Compare optimistic and pessimistic locking for each case and recommend one. Then build case one with @Version. On a conflict, show both versions side by side and let the user choose, with nothing overwritten silently.",
+      "use": "code",
+      "asks": [
+        "version column in my table, what is it for",
+        "select for update makes everything hang",
+        "coworkers overwrite each other's customer notes",
+        "seat stays reserved while someone is paying"
+      ]
+    },
+    {
+      "title": "Deadlock",
+      "aka": [
+        "deadly embrace"
+      ],
+      "plain": [
+        "two tasks each wait for the other and nothing moves",
+        "both people hold one key and need the other's",
+        "everything hangs without any error"
+      ],
+      "definition": "A standstill in which tasks wait for each other forever, each holding something the other needs. In the related livelock, tasks keep reacting to each other and stay busy, but still get nowhere.",
+      "sentence": "It isn't slow, it's a deadlock: she has job 12 and wants 40, he has 40 and wants 12.",
+      "method": "Always take shared resources in the same order, set a time limit on waiting, and explain which two tasks could block each other.",
+      "prompt": "PostgreSQL logs \"deadlock detected\" a few times every Saturday, when two dispatchers swap furniture movers between jobs. One transaction updates job 12 and then 40, while the other goes 40, then 12. Show me the deadlock as a small timeline with two columns. Fix assign.py so rows are always locked in order, lowest id first, and retry a failed transaction up to three times after a short random wait. Add a test with two connections that fails without the fix.",
+      "use": "code",
+      "asks": [
+        "mysql error 1213 transaction restarted",
+        "philosophers with forks homework",
+        "my java program froze with cpu at zero",
+        "two trucks nose to nose on a narrow bridge",
+        "a waits for b and b waits for a"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/",
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Starvation",
+      "aka": [
+        "thread starvation",
+        "resource starvation"
+      ],
+      "plain": [
+        "one job never gets its turn because others always go first",
+        "the unimportant task has been waiting for days",
+        "everyone keeps cutting in front of the same one"
+      ],
+      "definition": "A situation in which a task is ready to run but never gets the processor, lock or worker it needs, because others are always served first. The system stays busy, so the problem is easy to miss.",
+      "sentence": "Give the export a guaranteed slot at night, otherwise starvation will push it back again.",
+      "method": "Find tasks that could wait forever because others always come first, add a fair rule such as raising priority with waiting time, and test it under constant load.",
+      "prompt": "Our Go job runner always picks the highest priority, 1 to 10. A landscape firm's nightly backup has priority 1 and hasn't run for nine days, because priority 9 jobs keep arriving. Prevent this starvation with aging: a waiting job gains one point every ten minutes. Write a simulation with a fake clock and a steady flow of priority 9 jobs, and show how long the backup waits before and after. Also log a warning for any job older than six hours.",
+      "use": "code",
+      "asks": [
+        "my little print job sits there while the big ones jump ahead",
+        "low priority emails never get sent",
+        "writer waits forever while readers come and go",
+        "how to be fair to the small customer"
+      ]
+    },
+    {
+      "title": "Thread safety",
+      "aka": [
+        "thread-safe",
+        "concurrency-safe"
+      ],
+      "plain": [
+        "still correct when many workers call it at once",
+        "safe to share between several running parts",
+        "no wrong totals when used from two places together"
+      ],
+      "definition": "The quality of code that behaves correctly even when several threads use it at the same moment. It comes from not sharing data, from data that never changes, or from locks and atomic operations.",
+      "sentence": "Is that client thread-safe, or do we need one for each request?",
+      "method": "Check whether this code stays correct when many threads use it at once, name each shared piece of data, and fix it with the simplest safe option.",
+      "prompt": "Check this Java class for thread safety. Sixteen request threads share one instance.\nclass FrostReport {\n  static final SimpleDateFormat FMT = new SimpleDateFormat(\"yyyy-MM-dd\");\n  final Map<String, Integer> counts = new HashMap<>();\n  void add(Date d) { String k = FMT.format(d); counts.put(k, counts.getOrDefault(k, 0) + 1); }\n}\nName each problem and what could go wrong in practice. Fix it with DateTimeFormatter and ConcurrentHashMap.merge. A test with 16 threads and 10,000 calls each must count exactly 160,000.",
+      "use": "code",
+      "asks": [
+        "java date formatter returns nonsense on a busy server",
+        "can two requests use the same object",
+        "hashmap loses entries now and then",
+        "does my class need synchronized"
+      ],
+      "caution": "Two safe calls in a row aren't automatically safe together. Something can change between the check and the action."
+    },
+    {
+      "title": "Atomic operation",
+      "aka": [
+        "atomic update",
+        "atomic"
+      ],
+      "plain": [
+        "it happens completely or not at all",
+        "nobody can ever see it half done",
+        "add one without losing a count when others add at the same time"
+      ],
+      "definition": "An action that happens completely or not at all, with no half-done state that others could see. Processors offer small ones, such as adding one or compare-and-swap (CAS), which changes a value only if it is still what you expected.",
+      "sentence": "Make the counter update an atomic operation, because plain plus-plus loses visits when eight threads hit it.",
+      "method": "Make each update to shared data happen completely or not at all, so no other task can see or overwrite a half-finished change.",
+      "prompt": "After 10,000 visits our C++ page counter says 9,812, because eight threads run count++ together. Show in three steps how two threads can lose a visit, then make it an atomic operation with std::atomic. Saving counter.txt must be all or nothing too, so write a temporary file and rename it over the old one. When would I need a lock instead?",
+      "use": "code",
+      "asks": [
+        "likes counter loses clicks when a post goes viral",
+        "is count plus plus safe with several threads",
+        "config file is read while it's half written",
+        "withdraw and deposit must never show an in between amount"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Lock-free algorithm",
+      "aka": [
+        "lock-free",
+        "lock-free programming"
+      ],
+      "plain": [
+        "share data between threads without anyone having to wait at a door",
+        "nobody gets stuck if another worker is paused",
+        "use tiny all-or-nothing steps in place of locks"
+      ],
+      "definition": "Code in which threads share data through atomic operations instead of locks, so at least one always makes progress even if another is paused. Wait-free is stricter: every thread finishes in a limited number of steps.",
+      "sentence": "Please don't write your own lock-free list; the last one passed every test and still lost data in June.",
+      "method": "Share the data through atomic operations with no locks, explain the memory ordering of each one, and test it under heavy load with a race detector.",
+      "prompt": "C++20. In a radio mixer, one thread produces audio samples and one real-time thread plays them. The player must never block. Write a lock-free ring buffer for exactly one producer and one consumer, 1,024 floats, with push() returning false when full and pop() false when empty. Justify every acquire and release in a comment. Test with ten million numbers in order under ThreadSanitizer.",
+      "use": "code",
+      "asks": [
+        "audio crackles when the ui thread holds the mutex",
+        "compare and swap loop explained simply",
+        "fastest way to pass samples from one thread to another",
+        "what does memory order acquire mean"
+      ],
+      "caution": "This is among the hardest code to get right. Try an ordinary lock and a well-tested library first."
+    },
+    {
+      "title": "Producer-consumer pattern",
+      "aka": [
+        "producer-consumer problem",
+        "bounded buffer problem"
+      ],
+      "plain": [
+        "one part makes the work and another part takes it from a line between them",
+        "photos come in faster than they are read",
+        "put a waiting line between the fast side and the slow side"
+      ],
+      "definition": "A design in which one side, the producer, puts work on a queue and the other side, the consumer, takes it off. Each runs at its own speed. A limit on the queue stops a fast producer from filling the memory.",
+      "sentence": "Cameras come in bursts and the reader is steady, so put a queue between them: classic producer-consumer pattern.",
+      "method": "Separate creating work from handling it with a queue of limited size, make the fast side wait when it is full, and stop both sides cleanly.",
+      "prompt": "Rail yard cameras deliver about 30 photos a second, in bursts, and one worker can read the wagon numbers in 12. Build this as a producer-consumer pattern with Python's multiprocessing: one process fills a queue of at most 500, and three workers empty it. When the queue is full, the camera side waits and never drops a photo. To stop, send one end marker per worker. Print the queue length every five seconds, so I can see if three workers are enough.",
+      "use": "code",
+      "asks": [
+        "camera makes frames quicker than my detector eats them",
+        "baker puts bread on the shelf and customers grab it",
+        "crawler finds links and other workers fetch them",
+        "java homework with put and take on a blocking list"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md"
+      ]
+    },
+    {
+      "title": "Channel",
+      "aka": [
+        "message channel"
+      ],
+      "plain": [
+        "a pipe that carries messages from one task to another",
+        "pass the result along instead of sharing a list",
+        "hand things over safely without a lock"
+      ],
+      "definition": "A pipe that carries values from one running task to another, so they need not touch the same memory. Go and Rust both have it built in. The idea comes from a model called communicating sequential processes, or CSP.",
+      "sentence": "Send each test result down the channel, and let one goroutine do all the adding up.",
+      "method": "Pass results between tasks as messages instead of sharing variables, decide who closes the connection, and handle a sender or receiver that gets stuck.",
+      "prompt": "Rewrite this Go program so its goroutines talk over a channel instead of sharing a slice behind a lock. Three of them test swimming goggles for leaks, and one collects the results. Close the channel exactly once, from the right side. Add a timeout with select, so one stuck tester can't freeze everything, and tell me whether a buffer would help here.",
+      "use": "code",
+      "asks": [
+        "goroutine should send its result back to main",
+        "what does the little arrow mean in golang",
+        "pneumatic tube between two offices but in code",
+        "worker needs to tell the others there is nothing left to do"
+      ],
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html",
+        "https://code.claude.com/docs/en/glossary"
+      ]
+    },
+    {
+      "title": "Actor model",
+      "aka": [
+        "actor-based concurrency"
+      ],
+      "plain": [
+        "small independent workers that only send each other messages",
+        "nobody touches another one's data",
+        "each unit has its own mailbox and handles one letter at a time"
+      ],
+      "definition": "A way to structure concurrent programs as many small units, called actors. Each one keeps its data private, handles one message at a time, and affects others only by sending messages.",
+      "sentence": "What I like about the actor model is that I only ever have to think about one mailbox.",
+      "method": "Give each independent thing its own unit with private data, let units communicate only through messages, and decide what restarts one that fails.",
+      "prompt": "Build a small tugboat dispatcher in Elixir with the actor model. Each boat is a GenServer that holds its position and status (free, assigned, towing) and handles assign, position and finished messages. The dispatcher picks the closest free boat. A supervisor restarts a boat process that crashes, and the dispatcher must cope with a boat that doesn't answer within two seconds. No shared tables. Include a test that kills one boat during a job.",
+      "use": "code",
+      "asks": [
+        "every player in my game server should run by itself",
+        "elixir processes, how do they talk",
+        "one crashed device handler must not take down the rest",
+        "thousands of chat rooms each with their own memory"
+      ]
+    },
+    {
+      "title": "Let it crash",
+      "aka": [],
+      "plain": [
+        "don't patch over a broken part just restart it fresh",
+        "if one worker fails replace it and leave the others alone",
+        "stop hiding errors and start again from a clean state"
+      ],
+      "definition": "Advice from Erlang programmers: when a small process hits a surprise, do not patch it up on the spot. Let it stop, and have a separate supervisor restart it in a clean state while the others carry on.",
+      "sentence": "Drop the forty rescue blocks and let it crash, because the supervisor brings a fresh printer process back in a second.",
+      "method": "Handle the errors we expect. For surprises, stop the broken part, record why, and restart it from a clean state without disturbing the rest.",
+      "prompt": "Let it crash, as Erlang people say. In our Elixir app each rural post office has its own label printer process, a GenServer full of rescue blocks that hide errors and leave it in odd states. Remove the ones that only hide surprises, but keep handling expected trouble such as \"out of paper\". Put the printers under a supervisor, choose restart limits and explain them. Then show me that one broken printer leaves the other offices printing.",
+      "use": "code",
+      "asks": [
+        "phone switches that never go down how",
+        "chat server where one user's bug shouldn't matter",
+        "should I wrap everything in try catch or simply reboot the worker",
+        "turn it off and on again but for code"
+      ],
+      "caution": "It needs isolated processes and supervisors that restart them, as in Erlang. It is not advice to ignore errors.",
+      "source": "https://cloudstreet-dev.github.io/Let-Erlang-Crash/chapters/12-let-it-crash.html",
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Global interpreter lock",
+      "aka": [
+        "GIL"
+      ],
+      "plain": [
+        "why my Python program is no faster with four threads",
+        "only one thread can run Python at a time",
+        "adding workers did nothing for my calculation"
+      ],
+      "definition": "A lock inside standard Python (CPython) that lets only one thread run Python code at a time. Threads still help while a program waits for files or websites, but not with heavy calculation. Newer versions also offer a build without it.",
+      "sentence": "It's the global interpreter lock, so four threads just take turns, and you want four processes instead.",
+      "method": "Check whether the slow part is calculating or waiting. Use threads for waiting, and separate processes or compiled libraries for heavy calculation.",
+      "prompt": "Four threads, and my prime number counter in Python 3.12 is no faster than with one. Is the global interpreter lock to blame? Explain in plain words what it allows and forbids. Then compare three ways out: separate processes, NumPy, and the free-threaded build of newer Python versions. For each, what would I change and what might break? And why did threads help last month, when my script was downloading maps?",
+      "use": "chat",
+      "asks": [
+        "homework with four workers in python shows no speedup",
+        "cpu stays at 100 out of 800 percent",
+        "why do people recommend multiprocessing for python math",
+        "java used all my cores and python doesn't"
+      ],
+      "source": "https://docs.python.org/3.15/glossary.html"
+    },
+    {
+      "title": "Asynchronous programming",
+      "aka": [
+        "async",
+        "async programming",
+        "asynchronous code"
+      ],
+      "plain": [
+        "start something slow and do other things meanwhile",
+        "do not stand still while the download runs",
+        "get a call when it is finished instead of waiting"
+      ],
+      "definition": "Writing programs that start a slow operation, such as a download, and go on with other work until the result is ready. One thread can then look after many waiting operations.",
+      "sentence": "Once the downloads were async, the old laptop had finished before I sat down again.",
+      "method": "Start slow operations without blocking the rest, handle each result or error when it arrives, and limit how many run together.",
+      "prompt": "I'm a beginner. My Python script downloads snow reports for 30 mountain huts, one after another, about one second each. Teach me asynchronous programming with it: first the plain version, then the same thing with asyncio and httpx, at most five at once. Put a comment at each spot where the program waits. The time should drop from roughly 30 seconds to 6. End with one example where this approach wouldn't help at all.",
+      "use": "code",
+      "asks": [
+        "one slow website holds up the other twenty nine",
+        "app freezes while loading a file",
+        "why does my function return a promise and not the value",
+        "python script mostly sits there waiting for servers"
+      ]
+    },
+    {
+      "title": "Async/await",
+      "aka": [
+        "async-await"
+      ],
+      "plain": [
+        "write waiting code that reads from top to bottom",
+        "no more long chains of then",
+        "pause this function until the answer arrives but let the rest run"
+      ],
+      "definition": "Two keywords found in many languages. A function marked \"async\" can pause at \"await\" until a result is ready, while the program does other work, so the code still reads like ordinary step-by-step instructions.",
+      "sentence": "Rewrite that callback pyramid with async/await and half the comments won't be needed anymore.",
+      "method": "Write the waiting steps in plain order with async and await, wait for every call that returns a promise, and let errors reach the caller.",
+      "prompt": "Rewrite this TypeScript with async/await:\nloadStudent(id).then(s => loadLessons(s.id).then(ls => sendReminder(s, ls))).catch(console.error);\nPut it into remindStudent(id). Right now the caller never learns that a reminder failed, so let errors through instead of swallowing them. Skip the reminder when there are no lessons. Then tell me what would happen if someone forgot one of the awaits, and which lint rule would catch it.",
+      "use": "code",
+      "asks": [
+        "too many nested callbacks in my javascript",
+        "what does that word in front of fetch do",
+        "my variable is a pending promise instead of data",
+        "how to catch an error from a request like in normal code"
+      ]
+    },
+    {
+      "title": "Promise",
+      "aka": [
+        "future",
+        "deferred"
+      ],
+      "plain": [
+        "a ticket for an answer that will come later",
+        "the page shows undefined because the data is not here yet",
+        "wait for the result and then use it"
+      ],
+      "definition": "An object that stands for a result you do not have yet. Later it either succeeds with a value or fails with an error, and your code says what to do in each case. Many other languages call it a future.",
+      "sentence": "You're printing the promise, not the singer's name, so put an await in front of it.",
+      "method": "Wait for each result before using it, handle the failure case every time, and start requests together when they do not depend on each other.",
+      "prompt": "Our choir rehearsal app sometimes shows \"undefined\" where the singer's name should be, so somewhere a promise is used before it is ready. Go through src/api/*.js and find calls with a missing await, promises with no error handling, and requests that wait for each other for no reason. Use Promise.all for that last kind, or Promise.allSettled where one failure shouldn't spoil the page. One line per change: what went wrong before?",
+      "use": "code",
+      "asks": [
+        "fetch prints pending in the console",
+        "pizza buzzer at the restaurant but in javascript",
+        "chain of then and catch confuses me",
+        "load the user and afterwards their orders without freezing"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Await all",
+      "aka": [
+        "Promise.all",
+        "gather",
+        "join all"
+      ],
+      "plain": [
+        "start several things at once and go on when every one is done",
+        "load three parts of a page together",
+        "do not wait for the first before starting the second"
+      ],
+      "definition": "Starting several asynchronous tasks together and waiting until every one has finished. The total time is close to that of the slowest task, not the sum. In JavaScript, Promise.all stops waiting at the first failure.",
+      "sentence": "The settings page got noticeably quicker once we put its requests in a Promise.all.",
+      "method": "Start independent operations together and wait for the whole group, and decide what should happen when only some of them fail.",
+      "prompt": "loadDashboard() in our swim school app awaits weather (400 ms), water temperature (300 ms) and the staff list (500 ms) one after the other. Start them together with Promise.all so it takes about half a second. If only the staff list fails, the page should still show the rest, so consider Promise.allSettled and say which you chose. Give each call a 3-second limit. TypeScript.",
+      "use": "code",
+      "asks": [
+        "profile then photos then messages load in turn and it takes ages",
+        "three api calls that have nothing to do with each other",
+        "one failing request makes the whole group fail",
+        "python version of running five downloads together"
+      ],
+      "caution": "Don't start hundreds of tasks this way at once. For long lists, add a limit."
+    },
+    {
+      "title": "Await in loop",
+      "aka": [
+        "sequential awaits"
+      ],
+      "plain": [
+        "the loop waits for each item before it starts the next",
+        "a hundred quick requests done one by one",
+        "why does my list take so long when each item is fast"
+      ],
+      "definition": "A loop that waits for one asynchronous step to finish before starting the next. It is slow when the steps are independent, and correct when order matters or a service allows only one request at a time.",
+      "sentence": "There's an await in the loop, so 300 orders times one second is your five minutes.",
+      "method": "Look at each loop that waits on every item, decide if the order truly matters, and run independent items together with a sensible limit.",
+      "prompt": "ESLint's no-await-in-loop flags 17 places in our shipping code. This one is typical:\nfor (const order of orders) { await printLabel(order); }\nSort the 17 into three groups: may run together, must stay in order, better as one bulk request. Give the reason for each. Then fix only the first group, with at most eight at a time and a list of failed orders at the end. For the second group, add a lint-disable comment that says why.",
+      "use": "code",
+      "asks": [
+        "eslint warns about something inside my for of",
+        "renaming a folder of files over the api crawls",
+        "each email goes out only after the previous one",
+        "should these uploads overlap or stay in order"
+      ]
+    },
+    {
+      "title": "Unhandled promise rejection",
+      "aka": [
+        "unhandled rejection"
+      ],
+      "plain": [
+        "something failed in the background and no code dealt with it",
+        "the server quits because of an error nobody caught",
+        "a failed request that disappears without a message"
+      ],
+      "definition": "An error from an asynchronous operation that no code catches. Browsers log it in the console, while Node.js since version 15 stops the whole program by default. A forgotten await is a frequent cause.",
+      "sentence": "The crash at 3 a.m. was an unhandled promise rejection from the email call that nobody awaited.",
+      "method": "Find asynchronous calls whose errors nobody handles, await them or handle the failure on the spot, and log enough detail to trace it.",
+      "prompt": "Our Node 22 server for a motel parking system dies every few hours with ERR_UNHANDLED_REJECTION, and the log shows only \"timeout\". Find every promise in src/ that is neither awaited nor given a catch. Turn on @typescript-eslint/no-floating-promises to keep it that way. Fix each one so the error reaches a place that can act on it. Add a process-level handler that logs the full error and shuts down cleanly. Don't just swallow the rejections.",
+      "use": "code",
+      "asks": [
+        "my chat bot goes offline by itself and pm2 restarts it",
+        "red uncaught message when i open devtools",
+        "try catch around my call does not catch anything",
+        "save fails and the user sees nothing at all"
+      ],
+      "source": "https://developer.ibm.com/blogs/nodejs-15-release-blog/"
+    },
+    {
+      "title": "Fire and forget",
+      "aka": [],
+      "plain": [
+        "start it and never look back",
+        "send the message without checking whether it arrived",
+        "do this in the background, the user should not have to wait"
+      ],
+      "definition": "Starting an operation and carrying on without waiting for it or checking its result. It suits work whose loss does no harm, such as usage statistics, but failures stay invisible.",
+      "sentence": "The welcome sound is fire and forget, so if it fails, the game just carries on.",
+      "method": "Run work in the background without waiting only if losing it does no harm, always log its errors, and use a stored job for anything that matters.",
+      "prompt": "Our ASP.NET Core checkout ends with two lines:\n_ = SendReceiptAsync(order);\n_ = TrackSaleAsync(order);\nSome customers never get a receipt, and nothing is logged. Decide which of the two may stay fire and forget. Move the other one to an outbox table written in the same transaction as the order, with a BackgroundService that sends it, retries three times and marks failures. Whatever stays must log its errors and must not use request services after the response is sent.",
+      "use": "code",
+      "asks": [
+        "page is slow because it waits for the analytics call",
+        "order emails get lost and i only hear it from angry buyers",
+        "can i kick off a task after sending the response",
+        "log this click but never hold anybody up"
+      ]
+    },
+    {
+      "title": "Event loop",
+      "aka": [],
+      "plain": [
+        "how the browser decides which bit of code runs next",
+        "why my timer with zero delay still runs last",
+        "one worker who takes the next note from the pile again and again"
+      ],
+      "definition": "The part of a browser or Node.js that keeps taking the next waiting piece of code, such as a click or an arrived reply, and runs it to the end before taking another. One slow piece delays all the rest.",
+      "sentence": "Nothing else gets a turn until your function returns, because the event loop only does one thing at a time.",
+      "method": "Keep each piece of work short, so clicks, timers and replies get their turn quickly. Explain the order in which the waiting pieces will run.",
+      "prompt": "What does this print, and in what order?\n\nconsole.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nPromise.resolve().then(() => console.log(\"C\"));\nconsole.log(\"D\");\n\nUse it to explain the event loop to me: what runs at once, what waits and in which queue, and why zero milliseconds isn't zero. Then give me a slightly harder puzzle, and don't show the answer until I've tried.",
+      "use": "code",
+      "asks": [
+        "settimeout 0 prints after console log",
+        "microtask and macrotask interview",
+        "node handles many users with one thread how",
+        "what order do these logs appear quiz"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Non-blocking I/O",
+      "aka": [
+        "asynchronous I/O",
+        "async I/O",
+        "nonblocking IO"
+      ],
+      "plain": [
+        "ask for data and carry on without standing still",
+        "one slow connection must not hold up the others",
+        "a single worker looks after hundreds of open connections"
+      ],
+      "definition": "Reading or writing in a way that never stops the thread to wait for a disk or network. The program is told which connections are ready, or when an operation is done, so one thread can serve many.",
+      "sentence": "The proxy handles 20,000 connections on four threads because everything it does is non-blocking I/O.",
+      "method": "Read and write without stopping the thread, react only to connections that are ready, and handle partial reads and slow receivers.",
+      "prompt": "I want to understand non-blocking I/O from the ground up. Write a server in Python with only socket and selectors, no asyncio and no threads. About 500 soil sensors connect and each sends one line of text a minute. A line may arrive in pieces, and one sensor may stop in the middle. Mark every spot where the ordinary blocking version would stand still. Include a test client that sends half a line and then waits.",
+      "use": "code",
+      "asks": [
+        "one client with bad wifi freezes my socket server",
+        "how does node handle ten thousand visitors with one thread",
+        "read returned EAGAIN, what now",
+        "difference between select poll and epoll"
+      ],
+      "caution": "Strictly speaking, non-blocking means \"return at once, even with nothing\", and asynchronous means \"tell me when it's done\"."
+    },
+    {
+      "title": "Blocking the main thread",
+      "aka": [
+        "blocking the event loop",
+        "blocking the UI thread"
+      ],
+      "plain": [
+        "the whole page freezes while it is calculating",
+        "I can't scroll or click for two seconds",
+        "the app hangs when I press the button"
+      ],
+      "definition": "Doing long work on the one thread that also draws the screen and answers clicks, so everything freezes until it ends. The cure is to move the work to the background or cut it into short pieces.",
+      "sentence": "Sorting twenty thousand rows on every keystroke is blocking the main thread, and that's why the typing feels sticky.",
+      "method": "Keep the interface responsive at all times: move long work to the background or split it into short pieces, and show progress at once.",
+      "prompt": "Tap Save in our SwiftUI app for furniture movers and it freezes for two seconds, because it shrinks twelve photos and writes them to disk right there. That's blocking the main thread. First show me how to confirm it in Instruments. Then move the work into a background task, update a progress bar on the main actor, and make sure a second tap can't save twice. What could go wrong if I changed the screen from the background?",
+      "use": "code",
+      "asks": [
+        "even the spinner stops spinning",
+        "chrome says page unresponsive when I sort the big array",
+        "android asks whether to close my app",
+        "filter on a large photo locks everything until done"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "I/O-bound and CPU-bound",
+      "aka": [
+        "I/O-bound",
+        "CPU-bound",
+        "IO-bound",
+        "compute-bound"
+      ],
+      "plain": [
+        "is it slow because it waits or because it calculates",
+        "would a faster processor help or a faster connection",
+        "find out what my program spends its time on"
+      ],
+      "definition": "Two kinds of slow work. The first spends its time waiting for a disk, network or database; the second is limited by how fast the processor calculates. The cure differs: overlap the waiting, or use more cores.",
+      "sentence": "It's I/O-bound, so buying a faster processor would only make it wait faster.",
+      "method": "Measure how much of the time is waiting and how much is calculating, step by step, before suggesting threads, processes or faster code.",
+      "prompt": "This Python script takes 14 minutes: it downloads 900 radar images, removes noise from each, and writes them to disk. Before changing anything, find out which steps are I/O-bound and CPU-bound. Compare time.perf_counter() with time.process_time() per step and show a table. Then use threads for one kind and processes for the other. The machine has 8 cores, and the image server allows 10 connections. Which step will be the limit afterward?",
+      "use": "code",
+      "asks": [
+        "task manager says 3 percent yet the import lasts an hour",
+        "should i use threads or processes in python",
+        "will more cores speed up my downloads",
+        "video export has all cores glowing"
+      ]
+    },
+    {
+      "title": "Coroutine",
+      "aka": [],
+      "plain": [
+        "a function that can pause and carry on later from the same spot",
+        "wait two minutes without holding up everything else",
+        "light little tasks that politely take turns"
+      ],
+      "definition": "A function that can pause in the middle, let others run, and later continue from the same spot. Many can share one thread, so they cost far less than threads. Python, Kotlin and Lua all have them.",
+      "sentence": "Each match clock is just a coroutine, so running two hundred of them on one phone is no problem.",
+      "method": "Write long-waiting tasks so they pause without blocking anything else, and make sure they are all canceled when the screen or program closes.",
+      "prompt": "A referee's phone app needs a match clock, a buzzer two minutes before the end, and a live score feed, all at once. Write each as a Kotlin coroutine in one scope on Android, so leaving the screen cancels all three. Use delay, never Thread.sleep. At every point where a coroutine pauses, add a comment saying who can run in the meantime.",
+      "use": "code",
+      "asks": [
+        "python yield keeps its place how",
+        "game script waits for the door to open then goes on",
+        "run thousands of tiny jobs without starting threads",
+        "unity enemy should pause three seconds between shots"
+      ],
+      "listed": [
+        "https://docs.python.org/3.12/glossary.html"
+      ]
+    },
+    {
+      "title": "Structured concurrency",
+      "aka": [],
+      "plain": [
+        "background tasks must all be finished or stopped when the block ends",
+        "no task keeps running after its parent is gone",
+        "if one part fails stop the rest and clean up"
+      ],
+      "definition": "A style in which tasks started inside a block must end before the block does. If one fails, the others are canceled and the error reaches the parent. Python calls the block a task group; Trio calls it a nursery.",
+      "sentence": "With structured concurrency, when this function returns I know nothing it started is still running.",
+      "method": "Start related tasks inside one block that waits for all of them, cancels the rest when one fails, and never leaves a task running on its own.",
+      "prompt": "Our Python 3.12 service asks three suppliers for a price on winter tires. It uses asyncio.create_task, and when a customer leaves, the calls carry on for another minute. Rebuild it with structured concurrency, using asyncio.TaskGroup inside a 4-second asyncio.timeout. One supplier failing must not cancel the other two, so turn that failure into a \"no offer\" result inside the task. Prove with a test that no task is alive after the function returns or is canceled.",
+      "use": "code",
+      "asks": [
+        "child jobs keep going after the main one crashed",
+        "orphan jobs still writing to my database",
+        "results of asyncio create_task just vanish",
+        "start three downloads and be sure none of them leaks"
+      ],
+      "source": "https://docs.python.org/3.13/library/asyncio-task.html"
+    },
+    {
+      "title": "Cancellation token",
+      "aka": [
+        "CancellationToken",
+        "abort signal"
+      ],
+      "plain": [
+        "a stop sign you hand to running work",
+        "let the user cancel a long export",
+        "the task checks now and then whether it should quit"
+      ],
+      "definition": "An object passed into running work so that it can be asked to stop. The work checks it, or passes it on, and ends cleanly by itself instead of being killed. JavaScript uses AbortController and its signal.",
+      "sentence": "You accept a cancellation token and then never check it, so the button does nothing.",
+      "method": "Pass a stop signal through every long-running call, check it at safe points, clean up half-finished results, and report a stop as canceled and not as an error.",
+      "prompt": "Our C# export of 200,000 customer rows runs to the end even after the user has closed the page. Pass a CancellationToken from the ASP.NET Core endpoint through the service into the EF Core query and the file writing. When it's canceled, delete the half-written file and log one line saying \"canceled\", not an exception. Test by canceling after 5,000 rows.",
+      "use": "code",
+      "asks": [
+        "user left the page but the server is still making the report",
+        "old search results show up after newer ones",
+        "how do i stop a thread without killing it",
+        "add a cancel button to the upload"
+      ]
+    },
+    {
+      "title": "Concurrency limit",
+      "aka": [
+        "bounded concurrency",
+        "max concurrency"
+      ],
+      "plain": [
+        "never more than eight at the same moment",
+        "let the next one start when one finishes",
+        "stop my program from opening five hundred connections together"
+      ],
+      "definition": "A maximum number of tasks allowed to run at the same time; the rest wait until a place is free. It protects memory, databases and other services from being flooded.",
+      "sentence": "Drop the concurrency limit to four and see if the timeouts go away.",
+      "method": "Run many tasks with a fixed maximum at the same time, start the next one as soon as one ends, and make that maximum a setting.",
+      "prompt": "Write a Go command that uploads 3,000 photos for a stone mason's catalog. The storage service allows 10 simultaneous uploads per account, and our website needs a few of those too. Use errgroup with a concurrency limit of 6, taken from a flag. One failed photo doesn't stop the rest; list the failures at the end. In a test, count how many fake uploads are active together and check that it never passes 6.",
+      "use": "code",
+      "asks": [
+        "sending my entire vacation album kills the wifi",
+        "api answers 429 when i send everything in one go",
+        "how many workers should i allow",
+        "laptop freezes when the script converts all videos in parallel"
+      ],
+      "caution": "This caps how many run together. A rate limit caps how many start per second, and you may need both."
+    },
+    {
+      "title": "Single-flight",
+      "aka": [
+        "request coalescing",
+        "in-flight deduplication"
+      ],
+      "plain": [
+        "when a hundred people ask the same question at once, ask it only once",
+        "let everyone share the answer that is already on its way",
+        "do not fetch the same thing twice at the same moment"
+      ],
+      "definition": "A technique in which identical requests that arrive while one is still running wait for that one and share its result. It protects a slow source from a sudden crowd, for example when a cache entry expires.",
+      "sentence": "Put a single-flight around the token refresh, otherwise ten failed requests will each ask for a new one.",
+      "method": "If the same request is already running, let new callers wait for that result, and forget it as soon as it finishes or fails.",
+      "prompt": "When a tour bus stops, 45 people scan the same sign within seconds, and our Go server draws the same PDF map 45 times, four seconds each. Put a single-flight around renderMap with golang.org/x/sync/singleflight, keyed by route and language. One visitor who closes the page must not cancel the map for the others. An error reaches everyone waiting but isn't kept. Test that 45 calls at once draw one map, a later call draws again, and English and Spanish are drawn separately.",
+      "use": "code",
+      "asks": [
+        "whole class opens the quiz and the server does equal work thirty times",
+        "two components load the same user when the page opens",
+        "token refresh fires five times in parallel",
+        "every open tab hammers our slow weather endpoint"
+      ],
+      "caution": "Put the user or permissions into the key for private data, or one person may receive another's answer.",
+      "source": "https://pkg.go.dev/golang.org/x/sync/singleflight"
+    },
+    {
+      "title": "Polling",
+      "aka": [
+        "short polling"
+      ],
+      "plain": [
+        "keep asking if it is ready yet",
+        "check for news every thirty seconds",
+        "the page looks for updates again and again by itself"
+      ],
+      "definition": "Asking again and again, on a schedule, whether something has changed. It is simple and works everywhere, but most answers are \"nothing new\". With long polling, the server holds each question open until it has news.",
+      "sentence": "The repair status changes twice a day, so polling every few minutes is plenty and we can skip the fancy stuff.",
+      "method": "Check for changes at a sensible interval, slow down when nothing happens or errors appear, and stop when nobody is looking.",
+      "prompt": "Customers leave our shoe repair page open and want to see \"ready\" without pressing refresh. The status changes about twice a day, and 3,000 people may be watching. Write the polling in plain JavaScript: every 30 seconds at first, slowing to five minutes, paused while the tab is hidden, and backing off when the server returns errors. Add a little randomness, so the calls don't all arrive together. Would server-sent events be worth the extra work here?",
+      "use": "code",
+      "asks": [
+        "kids asking are we there yet",
+        "setinterval fetch each 5 seconds",
+        "server load from clients asking for nothing new",
+        "websocket or refresh for my order status"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    }
+  ]
+}

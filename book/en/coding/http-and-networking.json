@@ -1,0 +1,1399 @@
+{
+  "topic": "HTTP and networking",
+  "art": "globe",
+  "entries": [
+    {
+      "title": "HTTP",
+      "aka": [
+        "Hypertext Transfer Protocol"
+      ],
+      "plain": [
+        "the rules browsers and websites use to talk",
+        "how a page gets asked for and sent back",
+        "the letters at the front of every web address"
+      ],
+      "definition": "The set of rules browsers, apps and servers use to talk on the web: one side sends a request, the other returns a response. HTTPS is the same conversation protected by encryption.",
+      "sentence": "The scale in the warehouse speaks plain HTTP, so any laptop on the network can read its numbers.",
+      "method": "Follow the web's request and response rules properly: right method, honest status code, correct headers, and an encrypted connection for everything private.",
+      "prompt": "What happens over HTTP between a tap on a link and the page appearing? Explain it for a kindergarten teacher who wants to retell it with two puppets, one playing the browser and one the server. Write their dialogue in about 12 lines: a question, an answer, one page that doesn't exist and one that has moved. Below it, list the real HTTP name for what each puppet did.",
+      "use": "chat",
+      "asks": [
+        "what is the difference with and without the s",
+        "port 80 what is it for",
+        "how does typing an address bring up a page",
+        "is it stateless and what does that mean",
+        "first lesson of a web developer course"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "HTTP request and response",
+      "aka": [
+        "HTTP request",
+        "HTTP response"
+      ],
+      "plain": [
+        "the message my app sends and what comes back",
+        "one question and one answer between a browser and a site",
+        "show me exactly what was sent and what the server said"
+      ],
+      "definition": "A request is the message a client sends: a method, a URL, headers and sometimes a body. The response is what comes back: a status code, headers and usually a body with the page or data.",
+      "sentence": "Paste the full HTTP request and the response here, because the error message alone doesn't tell us which side is wrong.",
+      "method": "Show the complete message sent and the complete reply: method, address, headers, body and status code, with passwords and tokens removed.",
+      "prompt": "Explain this HTTP request and response line by line, as if I've never seen one, then tell me why the library refused my hold and what I should send instead.\n\nPOST /holds HTTP/1.1\nHost: catalog.example.org\nContent-Type: application/json\n\n{\"card\": \"88213\", \"book\": \"Tents and knots\"}\n\nHTTP/1.1 422 Unprocessable Content\nContent-Type: application/json\n\n{\"error\": \"book must be a catalog number\"}",
+      "use": "chat",
+      "asks": [
+        "what happens when i press enter in the browser",
+        "curl v shows lines with arrows",
+        "status and body and headers explained",
+        "my app asks the server and gets nothing",
+        "copy as curl from the network tab"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md"
+      ]
+    },
+    {
+      "title": "HTTP method",
+      "aka": [
+        "HTTP verb"
+      ],
+      "plain": [
+        "the word that says read it or change it or delete it",
+        "should this call be a get or a post",
+        "which action my request is asking for"
+      ],
+      "definition": "The word at the start of a web request that says what it wants to do: GET reads, POST creates or sends, PUT replaces, PATCH changes part, and DELETE removes.",
+      "sentence": "That's the wrong HTTP method: a GET should never delete anything, because crawlers follow every link.",
+      "method": "Match each action to the right verb: read without changing anything, create, replace, update part, or delete. Make reads safe to repeat.",
+      "prompt": "Fix every wrong HTTP method in our storage crate rental API: GET /crates/new?size=40, POST /crates/list, GET /crates/17/delete, POST /crates/17/updateNotes, PUT /crates/17/rent. Return a table with the old route, the new method and path, and a one-line reason. Mark which calls are safe to repeat after a timeout. Older phone apps still use the current routes, so suggest how both can work side by side for three months.",
+      "use": "chat",
+      "asks": [
+        "405 not allowed error",
+        "put or patch for changing a phone number",
+        "does a link do the same as a form submit",
+        "delete through a web form does not work",
+        "crawler followed my remove link and wiped the data"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "HTTP header",
+      "aka": [
+        "Request header",
+        "Response header"
+      ],
+      "plain": [
+        "extra information sent along with a page",
+        "hidden name and value lines around the real content",
+        "the envelope details of a web message"
+      ],
+      "definition": "A name and value sent along with a web request or response, separate from the content. Headers carry details such as the format, the language, login tokens and caching rules.",
+      "sentence": "The price list downloads instead of opening because one response header says attachment.",
+      "method": "List the extra name and value lines sent with each request and response, say what each one does, and remove any that reveal server details.",
+      "prompt": "When a parent reports a problem at our second-hand uniform shop, Thandi can't find it in the logs. Add Express middleware that puts one HTTP header, X-Request-Id, on every response. Reuse the incoming value if it is a valid UUID, otherwise create one. Write it into each log line, and show it in small text on the error page so a parent can read it out over the phone. Test both cases.",
+      "use": "code",
+      "asks": [
+        "where do i put the authorization bearer token",
+        "what is cache control no store",
+        "curl capital h option",
+        "see what my server sends besides the page",
+        "x forwarded for shows the visitors real number"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://cheatsheetseries.owasp.org/IndexASVS.html"
+      ]
+    },
+    {
+      "title": "HTTP status code",
+      "aka": [
+        "status code",
+        "response code",
+        "HTTP response code"
+      ],
+      "plain": [
+        "the number a server sends back to say how the request went",
+        "what does 404 or 200 mean",
+        "the three digits that tell a program if it worked"
+      ],
+      "definition": "The three-digit number a server sends with every answer. Numbers in the 200s mean success, 300s a redirect, 400s a problem with the request, and 500s a problem on the server.",
+      "sentence": "What status code do you get back when the cart is empty?",
+      "method": "Return the status number that truly matches each outcome, send a short machine-readable reason with every failure, and never report success when something went wrong.",
+      "prompt": "Audit the status codes in our campground booking API (Express). Every route returns 200, with {\"ok\": false} in the body when something fails. For each route in routes/bookings.js, list the possible outcomes and the HTTP status code each should return: site already taken, date in the past, missing phone number, booking not found, payment provider down. Then change the code and update the tests. Keep the body format so the old phone app still works.",
+      "use": "code",
+      "asks": [
+        "got a 418 and the docs do not mention it",
+        "page is gone but google still lists it",
+        "my script thinks everything is fine though the order failed",
+        "uptime checker shows 301, is that bad",
+        "what should the api say for something we deleted"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Email, browsers and cloud"
+        }
+      ]
+    },
+    {
+      "title": "HTTP redirect",
+      "aka": [
+        "Redirect",
+        "301 redirect",
+        "302 redirect",
+        "URL redirect"
+      ],
+      "plain": [
+        "send people from the old link to the new one",
+        "my page moved and I don't want to lose visitors",
+        "the site jumps to another address by itself"
+      ],
+      "definition": "A response that tells the browser to go to a different address instead. A 301 says the page has moved for good; a 302 says it has moved only for now.",
+      "sentence": "Put a 301 redirect on the old catalog page, because half the links out there still point to it.",
+      "method": "Send visitors from each old address straight to its new one in a single hop. Use a permanent move only when it is final.",
+      "prompt": "Our 140 hot sauce pages are moving from addresses like /products/12-habanero to /sauces/habanero. Write a Python script that reads moves.csv (old,new) and generates an Nginx map with one 301 redirect per row. Stop with a clear message if an old address appears twice, or if rows form a chain or a loop. Keep query strings. Then test every row against staging and list any that don't reach a 200 after exactly one hop.",
+      "use": "code",
+      "asks": [
+        "too many of them error in chrome",
+        "changed my domain and google still shows the old name",
+        "htaccess line to send old product links to the new",
+        "after login bring them back to their page",
+        "short link that goes to a long one"
+      ],
+      "caution": "Browsers remember a permanent redirect for a long time, so test with a temporary one first.",
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md"
+      ]
+    },
+    {
+      "title": "Redirect loop",
+      "aka": [
+        "Too many redirects",
+        "Infinite redirect"
+      ],
+      "plain": [
+        "the page keeps sending the browser back and forth and never opens",
+        "two addresses each point to the other one",
+        "the site sent me around in circles and the browser gave up"
+      ],
+      "definition": "A fault where one address sends the browser to a second one, which sends it back again, until the browser stops trying. Common causes are clashing rules for HTTPS, www or sign-in pages.",
+      "sentence": "You'll get a redirect loop if the www rule and the HTTPS rule disagree about the final address.",
+      "method": "Trace every hop from the first address to the last, show which rule sent each one, and leave a single rule that goes straight to the final address.",
+      "prompt": "Our print shop's site fails with \"too many redirects\" since we put it behind a CDN. The CDN talks to our server over plain HTTP, and our nginx rule sends all HTTP traffic to HTTPS. Explain step by step how that makes a redirect loop. Then fix it without turning off HTTPS, and give a curl command that shows each hop.",
+      "use": "code",
+      "asks": [
+        "everything broke right after i turned on cloudflare ssl",
+        "wordpress admin will not load since i changed the domain",
+        "clearing cookies fixes it for a minute",
+        "login takes me to home and home takes me to login",
+        "chrome says this page is not working"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Email, browsers and cloud"
+        }
+      ]
+    },
+    {
+      "title": "401 and 403 errors",
+      "aka": [
+        "401 Unauthorized",
+        "403 Forbidden"
+      ],
+      "plain": [
+        "the server does not know who i am or will not let me in",
+        "signed in but the page still says no",
+        "not logged in versus no permission"
+      ],
+      "definition": "Two refusals that mean different things. A 401 says the server doesn't know who you are: sign in, or send a valid token. A 403 says that signing in again won't help, because you aren't allowed to do this.",
+      "sentence": "You're getting 403 Forbidden, so your password is fine and somebody has to give you the editor role.",
+      "method": "Separate \"not signed in\" from \"signed in but not allowed\": use the right code for each, send the first case to sign-in, and show the second a clear message.",
+      "prompt": "Fix the 401 and 403 errors in our school nurse portal (ASP.NET Core API, Angular front end). An expired login and a missing role both return 403 today, so nurses sign in again for nothing. Return 401 when the token is missing or expired, 403 when the role isn't allowed. On 401 the front end should refresh the token once; on 403 it should say who can grant access. Add tests for a missing token, an expired token, a wrong role and a right one.",
+      "use": "code",
+      "asks": [
+        "api key worked yesterday and today every call is rejected",
+        "staff member can open reports but not payroll",
+        "should an expired session take people to the login screen",
+        "client clicks my drive link and gets access denied",
+        "postman works and my code gets refused"
+      ]
+    },
+    {
+      "title": "5xx server errors",
+      "aka": [
+        "500 Internal Server Error",
+        "502 Bad Gateway",
+        "503 Service Unavailable",
+        "504 Gateway Timeout"
+      ],
+      "plain": [
+        "the website broke on its own side and not because of me",
+        "what is the difference between 500 and 502 and 504",
+        "the page says something went wrong on our end"
+      ],
+      "definition": "Status codes saying the server failed, not the visitor. 500 is a crash in the app, 502 a bad answer from the app behind a proxy, 503 overloaded or down for maintenance, and 504 a reply that took too long.",
+      "sentence": "We logged forty 5xx server errors overnight, all from one report that runs out of memory.",
+      "method": "Find whether the app, the proxy or an overloaded server produced the failure, start from the logs at the exact time, fix the cause, and show visitors a helpful page.",
+      "prompt": "Our parking app shows 502 Bad Gateway for about a minute after each deploy, and now and then a 504 when someone exports a full year of tickets. The setup is nginx, Gunicorn with three workers, and Django. What do these two 5xx server errors mean here, and which log do I open first for each? Give the exact commands, then suggest a deploy step and an export design that stop both.",
+      "use": "code",
+      "asks": [
+        "customers email me screenshots of a white page with nginx on it",
+        "hosting company blames my code and my coder blames hosting",
+        "fine until lunchtime then it falls over",
+        "each release costs us a minute of angry calls",
+        "exporting a big spreadsheet gives up at 60 seconds"
+      ]
+    },
+    {
+      "title": "Content type",
+      "aka": [
+        "MIME type",
+        "Media type",
+        "Content-Type header"
+      ],
+      "plain": [
+        "a label that says this is a picture or a page or data",
+        "the browser downloads my file instead of showing it",
+        "tell the receiver what format is coming"
+      ],
+      "definition": "A label such as text/html or application/json that tells the receiver what format the content is in. With the wrong one, a browser may show code as text or download a page instead of opening it.",
+      "sentence": "The service sends JSON, but its content type says plain text, so our client refuses to read it.",
+      "method": "Label everything you send with its true format and character set, and check the label of everything you receive before reading it.",
+      "prompt": "When listeners click an old show on our radio station's site, the browser downloads a file instead of playing it. Running curl -I shows Content-Type: application/octet-stream. The files are MP3 and Ogg, sent by a Flask route in archive.py. Set the right content type for each extension, refuse anything else, and add a test for all three cases.",
+      "use": "code",
+      "asks": [
+        "pdf opens as strange text",
+        "my json is treated as plain text",
+        "css not applied because of strict checking",
+        "image shows as code in the browser",
+        "415 unsupported error from the api"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "URL",
+      "aka": [
+        "Uniform Resource Locator",
+        "Web address"
+      ],
+      "plain": [
+        "the link you type at the top of the browser",
+        "what do the parts of this link mean",
+        "where exactly on the internet a page lives"
+      ],
+      "definition": "The address of something on the web, made of parts: the scheme (https), the host, the path, the query after a question mark, and the fragment after a #.",
+      "sentence": "Send me the full URL, including everything after the question mark, or I'll see a different search.",
+      "method": "Keep addresses short, readable and stable: lowercase words with hyphens, no private details, and one address for each page.",
+      "prompt": "Take this URL apart for a beginner: https://shop.example.com:8443/goggles/kids?color=blue&size=s#reviews. Make a table with each piece, its proper name and its job. Which pieces does the server receive, and which stays in the browser? What would I see if I deleted each one? End with three practice addresses and put the answers at the very bottom.",
+      "use": "chat",
+      "asks": [
+        "difference between a domain and the whole address",
+        "what is the part after the hashtag",
+        "copy the exact location of an article",
+        "how long can a web link be",
+        "relative or absolute in my menu"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Email, browsers and cloud"
+        }
+      ]
+    },
+    {
+      "title": "URL encoding",
+      "aka": [
+        "Percent-encoding"
+      ],
+      "plain": [
+        "why spaces turn into %20 in a link",
+        "my link breaks when the name has an ampersand",
+        "make odd characters safe inside a web address"
+      ],
+      "definition": "Writing characters that are not allowed or have a special meaning in a web address as a percent sign and a code, so a space becomes %20 and an ampersand becomes %26.",
+      "sentence": "The search for salt & pepper breaks because nobody did the URL encoding, so everything after the ampersand is lost.",
+      "method": "Encode every value that goes into a web address, one value at a time, with the standard library function, and never encode the same value twice.",
+      "prompt": "In our language exchange club's JavaScript site, buildSearchLink(\"Español & 中文\", \"São Paulo\") loses everything after the ampersand. Find the hand-joined strings in src/links.js and fix the URL encoding with URLSearchParams. Also look for values that get encoded twice and turn into %2520. Test spaces, plus signs, accents, Chinese characters, slashes and an empty city.",
+      "use": "code",
+      "asks": [
+        "percent 20 all over my file names",
+        "search for c++ becomes c with two spaces",
+        "encodeuricomponent when do i use it",
+        "plus sign in the email disappears",
+        "japanese product names in links look terrible"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "URL rewrite",
+      "aka": [
+        "URL rewriting",
+        "Rewrite rule"
+      ],
+      "plain": [
+        "show a clean link while the server loads the ugly one",
+        "hide the question marks in my page addresses",
+        "load another file without the visitor noticing"
+      ],
+      "definition": "A server rule that quietly maps the address a visitor asked for to a different file or address inside. Unlike a redirect, the browser's address bar does not change.",
+      "sentence": "Add a URL rewrite so /bees/spring really loads index.php and the visitor never sees the difference.",
+      "method": "Map clean public addresses to the real files or scripts on the server without changing what the visitor sees in the address bar.",
+      "prompt": "A beekeepers' club has an old PHP site with addresses like /page.php?topic=swarms&lang=en. Visitors should see /en/swarms. Write the Apache .htaccess URL rewrite, leave images and CSS alone, and send anyone who arrives at an old address to the new one with a 301. Explain how the two rules avoid looping. Then list five addresses I should try by hand.",
+      "use": "code",
+      "asks": [
+        "index.php?id=7 should look like /shoes/red",
+        "wordpress pretty links give 404 on nginx",
+        "react page not found after refresh",
+        "htaccess rule for all pages to one file",
+        "remove .html from the end of my addresses"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md"
+      ]
+    },
+    {
+      "title": "Referrer",
+      "aka": [
+        "Referer header",
+        "HTTP referrer"
+      ],
+      "plain": [
+        "which page did this visitor come from",
+        "find out what site is sending people to us",
+        "the previous page my browser tells the next one about"
+      ],
+      "definition": "The address of the page a visitor came from, which the browser can send with the next request. The header is spelled Referer, an old spelling mistake, and privacy settings often shorten or remove it.",
+      "sentence": "Going by the referrer, most of last week's visitors came from one gardening forum.",
+      "method": "Record which page visitors came from when the browser shares it, count blank values separately, and never use it as a security check.",
+      "prompt": "Last week's visits to a compost bin shop, by referrer: blank 412, a gardening forum 260, a search engine 198, our own cart page 75, a webmail site 31. What does each one probably mean, why is blank the biggest group, and why does our own page show up? Tell me which conclusions would be unsafe, and suggest two ways to label our newsletter links.",
+      "use": "chat",
+      "asks": [
+        "google analytics says direct for half my traffic",
+        "did they come from facebook or from the newsletter",
+        "policy no when cross origin what is it",
+        "hide where i came from",
+        "other shops steal my images so check the calling page"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md"
+      ]
+    },
+    {
+      "title": "HTTP/2 and HTTP/3",
+      "aka": [
+        "HTTP/2",
+        "HTTP/3"
+      ],
+      "plain": [
+        "the newer faster ways for browsers to load pages",
+        "fetch many small files at once over one connection",
+        "is my site still using the old web version"
+      ],
+      "definition": "Newer versions of the web's protocol. HTTP/2 sends many requests at once over one connection; HTTP/3 does the same over QUIC, which is built on UDP, so a lost packet holds up only its own stream.",
+      "sentence": "Turning on HTTP/2 helped more than joining all our icons into one file ever did.",
+      "method": "Let one connection carry many requests at once, drop old tricks such as splitting files over several domains, and keep a fallback for older clients.",
+      "prompt": "Check whether HTTP/2 and HTTP/3 are really on for our site, and switch them on if not. Nginx 1.26 on Debian, certificate already installed, 48 small images on the home page. Show the config lines, the firewall port HTTP/3 needs, and the header that tells browsers it is available. Give me commands that show which version a client uses. Our readers sit at a wind farm with a weak mobile link, so say honestly how much improvement to expect.",
+      "use": "code",
+      "asks": [
+        "turn on h2 in nginx",
+        "quic udp 443 do i need to open it",
+        "do i still need to bundle all my scripts",
+        "lighthouse says use a modern protocol",
+        "site is slow on mobile with packet loss"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Streaming response",
+      "aka": [
+        "Response streaming",
+        "Token streaming"
+      ],
+      "plain": [
+        "show the answer word by word while it is being written",
+        "send the first part now and the rest as it comes",
+        "stop making people stare at an empty box"
+      ],
+      "definition": "Sending a reply piece by piece as it is produced, instead of waiting until all of it is ready. AI chat tools do this, so the words appear while the model is still writing.",
+      "sentence": "With a streaming response, the first words show up in half a second, even if the whole answer takes ten.",
+      "method": "Send the reply in small pieces as soon as each is ready, show them as they arrive, and handle a connection that breaks halfway.",
+      "prompt": "Translators wait 12 seconds looking at an empty box while our tool drafts a page. Turn the reply of POST /draft into a streaming response: FastAPI on the server, plain JavaScript in the browser reading response.body. Show each piece as it arrives and add a Stop button that also cancels the work on the server. If the connection drops, keep the text so far and mark it unfinished. Make sure Nginx isn't holding the pieces back.",
+      "use": "code",
+      "asks": [
+        "how does chatgpt type its answer live",
+        "users leave because the ai takes 20 seconds",
+        "print tokens as they arrive in python",
+        "stream true in the api what does it change",
+        "big export should start downloading at once"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Latency, cost and capacity"
+        }
+      ]
+    },
+    {
+      "title": "Adaptive bitrate streaming",
+      "aka": [
+        "ABR streaming",
+        "Adaptive streaming"
+      ],
+      "plain": [
+        "video that drops quality instead of stopping when the internet is slow",
+        "the picture goes blurry and then sharp again by itself",
+        "how big video sites avoid the spinning circle"
+      ],
+      "definition": "Sending video as short segments, each prepared at several quality levels. The player measures the connection and picks the best level for the next segment, so playback rarely stops. HLS and DASH are the two common formats.",
+      "sentence": "Switching to adaptive bitrate streaming got rid of most complaints from our viewers in the countryside.",
+      "method": "Prepare each video at several quality levels in short segments, let the player switch between them as the connection changes, and start low so playback begins quickly.",
+      "prompt": "Set up adaptive bitrate streaming for a chess coach's lessons. Write an ffmpeg command that turns lesson.mp4 (1080p, 45 minutes) into HLS with 6-second segments at 360p, 720p and 1080p, plus the master playlist. Add a small HTML page that plays it with hls.js and falls back to native playback in Safari. The notation beside the board is small text, so tell me if 360p is still readable enough.",
+      "use": "code",
+      "asks": [
+        "my lesson freezes on phones but looks fine on my laptop",
+        "one mp4 of 900 mb on the page and viewers leave",
+        "netflix never buffers, how do they do it",
+        "parents watch the recital on train wifi",
+        "should i encode in 480 and 1080 both"
+      ]
+    },
+    {
+      "title": "Server-sent events",
+      "aka": [
+        "SSE"
+      ],
+      "plain": [
+        "the server pushes news to an open page",
+        "the screen updates itself without reloading",
+        "one-way live updates into the browser"
+      ],
+      "definition": "A simple way for a server to keep one web connection open and push updates to the browser as they happen. Messages go in one direction only, and the browser reconnects by itself if the line drops.",
+      "sentence": "Server-sent events are enough here, because the screen only listens and never sends anything back.",
+      "method": "Push updates from the server over one long open connection, number each one, and resume from the last number after a disconnect.",
+      "prompt": "The screen in a dental waiting room shows which patient number is next, and it reloads the whole page every 10 seconds. Replace that with server-sent events: Node and Express, GET /queue/events, a heartbeat every 20 seconds, and an id on every message so a screen that reconnects gets what it missed. Send numbers only, never names. Include the browser code.",
+      "use": "code",
+      "asks": [
+        "my dashboard should get fresh numbers from the backend by itself",
+        "live score on my page without polling",
+        "progress of a long import shown to the visitor",
+        "push news to an open dashboard but no replies needed",
+        "connection drops and should come back by itself"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "WebSocket",
+      "aka": [],
+      "plain": [
+        "an open line where both sides can talk any time",
+        "live chat without refreshing the page",
+        "two people see each other's changes at once"
+      ],
+      "definition": "A connection between browser and server that stays open so both sides can send messages at any moment. It suits chat, games and shared editing, where a new request for each change is too slow.",
+      "sentence": "Open one WebSocket per user and send every change through it, instead of asking the server every second.",
+      "method": "Keep one two-way connection open, reconnect with growing waits after a drop, and catch up on anything missed before showing live updates again.",
+      "prompt": "Two surveyors mark the same site map from different offices. Build the shared map with React and a Node server using the ws library, over one WebSocket per person. Send each mark as a small JSON message, show the other person's cursor, check the login token before accepting the connection, and ping every 30 seconds to find dead ones. After a reconnect, load the marks that were missed. List the message types first, then write the code.",
+      "use": "code",
+      "asks": [
+        "how do i build whatsapp for the web",
+        "socket io connection fails behind nginx",
+        "multiplayer drawing board in the browser",
+        "typing indicator for my support window",
+        "stop asking the server every second if there is something new"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "WebRTC",
+      "aka": [
+        "Web Real-Time Communication"
+      ],
+      "plain": [
+        "video calls straight from one browser to another",
+        "talk live without sending everything through our server",
+        "the call works at home but stays black at the office"
+      ],
+      "definition": "A browser technology that sends live audio, video and data directly between devices. A signaling server introduces them, STUN finds their public addresses, and TURN relays the traffic when no direct path works.",
+      "sentence": "The lesson video uses WebRTC, so it goes straight between the two laptops unless a firewall blocks it.",
+      "method": "Connect the two devices directly for live audio or video, and fall back to a relay server when a strict network blocks the direct path.",
+      "prompt": "Amara's violin lessons work on home Wi-Fi, but the video stays black when a student joins from school. We use WebRTC with a small Python signaling server and one public STUN server. Explain why a strict school network breaks this, then add a TURN server (coturn): its config, the iceServers list in the browser code, and passwords that expire after a day. How can I confirm in the browser that the relay is in use?",
+      "use": "code",
+      "asks": [
+        "build something like google meet",
+        "stun and turn servers what are they",
+        "send a file directly from my browser to yours",
+        "getusermedia asks for the microphone",
+        "peer connection stays on checking"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Voice agents"
+        }
+      ]
+    },
+    {
+      "title": "HAR file",
+      "aka": [
+        "HTTP Archive file"
+      ],
+      "plain": [
+        "a recording of everything a web page asked for and got",
+        "support wants me to save the browser's traffic and send it",
+        "a file that shows which part of the page was slow"
+      ],
+      "definition": "A saved record of every network request a page made, with addresses, headers, timing and often full contents. You export it from the browser's developer tools so someone else can study a problem they can't reproduce.",
+      "sentence": "Could you record a HAR file while it happens, and strip the cookies before you send it?",
+      "method": "Read the recorded traffic, list the slowest and the failed requests, explain the likely cause, and remove cookies, tokens and personal data from anything I share.",
+      "prompt": "Our customers send us a HAR file when a page misbehaves. Write a Python script that cleans it before it leaves their computer. Remove Cookie, Set-Cookie and Authorization headers, any query parameter or JSON field named token, password or email, and all request and response bodies. Keep the URLs, status codes, sizes and timings. Then print the ten slowest requests. Include a test with a tiny made-up file that proves no secret survives.",
+      "use": "code",
+      "asks": [
+        "help desk told me to press f12 and mail them something",
+        "loads in 2 seconds here and 19 at the client's office",
+        "is it dangerous to email this to the vendor",
+        "how can the programmer see what happened on my computer",
+        "which of these 140 calls made it crawl"
+      ],
+      "caution": "It can hold live login cookies and tokens. Clean it before sharing, and sign out afterward."
+    },
+    {
+      "title": "cURL command",
+      "aka": [
+        "curl",
+        "curl request"
+      ],
+      "plain": [
+        "a line i can paste in the terminal to test an api",
+        "call a web address without a browser",
+        "the docs show a long line full of dashes and quotes"
+      ],
+      "definition": "A web request written as one line for the terminal, using the free curl program. It names the address, method, headers and data, so anyone can repeat exactly the same call and see the raw answer.",
+      "sentence": "Send me the curl that fails, without your key in it, and I'll run it from here.",
+      "method": "Give each example request as one line I can paste into a terminal, with headers and data filled in and placeholders where secrets go, and explain every option used.",
+      "prompt": "Turn this cURL command into a Python function using requests, with the key in an environment variable:\n\ncurl -X POST https://api.example.com/v1/orders -H \"Authorization: Bearer $KEY\" -H \"Content-Type: application/json\" -d '{\"item\":\"reading-glasses\",\"strength\":1.5,\"qty\":2}'\n\nAdd a 10-second timeout, raise a clear error for any 4xx or 5xx answer, and retry only when the connection could not be opened, so no order is sent twice. Explain -X, -H and -d in a sentence each.",
+      "use": "code",
+      "asks": [
+        "how to check if the endpoint replies without writing any code",
+        "turn this postman thing into python",
+        "what is dash x post in the documentation",
+        "support wants proof that their side gives the error",
+        "copy a call from the chrome network tab and run it again"
+      ],
+      "caution": "Take real keys and passwords out before pasting a command into a chat, ticket or forum."
+    },
+    {
+      "title": "IP address",
+      "aka": [
+        "IP",
+        "Internet Protocol address"
+      ],
+      "plain": [
+        "the number my computer has on the network",
+        "why two devices at home show the same number online",
+        "how data knows which machine to go to"
+      ],
+      "definition": "The number that identifies a device on a network so data can reach it, such as 192.0.2.44 in IPv4 or a much longer one in IPv6. Private addresses work only inside one local network.",
+      "sentence": "The label printer got a new IP address last night, which is why nobody can find it this morning.",
+      "method": "Tell me which numbers identify devices inside the local network and which are visible from the internet, and avoid hard-coding any that can change.",
+      "prompt": "My laptop says its IP address is 192.168.1.23, my phone says 192.168.1.40, and a website claims both are 203.0.113.9. Who is right? Compare it to a building with one street door and many rooms. Then tell me what a website can really learn from that public number, what it can't, and why my neighbor may also have a 192.168.1.23.",
+      "use": "chat",
+      "asks": [
+        "what are the four numbers with dots in my router settings",
+        "find my printer on the wifi",
+        "can someone find my home from this number",
+        "my address changes each week and my server is unreachable",
+        "block a visitor by his number"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://developers.cloudflare.com/glossary/index.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "Network port",
+      "aka": [
+        "Port number"
+      ],
+      "plain": [
+        "the number after the colon in a web address",
+        "which door on the computer a program listens at",
+        "two programs cannot use the same number at once"
+      ],
+      "definition": "A number from 0 to 65535 that tells a machine which of its programs a message is for. One address can run many services: secure websites normally use 443, SSH uses 22 and PostgreSQL uses 5432.",
+      "sentence": "The printer's admin page sits on a different network port, so add :8443 to the address.",
+      "method": "Tell me which numbers each service listens on, open only the ones that must be reachable from outside, and show how to find the program using a given one.",
+      "prompt": "Starting my crop diary app fails with \"EADDRINUSE: address already in use :::3000\". Explain in two sentences what a network port is. Then give the commands for macOS and Windows that show which program holds 3000, how to stop it safely, and how to make my Node app read its port from an environment variable, with 3000 as the default.",
+      "use": "code",
+      "asks": [
+        "error says eaddrinuse when i start the app",
+        "why do i type 3000 to see my own site",
+        "router form wants to know which ones to open for email",
+        "something is holding 8080 and i cannot find it",
+        "can i put two sites on a single box"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "Localhost",
+      "aka": [
+        "Loopback address",
+        "127.0.0.1"
+      ],
+      "plain": [
+        "my own computer seen as a website address",
+        "the site works here but nobody else can open my link",
+        "the address a program uses to talk to its own machine"
+      ],
+      "definition": "The name for the computer you are using right now, seen as a network address: 127.0.0.1, or ::1 in IPv6. Traffic sent there never leaves the machine, so only that machine can open what runs on it.",
+      "sentence": "It's only on localhost for now, so I'll share my screen instead of sending you a link.",
+      "method": "Keep the development version reachable only from my own machine, read every service address from settings, and point out any place where a local address would break after deployment.",
+      "prompt": "My React page calls http://localhost:5000/api and works on my laptop. On the real server, every visitor gets a network error. Explain why, thinking about whose computer localhost means inside a visitor's browser. Then change the Vite project so the API address comes from one setting for development and another for production, and show how to find leftover local addresses in the finished build.",
+      "use": "code",
+      "asks": [
+        "friend clicked what i sent her and got cannot connect",
+        "app in docker cannot find the database next to it",
+        "tutorial says visit port 8000, where is that",
+        "see my unfinished page on my phone over wifi",
+        "is anything i build at home public already"
+      ]
+    },
+    {
+      "title": "Socket",
+      "aka": [
+        "Network socket"
+      ],
+      "plain": [
+        "the end of a connection that a program reads from and writes to",
+        "two programs talking over the network through an open line",
+        "get live readings from a device with its own ip address"
+      ],
+      "definition": "One end of a network connection, which a program opens to send and receive data. It is identified by an address, a port and a protocol such as TCP or UDP. A WebSocket is a separate, higher-level protocol made for web pages.",
+      "sentence": "Every time the wifi blinks, the scanner drops its socket and our software never opens a new one.",
+      "method": "Open the connection with a timeout, handle partial reads, disconnects and many clients at once, and always close it when the work is done.",
+      "prompt": "Write a Python program that opens a TCP socket to the weighing scale at a cattle auction, 192.168.1.40 port 4001. The scale sends lines like \"LOT 118 1415 lb\". Read them, handle a line that arrives in two pieces, reconnect with growing waits if the link drops, and save lot, weight and time to SQLite. Include a fake scale script so I can test without the real one.",
+      "use": "code",
+      "asks": [
+        "barcode gun is on ethernet, how do i pick up what it scans",
+        "python bind and listen example",
+        "too many open files on my chat server",
+        "reset by peer in the middle of a transfer",
+        "how do i pass messages between two computers without http"
+      ]
+    },
+    {
+      "title": "OSI model",
+      "aka": [
+        "OSI layers",
+        "Seven-layer model"
+      ],
+      "plain": [
+        "the seven levels people use to explain networks",
+        "find out which level of the connection is broken",
+        "from the cable at the bottom to the app at the top"
+      ],
+      "definition": "A way to describe networking in seven layers, from the physical cable at layer 1 to the app at layer 7. It helps people say where a problem is, though real networks follow it only loosely.",
+      "sentence": "In OSI model terms, the cable and the addressing are fine, so the problem is up at layer 7.",
+      "method": "Check the connection from the bottom up: cable or Wi-Fi, address, port, encryption, then the application. Stop at the first layer that fails and report it.",
+      "prompt": "Use the OSI model to help me find out why a small-town library's self-checkout machine is offline. The cable light is green, the machine has an address, it can ping the router, and it can't reach catalog.example.org on port 443. Say what each fact proves, starting at layer 1, then give me one test to run next. One step at a time: wait for my result before the next test.",
+      "use": "chat",
+      "asks": [
+        "exam question about layers physical data link network",
+        "what does layer 7 load balancer mean",
+        "mnemonic please do not throw sausage pizza away",
+        "is the cable or the router or the app at fault",
+        "at which layer do switches work"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "TCP and UDP",
+      "aka": [
+        "TCP",
+        "UDP",
+        "Transmission Control Protocol",
+        "User Datagram Protocol"
+      ],
+      "plain": [
+        "careful delivery or fast delivery between computers",
+        "should lost pieces be sent again or skipped",
+        "the two basic ways machines send data"
+      ],
+      "definition": "Two ways to send data between machines. TCP sets up a connection and makes sure everything arrives complete and in order; UDP just sends packets, which is faster but lets some get lost.",
+      "sentence": "Position updates go over UDP, because a late one is useless anyway, but the chat needs TCP.",
+      "method": "Choose between guaranteed, ordered delivery and fast delivery that may lose pieces. Say what happens to the user when a message arrives late or never.",
+      "prompt": "TCP or UDP? Decide for each stream from a tugboat to its office: engine temperature every second, the captain's text messages, a live deck camera, the daily fuel report, and an alarm button. The radio link loses 4 percent of packets and a message takes 700 ms to go there and back. Make a table with your choice, what a lost packet would mean, and what I'd have to build myself on UDP. Name any existing protocol that already does it.",
+      "use": "chat",
+      "asks": [
+        "games use one and web pages the other why",
+        "three way handshake explained",
+        "video call may lose a bit but must not wait",
+        "which protocol do i pick in my firewall rule",
+        "packets out of order in my sensor program"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://developers.cloudflare.com/glossary/index.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "TLS",
+      "aka": [
+        "Transport Layer Security",
+        "SSL"
+      ],
+      "plain": [
+        "scramble the connection so nobody on the Wi-Fi can read it",
+        "what makes the padlock appear in the browser",
+        "keep data safe while it travels"
+      ],
+      "definition": "The protocol that encrypts a connection so nobody in between can read or change the data, and lets the browser check who the server is. People still say SSL, the name of its older, unsafe versions.",
+      "sentence": "Everything between the tablet and our server goes over TLS, so nobody on the clinic's guest Wi-Fi can read it.",
+      "method": "Encrypt every connection with a current protocol version, turn off the old unsafe ones, and never skip the certificate check to silence an error.",
+      "prompt": "Since Tuesday our old Java 8 app (8u202) can't reach the school district's order service: SSLHandshakeException, protocol_version. Their notice says TLS 1.0 and 1.1 are switched off. Our start script still contains -Djdk.tls.client.protocols=TLSv1.1. Tell me what a TLS handshake does in four plain sentences, what to change, and which openssl command shows the versions their server accepts. Leave certificate checks on.",
+      "use": "code",
+      "asks": [
+        "is it safe to bank on hotel wifi",
+        "what does the s in https stand for",
+        "your connection uses an outdated version 1.0",
+        "handshake failure when calling an api",
+        "can my internet provider read what i send"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "TLS certificate",
+      "aka": [
+        "SSL certificate",
+        "HTTPS certificate"
+      ],
+      "plain": [
+        "the browser says my site is not safe",
+        "proof that this website is really ours",
+        "the security file that runs out and must be replaced"
+      ],
+      "definition": "A file a server shows to prove it really controls its domain name, signed by a trusted certificate authority. It expires and must be renewed; a self-signed one makes browsers show a warning.",
+      "sentence": "The TLS certificate ran out on Sunday, so every visitor saw a red warning instead of the shop.",
+      "method": "Get the proof of identity for each domain from a trusted authority, renew it automatically, and warn me two weeks before it expires.",
+      "prompt": "Nobody technical looks after our mosque's prayer times site, so the TLS certificate has to renew itself. Ubuntu 24.04, Nginx, example.org and www.example.org. Use Certbot. I need the install commands, a dry run that proves renewal works, and a small daily script that emails a volunteer when fewer than 14 days are left. Add three sentences for that volunteer on what visitors will see if it all fails.",
+      "use": "code",
+      "asks": [
+        "net err cert date invalid",
+        "how do i get free https with lets encrypt",
+        "renew it before it expires on friday",
+        "common name mismatch on www",
+        "self signed warning on my home server"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://developers.cloudflare.com/glossary/index.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "TLS termination",
+      "aka": [
+        "SSL offloading",
+        "SSL termination",
+        "TLS offloading"
+      ],
+      "plain": [
+        "the front server unlocks the https traffic and passes it on",
+        "where should the security certificate live when i have four servers",
+        "the app behind sees http even though visitors use https"
+      ],
+      "definition": "Decrypting HTTPS traffic at a proxy or load balancer in front, which then passes it to the app, often as plain HTTP. Certificates live in one place, but the last stretch needs protection of its own.",
+      "sentence": "With TLS termination at the load balancer, we renew one certificate instead of nine.",
+      "method": "Decrypt secure traffic at the front proxy, tell the app which protocol the visitor really used, and encrypt again on the inside wherever the network is not fully trusted.",
+      "prompt": "Since we moved TLS termination to a load balancer in front of two Rails servers, sign-in cookies marked Secure disappear and password reset emails contain http:// links. Explain what changed and fix both: which forwarded header the balancer must send, which Rails setting to change, and how to stop outsiders from faking that header. When should we also encrypt the stretch between balancer and app?",
+      "use": "code",
+      "asks": [
+        "renewing the padlock on each box by hand is killing me",
+        "links in our emails start with http since we added nginx",
+        "cookies marked secure are not being set anymore",
+        "does encryption stop before it reaches my node process",
+        "auditor asked about our private network"
+      ]
+    },
+    {
+      "title": "DNS",
+      "aka": [
+        "Domain Name System"
+      ],
+      "plain": [
+        "how a site name turns into a computer's number",
+        "the phone book of the internet",
+        "some people still see the old site after we moved"
+      ],
+      "definition": "The internet's lookup system that turns names such as example.com into the numeric addresses computers use. A resolver, often run by your internet provider, finds the answer and remembers it for a while.",
+      "sentence": "The new server is up, but DNS still points to the old one, so some people see yesterday's site.",
+      "method": "Check what address the name resolves to from several places, compare it with the server that should answer, and allow for old answers being remembered.",
+      "prompt": "We moved a crop diary app to a new server an hour ago. Farmers in one valley see the old version; everyone else sees the new one. Could this be DNS? Explain how two people can get different answers at the same moment, then give me commands for Windows and Linux that show what a farmer's computer is told. The old TTL was 86400 seconds, so how long must the old server stay on?",
+      "use": "chat",
+      "asks": [
+        "server ip address could not be found",
+        "i bought a domain and it does not lead to my site",
+        "how long until the change is seen worldwide",
+        "type 8.8.8.8 in the settings why",
+        "nslookup shows the old number"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://developers.cloudflare.com/glossary/index.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "Domain name",
+      "aka": [
+        "Domain",
+        "Web domain"
+      ],
+      "plain": [
+        "the name people type to reach my shop",
+        "which ending should I buy for my website",
+        "the thing I pay for every year to keep my site's name"
+      ],
+      "definition": "The human-readable name of a site, such as example.com, which you register for a yearly fee. The last part, such as .com or .ca, is the top-level domain.",
+      "sentence": "Buy the domain name before you print the labels, because someone else may already own it.",
+      "method": "Suggest short names that are easy to say and spell, avoid hyphens and numbers, and remind me to check availability and trademarks before paying.",
+      "prompt": "Help me choose a domain name for a second-hand uniform shop run by two parents. We'll say it aloud at school gates, so people must be able to spell it after hearing it once. Give me 15 ideas under 14 letters, none that turns into an odd word when read without spaces. Compare .com, .shop and .org for us in three lines. You can't see what is taken, so explain how to check.",
+      "use": "chat",
+      "asks": [
+        "is the dot com for my bakery still free",
+        "how much does a web name cost per year",
+        "my name expired and someone else grabbed it",
+        "dot shop or dot ca or dot com",
+        "move my name from godaddy to another company"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "Subdomain and apex domain",
+      "aka": [
+        "Subdomain",
+        "Apex domain",
+        "Root domain",
+        "Naked domain"
+      ],
+      "plain": [
+        "put a word in front of my site name for the shop",
+        "the bare site name without www",
+        "should the blog be its own address or a folder"
+      ],
+      "definition": "The apex domain is the bare name, such as example.com. A subdomain puts a word in front, such as shop.example.com, and can point to a completely different server.",
+      "sentence": "The shop lives on a subdomain, and the apex domain still shows the old blog.",
+      "method": "Decide which address each part of the site uses, and send the version with www and the version without it to the same place.",
+      "prompt": "Plan the addresses for a hot sauce company. The apex domain, example.com, tells our story, and we still need a shop, a staff login, a test version and a help center run by an outside tool. For each one, choose a subdomain or a path like example.com/shop, and give the reason. Think about search results, cookies shared between them, and who controls each server. Finish with the DNS entries to create.",
+      "use": "chat",
+      "asks": [
+        "works with www but not without it",
+        "do i need to buy blog dot mysite separately",
+        "staging version on test dot mysite",
+        "google seo folder or separate prefix for my store",
+        "cname is not allowed at the root"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md"
+      ]
+    },
+    {
+      "title": "DNS record",
+      "aka": [
+        "DNS entry"
+      ],
+      "plain": [
+        "the settings line that tells the internet where my name points",
+        "what do I paste in my domain settings to connect email",
+        "the entry a tool asks me to add to prove I own the site"
+      ],
+      "definition": "One entry in a domain's settings that says where something lives. An A record gives a server's address, CNAME points to another name, MX handles email, and TXT holds text such as ownership proofs.",
+      "sentence": "Add the DNS record they sent you, a TXT one, and the mail tool will verify the domain within the hour.",
+      "method": "List every entry the domain needs with its type, name, value and time to live, and say which existing entries must not be touched.",
+      "prompt": "Mail for our language exchange club stopped arriving right after I changed the domain settings for a new website. Before, there were three entries: A 198.51.100.7, MX mail.example.net, TXT \"v=spf1 include:example.net -all\". Now only one DNS record is left: A 203.0.113.20. What did I delete, what does each one do, and what should I put back first? Give me a table I can copy with type, name and value.",
+      "use": "chat",
+      "asks": [
+        "my newsletter tool wants a txt entry",
+        "mx for google workspace where do i put it",
+        "mail stopped after i changed hosting",
+        "what is an a and what is a cname",
+        "copy these values to godaddy or cloudflare"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md",
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "DNS propagation",
+      "aka": [],
+      "plain": [
+        "i changed where my domain points but some people still see the old site",
+        "how long until a new web address works everywhere",
+        "my phone shows the new page and the office still shows the old one"
+      ],
+      "definition": "The time until a changed DNS record is seen everywhere, from minutes to about two days. Nothing is actually sent out: servers around the world keep the previous answer until its time to live runs out.",
+      "sentence": "Don't cancel the old host yet, because DNS propagation could take until tomorrow night.",
+      "method": "Plan the switch so nobody notices: lower the record's lifetime a day or more ahead, keep the old server running, check answers from several resolvers, then raise it again.",
+      "prompt": "I'm moving a funeral director's website and email to new servers next Thursday. The A and MX records have a TTL of 86400 seconds. Make a timeline that avoids trouble with DNS propagation: when to lower the TTL and to what, when to switch each record, how to check the result with dig from outside our network, and how long to keep both old servers running. No message from a family may get lost.",
+      "use": "chat",
+      "asks": [
+        "moved hosts on friday and my aunt lands on last year's homepage",
+        "email stopped arriving after switching providers",
+        "registrar says allow 48 hours, can i speed it up",
+        "half my customers get the parked placeholder",
+        "when is it safe to cancel the former hosting"
+      ],
+      "caution": "Lowering the TTL helps only after the old, longer one has run out.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "SMTP and IMAP",
+      "aka": [
+        "SMTP",
+        "IMAP"
+      ],
+      "plain": [
+        "the settings my mail app asks for to send and receive",
+        "one system for sending mail and another for reading it",
+        "why I can get messages but not send them"
+      ],
+      "definition": "The two protocols behind everyday email. SMTP sends messages out and passes them between mail servers; IMAP lets your phone and laptop read and sort the same mailbox kept on the server.",
+      "sentence": "Sending works but nothing arrives, so SMTP is fine and it's the IMAP settings you should check.",
+      "method": "Set up sending and reading mail as two separate encrypted connections, each with its own server name, port and login, and test them one at a time.",
+      "prompt": "Write a Python script for a butcher who takes orders by email. Over IMAP, read the unread messages in the folder Orders, pull out name, cut, weight and pickup day, and add a row to orders.csv. Over SMTP, reply with a short confirmation. Standard library only, passwords from environment variables. Move anything you can't understand to a folder called Check by hand. Add a dry-run option that sends nothing.",
+      "use": "code",
+      "asks": [
+        "outlook asks for incoming and outgoing server",
+        "port 587 or 465 for my mail",
+        "contact page script cannot send email",
+        "mail deleted on the phone also disappears on the laptop",
+        "pop3 or the other one for my old computer"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://developers.cloudflare.com/glossary/index.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Email, browsers and cloud"
+        }
+      ]
+    },
+    {
+      "title": "Subnet",
+      "aka": [
+        "Subnetwork",
+        "CIDR block"
+      ],
+      "plain": [
+        "split our network into separate parts",
+        "what the slash and number after an address mean",
+        "keep guest phones apart from office computers"
+      ],
+      "definition": "A smaller section of a network, covering one range of addresses. CIDR notation writes its size after a slash: 10.0.4.0/24 holds 256 addresses, while a /28 holds only 16.",
+      "sentence": "Give the cameras their own subnet, and don't let it reach the one with the accounts computer.",
+      "method": "Divide the network into separate address ranges by purpose, leave room to grow, and show the first, last and total usable addresses of each.",
+      "prompt": "Divide 10.20.0.0/22 for a radio station: 120 office devices, 40 studio machines, 60 guest phones and 10 servers. Give each group its own subnet. Show the range in CIDR notation, the first and last usable address, and how many are spare. Do the arithmetic step by step, since I'm learning. Then say which groups should be able to reach each other.",
+      "use": "chat",
+      "asks": [
+        "what does 255.255.255.0 mean",
+        "192.168.0.0/24 how many machines fit",
+        "aws asks for a range when i create a vpc",
+        "put the security cameras on their own network",
+        "overlapping ranges error when linking two offices"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "Firewall",
+      "aka": [],
+      "plain": [
+        "block strangers from connecting to my server",
+        "which doors on this machine should be open",
+        "the guard that decides what traffic gets in"
+      ],
+      "definition": "A filter that allows or blocks network traffic according to rules about who is connecting and to which port. Cloud providers offer the same thing under the name security group.",
+      "sentence": "The database is fine; the firewall just doesn't let the new server through on port 5432.",
+      "method": "Block all incoming traffic by default, open only the ports that are needed, limit each to known sources, and explain every rule.",
+      "prompt": "Look over the firewall on a server that runs a storage crate shop. Open to everyone: 22, 80, 443, 3306, 8080. Open to the office only: 9100. The site runs on 443, only the app on the same machine uses MySQL, and 8080 was for a test in March. Say what to close, what to limit and why. Then write the ufw commands in a safe order, so I don't lock myself out of SSH.",
+      "use": "code",
+      "asks": [
+        "windows asks if this program may use public networks",
+        "ufw allow 22 on my linux box",
+        "my game server is not reachable from outside",
+        "only the office may reach the database port",
+        "someone from abroad tries to log in all night"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://developers.cloudflare.com/glossary/index.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "Proxy server",
+      "aka": [
+        "Forward proxy",
+        "Proxy"
+      ],
+      "plain": [
+        "all our office traffic goes out through one middle computer",
+        "a go-between that fetches pages for me",
+        "downloads fail at school but work at home"
+      ],
+      "definition": "A go-between that makes web requests on behalf of a computer or a whole office. The site sees the proxy's address, and the proxy's owner can filter, log or cache what passes through.",
+      "sentence": "Downloads fail at school because everything has to go through the proxy server, and our script ignores it.",
+      "method": "Send outgoing requests through the network's go-between when one is set, read its address from the environment, and list the hosts that should skip it.",
+      "prompt": "npm install works at home but times out at the port office where I work, since all traffic must pass through a proxy server at proxy.example.org:3128. Git fails too. Show me the settings on Windows 11 for npm, Git and pip, which hosts to exclude, and how to undo it all at home. Don't switch off certificate checks; Hedda in IT can give me a certificate file if one is needed.",
+      "use": "code",
+      "asks": [
+        "pip install says cannot connect through company network",
+        "netflix thinks i am in another country",
+        "scrape a site from many addresses",
+        "corporate internet blocks youtube how does that work",
+        "set http address and port in windows internet options"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://developers.cloudflare.com/glossary/index.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "Reverse proxy",
+      "aka": [],
+      "plain": [
+        "one front door that sends each visitor to the right app",
+        "run three programs behind a single web address",
+        "hide my apps behind another server"
+      ],
+      "definition": "A server that stands in front of one or more apps and passes each incoming request to the right one. It can also handle encryption, caching and limits, so the apps stay simple and hidden.",
+      "sentence": "Put a reverse proxy in front, and both apps can share one domain and one certificate.",
+      "method": "Put one entry point in front of the apps that handles encryption, routes each address to the right app, and passes on the visitor's real details.",
+      "prompt": "One small server, three apps: a tent peg shop on port 3000, its admin page on 3001 and a photo service on 5000. Write a Caddyfile that makes Caddy the reverse proxy for all of them, with /admin reachable only from 203.0.113.0/24. The shop logs 127.0.0.1 for every visitor, so show me what to change in Express to see real addresses, and why trusting that header from anyone is risky.",
+      "use": "code",
+      "asks": [
+        "nginx in front of my node program",
+        "two docker containers and only one port 443",
+        "mysite.com/api goes to python and the rest to react",
+        "502 bad gateway from nginx",
+        "caddy or traefik for my home lab"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md"
+      ]
+    },
+    {
+      "title": "VPN",
+      "aka": [
+        "Virtual private network"
+      ],
+      "plain": [
+        "reach the office computers safely from home",
+        "a private tunnel through the public internet",
+        "work from a hotel as if I were plugged in at work"
+      ],
+      "definition": "An encrypted tunnel that connects a device to another network over the internet, as if it were plugged in there. Companies use it to reach internal tools; travelers use it on Wi-Fi they don't trust.",
+      "sentence": "Connect to the VPN first, or the turbine dashboard won't open from your hotel.",
+      "method": "Reach private systems only through an encrypted tunnel, give each person their own key, and allow access to just the machines they need.",
+      "prompt": "Four wind farm technicians need the turbine dashboard at 10.8.5.20 from home. Set up a small VPN with WireGuard on our Debian 12 server. Each person gets their own key, and only that one address goes through the tunnel. I need the server config, one sample client config, the steps for removing someone who leaves, and two checks that prove nothing else on the site network can be reached.",
+      "use": "code",
+      "asks": [
+        "open the shared drive from my kitchen table",
+        "is nordvpn worth it on airport wifi",
+        "wireguard on a raspberry pi",
+        "my laptop says tunnel connected but no internet",
+        "watch canadian tv while on holiday"
+      ],
+      "caution": "It hides your traffic from the local network, not from whoever runs the VPN, and it does not make you anonymous.",
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "Port forwarding",
+      "aka": [],
+      "plain": [
+        "send traffic that arrives at one number on to another machine",
+        "reach my home server from outside through the router",
+        "open the office database from my laptop as if it were here"
+      ],
+      "definition": "Passing traffic that arrives at one port on to a port on another machine. A router does it to let outsiders reach a device on a private network, and an SSH tunnel does it through an encrypted login.",
+      "sentence": "Instead of port forwarding for that camera, set up a VPN so strangers never see it.",
+      "method": "Connect a local port to the remote service through an encrypted login, expose nothing to the public internet that doesn't need it, and show how to close it afterward.",
+      "prompt": "The PostgreSQL server at our cheese plant accepts connections only from its own network. I have SSH access to one machine there, gate.example.com. Show me port forwarding with ssh so pgAdmin on my Windows laptop can connect through localhost:5433. The database host is db.internal. Explain every part of the command, how to close it, and why this is safer than opening 5432 on the router.",
+      "use": "code",
+      "asks": [
+        "friends cannot join the minecraft world i host",
+        "postgres only accepts connections from inside, how do i look at it safely",
+        "security camera wants me to change settings in the modem",
+        "what does ssh dash l do",
+        "is it risky to leave 3389 open to everyone"
+      ],
+      "caution": "A port forwarded on a home router can be reached from the whole internet, so keep that device updated and password-protected.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "Localhost tunnel",
+      "aka": [
+        "Dev tunnel"
+      ],
+      "plain": [
+        "a temporary web link to the app running on my laptop",
+        "let a client try my unfinished site without uploading it anywhere",
+        "outside services need to reach the program on my desk"
+      ],
+      "definition": "A service that gives the app on your own computer a temporary public web address. Visitors open the address, and the tunnel passes their requests to your machine. It is handy for demos, phone tests and webhooks.",
+      "sentence": "I'll open a localhost tunnel during our call so you can click through it on your own phone.",
+      "method": "Give my local app a temporary public address for testing, protect it with a password, use only test data, and remind me to shut it down when finished.",
+      "prompt": "A payment provider has to send webhooks to my Flask app, which runs only on my laptop. Show how to open a localhost tunnel with cloudflared, where to put the new address, and how to verify the signature on each webhook. The free address changes at every start, so suggest a way to avoid pasting it by hand each morning.",
+      "use": "code",
+      "asks": [
+        "stripe wants a url to notify but i am still coding",
+        "show my boss a prototype from another city",
+        "test camera permission on a real iphone with https",
+        "ngrok or cloudflared, which is free",
+        "what can strangers see if i share it"
+      ],
+      "caution": "While it is open, anyone with the address can reach your app. Turn off debug mode first."
+    },
+    {
+      "title": "Bandwidth",
+      "aka": [],
+      "plain": [
+        "how much our internet line can carry at once",
+        "is the connection big enough for three cameras",
+        "the width of the pipe, not how quickly it answers"
+      ],
+      "definition": "The most data a connection can carry per second, usually given in megabits. More of it helps big files and video, but it does not shorten the delay before data starts to arrive.",
+      "sentence": "We have plenty of bandwidth, yet every click still feels slow, so look at the delay instead.",
+      "method": "Estimate how much data the connection must carry at the busiest moment, in megabits per second, and suggest what to shrink or postpone if it won't fit.",
+      "prompt": "How much bandwidth does a skate park livestream need? Three cameras send 4 megabits per second each, the commentator's audio takes 128 kilobits, and a 900 MB sponsor video uploads during the same hour. Our line is 100 down and 20 up. Show the sums, leave a safety margin, and explain why upload is the number that matters here. If we have to switch to a phone connection, what should we cut first?",
+      "use": "chat",
+      "asks": [
+        "is 100 megabit enough for a family of five",
+        "upload of my wedding video takes all night",
+        "our host bills per gigabyte sent out",
+        "movie looks blocky when my son is gaming",
+        "how many viewers can my home server feed"
+      ],
+      "caution": "Lines are sold in megabits, files are measured in megabytes: divide by eight before comparing.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://developers.cloudflare.com/glossary/index.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Home wifi and internet"
+        }
+      ]
+    },
+    {
+      "title": "Round-trip time",
+      "aka": [
+        "RTT",
+        "Ping time"
+      ],
+      "plain": [
+        "how long until the server answers back",
+        "the wait there and back again",
+        "everything is slow only for people far away"
+      ],
+      "definition": "How long a message takes to reach another machine and for the answer to come back, measured in milliseconds. Distance sets a minimum, so apps that ask many small questions feel slow far from the server.",
+      "sentence": "The round-trip time to that server is 240 milliseconds, and the page makes nine calls one after another.",
+      "method": "Count how many times the page waits for the server before it shows anything, then combine those requests or run them side by side.",
+      "prompt": "From Cape Town our checkout takes 2.6 seconds; next to the server it takes 0.4. The round-trip time is 230 ms. Estimate how many trips back and forth that means, counting the TCP and TLS setup and the API calls, and check whether the numbers fit. Then read src/checkout/load.ts, run the independent calls in parallel, and merge the two that always go together. What time should Cape Town see afterward?",
+      "use": "code",
+      "asks": [
+        "my game shows 220 ms what does it mean",
+        "customers in australia complain about delay but we are in london",
+        "pinging google gives 14 ms",
+        "each click needs six trips to the server",
+        "satellite internet feels delayed although it is fast"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "SFTP",
+      "aka": [
+        "SSH File Transfer Protocol"
+      ],
+      "plain": [
+        "a safe way to drop files on another company's server",
+        "send the nightly list to a partner automatically",
+        "copy files to my web host with a secure login"
+      ],
+      "definition": "A way to copy files to and from another computer over an encrypted SSH connection. It replaces plain FTP, an older method that sends passwords and files unprotected.",
+      "sentence": "Don't email the price list; drop it on our SFTP server and the import picks it up at six.",
+      "method": "Move the files over an encrypted login with a key instead of a password, upload under a temporary name, then rename once complete.",
+      "prompt": "Every night at 2 a.m., send stock.csv from an instant noodle warehouse to a wholesaler's SFTP server. Use Python with paramiko, log in with a key, and check their server against known_hosts. Upload as stock.csv.part and rename it at the end, because they once imported half a file. Retry three times, log the size and the time taken, and exit with an error code if it still fails.",
+      "use": "code",
+      "asks": [
+        "filezilla asks for host and port 22",
+        "bank wants payment files put on their machine",
+        "upload my website folder to hosting",
+        "permission denied publickey when copying",
+        "script that drops a csv at our supplier each evening"
+      ],
+      "caution": "SFTP and FTPS are different: SFTP runs over SSH, while FTPS is the old FTP with TLS added.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://developers.cloudflare.com/glossary/index.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "Connection refused",
+      "aka": [
+        "ECONNREFUSED"
+      ],
+      "plain": [
+        "the computer is there but nobody answers at that number",
+        "my app cannot reach the database and quits at once",
+        "the server said no before we even talked"
+      ],
+      "definition": "An error that comes back immediately when a machine answers but no program is listening at that address and port, or a firewall actively rejects the attempt. A timeout is different: there, nothing answers at all.",
+      "sentence": "Connection refused usually means the service isn't running, so check that before you blame the network.",
+      "method": "Check in order whether the service is running, which address and port it listens on, whether my settings match, and whether a firewall blocks it, giving one command for each.",
+      "prompt": "My Go service exits with \"dial tcp 127.0.0.1:5432: connect: connection refused\" when I start it with Docker Compose. PostgreSQL runs in a container named db, and everything works when I run the service outside Docker. What is the most likely cause, and how do I confirm it? Fix docker-compose.yml and the settings, and add a health check so the service waits until the database is ready.",
+      "use": "code",
+      "asks": [
+        "psql could not connect on 5432",
+        "worked before i restarted the laptop",
+        "docker compose starts the api before mysql is ready",
+        "redis container is up but my code gets nowhere",
+        "fails in half a second instead of waiting"
+      ]
+    }
+  ]
+}

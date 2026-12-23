@@ -1,0 +1,699 @@
+{
+  "topic": "Monitoring and observability",
+  "art": "pulse",
+  "entries": [
+    {
+      "title": "Observability",
+      "aka": [
+        "o11y",
+        "System observability"
+      ],
+      "plain": [
+        "I want to see what is going on inside my running app",
+        "why did the agent do that last night",
+        "find the cause of a problem I never expected"
+      ],
+      "definition": "How well you can understand what a running system is doing from what it sends out, mainly logs, metrics and traces. With enough of it, you can answer new questions without new code. For AI apps it also covers prompts and tool calls.",
+      "sentence": "We had plenty of dashboards but no observability, because none of them could tell us why one customer's order hung.",
+      "method": "Make the running system explain itself: record events, measurements and the path of each request with a shared ID, so new questions need no new code.",
+      "prompt": "If an order for olive oil vanished last night, could we find out where? Judge the observability of our system: a React shop, a Node API, a queue, a Python worker and an outside label service. Follow a single order through all five and tell me, from the code, what trail it leaves at each step and where it goes dark. Then add the minimum: one ID that travels the whole way, and three log events. Skip dashboards for now.",
+      "use": "code",
+      "asks": [
+        "grafana and datadog and honeycomb what are they all for",
+        "three pillars logs metrics traces",
+        "we know it is slow but nobody can tell why",
+        "new kind of failure and none of our charts explain it",
+        "ask any question about production without deploying new code"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Deployment and monitoring"
+        }
+      ]
+    },
+    {
+      "title": "Monitoring",
+      "aka": [
+        "System monitoring"
+      ],
+      "plain": [
+        "tell me when the site goes down before customers do",
+        "keep an eye on the server while I sleep",
+        "watch disk space and speed all day"
+      ],
+      "definition": "Watching known signs of health, such as speed, errors and disk space, and raising an alarm when they look wrong. It tells you that something is broken; observability helps you find out why.",
+      "sentence": "Our monitoring noticed the pool's booking page was down at 6:02, but a swimmer had called us at 5:50.",
+      "method": "Watch the few signs that show whether users are being served, keep their history, warn me about the ones that need action and name who responds.",
+      "prompt": "One person, one small server, zero monitoring. I run the booking site of a judo teacher on a $10 machine with Caddy, a Python app and SQLite. Suggest the smallest useful setup: is the page up, does booking work, is the disk filling, did the backup finish. Free tools, messages to my phone, and nothing at night except a full outage. Say what you left out.",
+      "use": "chat",
+      "asks": [
+        "uptime robot or something for my small shop",
+        "which numbers should i watch on my vps",
+        "customer phoned to say the page is dead",
+        "nagios zabbix prometheus which one is simple",
+        "warn me at 90 percent full"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md",
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        }
+      ]
+    },
+    {
+      "title": "Telemetry",
+      "aka": [
+        "Telemetry data"
+      ],
+      "plain": [
+        "what does this program send home about me",
+        "the machine reports its own temperature and errors",
+        "collect usage numbers from the field"
+      ],
+      "definition": "Data that a device, app or AI tool sends about its own work, such as readings, errors and usage, to another place where people can study it. It can include personal data, so users should know and have a say.",
+      "sentence": "The telemetry shows that nobody opens the export menu, so let's not spend a month redesigning it.",
+      "method": "Decide which measurements the system sends about itself and why, leave out personal data, make it optional where possible and tell users plainly.",
+      "prompt": "Our desktop program for piano tuners sends no telemetry, and we argue about adding some. I want to learn which features get used and what crashes. My partner wants privacy, and many tuners work offline. Write a proposal we could both sign: exactly which eight events we'd collect, what we'd never collect, an honest yes or no question at first start, what happens offline, and a page where people can see what was sent. Note where privacy law may need a professional's opinion.",
+      "use": "chat",
+      "asks": [
+        "turn off sending data to microsoft in vs code",
+        "what does my car report to the manufacturer",
+        "race team watches tire heat from the pit",
+        "are people really using the new feature we built",
+        "is it legal to gather program use without asking"
+      ],
+      "listed": [
+        "https://openobserve.ai/glossary.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Privacy settings"
+        }
+      ]
+    },
+    {
+      "title": "Logging",
+      "aka": [
+        "Application logging",
+        "Event logging"
+      ],
+      "plain": [
+        "write down what the program did and when",
+        "I need a diary of what happened before the crash",
+        "print messages that are still there tomorrow"
+      ],
+      "definition": "Writing down what a program does as it runs, one time-stamped line per event, so people can reconstruct later what happened. Levels such as info, warning and error separate routine notes from trouble.",
+      "sentence": "Add logging before and after the payment call, otherwise we'll be guessing again tomorrow.",
+      "method": "Record the important events with time, level, what happened and an ID to search for. Never record passwords, tokens or private details.",
+      "prompt": "Our nightly stock import for school backpacks skips items now and then, and print() statements tell us nothing. Give import_stock.py proper logging with Python's logging module: one line at the start and one at the end with counts, one warning per skipped item with its number and the reason, a full traceback for real errors. Rotate the file daily and keep 14 days.",
+      "use": "code",
+      "asks": [
+        "debug info warn error which level do i use",
+        "my cron job fails at night and leaves no clue",
+        "file grows to 20 gb how do i rotate it",
+        "python print or a proper module",
+        "never write card numbers into that file"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md",
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary"
+      ]
+    },
+    {
+      "title": "Structured logging",
+      "aka": [
+        "JSON logging",
+        "Structured logs"
+      ],
+      "plain": [
+        "make log lines that a computer can search easily",
+        "write events as labeled fields and not as sentences",
+        "let me count failures per customer from the logs"
+      ],
+      "definition": "Recording each event as named fields, such as event, order_id and duration_ms, instead of a free sentence. Computers can then filter, count and group events without guessing at the wording.",
+      "sentence": "With structured logging I can pull up every failed payment over $100 in one query, no regex needed.",
+      "method": "Write each event with a fixed name and separate labeled fields, use the same field names everywhere, and include a request ID but no private data.",
+      "prompt": "Turn this into structured logging with pino:\n\nconsole.log(\"Order \" + id + \" for \" + email + \" failed after \" + ms + \"ms: \" + err)\n\nThen do the rest of src/orders the same way. Pick stable event names such as order_failed, keep numbers as numbers, and log the customer ID instead of the email address. Attach the request ID automatically, so that nobody has to remember it. End with a jq command that counts failures per hour.",
+      "use": "code",
+      "asks": [
+        "grep on free text is a nightmare",
+        "winston or pino or structlog",
+        "find all lines for order 5531",
+        "put request id and user into each line",
+        "datadog cannot parse my messages"
+      ]
+    },
+    {
+      "title": "Log aggregation",
+      "aka": [
+        "Centralized logging",
+        "Centralized log management"
+      ],
+      "plain": [
+        "I am tired of opening ten servers to read their logs",
+        "search everything our machines wrote in one place",
+        "the log vanished together with the crashed server"
+      ],
+      "definition": "Collecting log lines from all servers, containers and apps in one searchable place. You can then follow a problem across machines, and the records survive when a machine is deleted.",
+      "sentence": "Once we had log aggregation, Dmitri found the fault in four minutes instead of signing in to nine machines.",
+      "method": "Send the log output of every machine to one searchable place, label it by service and environment, set how long it is kept and control who can read it.",
+      "prompt": "Nine laundromats each have a small Linux box that runs the payment terminal, and the logs stay on the box. Set up log aggregation to one central server with Grafana Alloy and Loki. The boxes lose internet for hours, so explain how lines are kept until the connection returns and where that has limits. Label by shop and service only. Card numbers must never leave the box: add a redaction step and a test for it. Finish with a query that shows errors from all shops in the last hour.",
+      "use": "code",
+      "asks": [
+        "elk or loki or splunk for a small company",
+        "containers restart and their output is gone",
+        "ssh into each box to find one failure is crazy",
+        "one search page for all apps",
+        "how long do we keep them and what does it cost"
+      ],
+      "listed": [
+        "https://microservices.io/patterns/",
+        "https://openobserve.ai/glossary.md"
+      ]
+    },
+    {
+      "title": "Log rotation",
+      "aka": [
+        "Log file rotation"
+      ],
+      "plain": [
+        "start a new log file each day and delete the old ones",
+        "stop log files from filling the whole disk",
+        "keep two weeks of server records and throw away the rest"
+      ],
+      "definition": "Starting a fresh log file at a set size or time, compressing the older ones and deleting them after a while. How long they are kept is log retention; log sampling is different: it stores only a share of the lines.",
+      "sentence": "Log rotation was set up on every server except the one that filled its disk on Christmas Eve.",
+      "method": "Start a new log file by size or day, compress old ones, delete them after a stated time, and warn before the disk fills up.",
+      "prompt": "The pump controllers at our desert gas stations have 8 GB disks, and app.log filled one completely last week. Set up log rotation with logrotate: daily, or sooner above 100 MB, 14 compressed files kept. Tell me how our Python service should reopen its log, how often logrotate must run for the size rule to work, and how to do a dry run.",
+      "use": "code",
+      "asks": [
+        "server died at 3 am with no space left on device",
+        "something under /var eats 40 gigabytes",
+        "how long should we hold on to visitor history",
+        "debug output costs us a fortune every month",
+        "opening that thing crashes my editor"
+      ],
+      "caution": "A program may keep writing to the old, renamed file. It has to reopen its log, or the space is never freed."
+    },
+    {
+      "title": "Correlation ID",
+      "aka": [
+        "Request ID"
+      ],
+      "plain": [
+        "one number that follows a customer's click through all our systems",
+        "find every log line that belongs to the same order",
+        "a tag passed along from service to service"
+      ],
+      "definition": "A unique value created when a request enters a system and passed to every service, log line and message it causes. Searching for it brings back the whole story of that one request.",
+      "sentence": "Paste the correlation ID from the error page and I'll tell you where it broke.",
+      "method": "Create a unique ID for each incoming request, pass it to every call, message and background job, add it to each log line, and show it on error pages.",
+      "prompt": "Add a correlation ID to our three Node services: web, orders and email. Read X-Correlation-ID if it arrives as a valid UUID, otherwise create one. Carry it with AsyncLocalStorage so nobody passes it by hand, add it to every Pino log line, forward it in HTTP calls and in RabbitMQ message headers, and print it on the error page. Test that one order leaves the same ID in all three logs.",
+      "use": "code",
+      "asks": [
+        "a user sent a screenshot of an error and i cannot find it anywhere",
+        "which of these thousand entries are hers",
+        "payment failed somewhere between three programs",
+        "support wants a code they can read out over the phone",
+        "background jobs lose track of who started them"
+      ],
+      "caution": "Do not trust any value a stranger sends: check its format, or fake text can end up in your logs."
+    },
+    {
+      "title": "Metric",
+      "aka": [
+        "Time-series metric"
+      ],
+      "plain": [
+        "a number we track over time on a chart",
+        "how many requests per second are we getting",
+        "should this value only go up or also down"
+      ],
+      "definition": "A number measured again and again over time, such as requests per second or free memory. A counter only goes up, a gauge goes up and down, and a histogram shows how values are spread.",
+      "sentence": "Queue length is a gauge, not a counter, so that metric will never make sense as a rate.",
+      "method": "Choose a few numbers that show whether the system is doing its job, pick the right type for each, include the unit in the name and say what normal looks like.",
+      "prompt": "Which five numbers would tell the ticket system of a public swimming pool that Saturday is going well? For each metric give a Prometheus-style name with its unit, the type (counter, gauge or histogram) and why, its labels, and what normal looks like at 10 a.m. and at 3 p.m. Then write the Python code that records all five with prometheus_client in our Flask app. Add one number a manager would love and you advise against.",
+      "use": "code",
+      "asks": [
+        "counter or gauge or histogram in prometheus",
+        "graph of free memory during last week",
+        "track signups per hour",
+        "orders per minute dropped to zero",
+        "what should i measure on my api"
+      ],
+      "listed": [
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ]
+    },
+    {
+      "title": "Percentile latency",
+      "aka": [
+        "Latency percentile",
+        "P95 latency",
+        "P99 latency",
+        "Tail latency"
+      ],
+      "plain": [
+        "how slow is it for the unlucky five percent",
+        "the average looks fine but some people wait forever",
+        "how long do almost all requests take"
+      ],
+      "definition": "The time within which a given share of requests finish. If P95 is 800 ms, 95 of 100 requests took 800 ms or less and five took longer. It shows the slow cases that an average hides.",
+      "sentence": "The average is 200 ms, but P99 latency is six seconds, and that's the customer who calls us.",
+      "method": "Report speed as the typical value and the slow end, not the average. Say what the slowest few percent have in common.",
+      "prompt": "Calculate percentile latency for these 20 page loads in milliseconds: 110, 120, 120, 130, 130, 140, 140, 150, 150, 160, 160, 170, 180, 190, 210, 240, 300, 900, 2400, 5200. Give me P50, P90 and P95, and name the method you used, because tools differ. Then explain to a motel owner in two sentences why \"0.57 seconds on average\" is true and still misleading.",
+      "use": "chat",
+      "asks": [
+        "p50 p90 p99 what do these mean",
+        "mean response is 80 ms yet customers wait 4 seconds",
+        "which value do we promise in the contract",
+        "a few very slow calls ruin the experience",
+        "median or worst case on our speed graph"
+      ],
+      "caution": "Never average percentiles from several servers or days. Work them out again from the raw data or combined histograms.",
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "High cardinality",
+      "aka": [
+        "Cardinality explosion"
+      ],
+      "plain": [
+        "too many different labels and now the monitoring bill is huge",
+        "one chart line for every single customer",
+        "stop putting user ids on the numbers we track"
+      ],
+      "definition": "Having very many different values in one label or field, such as a user ID on a metric. Each combination of values becomes its own series, so memory use and the monitoring bill can explode.",
+      "sentence": "Someone added the full URL as a label, and that high cardinality doubled our monitoring bill in a week.",
+      "method": "Keep measurement labels to small, fixed sets of values. Put IDs, emails and full addresses in logs or traces instead, and estimate the number of combinations.",
+      "prompt": "Prometheus keeps running out of memory since we added http_requests_total with the labels method, path, status, customer_id and app_version. We have 8,000 customers. Estimate how many series that can create and explain why high cardinality is the trouble. Then rewrite the Go middleware so that path is the route pattern and customer_id goes to the logs instead.",
+      "use": "code",
+      "asks": [
+        "prometheus ran out of memory after we added email as label",
+        "datadog invoice jumped to 9000 dollars",
+        "millions of series from one counter",
+        "is it ok to tag by order number",
+        "group urls with ids into one route"
+      ],
+      "source": "https://prometheus.io/docs/practices/instrumentation/"
+    },
+    {
+      "title": "Four golden signals",
+      "aka": [
+        "Golden signals"
+      ],
+      "plain": [
+        "the four numbers to watch first on any service",
+        "speed and visits and failures and how full it is",
+        "where do I start with a dashboard for my app"
+      ],
+      "definition": "Four measures that Google's reliability engineers advise watching first on any service that people use: latency, traffic, errors and saturation, which means how full the system is.",
+      "sentence": "Start the dashboard with the four golden signals, and add your favorite charts below if you must.",
+      "method": "Watch four things first: how long requests take, how many arrive, how many fail and how close the system is to its limit.",
+      "prompt": "Build a Grafana dashboard, as JSON, that shows the four golden signals for the ordering API of a food court. Prometheus already has http_request_duration_seconds, a request counter with a status label, and node metrics. One row per signal, the current number on the left, the last six hours on the right. Keep the speed of failed requests apart from good ones, because fast failures flatter the chart. For saturation, tell me what will probably run out first here (CPU, database connections or disk) and how you judged that.",
+      "use": "code",
+      "asks": [
+        "sre book which charts to start with",
+        "latency traffic saturation explained",
+        "my boss wants one screen that tells if we are healthy",
+        "new api and i do not know what to alarm on",
+        "red method or use method or something else"
+      ],
+      "listed": [
+        "https://openobserve.ai/glossary.md"
+      ]
+    },
+    {
+      "title": "RED and USE methods",
+      "aka": [
+        "RED method",
+        "USE method"
+      ],
+      "plain": [
+        "a short checklist of what to measure on every service",
+        "which three numbers belong on my server dashboard",
+        "what to watch for websites and what for disks and processors"
+      ],
+      "definition": "Two checklists for monitoring. RED, for services that answer requests: rate, errors, duration. USE, for resources such as disks and processors: utilization, saturation, errors. Tom Wilkie proposed the first, Brendan Gregg the second.",
+      "sentence": "The RED method tells me the API is slow, and the USE method on the database disk usually tells me why.",
+      "method": "Show request rate, errors and duration for every service, and utilization, saturation and errors for every resource it depends on, always in the same order.",
+      "prompt": "Lay out one dashboard for our crop diary app using the RED and USE methods. The parts are a Rails API, a Postgres server, and a worker that processes field photos. For each part, pick the method, list its three measures with units, and suggest a first warning level. The API normally handles 40 requests a second at a p95 of 180 ms.",
+      "use": "chat",
+      "asks": [
+        "grafana gives me 400 charts and i do not know which matter",
+        "new api goes live monday and has no graphs",
+        "is the slowness our code or the box underneath",
+        "every team draws its screens in another way",
+        "what should i look at first when the shop feels slow"
+      ],
+      "source": "https://www.brendangregg.com/usemethod.html"
+    },
+    {
+      "title": "Error rate",
+      "aka": [
+        "Failure rate"
+      ],
+      "plain": [
+        "what part of all requests go wrong",
+        "are ten failures a lot or a little",
+        "how often does the checkout break"
+      ],
+      "definition": "The share of requests or jobs that fail in a given time, usually as a percentage. A bare count says little: ten failures are 10 percent of 100 requests, but almost nothing out of a million.",
+      "sentence": "The error rate jumped from 0.2 to 3 percent right after the 14:00 release, so that's where I'd look.",
+      "method": "Count failures as a share of all attempts over a fixed time window, say what counts as a failure, and compare with normal before reacting.",
+      "prompt": "Last Tuesday 41 photo uploads failed, this Tuesday 57, and my boss thinks our app for soil scientists is getting worse. Total uploads were 2,050 and 3,800. Work out the error rate for both days and write the answer for my boss in two sentences. Then help me define \"failed\": does a photo that's too large count, or a retry that works the second time?",
+      "use": "chat",
+      "asks": [
+        "0.4 percent of payments fail is that acceptable",
+        "count 500 answers against total calls",
+        "more failures but also more visitors so is it worse",
+        "set an alarm at two in a hundred",
+        "how many jobs crashed out of all last night"
+      ],
+      "listed": [
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ]
+    },
+    {
+      "title": "OpenTelemetry",
+      "aka": [
+        "OTel"
+      ],
+      "plain": [
+        "one standard way to send monitoring data anywhere",
+        "change our monitoring company without touching the code",
+        "follow a request through my ai agent and its tools"
+      ],
+      "definition": "A free, open standard, with tools, for producing and sending traces, metrics and logs in one common format. You add it to your code once and can change the analysis product later without rewriting.",
+      "sentence": "Instrument it with OpenTelemetry, so when the monitoring contract ends we change an address, not the code.",
+      "method": "Add measurements and request tracing through the open, vendor-neutral standard, use its common names, send data through a collector and keep private content out.",
+      "prompt": "Instrument our Python agent with OpenTelemetry. It answers questions for solar panel installers: one model call, up to six tool calls, then a final answer. I want one trace per question, with a child span per model call (model name, input and output tokens) and per tool call (name, success, size of the result). Follow the GenAI semantic conventions and tell me which are still marked as in development. Don't record the text of questions unless an environment variable allows it. Print to the console for now.",
+      "use": "code",
+      "asks": [
+        "leave datadog without rewriting everything",
+        "otlp exporter endpoint setting",
+        "collector in the middle what does it do",
+        "add traces to python fastapi",
+        "jaeger and grafana both from the same code"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://costhawk.ai/glossary"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Deployment and monitoring"
+        }
+      ]
+    },
+    {
+      "title": "Distributed trace",
+      "aka": [
+        "Distributed tracing",
+        "Request trace",
+        "Trace"
+      ],
+      "plain": [
+        "follow one order through all our services",
+        "which step made this request so slow",
+        "a timeline of everything that happened for one click"
+      ],
+      "definition": "The record of one request's journey through several services, made of timed steps called spans. A shared trace ID is passed along with each call, so you can see where the time went or where it failed.",
+      "sentence": "Open the distributed trace for that order: 40 ms in our code and nine seconds waiting for the label printer.",
+      "method": "Give each request one ID, pass it through every service and queue, time each step, and show the journey as a timeline with the slowest step marked.",
+      "prompt": "Where did four seconds go? Here's the distributed trace of one paper planner order. POST /orders took 4,120 ms. Inside it: check stock 35 ms; price service 2,900 ms, made of 29 database calls of about 100 ms, one after another; payment 610 ms; send receipt 540 ms. Draw it as a text timeline. Name the pattern in the price service, say what I should fix first, and what could wait until after the customer has an answer. Redraw it as it should look afterwards.",
+      "use": "chat",
+      "asks": [
+        "checkout takes 6 seconds and passes nine microservices",
+        "traceparent header what is it",
+        "see where the time went between gateway and database",
+        "bars under each other showing which call took how long",
+        "span and parent span explained"
+      ],
+      "listed": [
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know",
+        "https://ui.shadcn.com/docs/components"
+      ]
+    },
+    {
+      "title": "Application performance monitoring",
+      "aka": [
+        "APM",
+        "Application performance management"
+      ],
+      "plain": [
+        "find out which page of my live app is slow and why",
+        "a tool that points to the slow database query",
+        "see how fast the app is for real requests"
+      ],
+      "definition": "Tools that follow a live app's speed and errors from the inside: which pages are slow, which database query causes it and since when. Most combine traces, metrics and error reports in one place.",
+      "sentence": "The APM says 80 percent of that page's time is one query, so stop tuning the JavaScript.",
+      "method": "Measure the live app from the inside, rank the slowest operations by the total time they cost users, and link each to the code or query behind it.",
+      "prompt": "We need application performance monitoring for a Rails app that our chain of print shops uses for orders: four servers, 1.5 million requests a day, at most $150 a month. Compare a paid service, a self-hosted open-source tool, and just our logs plus PostgreSQL's pg_stat_statements. I need slow queries, background jobs and errors linked to releases. Explain what each one charges by, what surprises people on the bill, and how much it slows the app. Your prices may be old, so tell me what to check.",
+      "use": "chat",
+      "asks": [
+        "new relic or datadog or sentry performance",
+        "php shop is slow only at noon",
+        "which sql statement hurts production",
+        "slow endpoint since yesterdays deploy",
+        "see time spent in each method on the live server"
+      ],
+      "listed": [
+        "https://openobserve.ai/glossary.md"
+      ]
+    },
+    {
+      "title": "Real user monitoring",
+      "aka": [
+        "RUM",
+        "Real user measurement"
+      ],
+      "plain": [
+        "how fast is the page on my customers' own phones",
+        "it is quick here but visitors complain",
+        "collect loading times from the people who really use the site"
+      ],
+      "definition": "Measuring speed and problems in the browsers and phones of actual visitors, on their own networks. It shows what people really experience, while a test from your office shows only one good computer.",
+      "sentence": "Our own test says two seconds, but real user monitoring says seven for people at the mountain hut.",
+      "method": "Collect loading and response times from actual visitors' devices, split them by device, country and page, sample to limit cost and record no personal data.",
+      "prompt": "Add small-scale real user monitoring to our yoga mat shop, without an outside service. Collect LCP, INP and CLS with the web-vitals library and send them with navigator.sendBeacon to one Express route. Store page type, device class and country only: no cookies, no IP addresses. Sample one visit in ten. Then write the SQL for the 75th percentile per page type and week, and tell me how many visits a group needs before I should believe its number.",
+      "use": "code",
+      "asks": [
+        "lighthouse says 98 yet users in india complain",
+        "core web vitals from the field",
+        "script in the page that reports how long loading took",
+        "which countries have it slowest",
+        "compare lab numbers with actual visitors"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Synthetic monitoring",
+      "aka": [
+        "Synthetic check",
+        "Synthetic testing"
+      ],
+      "plain": [
+        "a robot visitor that tests our checkout all night",
+        "check every five minutes that people can still sign in",
+        "find out it broke before the first customer wakes up"
+      ],
+      "definition": "A script that pretends to be a visitor and tries the important steps every few minutes, such as signing in or adding to a cart. It can find a broken page at 4 a.m., before any real person arrives.",
+      "sentence": "Synthetic monitoring caught it at 4 a.m.: the robot could sign in, but the pay button was gone.",
+      "method": "Let a script carry out the most important user steps on the live system at regular times, with a marked test account, and warn me after repeated failures.",
+      "prompt": "Write a Playwright script for synthetic monitoring of a landscape gardener's booking page. Every ten minutes it opens the page on a phone-sized screen, picks the first free date, fills in a test customer and stops before the final confirm button, so that no fake job lands in the calendar. Fail if a step takes over eight seconds, save a screenshot, and alert only after two failures in a row. Keep its visits out of our statistics.",
+      "use": "code",
+      "asks": [
+        "pretend customer who buys a test product each ten minutes",
+        "checkly or pingdom scripts",
+        "is login ok from tokyo and new york",
+        "no traffic at 4 am so nobody notices the outage",
+        "page answers 200 but the button is dead"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ]
+    },
+    {
+      "title": "Error tracking",
+      "aka": [
+        "Exception tracking",
+        "Exception monitoring"
+      ],
+      "plain": [
+        "tell me when my app crashes for someone else",
+        "group the same crash into one item and count it",
+        "show the line of code and version where it failed"
+      ],
+      "definition": "Catching errors from a live app, grouping identical ones, and showing how many people each affects, in which version and at which line. It turns a flood of messages into a short list to fix.",
+      "sentence": "Our error tracking shows 4,000 events, but they're all one bug on one old phone model.",
+      "method": "Capture errors from the live app with version, place and steps before them, group the same ones, rank by people affected and remove private data first.",
+      "prompt": "There are 312 open issues in our error tracking, and nobody looks any more. Astrid and I have one afternoon. Write rules for what to close, mute, merge or fix, using the four facts we have for each: users affected, last seen, first release and page. Sort ten made-up examples by your rules, including one with few users that still comes first because it touches payments. Then suggest a 20-minute weekly habit that stops the list from growing back.",
+      "use": "chat",
+      "asks": [
+        "sentry or bugsnag or rollbar",
+        "user says it broke but sends no details",
+        "one fault happened 4000 times and i got 4000 emails",
+        "which release introduced this crash",
+        "javascript failures in my visitors browsers"
+      ],
+      "listed": [
+        "https://microservices.io/patterns/"
+      ]
+    },
+    {
+      "title": "Alert",
+      "aka": [
+        "Alert rule",
+        "Monitoring alert"
+      ],
+      "plain": [
+        "message me when something goes wrong",
+        "ring my phone if errors pass a limit",
+        "who gets told when the backup does not run"
+      ],
+      "definition": "An automatic message sent when a measured value crosses a limit or something stops, such as errors above 2 percent for five minutes. A good one means that a person has to act now.",
+      "sentence": "That alert fires on high CPU, and nobody can do anything about it, so turn it into a chart.",
+      "method": "Send a message only when a person must act. State the limit, how long it must last, who gets it, what users feel and the first step to take.",
+      "prompt": "Sensors in nine motel basements report water_level_cm once a minute. Write the Prometheus alert rules: a warning above 2 cm for five minutes, a phone call above 5 cm for one minute, and a separate alert when a sensor has been silent for 15 minutes. Each message names the motel, the level and the first thing to do. Add promtool tests.",
+      "use": "code",
+      "asks": [
+        "pagerduty rule for my database",
+        "text me when the freezer gets above minus 15",
+        "slack ping if no orders come for an hour",
+        "which limit should i choose so it is useful",
+        "what should the wake up text say"
+      ],
+      "listed": [
+        "https://component.gallery/components/",
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ]
+    },
+    {
+      "title": "Alert fatigue",
+      "aka": [
+        "Alarm fatigue",
+        "Notification fatigue"
+      ],
+      "plain": [
+        "so many warnings that I ignore them all",
+        "the phone buzzes all night for nothing",
+        "we missed the real emergency because of false alarms"
+      ],
+      "definition": "What happens when people get so many warnings, most of them false or unimportant, that they stop noticing any, even the serious one. Hospitals know it as alarm fatigue, and software teams on night duty know it too.",
+      "sentence": "We muted the channel because of alert fatigue, and of course that's where the real outage showed up.",
+      "method": "Cut warnings to the ones that need action. Group repeats, delay short spikes, remove those nobody acts on and review the rest regularly.",
+      "prompt": "Bogdan's phone buzzed 214 times last week, and three of those mattered. Help us cure the alert fatigue. The list: 96 for CPU above 80 percent, 51 for one flaky health check, 40 copies of a single outage from different servers, 20 for a disk that fills slowly, 4 certificate reminders, 3 real outages. For each group decide: delete, change, merge or keep, and why. Estimate next week's number. Then write a kind note to the team about why missing one of the three wasn't Bogdan's fault.",
+      "use": "chat",
+      "asks": [
+        "engineer on duty got 70 pages last night",
+        "nurses do not hear the beeping anymore",
+        "everyone muted the channel",
+        "which alarms can we throw out",
+        "car dashboard beeps so often i stopped looking"
+      ],
+      "listed": [
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ],
+      "also": [
+        {
+          "field": "psychology",
+          "topic": "User experience psychology"
+        },
+        {
+          "field": "data",
+          "topic": "Dashboards and reports"
+        }
+      ]
+    },
+    {
+      "title": "Symptom-based alerting",
+      "aka": [
+        "Alerting on symptoms"
+      ],
+      "plain": [
+        "only wake someone when customers are really affected",
+        "warn me about failed orders and not about a busy processor",
+        "fewer alarms that turn out to be nothing"
+      ],
+      "definition": "Setting alarms on what users feel, such as failed checkouts or slow pages, instead of every possible cause behind it. Causes like a busy processor go on dashboards, where people look once the alarm has rung.",
+      "sentence": "With symptom-based alerting, a full CPU is a chart to look at, while a failing checkout is a phone call.",
+      "method": "Alert a person only when users are affected or soon will be, link each alert to its first steps, and move possible causes to dashboards or tickets.",
+      "prompt": "Checkout in our online shop was down for 50 minutes on Sunday and no phone rang, although we have 40 alert rules. All of them watch causes: CPU, memory, restarts, waiting jobs. Design symptom-based alerting for three things customers do: search, pay, get the confirmation email. For each, give the measure, the level that wakes somebody, the level that waits until morning, and the first thing to check. We take 900 orders a day, but some night hours bring only two, so say how the rules handle that.",
+      "use": "chat",
+      "asks": [
+        "my phone buzzed 63 times last week and five were real",
+        "cpu at 90 percent but everyone is happy so why page me",
+        "payments were down for an hour and it stayed silent",
+        "the engineer on duty ignores the pager now",
+        "what deserves a call at night"
+      ],
+      "caution": "Keep a few early warnings with a sure outcome, such as a disk that will be full in four hours."
+    },
+    {
+      "title": "Heartbeat monitoring",
+      "aka": [
+        "Dead man's switch alert"
+      ],
+      "plain": [
+        "tell me when my nightly job did not run",
+        "an alarm that rings because of silence",
+        "the backup should report in every night or warn us"
+      ],
+      "definition": "Watching for a regular signal that a scheduled (cron) job, device or service sends while it works, and raising an alert when the signal is late. It catches failures that produce no error at all.",
+      "sentence": "Nobody noticed the export had stopped until we added heartbeat monitoring in the spring.",
+      "method": "Make each scheduled job send a signal after it finishes successfully, and alert someone when that signal is later than expected.",
+      "prompt": "Our nightly backup stopped after a password change and nobody noticed for 19 days. Add heartbeat monitoring to backup.sh: call a check-in URL only when the custom-format dump has finished, is larger than 500 MB and passes pg_restore --list. The job starts at 2:00 and takes about 40 minutes, so choose a sensible grace period. Also send a separate signal on failure, and make sure a dead check-in service can't break the backup itself.",
+      "use": "code",
+      "asks": [
+        "we found out after 19 days that nothing had been saved",
+        "a little script died last month and we had no idea",
+        "got no complaint mail so i assumed all was well",
+        "sensor in the barn went quiet",
+        "how do i know the invoice run really happened"
+      ],
+      "caution": "Send the signal at the end of successful work, not at the start."
+    },
+    {
+      "title": "Wide event",
+      "aka": [
+        "Canonical log line"
+      ],
+      "plain": [
+        "one long record per request with everything about it",
+        "put all the facts about a visit in a single log entry",
+        "stop hunting through ten small lines to understand one error"
+      ],
+      "definition": "A single structured record written at the end of each request, holding dozens of facts together: user plan, app version, timings, cache hits, result. You can later filter by any combination, even one nobody planned for.",
+      "sentence": "With one wide event per request, I could see that only accounts from the old import were slow.",
+      "method": "Collect facts while a request runs and write them as one structured record at the end, on success and on failure, without personal data.",
+      "prompt": "Each request to our Go order service writes about 12 separate log lines. Replace them with one wide event written when the request ends, even after a panic. Include route, status, duration, customer plan, app version, item count, database time and number of queries, cache hit, feature flags and error type. Build it as middleware with a helper that lets any handler add a field. Leave out names, emails and addresses.",
+      "use": "code",
+      "asks": [
+        "are slow pages only for old android phones or one big customer",
+        "sort failures by phone model and subscription",
+        "twelve print statements for each order and still no answer",
+        "which clients got the broken release",
+        "answer surprise questions without shipping more code"
+      ],
+      "source": "https://stripe.com/blog/canonical-log-lines"
+    }
+  ]
+}

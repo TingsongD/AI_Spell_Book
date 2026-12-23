@@ -1,0 +1,785 @@
+{
+  "topic": "Cart, checkout and offers",
+  "art": "cart",
+  "entries": [
+    {
+      "title": "Add-to-cart button",
+      "aka": [
+        "Add to cart",
+        "Add to bag",
+        "ATC"
+      ],
+      "plain": [
+        "button that saves the item so i can keep shopping",
+        "the button that stays on screen when i scroll",
+        "put this in my basket"
+      ],
+      "definition": "The button on a product page that puts the item in the shopper's cart without paying yet. A sticky version stays visible at the edge of the screen while the shopper scrolls.",
+      "sentence": "Nobody can find the add-to-cart button on a phone, because the size chart pushes it off the screen.",
+      "method": "Keep the main button visible and clearly labeled, show what happened after the tap, and explain what is missing when it cannot be used.",
+      "prompt": "Make a React component, AddToCart.tsx, for bicycle helmets in three sizes. On phones, the add-to-cart button sticks to the bottom of the screen once the original scrolls out of view. With no size chosen, a tap scrolls to the sizes and says \"Choose a size\" instead of doing nothing. Show a loading state, block double taps, announce \"Added\" to screen readers, and handle a sold-out error from the API. Include React Testing Library tests.",
+      "use": "code",
+      "asks": [
+        "shoppers cannot find where to click on my product page",
+        "make the purchase thing bigger and orange",
+        "on mobile they must scroll back up to order",
+        "little bag icon should jump when pressed",
+        "what words should the button say"
+      ],
+      "listed": [
+        "https://awai.com/glossary",
+        "https://motionapp.com/library/glossary/"
+      ]
+    },
+    {
+      "title": "Cart drawer",
+      "aka": [
+        "Mini cart",
+        "Slide-out cart",
+        "Side cart"
+      ],
+      "plain": [
+        "a panel slides in with my items when i add something",
+        "see what i picked without leaving the page",
+        "little window at the side showing the shopping so far"
+      ],
+      "definition": "A panel that slides over the edge of the page to show what the shopper has added, with prices and a button to pay. People can check or change their items and keep browsing.",
+      "sentence": "Can we show the delivery cost in the cart drawer, so people see it before they reach checkout?",
+      "method": "Show added items in a panel over the current page, with quantities, subtotal, a clear checkout button, and an easy way to close it and keep shopping.",
+      "prompt": "Build a cart drawer in vanilla JavaScript and CSS for a small shop that sells raincoats for dogs. It slides in from the right after \"Add to cart\", 400px wide on desktop and full width under 480px. Show photo, size, quantity buttons, remove link, subtotal and Checkout. Trap keyboard focus while it is open, close on Escape or a tap outside, return focus to the button that opened it, and respect prefers-reduced-motion. Write Playwright tests for adding, changing quantity and closing.",
+      "use": "code",
+      "asks": [
+        "customers get thrown to another screen every time they choose something",
+        "basket preview that pops out from the right",
+        "let them adjust the quantity right there",
+        "our store keeps interrupting visitors after each click",
+        "running total next to the catalog"
+      ]
+    },
+    {
+      "title": "Free shipping threshold",
+      "aka": [
+        "Free shipping minimum"
+      ],
+      "plain": [
+        "spend this much and delivery costs nothing",
+        "how big must an order be before we pay the postage",
+        "you are 8 dollars away from free delivery"
+      ],
+      "definition": "The order value at which a store stops charging for delivery. Many stores show it as a progress bar in the cart, such as \"$12 to go,\" which encourages people to add one more item.",
+      "sentence": "We raised the free shipping threshold from $50 to $65 and braced for complaints that never came.",
+      "method": "Work out which order value lets free delivery pay for itself, using my margin, my shipping cost and the spread of current order sizes.",
+      "prompt": "Set a free shipping threshold for Ximena's olive oil shop. Average order: $41. Most common orders: one bottle at $24, two at $48. Gross margin is 45% before shipping, and shipping costs $9 per order, which buyers pay today. Compare thresholds of $48, $60 and $72. For each, show the profit on an order that just reaches it, and what has to happen for us to come out ahead. Then write the cart message for someone with $24 in the cart.",
+      "use": "chat",
+      "asks": [
+        "courier fees are eating my profit on tiny purchases",
+        "buyers grab a second bottle just to dodge the mailing charge",
+        "what amount should trigger complimentary mailing",
+        "should every parcel go out at no charge or only large ones",
+        "get people to round up their basket"
+      ]
+    },
+    {
+      "title": "One-page checkout",
+      "aka": [
+        "Single-page checkout"
+      ],
+      "plain": [
+        "put address and card details on the same screen",
+        "pay without clicking next four times",
+        "everything i fill in to buy is in one place"
+      ],
+      "definition": "A checkout where contact details, delivery, payment and order summary all sit on a single page. It removes the clicks between steps, though a long form on a phone can feel heavier than several short screens.",
+      "sentence": "Our one-page checkout looks tidy on a laptop and endless on a phone.",
+      "method": "Put all checkout fields on one page in a natural order, keep the order total in view, and show each error beside its field without clearing anything.",
+      "prompt": "Convert our four-step React checkout into a one-page checkout. Sections, top to bottom: email, address, delivery option, payment, and an order summary that stays visible on the right above 1024px. Keep the current API calls and the payment provider's hosted card fields. Load delivery prices once the zip code is valid. Keep the old version behind a feature flag so we can compare completion, and update the existing Cypress tests.",
+      "use": "code",
+      "asks": [
+        "too many steps before customers can purchase",
+        "squeeze the whole purchase into fewer taps for grandma",
+        "combine postage and credit info together",
+        "shoppers drop out at step three",
+        "is a scrolling form better than a wizard"
+      ],
+      "caution": "Fewer pages does not always mean more sales. Compare it with your current checkout before you switch everyone."
+    },
+    {
+      "title": "Express checkout",
+      "aka": [
+        "Accelerated checkout",
+        "One-click checkout"
+      ],
+      "plain": [
+        "pay with my saved card and address in one tap",
+        "buy with the phone wallet instead of typing everything",
+        "skip the forms when paying"
+      ],
+      "definition": "Paying in one or two taps with a card and address saved earlier, often in a digital wallet on the phone. A buy now button does something similar: it skips the cart and goes straight to payment.",
+      "sentence": "Half our phone orders now come through express checkout, mostly late at night.",
+      "method": "Put quick payment options where the decision happens, keep the normal route visible, and show the full price with shipping before the final tap.",
+      "prompt": "Where should express checkout buttons go in a store selling $85 wool blankets? 70% of visits are on phones, and 3 in 10 buyers add a gift note. Compare the product page, the cart and the top of the checkout. For each spot, say who it helps, what can go wrong (skipped gift note, unseen shipping cost, wrong saved address) and how to prevent it. Finish with the button order for phone and for desktop, normal checkout included.",
+      "use": "chat",
+      "asks": [
+        "customers hate entering sixteen digits on a tiny keyboard",
+        "let returning shoppers purchase with a fingerprint",
+        "which payment shortcuts should our store offer",
+        "mobile buyers quit while filling out shipping info",
+        "fastest possible route from product to receipt"
+      ]
+    },
+    {
+      "title": "Guest checkout",
+      "aka": [
+        "Checkout without an account"
+      ],
+      "plain": [
+        "let me buy without signing up",
+        "no password needed to order",
+        "customers leave when we make them register"
+      ],
+      "definition": "An option to buy by giving only the details the order needs, such as email and address, without creating an account or password. Stores can offer the account after payment instead.",
+      "sentence": "Turn on guest checkout before the holidays, or we'll spend December resetting passwords for people who shop once a year.",
+      "method": "Make buying without an account the clearest choice, ask only for what the order needs, and offer to save the details after payment.",
+      "prompt": "Rewrite the first checkout screen of our door lock store. Today it says \"Log in or create an account to continue\", and 38% of people leave right there. Make guest checkout the first and clearest choice, keep a small login link for returning customers, and move account creation to after payment with one honest reason: warranty records. Give the headline, button labels, helper text for the email field, and the message for an email that already has an account. No guilt, no pre-ticked boxes.",
+      "use": "chat",
+      "asks": [
+        "first time shoppers refuse to join just to get one thing",
+        "do i have to force membership on my store",
+        "should the login screen come before or after the card",
+        "my dad forgets his logins and gives up on the sale",
+        "make profiles optional for one-off purchases"
+      ]
+    },
+    {
+      "title": "Payment gateway and processor",
+      "aka": [
+        "Payment gateway",
+        "Payment processor",
+        "Payment service provider",
+        "PSP"
+      ],
+      "plain": [
+        "who handles the card when someone pays on my site",
+        "service that sends card details safely to the bank",
+        "company that moves the money from the buyer to me"
+      ],
+      "definition": "Two parts of taking a card payment. The gateway safely passes the card details from the checkout; the processor carries the request and the money between the banks. A payment service provider usually sells both together.",
+      "sentence": "The payment gateway is fine; it's the processor that holds our money for seven days.",
+      "method": "Compare payment companies on total cost for my order sizes, payout speed, countries, accepted cards, holds on funds, and how easy it is to leave.",
+      "prompt": "Draw the path of one $30 hot sauce order as a numbered list: shopper, checkout, payment gateway, processor, card network, the shopper's bank, our bank. For each step, one line on what happens and what can fail. Our provider sells gateway and processor as one package, so explain what that means for us. Then give me five questions for a second provider, so that one frozen account cannot stop all our sales.",
+      "use": "chat",
+      "asks": [
+        "stripe paypal or square which one do i need",
+        "how do i take visa on my website",
+        "cards get declined and i do not know where",
+        "my shop is ready but i cannot collect money yet",
+        "which firm holds my cash until payout"
+      ],
+      "listed": [
+        "https://ecommerce-platforms.com/glossary"
+      ]
+    },
+    {
+      "title": "Payment processing fee",
+      "aka": [
+        "Transaction fee",
+        "Merchant discount rate",
+        "Card processing fee"
+      ],
+      "plain": [
+        "the cut the card company takes from each sale",
+        "why did i get less money than the customer paid",
+        "cost of accepting cards"
+      ],
+      "definition": "What a seller pays each time a customer pays by card, often a percentage plus a small fixed amount. A large part of it, the interchange fee, goes to the bank that issued the shopper's card.",
+      "sentence": "On a $3 seed packet, the fixed part of the payment processing fee hurts more than the percentage.",
+      "method": "Work out what card fees really cost at my typical order sizes, separate the percentage from the fixed part, and suggest fair ways to reduce them.",
+      "prompt": "Our card provider charges 2.9% plus $0.30 per sale. Calculate the payment processing fee, in dollars and as a share of the sale, for orders of $3, $12, $45 and $300. Then show what changes if we sell seed packets only in bundles of four, and if large orders pay by bank transfer. Tell me what else to look for on the monthly statement.",
+      "use": "chat",
+      "asks": [
+        "stripe took 3.20 out of my 100",
+        "can i add three percent for visa users",
+        "my coffee shop loses money on small card sales",
+        "paypal charges are eating my margin",
+        "why is amex more expensive for me"
+      ],
+      "source": "https://stripe.com/resources/more/merchant-discount-rate"
+    },
+    {
+      "title": "Buy now, pay later",
+      "aka": [
+        "BNPL",
+        "Installment payments",
+        "Pay in four"
+      ],
+      "plain": [
+        "take it home today and pay in parts",
+        "split the price into four payments",
+        "pay a little every two weeks instead of all at once"
+      ],
+      "definition": "A checkout choice that lets shoppers take the item now and pay in parts, such as four payments over six weeks. The provider usually pays the seller upfront, charges the seller a fee and takes on the risk of missed payments.",
+      "sentence": "Buy now, pay later brought more orders for the $400 crate set, but the fee ate most of the extra profit.",
+      "method": "Explain the cost to the seller and the risk to the shopper, show the full price beside the payments, and use no words that rush people into debt.",
+      "prompt": "Would buy now, pay later make sense for a second-hand uniform shop? Average order $38, profit $14, and many buyers are parents in the most expensive week of their year. Suppose the provider charges us 6% of the order. Show profit per 100 orders today, then with BNPL if orders rise by 0%, 10% and 20%. List the risks for families who miss a payment. Write honest checkout text with the full price first, and flag what depends on local credit law.",
+      "use": "chat",
+      "asks": [
+        "klarna or afterpay on my store worth it",
+        "sofa in four bits without interest",
+        "teen bought shoes on installments and got late charges",
+        "do shoppers spend more if they can split it",
+        "what happens if someone misses the third part"
+      ],
+      "caution": "It is a form of credit. Missed payments can bring fees or hurt a credit record.",
+      "listed": [
+        "https://www.shopify.com/blog/retail-terms",
+        "https://ecommerce-platforms.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "business",
+          "topic": "Banking and credit"
+        }
+      ]
+    },
+    {
+      "title": "Cart abandonment",
+      "aka": [
+        "Cart abandonment rate",
+        "Abandoned cart"
+      ],
+      "plain": [
+        "people put things in the basket and then leave",
+        "why do shoppers fill up and never pay",
+        "items left behind without buying"
+      ],
+      "definition": "Leaving a store after putting items in the cart but before paying. The rate is the share of carts that never become orders. A frequent cause is hidden costs, such as shipping that appears late.",
+      "sentence": "Our cart abandonment fell after we put the shipping price on the product page instead of the last step.",
+      "method": "List the likely reasons people leave with items still in the cart, match each to evidence I can check, and fix the most honest cause first.",
+      "prompt": "Of 1,000 carts in March, 240 became orders. Our umbrella costs $34, free shipping starts at $60, and the $8.90 shipping price first appears after the address form. Work out the cart abandonment rate, rank the likely causes, and suggest two fixes for this week that are not discounts. Then write one reminder email for people who left: friendly, under 70 words, shipping price stated, no false \"almost gone\".",
+      "use": "chat",
+      "asks": [
+        "100 carts and only 30 orders this week",
+        "they put shoes in the bag and vanished",
+        "send an email to somebody who forgot to finish shopping",
+        "surprise shipping scares them off",
+        "how many shoppers leave without buying is normal"
+      ],
+      "caution": "Many people use the cart as a wish list, so the rate is always high and never drops to zero.",
+      "listed": [
+        "https://wingify.com/glossary/"
+      ]
+    },
+    {
+      "title": "Checkout abandonment",
+      "aka": [
+        "Checkout abandonment rate",
+        "Checkout drop-off"
+      ],
+      "plain": [
+        "they started to pay and then gave up",
+        "people quit at the address or card form",
+        "losing buyers at the very last step"
+      ],
+      "definition": "Leaving after checkout has begun, for example at the address, shipping or payment step, without placing the order. These shoppers were close to buying, so the loss often points to a form, cost or payment problem.",
+      "sentence": "Checkout abandonment doubled on Tuesday, the same day we made the phone number required.",
+      "method": "Count how many people leave at each step of paying, start with the biggest drop, and suggest the smallest change that could fix it.",
+      "prompt": "Where are we losing them? One week on phones: 800 started checkout, 760 entered an email, 510 finished the address, 480 chose shipping, 455 submitted a card, 330 got an order number. On computers: 300, 292, 270, 262, 255, 246. Show checkout abandonment step by step for both, point to the two worst drops, and give one likely cause and one quick test for each. No discounts until form and payment errors are ruled out.",
+      "use": "chat",
+      "asks": [
+        "they typed their email then ran away when shipping came up",
+        "forced to make an account so i quit",
+        "form asks for too much and buyers give up",
+        "order page crashes on phones right before payment",
+        "where exactly do they bail out"
+      ]
+    },
+    {
+      "title": "Discount code",
+      "aka": [
+        "Coupon code",
+        "Promo code",
+        "Voucher",
+        "Coupon"
+      ],
+      "plain": [
+        "secret word that makes the order cheaper",
+        "type something at the end to get money off",
+        "offer a saving to one group only"
+      ],
+      "definition": "A word or number that a shopper types at checkout to get a lower price, free shipping or a gift. An automatic discount gives the same saving with nothing to type.",
+      "sentence": "Give the choir its own discount code, so we can see how many orders came from the concert.",
+      "method": "Set clear rules for the offer: who can use it, how often, on what, until when, and whether it combines with other offers.",
+      "prompt": "A choir leader will print our discount code in 600 concert programs: 15% off paper planners. Write the rules in a small table: dates, uses per customer, minimum order, excluded items, sale prices and refunds. Suggest five codes that are easy to read aloud and hard to mistype. Then show me how to estimate the real cost if a third of the people would have bought anyway.",
+      "use": "chat",
+      "asks": [
+        "save10 thing for my newsletter subscribers",
+        "influencer wants something for her followers so i can count sales",
+        "the box on the order page makes people google for deals",
+        "free delivery word for vip clients",
+        "it says expired but it should work"
+      ],
+      "caution": "An empty code box makes some shoppers leave to hunt for a code, so keep the box small.",
+      "listed": [
+        "https://ecommerce-platforms.com/glossary",
+        "https://7learnings.com/pricing-glossary/"
+      ]
+    },
+    {
+      "title": "Average order value",
+      "aka": [
+        "AOV",
+        "Average basket value",
+        "Average ticket",
+        "Average transaction value"
+      ],
+      "plain": [
+        "how much people usually spend each time they buy",
+        "money per order on average",
+        "get customers to spend more in one purchase"
+      ],
+      "definition": "Total order revenue divided by the number of orders in the same period. It shows how much a typical order brings in, though a few very large orders can pull it up.",
+      "sentence": "Average order value went up, but only because the small orders disappeared when we raised the shipping price.",
+      "method": "Calculate the typical spend per order, say whether it is before or after discounts and refunds, and check whether a few large orders distort it.",
+      "prompt": "Ten orders from our compost bin shop today: $42, $38, $45, $40, $610, $39, $44, $41, $36, $45. Give the average order value and the median, and explain to Farid why they are so far apart. The $610 order came from a landscape gardener. Suggest how to report the two kinds of customer separately, and one honest way to raise ordinary orders without pushing things people do not need.",
+      "use": "chat",
+      "asks": [
+        "typical order at my shop is 35 dollars how do i make it 50",
+        "free shipping over 60 so they add socks",
+        "lots of small orders and packing costs kill me",
+        "what does the usual diner spend at my restaurant"
+      ],
+      "caution": "\"Basket size\" can mean money or number of items, so say which one you mean.",
+      "listed": [
+        "https://umbrex.com/resources/industry-lingo/consumer-retail-lingo/mass-retail-lingo/",
+        "https://wingify.com/glossary/"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Segments, cohorts and funnels"
+        }
+      ]
+    },
+    {
+      "title": "Units per transaction",
+      "aka": [
+        "UPT",
+        "Items per order"
+      ],
+      "plain": [
+        "how many things people buy at once",
+        "number of products in a typical basket",
+        "do shoppers take one thing or three"
+      ],
+      "definition": "The average number of items in each order: items sold divided by orders. It shows whether people buy one thing or several, which the average order value alone cannot tell you.",
+      "sentence": "Units per transaction rose to 2.6 after we put the brushes next to the paint.",
+      "method": "Compare the number of items per order with the money per order, and explain whether people buy more things or only more expensive ones.",
+      "prompt": "Two paint shops, same month. North Street: 900 orders, 2,520 items, $31,500. Harbor Road: 700 orders, 980 items, $33,600. Give units per transaction and average spend for both, describe in two sentences how customers behave in each shop, and suggest one shelf change per shop for the new manager who starts Monday.",
+      "use": "chat",
+      "asks": [
+        "everyone grabs one shirt and leaves",
+        "bundle three candles so they take more",
+        "shoe store wants each customer to leave with laces and polish too",
+        "items sold divided by receipts",
+        "my cashiers average 1.4 per ticket"
+      ],
+      "listed": [
+        "https://umbrex.com/resources/industry-lingo/consumer-retail-lingo/mass-retail-lingo/"
+      ]
+    },
+    {
+      "title": "Add-to-cart rate",
+      "aka": [
+        "ATC rate"
+      ],
+      "plain": [
+        "how many visitors put something in the basket",
+        "people look at the item but nobody picks it up",
+        "share of visits where an item gets added"
+      ],
+      "definition": "The share of visits in which someone adds at least one item to the cart: sessions with an add, divided by all sessions. It shows whether the product page and price interest people, before delivery costs or payment problems play a part.",
+      "sentence": "What's a normal add-to-cart rate for a store that sells $900 stoves?",
+      "method": "Compare the share of visits with an item added across pages, devices and traffic sources, and point to where interest drops first.",
+      "prompt": "Our map puzzle store had 12,000 sessions last month. Phones: 8,400, of which 252 added an item. Desktop: 3,600, of which 288 did. Work out the add-to-cart rate for each and overall. On phones, the price and the finished puzzle's size appear only after two scrolls. What does the gap suggest, and which three changes would you test first?",
+      "use": "chat",
+      "asks": [
+        "lots of browsers and hardly any of them choose a color",
+        "is 4 percent of traffic reaching the trolley bad",
+        "what tells me the listing itself is weak",
+        "folks stare at the photos then vanish",
+        "compare interest between two sweaters before discounting"
+      ]
+    },
+    {
+      "title": "Checkout completion rate",
+      "aka": [],
+      "plain": [
+        "of the people who start paying how many finish",
+        "they reach the payment page and then disappear",
+        "share of started orders that get paid"
+      ],
+      "definition": "The share of started checkouts that end in a paid order. Its partner, checkout initiation rate, is the share of carts that reach checkout at all. Together they show whether people stop before payment or during it.",
+      "sentence": "Our checkout completion rate on phones dropped to 41 percent the day the new address form went live.",
+      "method": "Report started checkouts, paid orders and the share between them, split by device and step, and flag any step where the loss is unusual.",
+      "prompt": "Write one PostgreSQL query for our events table (session_id, event_name, device, created_at). Events are add_to_cart, begin_checkout and purchase. Per week and device, for the last 12 weeks, return carts, started checkouts, paid orders, checkout initiation rate (begin_checkout / add_to_cart) and checkout completion rate (purchase / begin_checkout). Count each session once per step, put a purchase with no begin_checkout in its own error column, and avoid dividing by zero. Add a ten-row sample table with the expected result so I can check it.",
+      "use": "code",
+      "asks": [
+        "buyers type their address and then vanish",
+        "half the purchases die at the credit card screen",
+        "is something broken at the last step of my shop",
+        "android customers fail more often than iphone ones",
+        "which field in the till makes them quit"
+      ]
+    },
+    {
+      "title": "Revenue per visitor",
+      "aka": [
+        "RPV"
+      ],
+      "plain": [
+        "money earned for each person who comes to the site",
+        "what is one visitor worth to my shop",
+        "sales divided by traffic"
+      ],
+      "definition": "Total sales divided by the number of visitors in the same period. It combines how many people buy with how much they spend, so one number shows which page or traffic source earns more.",
+      "sentence": "The shorter page gets more buyers, but revenue per visitor is lower because nobody takes the bundle anymore.",
+      "method": "Judge two pages or traffic sources by the money each visitor brings, not only by how many buy, and say how sure we can be.",
+      "prompt": "Version A of our storage crates page: 6,000 visitors, 180 orders, $9,900. Version B: 6,050 visitors, 230 orders, $9,680. Shirin says B won because more people bought. Check that with revenue per visitor, conversion rate and average order. Explain why the numbers disagree, whether the difference in revenue is large enough to act on, and what you would test next.",
+      "use": "chat",
+      "asks": [
+        "10000 clicks and 5000 dollars what is that per head",
+        "more people buy but they buy cheaper stuff so did i win",
+        "how much can i pay for a click",
+        "earnings per guest on my website"
+      ],
+      "caution": "One visitor can make several sessions, so do not mix this up with revenue per session.",
+      "listed": [
+        "https://wingify.com/glossary/"
+      ]
+    },
+    {
+      "title": "Upsell",
+      "aka": [],
+      "plain": [
+        "offer a better version of what they picked",
+        "get someone to choose the bigger size",
+        "suggest the premium one before they pay"
+      ],
+      "definition": "An offer of a better, bigger or more complete version of the thing the customer has already chosen. It replaces the choice, while a cross-sell adds something beside it.",
+      "sentence": "Show the upsell to washable paint only for kitchens and bathrooms, where people will notice the difference.",
+      "method": "Offer one step up from what the customer chose, give the exact difference in price and benefit, and make it just as easy to keep the original.",
+      "prompt": "In the cart: one gallon of standard wall paint, $32, for a hallway. The step up is washable paint at $41. Write the upsell in 30 words or fewer, naming the real difference, the extra $9 and who does not need it. Then adapt it for shop staff to say out loud. No guilt, and nothing selected in advance.",
+      "use": "chat",
+      "asks": [
+        "do you want the large for 50 cents more",
+        "hotel offers a sea view at check in",
+        "get basic plan users onto the premium plan",
+        "laptop with more memory for just a bit extra",
+        "how do i suggest the deluxe wash without being pushy"
+      ],
+      "listed": [
+        "https://wingify.com/glossary/",
+        "https://www.shopify.com/blog/retail-terms"
+      ]
+    },
+    {
+      "title": "Cross-sell",
+      "aka": [
+        "Add-on sale"
+      ],
+      "plain": [
+        "would you like fries with that",
+        "offer things that go together with the purchase",
+        "suggest a matching item at the checkout"
+      ],
+      "definition": "An offer of something that goes with the item the customer has chosen, such as a lock with a bike. It adds to the order, while an upsell swaps the item for a better one.",
+      "sentence": "The best cross-sell for the helmet is the rain cover, not a second helmet.",
+      "method": "Suggest only items that help the customer use what they are already buying, limit the choice, and give the reason in a few words.",
+      "prompt": "A map maker sells framed city maps online for $75. Choose at most two cross-sell items for the cart: wall hooks ($4), picture light ($35), gift wrap ($6), paper planner ($18), a second map at 20% off, or a custom map of a birth town ($120, three-week wait). Write the line beside each and say in a sentence why you rejected the others.",
+      "use": "chat",
+      "asks": [
+        "people buying a camera also need a memory card",
+        "frequently bought together box",
+        "phone case with the phone",
+        "waiter asks about dessert and coffee",
+        "which socks go with these boots suggestion"
+      ],
+      "listed": [
+        "https://awai.com/glossary",
+        "https://wingify.com/glossary/"
+      ]
+    },
+    {
+      "title": "Downsell",
+      "aka": [],
+      "plain": [
+        "offer something cheaper after they say no",
+        "smaller version for people who cannot pay that much",
+        "save the sale when the price is too high"
+      ],
+      "definition": "A cheaper or smaller offer made after the customer refuses the first one. It keeps a sale that would be lost, as long as the second option is useful by itself and not the same thing at a secret lower price.",
+      "sentence": "If they turn down the full-day map workshop, the downsell is the recorded version for $25.",
+      "method": "After a no, offer one smaller option that solves part of the problem, say clearly what is left out, and stop if they refuse again.",
+      "prompt": "Birgit, a landscape gardener, charges $1,400 for a full garden design, and about half the callers say it is too much. Create two downsell offers, near $150 and $450, that are useful by themselves. For each: what is included, what is left out, and the exact sentence to say after the no. Add a rule for when to offer nothing.",
+      "use": "chat",
+      "asks": [
+        "client said 2000 is too much what else can i give them",
+        "one time offer page after they click no thanks",
+        "cannot afford the full course maybe just the workbook",
+        "lite plan for those about to cancel",
+        "get something instead of losing them"
+      ],
+      "listed": [
+        "https://awai.com/glossary"
+      ]
+    },
+    {
+      "title": "Order bump",
+      "aka": [
+        "Checkout add-on"
+      ],
+      "plain": [
+        "tick a box to add a small extra before paying",
+        "offer a cheap extra on the payment page",
+        "would you like batteries with that at the last step"
+      ],
+      "definition": "A small, related extra offered on the checkout page and added by ticking a box before paying. It works best when it is cheap, clearly useful with the main item and needs no explanation.",
+      "sentence": "Our best order bump is a $4 pack of spare screws, which nobody ever buys on its own.",
+      "method": "Suggest one low-priced extra that fits the main product, write a short unticked checkbox offer, and show its price clearly in the order total.",
+      "prompt": "Pick an order bump for an online paint shop. Main item: a gallon of wall paint, $38. Candidates: roller and tray set $14, color card $3, second gallon $38, drop cloth $9. Choose one and say why the others are worse at this moment. Write the checkbox line in under 15 words, unticked by default, with the price in it.",
+      "use": "chat",
+      "asks": [
+        "little impulse product next to the card form",
+        "raise each sale by a few dollars at the last moment",
+        "what goes nicely with a tent at the register",
+        "one tiny suggestion while they type their address",
+        "sell gift wrap right there"
+      ],
+      "caution": "Leave the box unticked. Pre-ticked paid extras annoy buyers and are not allowed in some places, including the EU."
+    },
+    {
+      "title": "Post-purchase upsell",
+      "aka": [
+        "One-click upsell",
+        "OCU"
+      ],
+      "plain": [
+        "offer one more thing after they have already paid",
+        "add this to your order without typing your card again",
+        "extra offer between payment and the receipt"
+      ],
+      "definition": "An extra offer shown right after payment, before or on the confirmation page. One tap adds it to the same order and charges the same card, so the first sale is never put at risk.",
+      "sentence": "I'd rather test a post-purchase upsell than another popup, because by then the sale is safe.",
+      "method": "Write one relevant offer for right after payment, with the extra cost shown, a plain no-thanks button, and no second offer if the buyer declines.",
+      "prompt": "A customer just paid $32 for a mushroom growing kit. Write the post-purchase upsell screen that comes next: a second growing block for $15 instead of $22, shipped in the same box. Headline, two sentences, a yes button that states the $15 charge, and a no button that is just as easy to see and leads straight to the confirmation.",
+      "use": "chat",
+      "asks": [
+        "they just bought a tent what else can i sell them",
+        "how do i pitch the deluxe size at no risk to what they chose",
+        "how do i earn more from people once the deal is done",
+        "yes or no screen with a discount for the refill",
+        "bump up revenue but keep the basket simple"
+      ]
+    },
+    {
+      "title": "Thank-you page",
+      "aka": [
+        "Order confirmation page",
+        "Confirmation page"
+      ],
+      "plain": [
+        "what people see right after they buy or sign up",
+        "the screen that says we got your order",
+        "what should come next once the payment goes through"
+      ],
+      "definition": "The page that appears right after someone orders or signs up. It confirms that it worked, says what happens next and when, and can invite one small step, such as saving a date or answering a question.",
+      "sentence": "Put the pickup hours on the thank-you page, because that's the first question every customer emails us.",
+      "method": "Write the page shown after the action: confirm what happened, give the next step with a time, say where to get help, and offer one optional action.",
+      "prompt": "Create a thank-you page in plain HTML and CSS for hikers who just booked beds at a mountain hut. Use placeholders for booking number, dates, number of beds and total paid. Below that: \"What happens next\" in three steps, the 6 pm arrival deadline, an \"Add to calendar\" link that downloads an .ics file, and a phone number for weather closures. One optional question at the end: how did you hear about us? It must be readable on a phone in bright sun.",
+      "use": "code",
+      "asks": [
+        "customers email asking whether their purchase worked",
+        "message after the form is submitted",
+        "use the moment when folks are happiest with us",
+        "good spot to ask how they found the shop",
+        "they registered and then heard nothing for a week"
+      ]
+    },
+    {
+      "title": "Product bundle",
+      "aka": [
+        "Bundling",
+        "Bundle deal"
+      ],
+      "plain": [
+        "sell three things together for one price",
+        "cheaper if you take the whole set",
+        "group slow items with popular ones"
+      ],
+      "definition": "Several products sold together as one offer, usually for less than buying them separately. It raises the size of each order and saves the buyer from choosing; the risk is discounting things people would have bought anyway.",
+      "sentence": "The product bundle sells well, though I suspect those people would have paid full price for both pieces.",
+      "method": "Group items that get used together, compare the price of the set with the separate total, and check the margin of the set before suggesting a discount.",
+      "prompt": "My accounting app costs $20 a month. Rafael, a tax preparer, charges $150 for a year-end check. Should we sell a product bundle, twelve months plus the check, for $330? Work out the discount against buying separately and how to split the $330 if each of us gives up the same percentage. Then describe one situation in which the bundle loses us money.",
+      "use": "chat",
+      "asks": [
+        "make a starter kit from stuff i already stock",
+        "combine the brush and the roller into a package",
+        "leftover goods nobody wants alone",
+        "how much off should the combo be",
+        "are we giving away margin on pairs folks purchase regardless"
+      ]
+    },
+    {
+      "title": "Mix-and-match bundle",
+      "aka": [
+        "Build-your-own bundle",
+        "Build your own box"
+      ],
+      "plain": [
+        "pick any six and pay less",
+        "customers choose what goes in their own set",
+        "let me fill the box with the flavors i like"
+      ],
+      "definition": "A discounted set that the shopper fills by choosing items from a list, such as any six for one price. A gift set is the opposite: the store decides the contents and packs them ready to give.",
+      "sentence": "The mix-and-match bundle only works if sold-out flavors disappear from the list right away.",
+      "method": "Let the buyer choose the items, show how many are still needed and what has been saved so far, and block choices that are out of stock.",
+      "prompt": "Joaquin, a fishmonger, sells smoked fish online in tins at $8.50 each. Add a mix-and-match bundle to the Vue 3 shop: any 4 tins for $30. Shoppers tap tins in a grid of 14, and a bar at the bottom shows \"3 of 4 picked\" and the saving. The same tin may be picked twice. Sold-out tins stay visible but cannot be tapped. At 4, enable \"Add to cart\" and send one line with four child SKUs so stock stays correct. Cover the price and stock rules with Vitest.",
+      "use": "code",
+      "asks": [
+        "half a dozen assorted bottles of my own selection",
+        "people want variety not twelve of the same",
+        "let buyers assemble a sampler pack",
+        "which discount for grabbing 4 different teas",
+        "hamper that grandma puts together herself"
+      ]
+    },
+    {
+      "title": "Gift card",
+      "aka": [
+        "Gift voucher",
+        "Gift certificate"
+      ],
+      "plain": [
+        "give someone money to spend in one shop",
+        "a present when i do not know their size",
+        "prepaid balance they can use later"
+      ],
+      "definition": "A prepaid balance that one person buys and another spends at a store, by card, code or email. The store gets the money now but still owes the goods, so accountants treat it as a debt until it is used.",
+      "sentence": "Every January a wave of gift card orders lands, and most of them go a little over the balance.",
+      "method": "Explain balance, expiry, refunds and lost codes in plain words, and check the rules on expiry dates that apply where my buyers live.",
+      "prompt": "A clock repairer in Toronto wants to sell gift cards for $50, $100 and $200 CAD. Write a short FAQ: how the card arrives, expiry, repairs that cost more or less than the balance, lost codes, refunds. Mark which answers depend on Ontario's gift card rules, link the official page, and flag anything an accountant should confirm.",
+      "use": "chat",
+      "asks": [
+        "last minute birthday idea for a picky uncle",
+        "aunt wants to treat him but has no clue what he likes",
+        "how do we record unspent credit in the books",
+        "what to sell after the christmas mailing deadline",
+        "can i let the amount expire after twelve months"
+      ],
+      "caution": "Many countries, states and provinces limit expiry dates and fees. Check the local rules before you print one."
+    },
+    {
+      "title": "Product drop and limited edition",
+      "aka": [
+        "Product drop",
+        "Limited drop",
+        "Limited edition"
+      ],
+      "plain": [
+        "release a small batch at a fixed time and tell people in advance",
+        "only 200 made and never again",
+        "announce the day and sell out in minutes"
+      ],
+      "definition": "Two ways to sell something scarce. A drop is a small release at an announced time; a limited edition is a version made in a fixed number. They can overlap, and both depend on the limit being real.",
+      "sentence": "If we call it a limited edition, the number on the label has to be the number we made.",
+      "method": "Show the item alone as a rare piece, with the release time as the largest text, the true number made in small type, and plenty of empty space.",
+      "prompt": "Poster for a product drop: a wool blanket woven with the curved lines of a rice terrace, hanging from a rope against a pale morning sky, photographed straight on. Large plain headline at the top: \"Saturday, 10 am\". Small line at the bottom: \"Limited edition of 150\". Deep green and undyed cream only, slight film grain, vertical 4:5.",
+      "use": "image",
+      "asks": [
+        "fans should set an alarm for our launch",
+        "numbered prints signed by the artist",
+        "how many pieces should i produce so it feels special",
+        "site crashed when everyone rushed in at noon",
+        "sneaker style hype for a little brand"
+      ],
+      "caution": "Keep the printed number true. A false limit breaks trust and, in many countries, advertising law."
+    },
+    {
+      "title": "Seasonal promotion",
+      "aka": [
+        "Seasonal sale",
+        "Seasonal offer"
+      ],
+      "plain": [
+        "a deal for spring or christmas or back to school",
+        "special offer that only runs at one time of year",
+        "what can i sell when it gets cold"
+      ],
+      "definition": "An offer tied to a time of year, such as a holiday, a harvest or the first cold week. The date gives people a reason to buy now and gives the store a natural end.",
+      "sentence": "Let's skip the Christmas rush and run a seasonal promotion in February, when our customers finally have time to paint.",
+      "method": "Tie the offer to one real moment in the year, explain why it makes sense then, set a start and an end, and check that the discount still leaves a profit.",
+      "prompt": "Bookings at our RV park drop every January. Plan one seasonal promotion: stay four nights, pay for three, January 10 to February 20, regular price $48 a night. In those weeks last year we sold 310 nights at full price. How many four-night stays would we need to earn more than that? Then write the offer line and say when to announce it.",
+      "use": "chat",
+      "asks": [
+        "winter is dead for us how do i fill the gap",
+        "mothers day idea for a hardware shop",
+        "our campsite empties out every january",
+        "should we discount swimsuits in august",
+        "plan ads around ramadan and new year"
+      ]
+    },
+    {
+      "title": "Subscribe and save",
+      "aka": [
+        "Product subscription",
+        "Autoship",
+        "Continuity program",
+        "Continuity offer"
+      ],
+      "plain": [
+        "get it every month automatically for less",
+        "repeat delivery with a small discount",
+        "never run out because it comes by itself"
+      ],
+      "definition": "A deal in which customers get the same product delivered regularly at a lower price. Good ones make it easy to skip, pause or cancel. A prepaid subscription is paid in advance, for example six months at once.",
+      "sentence": "People quit subscribe and save because the bottles pile up, so put \"skip a month\" right next to \"cancel.\"",
+      "method": "Set the delivery rhythm from how fast people really use the product, show the next charge date and price, and make skipping or canceling one easy step.",
+      "prompt": "Hot sauce, $9 a bottle, lasts a household about five weeks. Design a subscribe and save offer: the discount, delivery choices that match real use, and the rules for skipping, pausing and canceling. The one-time purchase stays the default. Write the text beside the choice on the product page and the email that goes out before each charge. Then list which automatic renewal rules I should check in the places where I sell.",
+      "use": "chat",
+      "asks": [
+        "dog food shows up at my door each month and costs 10 percent less",
+        "vitamins on repeat without thinking about it",
+        "coffee beans every two weeks and skip when on holiday",
+        "get steady income from my razor shop",
+        "how do i cancel this auto delivery"
+      ],
+      "caution": "Plans that are hard to cancel bring complaints, payment disputes and, in many places, legal trouble.",
+      "listed": [
+        "https://awai.com/glossary"
+      ]
+    },
+    {
+      "title": "Subscription box",
+      "aka": [
+        "Curated subscription box"
+      ],
+      "plain": [
+        "a surprise parcel every month",
+        "pay monthly and get a box of picked items",
+        "regular package with new things to try"
+      ],
+      "definition": "A parcel of chosen items sent to paying members at regular intervals, often monthly. The appeal is discovery, so the contents change each time; repeat delivery of the same product is subscribe and save instead.",
+      "sentence": "My sister's subscription box had six kinds of hot sauce in it, and she doesn't like spicy food.",
+      "method": "Plan contents, cost per box, shipping and a reason to stay for each coming box, and make skipping a month or canceling easy.",
+      "prompt": "Ingrid sends a subscription box of herb seeds and recipes: $34 a month plus $6 shipping. Costs per box: $13 contents, $2 carton, $7 postage, and card fees of 3% on the full $40. There are 240 members, and one in eight cancels each month. Work out the profit per box and how many new members it takes each month just to stand still. Then suggest three themes that would make month four worth waiting for, using herbs that grow on an apartment windowsill.",
+      "use": "chat",
+      "asks": [
+        "folks quit after the third shipment",
+        "kids craft kit arriving by post on repeat",
+        "turn my hobby store into recurring income",
+        "how far ahead do i buy stock for a hundred parcels going out together",
+        "cancel rate too high on our tea club"
+      ]
+    }
+  ]
+}

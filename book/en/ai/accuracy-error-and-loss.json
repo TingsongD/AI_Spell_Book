@@ -1,0 +1,776 @@
+{
+  "topic": "Accuracy, error and loss",
+  "art": "target",
+  "entries": [
+    {
+      "title": "Accuracy",
+      "aka": [],
+      "plain": [
+        "how many answers it got right out of all of them",
+        "the percent of guesses that were correct",
+        "score like a school test mark for the model"
+      ],
+      "definition": "The share of all answers that are correct: right answers divided by total answers. It is easy to explain, but it hides trouble when one answer is much more common than the others.",
+      "sentence": "Ninety-four percent accuracy sounds great until you notice that ninety-four percent of the items were safe anyway.",
+      "method": "Report the share of correct answers next to the score you would get by always guessing the most common answer, and say how much better the system really is.",
+      "prompt": "A camera at a recycling plant checked 1,000 items for hidden batteries. Only 60 had one. It caught 5 and raised no false alarms. Work out its accuracy, then the accuracy of a lazy system that always says \"no battery\". Explain to a plant manager who dislikes statistics why the first number misleads, and which two numbers to show instead.",
+      "use": "chat",
+      "asks": [
+        "95 out of 100 emails sorted properly is that good",
+        "my spam filter says 99 percent yet misses all spam",
+        "what do i report to the boss about how well it does",
+        "exam grade for my image classifier",
+        "model that always says healthy still gets a high grade"
+      ],
+      "caution": "When one class is rare, always compare with the score from guessing the common class every time.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Confusion matrix",
+      "aka": [
+        "error matrix"
+      ],
+      "plain": [
+        "table that shows which things the model mixes up",
+        "grid of what it guessed against what was true",
+        "counts of hits, misses and false alarms side by side"
+      ],
+      "definition": "A table that counts predicted labels against true labels. In a yes or no task its four cells are true positives, false positives, true negatives and false negatives, so you see which mistakes happen as well as how many.",
+      "sentence": "Look at the confusion matrix: it almost never misses a spoiled mushroom, but it keeps calling oysters shiitake.",
+      "method": "Count every predicted label against every true label in a table, then name the two most common mix-ups and give an example of each.",
+      "prompt": "In eval.py (Python, scikit-learn, matplotlib), add a function that takes y_true and y_pred for our mushroom grading model and draws a confusion matrix. Classes: button, oyster, shiitake, spoiled. Put true labels on the rows, predicted labels on the columns, show raw counts plus row percentages in each cell, and save it as confusion.png. Under the plot, print the three largest off-diagonal cells as sentences, such as \"oyster called shiitake: 41 times\". Add one test with six hand-made labels.",
+      "use": "code",
+      "asks": [
+        "my classifier keeps calling cats dogs which pairs get swapped",
+        "sklearn prints four numbers in a square what are they",
+        "heatmap of actual digits versus guessed digits",
+        "which letters does the handwriting reader confuse",
+        "type 1 and type 2 mistakes in a little box"
+      ],
+      "caution": "Tools disagree on which side holds the true labels, so label both axes.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Precision",
+      "aka": [
+        "positive predictive value",
+        "PPV"
+      ],
+      "plain": [
+        "when it raises an alarm how often is it right",
+        "share of flagged things that really deserved the flag",
+        "few false alarms"
+      ],
+      "definition": "Of everything the system marked as positive, the share that truly is positive. High precision means few false alarms, though the system may still miss many real cases.",
+      "sentence": "Precision is only thirty-five percent, so two out of three alarms send Desmond down to the parking lot for nothing.",
+      "method": "Flag an item only when the evidence clearly meets the criteria, and leave doubtful items in a separate list for a person to check.",
+      "prompt": "Last month our underground parking lot system sent 80 \"possible break-in\" alerts. 28 were real problems; 52 were cats, wind or forgotten keys. Calculate the precision and explain it in one sentence for the guards. Then suggest three changes that would raise it, and for each one say what kind of real break-in we might start missing.",
+      "use": "chat",
+      "asks": [
+        "fraud system blocks good customers half the time",
+        "of 50 cvs it recommended only 10 were any use",
+        "spam folder has important mail in it",
+        "police camera flags the wrong cars",
+        "when search shows ten results how many are actually useful"
+      ],
+      "caution": "Raising precision usually lowers recall, so watch both numbers together.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Recall",
+      "aka": [
+        "sensitivity",
+        "true positive rate",
+        "TPR"
+      ],
+      "plain": [
+        "how many of the real cases did it actually find",
+        "did it miss anything it should have caught",
+        "share of the true problems that got spotted"
+      ],
+      "definition": "Of all the cases that truly are positive, the share the system found. High recall means few misses, often at the price of more false alarms.",
+      "sentence": "For brake faults I care about recall first, because one missed bus costs us more than ten extra inspections.",
+      "method": "Go for finding every qualifying case, include borderline ones marked as uncertain, and tell me what kinds of cases may still have been missed.",
+      "prompt": "Read the driver notes I paste below and pull out every one that might point to a brake problem on a bus. High recall matters most here: a missed fault is dangerous, while an extra check costs ten minutes. Include vague notes such as \"feels soft\" or \"strange smell when stopping\". Return a table with bus number, exact words, and \"clear\" or \"maybe\". Finish with the kinds of wording you could have overlooked. [paste the week's driver notes]",
+      "use": "chat",
+      "asks": [
+        "cancer screening must not overlook a sick person",
+        "smoke detector that never fails to go off",
+        "it caught 7 of the 10 shoplifters",
+        "legal search has to turn up every relevant document",
+        "my bot overlooks lots of angry reviews"
+      ],
+      "caution": "A system that flags everything has perfect recall and is useless, so check precision too.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Specificity",
+      "aka": [
+        "true negative rate",
+        "TNR"
+      ],
+      "plain": [
+        "how well it leaves the innocent ones alone",
+        "share of normal cases correctly passed as normal",
+        "not bothering people who are fine"
+      ],
+      "definition": "Of all the cases that truly are negative, the share the system correctly leaves alone. It is the partner of recall: recall looks at the real problems, specificity at everything that is fine.",
+      "sentence": "Our specificity is ninety-seven percent, which still means a hundred and fifty honest drivers get pulled over every day.",
+      "method": "Measure how many normal cases are correctly left alone, and turn the remainder into a count of people wrongly bothered per day or week.",
+      "prompt": "Help me explain specificity to a border crossing team. Yesterday 5,000 honest cars passed the scanner and it wrongly stopped 150. Another 40 cars carried undeclared goods and it caught 32. Give me specificity and recall as percentages and as sentences about real drivers. Then show how many honest cars we would stop at 99 percent specificity.",
+      "use": "chat",
+      "asks": [
+        "healthy patients told they are sick by the test",
+        "airport scanner stops too many honest travellers",
+        "how often does a covid test say negative to people without covid",
+        "drug test for athletes must not accuse clean ones",
+        "doctors quote two numbers i know sensitivity what is the other"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://odp.library.tamu.edu/appliedstatswithjamovi/chapter/glossary/"
+      ]
+    },
+    {
+      "title": "Precision-recall trade-off",
+      "aka": [
+        "Precision-recall tradeoff"
+      ],
+      "plain": [
+        "catch more and you get more false alarms",
+        "fewer false alarms means you miss more",
+        "cannot have both so pick which mistake hurts less"
+      ],
+      "definition": "The tension between two goals of a classifier: finding every real case (recall) and being right when it raises a flag (precision). Moving the cutoff to improve one usually worsens the other.",
+      "sentence": "There's a precision-recall trade-off here, so what annoys your customers more: a missed leak or a pointless visit?",
+      "method": "Show how many real cases are caught and how many false alarms appear at several cutoffs, then recommend one from the cost of each mistake.",
+      "prompt": "A plumber's sensors warn of leaks in 500 basements. In a test year with 40 real leaks, cutoff A sent 45 alerts and caught 28 leaks; B sent 90 and caught 36; C sent 210 and caught 39. A needless visit costs $80, a missed leak about $2,500. Explain the precision-recall trade-off with these figures, total the cost of each cutoff, and recommend one.",
+      "use": "chat",
+      "asks": [
+        "spam folder keeps eating letters i need but if i loosen it junk returns",
+        "our smoke sensor cries wolf all night",
+        "should the scanner stop every suitcase or only the sure ones",
+        "how strict should the shoplifting camera be"
+      ],
+      "caution": "It applies when you only move the cutoff; a better model can improve both.",
+      "also": [
+        {
+          "field": "research",
+          "topic": "Databases and library searching"
+        }
+      ]
+    },
+    {
+      "title": "F1 score",
+      "aka": [
+        "F-measure",
+        "F-score"
+      ],
+      "plain": [
+        "one number that mixes false alarms and misses",
+        "a fair average of catching everything and being right",
+        "single grade when both kinds of mistake matter"
+      ],
+      "definition": "A single score that combines precision and recall using their harmonic mean, so it is high only when both are high. The wider F-beta family shifts the balance; F2, for example, counts recall more.",
+      "sentence": "The new version has better precision, but its F1 score dropped because it now misses half the returns.",
+      "method": "Judge the results with one score that is high only when false alarms and misses are both low, and show the two parts behind it.",
+      "prompt": "Our scikit-learn classifier in returns/model.py predicts whether a school backpack will be sent back. Only 8 percent are. Write a script that runs 5-fold cross-validation and reports precision, recall and F1 score for the \"returned\" class for three models: logistic regression, random forest, and a baseline that always says \"not returned\". Also report F2, since missing a return costs us more than a false alarm. Print one table, round to two decimals, and set zero_division so the baseline does not crash.",
+      "use": "code",
+      "asks": [
+        "one model catches more the other is more careful which is better",
+        "kaggle leaderboard uses this metric for my spam task",
+        "harmonic mean of two numbers in sklearn",
+        "accuracy is useless since only 2 percent are fraud",
+        "single number to compare my classifiers in the thesis"
+      ],
+      "caution": "State which class the score is for, or say that it is averaged; the numbers can differ a lot.",
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://www.lightly.ai/glossary/optimization-algorithms"
+      ]
+    },
+    {
+      "title": "ROC curve",
+      "aka": [
+        "ROC",
+        "Receiver operating characteristic curve"
+      ],
+      "plain": [
+        "chart of hits against false alarms at every cut-off",
+        "picture of how well a score separates two groups",
+        "compare two scoring systems without picking a limit yet"
+      ],
+      "definition": "A chart of the true positive rate against the false positive rate at every possible threshold. The area under it, called AUC or AUROC, sums it up: 0.5 is guessing, 1.0 is perfect separation.",
+      "sentence": "Plot the ROC curve for both models; the areas are nearly equal, but they cross right where we operate.",
+      "method": "Compare the scoring options at every cut-off, showing real cases caught against false alarms raised, then point out the range that fits my limits.",
+      "prompt": "Two models score how likely a library member is to stop borrowing. Scores and outcomes are in scores.csv with columns model_a, model_b, left (0 or 1). Write a Python script with pandas, scikit-learn and matplotlib that draws one ROC curve per model on the same chart, adds the diagonal guessing line, and prints both areas under the curve. We can only phone 5 percent of loyal members by mistake, so mark that false positive rate with a vertical line and print the recall of each model there.",
+      "use": "code",
+      "asks": [
+        "medical paper says auc 0.85 is that good",
+        "curve bulging to the top left corner",
+        "diagonal line means coin flipping why",
+        "compare two blood tests before choosing a limit",
+        "sklearn plot tpr fpr for my thesis"
+      ],
+      "caution": "With very rare positives this chart can look too good; check a precision-recall curve as well.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Macro and micro average",
+      "aka": [
+        "Macro average",
+        "Micro average",
+        "macro-averaged score",
+        "micro-averaged score"
+      ],
+      "plain": [
+        "does a small group count as much as a big one",
+        "average each category first or pool everything together",
+        "two different overall numbers for one model"
+      ],
+      "definition": "Two ways to sum up results over several classes. Macro averages the score of each class, so a tiny class counts fully; micro pools every item, so big classes dominate. Macro F1 and micro F1 are common examples.",
+      "sentence": "Report macro and micro average side by side, or nobody will notice that we're useless on the rare defects.",
+      "method": "Give the score for each class, then the average over classes and the score over all items, and explain what the difference between them reveals.",
+      "prompt": "A model sorts messages sent to a tram company. Correct out of total: lost property 880 of 900, fares 72 of 80, injuries 6 of 20. Work out the macro and micro average of recall, step by step. Then explain in three sentences, for a manager who hates statistics, why one number looks fine and the other doesn't, and which one belongs in the report.",
+      "use": "chat",
+      "asks": [
+        "rare diseases vanish in my total",
+        "one report says 62 and the other says 91 from the same run",
+        "a label with nine photos drags my grade down",
+        "which figure goes in the paper when the data is lopsided"
+      ],
+      "caution": "When every item has exactly one label, micro F1 is the same number as plain accuracy.",
+      "source": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    },
+    {
+      "title": "Calibration",
+      "aka": [
+        "confidence calibration",
+        "Probability calibration"
+      ],
+      "plain": [
+        "being right as often as you say you are sure",
+        "when it says eighty percent it should be right eight times in ten",
+        "honest confidence levels"
+      ],
+      "definition": "The match between stated confidence and how often the statements turn out true. A well-calibrated model or person who says \"80 percent sure\" is right about 80 percent of the time.",
+      "sentence": "Her calibration is excellent: when she says seventy percent, the slope really closes about seven days in ten.",
+      "method": "Give a confidence percentage with each answer, use the full range honestly, and explain what would make you more or less sure.",
+      "prompt": "Check my calibration. Before the season I made 40 written predictions about our ski area, each with a confidence level. Results: at 60 percent sure, 9 of 10 came true. At 70 percent, 7 of 10. At 80 percent, 6 of 10. At 90 percent, 7 of 10. Show stated against actual in a small table, tell me where I am too bold and where I am too shy, and warn me how much ten guesses per group can really prove. Then give me one habit to practice next season.",
+      "use": "chat",
+      "asks": [
+        "weather app says 70 percent rain and it rains 7 of 10 times",
+        "chatgpt sounds certain when it is wrong",
+        "my model outputs 0.99 for everything",
+        "am i overconfident when i guess project deadlines",
+        "temperature scaling to make scores believable"
+      ],
+      "caution": "When a chatbot says it is \"90 percent sure\", that number is not automatically calibrated; test it against known answers.",
+      "listed": [
+        "https://www.lightly.ai/glossary/optimization-algorithms",
+        "https://alignlist.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "psychology",
+          "topic": "Risk and uncertainty"
+        },
+        {
+          "field": "research",
+          "topic": "Research with AI"
+        }
+      ]
+    },
+    {
+      "title": "Expected calibration error",
+      "aka": [
+        "ECE"
+      ],
+      "plain": [
+        "how far its confidence is from how often it is right",
+        "claims 90 percent sure but is right only 70 percent of the time",
+        "one number for how honest the percentages are"
+      ],
+      "definition": "A single number for how far a model's stated confidence is from its real accuracy. Predictions are grouped by confidence, each group's gap is measured, and the gaps are averaged by group size.",
+      "sentence": "Accuracy didn't move, but the expected calibration error dropped from 0.14 to 0.04 after the fix.",
+      "method": "Group the predictions by confidence, compare each group's average confidence with its accuracy, and report the average gap weighted by group size.",
+      "prompt": "Write expected_calibration_error(confidences, correct, bins=10) in Python with NumPy only. Use equal-width bins, compare average confidence with accuracy in each, and weight the gaps by bin size. Handle empty bins and a confidence of exactly 1.0. Return the score and a table of the bins. One test must have every confidence at 0.9 with half the answers right, which gives 0.4.",
+      "use": "code",
+      "asks": [
+        "the weather app says 80 and it hardly ever rains",
+        "can i trust the probability next to each label",
+        "need to know which of two detectors brags more",
+        "everything it reports comes with 0.99"
+      ],
+      "caution": "The result shifts with the number of bins, and a useless model that always predicts the average can still score well."
+    },
+    {
+      "title": "Brier score",
+      "aka": [],
+      "plain": [
+        "grade for forecasts given as percentages",
+        "punishes being very sure and wrong",
+        "compare who predicts better when they give chances"
+      ],
+      "definition": "The average squared gap between predicted probabilities and what happened, coded as 1 or 0. For yes or no events, 0 is perfect and always saying 50 percent earns 0.25; lower is better.",
+      "sentence": "Lars has the lower Brier score over the winter, so listen to Lars about fog before you listen to me.",
+      "method": "Score every probability forecast by the squared distance from what happened, average the results, and compare with always predicting the usual rate.",
+      "prompt": "Two people forecast fog at our harbor crane each morning. Lars said 0.9, 0.2, 0.6, 0.1. Yara said 0.7, 0.3, 0.5, 0.4. What happened: fog, clear, fog, clear. Compute each Brier score step by step, say who did better, and show which single forecast hurt each person most. Is four mornings enough to name a winner?",
+      "use": "chat",
+      "asks": [
+        "my friends bet on elections with percentages who is best",
+        "score weather forecasters over a year",
+        "said 90 percent and it did not happen how bad is that",
+        "superforecaster tournament points how calculated",
+        "football predictions with chances rank the pundits"
+      ],
+      "listed": [
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Loss function",
+      "aka": [
+        "Cost function",
+        "Objective function",
+        "Loss"
+      ],
+      "plain": [
+        "the number the training tries to push down",
+        "tells the model how wrong it was",
+        "decides which mistakes hurt most while learning"
+      ],
+      "definition": "A formula that turns the gap between a model's predictions and the right answers into one number. Training adjusts the model to make that number smaller, so the formula decides which mistakes it learns to avoid.",
+      "sentence": "We changed the loss function so that running out of tires hurts the model more than having ten left over.",
+      "method": "Choose a training penalty that matches what each kind of mistake really costs, and explain the choice before writing any training code.",
+      "prompt": "I run stock planning for a winter tire shop and want to train a small model to predict weekly sales. Running out loses me about 60 dollars per tire; a leftover tire costs about 8 dollars to store. Compare three loss functions for this: mean squared error, mean absolute error, and quantile (pinball) loss. For each, say in simple words what the model would learn to do, then recommend one and show how my two costs set its quantile.",
+      "use": "chat",
+      "asks": [
+        "what is that number that goes down each epoch",
+        "training shows 2.31 then 1.87 what am i looking at",
+        "how do i tell the network that late deliveries are worse than early ones",
+        "it went to nan after ten minutes",
+        "mse or cross entropy which should i pick"
+      ],
+      "caution": "Falling training loss alone does not prove the model is good; check it on data it has not seen.",
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_probability_and_statistics",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Cross-entropy loss",
+      "aka": [
+        "Log loss",
+        "Cross-entropy",
+        "Negative log-likelihood",
+        "NLL"
+      ],
+      "plain": [
+        "penalty for giving the right answer a low chance",
+        "hurts a lot when it was confident and wrong",
+        "the usual training score for picking a category"
+      ],
+      "definition": "A penalty based on how much probability the model gave to the correct class. Confident wrong answers cost a lot. The two-class version is called binary cross-entropy, or BCE.",
+      "sentence": "Cross-entropy loss is stuck near 1.39, which is exactly what you get from guessing evenly among four classes.",
+      "method": "Train the classifier with a penalty on the probability given to the correct class, and compare the starting value with what pure guessing would give.",
+      "prompt": "My PyTorch classifier for four tea grades will not learn. The cross-entropy loss sits at 1.39 after ten epochs. In train.py I apply softmax in the model's forward method and then call nn.CrossEntropyLoss. Explain why that combination slows learning, fix it so the loss receives raw logits, and keep a separate predict_proba method for real probabilities. Also check that labels are integers from 0 to 3, not one-hot floats by accident. Show the diff, then add a quick test that the model can overfit eight samples.",
+      "use": "code",
+      "asks": [
+        "keras categorical one what does it do",
+        "my classifier starts at 2.3 with ten digits why",
+        "kaggle ranks by logloss and i lose by being too sure",
+        "pytorch wants raw logits not softmax",
+        "language model perplexity comes from which number"
+      ],
+      "caution": "Many libraries expect raw scores, not probabilities; applying softmax twice is a common silent bug.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Mean squared error",
+      "aka": [
+        "MSE",
+        "L2 loss"
+      ],
+      "plain": [
+        "average of the squared misses",
+        "makes one huge mistake count much more than many small ones",
+        "how far off the number guesses are with big misses punished"
+      ],
+      "definition": "The average of the squared differences between predicted and true numbers. Squaring makes large misses dominate. Its square root, RMSE, puts the result back into the original unit, such as minutes.",
+      "sentence": "Mean squared error jumped because of one snow day when every parcel arrived four hours late.",
+      "method": "Score number predictions by averaging the squared misses, report the square root in the original unit, and list the few cases that add most.",
+      "prompt": "Write evaluate_routes.py using pandas and numpy. It reads routes.csv with columns date, carrier, predicted_minutes, actual_minutes for our postal carriers. Print the mean squared error, its square root in minutes, and the same two values without the worst 1 percent of days. Then list the ten rows that add most to the squared error, with their share of the total. Handle missing values by dropping the row and printing how many were dropped. No plots. Include a pytest file with a tiny example worked out by hand.",
+      "use": "code",
+      "asks": [
+        "house price model misses by 5000 mostly but one by 400000",
+        "my error is in dollars squared that makes no sense",
+        "excel formula for average squared difference",
+        "sklearn regression metric lower is better",
+        "one crazy outlier ruins my score"
+      ],
+      "caution": "The squared unit confuses readers, so show the square root when you report it to people.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Mean absolute error",
+      "aka": [
+        "MAE",
+        "L1 loss"
+      ],
+      "plain": [
+        "on average how far off is each guess",
+        "typical miss in plain units like days or kilos",
+        "ignores whether it was too high or too low"
+      ],
+      "definition": "The average size of the misses between predicted and true numbers, ignoring direction. It stays in the original unit, so it is easy to explain, and one extreme miss affects it less than mean squared error.",
+      "sentence": "The mean absolute error is three kilos, so tell the pickers our harvest estimate is usually off by about that much.",
+      "method": "Report the typical size of a miss in the same unit as the data, and add whether the guesses lean high or low overall.",
+      "prompt": "For six weeks I guessed our tea harvest in kilos: 40, 52, 47, 60, 58, 35. The real harvests were 43, 50, 47, 49, 61, 38. Work out the mean absolute error, show each miss, and tell me whether I lean high or low. Then write one sentence for Salma, who plans the pickers, about how much spare time to allow.",
+      "use": "chat",
+      "asks": [
+        "our delivery estimates are out by how many days typically",
+        "explain to my manager how wrong the sales forecast is in units",
+        "weather temperature forecast off by two degrees in general",
+        "weight guessing app is usually wrong by how many kilos",
+        "which error metric can a non math person understand"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.knime.com/blog/data-science-glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Mean absolute percentage error",
+      "aka": [
+        "MAPE"
+      ],
+      "plain": [
+        "how many percent off the forecast usually is",
+        "compare misses for big and small products fairly",
+        "average miss as a share of the real number"
+      ],
+      "definition": "The average miss written as a percentage of the actual value, so large and small products can be compared. A weighted version, WAPE, divides total misses by total actuals and copes better with small numbers.",
+      "sentence": "Our mean absolute percentage error looks terrible only because goggles sell two pairs a week in winter.",
+      "method": "Show forecast misses as a percentage of the real values, and handle very small or zero values separately so they do not distort the average.",
+      "prompt": "My weekly sales forecast covers three items. Swimming goggles: forecast 10, 12, 9; actual 8, 2, 0. Walking poles: forecast 100, 110, 95; actual 90, 120, 100. Shower grab rails: forecast 30, 28, 33; actual 33, 30, 30. Calculate the mean absolute percentage error per item where it is possible, tell me exactly where it breaks and why, then calculate WAPE for each item and for the total. Which one belongs in the Monday report?",
+      "use": "chat",
+      "asks": [
+        "supply chain boss asks forecast error in percentage",
+        "off by 10 units on 1000 or on 20 is not the same",
+        "my metric explodes when sales are zero",
+        "compare forecast quality between bread and televisions",
+        "what is a good forecasting error for retail"
+      ],
+      "caution": "It cannot be computed when an actual value is zero, and it punishes forecasts that are too high more heavily.",
+      "listed": [
+        "https://roboflow.com/blog/glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Huber loss",
+      "aka": [
+        "Smooth L1 loss"
+      ],
+      "plain": [
+        "training score that forgives crazy outliers",
+        "treats small misses gently and big ones in a straight line",
+        "stop a few broken readings from ruining the model"
+      ],
+      "definition": "A training penalty that squares small errors but grows only in a straight line for large ones. It learns smoothly, and a few wild readings cannot drag the model away. Smooth L1 is the same curve divided by the switching point.",
+      "sentence": "Switch to Huber loss, because three broken sensors are pulling the whole model toward nonsense.",
+      "method": "Use a training penalty that is squared for small misses and linear for large ones, and explain how you chose the switching point.",
+      "prompt": "Noise meters at a bus depot sometimes report 180 decibels when a wire is loose, and those readings wreck my regression. The model is a small PyTorch network in noise/train.py that uses nn.MSELoss. Replace it with Huber loss, make delta a command-line option, and pick a sensible default by looking at the median absolute residual of the current model. Train both versions with the same seed and print mean absolute error on validation data with the broken readings removed. Do not delete any training rows.",
+      "use": "code",
+      "asks": [
+        "a few sensor glitches wreck my temperature model",
+        "something between squared and absolute error",
+        "house price training where some prices are typos",
+        "what value should delta have in my regression",
+        "pytorch regression goes wild because of outliers"
+      ],
+      "caution": "The switching point (delta) is in the units of your target, so rescaled data needs a new value.",
+      "source": "https://docs.pytorch.org/docs/main/generated/torch.nn.SmoothL1Loss.html"
+    },
+    {
+      "title": "Focal loss",
+      "aka": [],
+      "plain": [
+        "stop learning from the easy ones and work on the hard ones",
+        "the model ignores rare things because plain ones are everywhere",
+        "punish slips on tricky pictures more"
+      ],
+      "definition": "A training loss that shrinks the penalty on examples the model already gets right with ease, so that learning concentrates on difficult and rare ones. It was made for object detection, where background far outnumbers objects.",
+      "sentence": "Before you throw away half of the background tiles, try focal loss for one run.",
+      "method": "Reduce the training penalty on examples the model already classifies confidently, so that rare and difficult ones drive the learning, and compare the result with the current loss.",
+      "prompt": "We train a PyTorch classifier to find bat calls in night recordings: 62,000 clips without a call, 140 with one. With cross-entropy it answers \"no bat\" every time. Add a FocalLoss class with gamma and alpha as arguments, computed from logits for numerical safety. Train with gamma 0, 1 and 2, and compare recall on bat clips and false alarms per 1,000 clips on the untouched validation set. A unit test should show that gamma 0 with alpha off equals cross-entropy.",
+      "use": "code",
+      "asks": [
+        "1 in 5000 x-rays shows a fracture and my network always says no",
+        "detector discovered that staying silent wins",
+        "tiny birds get lost against all that sky",
+        "tried balancing the photos and it still skips the odd cases"
+      ],
+      "caution": "It changes how confident the model sounds, so check calibration again before you read its scores as probabilities.",
+      "source": "https://arxiv.org/abs/1708.02002"
+    },
+    {
+      "title": "Class weighting",
+      "aka": [
+        "Weighted loss",
+        "Class weights"
+      ],
+      "plain": [
+        "make mistakes on the rare kind count more",
+        "stop it ignoring the group with few examples",
+        "teach it to care about the uncommon cases"
+      ],
+      "definition": "Giving mistakes on some classes a higher cost during training, usually the rare ones. The model then stops ignoring them, although it often raises more false alarms. It is one form of cost-sensitive learning.",
+      "sentence": "Without class weighting the model just learned to say \"no crack\" every time and still looked clever.",
+      "method": "Make errors on the rare class cost more during training, and compare misses and false alarms before and after the change.",
+      "prompt": "Only 2 percent of the tiles in our photo dataset are cracked, and the scikit-learn LogisticRegression in train_tiles.py never predicts \"cracked\". Add class weighting and compare three settings: none, \"balanced\", and a weight of 10 for cracked tiles. For each, print recall and precision for cracked tiles and good tiles wrongly rejected per 1,000. Leave the test set untouched.",
+      "use": "code",
+      "asks": [
+        "98 percent of my photos are healthy plants and it never says sick",
+        "what does balanced do in the sklearn options",
+        "fraud is one in a thousand and the net ignores it",
+        "few examples of whales but hundreds of dolphins",
+        "missing a tumor should be punished ten times harder"
+      ],
+      "caution": "Weights distort the predicted probabilities, so recalibrate if you plan to use them as real chances.",
+      "listed": [
+        "https://scikit-learn.org/1.7/glossary.html"
+      ]
+    },
+    {
+      "title": "Balanced accuracy",
+      "aka": [],
+      "plain": [
+        "fair score when one answer is far more common than the other",
+        "always saying no should not get a top mark",
+        "average of how well it does on each kind"
+      ],
+      "definition": "The average of a classifier's recall on each class, so rare and common classes weigh the same. With two classes, always guessing the bigger one earns only 0.5, however high plain accuracy looks.",
+      "sentence": "Plain accuracy was 96 and balanced accuracy was 51, so the model has learned that most parcels arrive and nothing else.",
+      "method": "Compute how well each class is recognized and average those rates equally, next to plain accuracy and the score of always guessing the most common class.",
+      "prompt": "An app checks 400 photos of kindergarten lunch boxes for missing name tags. 380 boxes have a tag, 20 don't. It recognized 372 of the tagged boxes and 5 of the untagged ones. Compute accuracy and balanced accuracy, show the steps, and compare both with an app that always answers \"tag present\". Is this app worth using?",
+      "use": "chat",
+      "asks": [
+        "my fraud checker gets 98 and has never found a thief",
+        "two sick kids in 400 and the app missed both",
+        "lopsided data makes my results seem amazing",
+        "what do i report if positive cases are scarce"
+      ],
+      "source": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    },
+    {
+      "title": "Decision threshold",
+      "aka": [
+        "Classification threshold",
+        "Cut-off score"
+      ],
+      "plain": [
+        "how high the score must be before we act",
+        "the line between yes and no",
+        "where to set the bar for an alarm"
+      ],
+      "definition": "The score above which a system says yes. Moving it trades false alarms for misses: a higher bar flags fewer cases and is usually more often right, a lower bar catches more.",
+      "sentence": "Don't retrain anything yet; just lower the decision threshold to 0.3 and see how many more leavers we catch.",
+      "method": "Compare several cut-off scores, show how many real cases and false alarms each gives, and recommend one based on what each mistake costs.",
+      "prompt": "Our swim school uses a model that scores how likely a child is to quit, from 0 to 1. We phone parents above a decision threshold. In last term's data: at 0.7 we would phone 20 families, 14 of whom left. At 0.5, 60 families, 30 of whom left. At 0.3, 150 families, 42 of whom left. In total 50 families left. A call takes 10 minutes and we have 12 hours. Which threshold should we use, and what would change your mind?",
+      "use": "chat",
+      "asks": [
+        "score 0.5 is default but should i block at 0.8",
+        "too many alerts for the guards raise the limit",
+        "at how many points do we reject a loan",
+        "face unlock too strict for my wife",
+        "when should the spam filter dump a mail"
+      ],
+      "caution": "The usual default of 0.5 is only a habit; choose the cut-off from the cost of each mistake.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Gini coefficient",
+      "aka": [
+        "Gini index",
+        "Gini score"
+      ],
+      "plain": [
+        "how unequal is it when a few people hold most of the money",
+        "does the score put risky customers above safe ones",
+        "one number for how well a list is sorted"
+      ],
+      "definition": "A measure of inequality, used in two ways. For income, 0 means everyone gets the same and values near 1 mean one person gets almost all. For a scoring model, it is twice the AUC minus one: 0 is guessing, 1 is perfect ranking.",
+      "sentence": "The old scorecard had a Gini coefficient of 0.42, and the new one gets 0.55 on the same borrowers.",
+      "method": "Calculate how unevenly the amounts are shared, or how well the scores rank the cases, say which of the two you computed, and explain the result in plain words.",
+      "prompt": "Five clients paid a chimney sweep this year: $500, $700, $800, $2,000 and $6,000. Compute the Gini coefficient of that income step by step and explain what it says about a business this small. Then tell me in two sentences what the same name means when a bank judges a credit scoring model, so that I don't mix the two up.",
+      "use": "chat",
+      "asks": [
+        "bank wants proof that our loan scorecard separates good payers from bad",
+        "three clients bring in 90 percent of my revenue",
+        "is wealth split more evenly in norway than in brazil",
+        "our order of late payers seems random to me"
+      ],
+      "caution": "Gini impurity, used inside decision trees, is a different measure."
+    },
+    {
+      "title": "Precision-recall curve",
+      "aka": [
+        "PR curve"
+      ],
+      "plain": [
+        "chart that shows what you give up when you catch more",
+        "see false alarms rise as misses fall",
+        "best graph when the thing you want is rare"
+      ],
+      "definition": "A chart of precision against recall at every threshold. It shows how many false alarms you accept to find more real cases, and it suits rare positives better than a ROC curve.",
+      "sentence": "On the precision-recall curve you can see it fall off a cliff after sixty percent recall.",
+      "method": "Show how the share of correct flags changes as more real cases are caught, and mark the best point that meets my minimum requirement.",
+      "prompt": "Lost-item reports at our depot get matched to found items by a score. True matches are about 1 in 300 pairs. In match_eval.py, load pairs.parquet (columns score, is_match), draw a precision-recall curve with scikit-learn, and add a dotted line at the base rate so readers see what random guessing gives. Then find the lowest threshold where precision stays at or above 0.9 and print the recall there. If no threshold reaches 0.9, say so clearly instead of returning the closest one.",
+      "use": "code",
+      "asks": [
+        "auc looks great but fraud detection still sucks",
+        "only 1 percent positives which plot should i use",
+        "average precision in sklearn what is the picture for it",
+        "how many innocent transactions do i block to stop 90 percent of fraud",
+        "pick a cutoff from a curve for my search engine"
+      ],
+      "caution": "Compare curves only on data with the same share of positives, because the baseline moves with it.",
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf",
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Matthews correlation coefficient",
+      "aka": [
+        "MCC",
+        "phi coefficient"
+      ],
+      "plain": [
+        "one fair score that looks at every kind of hit and miss",
+        "good grade only if it does well on yes and on no",
+        "number from minus one to one for a yes or no test"
+      ],
+      "definition": "One score for a classifier built from all four counts: true and false positives, true and false negatives. It runs from -1 to 1, where 0 is no better than chance, and it is high only when both classes are handled well.",
+      "sentence": "Rank the detectors by Matthews correlation coefficient, since half of them look perfect on accuracy by never raising a flag.",
+      "method": "Compute one score from all four counts of hits and misses, show it beside accuracy and F1, and point out where they disagree.",
+      "prompt": "Add the Matthews correlation coefficient to metrics.py, next to our accuracy and f1 functions. Input: two lists of 0 and 1, true and predicted. Compute it from the four counts, without scikit-learn, and return 0.0 when a row or column of the confusion matrix is empty. Use this case in the tests: 90 true positives, 4 true negatives, 5 false positives, 1 false negative. Print all three scores for it and comment on the gap.",
+      "use": "code",
+      "asks": [
+        "f1 says great but my healthy patients all get flagged",
+        "need a single figure for a very uneven spam set",
+        "reviewers want something stricter than percent correct",
+        "how do i rank six detectors without fooling myself"
+      ]
+    },
+    {
+      "title": "Gains chart",
+      "aka": [
+        "Cumulative gains chart"
+      ],
+      "plain": [
+        "how many buyers do i reach if i call only the best 20 percent",
+        "curve that shows whether the scoring beats picking names from a hat",
+        "who to contact first and how much it brings"
+      ],
+      "definition": "A curve showing what share of all the positives you reach by contacting the highest-scored cases first, compared with choosing at random. A lift chart draws the same result as a multiple of random choice.",
+      "sentence": "On the gains chart, the top fifth of the list already holds 60 percent of the members who quit.",
+      "method": "Sort the cases by score, plot the share of positives reached against the share of cases contacted, and add the line for random choice.",
+      "prompt": "People join our boxing gym and never come back. scores.csv has 3,000 members with quit_score and quit (0 or 1). In Python with pandas and matplotlib, draw a gains chart: members contacted, highest score first, against quitters reached, plus the diagonal for random calls. The trainer can phone 300 people, so mark that point and print how many quitters it should reach and the lift over random.",
+      "use": "code",
+      "asks": [
+        "budget for 500 letters and an address file of 8000",
+        "is it worth phoning everyone or just the likely ones",
+        "did the model pay off for our fundraiser",
+        "how far down should the sales team go"
+      ],
+      "caution": "Draw it from data the model never saw in training, or it will promise too much."
+    },
+    {
+      "title": "Reliability diagram",
+      "aka": [
+        "Calibration curve",
+        "Calibration plot"
+      ],
+      "plain": [
+        "graph that checks whether stated chances come true that often",
+        "plot promised percent against real percent",
+        "see if the model is too sure of itself"
+      ],
+      "definition": "A chart that groups predictions by stated probability and plots each group against how often the event really happened. Points on the diagonal mean honest confidence; points below it mean the stated chances were too high.",
+      "sentence": "The reliability diagram sags below the line above eighty percent, so stop promising customers \"almost certain\" delivery.",
+      "method": "Group predictions by stated chance, plot each group against how often it came true, and show how many cases sit in each group.",
+      "prompt": "Using matplotlib and scikit-learn, write calibration_report.py for a model that predicts whether a bus will leave the depot late. Input: preds.csv with p_late and was_late. Draw a reliability diagram with ten equal-width bins, the diagonal for reference, and a small histogram underneath showing how many trips fall in each bin. Gray out bins with fewer than 30 trips. Print one plain sentence for the dispatcher, for example \"when the model says 80 percent, buses are late 63 percent of the time\", using the real numbers.",
+      "use": "code",
+      "asks": [
+        "line below the diagonal what does that mean",
+        "bin my probabilities by ten and compare to outcomes",
+        "is my rain model overconfident show me visually",
+        "my rain app says 30 percent a lot was it raining on 3 of 10 such days",
+        "does 0.7 really happen 70 percent draw it"
+      ],
+      "listed": [
+        "https://www.lightly.ai/glossary/optimization-algorithms"
+      ]
+    },
+    {
+      "title": "Temperature scaling",
+      "aka": [],
+      "plain": [
+        "make the confidence numbers honest without changing the answers",
+        "one small fix so 80 percent sure really means 80 percent",
+        "tone down a model that is too sure of itself"
+      ],
+      "definition": "A repair for classifiers with badly judged confidence: divide the raw outputs, called logits, by one number learned on held-out data before turning them into probabilities. The predicted class stays the same.",
+      "sentence": "Try temperature scaling first; it's one number, fitted in a minute, and no prediction changes.",
+      "method": "Fit one number on held-out data that softens or sharpens the model's confidence, leave its predictions unchanged, and compare calibration before and after.",
+      "prompt": "Our PyTorch classifier labels compost bins \"full\", \"half\" or \"empty\". It is 88 percent accurate but 97 percent confident on average. Apply temperature scaling: freeze the model, learn a single temperature on the validation logits by minimizing negative log likelihood, and save it with the checkpoint. Show calibration error before and after on the test set, and assert that no predicted label changed.",
+      "use": "code",
+      "asks": [
+        "it reports 0.99 for everything, even the blurry photos",
+        "can i correct the percentages and skip retraining",
+        "the ranking is fine but the figures beside it are silly",
+        "cheapest way to get trustworthy scores from a finished network"
+      ],
+      "caution": "Not the temperature setting that controls randomness when a chatbot writes, although both divide the logits by a number.",
+      "source": "https://arxiv.org/abs/1706.04599"
+    }
+  ]
+}

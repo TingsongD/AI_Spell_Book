@@ -1,0 +1,1467 @@
+{
+  "topic": "Context and memory",
+  "art": "note",
+  "entries": [
+    {
+      "title": "Context engineering",
+      "aka": [
+        "context design"
+      ],
+      "plain": [
+        "decide what the ai gets to see before it answers",
+        "pick the right documents and history for each step",
+        "choosing the information rather than the wording"
+      ],
+      "definition": "Deciding what a model sees at each step: instructions, documents, tool results, history and notes. Prompt wording is one part of it; the larger job is giving enough to do the work and leaving out what distracts.",
+      "sentence": "The prompt is fine; this is a context engineering problem, because the agent never gets to see the customer's last order.",
+      "method": "Before starting, list what information this task needs, what you already have, what is missing, and what in this chat is irrelevant and should be ignored.",
+      "prompt": "Do a context engineering review of our repair-booking agent in src/agent. For each step (understand the request, find a slot, confirm), list what goes into the model call: system text, tool definitions, history, search results, with rough token counts. Then mark each item as needed, too early, stale or never used. Propose a smaller set per step, starting with the elevator fault codes, which are 9,000 tokens and sent every time. Change nothing yet; give me the table and the three edits you'd make first.",
+      "use": "code",
+      "asks": [
+        "my wording is fine but it still lacks what it needs",
+        "what should i load into each agent turn",
+        "karpathy says delicate art of filling the window",
+        "support bot which of 200 docs should be put in",
+        "token budget split between rules files and past messages"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://arize.com/glossary/"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Context for coding agents"
+        }
+      ]
+    },
+    {
+      "title": "Stateless model",
+      "aka": [
+        "stateless",
+        "statelessness"
+      ],
+      "plain": [
+        "the ai forgets everything between requests",
+        "why do i have to send the whole chat again",
+        "each call starts from zero"
+      ],
+      "definition": "A model that keeps nothing from one request to the next. A chatbot seems to remember because the app sends the earlier messages, or a summary of them, again with every new one.",
+      "sentence": "The model is stateless, so if you don't send the earlier messages, it has no idea who Freya is.",
+      "method": "Treat each request as a complete package: include the facts, decisions and earlier replies it depends on, and never refer to something said elsewhere.",
+      "prompt": "Our Python chat script answers \"What is my name?\" with \"I don't know\", right after I told it. The model is stateless and we only send the newest message. Fix chat.py so it keeps a messages list, adds both sides of each turn, and sends the full list every time. Drop the oldest pairs past 6,000 tokens, but never the system text.",
+      "use": "code",
+      "asks": [
+        "openai api does not know my previous question",
+        "second request forgot my name",
+        "send messages array every call why",
+        "is my data stored between requests",
+        "chatbot in python answers each line as if we never met"
+      ],
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding",
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "Context budget",
+      "aka": [
+        "context allocation"
+      ],
+      "plain": [
+        "decide how much room each kind of material gets in the ai's memory",
+        "share out the limited space in one request",
+        "leave enough space for the reply"
+      ],
+      "definition": "A plan for how much of a model's context window each kind of content may use: instructions, history, retrieved text, tool results and the reply itself. It stops one part from pushing out the others.",
+      "sentence": "History had eaten 80 percent of the window, so we set a context budget and capped it at a quarter.",
+      "method": "Keep each kind of material within a fixed share of the available space, reserve room for the answer, and cut the least useful parts first.",
+      "prompt": "Set a context budget for our van rental assistant in src/context.ts. The window holds 128,000 tokens, but answers get slow and vague past 40,000, so that's our ceiling. Shares: instructions 3,000, customer record 2,000, rental terms 15,000, chat history 12,000, reply 4,000, and the last 4,000 as reserve. Write fitToBudget(), which trims each part on its own (oldest turns first, lowest-scoring terms first), never touches the instructions, and logs what was cut. Test a case where every part is too long.",
+      "use": "code",
+      "asks": [
+        "what the search finds crowds out everything else we send",
+        "its answer stops halfway since i pasted too much",
+        "how many pages of handbook can i afford per call",
+        "who gets the tokens when all of it seems vital"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Roleplay with AI"
+        }
+      ]
+    },
+    {
+      "title": "Context stuffing",
+      "aka": [
+        "prompt stuffing",
+        "context dumping"
+      ],
+      "plain": [
+        "pasting in everything i have and hoping for the best",
+        "the ai got too many files at once",
+        "dumping the whole folder into the chat"
+      ],
+      "definition": "Putting everything available into the prompt instead of choosing what is relevant. It can work for small collections, but it costs more, slows replies and hides the few lines that matter.",
+      "sentence": "That's context stuffing: you sent all 60 supplier contracts to answer one question about snow removal.",
+      "method": "From the material I gave you, pick only the parts needed for this question, say what you set aside, and answer from the parts you kept.",
+      "prompt": "I'm guilty of context stuffing: I pasted the staff handbook, last year's shift plan, 40 emails and a floor plan, all to ask who can open the school kitchen on Sundays. Which two or three pieces would that question need? Show me how to cut each one down, and give me a one-line test for deciding what belongs in a prompt.",
+      "use": "chat",
+      "asks": [
+        "copied 60 pdfs into claude and it is confused",
+        "one million tokens so why bother with search",
+        "i attach every email thread to be safe",
+        "answers got slower and pricier after adding the entire wiki",
+        "should i give it all my notes or a few"
+      ],
+      "listed": [
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Dynamic context",
+      "aka": [
+        "runtime context injection",
+        "context assembly",
+        "dynamic context assembly"
+      ],
+      "plain": [
+        "fill the request with live data each time it runs",
+        "let the ai see the orders and weather of today",
+        "build the background information on the spot"
+      ],
+      "definition": "Prompt content put together at the moment of the request from live sources, such as the user's profile, the clock, stock levels or recent orders. The fixed instructions stay the same; the facts change with every call.",
+      "sentence": "With dynamic context, the forecaster's assistant sees the 6 a.m. readings and not the ones we pasted in last week.",
+      "method": "Separate what never changes from what must be fetched fresh for each request, and name the source, the age limit and the fallback for each fresh item.",
+      "prompt": "Build the dynamic context for our cargo bike rental assistant in TypeScript. On each request, buildContext(userId) gathers in parallel: the customer's open booking, bikes free at their station, the weather there for three hours, and the local time. Each source gets 400 ms; a late one becomes \"weather: unavailable\" instead of an error. Label every block with the time it was read, and cap the total at 800 tokens.",
+      "use": "code",
+      "asks": [
+        "insert the customers last three purchases automatically",
+        "bot does not know what day it is",
+        "put current stock into the system message",
+        "template with placeholders filled on each request",
+        "greet people by plan and location"
+      ],
+      "listed": [
+        "https://567-labs.github.io/systematically-improving-rag/book/glossary",
+        "https://atlan.com/context-layer/glossary.md"
+      ]
+    },
+    {
+      "title": "Just-in-time context",
+      "aka": [
+        "on-demand loading",
+        "just-in-time retrieval"
+      ],
+      "plain": [
+        "open the file only when it is needed",
+        "give the ai a list of links and let it look things up",
+        "don't load everything at the start"
+      ],
+      "definition": "Keeping only light pointers in view, such as file names, links or saved searches, and loading the full content at the moment it is needed. It keeps the model's working space small, at the price of extra lookups.",
+      "sentence": "Use just-in-time context: give it the list of 300 manuals by title, and let it open the one it needs.",
+      "method": "Work from the list of available sources, open only the one you need for the current step, note what you learned, and leave the others unopened.",
+      "prompt": "Change our elevator support agent to just-in-time context. Now it loads all 85 PDF manuals' text at startup and runs out of room. Instead, put a compact index in the prompt (model, year, file ID, one-line description) and add a tool read_section(file_id, heading) that returns at most 1,500 tokens. Tell the agent to check the index first, open one section at a time, and cite file and heading in the answer. Add a test where the needed manual isn't in the index.",
+      "use": "code",
+      "asks": [
+        "agent should grep first and read afterwards",
+        "claude code does not load my repo at start why",
+        "give paths and let it pull what it wants",
+        "500 manuals but each question needs one",
+        "database rows fetched by the assistant as it goes"
+      ],
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding",
+        "https://aman.ai/primers/ai/context-engineering/"
+      ]
+    },
+    {
+      "title": "Context packing",
+      "aka": [
+        "context ordering",
+        "context layout"
+      ],
+      "plain": [
+        "fit the most useful pieces into limited space",
+        "what goes first and what goes last in a long request",
+        "choose and arrange the documents before sending"
+      ],
+      "definition": "Choosing which pieces fit the space a model has, and arranging them so the most useful are easy to find. Typical moves are ranking, trimming, removing repeats, and putting key material near the start or end.",
+      "sentence": "Better context packing got the answer right: the warranty page now sits right above the question, not on page 30.",
+      "method": "Rank my materials by how much they help with the question, drop repeats, trim the rest, and arrange them with the strongest pieces closest to the question.",
+      "prompt": "Write pack_context(chunks, question, budget) in Python for our library app. Input: text chunks with a relevance score, source and token count. Remove near-duplicates, take the best ones until the budget is full, never cut a chunk in the middle of a sentence, and keep chunks from one book together in page order. Context packing order: best source first, second best last, the rest between them. Return the text and a list of what was left out. Include tests for a tiny budget and for two identical chunks.",
+      "use": "code",
+      "asks": [
+        "20 search hits but only room for six",
+        "put the strongest chunk at the edges",
+        "which order for examples rules and files",
+        "rerank then trim to 8000 tokens",
+        "build the request like packing a suitcase"
+      ],
+      "listed": [
+        "https://atlan.com/context-layer/glossary.md"
+      ]
+    },
+    {
+      "title": "Long-context prompting",
+      "aka": [
+        "long document prompting"
+      ],
+      "plain": [
+        "ask about a very long file and get a good answer",
+        "how to paste a hundred pages the right way",
+        "tips for giving the ai a whole book"
+      ],
+      "definition": "Ways of prompting when the input runs to many pages. Common habits are placing the documents first and the question last, labeling each document, and asking for the relevant quotes before the answer.",
+      "sentence": "For the 200-page inspection file we follow the long-context prompting habits: documents on top, question at the bottom, quotes before conclusions.",
+      "method": "Read the whole document before answering, quote the passages that matter with their section, then answer the question I put at the end.",
+      "prompt": "<document name=\"lease, 48 pages\">[paste the lease]</document>\n\nThe lease is above and my question comes last, as long-context prompting guides suggest. I rent a stall in a food court and want to swap my old fryer for an electric one. First copy every sentence about equipment, power, fire safety or the landlord's permission, with its clause number. Then tell me what I must do, in order. Finish with anything unclear enough to take to a lawyer. If two clauses disagree, show both.",
+      "use": "chat",
+      "asks": [
+        "ask for quotes from the report first then the answer",
+        "wrap each file in tags with a title",
+        "chat with a 300 page thesis",
+        "annual report questions get shallow replies",
+        "compare four contracts in one message"
+      ],
+      "listed": [
+        "https://inferencex.semianalysis.com/glossary"
+      ]
+    },
+    {
+      "title": "Lost in the middle",
+      "aka": [],
+      "plain": [
+        "the ai misses facts buried halfway through a long text",
+        "it remembers the start and the end but not the center",
+        "why did it skip page twenty"
+      ],
+      "definition": "A tendency of language models to use information at the start and end of a long input better than information in its middle. Newer models are less affected, but key rules are still safer near the edges.",
+      "sentence": "The allergy note was on page 40 of 80, a classic case of lost in the middle, so we moved it to the top.",
+      "method": "Check the middle sections of my document as carefully as the beginning and end, and report one relevant finding, or \"nothing relevant\", for each section.",
+      "prompt": "Test our contract assistant for the lost in the middle problem. In Python, take a 60-page dummy contract and insert one made-up sentence, \"The gate code for the customs warehouse is 4471\", at 0, 25, 50, 75 and 100 percent of its length. Ask for the code ten times per position, then plot the share of correct answers by position. Keep the model, wording and temperature fixed. If the middle is more than ten points worse, suggest which rules in our real prompt we should move.",
+      "use": "code",
+      "asks": [
+        "clause on page 45 of 90 was ignored",
+        "put important rule where so it is noticed",
+        "stanford paper about u shaped curve",
+        "recipe book upload and it only knows first and last dishes",
+        "10 search results it uses number one and ten"
+      ],
+      "listed": [
+        "https://aman.ai/primers/ai/context-engineering/",
+        "https://567-labs.github.io/systematically-improving-rag/book/glossary"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Research with AI"
+        },
+        {
+          "field": "fiction",
+          "topic": "Roleplay with AI"
+        }
+      ]
+    },
+    {
+      "title": "Context rot",
+      "aka": [
+        "context degradation",
+        "context decay"
+      ],
+      "plain": [
+        "the longer the chat gets the worse the answers become",
+        "it was smart at the start and now it is confused",
+        "quality drops after hours of talking"
+      ],
+      "definition": "The slow loss of answer quality as a conversation or working session fills with text, even before the length limit is reached. Attention spreads thin, old details compete with new ones, and mistakes grow more common.",
+      "sentence": "After three hours it began renaming finished files; that's context rot, so save the notes and start clean.",
+      "method": "Watch for signs that this chat has become too long, such as repeated work or forgotten decisions, and suggest a short summary and a new start when you notice them.",
+      "prompt": "We've been planning a temple garden for about 90 messages, and you just suggested bamboo again, which I ruled out early on. I suspect context rot, so stop planning. Write down the decisions you can still find, what was rejected and why, and what remains open, marking anything you aren't sure about. I'll take the corrected list into a new chat.",
+      "use": "chat",
+      "asks": [
+        "after 3 hours claude code makes silly errors",
+        "chroma study about long inputs",
+        "should i open a new window after each task",
+        "my novel chat loses the plot by chapter 12",
+        "it forgets my rules after 100 messages"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://aman.ai/primers/ai/context-engineering/"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Context for coding agents"
+        }
+      ]
+    },
+    {
+      "title": "Context poisoning",
+      "aka": [],
+      "plain": [
+        "one early mistake keeps coming back in every answer",
+        "the ai believes its own made up fact",
+        "a wrong detail got into the notes and spread"
+      ],
+      "definition": "When an error, often one the model invented, gets into its context and is then reused as if it were true. Each new answer that repeats it makes it look better supported.",
+      "sentence": "It misread the voltage in step two and wrote it into its notes, so everything after that is context poisoning.",
+      "method": "Trace each important fact back to where it entered this conversation, and mark anything that came from your own earlier answer and not from my material.",
+      "prompt": "Something false got into this chat. You keep saying the welder's certificate expired in March; I never gave you that, and I think you made it up around the time we drafted the first letter. Treat it as context poisoning. Find the first message where the date appears, list every later answer that depends on it, and rewrite only those parts using \"expiry date not known\". Then tell me which other facts here came from you and not from me.",
+      "use": "chat",
+      "asks": [
+        "it invented a function and now calls it everywhere",
+        "wrong birth year stuck through the whole biography",
+        "pokemon playing bot chased an item that does not exist",
+        "i corrected it yet the false thing returns",
+        "how do i remove a lie from the thread"
+      ],
+      "caution": "Correcting it once may not be enough; remove the wrong text or start a new chat.",
+      "source": "https://dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html"
+    },
+    {
+      "title": "Context distraction",
+      "aka": [],
+      "plain": [
+        "it copies what it did before and stops thinking",
+        "stuck repeating the same move in a long session",
+        "too much history to come up with a new idea"
+      ],
+      "definition": "When a very long history pulls a model toward repeating its earlier actions instead of working out a fresh plan. The details may all be correct; there is just too much past in view.",
+      "sentence": "It has clicked the same broken button nine times, so I'd call that context distraction and cut the history down.",
+      "method": "Before the next step, list what has already been tried and its result, then propose an approach that differs from all of them.",
+      "prompt": "Our browser agent gets stuck on long jobs: after about 80 steps it repeats the last three actions, even though each one failed. Add protection against context distraction in agent/loop.ts. Detect when the same tool call with the same arguments happens three times in ten steps. When it does, replace the old steps with a five-line summary (goal, tried, results, current page, untested ideas) and ask for a plan that isn't on the tried list. Stop after two such resets. Unit-test the detector with recorded runs.",
+      "use": "code",
+      "asks": [
+        "agent repeats old steps after 100k tokens",
+        "game playing bot walks the same route forever",
+        "it keeps opening the same three files",
+        "trim the past so it plans anew",
+        "it leans on its log and not on common sense"
+      ],
+      "source": "https://dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html"
+    },
+    {
+      "title": "Context confusion",
+      "aka": [
+        "context pollution"
+      ],
+      "plain": [
+        "irrelevant stuff in the chat makes the answer worse",
+        "the bot picks the wrong tool because it has too many",
+        "extra information leads it off track"
+      ],
+      "definition": "When irrelevant material in the context, such as unused tools or off-topic documents, gets used anyway and lowers the quality of the answer. Models tend to treat everything they are given as if it mattered.",
+      "sentence": "It called the weather tool to answer a refund question, which is plain context confusion from giving it 46 tools.",
+      "method": "Decide which parts of the material and tools are relevant to this request, name them, and ignore everything else while you answer.",
+      "prompt": "An assistant for hotel guests has 38 tools and keeps picking the wrong one: a request for towels went to search_restaurants. I think it's context confusion. Here are eight of the tools: search_restaurants, find_local_food, book_table, send_housekeeping, report_fault, request_item, call_taxi, plan_route. Which ones overlap? Merge or rename them, write a one-line description for each that says when not to use it, and suggest which four to show for a message about the room.",
+      "use": "chat",
+      "asks": [
+        "46 tools and the small model fails",
+        "gave it a recipe and a lease and the reply mixes both",
+        "mcp servers i never use still loaded",
+        "turn off extra connectors for better replies",
+        "it cites the unrelated appendix"
+      ],
+      "source": "https://dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html"
+    },
+    {
+      "title": "Context clash",
+      "aka": [],
+      "plain": [
+        "two things i gave the ai say the opposite",
+        "old and new versions of the rule are both in the chat",
+        "it mixes up contradictory facts"
+      ],
+      "definition": "When pieces of information in the same context contradict each other, such as an old price list beside a new one, or an early wrong answer beside its correction. The model may mix them or pick one without saying so.",
+      "sentence": "We've got a context clash: the policy says 30 days, the pasted email says 14, and it quietly averaged them into \"about three weeks\".",
+      "method": "Before answering, look for statements in my material that contradict each other, show them side by side, and ask which one is current.",
+      "prompt": "Two teams describe the same parcel. Warehouse: \"Unit 7, 12 school backpacks, cleared Tuesday.\" Customs: \"Item 7-B, 21 bags, on hold since Tuesday.\" Don't merge them. Show each context clash in a table and say whether it's a real contradiction or just two names for one thing. Then write the shortest message that would get Nikhil to settle it.",
+      "use": "chat",
+      "asks": [
+        "refund 14 days in one pdf and 30 in another",
+        "first i said formal then casual and it does both",
+        "two addresses for the same client in the notes",
+        "old rate card still attached",
+        "which instruction wins if they disagree"
+      ],
+      "source": "https://dbreunig.com/2025/06/22/how-contexts-fail-and-how-to-fix-them.html"
+    },
+    {
+      "title": "Context bleed",
+      "aka": [
+        "context leakage",
+        "cross-task contamination"
+      ],
+      "plain": [
+        "details from one job turn up in another",
+        "the ai mixed two customers together",
+        "facts from an earlier chat sneak into this one"
+      ],
+      "definition": "When information from one task, document or person wrongly shows up in the output for another, usually because both sat in the same context or shared a memory. Between customers it's a privacy problem, not only a mistake.",
+      "sentence": "That dog's name isn't even in this file; looks like context bleed from the groomer's previous booking.",
+      "method": "Keep each case separate: use only the facts under its own heading, and check at the end that no name, number or detail crossed over.",
+      "prompt": "Write three eulogy openings for a funeral director, 40 words each, and guard against context bleed. A: Greta, 88, beekeeper, loved trains. B: Zoltan, 61, taught math, sang badly and loudly on purpose. C: Ngozi, 94, seamstress, sewed 200 wedding dresses. Finish one before you start the next. Then list every fact you used and whose it is, so nothing wanders unnoticed.",
+      "use": "chat",
+      "asks": [
+        "my second client got a quote with the first one's name",
+        "it put yesterday's peanuts into today's allergy menu",
+        "the recap of meeting b mentions stuff from meeting a",
+        "doing ten files in one go and they blur"
+      ],
+      "caution": "For real customer records, use a separate session per person. A line in the prompt isn't protection enough."
+    },
+    {
+      "title": "Distractor",
+      "aka": [
+        "distracting passage"
+      ],
+      "plain": [
+        "text that looks useful but leads the ai astray",
+        "similar but wrong information in the pile",
+        "one misleading paragraph spoils the answer"
+      ],
+      "definition": "A passage in the context that seems related but doesn't answer the question, such as the manual for a sister product. The closer it resembles the right text, the harder it is to ignore; the closest are called hard distractors.",
+      "sentence": "Take last year's price list out of the folder; it's a perfect distractor, same layout and all.",
+      "method": "Before you answer, set aside passages that only resemble what I asked about, name them, and use only the one that truly applies.",
+      "prompt": "Measure how easily a distractor fools our sewing machine help bot. For each of the 50 questions in eval/questions.json, run three versions: the right manual page alone, the right page plus five random pages, and the right page plus five pages about machines with similar names. Use Python, call answer() from bot.py, temperature 0. Report accuracy for each version, and list the questions that fail only in the third, with the wrong page the bot relied on.",
+      "use": "code",
+      "asks": [
+        "it quoted the older model's battery life rather than mine",
+        "search handed it a page on nearly the same topic",
+        "does adding additional documents ever make it dumber",
+        "it fell for the neighbor town's rules"
+      ]
+    },
+    {
+      "title": "Instruction drift",
+      "aka": [
+        "instruction fade"
+      ],
+      "plain": [
+        "the ai slowly forgets my rules in a long chat",
+        "it was fine at first and then went back to its habits",
+        "remind it of what i asked from time to time"
+      ],
+      "definition": "The gradual loss of early instructions as a conversation gets longer. They're still there, but they weigh less against hundreds of newer lines, so tone, format or limits slip back to the default.",
+      "sentence": "By message thirty, instruction drift had set in and it was calling everyone \"buddy\" again.",
+      "method": "Every few replies, check your latest answer against the rules I set at the beginning, and correct any that have slipped without being asked.",
+      "prompt": "I'm a trainee auctioneer, and you're a bidder in a long practice round. Your rules: one sentence per reply, never bid over $900, always mention the wool blanket. I expect instruction drift, so after every fifth reply add a line that starts with \"Rules check:\" and says whether the last five kept all three. Open with a nervous bid of $120.",
+      "use": "chat",
+      "asks": [
+        "after forty messages it stopped rhyming",
+        "it was replying in french and now half is english",
+        "this morning it kept things brief and by evening it rambled",
+        "bot behaves for ten minutes and later turns casual"
+      ]
+    },
+    {
+      "title": "Context compaction",
+      "aka": [
+        "compaction",
+        "auto-compact",
+        "context condensation"
+      ],
+      "plain": [
+        "shrink a long working session so it can carry on",
+        "the ai squeezes old steps into notes when it runs out of room",
+        "keep going after the chat is full"
+      ],
+      "definition": "Replacing the long history of a session with a much shorter summary when the space is nearly full, so that work can go on. Good compaction keeps goals, decisions, open problems and file names, and drops finished chatter.",
+      "sentence": "Right after compaction it forgot we'd banned that library, so put the ban in the notes that always survive.",
+      "method": "Condense our work so far, keeping the goal, decisions with reasons, open problems, exact names and next step, and drop everything already finished.",
+      "prompt": "Before we hit the limit, do a manual context compaction of this session. Keep the goal, every decision about the payments module and its reason, failing tests with their exact error lines, files changed, and what I told you not to touch. Give rejected ideas one line each. Leave out file listings and passing test output. Save it to docs/session-state.md in under 400 words, then read it as if you were new and list any question it leaves open.",
+      "use": "code",
+      "asks": [
+        "claude code says compacting what is lost",
+        "hit the limit in the middle of a refactor",
+        "when should i type slash compact",
+        "codex forgot the file names afterwards",
+        "keep the decisions but drop the chatter"
+      ],
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding",
+        "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Context for coding agents"
+        }
+      ]
+    },
+    {
+      "title": "Conversation summarization",
+      "aka": [
+        "rolling summary",
+        "running summary",
+        "conversation summary"
+      ],
+      "plain": [
+        "keep a short updated recap of the chat",
+        "replace old messages with a few lines about them",
+        "remember the gist without every word"
+      ],
+      "definition": "Keeping a short, regularly updated summary of the earlier turns in place of the full text. The latest messages usually stay word for word, while older ones live on only in the summary.",
+      "sentence": "With a rolling summary, the night bus helpline remembers the caller's stop without sending forty old messages each time.",
+      "method": "After every few exchanges, update a short running recap with facts, decisions and open questions, replacing outdated lines instead of adding new ones beneath them.",
+      "prompt": "Here's the running summary of a helpline chat about a night bus, followed by two new messages. Do one round of conversation summarization: update the summary, replacing what changed instead of adding to it, 50 words at most.\nSummary: \"Caller lost a child's rain boot on the 1:15 bus, blue, size 23. Will collect it at the depot on Monday.\"\nNew: \"Actually it was the 0:45, I checked my ticket.\" / \"And could you post it? I'll pay.\"",
+      "use": "chat",
+      "asks": [
+        "tutoring bot with 200 turns costs too much",
+        "langchain buffer memory with recap",
+        "every 20 messages write a paragraph",
+        "support agent takes over and needs the gist",
+        "whatsapp helper that recalls last month cheaply"
+      ],
+      "caution": "Each rewrite loses detail; keep exact dates, numbers and promises outside the summary.",
+      "listed": [
+        "https://www.aiuxplayground.com/demos"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Roleplay with AI"
+        }
+      ]
+    },
+    {
+      "title": "Sliding window memory",
+      "aka": [
+        "conversation buffer window",
+        "last-n turns"
+      ],
+      "plain": [
+        "the bot only remembers the last few messages",
+        "drop the oldest line whenever a new one comes in",
+        "keep the chat short enough by forgetting the beginning"
+      ],
+      "definition": "The simplest chat memory: only the most recent turns go back to the model, and older ones fall out as others arrive. Cost stays flat, but anything said before the cutoff is lost.",
+      "sentence": "We went with sliding window memory, twelve turns, and pinned the customer's name above it.",
+      "method": "Keep only the most recent turns of our conversation in view, and store names, dates and decisions separately so that they are not lost.",
+      "prompt": "Give our accounting app's chat helper a sliding window memory. In memory.py, keep the last 10 pairs of user and assistant messages, never split a pair, and never separate a tool call from its result. The system prompt and a \"pinned facts\" block (company name, currency, tax year) always stay. Before a turn is dropped, scan it for a changed pinned fact. Write tests for 0, 10 and 11 pairs, plus one where a tool call sits right at the edge.",
+      "use": "code",
+      "asks": [
+        "our bill climbs with every reply since we resend it all",
+        "it knows what i said a minute ago but not at breakfast",
+        "easy way to cap how much history goes along",
+        "ten latest exchanges and nothing else"
+      ]
+    },
+    {
+      "title": "Context pruning",
+      "aka": [
+        "context trimming"
+      ],
+      "plain": [
+        "throw out parts of the conversation that no longer matter",
+        "cut dead weight from what the ai has to read",
+        "keep the useful lines and drop the rest"
+      ],
+      "definition": "Removing pieces of the context that have stopped helping, such as dead ends, repeats, web page menus or old file versions. Unlike summarizing, it deletes whole pieces and leaves the others word for word.",
+      "sentence": "A bit of context pruning after each web page, and the research agent stopped quoting cookie notices.",
+      "method": "Go through the material so far, remove what the current task no longer needs, keep the rest word for word, and list what you removed.",
+      "prompt": "Do a context pruning pass on these notes. Goal: order the right roof brackets for solar panels. \"Tile roof, 35 degrees. Nikhil likes blue trucks. First quote was for a metal roof, wrong. Rafters 60 cm apart. Lunch at 1. Snow load: ask the town. Second quote: 24 hooks, $310.\" Return what stays, word for word, then one line on what went.",
+      "use": "chat",
+      "asks": [
+        "the log still holds failed attempts from this morning",
+        "half of what we send is cookie banners and footers",
+        "can i delete the articles it already used",
+        "lighten the load before the next question"
+      ]
+    },
+    {
+      "title": "Tool result clearing",
+      "aka": [
+        "observation masking"
+      ],
+      "plain": [
+        "throw away old search results but remember that you searched",
+        "free up room by deleting long outputs from earlier steps",
+        "keep the list of actions and not all their data"
+      ],
+      "definition": "Removing the bulky output of old tool calls from an agent's history while keeping the record that each call was made. The agent can run the call again if it needs the data. Some providers offer it as one kind of context editing.",
+      "sentence": "Turn on tool result clearing, because those forty web pages it read an hour ago are still being sent on every step.",
+      "method": "Once you have used a long result, keep a one-line note of what it showed and where it came from, and stop relying on the full text.",
+      "prompt": "Add tool result clearing to our research agent (Python, src/history.py). Past 60,000 tokens, replace every tool result older than the last five with \"[cleared: 14 KB from fetch_page, rerun to see it]\", keeping the tool name and arguments. Never clear save_note results or failed calls. Log the tokens saved, and make sure message order and IDs still satisfy the API.",
+      "use": "code",
+      "asks": [
+        "web pages it fetched fill the window",
+        "anthropic setting to drop old function outputs",
+        "50k token log no longer needed",
+        "agent slowed down by file dumps it already used",
+        "replace the old output by a placeholder line"
+      ],
+      "source": "https://platform.claude.com/docs/en/build-with-claude/context-editing"
+    },
+    {
+      "title": "Context offloading",
+      "aka": [],
+      "plain": [
+        "let the ai save notes to a file and look them up later",
+        "keep big results outside the chat",
+        "write it down instead of carrying it all in its head"
+      ],
+      "definition": "Moving information out of the context window into a file, database or other store, and leaving a short pointer behind. The model reads the details back only when it needs them.",
+      "sentence": "Sixty thousand lines of test log? That's a job for context offloading, not for pasting.",
+      "method": "Save long results to files, keep only a short summary and the file path in our conversation, and reopen a file when you need a detail.",
+      "prompt": "Our surveyor's assistant chokes on drone data: each fetch_elevation call puts 2 MB of points straight into the chat. Add context offloading to tools/elevation.py. Write the full result to a CSV under runs/ and return only the path, row count, lowest and highest point. Add read_rows(path, start, count), capped at 200 rows, that refuses any path outside runs/. Mention both in the agent's instructions.",
+      "use": "code",
+      "asks": [
+        "the agent no longer knows what it found two hours ago",
+        "a 4 mb log does not need to sit in the conversation",
+        "give it a notebook on disk",
+        "open the spreadsheet only at the moment a cell is wanted"
+      ],
+      "source": "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus"
+    },
+    {
+      "title": "Context isolation",
+      "aka": [
+        "context quarantine"
+      ],
+      "plain": [
+        "give each helper its own clean chat",
+        "keep side jobs from cluttering the main conversation",
+        "separate rooms so that tasks do not mix"
+      ],
+      "definition": "Running every subtask in a context of its own, often through a subagent, with only the facts it needs. A short result comes back, so dead ends and clutter never reach the main thread.",
+      "sentence": "With context isolation, the forty pages it read about visa rules never touched the booking conversation.",
+      "method": "Run each subtask in its own clean context with only the facts it needs, and bring back a short result, not the whole working.",
+      "prompt": "Refactor our bid-writing agent for context isolation. It prices irrigation jobs for an engineer, and its research on pumps, permits and weather fills one long conversation. Start three subagents, each with a fresh context: the job sheet, one question, its own tools. Each returns JSON with answer, source and confidence, under 300 tokens. The main agent never sees their transcripts, but save them to logs/ for us. Only the permits agent gets web access, read-only. Add one end-to-end test with fake tools.",
+      "use": "code",
+      "asks": [
+        "three little agents keep confusing each other",
+        "do the messy research elsewhere and bring me just the outcome",
+        "one wrong detour ruined the whole session",
+        "its notes on the hotel search end up in the flight booking"
+      ]
+    },
+    {
+      "title": "Fresh context",
+      "aka": [
+        "context reset",
+        "clean slate",
+        "new chat",
+        "start a fresh chat",
+        "start a new session",
+        "clear the context"
+      ],
+      "plain": [
+        "begin again with an empty conversation",
+        "get a second look from an ai that has not seen the draft",
+        "open another chat because this one is a mess"
+      ],
+      "definition": "Starting over with an empty history and only the material that matters. It clears out confusion from a long chat, and gives a reviewer who isn't attached to how the draft came about.",
+      "sentence": "Have it reviewed in a fresh context, since the chat that wrote the code will only defend it.",
+      "method": "Write a self-contained brief with the goal, needed facts, limits and next step, so that I can paste it into a new chat with nothing missing.",
+      "prompt": "You're seeing this in a fresh context, because the chat that helped me write it keeps defending it. It's a sign for a courthouse lobby, read by worried people in a hurry: \"Persons in possession of prohibited articles shall surrender same prior to screening.\" What would a first-time visitor think it means, and what would they do wrong? Rewrite it in under 15 words.",
+      "use": "chat",
+      "asks": [
+        "wipe the window between two tickets or not",
+        "code review by someone who was not in the chat",
+        "it holds on to my bad idea",
+        "new topic same window or another",
+        "paste only the final version and ask again"
+      ],
+      "listed": [
+        "https://aman.ai/primers/ai/context-engineering/",
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Prompt compression",
+      "aka": [
+        "context compression",
+        "contextual compression"
+      ],
+      "plain": [
+        "make a long request shorter without losing the point",
+        "cut the filler to pay for fewer tokens",
+        "squeeze the background text before sending"
+      ],
+      "definition": "Shortening a prompt or its documents while keeping the information that affects the answer. It can be done by editing, by a small model that drops low-value words, or by keeping only the relevant sentences.",
+      "sentence": "Prompt compression took the policy text from 6,000 tokens to 1,900, and the test answers stayed the same.",
+      "method": "Shorten my prompt as far as you can without changing any rule, number, name or exception, then list what you removed so that I can check it.",
+      "prompt": "Use prompt compression on these instructions: half the length, every rule kept. \"You should always try to be as helpful as you possibly can. It is really quite important that you never tell people when the desk fan will be back in stock, since we do not know. If somebody asks about a noise, please could you ask them which speed it happens on. Replies ought to be short, no more than around 80 words or so.\" Then match each old rule to its new words.",
+      "use": "chat",
+      "asks": [
+        "shrink the manual to a third before each call",
+        "my system message is 6000 words can it be 2000",
+        "pay less per call without dropping rules",
+        "remove boilerplate from retrieved pages",
+        "meeting transcript with ums and ahs before asking"
+      ],
+      "caution": "Test on real cases afterwards; the exception you cut may be the one that mattered.",
+      "listed": [
+        "https://github.com/NirDiamant/RAG_Techniques",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Token counting",
+      "aka": [
+        "token estimation"
+      ],
+      "plain": [
+        "check how big a request is before sending it",
+        "count the word pieces a model will charge for",
+        "will this text fit in the limit"
+      ],
+      "definition": "Measuring how many tokens a text takes up, using the tokenizer or counting tool of the exact model. Done before a call, it tells you whether everything fits and what the bill will be.",
+      "sentence": "Token counting took ten minutes and saved us from sending the village hall a very silly quote.",
+      "method": "Before sending a long input, estimate its tokens and cost, compare them with the model's limit, and warn me if it will not fit.",
+      "prompt": "Write estimate.py for token counting before a big run. It reads every .txt file in reviews/ (about 10,000 reviews of a soup kit in English, Arabic and Korean), counts tokens with the provider's own method for the model I pass in, and adds our 350-token prompt to each. Print the total, the average per language, the longest file, and the cost from two arguments, input price and output price, assuming 60 output tokens per review. Never hard-code prices. Warn if a file exceeds --limit.",
+      "use": "code",
+      "asks": [
+        "what would running ten thousand reviews through it set me back",
+        "error says my input is too long by 812",
+        "is a page about 500 or 5000",
+        "why does my japanese essay use up so much"
+      ],
+      "caution": "Counts differ between models, so a number from one tokenizer is only a rough guide for another."
+    },
+    {
+      "title": "Conversation history",
+      "aka": [
+        "chat history",
+        "message history"
+      ],
+      "plain": [
+        "all the messages so far in this chat",
+        "the earlier back and forth that gets sent along",
+        "scroll up to see what we said"
+      ],
+      "definition": "The earlier messages of a chat, from both sides, that are sent to the model along with the newest one. It is how the model can follow \"the second option\", and also why long chats cost more.",
+      "sentence": "The conversation history was cut at twenty messages, so it lost the address Ama gave us at the very start.",
+      "method": "Search our earlier messages for everything I said about this topic, list it in order, and point out where I changed my mind.",
+      "prompt": "Go back through our conversation history and collect every measurement I've given for the greenhouse shelves, in the order I sent them, each with a few of my own words so I can find the message. Where I gave two numbers for the same shelf, show both and use the later one. Then give me the cutting list, with gaps left as gaps.",
+      "use": "chat",
+      "asks": [
+        "where are my older talks with chatgpt",
+        "download everything i said to the bot",
+        "how many previous turns should my app send",
+        "support staff want to read what the customer typed before",
+        "delete one question from the log"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Roleplay with AI"
+        }
+      ]
+    },
+    {
+      "title": "Session",
+      "aka": [
+        "chat session",
+        "thread"
+      ],
+      "plain": [
+        "one sitting with the ai from start to finish",
+        "a single conversation that keeps its own memory",
+        "close it and the next one starts blank"
+      ],
+      "definition": "One continuous conversation with its own history, from the first message until you close it or start another. What is said in one session is not known in the next unless it was saved to memory or pasted in.",
+      "sentence": "Keep one session per customer, or Lupita's delivery address will turn up in somebody else's order.",
+      "method": "Open this session by stating its single goal and what is out of scope, and tell me when a request would be better in a separate one.",
+      "prompt": "Rosa runs a van rental with one endless chat for everything, and yesterday one customer's address turned up in another's quote. Explain in plain words how a new session per customer would prevent that, and what she'd lose. Then write a four-line opening for each session: who it's about, the goal, what the assistant must ask first, what to leave out.",
+      "use": "chat",
+      "asks": [
+        "does claude know what i asked in the other tab",
+        "how long until my conversation times out",
+        "id for each visitors talk in my app",
+        "resume yesterday or begin another",
+        "one for every customer who opens the widget"
+      ],
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding",
+        "https://futureagi.com/blog/llm-evaluation-glossary-definitions-2026/"
+      ]
+    },
+    {
+      "title": "Session handoff note",
+      "aka": [
+        "handoff summary",
+        "continuation prompt",
+        "handoff artifact"
+      ],
+      "plain": [
+        "a note so the next chat can continue where this one stopped",
+        "write down where we are for tomorrow",
+        "pass unfinished work to a new conversation"
+      ],
+      "definition": "A short written record of the goal, the current state, the decisions and the next step, made so that a new session can carry on. It should make sense to a reader who has seen nothing else.",
+      "sentence": "Write the session handoff note before lunch, because this chat is nearly full and Zeynep takes over at two.",
+      "method": "Write a note that lets a newcomer continue this work: goal, what is done, what is half done, decisions with reasons, known traps, and the exact next step.",
+      "prompt": "Turn this into a session handoff note for a new chat that knows nothing. We're writing a radio play for a puppet theater. Done: scenes 1 to 3. Half done: scene 4, where the welder finds the letter, still without an ending. Decided: no narrator, because the last version was too wordy. Tried and dropped: a talking dog. Limits: 20 minutes, three voices. Next: finish scene 4 in 300 words. Add one line on tone, and a list of questions the new chat should ask me.",
+      "use": "chat",
+      "asks": [
+        "chat is full how do i move to a new one",
+        "end of the day write up for tomorrows agent",
+        "nurse shift change but for ai work",
+        "md file with done todo and gotchas",
+        "my colleague continues the bots project"
+      ],
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding"
+      ]
+    },
+    {
+      "title": "Scratchpad",
+      "aka": [
+        "working notes",
+        "scratchpad prompting"
+      ],
+      "plain": [
+        "a place for the ai to jot things down while it works",
+        "rough notes that are not part of the answer",
+        "let it scribble before replying"
+      ],
+      "definition": "A space where a model writes intermediate notes, such as partial results or a to-do list, while it works. The notes are separate from the final answer and are often hidden or thrown away.",
+      "sentence": "Give it a scratchpad for the running totals, and only show the customer the last line.",
+      "method": "Use a section called Scratchpad for rough work and running totals, then write the clean answer below it without repeating the notes.",
+      "prompt": "A cheese maker cuts a 9.6 kilo wheel for five orders: 1.25, 0.8, 2.1, 1.75 and 0.95 kilos. Every order takes one cut, and each cut loses 20 grams. Keep a scratchpad with the weight left after each order. Then, under a line, tell me only what remains and whether a sixth order of 2.5 kilos still fits.",
+      "use": "chat",
+      "asks": [
+        "hidden thinking tags before the reply",
+        "agent needs somewhere to list partial sums",
+        "todo list tool for claude",
+        "crossword attempts not shown to the user",
+        "let it draft sums somewhere before the reply"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2402.07927v2",
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "Structured note-taking",
+      "aka": [
+        "agentic memory",
+        "progress file"
+      ],
+      "plain": [
+        "the ai keeps a diary file of its work",
+        "write progress to a file and read it again later",
+        "notes that survive when the chat is cleared"
+      ],
+      "definition": "An agent regularly writes its progress, decisions and open items to a file outside its context, and reads that file again later. The work survives a cleared chat, because the state lives in the file.",
+      "sentence": "Structured note-taking is why it could pick up on Tuesday: NOTES.md said which eleven of the forty pages were done.",
+      "method": "Keep a notes file with goal, done, in progress, decisions and open questions; update it after each step, and read it before starting again.",
+      "prompt": "Convert the 64 Word files in /manuals to Markdown. They won't fit in one context window, so use structured note-taking: keep progress.md with a line per file (todo, done, problem) and the formatting rules you settled on. Read it before each batch of five and update it after. If the file already exists, continue from it. Stop if the same problem shows up three times.",
+      "use": "code",
+      "asks": [
+        "notes.md that it updates after each milestone",
+        "two day migration how does it know where it was",
+        "claude playing pokemon kept maps",
+        "log finished chapters while writing my book",
+        "agent wakes up and reads what it did before"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://aman.ai/primers/ai/context-engineering/"
+      ]
+    },
+    {
+      "title": "Recitation",
+      "aka": [
+        "goal restating",
+        "to-do list rewriting"
+      ],
+      "plain": [
+        "have the agent repeat its goal so it does not wander off",
+        "update the to do list after each step to stay on track",
+        "keep the plan fresh in its mind"
+      ],
+      "definition": "An agent technique for long jobs: every few steps, the model rewrites its goal and open tasks near the end of the context. The aim stays in the newest text, where it's least likely to be overlooked. The agent company Manus coined the name.",
+      "sentence": "The checklist it keeps reprinting is deliberate: without recitation, it forgot the goal after thirty steps.",
+      "method": "After every few steps, rewrite the goal, what is done, what is left and the next step, then continue from that list.",
+      "prompt": "Help me clear out a hay barn while I message you from my phone. It will take all afternoon, so use recitation: after each message, reprint the goal, what's done, what's left and the next step, in under 50 words, then answer me. Goal: floor free by 6 p.m. for 90 bales. Jobs: move the trailer, stack the old beehives outside, sweep, check the lights, clear the doorway. First news: the trailer has a flat tire.",
+      "use": "chat",
+      "asks": [
+        "fifty actions in it was busy with something i never requested",
+        "it polishes small stuff and loses sight of the purpose",
+        "why do coding bots keep printing the same checklist",
+        "nine of eleven chores finished and it declared victory"
+      ],
+      "caution": "Some AI services use the word for a different thing: a model repeating its training text word for word.",
+      "source": "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus"
+    },
+    {
+      "title": "Instruction file",
+      "aka": [
+        "rules file",
+        "project instructions",
+        "memory file",
+        "AGENTS.md",
+        "agent instruction file",
+        "steering file"
+      ],
+      "plain": [
+        "a file with the house rules the ai reads every time",
+        "stop repeating the same instructions to my coding helper",
+        "tell the assistant how this project works once"
+      ],
+      "definition": "A file of standing rules for a project, such as AGENTS.md, that an AI tool loads at the start of every session. It holds commands, conventions and warnings that you would otherwise repeat each time.",
+      "sentence": "Add the test command to the instruction file, so it stops guessing between npm and pnpm every morning.",
+      "method": "Collect the rules, commands and warnings that apply to every session of this project into one short file, leaving out anything obvious from the project itself.",
+      "prompt": "Write the instruction file (AGENTS.md) for this repo. Read package.json, the CI workflow and the last 30 commits first. Include only what a newcomer would get wrong: how to run one test, the folder that must never be edited by hand, our date format, and how we name migrations. Keep it under 60 lines, with commands in code blocks. Leave out general advice like \"write clean code\". For each rule, tell me where you found it, and list anything you had to guess.",
+      "use": "code",
+      "asks": [
+        "what do i write into claude.md",
+        "cursor rules for our repo",
+        "use pnpm not npm how do i tell it forever",
+        "copilot should always use our naming habits",
+        "writing guidelines loaded for each blog post"
+      ],
+      "caution": "Keep it short; a long file fills every session, and its rules get skipped.",
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding",
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "AI memory",
+      "aka": [
+        "agent memory",
+        "chatbot memory",
+        "memory system"
+      ],
+      "plain": [
+        "the assistant remembers me from last time",
+        "save facts so i do not have to repeat myself",
+        "what does the bot know about me"
+      ],
+      "definition": "Information an AI product stores and brings back in later replies or chats, such as your name, preferences or past decisions. The model itself does not change; the app saves the notes and adds them to the prompt.",
+      "sentence": "Turn on AI memory for style preferences, but don't let it keep anything about patients.",
+      "method": "Tell me what you would save from this conversation for later, why each item is useful, and let me approve or remove each one first.",
+      "prompt": "Help me decide what goes in your AI memory about my library job. Sort these into \"save\", \"save until a date\" and \"don't save\", with a reason for each: I write notices in plain English; the elevator is broken this week; a reader named Marguerite owes $40 in fines; I prefer answers with the point first; our opening hours change on September 1; my colleague is having surgery. Then write the ones to keep as short lines I can paste into your settings.",
+      "use": "chat",
+      "asks": [
+        "chatgpt knows my dogs name how",
+        "turn off what it stores",
+        "does claude keep my health info",
+        "add remembering to my own chatbot mem0",
+        "edit the list of things it learned about me"
+      ],
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding",
+        "https://code.claude.com/docs/en/glossary"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Context for coding agents"
+        }
+      ]
+    },
+    {
+      "title": "Short-term memory",
+      "aka": [
+        "working memory",
+        "thread-scoped memory"
+      ],
+      "plain": [
+        "what the ai can keep in mind during this chat",
+        "it knows what i said five minutes ago",
+        "gone when the conversation closes"
+      ],
+      "definition": "What a model or agent can use within the current conversation: the recent messages, tool results and notes in its context. It ends with the session, or shrinks when old parts are cut or summarized.",
+      "sentence": "The seat number only has to live in short-term memory; once the bus trip is over, nobody needs it.",
+      "method": "Keep the details I give you for this task in a short list you repeat when asked, and use them only within this conversation.",
+      "prompt": "For this chat only, keep these in your short-term memory: Rosa boards the night bus at stop 14, has a folding bike, gets off at the hospital, and must be there by 5:30. I'll send questions about tickets, bikes and connections. Use the facts without my repeating them. If I change one, say \"updated\" and show the list. Save nothing for later chats.",
+      "use": "chat",
+      "asks": [
+        "did it keep my shoe size from the beginning of this talk",
+        "phone number i gave above",
+        "does it carry over when i open another window",
+        "how much of today does it hold",
+        "it lost what i told it at the top"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Long-term memory",
+      "aka": [
+        "persistent memory",
+        "cross-session memory",
+        "archival memory"
+      ],
+      "plain": [
+        "the ai still knows it next month",
+        "keep facts in storage between chats",
+        "look up what we agreed weeks ago"
+      ],
+      "definition": "Information stored outside the model, in a file or database, and brought back in later sessions when it is relevant. It lasts beyond one chat, so it needs rules for what gets saved, updated and deleted.",
+      "sentence": "Allergies the guest told us about go into long-term memory with their consent, and tonight's taxi time doesn't.",
+      "method": "Separate what matters only today from what should last, and for each lasting item write one clear line with its date and source.",
+      "prompt": "Give our hotel assistant long-term memory in Postgres. Table guest_memory: guest_id, fact, source message, created_at, expires_at, consent. Save a fact only when the guest states a lasting preference and agrees to be remembered. Before a reply, load at most five facts relevant to the question. Add endpoints so a guest can see and delete everything stored about them. Write tests for no consent, an expired fact, deletion, and two guests with the same name.",
+      "use": "code",
+      "asks": [
+        "tutor recalls which topics my daughter failed in spring",
+        "customer returns after half a year",
+        "save preferences in postgres for my agent",
+        "returning patient should not explain everything afresh",
+        "my journal companion should know my story"
+      ],
+      "caution": "Tell people what is stored and let them delete it; privacy law may require both.",
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://aman.ai/primers/ai/context-engineering/"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Roleplay with AI"
+        }
+      ]
+    },
+    {
+      "title": "Episodic memory",
+      "aka": [],
+      "plain": [
+        "remembering a specific thing that happened and when",
+        "the ai recalls last tuesday's problem and how it was solved",
+        "a diary of past events with dates and results"
+      ],
+      "definition": "Stored records of particular past events, with their time and outcome, such as \"on May 3 the restart fixed the printer\". It lets an agent learn from what happened before, as opposed to general facts.",
+      "sentence": "Search episodic memory first, because we had this same baggage belt alarm in June and somebody wrote down what fixed it.",
+      "method": "Look for past cases like this one, say when each happened, what was tried and how it ended, then use the closest one to suggest a next step.",
+      "prompt": "You have this log as your episodic memory of a baggage belt at a small airport.\nJune 12: belt stopped, alarm 31, cleaned the sensor, fixed in 10 minutes.\nJuly 3: alarm 31 again, cleaning didn't help, loose cable, 50 minutes.\nAug 19: belt slow, no alarm, worn roller, new part took two days.\nToday: belt stopped, alarm 31, the sensor looks clean. Which past event is closest, what should the technician check first, and what does the log not tell us?",
+      "use": "chat",
+      "asks": [
+        "what did we do the last time the server crashed",
+        "recall our trip planning in march",
+        "support case 5512 how did it end",
+        "learn from earlier attempts with outcome",
+        "my assistant should know we already tried that restaurant"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Semantic memory",
+      "aka": [],
+      "plain": [
+        "facts the ai has stored about me or my business",
+        "what is true in general and not just on one day",
+        "a list of things it knows"
+      ],
+      "definition": "Stored general facts, such as \"Samir is allergic to latex\" or \"the shop closes on Mondays\", kept without the story of when they were learned. It answers what is true, not what happened.",
+      "sentence": "The closing time belongs in semantic memory as a fact, and the angry call about it belongs with the events.",
+      "method": "Pull the lasting facts out of this conversation, write each as one short sentence in the present tense, and mark which ones could change over time.",
+      "prompt": "Pull out what belongs in semantic memory from this call note, and leave the story behind. \"Freya rang at nine, a bit stressed, because the old supplier closed. She now buys greenhouse glass from a firm two hours away, in panes of 60 by 45 cm. Deliveries only work on Thursdays. She laughed about the snow.\" One fact per line, present tense, each marked stable or likely to change.",
+      "use": "chat",
+      "asks": [
+        "my allergies and my kids names",
+        "profile of the client like vegetarian and lives in ottawa",
+        "just the plain truths about our firm",
+        "company closes at noon on fridays",
+        "knows paris is in france type of storage"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "Procedural memory",
+      "aka": [],
+      "plain": [
+        "the ai remembers how to do a job",
+        "saved steps for a task it has done before",
+        "know-how rather than facts"
+      ],
+      "definition": "Stored know-how: the rules, steps and skills an agent follows to do a task, often kept as instructions or small scripts. When it works well, a routine learned once is reused and improved instead of invented again.",
+      "sentence": "Put the export steps in procedural memory, so next month it follows them and doesn't work them out from scratch.",
+      "method": "Write down the steps that worked for this task as a reusable routine, with when to use it, inputs, checks and what to do if a step fails.",
+      "prompt": "We just worked out how to prepare the monthly rainfall chart, so save it as procedural memory: a routine that a new helper could follow, with when to use it, what's needed, numbered steps, and what to do if a day's reading is missing. What we did: downloaded the station file, removed the test rows, added up each day from 9 to 9, compared it with the paper log, drew bars.",
+      "use": "chat",
+      "asks": [
+        "it does the monthly report better each time",
+        "learned our release routine after three tries",
+        "riding a bike type remembering",
+        "keep successful scripts for reuse",
+        "how to file expenses in our tool stored for next month"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Vector memory",
+      "aka": [
+        "embedding-based memory"
+      ],
+      "plain": [
+        "find old chat messages with a similar meaning",
+        "the bot searches past talks without needing the exact words",
+        "recall things that sound like this question"
+      ],
+      "definition": "Past messages or notes saved as embeddings, lists of numbers that capture meaning, so an agent can recall the ones most similar to the present question. It finds related wording but does not know which item is newest or true.",
+      "sentence": "Vector memory brought back a chat about bicycle helmets when she asked about \"head protection\", with no shared words at all.",
+      "method": "Search the saved notes by meaning, show the closest few with their dates, and say when a newer note contradicts an older one.",
+      "prompt": "Our shop assistant's vector memory (Postgres with pgvector) keeps returning the wrong things. Asked \"what size are my toddler's boots?\", it finds five old chats about boots, two of them from other customers, and quotes size 23 from last year instead of 25 from May. Look at recall() in memory.py. Filter by customer_id before the similarity search, show the date of each match to the model, and favor newer notes when two say different things. Explain why similarity alone couldn't have fixed this.",
+      "use": "code",
+      "asks": [
+        "customer said something about a leaky tap ages ago",
+        "find when i talked about being stressed",
+        "add the five closest old notes to each reply",
+        "my journal bot should link todays mood to past ones",
+        "keep chat logs in pinecone and fetch the fitting ones"
+      ],
+      "listed": [
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Core memory",
+      "aka": [
+        "memory block",
+        "pinned memory"
+      ],
+      "plain": [
+        "a few key facts that are always in front of the ai",
+        "the note pinned to the top of every chat",
+        "the short list it must never lose"
+      ],
+      "definition": "A small block of facts that is always loaded into an agent's context and that the agent can edit itself. Everything else sits in larger storage and is looked up only when needed.",
+      "sentence": "Keep the core memory to ten lines: who the user is, what we're building, and the two things never to do.",
+      "method": "Keep a pinned block of at most ten lines with the facts needed in every reply, show it whenever it changes, and move the rest elsewhere.",
+      "prompt": "Implement core memory for our tutoring agent in TypeScript. Two blocks, \"learner\" and \"current goal\", at most 500 characters each, go into every prompt. Give the agent core_append(block, text) and core_replace(block, old, new). Reject an edit that breaks the limit with a message telling it to shorten or archive something. Keep a timestamped history so a teacher can undo a change.",
+      "use": "code",
+      "asks": [
+        "letta persona and human sections",
+        "always know the user is deaf",
+        "name goals and current project on top",
+        "how big may the permanent note be",
+        "bot must not lose sight of my budget limit"
+      ],
+      "listed": [
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Memory extraction",
+      "aka": [
+        "memory formation",
+        "memory writing"
+      ],
+      "plain": [
+        "pick out what is worth remembering from a chat",
+        "save lasting facts and skip small talk",
+        "turn a conversation into notes for next time"
+      ],
+      "definition": "The step in which a system reads a conversation and selects what to store for later, such as a preference or a decision. Good rules also name what to leave out: moods, guesses, secrets and one-time details.",
+      "sentence": "Memory extraction runs when the chat ends, and it's far too keen: it saved what Ravi had for lunch.",
+      "method": "From our conversation, pick only facts that will still matter in a month, write each as one dated sentence, and leave out guesses and private details.",
+      "prompt": "Do the memory extraction for this message to a dog groomer. Save only what will matter next visit, one sentence each. \"Hi, Kofi here. Biscuit hates the dryer, please use towels. I'm stuck in traffic, ten minutes late. He's had a grass allergy since last year. My card ends in 4417. Could you do shorter ears, just today?\" Then say what you left out.",
+      "use": "chat",
+      "asks": [
+        "it stored that i was tired on tuesday but not my allergy",
+        "which bits should the assistant keep about each client",
+        "after the call put the main points in their profile",
+        "too much junk ends up in its notebook"
+      ],
+      "caution": "Storing personal facts may need consent. Let people see, correct and delete what's kept."
+    },
+    {
+      "title": "Memory consolidation",
+      "aka": [
+        "memory merging"
+      ],
+      "plain": [
+        "tidy up the saved notes and join the duplicates",
+        "turn fifty small notes into five good ones",
+        "clean what the ai has stored about me"
+      ],
+      "definition": "Combining and cleaning stored memories: merging duplicates, turning repeated events into one general fact, and removing what is outdated. Agents often do it between sessions, when nobody is waiting.",
+      "sentence": "Run memory consolidation tonight, because it holds nineteen separate notes that all say Ravi prefers mornings.",
+      "method": "Merge my saved notes into fewer, clearer ones: join duplicates, keep the newest version of each fact, and show me what you combined or dropped.",
+      "prompt": "These are the notes an assistant saved about a radio host. Do a memory consolidation: fewer lines, nothing important lost.\n- likes short answers\n- Mar 2: show moved to 7 p.m.\n- hates long intros\n- show starts at 6 p.m.\n- wants bullet points\n- Apr 9: asked for a paragraph, not bullets\n- co-host is Samir\n- Samir left in May\n- keep it brief\nGive me the new list, then a table showing which old lines went into each new one, and anything I should confirm.",
+      "use": "chat",
+      "asks": [
+        "same preference stored seven times",
+        "nightly job that cleans the assistants notes",
+        "assistant sorts its own notebook overnight",
+        "merge likes coffee and drinks espresso daily",
+        "list grew to 900 lines"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "Memory conflict resolution",
+      "aka": [
+        "supersession",
+        "memory update"
+      ],
+      "plain": [
+        "replace the old saved fact when things change",
+        "it still thinks i live at my old address",
+        "which of two stored notes is right"
+      ],
+      "definition": "Deciding what to do when new information contradicts a stored fact: replace it, keep both with dates, or ask. Without it, an agent may quote last year's address beside this year's.",
+      "sentence": "Our memory conflict resolution is simple: the newest statement by the customer wins, and we keep the old one with an end date.",
+      "method": "When something I say contradicts what you have stored, show both with their dates, propose which to keep, and update only after I confirm.",
+      "prompt": "You keep notes about customers of a pharmacy that delivers. Do the memory conflict resolution for Ama: for each new statement, say add, replace, keep both or ask, with a reason.\nStored: lives at 14 Mill Lane (January); prefers mornings (March); her neighbor may take parcels (February).\nNew today: \"Send it to my mother's this week.\" \"Evenings are better now that I've changed jobs.\" \"Not the neighbor, please, we don't talk any more.\"",
+      "use": "chat",
+      "asks": [
+        "changed jobs but it writes to my old boss",
+        "vegan last year eats fish now",
+        "two phone numbers which is current",
+        "customer moved so overwrite or add the street",
+        "got divorced and it still mentions my husband"
+      ],
+      "listed": [
+        "https://surrealdb.com/docs/agent-memory/architecture/glossary.md"
+      ]
+    },
+    {
+      "title": "Memory decay",
+      "aka": [
+        "forgetting",
+        "memory expiry"
+      ],
+      "plain": [
+        "let old notes fade so they stop mattering",
+        "saved facts should lose weight as time passes",
+        "stop bringing up what i liked two years ago"
+      ],
+      "definition": "Letting stored memories lose weight or expire over time, so stale ones stop shaping the answers. Facts that are used or confirmed often can be kept fresh, while one-off details fade away.",
+      "sentence": "Without memory decay it's still suggesting a crib to a guest whose baby is now in school.",
+      "method": "Give each saved item an age limit that suits its kind, ignore expired ones in your answers, and ask me before relying on anything old.",
+      "prompt": "Add memory decay to our agent's saved facts in Python. Score = relevance x 0.5^(age_in_days / half_life). The half-life depends on type: 7 days for plans, 180 for preferences, and none for allergies, which never fade. Confirming a fact resets its age. Below 0.1, hide it from prompts; 90 days later, delete it. Write the function and a nightly job, and show me the scores for one plan, one preference and one allergy after 0, 7, 180 and 1,000 days.",
+      "use": "code",
+      "asks": [
+        "keeps suggesting baby stuff and my kid is nine",
+        "project ended in 2024 why bring it up",
+        "drop things nobody used for months",
+        "old crush keeps showing up in my journal bot",
+        "how long should my app hold on to a preference"
+      ],
+      "listed": [
+        "https://surrealdb.com/docs/agent-memory/architecture/glossary.md"
+      ]
+    },
+    {
+      "title": "Stale memory",
+      "aka": [
+        "outdated memory"
+      ],
+      "plain": [
+        "the ai remembers something that is no longer true",
+        "it keeps using my old address or job",
+        "a saved fact that has gone out of date"
+      ],
+      "definition": "Something an assistant stored earlier that was right then and is wrong now, like a moved office or last year's price. It's risky because it comes out with the same confidence as a current fact.",
+      "sentence": "The bot keeps offering Salma the student price; that's a stale memory from two years ago.",
+      "method": "Show me what you remember that could have changed, with the date you learned it, and ask before relying on anything old.",
+      "prompt": "Before you book Jamal, a street musician, for a Friday slot at the skate park, check what you saved for stale memory. With the age of each note: plays accordion, two years; phone number, two years; free on Fridays, eight months; allergic to shellfish, three years; saving for an amplifier, fourteen months; wants invoices in euros, one month. Rank them by how likely each is to be out of date, with a reason. Then write him one short message that asks only about what this booking depends on.",
+      "use": "chat",
+      "asks": [
+        "i changed employers in may and it still writes to my former boss",
+        "it thinks my daughter is six and she is nine",
+        "it still recommends the software we dropped last winter",
+        "how do i correct what it believes about us"
+      ]
+    },
+    {
+      "title": "Memory scope",
+      "aka": [
+        "memory namespace"
+      ],
+      "plain": [
+        "who is allowed to see what the assistant remembers",
+        "keep work facts out of my private chats",
+        "saved notes that belong to one project only"
+      ],
+      "definition": "The boundary that decides which sessions can read or write a stored memory: a single chat, a person, a project or an entire organization. It keeps facts useful where they belong and hidden elsewhere.",
+      "sentence": "Set the memory scope to the project, or this client's prices will pop up in everybody's quotes.",
+      "method": "Keep what you learn here within this project only, tell me before you use anything remembered from elsewhere, and never carry personal facts into shared work.",
+      "prompt": "Add memory scope to our assistant's store in Postgres. The table memories(id, text, created_at) is shared by everyone in a language exchange club's app, so one member saw another's exam date. Add scope_type (user, group, org) and scope_id, both required, and row-level security, so that a query returns only the caller's own rows and those of their groups. New memories default to user. Write the migration, propose a safe rule for old rows whose owner we can't tell, and add tests in which a stranger gets nothing.",
+      "use": "code",
+      "asks": [
+        "my partner and i share the tablet and it mixed us up",
+        "client a must never turn up in client b's folder",
+        "should the whole team know what it learned from me",
+        "it brought up my divorce during the budget meeting"
+      ]
+    },
+    {
+      "title": "Temporary chat",
+      "aka": [
+        "incognito chat"
+      ],
+      "plain": [
+        "talk to the ai without it being saved",
+        "a one time conversation that leaves nothing in memory",
+        "ask something private and not have it come up later"
+      ],
+      "definition": "A chat mode that is kept out of your visible history and out of the assistant's memory, so it neither uses nor adds saved facts. The provider may still keep a copy for a limited time for safety or legal reasons.",
+      "sentence": "Do the surprise party planning in a temporary chat, since we share that account and she reads the history.",
+      "method": "Treat this conversation as separate: do not use saved facts about me, do not save anything from it, and tell me if a feature would store data.",
+      "prompt": "I'm in a temporary chat because this has nothing to do with my usual work, so please don't assume anything about me. A friend was offered a job as a weather forecaster and asked me to look over the notice period: \"three months, or six after the first year, for either side\". Explain in plain words what that means for someone who leaves after 14 months, and list what they should ask the employer or an employment adviser before signing.",
+      "use": "chat",
+      "asks": [
+        "surprise party plan my wife shares the account",
+        "ask about a rash without it being kept",
+        "what does the ghost icon in claude do",
+        "does it train on private window talks",
+        "do not mix this legal question into my profile"
+      ],
+      "caution": "Not the same as private: check the provider's policy before sharing anything sensitive.",
+      "listed": [
+        "https://uxdesign.cc/20-genai-ux-patterns-examples-and-implementation-tactics-5b1868b7d4a1"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Privacy settings"
+        }
+      ]
+    },
+    {
+      "title": "Stable prefix",
+      "aka": [
+        "cache-friendly prompt",
+        "static-first ordering",
+        "static content first, variable content last"
+      ],
+      "plain": [
+        "keep the start of the request the same every time so it gets cheaper",
+        "put the changing part at the end",
+        "why did a date at the top make my bill go up"
+      ],
+      "definition": "An opening part of the prompt that stays exactly the same across requests, with changing content placed after it, so the provider's cache can reuse it. Append-only history, where old messages are never edited, serves the same purpose.",
+      "sentence": "The clock in line one broke our stable prefix, so every single call was billed at the full price.",
+      "method": "Reorder my prompt so that everything fixed comes first, word for word the same each time, and everything that changes comes last.",
+      "prompt": "Our prompt cache hit rate is 3 percent. Find out why, and give build_prompt() in Python a stable prefix. I suspect the current time in the first line, tool definitions sent in random order, and the customer's name in the middle of the rules. Order it like this: rules, tools sorted by name, product guide, then history, then name, time and question. Add a test that builds prompts for two customers and checks that the first part is identical byte for byte, and log cached tokens per call.",
+      "use": "code",
+      "asks": [
+        "cached tokens zero in my usage why",
+        "timestamp in the system message",
+        "where do i put the cache marker in the claude api",
+        "order tools rules documents then the question",
+        "90 percent discount on repeated text"
+      ],
+      "listed": [
+        "https://neon.com/blog/six-principles-for-production-ai-agents",
+        "https://www.digitalocean.com/community/tutorials/prompt-caching-explained"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Cache breakpoint",
+      "aka": [
+        "cache marker",
+        "cache checkpoint"
+      ],
+      "plain": [
+        "mark where the reusable part of a request ends",
+        "tell the service which opening text to store for next time",
+        "put the changing bits after the saved bits"
+      ],
+      "definition": "A flag in a request that says: keep everything up to here, so the next call with the same beginning is cheaper and faster. Some services need you to place it; others detect the shared start themselves.",
+      "sentence": "Put a second cache breakpoint after the contract, so follow-up questions on the same file cost a fraction of the first.",
+      "method": "Put the text that never changes first, mark its end as the cache breakpoint, and place dates, names and the new question after it.",
+      "prompt": "Where should the cache breakpoints go? Each request from our garden shears help desk has five parts, in this order: tool definitions, 4,000 tokens, changed monthly; house rules, 2,000, changed weekly; the dealer's contract, 15,000, different for each dealer; the chat so far; the new question. Assume we may set four and that matching starts at the very top. Place them and say why. Then tell me how many tokens the cache could supply for a second question from the same dealer, and for the first one from a new dealer.",
+      "use": "chat",
+      "asks": [
+        "i pay full price for the same handbook on every question",
+        "where in the messages do i put the thing that says remember this",
+        "tool definitions never vary but my bill says otherwise",
+        "hit rate is zero though the top is identical"
+      ],
+      "source": "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus"
+    },
+    {
+      "title": "Cache invalidation",
+      "aka": [
+        "cache bust"
+      ],
+      "plain": [
+        "one small change makes the saved prompt useless",
+        "why did my ai bill jump after a tiny edit",
+        "a new word at the top and everything is computed again"
+      ],
+      "definition": "In prompt caching, the loss of stored computation because something in the shared opening changed. Everything from the changed spot onward must be processed again, so even a clock or a reordered tool list near the top is costly.",
+      "sentence": "Save up the typos for one release, because every edit to the rules means another cache invalidation for the whole handbook below them.",
+      "method": "Check my requests for anything near the top that changes between calls, such as dates, ids or random order, and move it below the stable part.",
+      "prompt": "We cache each request from the top, in this order: tools 3,000 tokens, rules 2,000, handbook 40,000, chat so far 6,000. For each change, say where cache invalidation begins and how many tokens must be processed again. 1. A typo is fixed 10,000 tokens into the handbook. 2. One tool gets a new description, and tools count as a single block. 3. The customer asks another question. 4. We delete the oldest chat message to save space. Show the sums in a table, then suggest a release habit that avoids paying twice in a week.",
+      "use": "chat",
+      "asks": [
+        "we added the current time to line one and the invoice tripled",
+        "shuffling the functions made each call slow",
+        "does fixing a typo in the instructions reset the discount",
+        "how do i roll out a rewrite without paying twice"
+      ],
+      "caution": "In web development the same words mean clearing or refreshing old stored copies of pages and data.",
+      "source": "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus"
+    },
+    {
+      "title": "Context truncation",
+      "aka": [],
+      "plain": [
+        "the end of my long text was cut off",
+        "the oldest messages fell out because it was too long",
+        "it never saw the last pages"
+      ],
+      "definition": "Dropping part of the input because it exceeds the length limit. Tools may cut the oldest messages, the middle or the end, sometimes with no warning, so a missing rule can look like disobedience.",
+      "sentence": "It wasn't ignoring your rule; context truncation had removed it, along with the first thirty messages.",
+      "method": "Tell me whether you can see all of my material by quoting its first and last sentences, and name any section that seems to be cut.",
+      "prompt": "Users say our document assistant ignores the \"Exceptions\" section at the end of long shipping policies. I suspect context truncation. Trace the text from upload to the model call, print its length at each step, and look for any slice, max_length or token limit. Then replace silent cutting: if the text is too long, keep the first part and the Exceptions, and tell the user which pages were left out.",
+      "use": "code",
+      "asks": [
+        "summary ignores the last chapters",
+        "max tokens exceeded error or silent cut",
+        "it forgot the first instructions of the chat",
+        "log file too large only the tail was used",
+        "embedding model takes 512 only"
+      ]
+    },
+    {
+      "title": "Conversation state",
+      "aka": [
+        "dialogue state",
+        "thread state"
+      ],
+      "plain": [
+        "what has been settled so far in the chat",
+        "which details the bot already has and which it still needs",
+        "where we are in the booking"
+      ],
+      "definition": "What an assistant holds about a chat at a given moment: the messages or summary it can see, plus facts such as what is chosen, confirmed or missing. The next reply is built from it.",
+      "sentence": "Check the conversation state: it has the pickup date and the van size, but nobody confirmed the driver's age.",
+      "method": "Before each reply, note what is confirmed, what is assumed and what is missing, then ask for only the most important missing item.",
+      "prompt": "Track conversation state for our van rental bot as a typed object, not just raw messages: van_size, pickup, return, driver_age, extras, each with a value and a status of missing, stated or confirmed. After each message, have the model return only the changed fields as JSON, merge them in code, and ask about one missing field at a time. \"Actually, make it Friday\" must update the date and set it back to stated. Write it in TypeScript, with tests for a change of mind and for two answers in one message.",
+      "use": "code",
+      "asks": [
+        "bot asks for my date twice",
+        "pizza order size and address known but not topping",
+        "slots filled so far in the hotel dialog",
+        "where do i store that the customer is verified",
+        "continue the claim where we left off"
+      ]
+    }
+  ]
+}

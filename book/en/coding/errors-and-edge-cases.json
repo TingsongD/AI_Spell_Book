@@ -1,0 +1,675 @@
+{
+  "topic": "Errors and edge cases",
+  "art": "bug",
+  "entries": [
+    {
+      "title": "Error handling",
+      "aka": [],
+      "plain": [
+        "what the app should do when something goes wrong",
+        "show a helpful message instead of crashing",
+        "plan for the day the network is down"
+      ],
+      "definition": "The part of a program that notices failures, such as a missing file or a dropped connection, and decides what happens next: try again, tell the user, undo the work or stop safely.",
+      "sentence": "The normal case works, but there's no error handling, so one lost connection wipes the whole form.",
+      "method": "For every step that can fail, say how the failure is noticed, what the user sees, what gets saved, and whether to try again.",
+      "prompt": "Add error handling to our Flutter app for sheep shearers, who record animals on farms with no signal. Today a failed upload shows a gray screen and the day's list is gone. Cover four failures: no network, a server error, a full phone, an expired login. In each case keep the data on the phone, show one sentence the shearer can act on, and write a log entry without personal details. Put your decisions in a table first. After I approve it, write the code and one widget test per failure.",
+      "use": "code",
+      "asks": [
+        "my program dies when the wifi drops",
+        "user sees a white page after a failed payment",
+        "what if the uploaded file is not a picture",
+        "retry or give up or ask the user",
+        "print a friendly note when the city name is not found"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://computer.org/education/bodies-of-knowledge/software-engineering/topics"
+      ]
+    },
+    {
+      "title": "Exception handling",
+      "aka": [
+        "try-catch",
+        "try-except"
+      ],
+      "plain": [
+        "catch the problem before it crashes the program",
+        "wrap risky lines so a failure can be dealt with",
+        "that red wall of text when my script dies"
+      ],
+      "definition": "Dealing with errors through a special channel in the language. Code that hits a problem throws, or raises, an exception, and a catch or except block further up responds. Without such a block, the program usually stops.",
+      "sentence": "Your exception handling catches everything, so a typo in the file name looks the same as a full disk.",
+      "method": "Catch only the specific errors you can deal with, as close to a useful response as possible. Let the rest travel up with their details intact.",
+      "prompt": "Review the exception handling in import_lots.py, which loads an auctioneer's catalog from Excel. It has 11 blocks that say except Exception: pass, and yesterday 40 lots went missing without a word. For each block, tell me what could really be raised there and whether it should be caught at all. Then fix the file: specific exceptions, the row number in every message, and a summary at the end such as \"312 loaded, 3 skipped\".",
+      "use": "code",
+      "asks": [
+        "java forces me to add throws to my method",
+        "valueerror invalid literal for int what now",
+        "traceback most recent call last",
+        "close the file in finally",
+        "which except should come first in my python code"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "EAFP",
+      "aka": [
+        "easier to ask forgiveness than permission"
+      ],
+      "plain": [
+        "just try it and deal with the failure afterwards",
+        "open the file without checking first whether it exists",
+        "should I check first or try first in python"
+      ],
+      "definition": "Short for \"easier to ask forgiveness than permission\": attempt the operation and handle the error if it fails. The opposite is LBYL, \"look before you leap\", which checks every condition first. Python programmers often prefer the first.",
+      "sentence": "Go EAFP here: open the file and catch FileNotFoundError, because someone could delete it between your check and your read.",
+      "method": "Attempt the operation directly and handle the specific error if it fails, rather than checking first, wherever things could change between the check and the use.",
+      "prompt": "Compare EAFP with look-before-you-leap on one Python function. It calls os.path.exists(path) and then opens a job file for a print studio. Twice this month it crashed, because another computer had moved the file in between. Write both versions and explain which one closes that gap. Then show me one place in jobs.py where checking first is still better, such as before charging a customer.",
+      "use": "code",
+      "asks": [
+        "is it ok to use try for a missing dictionary key",
+        "file may vanish between the check and the open",
+        "python people say do not use if exists",
+        "keyerror or in which style is better",
+        "interviewer asked about lbyl"
+      ],
+      "caution": "A Python coding idiom only. Never use it as a rule for what an AI agent may do without asking.",
+      "source": "https://docs.python.org/3/glossary.html",
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Custom exception",
+      "aka": [],
+      "plain": [
+        "make my own named error for one kind of problem",
+        "tell a full schedule apart from a broken server",
+        "stop checking the wording of the message to see what happened"
+      ],
+      "definition": "An error class you define yourself for one specific failure in your program, such as a full calendar. Other code can catch exactly that case and read its details, instead of guessing from a general message.",
+      "sentence": "Raise a custom exception for expired quotes, and the web page can offer a fresh one by itself.",
+      "method": "Define a clearly named error type for each failure that callers handle differently, carry the useful details as fields, and keep the number of types small.",
+      "prompt": "Our Python scheduler for a solar panel installer does this when a day is full: raise ValueError(\"no slots on \" + str(day)). The web view searches the message for \"no slots\", and a translation broke that. Create a custom exception, NoSlotsLeft, with fields day and next_free, raise it in schedule.py and catch only that in views.py. Every other error must still surface.",
+      "use": "code",
+      "asks": [
+        "valueerror is too vague for my booking app",
+        "how do i react differently when a card is declined",
+        "python gives me keyerror for five unrelated things",
+        "what should i raise when stock runs out"
+      ]
+    },
+    {
+      "title": "Unhandled exception",
+      "aka": [
+        "uncaught exception"
+      ],
+      "plain": [
+        "the whole program stops because nobody dealt with one problem",
+        "the server goes down over a single bad request",
+        "a crash with a long wall of red text"
+      ],
+      "definition": "An error that is raised and never caught anywhere in the code. It travels all the way up, and the program or request usually ends on the spot, leaving a stack trace that shows where it began.",
+      "sentence": "We've had one unhandled exception since the release, always from tablets with the camera switched off.",
+      "method": "Find where errors can escape with nothing to catch them. Handle the expected ones nearby, and add one top-level handler that logs the rest and exits cleanly.",
+      "prompt": "About once a night our Node 22 server for frozen dumpling orders stops, and the log ends with an unhandled exception from the database. I suspect this Express 4 route:\n\napp.post(\"/orders\", (req, res) => {\n  saveOrder(req.body); // returns a promise\n  res.sendStatus(202);\n});\n\nExplain why a failed save takes down the whole process. Fix the route so the customer learns that the order was not saved. Then look for other promises that nobody waits for. Add a last-resort handler that logs and exits, not one that carries on.",
+      "use": "code",
+      "asks": [
+        "node process exits in the middle of the night",
+        "why does one failed save kill everything",
+        "app closes by itself on my phone",
+        "one weird upload and the website is offline for everyone"
+      ],
+      "caution": "A global handler is for logging and a clean exit. Carrying on afterward can leave damaged data."
+    },
+    {
+      "title": "Swallowed exception",
+      "aka": [
+        "error swallowing"
+      ],
+      "plain": [
+        "something failed and nobody was told",
+        "an empty catch block",
+        "it says done but nothing happened"
+      ],
+      "definition": "An error that the code catches and then ignores, with no log, message or retry. The program carries on as if all went well, so the failure stays silent until someone notices the damage.",
+      "sentence": "I lost a morning to a swallowed exception in the import, because the screen kept saying success.",
+      "method": "Find every place that catches an error and does nothing with it. Report it, handle it for real, or let it travel up, and explain each choice.",
+      "prompt": "One parcel in fifty leaves without a label, and our C# logs show nothing. I found this in LabelService.cs:\n\ntry { await printer.PrintAsync(label); }\ncatch (Exception) { }\n\nFind every swallowed exception like this in the project and list file, line and what gets lost. Fix the label one first: retry twice, then mark the parcel \"label missing\" and log the printer's error with the parcel number. Leave the others until I've read your list. A test with a printer that always fails should prove the parcel gets marked.",
+      "use": "code",
+      "asks": [
+        "invoices go missing and the monitoring looks perfect",
+        "the export finishes in one second with zero rows",
+        "not a word in the console yet customers complain",
+        "why is there a pass under except"
+      ]
+    },
+    {
+      "title": "Catch-all handler",
+      "aka": [
+        "catch-all",
+        "pokemon exception handling"
+      ],
+      "plain": [
+        "one block that catches every possible problem",
+        "my program ignores ctrl c and keeps going",
+        "it hides even my own typing mistakes"
+      ],
+      "definition": "A block that catches every kind of error at once, such as a bare \"except:\" in Python. It stops crashes, but real bugs and even the signal to quit get treated like ordinary, expected trouble.",
+      "sentence": "Keep one catch-all handler at the very top for logging, and be picky everywhere below it.",
+      "method": "Replace blocks that catch everything with the specific errors you expect. Keep at most one general handler at the outer edge, where it logs full details.",
+      "prompt": "This Python loop reads a water sensor at an oyster farm. Ctrl+C often fails to stop it, and a misspelled variable inside poll_sensor went unnoticed for two days:\n\nwhile True:\n    try:\n        poll_sensor()\n    except:\n        time.sleep(5)\n\nExplain what this catch-all handler catches that it shouldn't. Rewrite it so that only connection problems and timeouts lead to a retry, with a longer wait each time up to five minutes. Everything else should stop the program with a full traceback.",
+      "use": "code",
+      "asks": [
+        "pylint says broad-exception-caught, what did i do",
+        "script retries forever and i cannot kill it",
+        "every failure prints the same sorry text",
+        "misspelled a function and never got told"
+      ]
+    },
+    {
+      "title": "Error propagation",
+      "aka": [
+        "error bubbling"
+      ],
+      "plain": [
+        "pass the problem up to whoever can deal with it",
+        "do not swallow the failure inside a small function",
+        "the message gets lost on its way to the screen"
+      ],
+      "definition": "Passing a failure up from the place where it happened to a caller that can do something about it. Good code adds context on the way and keeps the original cause instead of hiding it.",
+      "sentence": "Don't log it and return null; let error propagation do its job, and decide at the top what the user sees.",
+      "method": "Let low-level code report failures upward with the original cause attached. Decide what to show or retry in one place near the top.",
+      "prompt": "In our Go service for a chain of desert gas stations, the pump screen just says \"error\", and so do the logs. Fix the error propagation from the card reader up to the HTTP handler. Each layer wraps the error with fmt.Errorf and %w, adding what it was doing and for which pump. Only the handler writes the log and chooses the driver's message. Use errors.Is for declined cards. Show me one full log line before and after.",
+      "use": "code",
+      "asks": [
+        "function returns none and i never learn why",
+        "catch and rethrow or let it go",
+        "go code full of if err not nil return err",
+        "low level says connection refused and the page only shows oops",
+        "wrap the original cause before sending it on"
+      ]
+    },
+    {
+      "title": "Error wrapping",
+      "aka": [
+        "exception chaining"
+      ],
+      "plain": [
+        "add my own explanation but keep the original problem attached",
+        "the message says import failed and nothing about why",
+        "pass it up with the file and row included"
+      ],
+      "definition": "Catching a low-level error and raising a new one that says what the program was trying to do, with the original kept inside as the cause. Readers get both the big picture and the exact detail.",
+      "sentence": "With error wrapping in place, the log finally says which supplier's file had the bad date.",
+      "method": "When passing an error upward, add what was being attempted and for which item, and keep the original attached as the cause. Never replace it.",
+      "prompt": "All our importer for wall paint prices ever says is \"Import failed\". It's Java 21:\n\ncatch (NumberFormatException e) {\n    throw new ImportException(\"Import failed\");\n}\n\nAdd error wrapping: keep e as the cause, and put the file name, row number and the bad text in the message. Then test the price \"12.5O\", which ends in the letter O, checking message and getCause().",
+      "use": "code",
+      "asks": [
+        "caused by lines in a java log, where do they come from",
+        "python raise something from e, what for",
+        "the real reason disappears by the time i see it",
+        "which of the 4000 entries broke the upload"
+      ]
+    },
+    {
+      "title": "Error code",
+      "aka": [],
+      "plain": [
+        "a fixed number or name for each kind of failure",
+        "what does the number on this screen mean",
+        "let the app react without reading the sentence"
+      ],
+      "definition": "A stable number or short name that identifies one kind of failure, such as BOOKING_FULL. The wording of a message may change or be translated, but the code stays the same, so programs and support staff can rely on it.",
+      "sentence": "Quote the error code when you call, because the wording differs between the old and new tablets.",
+      "method": "Give every kind of failure one stable, documented identifier that never changes meaning, separate from the readable message, and list all of them in one place.",
+      "prompt": "Our Express API answers failures with an English sentence, and the phone app compares that sentence to decide what to show. The crew speaks three languages, so that has to end. Give each failure an error code in JSON, like {\"code\": \"SLOT_TAKEN\", \"message\": \"...\"}. Start with these five: slot taken, unknown customer, login expired, date in the past, server trouble. Put them in one TypeScript file, pick a fitting HTTP status for each, and add a test that fails if a route sends a code missing from that file.",
+      "use": "code",
+      "asks": [
+        "helpdesk wants the digits under the red box",
+        "how should my api tell clients we are sold out",
+        "show the same trouble in spanish and polish",
+        "look up E1042 in the manual"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Errors, crashes and slowdowns"
+        }
+      ]
+    },
+    {
+      "title": "Actionable error message",
+      "aka": [
+        "helpful error message"
+      ],
+      "plain": [
+        "tell people what went wrong and how to fix it",
+        "something better than invalid input",
+        "words that help an older visitor carry on"
+      ],
+      "definition": "Text shown after a failure that says what happened, why, and what the person can do next. It avoids blame, codes without explanation and dead ends such as \"Something went wrong\".",
+      "sentence": "That's an actionable error message: it names the file, gives the size limit and offers a smaller copy.",
+      "method": "Rewrite each failure text to say what happened, why, and the next step, in plain words, without blaming the user or exposing internal details.",
+      "prompt": "Turn each of these into an actionable error message for a community kitchen's sign-up page. Most visitors are over sixty. \"Invalid input\" appears when the phone number is not 10 digits. \"Error 409\" means the Tuesday shift is full, though Thursday has space. \"Session expired\" shows after 20 minutes, and the typed text is still saved. \"Upload failed\" means the photo is over 5 MB. Give a heading of at most six words and one or two short sentences for each. No jokes and no exclamation marks.",
+      "use": "chat",
+      "asks": [
+        "users keep calling us about the red box",
+        "what do i show when an upload is too heavy",
+        "rewrite our oops screen so it is useful",
+        "signup refuses my phone number without any reason"
+      ]
+    },
+    {
+      "title": "Fail fast",
+      "aka": [
+        "fail early",
+        "crash early"
+      ],
+      "plain": [
+        "stop right away when something is wrong",
+        "better to crash at the start than give wrong results later",
+        "do not carry on with a missing setting"
+      ],
+      "definition": "Stopping at the first sign of a wrong state, with a clear error, instead of carrying on with bad data. The cause is then close to where it shows, and the damage stays small.",
+      "sentence": "If the tax table is missing, fail fast at startup; don't let it print four hundred wrong invoices first.",
+      "method": "Check settings and inputs at the start, and stop with a clear message if anything is wrong. Never continue with a guessed or empty value.",
+      "prompt": "Make this Python service fail fast. It controls the pump for a rooftop water tank. If the config has no maximum level, the code quietly uses 0, the pump never runs, and residents notice hours later. At startup, check that every setting is present and in range; if not, exit and name the setting, the bad value and the allowed range. While running, stop the pump and raise an alarm if the two level sensors disagree by more than 10 cm. List every silent default you removed.",
+      "use": "code",
+      "asks": [
+        "server started without a database url and broke two hours later",
+        "wrong prices went out all night before anyone noticed",
+        "validate the config the moment the program boots",
+        "stop the nightly import at the first bad row",
+        "better a loud alarm than a silent mistake"
+      ],
+      "caution": "In code it means halting on bad state; in product talk it means testing ideas cheaply. Say which.",
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary",
+        "https://dev.to/devteam/whats-your-favorite-it-quote-or-rule-and-how-does-it-influence-your-work-26pa"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Syntax error",
+      "aka": [
+        "parse error"
+      ],
+      "plain": [
+        "the program will not even start because of a typo",
+        "I forgot a bracket or a comma somewhere",
+        "the computer cannot read what I typed"
+      ],
+      "definition": "A mistake in how the code is written, such as a missing bracket or quote, so the computer cannot read it. Usually nothing runs until it is fixed, unlike a bug that appears while the program works.",
+      "sentence": "It's only a syntax error: line 14 is missing its closing bracket, and your logic is fine.",
+      "method": "Point to the exact line and character that breaks the language's rules, explain the rule in one sentence, and change nothing else.",
+      "prompt": "Python says \"SyntaxError: '(' was never closed\" on line 2 of my very first program:\n\nname = input(\"Player name? \")\nscore = int(input(\"Score? \")\nprint(name, \"has\", score, \"points\")\n\nDon't fix it for me. Tell me in two sentences what a syntax error is, explain how to read the little arrow under the line, and give me one hint about where to look.",
+      "use": "chat",
+      "asks": [
+        "unexpected token in javascript",
+        "python complains about indentation",
+        "missing semicolon somewhere and my homework is due",
+        "unexpected end of file while looking for matching quote",
+        "red squiggle under my code but i see nothing wrong"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Compile-time error",
+      "aka": [
+        "compile error",
+        "compiler error"
+      ],
+      "plain": [
+        "the code will not build and i cannot even start it",
+        "a mistake found before the program ever runs",
+        "the builder refuses my file and points at a line"
+      ],
+      "definition": "A mistake the compiler reports while turning source code into a program, such as a wrong type or a missing name. Nothing runs until it is fixed, so users never meet it.",
+      "sentence": "I'd rather get forty compile-time errors today than one phone call from a customer in July.",
+      "method": "Fix the first reported problem before the later ones, explain what rule it breaks, and don't silence the compiler with casts or ignore comments.",
+      "prompt": "I'm new to Rust, and this gives me a compile-time error, E0382, \"borrow of moved value: `order`\":\n\nlet order = String::from(\"12 trail shoes\");\npack(order);\nprintln!(\"{order}\");\n\npack only prints its input. Explain in plain words what \"moved\" means here. Show two fixes, one that changes pack and one that doesn't, and say which one an experienced Rust developer would choose and why.",
+      "use": "code",
+      "asks": [
+        "rust says borrow of moved value",
+        "java cannot find symbol, what did i miss",
+        "80 messages after one edit, which one first",
+        "typescript complains although the page looks fine"
+      ]
+    },
+    {
+      "title": "Runtime error",
+      "aka": [],
+      "plain": [
+        "it starts fine and then crashes halfway",
+        "the problem only shows up when certain data comes in",
+        "works on my test file but dies on the real one"
+      ],
+      "definition": "A failure that happens while a program is running, such as dividing by zero or opening a file that is gone. The code itself is valid, so the problem appears only when that line meets that situation.",
+      "sentence": "It compiles, sure, but you'll get a runtime error the first time someone uploads an empty file.",
+      "method": "Find which input or condition triggers the failure while running, reproduce it with a small example, then handle that case at the right place.",
+      "prompt": "A referee opened the page of a team that hasn't played yet and got a runtime error: \"ZeroDivisionError: division by zero\". The Python line is:\n\naverage = sum(ratings) / len(ratings)\n\nReproduce it in a test first. Then return None for an empty list, and show \"No matches yet\" on the page, since a 0 would look like a terrible rating.",
+      "use": "code",
+      "asks": [
+        "app quits when the second customer signs in",
+        "python script broke at row 812",
+        "why did the checker not warn me about this",
+        "excel macro stops when a cell is blank"
+      ]
+    },
+    {
+      "title": "Logic error",
+      "aka": [
+        "semantic error"
+      ],
+      "plain": [
+        "no crash but the answer is wrong",
+        "the discount goes to people who should not get it",
+        "the program does what i wrote and not what i meant"
+      ],
+      "definition": "A mistake in the reasoning of the code. The program runs without complaint and gives a wrong result, so no message points to it, and only a check against the expected answer reveals it.",
+      "sentence": "Every test passed, and there was still a logic error: we'd written the wrong rule into the tests too.",
+      "method": "Compare the code with the stated rule, case by case, in a table of inputs and expected results. Point out the first case where they differ.",
+      "prompt": "Rule at our tile shop: members, and anyone who spends over $50, get 10% off, but never on sale items. The Python line is:\n\nrate = 0.10 if member or total > 50 and not sale else 0\n\nA tile setter with a membership got 10% off a sale item, so there's a logic error. Make a table of all eight combinations of member, over $50 and sale, with what the rule wants and what the code gives. Then fix the line, and turn the table into one parametrized pytest test.",
+      "use": "code",
+      "asks": [
+        "totals look off yet nothing turns red",
+        "members get money off sale items too",
+        "and or mixed in one if statement",
+        "how do i hunt a bug when everything seems to work"
+      ],
+      "caution": "In compiler books, \"semantic error\" can also mean a wrong type or missing name that the compiler catches."
+    },
+    {
+      "title": "Off-by-one error",
+      "aka": [
+        "fencepost error"
+      ],
+      "plain": [
+        "the list is missing the last item",
+        "it runs one time too many",
+        "counting fence posts when I meant the gaps between them"
+      ],
+      "definition": "A mistake where a count or position is one too high or one too low, so a loop skips the last item or reads past the end. Common causes are counting from zero and mixing up < with <=.",
+      "sentence": "Page two repeats the last dog from page one, so that's an off-by-one error in the offset.",
+      "method": "Check the first item, the last item, an empty list and a single item. State whether each limit is included or excluded.",
+      "prompt": "A guest arrives at our motel on March 3, leaves on March 6 and gets billed for 4 nights. The C# method loops from arrival to departure with <= and adds 1 each time. Explain this off-by-one error with fence posts and gaps, then correct it. Add tests for one night, a stay across the end of a month, and arrival equal to departure.",
+      "use": "code",
+      "asks": [
+        "index out of range at the end of my array",
+        "booking for three nights charges four",
+        "page 2 repeats the last product of page 1",
+        "less than or less than or equal in my for statement",
+        "ten meters of fence needs how many poles"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Null pointer exception",
+      "aka": [
+        "NPE",
+        "null dereference",
+        "null reference exception"
+      ],
+      "plain": [
+        "the code used something that was empty",
+        "a crash because there was no object there",
+        "it expected a customer and got nothing"
+      ],
+      "definition": "The failure you get when code treats null, meaning \"nothing here\", as if it were a real object and calls a method or reads a field on it. Java raises it under this name; C# calls it a null reference exception.",
+      "sentence": "Half of our null pointer exceptions come from one old table where the city column is optional.",
+      "method": "Trace the empty value back to where it first appeared. Fix it there or handle its absence clearly, instead of only adding a check at the crash.",
+      "prompt": "Our Java 21 service logged this null pointer exception 63 times last week:\n\nCannot invoke \"String.trim()\" because the return value of \"Customer.getPhone()\" is null\n\nCustomers who booked in person often have no phone on file, and that's fine. In ReminderJob.java, skip them, log how many, and carry on. Don't swap null for an empty string. Test it with three customers, one without a phone.",
+      "use": "code",
+      "asks": [
+        "cannot invoke getname, what did i forget",
+        "c# says not set to an instance, which line",
+        "app dies for people without a phone number",
+        "my c program segfaults right after malloc"
+      ]
+    },
+    {
+      "title": "Index out of bounds",
+      "aka": [
+        "out-of-range error"
+      ],
+      "plain": [
+        "asking for item seven when there are only seven counting from zero",
+        "it crashes on the last one in the list",
+        "reaching past the end of the row"
+      ],
+      "definition": "An error raised when code asks an array or list for a position it does not have, such as item 7 in a list of seven that starts at 0. Some languages, like C, may not stop you at all.",
+      "sentence": "You'll hit an index out of bounds as soon as a customer has fewer than three past orders.",
+      "method": "Check that every position used lies between zero and the length minus one. Cover empty lists, single items and the last item in tests.",
+      "prompt": "This Java code crashes only on Sundays, with \"Index 7 out of bounds for length 7\":\n\nString[] hours = new String[7]; // 0 = Monday\nString today = hours[LocalDate.now().getDayOfWeek().getValue()];\n\nExplain the index out of bounds, and check what the page has been showing from Monday to Saturday, because I think it's been wrong all week. Fix it so nobody has to remember where the week starts, for example with an EnumMap. Pass the date in, so a test can cover all seven days.",
+      "use": "code",
+      "asks": [
+        "log says 3 and length 3, what does java want",
+        "csv with a blank entry makes my script choke",
+        "photo gallery dies once somebody deletes a picture",
+        "wanted the fifth seat but there are four"
+      ]
+    },
+    {
+      "title": "Edge case",
+      "aka": [
+        "corner case",
+        "boundary case"
+      ],
+      "plain": [
+        "weird input that could break it",
+        "what if the list is empty or the name is 90 letters long",
+        "rare but possible situations nobody planned for"
+      ],
+      "definition": "An unusual but possible input at the limits of what something should handle, such as an empty list or a one-letter name. When several limits meet, people say corner case. AI prompts need instructions for them too.",
+      "sentence": "What happens when a dog has no owner on file? That's an edge case we see twice a month.",
+      "method": "List the unusual but possible inputs, such as empty, very large, duplicated or missing values. Say what should happen for each one, and test it.",
+      "prompt": "List the edge cases for a dog groomer's booking form: owner name, dog name, breed, weight, date, notes. Think about real life, not just empty fields. One customer has two dogs with the same name, one dog weighs 0.9 kg, one owner has a single-word name, and someone wants February 29. Make a table with the input, why it could happen, what the form should do, and a value I can type in to test it. Put the ten most likely first.",
+      "use": "chat",
+      "asks": [
+        "someone born on february 29 cannot register",
+        "customer with only one name breaks the form",
+        "what happens when the cart holds zero items",
+        "emoji in the username crashed our program",
+        "order placed exactly at midnight"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://www.lightly.ai/glossary/optimization-algorithms"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Evaluation"
+        },
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Happy path",
+      "aka": [
+        "golden path",
+        "happy flow",
+        "sunny-day scenario"
+      ],
+      "plain": [
+        "when everything goes right and nobody makes a mistake",
+        "the normal way through the app from start to finish",
+        "only tested it the way it is meant to be used"
+      ],
+      "definition": "The route through a feature when every input is valid and nothing goes wrong. Teams often build and test it first, but real users do everything else too, so it is never the whole job.",
+      "sentence": "The demo only covers the happy path; nobody has tried it with an expired card yet.",
+      "method": "Build the normal route first so it works from start to finish. Then list everything that can go wrong along it before calling it done.",
+      "prompt": "Start with the happy path and nothing else. A parent at a tiny island school opens a page, picks a child and a date, writes a reason and sees a confirmation. Build that in Django with one model, one form and one template, plus a single test that walks through it. Then stop, and give me a numbered list of what can go wrong at each step. I'll choose which ones we handle this week.",
+      "use": "code",
+      "asks": [
+        "demo worked great but real customers get stuck",
+        "first draw the screens for a customer who does everything correctly",
+        "login then pick then pay then done",
+        "what should we build first before handling mistakes",
+        "tester only tried valid credit cards"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Sad path",
+      "aka": [
+        "unhappy path",
+        "failure path"
+      ],
+      "plain": [
+        "what happens when things go wrong for the user",
+        "no signal, wrong code, full phone",
+        "plan the ugly cases as carefully as the nice ones"
+      ],
+      "definition": "Any route through a feature where the input is bad or a step fails, such as a declined card. Each one needs its own planned ending: a clear message, saved work and a way to continue.",
+      "sentence": "Walk me through the sad path for a guest whose booking code is smudged.",
+      "method": "For every step, list how it can fail, what the user sees, what is saved and how they continue. Design and test those routes too.",
+      "prompt": "We run check-in for a storm shelter with tablets. Normally a volunteer scans a card, picks a bed and prints a wristband. Write the sad path for each step: a person without a card, a scanner that won't read, two tablets giving out the same bed, no paper, no internet for six hours. For each, say what the volunteer sees, what gets saved, and how the person still gets inside within two minutes. Nobody may be turned away by software. Mark the three failures we should rehearse, and flag anything our emergency coordinator should decide.",
+      "use": "chat",
+      "asks": [
+        "check how my checkout reacts to a refused payment",
+        "customer loses internet halfway through",
+        "demo was perfect but real customers got stuck",
+        "list everything that could spoil a sign up"
+      ]
+    },
+    {
+      "title": "Undefined behavior",
+      "aka": [
+        "UB"
+      ],
+      "plain": [
+        "the language makes no promise about what will happen",
+        "it works in debug and breaks in the fast build",
+        "the compiler quietly removed my safety check"
+      ],
+      "definition": "Code for which the language's rules promise nothing, mainly in C and C++, such as reading past an array or overflowing a signed integer. It may seem to work, crash, or change with the next compiler.",
+      "sentence": "That loop reads one byte too far, which is undefined behavior, so \"it works on my laptop\" proves nothing.",
+      "method": "Look for code whose result the language standard does not guarantee, replace it with a defined alternative, and test with the compiler's sanitizers switched on.",
+      "prompt": "My C function should cap a sum, but add_capped(2147483647, 5) returns -2147483644:\n\nint add_capped(int a, int b) {\n    if (a + b < a) return INT_MAX;\n    return a + b;\n}\n\nI'm told the check itself is undefined behavior. Explain why the compiler may drop it, rewrite it so that no step can overflow, and test it with gcc and -fsanitize=undefined.",
+      "use": "code",
+      "asks": [
+        "c program prints a different number on each computer",
+        "with -O2 my c++ tool freezes, without it never",
+        "forgot to set a variable and got garbage",
+        "is it ok if int goes above the maximum in c++"
+      ],
+      "source": "https://en.cppreference.com/cpp/language/ub"
+    },
+    {
+      "title": "Sentinel value",
+      "aka": [],
+      "plain": [
+        "a special number that means there is no real number",
+        "minus 999 in the table where a reading is missing",
+        "a fake entry that marks the end"
+      ],
+      "definition": "A special value that stands for \"nothing\", \"unknown\" or \"end of data\" in a place where ordinary values go, such as -1 or 9999. It is simple, but it does damage if code treats it as real.",
+      "sentence": "The sentinel value for \"no reading\" is minus 999, and somebody has averaged it in.",
+      "method": "Find special marker values hidden among real data, turn them into proper missing values on reading, and show how many there were before calculating anything.",
+      "prompt": "Our weather mast on a salt flat writes -999 when a reading is missing. Someone's pandas script averaged 21.5, 22.0, -999 and 20.5, and reported -233.75 degrees. Treat -999 as a sentinel value when loading mast.csv, whether it's written as -999 or -999.0. Compute daily averages from real readings only, and leave a day blank if fewer than 18 of its 24 hours are present. Print how many readings were missing per column, and warn me about any other number that repeats suspiciously often.",
+      "use": "code",
+      "asks": [
+        "average age of our members came out at 212",
+        "why does indexof give back -1",
+        "every birthday in the export is 1900-01-01",
+        "is it ok to use 0 when nobody answered"
+      ]
+    },
+    {
+      "title": "Assertion",
+      "aka": [
+        "assert statement"
+      ],
+      "plain": [
+        "a line that says this must be true or stop",
+        "check my own assumption inside the program",
+        "make the test compare what I got with what I expected"
+      ],
+      "definition": "A line of code stating that something must be true at that point. If it is not, the program or test stops with an error, so wrong assumptions show up early instead of causing trouble later.",
+      "sentence": "Put an assertion after the sort that the list still has the same length, so we notice if a lot disappears.",
+      "method": "State what must be true at key points in the code, and stop if it is not. Include the actual value in the message.",
+      "prompt": "Where would an assertion help in sorter.cpp? It runs the conveyor at a recycling plant, and about once a month a bottle is sent to a belt that doesn't exist. Suggest up to six conditions that must be true at that point in the code, such as the belt index being below the belt count, and say what mistake each would catch. Keep them apart from checks on sensor readings, which need real error handling, because our release build switches assertions off.",
+      "use": "code",
+      "asks": [
+        "my unit test should fail if the sum is not 10",
+        "expected 5 but got 6",
+        "age can never be negative here so scream if it is",
+        "how do i check the list is sorted while developing",
+        "python line that throws if false"
+      ],
+      "caution": "Do not use it to check user input: many languages let you switch these checks off in production.",
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Garbage in, garbage out",
+      "aka": [
+        "GIGO"
+      ],
+      "plain": [
+        "bad data gives bad answers no matter how good the program is",
+        "the report is wrong because the list was wrong",
+        "clean the list before asking for results"
+      ],
+      "definition": "A saying that results can only be as good as the data that goes in. Wrong, missing or messy input gives wrong output, however clever the program or AI model is, so check the input first.",
+      "sentence": "The forecast isn't broken, the stock sheet is; it's garbage in, garbage out.",
+      "method": "Check the input before using it. Report missing, duplicated, impossible and inconsistent values, and tell me which conclusions they would spoil.",
+      "prompt": "Garbage in, garbage out, so inspect before you analyze. Below is a month of sales from our co-op: oat milk, refillable pens, compost bins. I typed some of it by hand. Give me no totals yet. First list the rows that look wrong, such as duplicates, prices ten times too high, future dates or mixed units, and suggest a fix for each. Then tell me which questions this data can't answer.\n\n[paste your table]",
+      "use": "chat",
+      "asks": [
+        "chatgpt summary is nonsense because my notes were a mess",
+        "survey was filled in by bots and now we draw conclusions",
+        "spreadsheet has kilos mixed with pounds and the average is weird",
+        "address list full of typos so parcels go nowhere",
+        "trained a model on wrong photos"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://publish.obsidian.md/davidgasquez/Data/Machine+Learning"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Data preparation and features"
+        },
+        {
+          "field": "ai",
+          "topic": "Common directions"
+        },
+        {
+          "field": "data",
+          "topic": "Data quality and checks"
+        },
+        {
+          "field": "research",
+          "topic": "Common directions"
+        }
+      ]
+    }
+  ]
+}

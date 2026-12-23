@@ -1,0 +1,429 @@
+{
+  "topic": "Embedded hardware and IoT",
+  "art": "nodes",
+  "entries": [
+    {
+      "title": "Bluetooth Low Energy",
+      "aka": [
+        "BLE",
+        "Bluetooth LE"
+      ],
+      "plain": [
+        "let a small sensor talk to the phone for a year on one coin battery",
+        "send a few numbers to a phone nearby without wires",
+        "how fitness bands reach the app"
+      ],
+      "definition": "A wireless link for short distances that sends small amounts of data with very little power. A sensor can run for months on a coin battery, unlike classic Bluetooth, which was made for steady streams such as music.",
+      "sentence": "Nobody is going to change the battery in that moisture sensor every week, so use Bluetooth Low Energy instead of Wi-Fi.",
+      "method": "Send small readings at long intervals, sleep in between, reconnect after a dropout, and show the last known value with its time.",
+      "prompt": "Write ESP32-C3 firmware with NimBLE for a tag on a cow's collar that measures movement. Over Bluetooth Low Energy it offers one custom service: activity per minute (notify) and battery level (read). The farm vet walks past within ten meters and should get the last 24 hours in under five seconds. Choose the advertising interval with battery life in mind and show your estimate. What happens if the vet's phone goes out of range halfway?",
+      "use": "code",
+      "asks": [
+        "heart rate strap that lasts months on a button cell",
+        "find my keys tag how does it work",
+        "esp32 should send temperature to an iphone",
+        "headphones drain but the tag does not why",
+        "beacon in the museum that wakes the visitors phone"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Smart home"
+        }
+      ]
+    },
+    {
+      "title": "Near-field communication",
+      "aka": [
+        "NFC"
+      ],
+      "plain": [
+        "tap the phone on a sticker to open something",
+        "pay by holding the card close",
+        "why do I have to touch it and not just be nearby"
+      ],
+      "definition": "Wireless that works only within a few centimeters, used for tap-to-pay cards, door badges and stickers. A phone can power a small tag that has no battery and read the short text or link on it.",
+      "sentence": "Stick an NFC tag on every rental ladder, then anyone can tap it and see when it was last checked.",
+      "method": "Store only a short ID or link on the tag, keep the real data on the server, and offer a printed code for phones that cannot read it.",
+      "prompt": "Freight elevator inspections should start with a tap. Write an Android activity in Kotlin that reads an NFC tag (NTAG213) in the control cabinet, takes the elevator ID from its NDEF record and opens that checklist, even offline. A tag can be copied, so log time and technician, and don't treat the tap as proof that someone was there.",
+      "use": "code",
+      "asks": [
+        "write a wifi password on a sticker so guests can tap",
+        "how does apple pay talk to the card terminal",
+        "open the office door with a badge",
+        "business card that opens my website when touched",
+        "is it possible to clone my hotel key card"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Phones and tablets"
+        }
+      ]
+    },
+    {
+      "title": "Internet of Things",
+      "aka": [
+        "IoT",
+        "Connected devices"
+      ],
+      "plain": [
+        "machines and sensors that send their numbers online",
+        "switch the pump on from my phone",
+        "ordinary things that are connected to a network"
+      ],
+      "definition": "Everyday objects and machines with sensors or switches that send and receive data over a network. A tank can report its level, or a pump can be switched on from far away.",
+      "sentence": "Half of these IoT sensors still use the factory password, so put them on their own network first.",
+      "method": "For each device, say what it measures, how it connects, what happens without a network, how it gets updates, and who can control it.",
+      "prompt": "Plan a small Internet of Things setup for a tea plantation: 40 soil moisture sensors over 12 hectares, two irrigation valves, weak mobile coverage, one barn with power and Wi-Fi. The budget was just cut by a third, to 4,000 dollars. Compare LoRaWAN, cellular and Wi-Fi for this case in a table and recommend one. List the parts by type, with rough prices marked as assumptions. What keeps working when the internet is down, and who installs updates in three years?",
+      "use": "chat",
+      "asks": [
+        "my fridge has wifi what for",
+        "watch the water level of a cattle trough from home",
+        "smart bulbs and plugs in the whole house",
+        "greenhouse sends me a message when it is too hot",
+        "factory wants to know when a motor vibrates too much"
+      ],
+      "caution": "Cheap devices often ship with default passwords and stop getting updates. Check both before buying.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Smart home"
+        }
+      ]
+    },
+    {
+      "title": "MQTT",
+      "aka": [],
+      "plain": [
+        "sensors post messages and any program can listen",
+        "one small message board for all my devices",
+        "send readings over a bad connection without using much data"
+      ],
+      "definition": "A lightweight way for devices to exchange messages. Each one publishes to a named topic, such as farm/barn2/temp, on a central server called a broker, which passes the message to everyone subscribed to that topic.",
+      "sentence": "The sensors publish over MQTT and the dashboard just subscribes, so neither needs to know the other exists.",
+      "method": "Give topics a clear hierarchy, send small messages with a timestamp, choose delivery guarantees per topic, and announce when a device drops off unexpectedly.",
+      "prompt": "Six paint mixing machines and one wall display need to share their status. Set up MQTT with Mosquitto: a topic plan such as shop/mixer/3/state, usernames and TLS, retained messages so the display is right after a restart, and a last will so a dead machine turns gray. Write a Python script that fakes a mixer and one that prints changes. Which topics need QoS 1, and why not use 2 everywhere?",
+      "use": "code",
+      "asks": [
+        "home assistant asks for a broker address",
+        "my esp32 loses the signal in the barn and values go missing",
+        "how do ten thermometers talk to one dashboard",
+        "topic with slash like house/kitchen/light",
+        "http is too heavy for my tiny battery board"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Smart home"
+        }
+      ]
+    },
+    {
+      "title": "Interrupt",
+      "aka": [
+        "Hardware interrupt"
+      ],
+      "plain": [
+        "make the chip react at once when a button is pressed",
+        "stop what you are doing and handle this signal",
+        "my board misses quick pulses while it is busy"
+      ],
+      "definition": "A signal that makes a processor stop what it is doing, run a short handler function, and then carry on. It catches quick events, such as a button press, without checking for them all the time.",
+      "sentence": "You're checking the sensor in the loop and missing pulses, so put it on an interrupt.",
+      "method": "React to the signal in a very short handler that only sets a flag or counts, do the real work in the main loop, and filter out contact bounce.",
+      "prompt": "My Arduino Uno counts turns of a cable drum with a magnet switch, and it misses some whenever the display updates. Here is the sketch: [paste the code]. Move the counting to an interrupt on pin 2. Keep the handler tiny, use volatile correctly, copy the counter safely before reading it, and ignore bounces shorter than 3 milliseconds.",
+      "use": "code",
+      "asks": [
+        "arduino does not notice my push button while delay runs",
+        "count the pulses of a water meter without losing any",
+        "emergency stop must work even in the middle of a loop",
+        "attachinterrupt with rising or falling",
+        "rotary knob skips steps when i turn it quickly"
+      ]
+    },
+    {
+      "title": "Firmware",
+      "aka": [
+        "Device firmware",
+        "Embedded software"
+      ],
+      "plain": [
+        "the software that lives inside a gadget",
+        "update the program in my router or washing machine",
+        "the code that starts when the device gets power"
+      ],
+      "definition": "Software stored on a device that controls its hardware directly, as in a thermostat, camera or keyboard. Putting a new version on the chip is called flashing.",
+      "sentence": "Before you touch the wiring, check the firmware version; the last update fixed exactly this.",
+      "method": "Show the version at startup, keep settings apart from the program, check each update before using it, and fall back to the old version if it fails.",
+      "prompt": "Ticket printers in 60 rural post offices run firmware we wrote for the ESP32, and a bad update means someone drives out with a laptop. Design safer updates in ESP-IDF: two app slots, signed images, a health check within 60 seconds of restarting, and automatic return to the old version. Roll out to three offices first. Show the partition table, the update code and the server's version file. Which single mistake could still leave a printer dead?",
+      "use": "code",
+      "asks": [
+        "my camera asks for an update from an sd card",
+        "router was hacked because it ran old software",
+        "flash the esp32 with my program",
+        "keyboard with qmk custom keys",
+        "device is bricked after the update failed"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Computer hardware and power"
+        }
+      ]
+    },
+    {
+      "title": "Microcontroller",
+      "aka": [
+        "MCU"
+      ],
+      "plain": [
+        "a tiny computer on one chip for a single job",
+        "the brain inside a toy or thermostat",
+        "what do I need to blink lights and read a sensor"
+      ],
+      "definition": "A small computer on one chip, with processor, memory and pins, that runs one program to control hardware. Arduino and ESP32 boards are built around one. It usually runs without an ordinary operating system.",
+      "sentence": "A microcontroller is plenty for this job: read one sensor, switch one relay, run for years.",
+      "method": "Pick the smallest chip that fits the pins, memory, wireless and battery needs, state what you assumed, and list the parts around it.",
+      "prompt": "Help me choose a microcontroller for a machine that dries work gloves in a stone quarry's changing room. It reads two humidity sensors, runs four fans, shows the time left on a small display, and sends a message when the gloves are dry. Wall power, Wi-Fi, dust everywhere, ten units. Compare three boards a beginner can buy ready-made: pins, wireless, price range, ease of programming. Pick one and list the other parts. Flag anything near mains voltage that an electrician should do.",
+      "use": "chat",
+      "asks": [
+        "arduino uno or esp32 for my first project",
+        "what is inside a talking doll that makes it speak",
+        "can i blink an led without a full pc",
+        "cheap chip that turns on a pump when soil is dry",
+        "attiny for a tiny night lamp"
+      ]
+    },
+    {
+      "title": "Single-board computer",
+      "aka": [
+        "SBC"
+      ],
+      "plain": [
+        "a whole small Linux computer the size of a card",
+        "run a little server next to the machine",
+        "something stronger than an Arduino but smaller than a PC"
+      ],
+      "definition": "A complete small computer on one circuit board, such as a Raspberry Pi, that runs a normal operating system like Linux. It is stronger than a microcontroller but uses more power and takes time to start.",
+      "sentence": "An Arduino can't handle video, so for the camera you'll want a single-board computer.",
+      "method": "Set it up to start the program by itself, survive sudden power cuts, get updates remotely, and run without a screen or keyboard attached.",
+      "prompt": "Turn a single-board computer, a Raspberry Pi 5, into a delayed mirror for a dance studio: a wall screen shows the camera picture five seconds late, so dancers can watch what they just did. Python, picamera2, full screen, starting on its own after power-on. No video is saved. People will simply pull the plug at night, so protect the SD card.",
+      "use": "code",
+      "asks": [
+        "raspberry pi or old laptop for a home media box",
+        "little board that can run python and a website",
+        "put a screen and linux inside my magic mirror",
+        "which small board boots from an sd card",
+        "retro gaming console for my son with hdmi"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Computer hardware and power"
+        }
+      ]
+    },
+    {
+      "title": "GPIO pin",
+      "aka": [
+        "GPIO",
+        "General-purpose input/output",
+        "Digital pin"
+      ],
+      "plain": [
+        "the metal contacts on the board that switch things on",
+        "read whether a button is pressed",
+        "connect a light to my Raspberry Pi"
+      ],
+      "definition": "A contact on a board that your program can set high or low, to switch something on, or read, to see whether a button is pressed. Each one can supply only a little current.",
+      "sentence": "The relay is on GPIO pin 17, so if nothing clicks, check that you set it as an output.",
+      "method": "Name each pin and its direction at the top, set a safe state at startup, and use a transistor or relay for anything that needs real power.",
+      "prompt": "Door open, light on: that's all I want for a first-aid cabinet. It has a magnetic door switch, a 12-volt LED strip and a Raspberry Pi. Which GPIO pin should each part use, why does the switch need a pull-up resistor, and why must the strip never touch a pin directly? Then write a gpiozero script that also logs every opening with the time.",
+      "use": "code",
+      "asks": [
+        "which leg on the raspberry pi can i use for an led",
+        "relay will not click when my script says high",
+        "floating input gives random button presses",
+        "how many volts can i connect without killing the board",
+        "read a door switch with python"
+      ],
+      "caution": "Raspberry Pi pins accept 3.3 volts, not 5. One wrong wire can kill the board."
+    },
+    {
+      "title": "Pulse-width modulation",
+      "aka": [
+        "PWM"
+      ],
+      "plain": [
+        "dim a light with a pin that can only be on or off",
+        "make the fan run at half speed",
+        "flicker so fast that it looks like less light"
+      ],
+      "definition": "Switching a pin on and off very fast and changing how long it stays on in each cycle. The longer the on time, the brighter the light or the faster the motor.",
+      "sentence": "The fan whines at 500 hertz, so raise the PWM frequency above what people can hear.",
+      "method": "Set the on time as a percentage, choose a frequency that causes no visible flicker or audible whine, and change values gradually.",
+      "prompt": "Teach me pulse-width modulation with a foot pedal that controls a small fan. Explain duty cycle and frequency with a text drawing at 25, 50 and 90 percent. Then write an Arduino sketch that reads the pedal on A0 and drives a 6-volt motor through a MOSFET on pin 9, with a soft start over half a second. Say why the motor needs its own supply and a diode across it. What should I see if I set the frequency far too low?",
+      "use": "code",
+      "asks": [
+        "slowly fade an led with arduino analogwrite",
+        "motor only knows full power and i want slower",
+        "servo needs a pulse between 1 and 2 milliseconds",
+        "my led strip flickers on camera",
+        "what does duty cycle 50 percent mean"
+      ]
+    },
+    {
+      "title": "I2C and SPI",
+      "aka": [
+        "I2C",
+        "SPI",
+        "I2C bus",
+        "SPI bus"
+      ],
+      "plain": [
+        "connect a small display with only two wires",
+        "hook several sensors to the same board",
+        "my sensor is not found at its address"
+      ],
+      "definition": "Two common ways to wire chips to a board. I2C needs two shared wires and gives each chip an address; SPI uses more wires, with a select line for each chip, but is much faster.",
+      "sentence": "The screen uses SPI because it needs the speed, and both temperature sensors share the I2C bus.",
+      "method": "Choose two shared wires for slow sensors and the faster four-wire link for displays, list every address and pin, and check for clashes first.",
+      "prompt": "Sort these parts into I2C and SPI for my ESP32: two identical humidity sensors (address 0x44, or 0x45 with a pin changed), a clock chip, a color display that refreshes 20 times a second, and an SD card. Give me a wiring table with pin numbers, say where pull-up resistors go, and write a sketch that lists every I2C address it finds. If the scan finds nothing, what are the first four things to check?",
+      "use": "code",
+      "asks": [
+        "oled screen shows nothing and the scanner finds no device",
+        "what are sda and scl on my board",
+        "two temperature chips with the same address",
+        "miso and mosi and chip select explained",
+        "do i need pull up resistors for these wires"
+      ]
+    },
+    {
+      "title": "Serial port",
+      "aka": [
+        "UART",
+        "COM port"
+      ],
+      "plain": [
+        "read text messages from my Arduino on the computer",
+        "strange symbols instead of words when the board talks",
+        "one wire for sending and one for receiving"
+      ],
+      "definition": "A simple link that sends data one bit after another, usually over one wire each way. Boards use it to print messages to a computer; both sides must use the same speed, called the baud rate.",
+      "sentence": "You're seeing garbage because the serial port is set to 9600 and the board talks at 115200.",
+      "method": "Print short, labeled status lines with a time, state the speed once in a clear place, and make debug output easy to turn off.",
+      "prompt": "The old scale in our print shop sends its weight over a serial port (RS-232, 9600 baud, 7 data bits, even parity), in lines like \"+  1.245 kg\". Write a Python script with pyserial that finds the port, skips broken lines, and fills in our shipping form only when the weight has been steady for two seconds. Unplugging the cable must not crash it. Add a fake scale, so Nadia can test at home.",
+      "use": "code",
+      "asks": [
+        "serial monitor prints garbage because baud is wrong",
+        "how do i open com3 in putty",
+        "connect gps module with tx and rx",
+        "log what my esp32 prints to a file",
+        "old scale with a nine pin plug should talk to my pc"
+      ]
+    },
+    {
+      "title": "Analog-to-digital converter",
+      "aka": [
+        "ADC",
+        "A/D converter"
+      ],
+      "plain": [
+        "turn the voltage from a sensor into a number",
+        "read a knob that can be anywhere between low and high",
+        "my readings jump around all the time"
+      ],
+      "definition": "A part of a chip that measures a changing voltage, for example from a light sensor or a knob, and turns it into a number. A 10-bit one gives values from 0 to 1023.",
+      "sentence": "The analog-to-digital converter only resolves about 12 grams per step, so don't show tenths of a gram on the display.",
+      "method": "Average several readings, convert the raw number into a real unit with a stated formula, and calibrate against two known values.",
+      "prompt": "The gas scale under my camping stove jumps by 30 grams between readings. Its sensor gives 0.5 to 4.5 volts for 0 to 10 kilograms and goes to the analog-to-digital converter of an Arduino Uno (10 bits, 5-volt reference). Work out the smallest weight step I can expect. Then improve the sketch: many quick samples, a median of 15, calibration with an empty and a full canister, and a display that changes only after 20 grams.",
+      "use": "code",
+      "asks": [
+        "what does analogread return and why up to 1023",
+        "measure battery level with my esp32",
+        "raspberry pi has no way to read a potentiometer",
+        "smooth out noisy light sensor values",
+        "10 bit or 12 bit for a pressure sensor"
+      ],
+      "caution": "Never feed it more voltage than the board's supply. Use a voltage divider to bring the signal down."
+    },
+    {
+      "title": "Real-time operating system",
+      "aka": [
+        "RTOS"
+      ],
+      "plain": [
+        "make sure the stop signal is handled within two milliseconds",
+        "run several small jobs on one chip without one holding up the others",
+        "timing that must never be late"
+      ],
+      "definition": "A small operating system for devices that runs several tasks and makes sure urgent ones start within a known, short time. What counts is predictable timing, not raw speed. FreeRTOS and Zephyr are common ones.",
+      "sentence": "The display update is holding up the brake check, so move both to an RTOS and give the brake the higher priority.",
+      "method": "Split the work into small tasks with a priority and a deadline each, never let an urgent one wait, and pass data through queues.",
+      "prompt": "One big loop() runs our model of a freight elevator door on an ESP32: read the light barrier, drive the motor, update the display, send status over Wi-Fi. When Wi-Fi stalls, the door reacts late. Split it into four tasks with FreeRTOS, a real-time operating system. Justify each priority, stack size and period, pass data by queue, and measure the worst delay of the light barrier task. It's a training model; a real elevator needs certified safety parts.",
+      "use": "code",
+      "asks": [
+        "freertos on esp32 when do i need it",
+        "the robot arm must halt in time every single time",
+        "blink led and read sensor and send wifi at once",
+        "airbag controller cannot wait for anything",
+        "give the motor task higher priority"
+      ]
+    },
+    {
+      "title": "Device driver",
+      "aka": [
+        "Hardware driver",
+        "Driver"
+      ],
+      "plain": [
+        "the software the computer needs to talk to a printer",
+        "I plugged it in and nothing happens",
+        "small program between the system and a piece of hardware"
+      ],
+      "definition": "Code that knows how to operate one piece of hardware, so the operating system or a program can use it through simple commands. Without the right one, a printer or sensor may do nothing at all.",
+      "sentence": "The label printer is fine, Windows is just using the wrong device driver.",
+      "method": "Hide the hardware details behind a few clear functions, check that the device answers at startup, and return an error instead of hanging.",
+      "prompt": "Write a small device driver in C for the SHT31 humidity sensor, for our STM32 board with the HAL. Public functions: sht31_init, sht31_read and sht31_heater. Check the CRC of every reading, use timeouts, and return clear error codes. No global variables, because two sensors are connected. Keep the I2C calls separate, so Anders can run three tests on a PC with a fake sensor.",
+      "use": "code",
+      "asks": [
+        "new graphics card and the screen stays at low resolution",
+        "windows shows a yellow mark in device manager",
+        "my scanner works on windows 10 but not 11",
+        "no sound after i reinstalled the laptop",
+        "write code so linux understands my homemade usb board"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Printers and accessories"
+        }
+      ]
+    },
+    {
+      "title": "Deep sleep mode",
+      "aka": [
+        "Deep sleep"
+      ],
+      "plain": [
+        "make the battery last a year instead of a week",
+        "switch nearly everything off between readings",
+        "wake up once an hour and then turn off again"
+      ],
+      "definition": "A state in which a chip turns off almost everything except a small timer or wake-up pin, using a tiny fraction of its normal power. After waking, many chips start the program from the beginning.",
+      "sentence": "Put it in deep sleep mode between readings, and the battery lasts two years instead of two weeks.",
+      "method": "Wake, measure, send and switch off again as quickly as possible, keep needed values in memory that survives, and estimate battery life from measured currents.",
+      "prompt": "How long will my mailbox sensor last on one 3,000 mAh cell? The ESP32 wakes when the flap opens, six times a week, and once a day to report its battery. Awake: 5 seconds at 120 mA. In deep sleep mode the chip needs 10 microamps, but I measure 1.5 mA for the whole board. Calculate both cases, tell me what else on the board could be eating the power, and write the Arduino sketch: wake on pin, send, sleep.",
+      "use": "code",
+      "asks": [
+        "esp32 drains the 18650 in four days",
+        "trail camera should last all winter on two aa cells",
+        "how low can the current go between measurements",
+        "keep a variable while the chip is off",
+        "door sensor should only power up when the magnet moves"
+      ],
+      "caution": "The chip's data sheet is only half the story: regulators, LEDs and sensors on the board often draw far more."
+    }
+  ]
+}

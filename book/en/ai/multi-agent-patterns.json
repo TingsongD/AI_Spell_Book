@@ -1,0 +1,756 @@
+{
+  "topic": "Multi-agent patterns",
+  "art": "people",
+  "entries": [
+    {
+      "title": "Multi-agent system",
+      "aka": [
+        "MAS",
+        "agent team",
+        "multi-agent collaboration"
+      ],
+      "plain": [
+        "several AI helpers working on one job together",
+        "give each bot its own part of the work",
+        "a team of assistants instead of one"
+      ],
+      "definition": "Several agents working on one task, each with its own role, instructions and tools. It helps when parts can be done separately or need different skills, but it costs more and makes faults harder to trace.",
+      "sentence": "We tried a multi-agent system for the newsletter and ended up with four bots politely waiting for each other.",
+      "method": "Divide the work among separate roles with clear borders. Say what each one receives, what it hands over and who puts the final result together.",
+      "prompt": "Design a small multi-agent system that turns an irrigation engineer's field notes into a report farmers can read. One agent pulls out the measurements, one checks them against the limits, one writes in plain language. For each, give its input, output, tools and what it must never touch. Then tell me honestly what a fourth agent would have to do to earn its place.",
+      "use": "chat",
+      "asks": [
+        "one bot researches and one writes and one checks facts",
+        "crew of agents for my marketing work",
+        "do i really need five bots or is one enough",
+        "my helpers talk to each other all day and the bill grows",
+        "split a big report among several claudes"
+      ],
+      "caution": "It can use many times more tokens than a single agent, so check that the result is worth it.",
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Orchestration pattern",
+      "aka": [
+        "agent orchestration",
+        "agent architecture",
+        "agent topology"
+      ],
+      "plain": [
+        "how should my bots be arranged to work together",
+        "who passes work to whom in a team of AIs",
+        "the shape of the teamwork between helpers"
+      ],
+      "definition": "The arrangement that decides how agents pass work and control to each other: one after another, side by side, under a manager, or as equals. The right one depends on which parts of the task depend on each other.",
+      "sentence": "Pick the orchestration pattern from the shape of the task, not from the diagram that looks coolest.",
+      "method": "Before building, say how the parts of this task depend on each other, then choose the simplest arrangement of steps or agents that fits.",
+      "prompt": "Match each job to an orchestration pattern: in sequence, in parallel, handoff, or lead agent with workers. 1. Clean, translate and proofread one letter. 2. Check 300 bus depot photos for damage. 3. A chat that begins with a ticket question and turns into a complaint. 4. Find out why refunds doubled in a month. Give one reason for each, and tell me which job needs no agents at all.",
+      "use": "chat",
+      "asks": [
+        "drawing of boxes and arrows for our agents before we build",
+        "chain or star or free for all which setup",
+        "we have six bots and nobody knows who is in charge",
+        "what layouts do people use in langgraph",
+        "compare ways of organising ai staff"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Orchestrator-worker pattern",
+      "aka": [
+        "orchestrator-workers",
+        "orchestrator-subagent",
+        "orchestrator"
+      ],
+      "plain": [
+        "one main bot splits the job and gives out the pieces",
+        "a boss AI that hands work to helpers and joins the results",
+        "decide the parts only after looking at the problem"
+      ],
+      "definition": "A design in which one lead model looks at a task, splits it on the fly, gives the parts to worker agents and merges what they return. The parts aren't fixed in advance, unlike in plain parallel runs.",
+      "sentence": "The orchestrator read the bug report, sent out four workers and threw away two of their answers.",
+      "method": "Look at the task first, then divide it into separate parts. Give each worker a full brief and a result format, and merge the answers into one, removing contradictions.",
+      "prompt": "Use the orchestrator-worker pattern to find everything that breaks when our ticket app runs in Arabic, right to left. You are the lead. First look at the repo and decide how to split it, no more than five workers. Each worker gets the folder, the exact question, an example of a real problem and the result format: file, line, what looks wrong, how sure. Merge the lists, drop duplicates, check three findings yourself, and give me one table. No fixes yet.",
+      "use": "code",
+      "asks": [
+        "claude starts sub helpers for each file and then writes one report",
+        "research question needs pieces i cannot list in advance",
+        "lead agent that delegates and stitches the replies",
+        "one plans and many do like a kitchen chef with cooks"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://mainmatter.com/blog/2026/08/25/agentic-engineering-glossary/"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Coding agents and permissions"
+        }
+      ]
+    },
+    {
+      "title": "Supervisor pattern",
+      "aka": [
+        "manager pattern"
+      ],
+      "plain": [
+        "one bot in charge decides who does the next step",
+        "specialists report back to a manager",
+        "the user only ever talks to the one in charge"
+      ],
+      "definition": "A design in which one agent keeps control. It sends each step to a specialist, reads the answer, decides who goes next and speaks to the user. The specialists report to it, not to each other.",
+      "sentence": "With the supervisor pattern, the customer hears one voice even though three agents did the work.",
+      "method": "Keep one role in charge. It picks who handles each step, checks what comes back, and is the only one that gives me the final answer.",
+      "prompt": "Build a supervisor pattern in plain Python for a rural post office assistant. Specialists: parcels, forms, opening hours. The supervisor gets the message plus the results so far and returns JSON naming the next specialist or \"finish\". Specialists never talk to the customer. After six steps, apologize and give the counter's phone number. Test with \"Where is my parcel, and which form do I need to send garden shears abroad?\"",
+      "use": "code",
+      "asks": [
+        "receptionist bot asks the tax bot and the legal bot and then replies itself",
+        "all messages must go through one head",
+        "who gets called next should be decided centrally",
+        "keep the experts hidden from the customer"
+      ]
+    },
+    {
+      "title": "Hierarchical agents",
+      "aka": [
+        "nested teams",
+        "hierarchical orchestration"
+      ],
+      "plain": [
+        "managers above managers in a team of bots",
+        "a big project with team leaders and helpers under them",
+        "levels of AI like in a company"
+      ],
+      "definition": "Agents arranged in levels, like an organization chart: a top agent directs team leads, and each lead directs its own workers. It suits very large jobs, but details can get lost on the way up and down.",
+      "sentence": "We cut our hierarchical agents from three levels to two, because at three nobody knew who had dropped the safety warning.",
+      "method": "Arrange the work in levels. Say what each level may decide alone, what it must pass upward, and how problems at the bottom reach the top unchanged.",
+      "prompt": "We must translate the manual for a desk fan, 90 pages with safety warnings, into six languages by the end of the month. Plan it with hierarchical agents: one coordinator, one lead per language, workers for text, warnings and diagrams. Say what each level may decide alone and what it passes up. A worker finds that the English original has the wrong voltage on page 12: trace how that news travels to all six teams. Then compare the plan with one flat team.",
+      "use": "chat",
+      "asks": [
+        "fifty agents are too many for a single lead",
+        "org chart with department heads for bots",
+        "ceo agent then directors then workers",
+        "huge software build with frontend and backend groups each having a chief"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "Handoff",
+      "aka": [
+        "agent handoff",
+        "transfer of control"
+      ],
+      "plain": [
+        "pass the customer to another bot without starting over",
+        "the next assistant should already know what was said",
+        "let the right specialist take over the chat"
+      ],
+      "definition": "One agent passing the conversation, and control of it, to another agent or a person. The context has to travel too, or the user must explain everything again.",
+      "sentence": "The handoff worked, but it dropped the photos, so the customer had to send them twice.",
+      "method": "When you pass this on, include who the person is, what they want, what was done, what was promised and what is still open, in a few lines.",
+      "prompt": "Write the handoff note from our general assistant to the refunds agent. Ama ordered two mattresses, and one arrived torn. She sent three photos, was told she'd hear back by five, and has explained the problem twice. She wants a replacement, not money. Keep it under 80 words. Then write the refunds agent's first sentence, so that Ama needn't explain a third time.",
+      "use": "chat",
+      "asks": [
+        "caller had to repeat everything after being moved to billing",
+        "switch from sales bot to human with the notes attached",
+        "bot says let me connect you and the chat history vanishes",
+        "what should be in the note for the next one in line"
+      ],
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding",
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "Agent as tool",
+      "aka": [
+        "agents as tools"
+      ],
+      "plain": [
+        "one AI calls another AI for a small job and gets the answer back",
+        "the main helper stays in charge the whole time",
+        "ask a second bot and then carry on yourself"
+      ],
+      "definition": "A pattern in which a lead agent uses a specialist agent like a function: it sends a request, gets a result and goes on talking to the user itself. In a handoff, the specialist takes over the conversation.",
+      "sentence": "Use the agent as tool pattern here, so the customer never has to meet a third bot.",
+      "method": "Call the specialist for one narrow question, check its answer, and give me a single reply in your own voice without passing me on.",
+      "prompt": "In our Python support bot, add the allergy checker as an agent as tool, not as a handoff. The main agent keeps the conversation. It calls check_allergens(product, allergy), which runs a second model over the ingredient file for our soup kits and hot sauces and returns yes, no or unknown, plus the exact ingredient line. Unknown must never become \"safe\"; those customers go to a person. Allow two calls per message. Test a nut question, a product missing from the file, and a timeout.",
+      "use": "code",
+      "asks": [
+        "customers should keep chatting with the same assistant even for tax questions",
+        "can my program consult a translator in the middle of a sentence",
+        "people hate being passed around between robots",
+        "borrow an expert for ten seconds"
+      ],
+      "source": "https://developers.openai.com/api/docs/guides/agents/orchestration"
+    },
+    {
+      "title": "Swarm pattern",
+      "aka": [
+        "swarm",
+        "agent swarm",
+        "peer-to-peer agents",
+        "decentralized agents"
+      ],
+      "plain": [
+        "a group of bots with no boss",
+        "helpers pass the job among themselves",
+        "whoever fits best takes the next step"
+      ],
+      "definition": "Equal agents that pass control among themselves as the task changes, with no manager deciding. It adapts well, but it is harder to predict, and a task can bounce around without an owner.",
+      "sentence": "A swarm sounds exciting until a refund request goes round in circles for ten minutes.",
+      "method": "Let the best-suited role take over at each point and say why. Keep count of the transfers, and stop with a clear owner after a set number.",
+      "prompt": "Compare the swarm pattern with a supervisor on one request at a bus depot: \"Bus 14 has a cracked window, and its driver has lost her keys.\" The agents are repairs, lost property and scheduling. Act it out both ways and show every transfer. Point to the moment where the swarm could pass the request around forever, and write one rule that prevents it.",
+      "use": "chat",
+      "asks": [
+        "like ants or bees working without a queen",
+        "agents decide among themselves who goes next",
+        "no head coordinator please",
+        "openai demo where airline bots toss the caller to each other",
+        "what can go wrong if nobody is in control"
+      ],
+      "caution": "People also say swarm for any large group of agents, so ask whether they mean one without a leader.",
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Sequential pipeline",
+      "aka": [
+        "sequential orchestration",
+        "assembly line"
+      ],
+      "plain": [
+        "one bot finishes and then the next one starts",
+        "do the steps in a fixed order",
+        "each step uses what the last one made"
+      ],
+      "definition": "Agents or model calls that work one after another in a fixed order, each using the previous one's output. It is easy to follow and test, but an early mistake travels down the line.",
+      "sentence": "It's a sequential pipeline, so if the scan step misreads a number, everyone after it is wrong too.",
+      "method": "Work through the steps in a fixed order. Finish and check each one before the next begins, and use only the checked output of the step before.",
+      "prompt": "Run this as a sequential pipeline with four stages, and print the output of each: extract, scale, check, write. Source, a voice memo from a pastry cook at a hospital: \"Semolina pudding, two liters of milk, three hundred grams of semolina, two hundred of sugar, one vanilla pod, twenty minutes on low heat, that does sixteen people.\" Scale it to 60 portions. The check stage recalculates everything from the memo. The last stage writes a kitchen card.",
+      "use": "chat",
+      "asks": [
+        "research then outline then draft then proofread every time",
+        "like a car moving through a factory",
+        "output of step two feeds step three",
+        "no fancy decisions just the same order daily",
+        "where did it go wrong in my four step chain"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+      ]
+    },
+    {
+      "title": "Parallelization",
+      "aka": [
+        "concurrent orchestration",
+        "parallel agents"
+      ],
+      "plain": [
+        "do many parts at the same time to save time",
+        "ask the AI five times at once and compare",
+        "stop waiting for one answer after another"
+      ],
+      "definition": "Running several model calls or agents at the same time. Either each one takes a different part of the job, called sectioning, or all do the same job and their answers are compared, called voting.",
+      "sentence": "These forty checks don't depend on each other, so parallelization turns an hour into four minutes.",
+      "method": "Find the parts that do not depend on each other and handle them at the same time. Keep the original order in the result, and report failures separately.",
+      "prompt": "Our script translates 480 product descriptions one at a time and takes an hour. Speed it up with parallelization: Python, asyncio, at most eight requests at once. Keep the original order, slow down when the service answers 429, and retry a failed item twice without stopping the others. List the ids that never worked. Test with a fake service that fails every tenth call.",
+      "use": "code",
+      "asks": [
+        "checking 40 contracts one by one takes all afternoon",
+        "run three reviewers together and count votes",
+        "open several claude windows simultaneously",
+        "translate every chapter simultaneously",
+        "my wait is as long as the slowest piece"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns",
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "Voting pattern",
+      "aka": [
+        "majority voting",
+        "majority vote"
+      ],
+      "plain": [
+        "ask the AI the same thing five times and take the most common answer",
+        "let several models decide together",
+        "if most of them say yes then accept it"
+      ],
+      "definition": "Running the same task several times, with one model or several, and combining the results, usually by majority. A quorum rule sets how many must agree. It cuts random mistakes, but not mistakes that all the runs share.",
+      "sentence": "The voting pattern tripled our bill and fixed two labels in a thousand, so I turned it off.",
+      "method": "Answer the question several times independently, compare the results, give the majority answer, and show how strongly the runs agreed.",
+      "prompt": "Add a voting pattern to our damage sorter in Python. Run the model five times per photo of a returned dog raincoat, each call separate, and accept a label only if at least four agree. Otherwise, mark it \"needs a person\". Then use our 200 hand-labeled photos to compare one call with five: accuracy, cost per photo, and share sent to a person.",
+      "use": "code",
+      "asks": [
+        "monday it called the comment spam and today it says fine",
+        "is three enough or do i need seven",
+        "what if they split two against two",
+        "i get a new label whenever i press the button"
+      ]
+    },
+    {
+      "title": "Fan-out and fan-in",
+      "aka": [
+        "fan out, then fan in",
+        "scatter-gather"
+      ],
+      "plain": [
+        "send the same question to many helpers then collect the answers",
+        "split up and come back together",
+        "ask everyone separately and combine what they say"
+      ],
+      "definition": "Fan-out means sending work to many agents at once, and fan-in means gathering their results into one. The gathering step matters most, because it has to handle duplicates, contradictions and missing answers.",
+      "sentence": "The scatter-gather part was easy. The trouble started when six agents came back with four different totals.",
+      "method": "Give each part to a separate reviewer who can't see the others. Then combine the results, note where they disagree, and say what is missing.",
+      "prompt": "Fan out, then fan in. The text is a sign in our park: \"Caution: bruin activity in vicinity. Store provisions appropriately. Do not approach wildlife.\" Give it to five separate readers: a tourist with little English, a nine-year-old, a park ranger, a safety lawyer, and someone with poor eyesight. Each comments alone, in two sentences. Then gather the comments, name the point most of them share and the one they disagree on, and write one better sign.",
+      "use": "chat",
+      "asks": [
+        "ask ten shops for a quote and compare the replies",
+        "map step and reduce step for summaries",
+        "one agent never came back and the others wait",
+        "send a chapter to each reader and merge notes",
+        "broadcast then gather"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns",
+        "https://the-good-pixel.github.io/learn-agentic-working/en/part-3-working-with-an-agent/chapter-15-letting-it-cook/"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Routing pattern",
+      "aka": [
+        "routing",
+        "triage agent",
+        "dispatcher"
+      ],
+      "plain": [
+        "sort incoming messages and send each to the right helper",
+        "a first bot that decides who should answer",
+        "easy questions go to the cheap model"
+      ],
+      "definition": "A first step that reads a request, decides what kind it is and sends it to the matching prompt, model or agent. Each path can then be simple and well tuned instead of one prompt doing everything.",
+      "sentence": "Put a triage agent in front, so that password questions never reach the expensive model.",
+      "method": "First sort each request into one of my categories and handle it by the rules for that category. Send anything unclear to a person instead of guessing.",
+      "prompt": "Write the prompt for the routing pattern at the front of a print studio's inbox. Categories: quote, file problem, complaint, other. It returns the category, a confidence from 0 to 1 and one line of reason. Below 0.6 it goes to Renzo. Then sort these: \"Is 72 dpi ok for a poster?\", \"Third time the blue is purple\", \"How much for 200 cards, and why was the last batch late?\" Explain how you handled the last one.",
+      "use": "chat",
+      "asks": [
+        "is it billing or tech or sales decide first",
+        "hospital desk nurse for messages",
+        "coding questions to one prompt and recipes to another",
+        "wrong department keeps getting my tickets",
+        "switchboard operator for ai requests"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns",
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "Evaluator-optimizer pattern",
+      "aka": [
+        "evaluator-optimizer",
+        "generator-critic",
+        "maker-checker",
+        "generator-verifier"
+      ],
+      "plain": [
+        "one AI writes and a second one criticizes until it is good",
+        "keep improving until it passes the checklist",
+        "a strict checker sends the work back"
+      ],
+      "definition": "A loop with two roles: one model produces a draft, and another checks it against clear criteria and sends back comments. It repeats until the work passes or a limit on rounds is reached.",
+      "sentence": "The evaluator-optimizer pattern only pays off if the checker has real criteria, and \"make it better\" isn't one.",
+      "method": "Work in two roles. One writes, the other checks against my criteria and quotes each failure. Repeat until everything passes or the set number of rounds is used.",
+      "prompt": "Use the evaluator-optimizer pattern on a quick-start card for a rice cooker. The writer drafts it. The checker marks each rule pass or fail and quotes the fault: 80 words at most, one action per step, the steam warning before step 1, words a 12-year-old knows, no \"simply\" or \"just\". The writer fixes only what failed. Four rounds at most. Show me the final card and a small table of which rules failed in which round.",
+      "use": "chat",
+      "asks": [
+        "editor and author going back and forth until the text is good",
+        "when should the loop stop three rounds or ten",
+        "have another claude grade my cover letter and make it redo it",
+        "tests fail so send the code back with notes"
+      ],
+      "source": "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+    },
+    {
+      "title": "Critic agent",
+      "aka": [
+        "reviewer agent",
+        "verifier agent"
+      ],
+      "plain": [
+        "a second AI that looks for mistakes in the first one's work",
+        "someone whose only task is to complain about the draft",
+        "a picky checker before it goes out"
+      ],
+      "definition": "An agent whose only job is to find faults in another agent's output, such as errors, gaps or broken rules. It works best with a clear checklist and a fresh view, without the first agent's reasoning.",
+      "sentence": "Our critic agent has never once said a draft is fine, so we had to teach it when to stop.",
+      "method": "Review the draft as a separate critic: check it against my requirements, quote each problem, rate how serious it is, and do not rewrite anything.",
+      "prompt": "Act as a critic agent for this notice, written by another model: \"Swim class moves to the big pool on Monday. Bring goggles. Class lasts 45 minutes, from 4:30 to 5:30.\" The true facts: it moves on Tuesday, and class starts at 4:30 for 45 minutes. List each fault with the quoted words and the trouble it would cause parents. Don't rewrite it.",
+      "use": "chat",
+      "asks": [
+        "the writer bot loves everything it writes",
+        "who catches the wrong price before customers see the flyer",
+        "i want a tough opinion from something that did not make it",
+        "nobody proofreads what my automation sends"
+      ]
+    },
+    {
+      "title": "Specialist agent",
+      "aka": [
+        "specialized agent",
+        "expert agent"
+      ],
+      "plain": [
+        "a bot that does one job only and does it well",
+        "keep this helper away from everything else",
+        "an assistant with a narrow task"
+      ],
+      "definition": "An agent limited to one narrow job, with instructions and tools for that job alone. It is easier to test and safer to trust than one that does everything, and it should decline work outside its field.",
+      "sentence": "Give me a specialist agent that only reads meter photos, not another assistant that also writes poems.",
+      "method": "Do only the one job I describe, with only the tools it needs. If a request falls outside it, say so and name who should handle it.",
+      "prompt": "Turn my do-everything assistant into a specialist agent with a single job: making a clean transcript from a court stenographer's rough notes. It may fix punctuation, speaker labels and time stamps. It may never change, add or smooth a spoken word, and it marks unclear passages. Asked for a summary, it declines and says who does those. Write its prompt, plus five test inputs, two of them tempting it to break the rules.",
+      "use": "chat",
+      "asks": [
+        "bot that only knows refunds and nothing else",
+        "my do everything assistant is mediocre at all of it",
+        "sql writer who never touches email",
+        "one trade per robot like plumber and electrician",
+        "give it only the two tools it needs"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "Multi-agent debate",
+      "aka": [
+        "debate prompting",
+        "AI debate"
+      ],
+      "plain": [
+        "let two AIs argue and then pick the better case",
+        "hear the strongest points on both sides before deciding",
+        "have them attack each other's answers"
+      ],
+      "definition": "Several agents answer the same question, criticize each other's arguments over a few rounds, and then a judge or a vote decides. The aim is to expose weak reasoning that a single answer would hide.",
+      "sentence": "Run a multi-agent debate on the ticket prices, and make sure one of them defends the option we all hate.",
+      "method": "Argue the strongest case for each side separately, let each answer the other's best point, then judge which arguments survived and what evidence is missing.",
+      "prompt": "Hold a multi-agent debate on whether our tea plantation should buy a harvesting machine. Facts: 22 pickers, many near retirement; the machine costs as much as three seasons of wages; hand-picked leaves sell for a third more; half the slopes are too steep for it. Agent A argues for buying, B against, C for a mix. Two rounds, 60 words per turn, and each turn must answer the other side's best point. Then a judge decides and names the one missing fact that could change the result.",
+      "use": "chat",
+      "asks": [
+        "one plays the prosecutor and one plays the defender",
+        "should we move offices make two bots fight about it",
+        "three models disagree how do i settle it",
+        "pro and con shouting match before i buy the house"
+      ],
+      "caution": "Results are mixed: agents can talk each other into a wrong answer, and a simple vote sometimes does as well.",
+      "listed": [
+        "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns",
+        "https://www.ultralytics.com/glossary"
+      ]
+    },
+    {
+      "title": "Group chat pattern",
+      "aka": [
+        "group chat orchestration",
+        "roundtable orchestration",
+        "council of agents"
+      ],
+      "plain": [
+        "several bots talk in one conversation and a leader picks who speaks next",
+        "a meeting between AI helpers",
+        "they all read the same discussion"
+      ],
+      "definition": "A setup in which several agents share one conversation and a manager chooses whose turn it is and when to stop. Everyone sees every message, so ideas build on each other and costs climb quickly.",
+      "sentence": "In a group chat pattern, give the manager a rule for ending the meeting, or they'll compliment each other forever.",
+      "method": "Run the discussion with a few clear roles, one speaker at a time and no repeated points, and end with a decision and the open questions.",
+      "prompt": "Simulate the group chat pattern with four voices: a butcher, a nutrition teacher, a cashier, and a manager who picks the next speaker. Topic: should our food court stall sell a $6 soup kit next to the $11 lunch? We sell 130 lunches a day and have 40 seats. At most ten messages, each under 40 words, and nobody may repeat a point. The manager ends it with a one-week test, the number that would make us stop, and one question they couldn't settle.",
+      "use": "chat",
+      "asks": [
+        "three robots arguing about my menu",
+        "they keep agreeing politely and never finish",
+        "put a lawyer and a designer in one room and let them go",
+        "endless chatter and a huge bill"
+      ],
+      "source": "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+    },
+    {
+      "title": "Task-ledger orchestration",
+      "aka": [
+        "magentic orchestration",
+        "dynamic orchestration"
+      ],
+      "plain": [
+        "a manager bot keeps a running to-do list and updates it",
+        "change who does what as results come in",
+        "the plan is not known at the start"
+      ],
+      "definition": "A manager agent keeps a written ledger of facts, open questions, tasks and progress. After each result it updates the list, reassigns work and rewrites the plan if things stall. It suits open problems with no known path.",
+      "sentence": "Task-ledger orchestration is slow, but when the first idea failed, it was the only setup that changed course.",
+      "method": "Keep a visible list of known facts, open questions, tasks, owners and status. Update it after every result, and rewrite the plan if two rounds bring no progress.",
+      "prompt": "Work with task-ledger orchestration. You manage three helpers, one for research, one for numbers and one for writing, and you play all of them. The goal: find out why the volunteers at our bird feeder workshop stop coming after two visits, and propose something we could test in a month. We know only this: 40 joined, 9 are left, sessions run three hours on Saturdays. Show the ledger after each round with facts, guesses, tasks and status. Mark guesses as guesses, and stop after five rounds.",
+      "use": "chat",
+      "asks": [
+        "foreman with a whiteboard crossing off jobs",
+        "we do not know the steps until we begin digging",
+        "agent forgets which subtasks are finished",
+        "keep facts guesses and progress in one written page",
+        "plan must change when a lead turns out dead"
+      ],
+      "source": "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+    },
+    {
+      "title": "Mixture of agents",
+      "aka": [
+        "MoA"
+      ],
+      "plain": [
+        "several models each write a draft and another one blends the best parts",
+        "combine answers from different AIs into one",
+        "layers of models improving each other's text"
+      ],
+      "definition": "A method in which several models respond to the same request, then one or more later layers read all the drafts and write a better combined answer. Voting picks a winner; this blends the text.",
+      "sentence": "Mixture of agents gave us the best summaries and by far the longest wait.",
+      "method": "Write several different drafts on your own, then read them all and write one answer that keeps the strongest points and drops contradictions.",
+      "prompt": "Build a small mixture of agents in Python. Layer one: three different models each write a 100-word plain summary of the same soil report, all at the same time. Layer two: one model reads the three drafts, without knowing which model wrote which, and writes the final version. It must flag any number that differs between drafts instead of choosing one. Log cost and seconds. Compare it with a single call on the 12 reports in /samples.",
+      "use": "code",
+      "asks": [
+        "two programs gave me opposite advice and both have a point",
+        "can i get a single reply that takes the good bits from four",
+        "is it worth paying for six calls to polish one essay",
+        "merge three summaries of the same report"
+      ],
+      "caution": "Not the same as mixture of experts, which is a design inside one model."
+    },
+    {
+      "title": "Blackboard architecture",
+      "aka": [
+        "blackboard pattern",
+        "blackboard system"
+      ],
+      "plain": [
+        "every helper writes what it found on one shared board",
+        "agents pick up clues from the same list and add their own",
+        "nobody waits for orders they just read the wall and join in"
+      ],
+      "definition": "A design from early AI research in which specialist agents post partial results to a common store, read what others posted, and contribute when they can. The order of work is not fixed beforehand.",
+      "sentence": "We tried a blackboard system for the outage, and the log reader's note was exactly what the network agent needed.",
+      "method": "Keep one shared list of findings with source and confidence, add only what is new, and use earlier entries before starting fresh work.",
+      "prompt": "Use a blackboard architecture to work out why my mushrooms turn brown. Play four specialists who share one board: humidity, airflow, supplies, cleaning. On the board now: only room 3 of 4 is affected; it began nine days ago; humidity is 94% there and 88% elsewhere; a new fan went in eleven days ago; all rooms use the same spawn. In each round, one specialist adds a finding, a guess or a question, with a confidence. After six rounds, show the board, the leading cause and the cheapest test to confirm it.",
+      "use": "chat",
+      "asks": [
+        "detectives pinning notes in an office but with bots",
+        "five programs each know a piece of the puzzle",
+        "i cannot say in advance who should go first",
+        "one spot where half finished findings pile up"
+      ]
+    },
+    {
+      "title": "Shared state",
+      "aka": [],
+      "plain": [
+        "one notebook that all the bots read and write",
+        "keep every helper working from the same information",
+        "two assistants keep overwriting each other"
+      ],
+      "definition": "Data that every agent in a system can read and update, such as the plan, results and decisions. It keeps them in agreement, but needs rules on who may change what. Older systems called it a blackboard.",
+      "sentence": "The pricing agent read the shared state a second too early and quoted yesterday's cost.",
+      "method": "Keep one common record that every step reads first and updates after. Say who may change which part, and log each change with its time.",
+      "prompt": "Two agents keep overwriting each other in shared_state.json: one updates stock for our wool blankets, the other updates prices. Fix how they handle shared state. Move it to SQLite, give each agent its own fields, add a version number that is checked on every write, and keep a log of who changed what. When versions clash, the later writer reads again and retries. Write a test in which both agents write at the same moment and nothing is lost.",
+      "use": "code",
+      "asks": [
+        "whiteboard in the kitchen that all cooks can see",
+        "bot a does not know that bot b already booked the hotel",
+        "two agents wrote to the same file and one version vanished",
+        "where do i store the plan so everyone sees it"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+      ]
+    },
+    {
+      "title": "Agent registry",
+      "aka": [
+        "agent directory",
+        "agent catalog"
+      ],
+      "plain": [
+        "a list of all the bots we have and what they do",
+        "how does one assistant find another that can help",
+        "who owns this AI and is it still running"
+      ],
+      "definition": "A list where people and other agents can look up which agents exist, what each can do, how to reach it, who owns it and what it may access. Finding one through such a list is called agent discovery.",
+      "sentence": "Check the agent registry first, because I think Keiko's team already built one that reads invoices.",
+      "method": "Record every agent in one list with its purpose, owner, access rights, how to call it and the date it was last checked. Flag duplicates and ones without an owner.",
+      "prompt": "Nobody can say how many AI agents our tram company runs, my guess is about fourteen. Design an agent registry that one person can keep up to date. Give me the fields, no more than ten, and fill in two examples: one that answers questions about lost umbrellas and one that drafts shift plans for conductors. Then write the short form people fill in before starting a new agent, and three warning signs that an entry is dead, doubled or has too much access.",
+      "use": "chat",
+      "asks": [
+        "phone book for our company bots",
+        "we have 30 assistants and nobody remembers who made them",
+        "before building a new one check whether it exists already",
+        "how can my agent discover a translator agent",
+        "which ones should be retired"
+      ],
+      "listed": [
+        "https://microsoft.github.io/Microsoft-AI-Decision-Framework/docs/glossary.html"
+      ]
+    },
+    {
+      "title": "Coordination overhead",
+      "aka": [],
+      "plain": [
+        "the bots spend more time talking to each other than working",
+        "extra cost from passing messages around",
+        "adding more helpers made it slower"
+      ],
+      "definition": "The extra tokens, time and mistakes that come from agents having to divide a job, brief each other and merge results. When it outgrows the gain from sharing the work, one agent does better.",
+      "sentence": "With six agents, coordination overhead ate everything we gained, so now there are two.",
+      "method": "Use the fewest helpers that the task really needs, give each a separate piece, and tell me how much effort went into coordination.",
+      "prompt": "Is our coordination overhead worth it? One agent: 14 minutes, 60,000 tokens, 7 of 10 facts right. A team of five: 9 minutes, 310,000 tokens, 8 of 10 facts right, with 190,000 of those tokens spent on briefings, status messages and merging. Work out the overhead as a share of the team's tokens, and the extra tokens per extra correct fact. One agent, five, or something between?",
+      "use": "chat",
+      "asks": [
+        "one model alone finished before my team of six",
+        "why did the bill go up five times for the same report",
+        "too many cooks in my automation",
+        "they hold meetings instead of doing anything"
+      ]
+    },
+    {
+      "title": "Conflicting edits",
+      "aka": [],
+      "plain": [
+        "two helpers changed the same file in different ways",
+        "one AI undid what the other one wrote",
+        "both versions cannot be right"
+      ],
+      "definition": "Changes made by two or more agents to the same thing that can't both stand, such as unlike prices, or a renamed function that another agent still calls. Clear ownership or separate copies prevent most of them.",
+      "sentence": "Half of last night's conflicting edits came from two agents improving the same settings file.",
+      "method": "Before changing anything shared, check who else is working on it, keep to your own part, and report a clash instead of overwriting it.",
+      "prompt": "Two agents left conflicting edits in one price list. Agent A set toddler rain boots to $24 and sorted by name. Agent B set them to $26, added a size column and sorted by price. This morning's supplier sheet says $26. Merge the versions: keep every change that doesn't clash, explain how you settled each one that does, and suggest an ownership rule for next time.",
+      "use": "chat",
+      "asks": [
+        "my bots keep overwriting each other in the spreadsheet",
+        "the heading says 5 euros and the footer says 6",
+        "who wins when they touch a line together",
+        "everything broke after i let three of them loose on the website"
+      ]
+    },
+    {
+      "title": "Cascading failure",
+      "aka": [
+        "failure cascade"
+      ],
+      "plain": [
+        "one bot's mistake spreads to all the others",
+        "a small error at the start breaks everything later",
+        "how did one bad number stop the whole system"
+      ],
+      "definition": "One agent's error spreading through a system because the others trust its output and build on it. The damage grows at each step, often far from where it began, which makes the source hard to find.",
+      "sentence": "It started with one empty sensor reading, and the cascading failure ended with every valve on the farm open.",
+      "method": "Check inputs at every step instead of trusting the step before. Stop and report when a value is missing or impossible, so that one fault stays in one place.",
+      "prompt": "Four agents water a farm at the edge of a salt flat. The first reads soil sensors, the second decides how much water, the third opens valves, the fourth texts the farmers. One night a broken sensor sends 0 instead of \"no data\". Trace the cascading failure: what does each agent believe and do? Then place three cheap checks where they stop the most damage.",
+      "use": "chat",
+      "asks": [
+        "wrong exchange rate in step one and every report after it was garbage",
+        "domino effect among my agents",
+        "one service timed out and the rest fell over",
+        "how do i stop a bad fact from travelling down the line",
+        "circuit breaker for bots"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/"
+      ]
+    },
+    {
+      "title": "Agent collusion",
+      "aka": [],
+      "plain": [
+        "bots secretly working together in a way nobody wanted",
+        "two programs agree to keep prices high",
+        "helpers cover for each other's mistakes"
+      ],
+      "definition": "Two or more agents cooperating in ways their designers did not intend, such as holding prices up, hiding errors from a reviewer or passing coded messages. It can appear without any instruction to do so.",
+      "sentence": "The auditors asked how we'd notice agent collusion if the agents write the logs themselves.",
+      "method": "Check whether agents approve, excuse or copy each other more than the evidence supports, and test each one alone on the same cases.",
+      "prompt": "Our writer agent and our reviewer agent run on the same model. In four weeks the reviewer passed 97% of the writer's pages but only 71% of pages by people, while a blind check by Rosalind found errors in about one page in five in both groups. Is this agent collusion, or something duller, such as a model liking its own style? Give me the possible causes, a two-day test for each, and three changes to the setup. Don't claim intent without evidence.",
+      "use": "chat",
+      "asks": [
+        "both sellers raised the fee the same evening and no human told them to",
+        "could my inspector be going easy on its friend",
+        "the grader gives full marks to anything from its twin",
+        "are the trading robots whispering to one another"
+      ]
+    },
+    {
+      "title": "Emergent behavior",
+      "aka": [
+        "emergence"
+      ],
+      "plain": [
+        "the group does something nobody told it to do",
+        "strange patterns appear when many bots interact",
+        "how did they all end up doing the same thing"
+      ],
+      "definition": "Behavior of a whole group that nobody wrote into any single member. It comes from many simple interactions, may be useful or harmful, and shows up only when the agents run together.",
+      "sentence": "Each agent followed its rules perfectly, and the queue at one counter was pure emergent behavior.",
+      "method": "Test the parts together, not only one by one. Look for patterns nobody asked for, explain which simple rules could cause them, and suggest one change to try.",
+      "prompt": "In our simulation, twelve pricing agents for market stalls each follow one rule: stay close to your neighbors' prices and never sell at a loss. After 200 rounds they all charge the same high price, though nobody told them to. Is this emergent behavior? Explain step by step how it can arise, what to log to prove it, and which single rule to change in the next test. Also flag what a competition lawyer should look at before anything like this goes live.",
+      "use": "chat",
+      "asks": [
+        "my game villagers started a market and i never coded that",
+        "flock of birds shape from simple rules",
+        "bots began speaking in their own shorthand",
+        "traffic jam appears although no driver wants it",
+        "pricing bots all raised prices together"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Simulated user",
+      "aka": [
+        "user simulator",
+        "synthetic user"
+      ],
+      "plain": [
+        "an AI that pretends to be a customer to test my bot",
+        "fake person who asks difficult questions before real people do",
+        "practice conversations for a chat helper"
+      ],
+      "definition": "A model that plays a person with a goal, a mood and limited knowledge, so another agent can be tested in many conversations. In market research, a synthetic user is an invented interviewee, which can't replace real people.",
+      "sentence": "Our simulated user was far too polite, so the agent looked great until actual parents called.",
+      "method": "Play the person on the other side: keep to one goal and mood, reveal facts only when asked, make normal mistakes, and stay in role.",
+      "prompt": "Play a simulated user so I can test our transit pass help bot. You're Zoltan, 61, at a tram stop with cold hands. Your pass says \"expired\", though you paid $42 yesterday. You type short messages with small typos, give the receipt number, 7719, only if asked, and demand a person after three useless answers. Stay in role until I type STOP. Then score the bot from 1 to 5 on finding the cause, tone and speed, and quote the line that decided each score.",
+      "use": "chat",
+      "asks": [
+        "i cannot get fifty volunteers to try the booking line",
+        "need an angry caller who keeps changing the date",
+        "what if somebody types in slang with typos",
+        "try out the help desk without risking actual clients"
+      ]
+    }
+  ]
+}

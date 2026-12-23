@@ -1,0 +1,969 @@
+{
+  "topic": "HTML, DOM and the browser",
+  "art": "browser",
+  "entries": [
+    {
+      "title": "HTML",
+      "aka": [
+        "HyperText Markup Language",
+        "HTML markup"
+      ],
+      "plain": [
+        "the code a web page is made of",
+        "angle bracket words around the text of a website",
+        "write my page so a browser can open it"
+      ],
+      "definition": "The language that gives a web page its content and structure. Pieces called elements, written with tags such as h1 or img, mark headings, links, images and forms. CSS sets the look, and JavaScript adds behavior.",
+      "sentence": "Just send me the HTML and I'll drop it into the newsletter template.",
+      "method": "Give me one complete, valid HTML file I can save and open in a browser, with comments marking the parts I may change.",
+      "prompt": "I've never made a web page. Write one HTML file for Mateo, a chimney sweep: business name, three services with prices (sweep 90 dollars, inspection 60, bird guard 120), opening hours, and a phone number people can tap to call. Put simple CSS inside the same file, with comments that show me which lines to edit. Then tell me how to open it on my laptop and what each tag you used means.",
+      "use": "code",
+      "asks": [
+        "how do i make my first homepage in notepad",
+        "what does h1 and p mean",
+        "my friend saved a site and the file is full of tags",
+        "email newsletter looks broken in outlook code",
+        "do i need this before learning css"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Data attribute",
+      "aka": [
+        "data-* attribute",
+        "dataset"
+      ],
+      "plain": [
+        "hide a little information on a button for the script",
+        "store the item number inside the tag",
+        "attach my own note to a page element"
+      ],
+      "definition": "A custom HTML attribute that starts with data-, such as data-lot=\"42\", and holds extra information for scripts or styles. Visitors do not see it on the page, but anyone can find it in the source.",
+      "sentence": "Put the lot number in a data attribute on the row, so the script doesn't have to read it from the text.",
+      "method": "Store the extra facts a script needs, such as an ID or state, in attributes starting with data-, and never put secrets there.",
+      "prompt": "Our auction page finds a lot's number by splitting the text \"Lot 42: oak dresser\", and it broke when we translated the page. In lots.html and bid.js, put the number and the current bid into data attributes on each row, and read them through dataset. Convert the values, because they always arrive as text. Change nothing people can see.",
+      "use": "code",
+      "asks": [
+        "how does my js know which product was clicked",
+        "my script reads undefined from the clicked thumbnail",
+        "store the price on a list row for later",
+        "mark elements for tests without using class",
+        "pass a value from the server page to my script"
+      ],
+      "caution": "Anyone can edit these values in their own browser, so check prices and permissions on the server.",
+      "listed": [
+        "https://docs.databricks.com/aws/en/resources/glossary.md"
+      ]
+    },
+    {
+      "title": "DOM",
+      "aka": [
+        "Document Object Model",
+        "DOM tree"
+      ],
+      "plain": [
+        "the live page inside the browser that scripts can change",
+        "how code finds and changes a button on the page",
+        "the family tree of everything on a web page"
+      ],
+      "definition": "The browser's live model of a page: a tree of objects, one for each element and piece of text. Scripts read and change it, and the screen follows. It can differ from the HTML file that was sent.",
+      "sentence": "The price is right in the HTML, but a script changes it in the DOM half a second later.",
+      "method": "Change the page by updating only the elements that need it, find them with clear selectors, and avoid rebuilding whole sections.",
+      "prompt": "Half my coding class is behind, so explain the DOM with one small example: a fish market list with three fish and their prices. Show the HTML, then the tree it turns into as indented text. Next, give three short JavaScript snippets: change one price, add a fish, remove one that sold out. After each, show how the tree looks now. Use textContent instead of innerHTML, and say in one sentence why that is safer.",
+      "use": "chat",
+      "asks": [
+        "my js cannot find the headline although i see it on screen",
+        "what does document dot queryselector do",
+        "view source shows something else than inspect",
+        "add a list item with javascript",
+        "why is touching the page a thousand times slow"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Event bubbling",
+      "aka": [
+        "Bubbling phase"
+      ],
+      "plain": [
+        "clicking the small button also sets off the big box around it",
+        "a click travels up to everything that contains it",
+        "two actions happen when I press once"
+      ],
+      "definition": "The way a browser passes an event, such as a click, from the element where it happened up through each of its parents. An earlier capture phase runs in the opposite direction, from the top down.",
+      "sentence": "That's event bubbling: the menu closes because the page behind it hears your click too.",
+      "method": "Check which element an event really started on before reacting, and stop it from traveling further only when nothing else needs it.",
+      "prompt": "Pressing Delete on a card also opens the card. The markup is <div class=\"card\"><h3>Garden shears</h3><button class=\"delete\">Delete</button></div>, with a click listener on both the div and the button. Explain step by step how event bubbling causes this. Fix it without stopPropagation, because our analytics listens on document and would miss the click.",
+      "use": "code",
+      "asks": [
+        "delete opens the card as well and it drives me mad",
+        "popup shuts when i touch something in it",
+        "listener on the table fires for every single cell",
+        "why did my analytics count this twice"
+      ],
+      "caution": "Not every event does this: focus and mouseenter don't, so listen for focusin and mouseover instead."
+    },
+    {
+      "title": "Event delegation",
+      "aka": [],
+      "plain": [
+        "one click listener for the whole list instead of one for each row",
+        "buttons added later don't react to clicks",
+        "catch clicks from everything inside the box"
+      ],
+      "definition": "Putting one event listener on a parent element to handle events from everything inside it, because most events travel up the tree. It works for items added later and saves attaching hundreds of listeners.",
+      "sentence": "New rows don't respond because the listeners were attached before they existed; use event delegation on the table.",
+      "method": "Listen once on the container, work out which item inside it was used, and make it work for items added later.",
+      "prompt": "In crates.js we loop over 600 storage crates and attach a click listener to each \"Reserve\" button. Crates loaded later don't respond at all. Rewrite it with event delegation: one listener on #crate-list that finds the button with closest(\"[data-reserve]\"). Clicking the icon inside the button must work too. Vanilla JavaScript, with a test for a row added after page load.",
+      "use": "code",
+      "asks": [
+        "delete icon works on old todos but not new ones",
+        "two hundred onclick handlers in my table",
+        "event target and closest in javascript",
+        "rows loaded by ajax ignore my click code",
+        "menu with many entries needs only one handler"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Intersection observer",
+      "aka": [
+        "IntersectionObserver"
+      ],
+      "plain": [
+        "run code when something scrolls into sight",
+        "know when a person really sees a part of the page",
+        "load more items near the bottom of a list"
+      ],
+      "definition": "A browser feature that tells your code when an element enters or leaves the visible area, or crosses a set share of it, without checking on every scroll.",
+      "sentence": "One intersection observer replaced a scroll listener that was running two hundred times a second.",
+      "method": "React to elements entering or leaving view through the browser's own observer, and stop watching each one when the job is done.",
+      "prompt": "Count a product card as seen only when at least half of it has been visible for one full second. Use a single intersection observer for all 300 cards on our wall paint page, with threshold 0.5. Clear the timer if the card leaves early, and count each card once per visit. Send the results in one batch when the page is hidden. TypeScript.",
+      "use": "code",
+      "asks": [
+        "start the clip once it appears and pause it afterward",
+        "did anyone actually look at the third banner",
+        "my site stutters from measuring the position all the time",
+        "fade paragraphs in as the reader gets to them"
+      ]
+    },
+    {
+      "title": "Web component",
+      "aka": [
+        "Custom element"
+      ],
+      "plain": [
+        "make my own html tag that works on any site",
+        "a widget I can drop into different websites",
+        "keep the widget's styles from clashing with the page"
+      ],
+      "definition": "A custom HTML element you define yourself, such as event-countdown, that works in any framework or plain page. It can keep its insides and styles in a shadow DOM, so the page's CSS does not break them.",
+      "sentence": "Ship the rental form as a web component, so partners can drop it into whatever site they already have.",
+      "method": "Package this as a custom element with its own styles kept inside, options set through attributes, and events the page can listen to.",
+      "prompt": "A village hall, a summer camp and a theater all want our volunteer sign-up box, and each runs a different website. Build it as a web component called volunteer-signup: plain JavaScript, no build step, styles inside a shadow root. It takes two attributes, event-id and accent-color, and fires a \"signed-up\" event with the chosen shift. Show how to use it in a plain page and in React, and explain which parts the host site can restyle.",
+      "use": "code",
+      "asks": [
+        "i want a tag like my own countdown in plain js",
+        "shadow root what is it for",
+        "share one datepicker between react and vue teams",
+        "customers paste our widget and their css ruins it",
+        "custom button that works in wordpress and shopify"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Iframe",
+      "aka": [
+        "inline frame",
+        "embedded page"
+      ],
+      "plain": [
+        "show another website inside a box on my page",
+        "put the booking tool from the other company in my site",
+        "a window in my page with someone else's content"
+      ],
+      "definition": "An HTML element that shows another web page inside a box on the current one, such as a map, video or payment form. The two pages stay mostly separate, which protects both.",
+      "sentence": "The booking calendar is an iframe from another company, so our CSS can't touch it.",
+      "method": "Embed the outside page in a box with a title, a set shape so nothing jumps, lazy loading, and only the permissions it needs.",
+      "prompt": "Embed our van rental partner's calendar in rent.html with an iframe. The address is https://calendar.example/vans/7. Give it a title for screen readers and set the sandbox attribute to the least it needs: start with scripts and forms, then tell me what each extra permission would allow. The partner sends its height with postMessage, so resize the box to fit, but check the sender's origin before trusting the number. Offer a plain link below in case it doesn't load.",
+      "use": "code",
+      "asks": [
+        "how do i show a google map on my contact page",
+        "youtube video code to paste in my site",
+        "refused to connect inside the frame",
+        "the calendar from calendly gets cut off at the bottom",
+        "can another site show my page inside theirs"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md"
+      ]
+    },
+    {
+      "title": "Canvas element",
+      "aka": [
+        "HTML canvas"
+      ],
+      "plain": [
+        "a blank area on a web page to draw on with code",
+        "make moving bars or a game in the browser",
+        "paint dots and shapes with JavaScript"
+      ],
+      "definition": "An HTML element that gives scripts a blank rectangle of pixels to draw on. The browser remembers only the picture, not the shapes, so your code must redraw it to change anything.",
+      "sentence": "You can't tab to a single bar in that chart; the whole thing is one canvas element.",
+      "method": "Draw on a scriptable bitmap area that stays sharp on dense screens, redraw only when something changes, and provide the same information as text.",
+      "prompt": "Draw a live sound meter on a canvas element for a radio station booth: 32 vertical bars with values from 0 to 100, updated 60 times a second. Green up to 70, amber up to 90, red above. It's 640 by 160 on the page and sharp on dense screens. Stop drawing while the tab is hidden. Show the current peak as text beside it. Plain JavaScript, fake input for now.",
+      "use": "code",
+      "asks": [
+        "signature field on a delivery form",
+        "10000 points and my svg chart crawls",
+        "tiny arcade thing without unity",
+        "let kids color a cat with their finger",
+        "save the doodle as a png"
+      ]
+    },
+    {
+      "title": "SVG",
+      "aka": [
+        "Scalable Vector Graphics"
+      ],
+      "plain": [
+        "logo that stays sharp at any size",
+        "picture made of shapes instead of dots",
+        "drawing I can recolor with code"
+      ],
+      "definition": "An image format that stores shapes and lines as text instead of pixels, so it stays sharp at any size. Placed directly in a page, its parts can be colored and animated with CSS. It suits logos, icons and charts, not photos.",
+      "sentence": "Send the logo as an SVG, because the PNG goes blurry on the big screen.",
+      "method": "Draw it as clean vector shapes with a viewBox, few points, no embedded images, and colors I can change in one place.",
+      "prompt": "Draw four SVG icons for a meal planning app for shift workers: early shift (sun on the horizon), late shift (half moon), night shift (moon and two stars), day off (hammock). Use a 24 by 24 viewBox, lines 2 wide with round ends, no fills, and stroke=\"currentColor\" so CSS sets the color. They must look like one family. Put them in one HTML page that shows each at 16, 24 and 96 pixels.",
+      "use": "code",
+      "asks": [
+        "my icon is blurry on retina screens",
+        "export from illustrator for the web",
+        "change the color of an icon when hovering",
+        "png or something better for my logo",
+        "animate a line that draws itself"
+      ],
+      "listed": [
+        "https://magichour.ai/glossary",
+        "https://developer.mozilla.org/docs/Glossary"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Digital files and vector tools"
+        },
+        {
+          "field": "image",
+          "topic": "File formats and color management"
+        },
+        {
+          "field": "tech",
+          "topic": "Files and formats"
+        }
+      ]
+    },
+    {
+      "title": "WebGL",
+      "aka": [],
+      "plain": [
+        "3d graphics that run inside the browser",
+        "spin a product around on a web page",
+        "use the graphics card from a website"
+      ],
+      "definition": "A browser technology that lets JavaScript draw fast 2D and 3D graphics on the graphics chip, with no plugin. Most people use it through a library such as Three.js. WebGPU is its newer, more powerful successor.",
+      "sentence": "The helmet viewer needs WebGL, so show a photo on devices where it isn't available.",
+      "method": "Draw the scene with the graphics chip, keep it smooth on an ordinary phone, pause it when off screen, and show a still image if unsupported.",
+      "prompt": "Build a WebGL viewer for a bicycle helmet with Three.js and Vite. Load helmet.glb, turn it by dragging, zoom by pinching, and switch between four shell colors with buttons. To spare phone batteries, draw a new frame only when something changes. If WebGL is missing or the model fails to load, show helmet.jpg instead.",
+      "use": "code",
+      "asks": [
+        "three js scene shows black",
+        "rotate my sneaker model online",
+        "map with buildings that tilt in chrome",
+        "error about graphics context lost",
+        "run a unity game on my homepage"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Async and defer",
+      "aka": [
+        "async",
+        "defer"
+      ],
+      "plain": [
+        "load scripts without holding up the page",
+        "choose which script runs first",
+        "the extra word inside the script tag"
+      ],
+      "definition": "Two attributes of the script tag that let the page keep loading while a file downloads. An async script runs as soon as it arrives, in any order; a defer script waits for the HTML and keeps its order.",
+      "sentence": "Mixing up async and defer is why the menu works on refresh and not on the first visit.",
+      "method": "Load scripts without blocking the page: keep the order for those that depend on each other, and let independent ones run whenever they arrive.",
+      "prompt": "Our page head loads five scripts in this order: jquery.min.js, slider.js (needs jQuery), analytics.js, chat.js and app.js (needs the finished page). Give each one async, defer or neither, and write the new tags. What exactly could go wrong if somebody put async on jQuery? Would type=\"module\" change your answer?",
+      "use": "code",
+      "asks": [
+        "blank white screen because tracking code is slow",
+        "jquery is not defined, but only sometimes",
+        "do i put javascript in the head or at the end of the body",
+        "slider breaks after a speed plugin changed something"
+      ]
+    },
+    {
+      "title": "Meta tag",
+      "aka": [
+        "Meta element"
+      ],
+      "plain": [
+        "hidden information at the top of a web page",
+        "the short text that search engines may show",
+        "tell phones how wide to draw my site"
+      ],
+      "definition": "An HTML element in the page's head that carries information about the page instead of visible content, such as its character set, description, mobile width or instructions for search engines.",
+      "sentence": "Someone left the noindex meta tag on the live site, so we've been invisible for three weeks.",
+      "method": "Give each page its own short, accurate description, correct mobile and character settings, and preview data for sharing, and leave out tags that nothing reads.",
+      "prompt": "Write the head of a page for a Spanish course for school nurses: 12 lessons, $90, starts any time, address https://example.com/spanish-for-nurses. Include the title and every meta tag that still does something: charset, viewport, a description under 155 characters, and Open Graph title, text and 1200 by 630 image. Add a comment to each saying who reads it. Nothing may stop people from zooming.",
+      "use": "code",
+      "asks": [
+        "link preview in whatsapp has no picture",
+        "everything looks zoomed out and tiny on my phone",
+        "google prints an odd sentence under my name",
+        "strange letters where accents should be",
+        "keep the draft away from google"
+      ]
+    },
+    {
+      "title": "Developer tools",
+      "aka": [
+        "DevTools",
+        "Browser developer tools"
+      ],
+      "plain": [
+        "press F12 to look inside a web page",
+        "see the error messages hidden in my browser",
+        "check why the page looks broken or loads slowly"
+      ],
+      "definition": "Panels built into desktop browsers for looking inside a page. You can inspect elements and styles, read errors and run code in the console, watch network requests, and try out phone screen sizes.",
+      "sentence": "Open DevTools, reload with the Network tab showing, and send me the request that turns red.",
+      "method": "Tell me step by step which browser panel to open, what to click, and which message or number to copy back to you.",
+      "prompt": "The \"Place bid\" button on our cattle auction site does nothing on my laptop, and I've never used developer tools. Help me find out why. Go one step at a time: say exactly what to press and what I should see, then wait for my answer. Start with the Console, then the Network tab. When we have the cause, write a short bug report for the developer with the steps, my browser version, the error text and the failed request.",
+      "use": "chat",
+      "asks": [
+        "where do i see why my button does nothing",
+        "try out another color on the live site",
+        "what is the network tab",
+        "red messages in the console",
+        "how does the site look on a phone without a phone"
+      ],
+      "caution": "Never paste code into the console because a stranger told you to; it can take over your account.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Email, browsers and cloud"
+        }
+      ]
+    },
+    {
+      "title": "User agent",
+      "aka": [
+        "User-agent string"
+      ],
+      "plain": [
+        "the text that tells a website which browser I have",
+        "how a site knows it's a phone or a robot",
+        "name tag that a program sends with each request"
+      ],
+      "definition": "Software that requests web pages, such as a browser or a bot. In daily speech it means the short text that software sends to identify itself. Anyone can fake that text, so it proves nothing.",
+      "sentence": "Most of last night's traffic has the same user agent, so it's one crawler and not a rush of customers.",
+      "method": "Identify which browsers, devices and bots are in this data from what they call themselves, and mark which claims could be faked.",
+      "prompt": "Write a Python script that reads access.log (nginx combined format) from our fishmonger's website and groups requests by user agent: phones, computers, search engine crawlers, AI crawlers, unknown. Print the number and share of requests per group for each day. For anything that says it is a search engine crawler, verify it with a reverse and forward DNS lookup, since the text can be faked. Standard library only, plus pytest tests with ten sample log lines.",
+      "use": "code",
+      "asks": [
+        "my log is full of googlebot and curl",
+        "site shows me the mobile page on my laptop",
+        "pretend to be an iphone in chrome",
+        "mozilla 5.0 in every line of my access log",
+        "block a scraper by how it introduces itself"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Feature detection",
+      "aka": [],
+      "plain": [
+        "check if the browser can do it before using it",
+        "don't guess by browser name",
+        "use the new thing only where it works"
+      ],
+      "definition": "Testing whether the browser supports something before using it, in JavaScript or with CSS @supports, and offering a simpler path if not. It is safer than browser sniffing, which guesses from the user agent text.",
+      "sentence": "Use feature detection for the share button; asking \"is this a phone?\" will be wrong half the time.",
+      "method": "Check whether each newer browser feature exists before using it, and provide a simpler version that still works when it does not.",
+      "prompt": "share.js reads navigator.userAgent and shows the share button only on phones, so tablets and laptops miss out. Replace that with feature detection. If navigator.share exists, use it. If not, copy the link with the Clipboard API. If that is missing too, show the link in a text box people can select. Write one test for each of the three paths.",
+      "use": "code",
+      "asks": [
+        "does safari support this css",
+        "my script dies in old firefox because the function is missing",
+        "if not in navigator then show the simple upload",
+        "caniuse says 91 percent what about the rest",
+        "page should still work without the fancy effect"
+      ],
+      "listed": [
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Browser fingerprinting",
+      "aka": [
+        "Device fingerprinting"
+      ],
+      "plain": [
+        "websites recognize me even after I delete my cookies",
+        "being tracked by my fonts and screen size",
+        "how a page can tell two visitors apart without a login"
+      ],
+      "definition": "Recognizing a visitor by combining small details that the browser reveals, such as fonts, screen, time zone and graphics behavior. Security teams use it against fraud, and advertisers use it for tracking.",
+      "sentence": "We dropped the cookie, but the ad script still does browser fingerprinting, so not much has changed for visitors.",
+      "method": "Look for code that collects many small device details, say what each one reveals, and suggest how to remove it or collect less.",
+      "prompt": "Audit three outside scripts in our /vendor folder for browser fingerprinting before the parents' portal of our school goes live. Look for canvas toDataURL calls, WebGL renderer names, AudioContext tricks, font measuring, and reads of hardwareConcurrency or deviceMemory. Report the file, the line, what is collected, whether it leaves the page and the likely purpose. Write \"unknown\" instead of guessing. Finish with ways to block or limit each one, such as Content Security Policy rules.",
+      "use": "code",
+      "asks": [
+        "private window and the ads still follow me",
+        "does this vendor script spy on our users",
+        "bank knew it was a new laptop",
+        "is a consent banner enough if we check the video card"
+      ],
+      "caution": "In the EU this usually needs consent, just as tracking cookies do. Ask a privacy lawyer before using it.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Privacy settings"
+        }
+      ]
+    },
+    {
+      "title": "Browser automation",
+      "aka": [
+        "Web automation"
+      ],
+      "plain": [
+        "let a script click and type on websites for me",
+        "a robot that fills in the same form every morning",
+        "have the computer use web pages like a person"
+      ],
+      "definition": "Software that operates a browser the way a person would: opening pages, clicking, typing and reading results. Tests and routine jobs use written scripts, while AI agents can work from plain instructions.",
+      "sentence": "Browser automation got us through the audit, but it breaks whenever they rename a button.",
+      "method": "Operate the page through its visible labels, wait for things to appear instead of fixed pauses, and stop with a screenshot when something looks wrong.",
+      "prompt": "Write a browser automation script in Python with Playwright for our own stock portal. Sign in with a username and password from environment variables, open Orders, filter the last seven days, download the CSV and save it with today's date in the name. Find elements by role and label. Fail loudly, with a screenshot and a non-zero exit code, if the file is empty. It must never press anything that changes an order. First, though: would an export API make this script unnecessary, and what should I ask the vendor?",
+      "use": "code",
+      "asks": [
+        "i download that report every monday by hand",
+        "check that the signup is fine after each release",
+        "copy 300 addresses into an old portal",
+        "can claude order supplies in a shop on its own",
+        "save a screenshot of ten sites every night"
+      ],
+      "caution": "Check the site's terms first. Many forbid bots, and an official API is steadier when there is one.",
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Computer and browser use"
+        },
+        {
+          "field": "productivity",
+          "topic": "Assistants and automation"
+        }
+      ]
+    },
+    {
+      "title": "Browser extension",
+      "aka": [
+        "Add-on"
+      ],
+      "plain": [
+        "small program I install in my browser",
+        "change how a website looks only for me",
+        "a button beside the address bar that does something on any page"
+      ],
+      "definition": "A small program people install in their browser to add a feature or change the pages they visit, such as blocking ads or saving recipes. Its content script is the part that runs inside web pages.",
+      "sentence": "Don't wait for the vendor to add an export button; a small browser extension can do it on our side.",
+      "method": "Ask for permission on the fewest sites needed, explain each permission, and keep data on the user's own computer unless they agree otherwise.",
+      "prompt": "Two volunteer teams use different names for the same rooms on our booking site, hall.example. Create a browser extension (Manifest V3, plain JavaScript) whose content script shows both, as in \"Blue Room (Room 2)\". The pairs of names come from a small table I can edit on an options page. It may run on hall.example only. Give me the manifest, the content script, the options page, and the steps to load it unpacked for testing.",
+      "use": "code",
+      "asks": [
+        "how do i make something like adblock or grammarly",
+        "tool that hides youtube shorts for me",
+        "publish my dark reading tool in the chrome store",
+        "put my translator into chrome for everyone",
+        "is it dangerous when it says read and change all your data"
+      ],
+      "listed": [
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Email, browsers and cloud"
+        }
+      ]
+    },
+    {
+      "title": "Bookmarklet",
+      "aka": [],
+      "plain": [
+        "saved link that runs a little script when I click it",
+        "a button in my favorites bar that changes the page I'm on",
+        "tiny tool with nothing to install"
+      ],
+      "definition": "A small piece of JavaScript saved as a browser bookmark. Clicking it runs the script on the page you are viewing, for example to enlarge text or copy a table, with nothing to install.",
+      "sentence": "You don't need an extension for that; I'll send you a bookmarklet that copies the table.",
+      "method": "Pack this into one line of code I can save in my favorites, make it act only on the current page, and send nothing anywhere.",
+      "prompt": "Our surveyors copy coordinates from an old web page by hand. Make a bookmarklet that finds the first table on the page, turns it into CSV, copies it to the clipboard, and shows \"Copied 48 rows\" for two seconds. It must send nothing over the network. Give me the readable code first, then the one-line version, then how to save it in my browser.",
+      "use": "code",
+      "asks": [
+        "javascript colon link in my toolbar",
+        "one click to show all image sizes on a site",
+        "work laptop does not let me add anything to chrome",
+        "drag this button up to your favorites",
+        "make any website readable with one press"
+      ],
+      "caution": "Save one only if you trust its code, because it can read everything on the page where you click it.",
+      "listed": [
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Cookie",
+      "aka": [
+        "HTTP cookie",
+        "Browser cookie"
+      ],
+      "plain": [
+        "how a site remembers I'm logged in",
+        "small note the website keeps in my browser",
+        "why the cart is still full when I come back"
+      ],
+      "definition": "A small piece of text a website asks the browser to keep and send back with later requests. It lets the site remember a login, a language or a cart, and it can also be used for tracking.",
+      "sentence": "The language choice disappears because that cookie expires as soon as the browser closes.",
+      "method": "Store only what the site needs to remember, give it a clear name and an end date, and list which ones need the visitor's consent.",
+      "prompt": "List every cookie our olive oil shop sets, and tell me which ones it could live without. Search the code for Set-Cookie headers and document.cookie, and look at the outside scripts in templates/. For each: the name, who sets it, what it holds, how long it lives, and what breaks if we remove it. Then draft two plain sentences for our privacy page. Mark anything about consent rules that a lawyer should confirm.",
+      "use": "code",
+      "asks": [
+        "site asks me to accept something at each visit",
+        "i am logged out when i close chrome",
+        "shopping basket is forgotten",
+        "third party tracking between websites",
+        "how do i delete what a page stored about me"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Email, browsers and cloud"
+        }
+      ]
+    },
+    {
+      "title": "Cookie flags",
+      "aka": [
+        "Cookie attributes"
+      ],
+      "plain": [
+        "stop scripts from stealing the saved login",
+        "settings that make the remembered sign-in safer",
+        "only send it over secure connections"
+      ],
+      "definition": "Settings on a cookie that limit how it is used. HttpOnly hides it from scripts, Secure sends it only over HTTPS, and SameSite controls whether it travels with requests that start on other sites.",
+      "sentence": "The session cookie is missing two cookie flags, HttpOnly and Secure, so an injected script could read it.",
+      "method": "Set the login cookie so scripts cannot read it, it travels only over HTTPS, other sites cannot trigger it, and it expires sensibly.",
+      "prompt": "Review the cookie flags in our accounting app (Express, express-session, server/session.js). For each cookie, say whether HttpOnly, Secure, SameSite and Max-Age are right, and what a wrong value would let an attacker do. One catch: customers come back from the payment page through a cross-site POST, so SameSite=Strict, and even Lax, could sign them out. Find the safest setup that keeps this working.",
+      "use": "code",
+      "asks": [
+        "samesite none must be secure warning",
+        "login does not survive inside an embedded page",
+        "security scan says httponly is missing",
+        "session is stolen through xss how do i prevent it",
+        "make it expire after 30 days"
+      ],
+      "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie"
+    },
+    {
+      "title": "Local storage",
+      "aka": [],
+      "plain": [
+        "save things in the browser so they are there next time",
+        "remember the dark mode choice without an account",
+        "keep a draft on my own computer"
+      ],
+      "definition": "A simple place in the browser where a site saves small bits of text by name, and they stay after the window closes. Session storage works the same way but is cleared when the tab closes.",
+      "sentence": "Save the half-written form in local storage, so a refresh doesn't wipe it.",
+      "method": "Save small, non-secret settings and drafts in the visitor's own browser, read them back on load, and work normally if nothing is there.",
+      "prompt": "Street musicians write long permit requests on our site, then lose them when the phone reloads the page. In apply.js, save the draft to local storage two seconds after typing stops. On return, offer \"Continue your draft from Tuesday, 14:10\" or \"Start fresh\". Clear it once the form is sent, and never save the bank details field.",
+      "use": "code",
+      "asks": [
+        "todo list disappears when i refresh",
+        "setitem and getitem in js",
+        "how much can i keep in the browser 5 mb or more",
+        "remember the language a visitor picked",
+        "is it safe to put the token there"
+      ],
+      "caution": "Never keep passwords or login tokens in it, because any script on the page can read them.",
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "IndexedDB",
+      "aka": [],
+      "plain": [
+        "big storage in the browser for lots of records",
+        "keep thousands of items on the device with no internet",
+        "save photos offline in a web app"
+      ],
+      "definition": "A database built into the browser that stores large amounts of structured data, including files, on the user's device. It can look records up by index and works offline, while local storage holds only small bits of text.",
+      "sentence": "Two thousand lots with photos won't fit in local storage, so move them to IndexedDB.",
+      "method": "Keep the larger records on the device in the browser's own database, look them up by key or index, and plan for upgrades and full storage.",
+      "prompt": "Oyster farmers record 300 measurements a day in a bay with no internet. Store them in IndexedDB with the idb library: a \"readings\" store keyed by UUID, with indexes on bed and date, plus a \"photos\" store. Write db.ts with addReading, readingsForBed and markSynced. Include a version 2 upgrade that adds a salinity field to old records without losing any. Say what the farmer sees if the phone runs out of space. Test it with fake-indexeddb.",
+      "use": "code",
+      "asks": [
+        "offline notes program with ten thousand notes",
+        "quota exceeded error when i save images",
+        "dexie js what is it built on",
+        "store big json on the visitors computer",
+        "field workers fill in forms in a basement without signal"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Service worker",
+      "aka": [],
+      "plain": [
+        "make the site open without internet",
+        "helper script behind the page that saves files for later",
+        "show the last version when the connection drops"
+      ],
+      "definition": "A script the browser runs in the background, apart from any page. It sits between the site and the network, so it can save files, answer requests offline and show push messages.",
+      "sentence": "The old logo keeps coming back because the service worker is still serving the copy it saved last week.",
+      "method": "Save the main files on first visit, answer from the saved copy when offline, fetch fresh data when online, and remove old copies after each update.",
+      "prompt": "A tugboat captain opens our tide page where there's often no signal. Write sw.js and the code that registers it. Save the page, styles and icons at install. For /api/tides, try the network for three seconds, then use the saved answer and show how old it is. Delete old caches when a new version takes over, and show \"Update available\" instead of reloading by force. Explain how to test the service worker offline, and how to remove it if it misbehaves.",
+      "use": "code",
+      "asks": [
+        "users see the old version of my site even after refresh",
+        "train tunnel and my page shows the dinosaur",
+        "push alerts when the tab is closed",
+        "which files should be kept on the phone for the flight",
+        "airplane mode should still open my recipe site"
+      ],
+      "caution": "Keep a way to switch it off, because a bad one can go on serving old files for days.",
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Web worker",
+      "aka": [],
+      "plain": [
+        "do heavy math without freezing the page",
+        "run a slow script on the side",
+        "keep scrolling smooth while the browser calculates"
+      ],
+      "definition": "A way to run JavaScript in the background, off the main thread, so heavy work does not freeze the page. It cannot touch the page directly; the two sides exchange messages.",
+      "sentence": "Parsing that file locks the screen for four seconds, so push it into a web worker.",
+      "method": "Move the slow calculation off the main thread, send data and progress by messages, and let the person cancel it.",
+      "prompt": "Dropping a 90-megabyte CSV of survey points into our map tool freezes the tab for nine seconds. Move the parsing and the distance math into a web worker (Vite, TypeScript, src/parse.worker.ts). Report progress every 5 percent, and let a Cancel button stop it. Send the finished points back in a Float64Array and transfer its buffer, so nothing is copied. The page must keep scrolling while it runs. Measure the longest freeze before and after.",
+      "use": "code",
+      "asks": [
+        "sorting 200000 rows locks the tab",
+        "image filter in js makes everything stutter",
+        "postmessage to a second script",
+        "can javascript use more than one cpu core",
+        "spinner freezes during the calculation"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Progressive web app",
+      "aka": [
+        "PWA",
+        "Installable web app"
+      ],
+      "plain": [
+        "website people can install on their phone",
+        "put my site on the home screen with its own icon",
+        "an app without going through the app store"
+      ],
+      "definition": "A website built so people can install it and use it like an app, with its own icon and window, and often offline. A manifest file gives its name and icons, and a service worker handles offline use.",
+      "sentence": "Make it a progressive web app first; we can still go to the app stores if the counselors ask for it.",
+      "method": "Make the site installable with a name, icons and its own window, and make the main screens work without internet.",
+      "prompt": "Camp counselors need the activity plan in a forest with no internet, and we can't afford two native apps. Turn our site (Vite, React) into a PWA with vite-plugin-pwa: a manifest with name, icons and standalone display, and today's and tomorrow's plan saved for offline reading. When offline, show \"Saved at 07:40\". List what will work differently on iPhone and on Android, and write the install steps for each in words a counselor can follow.",
+      "use": "code",
+      "asks": [
+        "is it cheaper than building iphone and android versions",
+        "add to home screen banner",
+        "manifest json with icons",
+        "my web shop should open without the address bar",
+        "can a website send push messages on iphone"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Email, browsers and cloud"
+        }
+      ]
+    },
+    {
+      "title": "Web push",
+      "aka": [
+        "Web push notifications"
+      ],
+      "plain": [
+        "messages from a website that pop up even when it is closed",
+        "get an alert from my browser without installing an app",
+        "ask visitors if I may send them news on their screen"
+      ],
+      "definition": "Notifications that a website sends through the browser, even when none of its pages is open. The person must give permission first, and a service worker in the browser receives and displays each one.",
+      "sentence": "Ask for web push after they save a search, never on the first page view.",
+      "method": "Ask for permission only after a clear click, let people choose what they hear about, keep messages few, and remove addresses that no longer work.",
+      "prompt": "Add web push to our community kitchen's shift list (Node, the web-push package, VAPID keys). The permission question appears only after someone clicks \"Tell me when a shift opens\", never on page load. People choose which days they want. A message holds the day, the time and a link, and nobody gets more than two a week. Delete subscriptions that answer 404 or 410. Show me the service worker, the table and the send function.",
+      "use": "code",
+      "asks": [
+        "tell volunteers about a free shift when they are doing something else",
+        "that annoying allow box when i enter a shop",
+        "reach customers on android, no play store involved",
+        "pings stopped after she cleared her history"
+      ],
+      "caution": "On iPhones it has worked only for sites added to the Home Screen, so offer email or text as well.",
+      "source": "https://webkit.org/?p=13878"
+    },
+    {
+      "title": "Same-origin policy",
+      "aka": [
+        "SOP"
+      ],
+      "plain": [
+        "why can't my page read data from another website",
+        "browser rule that keeps sites out of each other's stuff",
+        "one site is not allowed to peek at my bank tab"
+      ],
+      "definition": "A browser rule that stops a page from reading data that belongs to another origin, meaning a different scheme, domain or port. It keeps a bad site in one tab from reading your mail in another.",
+      "sentence": "That's the same-origin policy doing its job: the page on port 3000 isn't allowed to read from port 8000.",
+      "method": "Treat each combination of scheme, domain and port as a separate site, and use only explicit, approved ways to share data between them.",
+      "prompt": "Teach me the same-origin policy with my own setup. My page is https://hall.example. It calls https://api.hall.example, loads a photo from https://cdn.example, embeds https://map.example in an iframe, and during development runs at http://localhost:3000. For each pair, say whether the origin is the same and why, what the browser blocks (sending, reading or neither), and the proper way to allow it. A table is fine. Close with the one thing beginners usually get wrong here.",
+      "use": "chat",
+      "asks": [
+        "cannot read the content of my frame from another domain",
+        "why is localhost 3000 different from localhost 8000",
+        "what stops evil sites from reading my gmail",
+        "http and https count as different places",
+        "blocked a frame with origin error"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "CORS",
+      "aka": [
+        "Cross-origin resource sharing",
+        "CORS error"
+      ],
+      "plain": [
+        "error that says my page is blocked from calling the other server",
+        "let my website fetch data from a different address",
+        "works in testing tools but not in the browser"
+      ],
+      "definition": "Response headers by which a server tells browsers which other origins may read its answers. Before riskier requests, the browser first sends a preflight, a small OPTIONS request that asks for permission.",
+      "sentence": "The API works in the terminal but not on the page, so it's CORS, and the fix belongs on the server.",
+      "method": "On the server, allow only the exact websites, methods and headers that need access, and never open it to everyone together with login cookies.",
+      "prompt": "My browser console says \"blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present\". The page runs at https://lunchbox.example and the API at https://api.lunchbox.example (FastAPI). The call sends JSON, an Authorization header and cookies. Tell me which request failed, the preflight or the real one, and how you can tell. Then set up CORSMiddleware for that one origin, plus http://localhost:5173 in development only. No wildcard. Test an allowed origin, a refused one and the OPTIONS request.",
+      "use": "code",
+      "asks": [
+        "no access control allow origin header is present",
+        "postman gets the data but chrome refuses",
+        "what is this options call before my post",
+        "react on port 3000 cannot reach my api on 5000",
+        "font from my cdn will not load"
+      ],
+      "caution": "It limits browsers only; scripts and other servers ignore it, so the API still needs its own authentication.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Content Security Policy",
+      "aka": [
+        "CSP"
+      ],
+      "plain": [
+        "tell the browser which scripts are allowed to run",
+        "block code that hackers sneak into my page",
+        "list of places my site may load things from"
+      ],
+      "definition": "A security rule, usually sent as a response header, that lists where scripts, images, styles and other content may come from. If an attacker sneaks a script into the page, the browser can refuse to run it.",
+      "sentence": "Roll out the Content Security Policy in report-only mode first, or you'll break the map on day one.",
+      "method": "List every source the pages really load from, block all others, avoid unsafe-inline for scripts, and test in report-only mode first.",
+      "prompt": "Write a Content Security Policy for our hearing aid shop (Django). First list what templates/ and static/ load today: scripts, styles, fonts, frames, image hosts. Then build the strictest header that still works, with nonces for the two inline scripts and no unsafe-inline. Send it as Content-Security-Policy-Report-Only for now, with a small endpoint that logs violations. Tell me which log entries mean \"fix our code\" and which are only noise from visitors' browser extensions.",
+      "use": "code",
+      "asks": [
+        "refused to load the script because it violates",
+        "google analytics stopped after i added a header",
+        "protect my comment section from injected code",
+        "unsafe inline should i allow it",
+        "only let my own domain load javascript"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Subresource Integrity",
+      "aka": [
+        "SRI"
+      ],
+      "plain": [
+        "check that the script from another server was not changed",
+        "fingerprint for a file I load from a CDN",
+        "refuse the file if someone tampered with it"
+      ],
+      "definition": "A check on files loaded from another server. You put the file's expected hash in the integrity attribute, and the browser refuses to use the file if even one character differs.",
+      "sentence": "Add Subresource Integrity to that chart script, since we don't control the server it comes from.",
+      "method": "For each script or style loaded from someone else's server, pin an exact version and add its hash, so a changed file is refused.",
+      "prompt": "base.html loads three files from a public CDN: a chart library, a date picker and its stylesheet, all set to \"latest\". Pin each one to an exact version, then add Subresource Integrity with a sha384 hash and crossorigin=\"anonymous\". Show me the command that computes the hash. If a file is refused, load our own copy from static/vendor/.",
+      "use": "code",
+      "asks": [
+        "bootstrap link has a long sha384 text in it",
+        "what if jsdelivr gets hacked",
+        "failed to find a valid digest",
+        "crossorigin anonymous next to my script",
+        "protect my checkout from a changed third party file"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Mixed content",
+      "aka": [
+        "Mixed content warning"
+      ],
+      "plain": [
+        "my secure page still loads some things the old unsafe way",
+        "the padlock is there but pictures or styles are missing",
+        "http files on an https site"
+      ],
+      "definition": "A fault in which a page served over HTTPS asks for some files over plain HTTP. Browsers block risky ones such as scripts and styles, and try to load images and media over HTTPS instead.",
+      "sentence": "The radio stream is mixed content, and Chrome won't play it until they get a certificate.",
+      "method": "Find every file the page still loads over plain HTTP and switch it to HTTPS, or host it locally if the other server can't do that.",
+      "prompt": "We moved our storage crate shop (WordPress, MySQL) to HTTPS, and now the console says a stylesheet from http://cdn.example.com was blocked as mixed content. Find every http:// file reference in the theme, the CSS and the product descriptions. Ordinary links to other sites may stay. Check which hosts answer over HTTPS and list those that don't. For the database, show me a dry run with the number of rows before you change anything. Use upgrade-insecure-requests as a safety net only.",
+      "use": "code",
+      "asks": [
+        "moved to ssl last night and half the design is gone",
+        "console is full of red insecure stylesheet errors",
+        "product photos vanished after the certificate",
+        "embedded radio player refuses to start"
+      ],
+      "source": "https://developer.mozilla.org/en-US/docs/Web/Security/Mixed_content"
+    },
+    {
+      "title": "Fetch API",
+      "aka": [
+        "JavaScript fetch"
+      ],
+      "plain": [
+        "get data from a server without reloading the page",
+        "load new results in the background with JavaScript",
+        "send the form without leaving the page"
+      ],
+      "definition": "The browser's built-in way to send HTTP requests from JavaScript and read the answers without reloading the page. It replaced the older XMLHttpRequest, the tool behind the technique once called AJAX.",
+      "sentence": "The Fetch API doesn't throw on a 404, so check response.ok before you read the body.",
+      "method": "Request the data in the background, check the status code, handle timeouts and lost connections, and show the person what is happening.",
+      "prompt": "Rewrite loadPlans() in plans.js, which still uses XMLHttpRequest with nested callbacks. Use the Fetch API with async and await to get /api/plans?shift=night. Check response.ok, because a 404 or 500 doesn't throw by itself. Give up after eight seconds with AbortSignal.timeout. Show different messages for no internet, a server error and no plans yet. Keep the function's name and return value the same.",
+      "use": "code",
+      "asks": [
+        "await response json gives a promise",
+        "call an api from my html file without jquery",
+        "show weather from an api on my page",
+        "post json from js and get 400",
+        "request does not fail on 404 why"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Cross-window messaging",
+      "aka": [
+        "postMessage",
+        "Cross-document messaging"
+      ],
+      "plain": [
+        "let two browser windows talk to each other",
+        "send the choice from a popup back to the main page",
+        "pass data between my page and a framed one from another site"
+      ],
+      "definition": "A browser method, window.postMessage, by which pages in different windows, tabs or iframes exchange data even when they come from different sites. Each side must check who sent the message.",
+      "sentence": "The popup reports back through cross-window messaging, so we don't need a server for that step.",
+      "method": "Exchange data between windows only with a named sender and receiver, check the origin of every message, and ignore anything with an unexpected shape.",
+      "prompt": "Our wall paint shop opens a color picker from https://colors.example.com in a popup, and the chosen color must get back to the order page on https://shop.example.com. Write both sides in TypeScript with cross-window messaging. Name the exact target origin, never \"*\". The order page checks event.origin, accepts only {type: \"color-chosen\", hex} with a valid hex value, and stops listening when the popup closes. Then explain what an attacker could do if the origin check were missing.",
+      "use": "code",
+      "asks": [
+        "customer picks a color in the small one and the big one should update",
+        "embedded form needs to report how tall it is",
+        "accessing a cross origin parent throws an error",
+        "is the star in the second argument dangerous"
+      ]
+    },
+    {
+      "title": "WebXR",
+      "aka": [
+        "WebXR Device API"
+      ],
+      "plain": [
+        "virtual reality that runs in the browser",
+        "look around a 3D place with a headset without installing anything",
+        "put a 3D model in my room through a web page"
+      ],
+      "definition": "The browser standard for virtual and augmented reality on web pages. It tells a page where the headset and controllers are and lets it draw the scene for each eye. It replaced the older WebVR, which covered virtual reality only.",
+      "sentence": "With WebXR the trainees open a link, and nobody has to sideload an app onto twenty headsets.",
+      "method": "Offer the immersive mode only when the device supports it, keep movement comfortable, and give everyone else the same scene on a normal screen.",
+      "prompt": "Build a small WebXR training scene with three.js for elevator technicians. The learner stands in a machine room made of simple boxes and points a controller at five parts, such as the brake and the governor, to see their names. One unit equals one meter. Movement is by teleporting only, because smooth motion makes many people sick. Show \"Enter VR\" only if the browser reports support; everyone else uses mouse or touch.",
+      "use": "code",
+      "asks": [
+        "quest users should just open a link",
+        "practice in a pretend factory before the first day on the job",
+        "show the sofa in someone's apartment",
+        "enter vr does nothing on my desktop"
+      ],
+      "caution": "Support differs between browsers and phones, so test on the real device early.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API"
+    }
+  ]
+}

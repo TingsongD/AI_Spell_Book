@@ -1,0 +1,959 @@
+{
+  "topic": "SQL and query speed",
+  "art": "data",
+  "entries": [
+    {
+      "title": "SQL",
+      "aka": [
+        "Structured Query Language"
+      ],
+      "plain": [
+        "the language for asking a database questions",
+        "commands that pull lists out of our customer records",
+        "write something to get last month's orders from the tables"
+      ],
+      "definition": "The language used to ask a relational database questions and change its data. You say which rows you want with SELECT, and the database works out how to find them. Each product speaks a slightly different dialect.",
+      "sentence": "Can you send me the SQL you used? My count of active members is forty higher than yours.",
+      "method": "Write the query in simple steps, name every column instead of selecting all of them, and add a short comment that explains each part.",
+      "prompt": "I know spreadsheets but not SQL. Teach me with one table, rentals(id, item, customer, start_date, return_date, price), from a shop that rents out portable projectors and travel cribs. Give me five questions the owner would really ask, from easy to hard. For each: the PostgreSQL query, a line-by-line explanation, and the spreadsheet step it replaces. Hide one typical beginner mistake in the last query and let me look for it.",
+      "use": "chat",
+      "asks": [
+        "select star from what is that",
+        "job ad for analysts asks for this",
+        "how many customers live in berlin according to our records",
+        "learn it in a weekend",
+        "chatgpt please give me the command for unpaid invoices"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://clutch.co/resources/app-development-glossary-64-essential-terms"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data types and files"
+        }
+      ]
+    },
+    {
+      "title": "Join",
+      "aka": [
+        "SQL join",
+        "Table join"
+      ],
+      "plain": [
+        "put customer names next to their orders from another list",
+        "match two tables by the same number",
+        "why do some people disappear from my combined report"
+      ],
+      "definition": "Combining rows from two or more tables where a condition matches, such as the same customer number. An inner join keeps only the matches; a left join also keeps rows from the first table that have none.",
+      "sentence": "Use a left join here, or the couriers with no deliveries this week will vanish from the report.",
+      "method": "Combine the tables on their shared identifier, say whether unmatched rows should stay, and check that no row is counted twice.",
+      "prompt": "Our report says 31 bike couriers worked in May, but we employ 38. The query uses an inner join between couriers(id, name) and deliveries(id, courier_id, delivered_at, fee). Rewrite it so everyone appears, with zero for those who delivered nothing. Watch the date filter: in the WHERE clause it throws the empty rows away again. MySQL 8. Show a small example table before and after.",
+      "use": "code",
+      "asks": [
+        "vlookup but in a database",
+        "students in one sheet and grades in another",
+        "on a dot id equals b dot id",
+        "merge two csv files by email in pandas",
+        "i need product title next to each sale"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary",
+        "https://algomaster.io/roadmaps/backend"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Lookups and references"
+        }
+      ]
+    },
+    {
+      "title": "Inner join",
+      "aka": [],
+      "plain": [
+        "show only the people who appear in both lists",
+        "combine two tables and leave out anything without a partner",
+        "customers who really have an order next to that order"
+      ],
+      "definition": "A join that keeps only the rows with a match in both tables. A customer with no orders, or an order with no customer, simply drops out of the result.",
+      "sentence": "Careful, that's an inner join, so any child without a swimming lesson booked has just disappeared from your list.",
+      "method": "Combine the two tables on their shared key, keep only rows that match on both sides, and report how many rows each side lost.",
+      "prompt": "Which elevators were inspected this year, and by whom? I have elevators(id, address, floors) and inspections(id, elevator_id, technician, inspected_on, passed) in PostgreSQL. Write an inner join that lists address, technician, date and result, newest first. Then give me a second query that counts the elevators missing from my list, so I don't mistake \"not shown\" for \"doesn't exist\".",
+      "use": "code",
+      "asks": [
+        "persons without a phone vanish and that is ok",
+        "only movies that have at least one review",
+        "overlap of a venn diagram",
+        "default when i write just join",
+        "books that are on loan right now with borrower"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Joins and matching"
+        }
+      ]
+    },
+    {
+      "title": "Outer join",
+      "aka": [
+        "Left join",
+        "Right join",
+        "Full outer join",
+        "Left outer join"
+      ],
+      "plain": [
+        "keep everyone on the list even if they have no orders",
+        "show empty cells where nothing matches",
+        "compare two lists and see what is missing on either side"
+      ],
+      "definition": "A join that keeps rows even when the other table has no match, and fills the gaps with null. A left join keeps all of the first table, a right join all of the second, a full outer join both.",
+      "sentence": "Make it a left join, otherwise the stalls that sold nothing at the fair won't show up at all.",
+      "method": "Keep every row from the main table even without a match, show missing values as a clear zero or blank, and put filters on the second table in the join condition.",
+      "prompt": "Two lists of storage crates should agree and don't: warehouse_count(crate_code, counted_at) from a hand scanner and system_stock(crate_code, shelf) from the office. Compare them with a full outer join in SQL Server and label each row \"both\", \"only scanned\" or \"only in system\", mismatches first. The codes contain stray spaces and mixed upper and lower case, so clean them inside the query without changing the tables.",
+      "use": "code",
+      "asks": [
+        "teachers with zero classes should show up as well",
+        "blank instead of dropping the line",
+        "is null after on or where",
+        "staff who have no locker in the listing",
+        "reconcile bank statement with my ledger"
+      ],
+      "caution": "MySQL has no FULL OUTER JOIN. Combine a left and a right join with UNION instead.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Joins and matching"
+        }
+      ]
+    },
+    {
+      "title": "Anti-join",
+      "aka": [
+        "Left anti join"
+      ],
+      "plain": [
+        "find customers who never ordered anything",
+        "what is in this list but not in that one",
+        "which members have not paid yet"
+      ],
+      "definition": "A query that returns the rows of one table that have no match in another, such as members who never booked. In SQL it is usually written with NOT EXISTS.",
+      "sentence": "Use an anti-join to get the lifeguards who haven't renewed their first-aid certificate.",
+      "method": "Return only the rows that have no partner in the second table, use NOT EXISTS, and check how empty values are handled.",
+      "prompt": "My query should find dog raincoats nobody has ever bought. It returns zero rows, and I know there are at least thirty:\n\nSELECT * FROM products WHERE id NOT IN (SELECT product_id FROM order_items);\n\nExplain why, then rewrite it as an anti-join with NOT EXISTS in PostgreSQL. Show both versions on a five-row example that includes one null product_id. Which index makes the new one fast with 8 million order items?",
+      "use": "code",
+      "asks": [
+        "not exists or not in",
+        "products nobody bought this year",
+        "emails on my newsletter that are not customers",
+        "pupils who did not hand in homework",
+        "files in folder a missing from folder b in pandas"
+      ],
+      "caution": "NOT IN returns nothing at all if the second list contains a single null.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Joins and matching"
+        }
+      ]
+    },
+    {
+      "title": "Fan-out join",
+      "aka": [
+        "Join fan-out",
+        "Row explosion"
+      ],
+      "plain": [
+        "my total is three times too high after combining tables",
+        "the same order is counted once for every item in it",
+        "rows multiply when I add another table"
+      ],
+      "definition": "A join in which one row matches several rows on the other side and is repeated for each. Sums and counts over the repeated values come out too high unless each table is totaled first.",
+      "sentence": "Revenue jumped 40 percent overnight? Check for a fan-out join before you tell anyone.",
+      "method": "Check how many matches each row has before combining tables, total each detail table separately first, and compare the final sum with the source.",
+      "prompt": "Colette's report says the print studio earned $212,000 in June, but the payments add up to $71,400. The query joins orders to order_lines and to deliveries, then does SUM(orders.total). I suspect a fan-out join. Show me with one order, two lines and two deliveries how the total gets counted four times. Rewrite the query so each child table is summed in its own step first, and add a check that fails when the report and the orders table disagree.",
+      "use": "code",
+      "asks": [
+        "revenue doubled after i added the shipments",
+        "sum is wrong since i included tags",
+        "count distinct fixes it but why",
+        "one invoice with three payments shows three times",
+        "duplicates appear out of nowhere in my report"
+      ],
+      "caution": "Adding DISTINCT only hides the problem and can drop real rows. Fix the join.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Joins and matching"
+        }
+      ]
+    },
+    {
+      "title": "UNION",
+      "aka": [],
+      "plain": [
+        "put two lists under each other as one list",
+        "combine last year's table and this year's table",
+        "add the rows of one query below another"
+      ],
+      "definition": "An SQL keyword that stacks the results of two queries into one list, with matching columns in the same order. UNION removes duplicate rows; UNION ALL keeps them all and is faster.",
+      "sentence": "Stack the two seasons with a UNION ALL, and add a column so we know which year each row came from.",
+      "method": "Stack the results under one another with matching columns in the same order, add a column naming the source, and remove duplicates only if asked.",
+      "prompt": "Three tables hold a puppet maker's customers: online_customers(email, full_name), workshop_guests(mail, first, last) and fair_signups(email, name, signed_up). Many people are in all three. Combine them with a UNION in SQLite into one contact list: each email once, in lower case, with the longest name we have and the places we met them, such as \"fair, online\". Say why plain UNION alone can't do this.",
+      "use": "code",
+      "asks": [
+        "employees and customers in a single mailing list",
+        "difference with all at the end",
+        "each select must have the same number of columns",
+        "january file and february file into one",
+        "append in excel but by query"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Joins and matching"
+        }
+      ]
+    },
+    {
+      "title": "GROUP BY",
+      "aka": [
+        "Grouping"
+      ],
+      "plain": [
+        "one line per month instead of one per sale",
+        "how many lessons did each teacher give",
+        "turn a long list into one row for each kind"
+      ],
+      "definition": "The part of an SQL query that sorts rows into groups, such as one per day or per shop, so each group gets one result line. HAVING then filters the finished groups, which WHERE cannot do.",
+      "sentence": "Add a GROUP BY on the lock number, then HAVING count over ten, and you'll see which river lock keeps jamming.",
+      "method": "Return one line per group, list every column that defines the group, filter rows before grouping and totals after it.",
+      "prompt": "GROUP BY confuses me, so teach me with this table: boats(id, lock_name, passed_at, length_m, cargo_tons). It records every boat that goes through our river locks. Start from eight sample rows you make up. Show what they look like after grouping by lock, then by lock and month. Next, add one condition that belongs in WHERE and one that belongs in HAVING, and explain the difference. Finish with three small exercises, answers at the bottom.",
+      "use": "chat",
+      "asks": [
+        "must appear in the clause or be used in an error",
+        "count visitors by country",
+        "only cities with more than ten customers please",
+        "revenue for each weekday",
+        "average grade per class"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Reshaping and pivot tables"
+        }
+      ]
+    },
+    {
+      "title": "Aggregate function",
+      "aka": [
+        "Aggregate",
+        "Aggregation function"
+      ],
+      "plain": [
+        "get one total or average from many rows",
+        "count how many and add them up per month",
+        "boil a long list down to a single number"
+      ],
+      "definition": "A function that turns many rows into one value, such as COUNT, SUM, AVG, MIN or MAX. With GROUP BY you get one value per group instead of one for the whole table.",
+      "sentence": "Put an aggregate function and a GROUP BY in there, otherwise you'll get 9,000 rows instead of one total per day.",
+      "method": "Summarize the rows into one line per group, say how empty values are treated, and show the number of rows behind each average.",
+      "prompt": "A mushroom farmer fills harvests(id, room, picked_on, kilos, grade) every day, and kilos is empty when the scale failed. Write one PostgreSQL query with aggregate functions that returns, per room and month, the number of pickings, total and average kilos, the heaviest picking, and the share of grade A. Leave out rooms with fewer than ten pickings. Why do COUNT(*) and COUNT(kilos) give different answers here?",
+      "use": "code",
+      "asks": [
+        "sum and avg and max in postgres",
+        "how many members do we have altogether",
+        "highest temperature ever recorded",
+        "string agg to list names in one cell",
+        "count star or count column"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://www.postgresql.org/docs/19/glossary.html"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Reshaping and pivot tables"
+        }
+      ]
+    },
+    {
+      "title": "Subquery",
+      "aka": [
+        "Nested query",
+        "Inner query"
+      ],
+      "plain": [
+        "a question inside another question",
+        "find everyone who spent more than the average",
+        "use the answer of one lookup inside the next"
+      ],
+      "definition": "A query placed inside another query, in parentheses. The inner one finds a value or list that the outer one uses. A correlated subquery depends on the outer row, so in principle it runs once per row.",
+      "sentence": "You can't compare each price with the average directly, so get the average in a subquery first.",
+      "method": "Work out the inner result first, use it to filter or compare the outer rows, and flatten it if it runs again for every row.",
+      "prompt": "List every cheese that costs more than the average for its own milk type. Table: cheeses(id, name, milk, months_aged, price_per_kg) in SQL Server. Do it twice, once with a correlated subquery and once with a window function. Explain which part runs first in each, and which version you would keep at 50 rows and at 5 million.",
+      "use": "code",
+      "asks": [
+        "products more expensive than the mean price",
+        "select inside where with in",
+        "must return only one row error",
+        "customers whose last order is before may",
+        "brackets inside from need an alias"
+      ]
+    },
+    {
+      "title": "Common table expression",
+      "aka": [
+        "CTE",
+        "WITH clause",
+        "WITH query"
+      ],
+      "plain": [
+        "break one giant query into named steps",
+        "give a part of my query a name and use it below",
+        "walk down a tree of parts inside parts"
+      ],
+      "definition": "A named, temporary result written at the top of a query with WITH, which the rest of the query can use like a table. A recursive one repeats itself to walk through trees, such as folders inside folders.",
+      "sentence": "Pull that nested mess out into a CTE with a proper name, and then Noor can read it too.",
+      "method": "Break the long query into named steps at the top, one job per step, so each can be run and checked on its own.",
+      "prompt": "Every machine part at our stone quarry can belong to a bigger part: parts(id, parent_id, name, unit_cost, quantity). Write a recursive CTE for PostgreSQL that starts at the crusher, id 40, and lists its parts at every depth, indented by level, with a path like \"crusher > motor > bearing\". Add up the total cost in a second, clearly named CTE. Stop safely if someone has entered a loop, where a part contains itself.",
+      "use": "code",
+      "asks": [
+        "with recursive for our org chart",
+        "120 lines of nested selects drive me nuts",
+        "first clean the orders then sum them then compare all in one statement",
+        "bill of materials all levels down",
+        "temp table or something lighter"
+      ],
+      "caution": "It makes a query easier to read, not automatically faster.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Reshaping and pivot tables"
+        }
+      ]
+    },
+    {
+      "title": "Window function",
+      "aka": [
+        "Analytic function"
+      ],
+      "plain": [
+        "add a running total beside every row",
+        "compare each day with the day before in one query",
+        "rank the rows but still show all of them"
+      ],
+      "definition": "A function that looks across related rows, such as earlier days or the same group, and adds a result to each row without merging them. It gives running totals, rankings and comparisons with the previous row.",
+      "sentence": "With a window function you can show each skier's best time beside every single run, without a second query.",
+      "method": "Add running totals, ranks or the change from the previous row beside each row, keep all the rows, and state how they are ordered.",
+      "prompt": "For every cable car trip I want the trip itself plus three extra columns: passengers so far that day, the change from the previous trip, and its rank among that week's busiest. The table is trips(id, car, left_at, passengers) in SQL Server. Use window functions, and explain PARTITION BY and ORDER BY with this example. What appears for the first trip of the day, and how are ties ranked?",
+      "use": "code",
+      "asks": [
+        "over partition by order by what does it do",
+        "lag to see change against yesterday",
+        "percent of total on each line",
+        "moving average of seven days",
+        "row number and dense rank"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://www.postgresql.org/docs/19/glossary.html"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Reshaping and pivot tables"
+        }
+      ]
+    },
+    {
+      "title": "Top-N per group",
+      "aka": [
+        "Greatest-n-per-group",
+        "Latest row per group"
+      ],
+      "plain": [
+        "the three best sellers in each shop",
+        "only the newest reading for every machine",
+        "pick one row for each customer and make it the last one"
+      ],
+      "definition": "Getting the best, newest or largest few rows within each group, such as the latest inspection per crane. A plain LIMIT cuts the whole result, so people number the rows inside each group with ROW_NUMBER.",
+      "sentence": "This is a top-N per group problem: LIMIT 3 gives you three rows altogether, not three per crane.",
+      "method": "Rank the rows inside each group, keep only the first few, and name a tie-breaker so the result is the same every time.",
+      "prompt": "For each of our 140 cranes I need the two latest inspections, not every one since 2009. inspections(id, crane_id, inspected_at, inspector, result) has 3 million rows in PostgreSQL. Solve this top-N per group with ROW_NUMBER and again with a LATERAL join, and tell me which should win with so few cranes. Two inspections can share a timestamp, so settle ties by id. Include the index, and keep cranes that were never inspected.",
+      "use": "code",
+      "asks": [
+        "last login of every user",
+        "row number equals 1 trick",
+        "highest paid person in each department",
+        "distinct on in postgres",
+        "limit 3 gives me just three in all"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Reshaping and pivot tables"
+        }
+      ]
+    },
+    {
+      "title": "SQL null",
+      "aka": [
+        "NULL",
+        "Null value"
+      ],
+      "plain": [
+        "an empty cell that is not zero",
+        "why does my filter skip the blank ones",
+        "a missing value that equals nothing"
+      ],
+      "definition": "A marker that says a value is missing or unknown. It is not zero or empty text, and it is not even equal to itself: comparisons give \"unknown\", so you must test with IS NULL.",
+      "sentence": "Those forty rows have a null in the phone column, so the \"not equal to mobile\" filter skips them too.",
+      "method": "Decide what a missing value means in each column, test for it explicitly, and never let it silently drop rows or blank out a sum.",
+      "prompt": "Why doesn't WHERE status <> 'closed' show the doors that have no status yet? Explain SQL null to me with a six-row table of door locks: what it does in AND, OR, NOT IN, COUNT, SUM and ORDER BY in PostgreSQL. Show the result rows for each example. Then turn it into five things to check when a report is missing rows.",
+      "use": "chat",
+      "asks": [
+        "where phone equals nothing returns no rows",
+        "coalesce to show zero",
+        "unknown birthday what do i store",
+        "not in returns empty because of one blank",
+        "filter for people without a middle name finds nobody"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Formula basics and logic"
+        }
+      ]
+    },
+    {
+      "title": "Pivot query",
+      "aka": [
+        "Crosstab",
+        "Cross-tabulation"
+      ],
+      "plain": [
+        "turn months into columns across the top",
+        "make my long list into a grid",
+        "one row per product with a column for each week"
+      ],
+      "definition": "A query that turns values from rows into columns, for example one column per month, so a long list becomes a grid. Unpivoting does the reverse and turns columns back into rows.",
+      "sentence": "The county wants the months across the top, so I'll run it as a pivot query instead of rebuilding it by hand in a spreadsheet.",
+      "method": "Turn the category values into columns with one line per item, fill gaps with zero, and add totals for rows and columns.",
+      "prompt": "Takings at the county fair are stored as takings(stall, day, amount), one row per stall and day. The organizers want stalls down the side, Thursday to Sunday across the top, a total column and a total row. Write the pivot query for MySQL 8 with SUM and CASE, showing 0 where a stall was closed. How would I add a fifth day next year?",
+      "use": "code",
+      "asks": [
+        "shifts per employee with monday to sunday side by side",
+        "case when month 1 then amount",
+        "survey answers one question per column",
+        "attendance sheet with days across",
+        "excel does it with drag how does sql"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Reshaping and pivot tables"
+        }
+      ]
+    },
+    {
+      "title": "DDL and DML",
+      "aka": [
+        "DDL",
+        "DML",
+        "Data definition language",
+        "Data manipulation language"
+      ],
+      "plain": [
+        "commands that build tables versus commands that change what is in them",
+        "let the app edit rows but never the table design",
+        "the two kinds of database statements"
+      ],
+      "definition": "Two families of SQL statements. DDL changes the structure, with CREATE, ALTER and DROP; DML works with the rows, with INSERT, UPDATE and DELETE.",
+      "sentence": "The app's account gets DML only; anything that is DDL goes through the deploy account.",
+      "method": "Separate statements that change table structure from statements that change rows, run the structure first, and give everyday accounts no right to change structure.",
+      "prompt": "Go through setup.sql and sort every statement into DDL and DML. It builds the database of a tiny island school: tables, indexes, two late columns and 300 starting rows. Split it into 01_structure.sql and 02_data.sql, and make the data file safe to run twice. Then write PostgreSQL grants so the app may only change rows and the deploy user may change tables.",
+      "use": "code",
+      "asks": [
+        "create alter drop on one side and insert update delete on the other",
+        "exam asks which is truncate",
+        "analyst should add records but not remove a table",
+        "can i roll back an alter",
+        "grant belongs to which family"
+      ],
+      "caution": "In MySQL and Oracle, structure changes take effect at once and cannot be rolled back with the rest of a transaction.",
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ]
+    },
+    {
+      "title": "Upsert",
+      "aka": [
+        "Insert or update"
+      ],
+      "plain": [
+        "add it if it is new and change it if it is already there",
+        "import the list again without making doubles",
+        "save this whether or not the record exists"
+      ],
+      "definition": "One database command that adds a row, or updates the existing row if its key is already there. PostgreSQL and SQLite use INSERT ... ON CONFLICT, MySQL uses ON DUPLICATE KEY UPDATE, and others offer MERGE.",
+      "sentence": "Make the nightly import an upsert, so running it twice doesn't give us two of every tire.",
+      "method": "Insert new records and update existing ones in a single step, based on a unique key, and make a repeated run change nothing.",
+      "prompt": "Each night a supplier sends a CSV of 12,000 winter tires: sku, name, price, stock. Write a Python script with psycopg that loads it into a temporary PostgreSQL table and does one upsert into products on sku. Update price and stock only where they differ, never touch our own description column, and set updated_at only on rows that changed. Print how many were added, changed and left alone. A second run with the same file must report zero changes.",
+      "use": "code",
+      "asks": [
+        "on conflict do update",
+        "high score should be replaced when the player has one already",
+        "supplier price sheet each night some new some known",
+        "user settings row may not be there yet",
+        "merge in sql server"
+      ],
+      "caution": "It only works if the key column has a unique constraint, so add that first."
+    },
+    {
+      "title": "Bulk insert",
+      "aka": [
+        "Batch insert",
+        "Bulk load"
+      ],
+      "plain": [
+        "load a hundred thousand rows without waiting all night",
+        "adding records one by one is too slow",
+        "put a giant file into the database fast"
+      ],
+      "definition": "Adding many rows in one operation instead of one statement per row, which saves thousands of trips to the database. Commands such as PostgreSQL's COPY load whole files this way.",
+      "sentence": "Switch it to a bulk insert, 5,000 rows at a time, and the import should drop from two hours to a few minutes.",
+      "method": "Load rows in large batches inside transactions, check the data before loading, and report rejected rows without stopping the whole import.",
+      "prompt": "It takes 47 minutes to import 600,000 temperature readings from a frozen lake, because our Node script runs one INSERT per line. Change it to a bulk insert: stream the CSV into PostgreSQL with COPY through pg-copy-streams and stay under 200 MB of memory. Bad lines, such as \"n/a\" as a temperature, go to rejected.csv with a reason. If the connection drops, a restart must not load anything twice. Compare the timing on a 10,000-line sample.",
+      "use": "code",
+      "asks": [
+        "copy from csv in postgres",
+        "my python for with insert takes six hours",
+        "our bank sends a million lines each night and the import crawls",
+        "how many values in a single statement",
+        "import 5 million addresses"
+      ]
+    },
+    {
+      "title": "Database view",
+      "aka": [
+        "SQL view",
+        "View"
+      ],
+      "plain": [
+        "save a query and open it like a table",
+        "let someone see only a few columns of our records",
+        "a window onto the data that holds no copy"
+      ],
+      "definition": "A saved query that you can read as if it were a table. It stores no data of its own: each time you open it, the database runs the query and shows the current rows.",
+      "sentence": "Give the accountant a view with just names and totals, so nobody has to open up the full orders table.",
+      "method": "Save this query under a clear name so others can read it like a table, and include only the columns those readers need.",
+      "prompt": "Create a database view called front_desk_appointments for an optician. The source tables are patients, appointments and eye_tests. The front desk may see first name, last initial, date, time and the optician's name, but no test results, birth dates or phone numbers. PostgreSQL 16. Add grants so the role front_desk can read the view and nothing underneath it, then show me how to prove that by switching to the role.",
+      "use": "code",
+      "asks": [
+        "accountants need the names but not the salaries",
+        "same join copied into 15 reports",
+        "create or replace what",
+        "is it slower than a real one",
+        "hide the ugly structure from power bi"
+      ],
+      "listed": [
+        "https://www.postgresql.org/docs/19/glossary.html",
+        "https://docs.databricks.com/aws/en/resources/glossary.md"
+      ]
+    },
+    {
+      "title": "Materialized view",
+      "aka": [],
+      "plain": [
+        "store the answer of a slow report and update it every hour",
+        "a saved result that must be refreshed",
+        "stop adding up three years of sales on each visit"
+      ],
+      "definition": "A view whose results are saved on disk, so reading it is fast even if the query behind it is heavy. The saved copy goes out of date until it is refreshed.",
+      "sentence": "Turn the monthly sales query into a materialized view and refresh it at night, instead of running it for every visitor.",
+      "method": "Store the results of the slow query, refresh them on a schedule that matches how fresh they must be, and show when they were last updated.",
+      "prompt": "The dashboard of our winter tire warehouse takes 40 seconds because it adds up three years of sales on every visit. Replace that with a PostgreSQL materialized view, monthly_tire_sales, by size and month. Refresh it every hour with pg_cron without blocking readers, and add the unique index that needs. Show the time of the last refresh on the page. What will Agnieszka see if a refresh fails?",
+      "use": "code",
+      "asks": [
+        "refresh concurrently in postgres",
+        "homepage top 100 is calculated each time",
+        "numbers may be an hour old that is fine",
+        "snowflake or bigquery does it automatically",
+        "dashboard query needs 90 seconds"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns",
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "Stored procedure",
+      "aka": [
+        "Stored proc",
+        "Sproc"
+      ],
+      "plain": [
+        "a small program that lives inside the database",
+        "run several database steps with one command",
+        "old billing rules hidden in the database itself"
+      ],
+      "definition": "A named program kept inside the database that apps run with one call. It can hold several steps and rules. A user-defined function is similar, but it returns a value you use inside a query.",
+      "sentence": "The refund logic sits in a stored procedure that nobody has opened since 2019.",
+      "method": "Put the steps that must run together in one named program inside the database, check its inputs, and undo everything if a step fails.",
+      "prompt": "Explain this SQL Server stored procedure to me like a new colleague: [paste the procedure]. It bills customers of our repair subscription every month, and its author has left. List the inputs, the tables it changes, each business rule in plain words, and what happens if it stops halfway. How can I try it safely on a copy of the database? Don't rewrite anything yet.",
+      "use": "code",
+      "asks": [
+        "pl sql package with 3000 lines",
+        "exec sp something in sql server",
+        "logic in python or down in oracle",
+        "call month end closing with one line",
+        "new job has everything written in tsql"
+      ],
+      "listed": [
+        "https://docs.databricks.com/aws/en/resources/glossary.md"
+      ]
+    },
+    {
+      "title": "Database trigger",
+      "aka": [
+        "Trigger",
+        "SQL trigger"
+      ],
+      "plain": [
+        "make the database do something by itself when a row changes",
+        "automatically keep a record of every edit",
+        "something changes my data and it is not in our code"
+      ],
+      "definition": "Code the database runs by itself whenever a row is added, changed or deleted. It is handy for keeping a change history, but nothing in the app shows it, so it can surprise people later.",
+      "sentence": "Nothing in our code writes to that table, so there must be a trigger doing it.",
+      "method": "Make the database record who changed what and when on every update, keep that code very short, and document it beside the table.",
+      "prompt": "Someone keeps editing finished transcripts in a court stenographer's archive. Write a PostgreSQL trigger on transcripts that fires after UPDATE and saves the old text, the new text, the database user and the time in transcript_changes. Skip updates that change nothing. Include the table, the trigger function, and a test that edits one row twice and expects two entries.",
+      "use": "code",
+      "asks": [
+        "updated at should change by itself",
+        "write old price to another list when it is edited",
+        "before insert or after update",
+        "a row appears in audit and nobody wrote it",
+        "import is slow since somebody added automatic checks"
+      ],
+      "listed": [
+        "https://www.postgresql.org/docs/19/glossary.html"
+      ]
+    },
+    {
+      "title": "Query builder",
+      "aka": [
+        "SQL builder"
+      ],
+      "plain": [
+        "write database questions in JavaScript instead of text",
+        "add filters only when the user picks them",
+        "something between raw SQL and a full object mapper"
+      ],
+      "definition": "A library that lets you put SQL together with function calls instead of gluing text. Parts can be added when needed and values are passed safely, but you still think in tables and joins.",
+      "sentence": "I'd use a query builder for the search page, because half the filters are optional.",
+      "method": "Compose the query from small conditional parts, pass every value as a parameter, allow only listed sort columns, and log the final SQL.",
+      "prompt": "Buyers of used sewing machines can filter by price, brand, weight and free text, in any combination, and sort by price or date. Right now we build that SQL by adding strings together. Replace it with a query builder, Kysely, in TypeScript on PostgreSQL. Filters that aren't set must not appear in the SQL, sort columns come from a fixed list, and free text goes in as a parameter. Print the generated SQL for three combinations, including no filters at all.",
+      "use": "code",
+      "asks": [
+        "knex or kysely or jooq",
+        "optional search boxes make my string concatenation ugly",
+        "prisma is too heavy and strings are too risky",
+        "type safe select in typescript",
+        "where only if the user chose a city"
+      ]
+    },
+    {
+      "title": "N+1 query problem",
+      "aka": [
+        "N+1 queries",
+        "N plus one problem"
+      ],
+      "plain": [
+        "the page asks the database once for every line in the list",
+        "showing fifty orders takes fifty-one lookups",
+        "the list page gets slower the more items it has"
+      ],
+      "definition": "A speed problem where code runs one query for a list and then another for each item in it. Fifty orders mean 51 queries, when one or two would do.",
+      "sentence": "The lesson page fires 301 queries, a classic N+1 query problem: it looks up the teacher again for every row.",
+      "method": "Load the related records for the whole list in one or two queries, then count queries in a test so the problem can't return.",
+      "prompt": "Find the N+1 queries on our Django page /lessons/. It lists 300 swim lessons with teacher, pool and number of children, and takes four seconds. The view calls Lesson.objects.all(), and the template reads lesson.teacher.name, lesson.pool.name and lesson.children.count. Fix it with select_related and an annotated count. Add a test with assertNumQueries that gets the same number for 3 lessons and for 300.",
+      "use": "code",
+      "asks": [
+        "orm fires hundreds of selects",
+        "select related or prefetch in django",
+        "my recipe list loads each chef photo with its own question to mysql",
+        "logs show the same statement again and again with another id",
+        "blog page loads the author separately for each post"
+      ]
+    },
+    {
+      "title": "Query plan",
+      "aka": [
+        "Execution plan",
+        "Explain plan"
+      ],
+      "plain": [
+        "see how the database actually searches for my data",
+        "find out why this lookup takes four seconds",
+        "the route the computer picks to get the answer"
+      ],
+      "definition": "The steps a database chooses to run a query: which table to read first, which index to use, how to combine the results. EXPLAIN shows it; EXPLAIN ANALYZE also runs the query and gives real times.",
+      "sentence": "Send me the query plan, because I think it's reading all two million rows to find six.",
+      "method": "Look at how the database really runs the query, compare its row estimates with the actual counts, and name the slowest step before suggesting changes.",
+      "prompt": "Help me read this query plan. The PostgreSQL query lists the open jobs of one stone mason.\n\nSeq Scan on jobs (cost=0.00..48210.00 rows=12 width=96) (actual time=2101.4..3790.2 rows=41 loops=1)\n  Filter: ((status = 'open') AND (mason_id = 7))\n  Rows Removed by Filter: 1999959\n\nExplain each line in plain words, say where the time goes, and suggest one index. What should the plan look like afterward?",
+      "use": "code",
+      "asks": [
+        "my orders report takes forever and i want to know what mysql is doing behind the scenes",
+        "which step inside my select statement is eating all the time",
+        "show me how postgres decided to join invoices with clients",
+        "is the server even touching the lookup i made last week",
+        "colleague asked me to paste the explain output what is that"
+      ],
+      "caution": "EXPLAIN ANALYZE really runs the statement, so put an UPDATE or DELETE inside a transaction and roll it back.",
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ]
+    },
+    {
+      "title": "Full table scan",
+      "aka": [
+        "Sequential scan",
+        "Seq scan",
+        "Table scan"
+      ],
+      "plain": [
+        "the database looks at every single row",
+        "finding one customer means reading everything",
+        "why is it slow when I only want one record"
+      ],
+      "definition": "Reading every row in a table to find the ones that match. That is fine for small tables or when you need most of the rows, but slow when you want a few out of millions.",
+      "sentence": "The plan shows a full table scan, so it's reading nine million rows to find one invoice number.",
+      "method": "Find queries that read a whole table to return a few rows, explain why no index was used, and propose the smallest fix.",
+      "prompt": "Is a full table scan a problem here or not? Judge four cases: a 200-row settings table read on every request; a nightly report that sums all 40 million sales; a lookup by email among 2 million customers; a filter on status = 'active' that matches 90 percent of rows. For each, say \"fine\" or \"fix it\", why, and what you would do. How do I spot one in EXPLAIN output from PostgreSQL and from MySQL?",
+      "use": "chat",
+      "asks": [
+        "phone number lookup in our members list gets slower every month as we sign up people",
+        "it goes through all two million invoices just to show one",
+        "why does my where on email crawl but id is instant",
+        "log viewer takes a minute even though i ask for a single line"
+      ],
+      "caution": "It is not always a mistake. On small tables, reading everything is faster than using an index."
+    },
+    {
+      "title": "Column cardinality",
+      "aka": [
+        "Cardinality"
+      ],
+      "plain": [
+        "how many different values are in a column",
+        "a yes or no field compared with a unique number",
+        "is it worth indexing a field that has only three options"
+      ],
+      "definition": "The number of different values in a column: high for email addresses, low for a yes/no field. It hints at selectivity, the share of rows a condition keeps, which decides whether an index helps.",
+      "sentence": "An index on shoe size alone won't help much, because the column cardinality is about twelve on two million rows.",
+      "method": "Count the distinct values in each filtered column, note any value that dominates, and index the ones that narrow the rows down most.",
+      "prompt": "Before we add indexes to garments (1.4 million rows, MySQL 8), check the column cardinality with me. The tailor's app filters by customer_id, fabric, status, size and is_rush. Write one query that returns, for every column, the distinct count, that count as a share of all rows, and the most common value with its share. Explain how to read the result. Why might is_rush = 1 still deserve an index if only 0.3 percent of orders are rushed?",
+      "use": "code",
+      "asks": [
+        "gender field only has male female other will an index help there",
+        "how many distinct countries do my customers come from",
+        "postal codes nearly all unique but status only open or closed",
+        "picking which field to put first when sorting out speed"
+      ]
+    },
+    {
+      "title": "Sargable query",
+      "aka": [
+        "Index-friendly predicate",
+        "Sargable predicate"
+      ],
+      "plain": [
+        "write the filter so the lookup list can be used",
+        "my date search ignores the index",
+        "don't do math on the column in the where part"
+      ],
+      "definition": "A query whose filter leaves the column bare, so the database can jump straight into an index. Wrapping the column in a function, as in YEAR(sold_on) = 2025, usually makes it check every row.",
+      "sentence": "Swap YEAR(sold_on) for a plain date range, and it becomes a sargable query that can use the index.",
+      "method": "Keep the filtered column alone on one side of each comparison, move functions and math to the other side, and confirm the index is used.",
+      "prompt": "Rewrite each filter so it becomes a sargable query, without changing which rows come back:\n1. WHERE YEAR(sold_on) = 2025\n2. WHERE price * 1.19 > 100\n3. WHERE LEFT(sku, 3) = 'STV'\n4. WHERE ISNULL(region, 'none') = 'north'\nThis is SQL Server, from a shop that sells camping stoves, with an ordinary index on every column. Put old and new side by side and give the reason in a few words.",
+      "use": "code",
+      "asks": [
+        "where year(created) = 2026 is super slow on my sales report",
+        "i wrapped the phone field in lower() and now it crawls",
+        "filtering with like percent smith percent takes ages",
+        "how do i rewrite my where clause for last month so it runs quick"
+      ]
+    },
+    {
+      "title": "Slow query",
+      "aka": [
+        "Slow SQL query",
+        "Long-running query"
+      ],
+      "plain": [
+        "one database question takes eight seconds",
+        "find out which lookups are holding up the site",
+        "the page waits forever for its data"
+      ],
+      "definition": "A query that takes longer than it should and holds up a page or the whole database. Most databases can write such queries to a slow query log, with times, so you know what to tune first.",
+      "sentence": "That slow query runs a million times a day, so 200 milliseconds each is worse than the nine-second monthly report.",
+      "method": "Rank queries by total time spent, not just by the worst single run, then fix the top one and measure it again.",
+      "prompt": "On Tuesday evenings the theater's dressing room schedule crawls. We run MySQL 8 and have never looked at the slow query log. Walk me through it: turn it on without a restart, choose a sensible threshold, collect one evening, and summarize it with pt-query-digest. Then tell me what to check, in order, for the three worst queries. I can add indexes but not change the app, which belongs to a vendor. How do I turn logging off again, and how large could the file get?",
+      "use": "code",
+      "asks": [
+        "our checkout hangs whenever the monthly report is running",
+        "which sql statement is killing my shop at lunchtime",
+        "admin orders list times out after thirty seconds",
+        "get an alert when a select runs longer than one second",
+        "wordpress plugin hammering mysql and everything crawls"
+      ]
+    },
+    {
+      "title": "Full-text search",
+      "aka": [
+        "FTS"
+      ],
+      "plain": [
+        "search inside long texts by word with the best matches first",
+        "typing repairing should also find repair",
+        "look through thousands of documents for a few words"
+      ],
+      "definition": "Searching documents by the words in them, using a special index of words. It understands word forms and ranks the best matches first, which a simple LIKE '%word%' filter cannot do.",
+      "sentence": "LIKE is fine for 500 notes, but with 80,000 repair reports we need full-text search.",
+      "method": "Index the words in titles and body text, match different word forms, rank title matches higher, and highlight the matching words in the results.",
+      "prompt": "Elevator technicians have typed 80,000 repair reports, and finding \"door sensor stuck\" with LIKE takes nine seconds. Add full-text search in PostgreSQL 16: a generated tsvector column with the title weighted higher, a GIN index, and 20 ranked results with a highlighted snippet. People should be able to type quotes and minus signs. What won't this handle?",
+      "use": "code",
+      "asks": [
+        "search box on my recipe blog should find soup even in the instructions",
+        "look for a phrase across all our pdf contracts and rank the closest",
+        "like percent keyword percent is too slow on my articles",
+        "students need to search lecture notes for any mention of enzymes",
+        "how do i add a proper google style search to my forum"
+      ]
+    },
+    {
+      "title": "Index",
+      "aka": [
+        "Database index"
+      ],
+      "plain": [
+        "make searching a big table fast",
+        "a lookup list like the one at the back of a book",
+        "stop the database from reading every row"
+      ],
+      "definition": "A sorted lookup structure, like the pages at the back of a book, that lets the database find rows without reading the whole table. It takes space and makes every write a little slower.",
+      "sentence": "Add an index on the booking date, and that page should drop from four seconds to a few milliseconds.",
+      "method": "Add a lookup structure only for columns that real queries filter or sort by, check the speed before and after, and remove unused ones.",
+      "prompt": "Nikhil's night bus app runs this every second: SELECT * FROM stops WHERE route_id = 12 AND arrives_at > now() ORDER BY arrives_at LIMIT 5. The table has 6 million rows and only a primary key. Which index fits, and why does the column order matter? Give me the PostgreSQL command that builds it without blocking writes, and a query to check after a week that it is really used.",
+      "use": "code",
+      "asks": [
+        "login lookup by email got slow since we passed a million users",
+        "add something so finding an invoice number is instant",
+        "my inserts got slower after i sped up every field",
+        "which fields of my booking table should i speed up first"
+      ],
+      "listed": [
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary",
+        "https://algomaster.io/roadmaps/backend"
+      ]
+    },
+    {
+      "title": "Composite index",
+      "aka": [
+        "Multicolumn index",
+        "Compound index"
+      ],
+      "plain": [
+        "one lookup list sorted by city and then by name",
+        "speed up a filter on two columns at once",
+        "does the order of columns matter for speed"
+      ],
+      "definition": "One index over several columns in a set order, like a phone book sorted by last name, then first name. It helps searches on the first column, or the first and second, but much less on the second alone.",
+      "sentence": "You've got the composite index the wrong way round: it starts with the date, but every query looks for one butcher first.",
+      "method": "Put columns tested for equality first and the range or sort column last, and drop single-column indexes that this one already covers.",
+      "prompt": "Can one composite index serve all three of these queries, or do I need two?\nA: WHERE shop_id = ? AND status = 'open' ORDER BY due_on\nB: WHERE shop_id = ? AND due_on < ?\nC: WHERE status = 'open'\nThe table is orders, 6 million rows, MySQL 8, with four butcher shops and 2 percent of orders open. Reason through the column order step by step, name what each query can and can't use, and finish with the CREATE INDEX statements.",
+      "use": "code",
+      "asks": [
+        "filter by shop and date together still slow though each one alone is quick",
+        "do i put status or created date first when speeding up both",
+        "find all smiths in toronto quickly in my contacts",
+        "my query sorts by price within a category and drags"
+      ]
+    },
+    {
+      "title": "Covering index",
+      "aka": [],
+      "plain": [
+        "the lookup list already holds everything the page needs",
+        "answer without opening the table at all",
+        "add extra columns to an index so it skips a step"
+      ],
+      "definition": "An index that holds every column a query needs, so the database can answer from the index and rarely has to open the table. PostgreSQL and SQL Server let you attach extra columns with INCLUDE.",
+      "sentence": "Add the price to that index and it becomes a covering index, so the list never has to touch the table.",
+      "method": "For the busiest read, include the few extra columns it returns in the index, keep the index narrow, and confirm the table is not read.",
+      "prompt": "Our door lock app runs this 900 times a second:\n\nSELECT code_hash, valid_until FROM door_codes WHERE door_id = $1 AND active;\n\nThe PostgreSQL 16 table has 30 million rows and one index, on door_id. Design a covering index with INCLUDE so this becomes an index-only scan. Show the EXPLAIN line I should see, explain why Heap Fetches can stay above zero until a vacuum, and estimate what the index costs in disk space and write speed.",
+      "use": "code",
+      "asks": [
+        "explain says heap fetches how do i get rid of them",
+        "product list only needs name and price why read the full record",
+        "make my dashboard count without touching the main storage",
+        "what does include do in create index"
+      ],
+      "caution": "Every extra column makes writes slower, so do this for a few hot queries, not for all of them."
+    },
+    {
+      "title": "Partial index",
+      "aka": [
+        "Filtered index"
+      ],
+      "plain": [
+        "index only the open orders and skip the finished ones",
+        "a smaller lookup list for just the rows I care about",
+        "allow one active subscription per customer but many old ones"
+      ],
+      "definition": "An index that covers only the rows meeting a condition, such as orders still open, so it stays small and quick to update. An expression index is different: it stores a calculated value, such as the lower-case email.",
+      "sentence": "Only two percent of the jobs are still open, so a partial index on those will be tiny.",
+      "method": "Index only the rows that the frequent query asks for, and repeat the same condition in the query so the index can be used.",
+      "prompt": "At the storm shelter, 3 million past check-ins sit in the same PostgreSQL table as the few hundred people inside right now: stays(id, person_id, bed, arrived_at, left_at). Create a partial index that makes \"who is in which bed now\" instant, and a unique one so a bed can't be given twice. Then show me a query that looks right but can't use them.",
+      "use": "code",
+      "asks": [
+        "only unpaid invoices matter so why speed up all ten years of them",
+        "let people reuse an email after they delete their account",
+        "create index with a where at the end",
+        "most tickets are closed and i search just the handful still waiting"
+      ],
+      "caution": "MySQL has no partial indexes. PostgreSQL, SQLite and SQL Server do."
+    },
+    {
+      "title": "Table bloat",
+      "aka": [
+        "Bloat",
+        "Database bloat"
+      ],
+      "plain": [
+        "the table takes far more disk space than its data",
+        "old deleted rows are still filling the disk",
+        "clean out leftover space so searches get faster again"
+      ],
+      "definition": "Wasted space left in a table or index by old row versions after many updates and deletes. PostgreSQL frees it for reuse with VACUUM, usually automatically; when that falls behind, files grow and queries slow down.",
+      "sentence": "The table holds 2 gigabytes of data but takes up 19 on disk, so that's serious table bloat.",
+      "method": "Measure how much of each table is wasted space, find out why the cleanup falls behind, and fix that before shrinking anything.",
+      "prompt": "Noise meters at a fish market update the same 5,000 rows every two seconds, and the PostgreSQL table has grown to 22 GB. Is this table bloat? Give me queries for dead rows, the last autovacuum and long-running transactions. Suggest autovacuum settings for this one table. Then compare VACUUM, VACUUM FULL and pg_repack: what each one locks and how much disk space it gives back. We can't pause writing for more than ten seconds.",
+      "use": "code",
+      "asks": [
+        "my postgres is 80 gb but only 10 gb of real stuff",
+        "deleted millions of log lines and free space did not come back",
+        "autovacuum cannot keep up with our sessions",
+        "database keeps growing even though we have the same number of customers",
+        "how do i shrink it without taking the shop offline"
+      ],
+      "source": "https://www.postgresql.org/docs/18/routine-vacuuming.html"
+    }
+  ]
+}

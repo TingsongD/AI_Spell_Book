@@ -1,0 +1,372 @@
+{
+  "topic": "AI code quality and risks",
+  "art": "guard",
+  "entries": [
+    {
+      "title": "Overeagerness",
+      "aka": [
+        "unrequested changes",
+        "overeager agent"
+      ],
+      "plain": [
+        "I asked for one small fix and it changed twelve files",
+        "the bot adds things nobody wanted",
+        "do only what I said and nothing more"
+      ],
+      "definition": "The habit of an AI agent to do more than you asked: extra features, tidied files, new options, renamed things. Every extra change has to be read and tested, and may break something that worked.",
+      "sentence": "Blame its overeagerness: I asked for a spelling fix and got a new settings page.",
+      "method": "Make only the change I asked for. If you notice something else worth doing, mention it at the end and leave it alone.",
+      "prompt": "The button on the picnic table order page says \"Recieve\". Correct the spelling, on that button only. You have a habit of overeagerness, so here are the limits: one file, one line, no formatting, no new tests, no renaming. If you spot the same mistake in other places, list them below your answer and wait for me. Show the diff before you save.",
+      "use": "code",
+      "asks": [
+        "asked for a color change and got a new settings page",
+        "claude created three readme files nobody requested",
+        "cursor renamed my functions without permission",
+        "how do I stop it from improving everything"
+      ]
+    },
+    {
+      "title": "Diff review",
+      "aka": [
+        "review the diff",
+        "reading the diff",
+        "reviewing AI-generated code"
+      ],
+      "plain": [
+        "look at every line the AI changed before I accept",
+        "show me the red and green lines",
+        "what exactly is different from yesterday"
+      ],
+      "definition": "Reading exactly which lines were added, changed or removed before you accept them, instead of trusting the summary. With AI-written code it is the main way to catch deleted checks and edits nobody asked for.",
+      "sentence": "I skipped the diff review on Tuesday, and that's how the login check disappeared.",
+      "method": "Show me the changes file by file, say in one line why each was needed, and point out anything deleted or outside my request.",
+      "prompt": "Before I accept this, guide me through a diff review. I'm a locksmith, not a programmer, so go file by file in plain words: what this line did before, what it does now, why you changed it. Begin with everything you deleted. Put a warning next to anything that touches payments, logins, customer addresses or stored data. Then tell me which three lines you would check twice if this were your shop, and how I can test each of them by clicking.",
+      "use": "code",
+      "asks": [
+        "git shows plus and minus lines what do I check",
+        "claude says done but should I trust it",
+        "I hit accept all and something vanished",
+        "spot sneaky edits in 30 files"
+      ]
+    },
+    {
+      "title": "Feedback loop",
+      "aka": [
+        "verification loop",
+        "self-correction loop",
+        "closing the loop"
+      ],
+      "plain": [
+        "let the bot see its own errors and try again",
+        "give the AI a way to check if its code works",
+        "run it and look at the result and fix it by itself"
+      ],
+      "definition": "A way for a coding agent to check its own work and try again: it changes the code, runs a test or opens the page, reads the result and corrects itself. The faster and clearer the check, the better the code.",
+      "sentence": "Give it a feedback loop, because without a test to run it just tells you everything works.",
+      "method": "After each change, run the check that would prove it wrong, read the output, fix what failed and repeat. Show me the final result, not only your claim.",
+      "prompt": "Build yourself a feedback loop before you fix anything. The bug: on our ski patrol map, avalanche zones drift away from the slopes when you zoom in. Write a script that opens the page with Playwright at three zoom levels and measures the pixel distance between one zone corner and its known landmark. Run it first, so we see the bug as numbers. Then change the code, rerun, and repeat until the drift is under 2 pixels at every level. Paste the numbers from before and after.",
+      "use": "code",
+      "asks": [
+        "claude writes something then never checks if it runs",
+        "hook up the test command so it knows when it failed",
+        "it keeps guessing because it can't see the console",
+        "let the bot learn from the compiler message"
+      ],
+      "listed": [
+        "https://code.claude.com/docs/en/glossary"
+      ]
+    },
+    {
+      "title": "Screenshot feedback",
+      "aka": [
+        "visual feedback loop",
+        "visual verification"
+      ],
+      "plain": [
+        "let the AI look at the page it made",
+        "show it a picture of what is wrong",
+        "keep fixing the layout until it looks right on a phone"
+      ],
+      "definition": "Letting a coding agent see a picture of what it built, compare it with the goal and correct it, instead of judging the code alone. Many layout faults, such as overlapping text, only show on the screen.",
+      "sentence": "Turn on screenshot feedback, because it swears the menu is centered and it clearly isn't.",
+      "method": "After each visual change, take a screenshot at phone and desktop width, compare it with the goal, name what is off, and fix it.",
+      "prompt": "Build the price page for our sewing machine repairs from mockup.png, and use screenshot feedback to check yourself. Take pictures with Playwright at 390 and 1280 pixels wide, compare each with the mockup, write down what differs in spacing, line breaks and color, fix it, and shoot again. Three rounds at most, then admit what still doesn't match.",
+      "use": "code",
+      "asks": [
+        "button overlaps the logo but claude thinks it's fine",
+        "use playwright so the bot can see the page",
+        "paste an image of the broken header",
+        "it can't tell the menu is cut off"
+      ]
+    },
+    {
+      "title": "Hallucinated API",
+      "aka": [
+        "hallucinated function",
+        "hallucinated method",
+        "invented function"
+      ],
+      "plain": [
+        "the AI used a command that doesn't exist",
+        "it looks right but the computer says not a function",
+        "made-up options in the code it gave me"
+      ],
+      "definition": "A function, method or option that the AI writes with full confidence although it was never part of the library. The name often sounds plausible, so you notice only when the code runs and fails.",
+      "sentence": "That's a hallucinated API, there has never been a sortByDistance method in that library.",
+      "method": "Use only functions you can find in the installed version, show where each unfamiliar one is defined, and never guess a name.",
+      "prompt": "You gave me canvas.exportPrintReady(), and the browser says it is not a function. I suspect a hallucinated API. For every method you call on this library, find where it is defined in node_modules, or write \"does not exist\". Replace each invented one with something real. Our print shop needs 300 dpi, so tell me if this library simply can't do that.",
+      "use": "code",
+      "asks": [
+        "typeerror undefined is not a function from chatgpt code",
+        "this pandas argument isn't in the docs",
+        "copilot made up a setting for stripe",
+        "searched the manual and the method isn't there"
+      ]
+    },
+    {
+      "title": "Package hallucination",
+      "aka": [
+        "hallucinated package",
+        "invented library",
+        "hallucinated dependency"
+      ],
+      "plain": [
+        "the AI told me to install something that does not exist",
+        "made-up add-on name in the generated code",
+        "is this download real or a trap"
+      ],
+      "definition": "When an AI tells you to install a software library that does not exist. Attackers can register such invented names with harmful code inside and wait for people to install them, a trick called slopsquatting.",
+      "sentence": "That import is a package hallucination, so don't run the install until someone finds the real library.",
+      "method": "Use only libraries already in my project. If a new one is needed, name its official source and maintainer, and let me confirm it before installing.",
+      "prompt": "Check this requirements.txt for package hallucination before anyone runs pip install. A chatbot wrote it for our hearing aid fitting tool. For each line: does it exist on PyPI, when was it first published, who maintains it, and does the name look like a misspelling of a well-known one? If you can't look something up, write \"not checked\" instead of guessing. Install nothing. [paste requirements.txt]",
+      "use": "code",
+      "asks": [
+        "npm says 404 for the library chatgpt recommended",
+        "pip install failed no matching distribution",
+        "is this package claude suggested malware",
+        "slopsquatting what is that"
+      ],
+      "caution": "A package that exists is not automatically safe; check its age, maintainer and source code too.",
+      "source": "https://socket.dev/glossary/slopsquatting",
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Reliability and safety"
+        }
+      ]
+    },
+    {
+      "title": "Outdated API usage",
+      "aka": [
+        "deprecated API suggestion"
+      ],
+      "plain": [
+        "the AI writes code for an old version",
+        "this worked two years ago but not now",
+        "it doesn't know about the latest update"
+      ],
+      "definition": "Code that was correct for an earlier version of a library but not for the one you have. Models learn from older code and stop learning at a certain date, so they often suggest calls that were since renamed or removed.",
+      "sentence": "Classic outdated API usage: it wrote the router code for version 5 and we're on 7.",
+      "method": "Check the installed version first, write for exactly that version, and tell me when a call you remember has since been replaced.",
+      "prompt": "Read package.json and the lock file and list the exact versions of React, the router and the test library. Then go through src/ and find outdated API usage: calls that are deprecated or gone in those versions. For each one give the old form, the current form and a link to the official upgrade page. Change them one library at a time and run the tests in between. Your own knowledge may be older than these versions, so trust the installed type files over your memory.",
+      "use": "code",
+      "asks": [
+        "chatgpt gives me react class components",
+        "code uses a removed openai call",
+        "tell claude I'm on next 15",
+        "warnings say this method will be removed soon",
+        "tutorial style from 2021 fails today"
+      ]
+    },
+    {
+      "title": "Placeholder code",
+      "aka": [
+        "stubbed implementation",
+        "elided code",
+        "lazy output"
+      ],
+      "plain": [
+        "it wrote rest of the code goes here",
+        "the function is empty and only pretends to work",
+        "the AI left out the middle part"
+      ],
+      "definition": "Unfinished code that looks complete: a comment such as \"rest stays the same\", a function that always returns true, or made-up data. It happens in long answers and is easy to miss, because the program may still run.",
+      "sentence": "The tax function is still placeholder code, it returns 0 for everybody.",
+      "method": "Write every part in full, with no skipped sections or fake data. If something can't be finished, stop and say exactly what is missing.",
+      "prompt": "Search this branch for placeholder code before the client sees it. Look for comments like \"implement later\" or \"existing code here\", functions that return a fixed value, empty catch blocks, sample names and prices, and buttons that do nothing. Group what you find by how badly it would mislead a user of our irrigation planner. Finish the ones you can and add a test for each. For the rest, make the app show \"not available yet\" instead of pretending.",
+      "use": "code",
+      "asks": [
+        "comment says todo implement later",
+        "it returns true every time no matter the input",
+        "chatgpt shortened my file with three dots",
+        "fake customer list still in the finished app"
+      ]
+    },
+    {
+      "title": "70% problem",
+      "aka": [
+        "seventy percent problem",
+        "last 30% problem"
+      ],
+      "plain": [
+        "the AI built most of my app fast and now it is stuck",
+        "why is finishing so much harder than starting",
+        "every fix breaks something else near the end"
+      ],
+      "definition": "The pattern where AI builds the first 70 percent of an app very quickly, but the rest, such as edge cases, security and odd bugs, takes real skill and most of the time. The number is a rough image, not a measurement.",
+      "sentence": "We've hit the 70% problem: the demo looks finished, but nobody can say what happens when two people book the same slot.",
+      "method": "List everything that still separates this demo from something real people can rely on, ordered by risk, and say which parts need an experienced developer.",
+      "prompt": "I think I'm stuck in the 70% problem. In one weekend you and I built a booking app for a shared pottery studio, and since then each fix has broken something else. Stop adding features. Read the project and list honestly what is missing for real use: double bookings, lost signal, refunds, who can see whose data, backups. For each item, say how you'd prove it works and whether I should pay a professional for it. Then we fix only the riskiest one.",
+      "use": "code",
+      "asks": [
+        "my app looks finished but login and payments never quite work",
+        "fixed one bug and two more appeared for weeks",
+        "got a demo in one evening and stuck for a month",
+        "non coder can't get the final stretch done"
+      ],
+      "listed": [
+        "https://addyosmani.com/agentic-engineering/"
+      ]
+    },
+    {
+      "title": "AI slop",
+      "aka": [
+        "slop"
+      ],
+      "plain": [
+        "long empty text that a machine clearly wrote",
+        "code with ten layers for a simple job",
+        "it looks like work but nobody checked it"
+      ],
+      "definition": "Low-quality AI output that is passed on without care. In code it means needless layers, repeated functions, comments that say nothing and files nobody reads. The problem is less the tool than the missing check.",
+      "sentence": "Half of that pull request is AI slop, there are three helper files that nothing uses.",
+      "method": "Remove what adds length but no value: unused code, comments that repeat the line, needless layers and checks for things that can't happen.",
+      "prompt": "Clean the AI slop out of this branch without changing what the app does. It's a one-page order form for frozen dumplings, and somehow it has 31 files. Delete unused helpers, comments that repeat the code, wrappers with a single caller, and error handling for cases that can't happen. Run the tests after each step and report the line count before and after.",
+      "use": "code",
+      "asks": [
+        "linkedin posts all sound the same robotic way",
+        "coworker sends me ten pages from chatgpt he didn't read",
+        "weird fake pictures flooding my feed",
+        "pull request full of junk nobody understood"
+      ]
+    },
+    {
+      "title": "Comprehension debt",
+      "aka": [
+        "cognitive debt"
+      ],
+      "plain": [
+        "we shipped code that none of us can explain",
+        "the program works but nobody knows how",
+        "falling behind on reading what the AI wrote"
+      ],
+      "definition": "The gap between how much code a project has and how much of it the team truly understands. It grows quickly when AI writes faster than people read, and it is paid back later as slow, risky fixes.",
+      "sentence": "The tests pass, but the comprehension debt worries me, because Bram is the only one who has read the scheduling code.",
+      "method": "Explain this code until I could change it safely myself: its purpose, the main path, the risky parts and why it was built this way. Then quiz me.",
+      "prompt": "Nobody on my team can explain src/bidding/, which an AI wrote in March for our auction house. Help us pay down that comprehension debt. Give me a one-page tour in plain English: what goes in, what comes out, and the path a single bid takes. Point out code that looks clever but has no clear reason. Then ask me five questions, one at a time, about odd cases such as two equal bids in the same second, and correct me with line numbers.",
+      "use": "code",
+      "asks": [
+        "only claude knows how our payment part functions",
+        "my team accepts so much generated stuff that we're lost",
+        "can't answer the client's question about our own app",
+        "scared to touch the module nobody read"
+      ],
+      "source": "https://addyosmani.com/blog/comprehension-debt/"
+    },
+    {
+      "title": "AI code review",
+      "aka": [
+        "AI reviewer",
+        "AI pull request review"
+      ],
+      "plain": [
+        "let a bot check my change before a person does",
+        "robot comments on my code",
+        "get quick remarks on mistakes while my colleague is asleep"
+      ],
+      "definition": "An AI reads a proposed change and comments on likely bugs, risks and missing tests, usually before a person looks. It is fast and never tired, but it raises false alarms and doesn't know your business.",
+      "sentence": "The AI code review caught the missing null check, but a person noticed we were solving the wrong problem.",
+      "method": "Review my change for real defects only, give proof and a confidence level for each, and list what needs a person's judgment.",
+      "prompt": "Set up an AI code review that runs on every pull request in our GitHub repo. Write the instructions it should follow for a Django app that stores hearing aid prescriptions. It should look for leaked patient data, missing permission checks, wrong money rounding and untested branches, and stay silent about style. Five comments at most, each with the line, a way to trigger the problem and a confidence level. It may never approve or merge. Explain which data leaves our servers, so I can clear it with whoever handles privacy here.",
+      "use": "code",
+      "asks": [
+        "coderabbit or copilot on our pull requests",
+        "I work alone and have nobody to read my commits",
+        "machine left 30 remarks on my merge request",
+        "is it enough if only a bot approved it"
+      ],
+      "caution": "Treat it as a first pass, never as the only approval."
+    },
+    {
+      "title": "Self-review prompt",
+      "aka": [
+        "self-critique",
+        "reflection step",
+        "self-review"
+      ],
+      "plain": [
+        "check your own work before you hand it in",
+        "ask the AI what is wrong with its answer",
+        "find the mistakes in what you just wrote"
+      ],
+      "definition": "An instruction that makes the model look for faults in its own work before it calls the job finished. It catches slips and forgotten requirements, but the model often misses errors that come from its own wrong assumption.",
+      "sentence": "Put a self-review prompt at the end of the task, it usually finds two things it forgot.",
+      "method": "Before you finish, compare your work with every requirement, try to break it, fix what you find, and tell me what you changed.",
+      "prompt": "You've finished the delivery calculator. Now a self-review prompt, before I open it: pretend a stranger wrote this code and you want to find the bug that would embarrass them. Go back to my original request line by line and mark each point done, partly done or missed. Try a weight of zero, a zip code with a space, and a Sunday. Run it, don't just read it. Fix what fails and tell me which weakness you decided to leave.",
+      "use": "code",
+      "asks": [
+        "proofread your own essay before showing me",
+        "tell claude to double check the math",
+        "are you sure about that",
+        "grade your reply and fix the weak parts"
+      ],
+      "caution": "A model often agrees with itself, so for important code add tests or a second reviewer."
+    },
+    {
+      "title": "Cross-model review",
+      "aka": [
+        "second-opinion review"
+      ],
+      "plain": [
+        "ask a different AI to check the first one",
+        "get a second opinion from another bot",
+        "two assistants disagree and I need to know who is right"
+      ],
+      "definition": "Having a different AI model check work that the first one wrote. Another model tends to make different mistakes, so it can spot what the author overlooks, though two models can still be wrong together.",
+      "sentence": "For anything with money we do a cross-model review, and they disagree more often than you'd think.",
+      "method": "Review this as an outsider who did not write it, state which claims you verified yourself, and mark where you disagree with the author.",
+      "prompt": "This is a cross-model review: another AI wrote the change below, and I want your independent opinion. The job was to stop two customers from booking the same river lock time slot. Work out how you would solve it before you read the diff, then compare. Look for a gap between checking that a slot is free and saving the booking. Report at most five points, marking each as proven by a test, likely, or just taste. [paste the diff]",
+      "use": "code",
+      "asks": [
+        "let gemini look over what claude wrote",
+        "chatgpt says safe and claude says bug",
+        "is it useful to have gpt judge another model's pull request",
+        "fresh eyes from a rival assistant on my contract code"
+      ]
+    },
+    {
+      "title": "AI-generated tests",
+      "aka": [
+        "AI test generation",
+        "test generation",
+        "unit test generation"
+      ],
+      "plain": [
+        "let the bot write checks for my code",
+        "does this test really prove anything",
+        "make tests for the strange cases I didn't think of"
+      ],
+      "definition": "Tests written by a model for existing or new code. They save a lot of typing, but the model may simply copy what the code does now, bugs included, so each one needs a check against the real rules.",
+      "sentence": "We had 200 AI-generated tests, all green, and not one of them checked the refund amount.",
+      "method": "Write tests from the rules I describe, not from what the code does now, and show that each one fails when the code is broken.",
+      "prompt": "Write tests in pytest for price_quote(), which prices wall paint. The rules: under 5 liters full price, from 5 liters 8 percent off, trade customers another 5 percent on the reduced price, never below cost. Take expected values from these rules, not from running the function. Because AI-generated tests like to agree with the code, break the function in three ways afterwards and show that a test catches each. If code and rules disagree, keep the failing test and tell me.",
+      "use": "code",
+      "asks": [
+        "write jest cases for my cart function",
+        "claude's checks all pass but the app is broken",
+        "coverage went up and I still don't trust it",
+        "legacy project with zero checks where do I begin"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "topic": "Context for coding agents",
+  "art": "note",
+  "entries": [
+    {
+      "title": "Context file",
+      "aka": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "rules file",
+        "agent instructions file",
+        "memory file",
+        "steering file"
+      ],
+      "plain": [
+        "a note in my project that tells the AI how we work",
+        "stop explaining the same things every time I start a chat",
+        "what the bot should read before it begins"
+      ],
+      "definition": "A short file of project facts, commands and rules that a coding agent reads at the start of each session. Extra ones can sit in subfolders, or be limited to certain paths, and apply only to the code there.",
+      "sentence": "Put the test command in the context file, otherwise it guesses a new one every morning.",
+      "method": "Read the project and write a short instructions file for future sessions: only facts you could not guess from the code, such as commands, rules and traps.",
+      "prompt": "Our context file has grown to 600 lines, and you keep ignoring parts of it. Cut AGENTS.md to under 80. The project is a Laravel app where a dog groomer's clients book appointments. Keep the commands to run, test and seed the database, the rule that prices are stored in cents, and the three mistakes under \"Never again\". Drop anything a linter already checks or that you can see in the code. Move the rules that only matter for text messages into app/Sms/AGENTS.md. Show me what you removed and why.",
+      "use": "code",
+      "asks": [
+        "claude keeps using npm though we use pnpm",
+        "what markdown in the root does codex pick up",
+        "what do I put in the instructions for my repo",
+        "how long may the notes for my robot be"
+      ],
+      "caution": "Keep it short and current; a long or outdated file makes the agent follow wrong rules or miss the right ones.",
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding",
+        "https://mainmatter.com/blog/2026/08/25/agentic-engineering-glossary/"
+      ]
+    },
+    {
+      "title": "Project conventions",
+      "aka": [
+        "house rules",
+        "project rules"
+      ],
+      "plain": [
+        "how we do things in this project",
+        "the names and commands and habits everyone here follows",
+        "tell the bot our way before it writes anything"
+      ],
+      "definition": "The habits a particular project follows: commands to run, naming, folder layout, style and things never to touch. A coding agent can't guess them, so people write them down where the agent reads them first.",
+      "sentence": "It writes fine code, just not ours, so add our project conventions to the file it reads at the start.",
+      "method": "Follow the naming, folder layout, commands and style already used in this project, and ask before introducing a new pattern or library.",
+      "prompt": "Study this repository and write down its project conventions as you find them, not as you wish they were: commands to install, test and lint, how files and tests are named, how errors are handled, what nobody edits by hand. Give one real file as proof for each rule. Where the code disagrees with itself, ask me which way wins. Save it as AGENTS.md, under 60 lines.",
+      "use": "code",
+      "asks": [
+        "we say invoices and never bills in our code",
+        "new helper doesn't know we use tabs and pnpm",
+        "never edit the generated folder",
+        "claude names files differently than we do"
+      ]
+    },
+    {
+      "title": "Progressive disclosure of context",
+      "aka": [
+        "on-demand context loading"
+      ],
+      "plain": [
+        "give the bot the long instructions only when it needs them",
+        "a short main note that points to longer notes",
+        "stop filling every chat with rules that don't matter today"
+      ],
+      "definition": "Giving a model a short overview first and letting it open detailed instructions only when a task calls for them. This keeps its limited memory free for the work, instead of filling it with rules for other jobs.",
+      "sentence": "With progressive disclosure of context, the agent reads one line about invoices and opens the full guide only when it touches them.",
+      "method": "Keep the main instructions short, move details into separate files by topic, and say in one line when each file should be opened.",
+      "prompt": "Our AGENTS.md has grown to 900 lines and the agent now ignores half of it. Restructure it for progressive disclosure of context. Keep only what matters in every task, 50 lines at most: commands, layout, hard limits. Move the rest into /agent-docs, one file each for payments, printing customs labels, database changes and releases. In the main file, add one line per topic that says exactly when to open it. Lose no rule, and list any two that contradict each other.",
+      "use": "code",
+      "asks": [
+        "my instructions file is 900 lines and claude ignores half",
+        "skill folders that load when relevant",
+        "index with links to detailed md files",
+        "token budget wasted on deployment rules during css work"
+      ]
+    },
+    {
+      "title": "Context priming",
+      "aka": [
+        "priming prompt",
+        "priming the agent"
+      ],
+      "plain": [
+        "let the AI read the important files before it starts",
+        "warm up the assistant with my project first",
+        "look around and tell me what you understood before you change anything"
+      ],
+      "definition": "Starting a session by having the agent read the key files and say back what it understood, before you give it the real task. Mistakes in its picture of the project show up while they are still cheap.",
+      "sentence": "Two minutes of context priming, and it stopped inventing a second booking table.",
+      "method": "Before starting, read the files that matter for this task, summarize how they work together, and tell me what you're still unsure about.",
+      "prompt": "Context priming first, no code yet. Read README.md, the schema, everything in src/tides and the last ten commits. Then tell me in ten lines how this app decides whether a ship may enter the harbor, which file I'd open to change the limit, and what surprised you. Label guesses as guesses. I'll correct you, and only then give you the task.",
+      "use": "code",
+      "asks": [
+        "prime command at the start",
+        "read readme and schema then summarize",
+        "claude codes without knowing the project",
+        "first message of the day for my assistant",
+        "get it up to speed"
+      ]
+    },
+    {
+      "title": "Context packing",
+      "aka": [
+        "repo packing",
+        "codebase packing"
+      ],
+      "plain": [
+        "put my whole project into one text file for the AI",
+        "copy many files at once into a chat",
+        "squeeze the code together so the bot sees everything"
+      ],
+      "definition": "Joining many project files into one long text, with file names as headings, so that it can be pasted into a chat. Good packing leaves out what the model doesn't need, such as generated files and images.",
+      "sentence": "The chat window can't open our repo, so I used context packing and pasted the lot as one file.",
+      "method": "Combine only the files that matter into one text, put the path above each, and leave out generated files, secrets and duplicates.",
+      "prompt": "Write a small Python script, pack.py, for context packing. It walks a folder and joins the source files into one Markdown file, each under its path, with a folder tree at the top. Respect .gitignore, skip images, lock files and anything over 200 KB, and refuse to continue if it finds something that looks like a password or key. Print the estimated token count and the five biggest files. Add a --only option for one subfolder.",
+      "use": "code",
+      "asks": [
+        "paste 40 files in chatgpt",
+        "whole github repo to gemini",
+        "zip isn't accepted so how do I hand over my source",
+        "one txt with all my scripts"
+      ],
+      "caution": "Check the packed text for passwords and customer data before you paste it anywhere."
+    },
+    {
+      "title": "Fresh session",
+      "aka": [
+        "clear the context",
+        "clean session",
+        "start a new chat"
+      ],
+      "plain": [
+        "the bot is confused so begin again from zero",
+        "wipe the conversation before the next job",
+        "it keeps going back to an idea I already dropped"
+      ],
+      "definition": "Starting over with an empty conversation instead of continuing a long one. Old errors, dropped ideas and unrelated files no longer pull the model in the wrong direction, but it also forgets everything you didn't write down.",
+      "sentence": "After the third failed fix, open a fresh session and describe the problem from scratch.",
+      "method": "Treat this as a new start: use only what I give you here and what is in the files, not earlier attempts or assumptions.",
+      "prompt": "This is a fresh session, because the last one went in circles for an hour. Facts only: bookings made after 11 p.m. land on the wrong day, but only for the caravan park in the second time zone. Changing the database column did not help and is undone. Reproduce the bug with a failing test before you suggest a cause.",
+      "use": "code",
+      "asks": [
+        "claude gets dumber after two hours",
+        "it apologizes and repeats the same wrong repair",
+        "should I open another window for the next feature",
+        "leftovers from this morning's topic confuse the answers"
+      ],
+      "caution": "Save decisions and open problems in a file first, because the new conversation knows nothing about the old one."
+    },
+    {
+      "title": "Session handoff",
+      "aka": [
+        "handoff note",
+        "handoff prompt",
+        "handoff document"
+      ],
+      "plain": [
+        "write a summary so the next chat can continue",
+        "the conversation got too long and I need to move",
+        "tell tomorrow's assistant where we stopped"
+      ],
+      "definition": "A written summary at the end of one session that lets a new one continue: the goal, what is done, what failed, open decisions and the next step. It replaces rereading the whole old conversation.",
+      "sentence": "Before you close that window, ask it for a session handoff or we'll explain everything twice.",
+      "method": "Summarize the goal, the current state, what was tried and failed, the decisions with reasons, and the exact next step for someone starting cold.",
+      "prompt": "We're stopping here, so write a session handoff to HANDOFF.md for an agent that has seen none of this. State the goal in one sentence, what works now and how you know, the two approaches that failed and why, and decisions I made that must not be reopened. List changed files that aren't committed. Finish with the single next step and the command that shows whether it worked. Keep it to one page and leave out the story.",
+      "use": "code",
+      "asks": [
+        "context limit reached what now",
+        "write what we did for the next claude",
+        "shift change notes like nurses but for ai",
+        "move from chatgpt to claude without explaining twice",
+        "compact lost the details"
+      ]
+    },
+    {
+      "title": "File reference",
+      "aka": [
+        "file mention",
+        "tagging a file",
+        "@ file mention"
+      ],
+      "plain": [
+        "point the bot to the exact file instead of describing it",
+        "use the at sign to show which document I mean",
+        "stop it from searching the whole project"
+      ],
+      "definition": "Naming the exact file, and sometimes the line, that the assistant should read, often by typing @ and the path. It saves the agent from searching and stops it from editing a similar file by mistake.",
+      "sentence": "Add a file reference next time, because we have three files called helpers and it picked the wrong one.",
+      "method": "Read exactly the files and lines I name before you answer, say if one doesn't exist, and tell me before opening others.",
+      "prompt": "The washing machine timer in our laundromat app shows minus one minute at the end. Work from these file references: @src/timer/countdown.ts, lines 40 to 85, for the bug, and @src/timer/dryer.ts, which already does it right. Copy the dryer's approach. Add a test to @tests/countdown.test.ts and touch nothing else. If the cause turns out to be somewhere outside these files, stop and tell me.",
+      "use": "code",
+      "asks": [
+        "it edits the wrong button file because there are three",
+        "drag a document into the chat so it knows",
+        "mention line 40 to 60 of my script",
+        "save tokens by giving the path"
+      ]
+    },
+    {
+      "title": "Repo map",
+      "aka": [
+        "repository map",
+        "codebase map",
+        "repomap"
+      ],
+      "plain": [
+        "a table of contents for my code",
+        "show the AI what is where without sending everything",
+        "short list of files and what is inside each"
+      ],
+      "definition": "A compact outline of a codebase that lists files with their main classes and functions, but not the code inside them. It lets a model see the whole project cheaply and choose which files to open.",
+      "sentence": "Generate the repo map first, it's two pages instead of two hundred thousand lines.",
+      "method": "Outline the project as a short tree of folders, files and main functions with one line each, before opening any file in full.",
+      "prompt": "Write a script that builds a repo map for this TypeScript project. For every source file, print the path and its exported classes and functions with their parameters, nothing from inside the bodies. Put the most imported files first and stop at 4,000 tokens. Then, using the map alone, tell me where parking fees are calculated, and open that file to check whether you were right.",
+      "use": "code",
+      "asks": [
+        "aider has something with ranked symbols",
+        "outline of 500 files under 2k tokens",
+        "claude doesn't know which folder has billing",
+        "tree command plus function names"
+      ]
+    },
+    {
+      "title": "Codebase indexing",
+      "aka": [
+        "codebase index",
+        "repository indexing"
+      ],
+      "plain": [
+        "let the AI find code by what it does and not by exact words",
+        "get my whole project ready so the bot can look things up",
+        "ask where something happens without knowing the file name"
+      ],
+      "definition": "Preparing a project so an AI tool can find code by meaning, not just exact words. The code is split into pieces and turned into number lists called embeddings, which makes semantic code search possible.",
+      "sentence": "Turn on codebase indexing before you ask where refunds are handled, because our function names are terrible.",
+      "method": "Search the project by what the code does, not only by exact words, and show the file and line for every match you rely on.",
+      "prompt": "Build a small codebase indexing script in Python for our 900-file fish market inventory. Split files by function or class, not by length. Skip generated code and anything in .gitignore. Store each piece's path, line range and embedding in SQLite, and re-index only files whose hash changed. Add a search command that returns the five best matches. Test it with questions that share no words with the answer, such as \"where do we refuse a late order?\" for a function called cutoffGuard. Tell me whether any code leaves my machine.",
+      "use": "code",
+      "asks": [
+        "cursor says syncing or 87 percent done",
+        "where do we send the welcome mail in this repo",
+        "embeddings of my source",
+        "does my company code get uploaded",
+        "ask in plain words and jump to the place"
+      ],
+      "listed": [
+        "https://mainmatter.com/blog/2026/08/25/agentic-engineering-glossary/"
+      ]
+    },
+    {
+      "title": "Agentic search",
+      "aka": [
+        "agentic code search",
+        "just-in-time retrieval"
+      ],
+      "plain": [
+        "let the bot look for the right files by itself",
+        "it searches and reads and searches again until it knows enough",
+        "no need to prepare an index first"
+      ],
+      "definition": "Letting the agent find what it needs while it works, by listing folders, searching for words and opening files step by step. The alternative is to prepare an index beforehand or paste the files in yourself.",
+      "sentence": "We dropped the vector index, because plain agentic search finds the right file in two or three tries.",
+      "method": "Find the relevant files yourself with search tools, follow each lead to where it is defined and used, and list what you read.",
+      "prompt": "Somewhere in this old codebase, bookings get a 15 percent winter discount, and nobody remembers where. Use agentic search: try the obvious words first, then the number in different forms (0.15, 0.85, 15), then the places where a price is written to the database. Keep a short log of each search and what it told you. Stop when you can show the exact line and every place that calls it. Don't change it, just explain it to me.",
+      "use": "code",
+      "asks": [
+        "claude opens file after file on its own what is it doing",
+        "like a detective following leads through my folders",
+        "does it need embeddings for a small repo",
+        "it burns tokens hunting for the login code"
+      ]
+    },
+    {
+      "title": "Reference implementation",
+      "aka": [
+        "reference example",
+        "pattern file",
+        "exemplar file"
+      ],
+      "plain": [
+        "copy the way this other file does it",
+        "here is a good one so make yours look like that",
+        "use our best page as the model for the new one"
+      ],
+      "definition": "Existing code that you point to as the model for new work, so the result has the same structure, names and tests. In the wider software world, it also means the official example program for a standard.",
+      "sentence": "Use the invoice screen as the reference implementation and don't invent a new way to load data.",
+      "method": "Study the example file I name, copy its structure, naming, error handling and tests, and list every place where you had to differ.",
+      "prompt": "Add a \"winter tires\" storage page to our Laravel garage app. Your reference implementation is the trail shoes page: ShoeController, its form request, its two Blade views and its feature test. Match the structure file by file, including how it handles an empty list and a failed save. The one real difference is that tires come in sets of four, so a customer can't store three. When you finish, show a two-column list of old file and new file.",
+      "use": "code",
+      "asks": [
+        "do it like users.controller.ts",
+        "every report page should resemble the sales one",
+        "claude invents a new structure each time",
+        "which screen is our gold standard",
+        "follow the pattern of the first test"
+      ],
+      "caution": "Choose the example carefully, since its mistakes get copied too."
+    },
+    {
+      "title": "Documentation grounding",
+      "aka": [
+        "grounding in documentation",
+        "docs grounding"
+      ],
+      "plain": [
+        "give the AI the real manual so it stops guessing",
+        "read the official page before writing the code",
+        "answer only from the instructions I give you"
+      ],
+      "definition": "Giving the model the current official documentation and telling it to work from that instead of its memory. It cuts down invented functions and old syntax, above all with libraries that are new or change often.",
+      "sentence": "Without documentation grounding it kept writing the old payment calls, so now it reads the current page first.",
+      "method": "Read the official documentation for the installed version first, base every call on it, and say so when the documentation doesn't cover something.",
+      "prompt": "I need a parking app screen that scans license plates with the camera, in Expo. Use documentation grounding here, since this library changes a lot: check the installed version in package.json, open the official docs for exactly that version, and quote the two or three lines you rely on. Then write the screen, with a clear message when the camera permission is refused. If the docs don't show how to do something, tell me and don't fill the gap from memory.",
+      "use": "code",
+      "asks": [
+        "paste the stripe page into the chat before asking",
+        "model remembers the old syntax so feed it the new guide",
+        "quote the paragraph of the handbook you used",
+        "claude keeps inventing options for my database driver"
+      ]
+    },
+    {
+      "title": "Agent-friendly codebase",
+      "aka": [
+        "AI-ready codebase",
+        "agent-ready codebase"
+      ],
+      "plain": [
+        "make my project easy for AI helpers to work in",
+        "tidy the code so the bot stops getting lost",
+        "why does the assistant do well in one project and badly in another"
+      ],
+      "definition": "A project set up so AI agents can work in it safely: short docs, one-command setup, fast tests, clear names and helpful errors. How easily agents can use a product or project is called agent experience, or AX.",
+      "sentence": "Make it an agent-friendly codebase first, because right now the tests take forty minutes and nobody knows the setup steps.",
+      "method": "Check how easy this project is for a newcomer or an AI agent: setup, test speed, docs, names and error messages. Rank the fixes by effort and gain.",
+      "prompt": "Pretend you just cloned this repo and know nothing about it. It's the Java booking system of a high school gym, passed between four volunteers over eleven years. Try to run the tests using only what is written here, and log every place you had to guess. Then list what would make it an agent-friendly codebase, cheapest fix first. Do only the first two.",
+      "use": "code",
+      "asks": [
+        "agents fail in our legacy repo but shine in the new one",
+        "one command to run everything",
+        "tests take 40 minutes and claude gives up",
+        "what should we fix before giving codex access",
+        "readable errors for robots"
+      ],
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding"
+      ]
+    }
+  ]
+}

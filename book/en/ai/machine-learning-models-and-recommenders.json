@@ -1,0 +1,1398 @@
+{
+  "topic": "Machine learning models and recommenders",
+  "art": "logic",
+  "entries": [
+    {
+      "title": "Linear regression",
+      "aka": [
+        "Ordinary least squares",
+        "OLS regression"
+      ],
+      "plain": [
+        "draw the best straight line through the dots",
+        "how much does the price go up for each extra meter",
+        "predict a number from a few other numbers"
+      ],
+      "definition": "A model that predicts a number as a weighted sum of inputs, with the weights chosen to keep the squared errors small. With one input it is a straight line; with several it is called multiple regression.",
+      "sentence": "The linear regression says each extra square meter of wall adds about 13 minutes, which matches what the crew feels.",
+      "method": "Fit a straight-line relationship between the inputs and the number to predict, explain each weight in everyday units, and check the errors for patterns.",
+      "prompt": "Drywall jobs, wall area in square meters and hours worked: 20 and 5, 35 and 8, 50 and 11, 60 and 14, 80 and 17, 100 and 22. Fit a linear regression by hand and show the steps. Explain the slope to Hector, who writes the quotes, and say why nobody should use this line for 400 square meters.",
+      "use": "chat",
+      "asks": [
+        "how many extra sales per 100 dollars of ads",
+        "excel trendline and the equation next to it",
+        "estimate rent from square feet",
+        "does an additional year of school raise pay and by how much",
+        "slope and r squared for my lab report"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Ridge regression",
+      "aka": [
+        "L2 regularization",
+        "Ridge penalty",
+        "Tikhonov regularization"
+      ],
+      "plain": [
+        "stop two similar columns from fighting over the credit",
+        "keep all inputs but shrink their weights",
+        "calm down a line that swings too much"
+      ],
+      "definition": "Linear regression with a penalty on large weights (the squared, or L2, penalty). Every input stays in but is pulled toward zero, which steadies the model when inputs overlap or examples are few.",
+      "sentence": "Floor area and number of rooms say nearly the same thing, so use ridge regression to stop their weights flipping around.",
+      "method": "Keep all the inputs but penalize large weights, scale the inputs first, choose the penalty strength by cross-validation, and compare with the unpenalized version.",
+      "prompt": "My rice yield model has 60 terraces and 25 soil measurements, many of them near copies of each other. Plain regression gives weights like +900 and -870 for two kinds of nitrogen. Switch to ridge regression in scikit-learn: scale first, choose alpha by cross-validation on a log scale, and plot how the 25 weights shrink as alpha grows. Compare the error with the plain version on held-out terraces, and tell me in two lines why the wild weights calmed down.",
+      "use": "code",
+      "asks": [
+        "height in inches and also in centimeters makes my coefficients go mad",
+        "plus and minus signs flip every time i add a row",
+        "alpha value that tames huge coefficients",
+        "40 columns that all move together and i do not want to delete any"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Lasso regression",
+      "aka": [
+        "L1 regularization",
+        "Lasso penalty",
+        "Lasso"
+      ],
+      "plain": [
+        "let the model throw away the useless columns itself",
+        "set the weights of weak inputs to exactly zero",
+        "find the few things that matter out of many"
+      ],
+      "definition": "Linear regression with a penalty on the absolute size of the weights (the L1 penalty). It can push weak inputs to exactly zero, so it picks a short list of inputs while it fits.",
+      "sentence": "Lasso regression kept seven of the 300 questions, so the next survey fits on one page.",
+      "method": "Penalize the weights so that weak inputs drop to zero, list the inputs that survive, and check whether the same ones survive on resampled data.",
+      "prompt": "A school nurse wants a shorter form: 48 questions, 900 students, one result (days absent next term), names already removed. Use lasso regression (glmnet in R) to find which questions carry the signal. Choose lambda by cross-validation and take the simpler \"one standard error\" option. Then repeat on 100 resamples and count how often each question survives. List those kept in at least 80, and warn me about pairs of similar questions where the choice is a coin toss.",
+      "use": "code",
+      "asks": [
+        "300 columns and i want the ten that count",
+        "which survey questions can i delete",
+        "my formula is too long to explain to the boss",
+        "pick variables automatically for a small medical study",
+        "most genes should have no effect at all"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Elastic net",
+      "aka": [],
+      "plain": [
+        "mix of shrinking the weights and dropping columns",
+        "keep groups of similar inputs together but still cut the junk",
+        "halfway between the two penalty methods"
+      ],
+      "definition": "Linear regression that mixes the ridge and lasso penalties. It can drop useless inputs as lasso does, but tends to keep groups of related inputs together instead of picking one of them almost at random.",
+      "sentence": "Lasso kept choosing a different sensor every week, so we moved to elastic net.",
+      "method": "Combine the shrinking and the dropping penalty, tune their mix and strength together, and report which inputs remain and which related ones stay as a group.",
+      "prompt": "Greenhouse in winter: 90 sensors, many hanging side by side, and only 400 days of data. Predict the next day's heating bill with elastic net. Use ElasticNetCV with l1_ratio values 0.1, 0.5, 0.9 and 1, and time-ordered folds. Show how many sensors remain, whether neighbors stay together, and the error next to pure lasso.",
+      "use": "code",
+      "asks": [
+        "tried the one that deletes and the one that shrinks and want both",
+        "it randomly keeps one of my five twin columns",
+        "l1 ratio setting what is it",
+        "correlated genes should stay in as a team"
+      ],
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf",
+        "https://www.lightly.ai/glossary/optimization-algorithms"
+      ]
+    },
+    {
+      "title": "Logistic regression",
+      "aka": [
+        "Logit model"
+      ],
+      "plain": [
+        "how likely is it from 0 to 100 percent that this will happen",
+        "predict yes or no with a probability",
+        "chance that a customer will not come back"
+      ],
+      "definition": "A simple model that turns a weighted sum of inputs into a probability between 0 and 1, used for yes-or-no outcomes. The version for more than two classes is called multinomial or softmax regression.",
+      "sentence": "Start with logistic regression, because if it gets 82 percent, the fancy model has to earn its place.",
+      "method": "Predict the probability of a yes from a weighted mix of inputs, explain how each input shifts the odds, and check that the probabilities are realistic.",
+      "prompt": "People sign up for our swimming classes but never come back after the first one. Fit a logistic regression with statsmodels on signups.csv: came_back (0 or 1) from age, distance to the pool, price paid, booked with a friend, and days between sign-up and first class. Report odds ratios with confidence intervals and put each into one plain sentence. Check calibration in ten groups. Then list the 20 people who are most on the fence, for Noor to call.",
+      "use": "code",
+      "asks": [
+        "chance that a student passes given hours studied",
+        "will this visitor buy or leave as a percentage",
+        "what does an odds ratio of 2 mean",
+        "estimate risk of diabetes from age and weight",
+        "score leads between zero and one"
+      ],
+      "caution": "Despite its name, it is used for yes-or-no and category answers, not for predicting amounts.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Generalized linear model",
+      "aka": [
+        "GLM"
+      ],
+      "plain": [
+        "predict how many times something will happen per day",
+        "regression for counts and rates instead of plain amounts",
+        "straight line method that also fits yes or no"
+      ],
+      "definition": "A family that extends linear regression to other outcomes, such as counts, rates or yes-or-no, through a link function. Poisson regression, for counts like calls per hour, and logistic regression both belong to it.",
+      "sentence": "Calls per hour can't go below zero, so use a GLM with a Poisson family, not a straight line.",
+      "method": "Choose the outcome type first, count, rate, yes-or-no or amount, then fit the matching model and explain the effects as multipliers or odds.",
+      "prompt": "Taxi calls per hour, two years of data. Ordinary regression predicts minus three calls at 4 a.m. Refit it as a generalized linear model in R: Poisson with a log link, hour, weekday, rain, and an offset for the number of drivers on duty. Test for overdispersion and switch to negative binomial if needed. Turn the rain effect into one sentence for the dispatcher.",
+      "use": "code",
+      "asks": [
+        "number of calls per hour at our helpdesk is never negative",
+        "accidents per intersection as the outcome",
+        "my counts are mostly 0 1 2 and the line predicts minus one",
+        "insurance claims per year by driver age",
+        "log link what is that"
+      ],
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf",
+        "https://christophm.github.io/interpretable-ml-book/"
+      ]
+    },
+    {
+      "title": "Quantile regression",
+      "aka": [],
+      "plain": [
+        "predict the bad day and not just the average day",
+        "a number that reality stays under nine times out of ten",
+        "guess the high end and low end of a result"
+      ],
+      "definition": "Regression that predicts a chosen percentile, such as the 90th, instead of the mean. It is trained with pinball loss, also called quantile loss, which charges more for misses on one side than on the other.",
+      "sentence": "Quantile regression at the 90th percentile gives us the promise we can print on the website.",
+      "method": "Predict the 10th, 50th and 90th percentiles instead of one average, and check how often real values fall below each.",
+      "prompt": "In scikit-learn, fit quantile regression for how long a postal route takes. Columns: stops, parcels, km, rain (0 or 1), minutes. Train GradientBoostingRegressor with loss=\"quantile\", once with alpha=0.5 and once with alpha=0.9. On a held-out month, print the share of routes finished within each prediction; I expect about 50% and 90%. Write the pinball loss formula in a comment, and flag any row where the 0.9 prediction is below the 0.5 one.",
+      "use": "code",
+      "asks": [
+        "tell customers a delivery hour we almost always beat",
+        "average wait is 12 minutes but i worry about the slow ones",
+        "how much stock covers nearly every weekend",
+        "lowest and highest taxi fare i should expect tonight"
+      ]
+    },
+    {
+      "title": "Decision tree",
+      "aka": [
+        "CART"
+      ],
+      "plain": [
+        "a flowchart of yes and no questions that ends in an answer",
+        "if this then that rules learned from data",
+        "twenty questions for sorting cases"
+      ],
+      "definition": "A model that asks a chain of simple questions, such as \"is the load over 2 tons?\", and ends each path with a prediction. People can read it like a flowchart, but a deep one easily memorizes noise.",
+      "sentence": "Print the decision tree on one page and let the guards tell us which question is silly.",
+      "method": "Build a chain of simple yes-or-no questions that leads to each answer, keep it shallow enough to read, and show how many cases end at each leaf.",
+      "prompt": "Learn a small decision tree from eight ladder inspections. Columns: age in years, rust, missing foot, result. 1, no, no, pass. 2, no, yes, fail. 6, yes, no, fail. 7, no, no, pass. 3, yes, no, pass. 9, yes, yes, fail. 5, no, no, pass. 8, yes, no, fail. Use at most three questions, draw it as indented text, and show how many ladders reach each end. Then tell me why eight rows are far too few to trust it, and which ladder you would send to a safety inspector next.",
+      "use": "chat",
+      "asks": [
+        "draw me something the nurse can follow step by step to decide",
+        "if income under 30k and no job then refuse",
+        "which question should be asked first to separate the cases",
+        "printable chart of rules from my excel",
+        "choose a bike by answering simple questions"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Ensemble",
+      "aka": [
+        "Ensemble learning",
+        "Model ensemble"
+      ],
+      "plain": [
+        "ask several models and combine their answers",
+        "a committee of predictors instead of one",
+        "average many guesses to get a better one"
+      ],
+      "definition": "Several models whose predictions are combined by averaging, voting or a further model. It usually beats its single members when they make different mistakes; copies that err in the same way add nothing.",
+      "sentence": "The ensemble wins by one point and costs three times as much, so is that point worth it?",
+      "method": "Combine several different models, check that their errors differ, and keep each member only if removing it makes the result worse.",
+      "prompt": "Combine three forecasts for frozen dumpling orders into an ensemble: a seasonal average, a linear model and gradient boosting. Write ensemble.py, which loads their predictions for the last 26 weeks and tries a plain average, a median, and weights learned on the first 18 weeks only. Show the error on the last 8 weeks, how strongly the three models' errors correlate, and what happens when each is left out. If the plain average wins, use it and say so.",
+      "use": "code",
+      "asks": [
+        "three weather apps disagree so take the middle",
+        "kaggle winners mix ten models why",
+        "every model is wrong in a different place",
+        "majority vote of five doctors",
+        "combine my forecast with my colleagues"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Bagging",
+      "aka": [
+        "Bootstrap aggregating"
+      ],
+      "plain": [
+        "train many copies on random samples and average them",
+        "make a jumpy model steadier by repeating it",
+        "let fifty slightly different versions vote"
+      ],
+      "definition": "Training many copies of a model, each on a random sample of the data drawn with repeats, then averaging their predictions or letting them vote. It steadies jumpy models such as deep decision trees.",
+      "sentence": "One tree changes its mind whenever we add a row, so try bagging fifty of them.",
+      "method": "Train many versions on random resamples of the data, average their predictions, and show how much steadier the result is than a single version.",
+      "prompt": "Show me bagging from scratch in Python, without BaggingRegressor. Data: 300 noisy readings of water level in a flooded basement against hours of rain. Draw one deep tree, then the average of 5, 25 and 100 trees, each grown on a bootstrap sample, as four small charts with the same axes. Print the out-of-bag error too.",
+      "use": "code",
+      "asks": [
+        "my single tree changes completely when one row changes",
+        "sample rows with replacement and repeat",
+        "calm down unstable predictions by resampling",
+        "does training 100 copies in parallel help"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Random forest",
+      "aka": [
+        "Random decision forest"
+      ],
+      "plain": [
+        "hundreds of little flowcharts that vote",
+        "a crowd of random trees gives the answer",
+        "solid first model for spreadsheet data"
+      ],
+      "definition": "Many decision trees, each grown on a random sample of rows and choosing from random inputs at every split, whose votes or averages give the answer. Extra trees is a variant that picks its split points more randomly.",
+      "sentence": "A random forest with default settings is a solid first try, so let's see what it makes of the refunds.",
+      "method": "Grow many randomized trees, combine their votes, report the score on rows each tree did not see, and list the inputs that mattered most.",
+      "prompt": "Refunds doubled in a month. Train a random forest on orders.csv (9,400 rows: product, size, supplier, days to deliver, past returns, gift yes or no) to see which orders come back. 500 trees, out-of-bag score, permutation importance on a held-out month. Look at the toddler rain boots separately, since I suspect one supplier's sizing. Five bullet points, with numbers.",
+      "use": "code",
+      "asks": [
+        "easiest good model for a table with 30 columns",
+        "n estimators and max features what do i set",
+        "quick baseline without scaling my numbers",
+        "one tree is unreliable so plant 500",
+        "predict crop yield from soil and rain data"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Boosting",
+      "aka": [],
+      "plain": [
+        "each new model fixes the mistakes of the last one",
+        "learn step by step from what went wrong",
+        "many weak guessers added up into a strong one"
+      ],
+      "definition": "Building a strong model from many weak ones, added one after another, each concentrating on what the earlier ones got wrong. Bagging, by contrast, trains its models independently and averages them.",
+      "sentence": "Boosting keeps going back to the hard cases, which is great until those cases are just typing errors.",
+      "method": "Add small models one at a time, each correcting the errors left so far, and stop when held-out performance stops improving.",
+      "prompt": "Show me boosting by hand on six taxi trips. Distance in km: 2, 3, 4, 9, 10, 12. Real minutes: 10, 12, 15, 30, 33, 40. Start with the average as the guess. Then add three tiny rules, each a single yes-or-no split on distance, with a learning rate of 0.5. After every rule show the new guesses and the error that is left. Finish with one sentence on what would go wrong if a trip was recorded as 400 minutes by mistake.",
+      "use": "chat",
+      "asks": [
+        "focus on the rows it keeps failing",
+        "chain of tiny rules that repair each other",
+        "tutor who drills only the questions you missed",
+        "adaboost homework explained",
+        "does order matter when training one after another"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Gradient boosting",
+      "aka": [
+        "Gradient boosted trees",
+        "GBDT",
+        "Gradient boosting machine",
+        "GBM"
+      ],
+      "plain": [
+        "little trees added one by one to shrink the leftover error",
+        "the method that often wins on spreadsheet data",
+        "keep correcting the remaining mistakes"
+      ],
+      "definition": "Boosting in which each new small tree is fitted to the error that remains, stepping downhill on a chosen loss. It is among the strongest methods for tables of mixed numbers and categories.",
+      "sentence": "For a table with forty columns and no images, I'd try gradient boosting before any neural network.",
+      "method": "Fit small trees in sequence to the remaining error, use a low learning rate with early stopping, and compare with a simple baseline.",
+      "prompt": "Predict tomorrow's laundromat revenue per machine with gradient boosting: HistGradientBoostingRegressor in scikit-learn, 3 years of daily data, 28 machines. Inputs: weekday, month, temperature, holidays, price, revenue 7 days ago. Use early stopping and validate on the last 90 days only. Compare with \"same as last week\". Show the mean error in dollars and the five worst days with a guess at why. Keep the saved model under 5 MB, since it has to work without internet.",
+      "use": "code",
+      "asks": [
+        "fit the residuals again and again",
+        "learning rate and number of rounds for tabular forecasting",
+        "what beats neural nets on excel type data",
+        "predict delivery time from orders with small steps"
+      ],
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf",
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ]
+    },
+    {
+      "title": "XGBoost, LightGBM and CatBoost",
+      "aka": [
+        "XGBoost",
+        "LightGBM",
+        "CatBoost",
+        "Extreme gradient boosting"
+      ],
+      "plain": [
+        "fast ready made tools for predicting from tables",
+        "which boosting library should I pick",
+        "the popular packages people use to win with spreadsheet data"
+      ],
+      "definition": "Three free libraries for fast gradient boosting on tabular data. XGBoost is the long-established all-rounder, LightGBM is very fast on large tables, and CatBoost handles category columns with little preparation.",
+      "sentence": "Half our columns are place names, so I'd reach for CatBoost before XGBoost.",
+      "method": "Compare the main boosting libraries on the same data, splits and time budget, report accuracy, training time and model size, and recommend one.",
+      "prompt": "Benchmark XGBoost, LightGBM and CatBoost on shipments.parquet: 2 million rows, 30 columns, 9 of them categories such as port and carrier. Same time-based split, same metric (log loss), early stopping, 30 minutes of tuning each. Let each library handle categories its own way. Report score, training time, prediction time for 1,000 rows, and file size. If the scores differ by less than 0.002, choose by speed and ease of use.",
+      "use": "code",
+      "asks": [
+        "pip install which one for 2 million rows",
+        "lots of text categories like city and brand and no patience for encoding",
+        "kaggle keeps mentioning three names what is the difference",
+        "trains too slowly on my laptop is there a quicker package"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://www.lightly.ai/glossary/optimization-algorithms"
+      ]
+    },
+    {
+      "title": "Stacking",
+      "aka": [
+        "Stacked generalization"
+      ],
+      "plain": [
+        "a second model learns how to combine the first ones",
+        "teach a judge which expert to trust",
+        "use predictions as inputs for another model"
+      ],
+      "definition": "Combining models by training a second one on their predictions, so that it learns whom to trust. Those predictions must come from data the first models did not train on; blending is a simpler version with one held-out part.",
+      "sentence": "Stacking only helps if the base models disagree, and yours are three flavors of the same tree.",
+      "method": "Train a simple final model on out-of-fold predictions from several different models, and compare it with the best single one and a plain average.",
+      "prompt": "Add stacking to our churn project with scikit-learn's StackingClassifier: logistic regression, random forest and k-nearest neighbors below, a regularized logistic regression on top, 5 folds. Print the top model's weights, so we can see which base model it trusts. Compare it with a plain average of the three. Then show me three customers where the base models disagree, and which one the top model followed.",
+      "use": "code",
+      "asks": [
+        "feed the outputs of my five models into a simple one",
+        "judge learns that model b is right on weekends",
+        "out of fold predictions as new columns",
+        "blend forecasts better than a plain average"
+      ],
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Support vector machine",
+      "aka": [
+        "SVM"
+      ],
+      "plain": [
+        "draw the widest possible street between two groups",
+        "find the safest dividing line between two kinds",
+        "separate two classes with the biggest gap"
+      ],
+      "definition": "A classifier that separates groups with the widest possible margin between them. Only the nearest points, the support vectors, decide where the border goes, and a kernel lets that border curve.",
+      "sentence": "With 400 samples and thousands of word counts, a linear support vector machine is still hard to beat.",
+      "method": "Separate the classes with the widest margin, scale the inputs first, try a straight and a curved border, and show the points that define it.",
+      "prompt": "Classify 1,200 short clips from a radio station booth as jingle, interview or ad, using 40 audio measurements in clips.csv. Train a support vector machine in scikit-learn with scaled inputs, comparing linear and RBF kernels. Show the confusion matrix and the number of support vectors. If nearly every clip is one, explain what that says about the data.",
+      "use": "code",
+      "asks": [
+        "few hundred samples and many columns which classic classifier",
+        "kernel trick explained with a drawing",
+        "what do c and gamma do",
+        "only the points nearest the fence seem to matter",
+        "old school handwriting recognition method"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "k-nearest neighbors",
+      "aka": [
+        "KNN",
+        "k-NN"
+      ],
+      "plain": [
+        "look at the most similar past cases and copy their answer",
+        "what happened to the five cases closest to this one",
+        "ask the neighbors"
+      ],
+      "definition": "Predicting from the most similar stored examples: find the k closest ones and take their majority answer or average. There is almost no training, but every prediction searches the data, and the way you measure distance decides everything.",
+      "sentence": "Try k-nearest neighbors first: find the five most similar jobs and quote their average hours.",
+      "method": "Find the few most similar past cases, predict from their results, show those cases as the reason, and say how similar they really are.",
+      "prompt": "Estimate the hours for a piano job using k-nearest neighbors with k = 3. New job: upright, 40 years old, 6 years since the last tuning. Past jobs (type, age, years since tuning, hours): upright 35, 5, 2.5; grand 50, 6, 4; upright 60, 15, 5; upright 45, 8, 3; grand 10, 1, 1.5; upright 20, 2, 1.5. Say how you measure closeness when one column is in years and another is a type, show the three neighbors, and give the estimate.",
+      "use": "chat",
+      "asks": [
+        "guess the rent by checking five flats like mine",
+        "how many lookalikes should i compare with 3 or 15",
+        "recommend films from people with my taste",
+        "no real training yet each prediction is slow"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ]
+    },
+    {
+      "title": "Naive Bayes",
+      "aka": [
+        "Naive Bayes classifier"
+      ],
+      "plain": [
+        "guess the topic by adding up word clues",
+        "how spam filters first learned to spot junk",
+        "treat each clue separately and combine the odds"
+      ],
+      "definition": "A fast classifier that combines the evidence from each input as if the inputs were unrelated. That assumption is rarely true, yet it works well for sorting text, needs little data and makes a good first baseline.",
+      "sentence": "Naive Bayes trained in two seconds and sorts the letters well enough for Monday.",
+      "method": "Combine the evidence from each word or input separately, show which ones tipped each decision, and use the result as a quick baseline.",
+      "prompt": "Folake translates letters for a public office and wants them sorted first: housing, taxes, school, health, other. Train a naive Bayes classifier on 700 sorted letters with scikit-learn, as a command-line tool that runs offline. For every new letter print the top two topics and the five words that tipped it. When the two are close, answer \"read me first\".",
+      "use": "code",
+      "asks": [
+        "words like free and winner push it toward junk",
+        "tiny quick text sorter for my school project",
+        "works though it treats every word on its own",
+        "a word it never saw makes the whole probability zero",
+        "bayes formula with word counts"
+      ],
+      "caution": "Its probabilities are usually too extreme, so trust the order of the answers more than the percentages.",
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Gaussian process",
+      "aka": [
+        "GP",
+        "Kriging"
+      ],
+      "plain": [
+        "fill in the map between measurements and show how sure you are",
+        "smooth guess with an error band",
+        "predict between a few known points"
+      ],
+      "definition": "A model that predicts from similarity to known points and gives a range with each prediction. The range is narrow near real measurements and widens away from them. In mapping and mining it is called kriging.",
+      "sentence": "Use a Gaussian process, because I need to know where on the map we are only guessing.",
+      "method": "Predict values between the known points, show an uncertainty band around every prediction, and mark where a new measurement would help most.",
+      "prompt": "We measured soil moisture at 38 spots on a rice terrace (x, y and moisture in moisture.csv). Fit a Gaussian process in scikit-learn and draw two maps side by side, predicted moisture and uncertainty, with the 38 spots on both. Then suggest the next five places to measure. Warn me when I ask for a value outside the measured area.",
+      "use": "code",
+      "asks": [
+        "ten drill holes and i need the gold content in between",
+        "curve with a gray band that widens where i have no data",
+        "estimate soil moisture across a field from a few probes",
+        "small expensive experiment and i want honest uncertainty"
+      ],
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Tabular foundation model",
+      "aka": [
+        "TFM",
+        "Foundation model for tabular data"
+      ],
+      "plain": [
+        "a ready-made ai for small spreadsheets that needs no training",
+        "hand it the table and it predicts right away",
+        "already practiced on millions of other tables"
+      ],
+      "definition": "A model, usually a transformer, pretrained on huge numbers of tables, many of them artificial. Given a new, fairly small table, it reads the labeled rows as context and predicts the rest with little or no tuning.",
+      "sentence": "The tabular foundation model beat our tuned trees on the small dataset and lost on the big one.",
+      "method": "Predict the missing labels straight from the labeled rows without tuning, and compare the result with a simple baseline.",
+      "prompt": "A farm vet has 620 rows of visit data with 18 columns, some empty, and a yes/no label for \"second visit needed\" (22% yes). Compare a tabular foundation model such as TabPFN with logistic regression and with LightGBM on default settings. Use the same five stratified folds, report ROC AUC and log loss with their spread, and time both training and prediction. In a comment, note its limits on rows, columns and commercial use, with a link to the documentation page.",
+      "use": "code",
+      "asks": [
+        "a couple hundred rows, is that enough for machine learning",
+        "i do not want to spend days on settings",
+        "quick forecast from my excel sheet with yes and no answers",
+        "something like chatgpt but for rows and columns"
+      ]
+    },
+    {
+      "title": "Learning to rank",
+      "aka": [
+        "LTR",
+        "Machine-learned ranking"
+      ],
+      "plain": [
+        "teach the computer which result should come first",
+        "put the best match at the top of the list",
+        "learn the order of items from past clicks"
+      ],
+      "definition": "Training a model to put items in the best order for a query, not to predict an exact score. It can learn from single items (pointwise), from pairs (pairwise) or from whole lists (listwise).",
+      "sentence": "We switched to learning to rank once we saw that people only ever look at the first three results.",
+      "method": "Order the results by how useful each one is for the request, judge the order as a whole, and give most weight to the top places.",
+      "prompt": "Train a learning to rank model for a public library's catalog search with LightGBM's LGBMRanker. Data: 1,200 queries, about 20 titles each, graded 0 to 3 by a librarian. Features: text match score, loans last year, publication year, copies available. Split by query, so that no query appears on both sides. Report NDCG@5 against sorting by text match alone, and print the ten queries that got worse.",
+      "use": "code",
+      "asks": [
+        "right book is on page two of our catalog search",
+        "sort job applicants by fit for each opening",
+        "how do shops decide what shows up top when i type shoes",
+        "my scores are fine but the sequence is awful"
+      ]
+    },
+    {
+      "title": "Credit scoring",
+      "aka": [
+        "Credit score modeling"
+      ],
+      "plain": [
+        "a number for how likely someone is to pay back a loan",
+        "points for and against a borrower",
+        "guess who will miss payments"
+      ],
+      "definition": "Predicting how likely a borrower is to default and turning that into a number used for decisions. Many lenders use a scorecard, a simple table of points per answer, because many countries require them to explain a refusal.",
+      "sentence": "If your credit scoring uses the zip code, expect a long talk with the compliance team.",
+      "method": "Score the risk with a simple table of points, show which facts raised or lowered the result, and flag any input that could stand in for a protected trait.",
+      "prompt": "Audit this credit scoring decision. Base 500 points; 24 months of on-time payments +90; credit cards 85% used -60; oldest account 1 year -20; steady income +30; cutoff 560. Add up the score, then write the applicant a clear explanation of the refusal and of what could change it. List any inputs a lender should avoid because they can act as stand-ins for race, age or sex. Assume the United States, name the laws to check, and mark what a compliance lawyer must confirm.",
+      "use": "chat",
+      "asks": [
+        "bank said no and only gave me a 540",
+        "build a fair way to decide who gets a store card",
+        "which facts about a person may a lender use",
+        "how risky is lending this shop 20 thousand"
+      ],
+      "caution": "Rules on what lenders may use and must explain differ by country. Have them checked before use."
+    },
+    {
+      "title": "Clustering",
+      "aka": [
+        "Cluster analysis"
+      ],
+      "plain": [
+        "group similar customers together without fixed categories",
+        "sort a pile of comments into natural themes",
+        "what types of buyers do I have"
+      ],
+      "definition": "Grouping items so that those in one group resemble each other more than the rest, without labels given in advance. It is used for customer types, themes in feedback or similar documents; people then name the groups.",
+      "sentence": "Run a clustering on the survey comments and let's see whether \"price\" and \"too expensive\" land together.",
+      "method": "Group similar items without using preset categories, give each group a short name and a typical example, and list the items that fit nowhere.",
+      "prompt": "Do a clustering of these comments from a public swimming pool, and let the groups come from the comments, not from a standard list. 1 water too cold. 2 lockers jam. 3 loved the quiet hour. 4 showers freezing. 5 no hooks for towels. 6 music too loud. 7 locker ate my coin. 8 kids' pool warm. 9 shouting in lane 2. 10 hair dryer broken. 11 calm on Sunday mornings. 12 floor icy. Give me 3 to 5 named groups, one comment that is hard to place, and the group you would fix first.",
+      "use": "chat",
+      "asks": [
+        "which songs in my library feel alike",
+        "sort 3000 open survey answers into themes nobody defined",
+        "segment our members for the newsletter",
+        "similar looking bugs should land in one pile",
+        "find families among these recipes"
+      ],
+      "caution": "An algorithm always returns groups, even when none exist. Check that they stay the same on another sample.",
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_probability_and_statistics",
+        "https://en.wikipedia.org/wiki/Outline_of_marketing"
+      ],
+      "also": [
+        {
+          "field": "gtm",
+          "topic": "Surveys and research analysis"
+        },
+        {
+          "field": "data",
+          "topic": "Segments, cohorts and funnels"
+        }
+      ]
+    },
+    {
+      "title": "k-means clustering",
+      "aka": [
+        "k-means"
+      ],
+      "plain": [
+        "split my customers into five groups around typical centers",
+        "put every point with its closest middle",
+        "sort dots into a set number of piles"
+      ],
+      "definition": "A method that splits data into a chosen number of groups, k, by assigning each point to the nearest center, moving each center to the middle of its points, and repeating. K-medoids is similar but uses real items as centers.",
+      "sentence": "K-means with four groups puts all the night drivers together, so that's our first segment.",
+      "method": "Split the items into a chosen number of groups around central points, try several numbers of groups, and describe the typical member of each.",
+      "prompt": "Write k-means clustering from scratch in JavaScript as a page I can watch: 150 dots for customers in a town, 4 ice cream trucks as centers. A Step button colors each dot by its nearest truck, then moves each truck to the middle of its dots. Add a \"new random start\" button, because I want to see that bad starting places give worse answers. No libraries.",
+      "use": "code",
+      "asks": [
+        "how do i choose the number of piles elbow chart",
+        "place four warehouses near the most customers",
+        "reduce a photo to eight main colors",
+        "every run gives me other groups",
+        "divide the class into six teams by skill"
+      ],
+      "caution": "Scale the columns first, and remember that it assumes roundish groups of similar size.",
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Segments, cohorts and funnels"
+        }
+      ]
+    },
+    {
+      "title": "Hierarchical clustering",
+      "aka": [
+        "Agglomerative clustering"
+      ],
+      "plain": [
+        "build a family tree of similar items",
+        "join the closest pairs first and keep joining",
+        "groups inside bigger groups"
+      ],
+      "definition": "Grouping that builds a tree: the two closest items join first, then groups join groups until one remains. Cutting the tree at different heights gives few or many groups, so you need not fix the number beforehand.",
+      "sentence": "The hierarchical clustering shows two dialects that split into five villages, which is just what our translator said.",
+      "method": "Merge the most similar items step by step into a tree, show the tree, and suggest sensible heights at which to cut it into groups.",
+      "prompt": "recipes.csv has 64 dumpling recipes from old community cookbooks, with a yes or no for each of 90 ingredients. Use hierarchical clustering in SciPy with Jaccard distance and average linkage, and draw the tree sideways with readable names. Mark one cut that gives about three big families and another that gives about ten small ones. For each big family, list the ingredients that set it apart. Which two recipes are almost the same dish?",
+      "use": "code",
+      "asks": [
+        "tree drawing with branches that merge at different heights",
+        "how related are these languages",
+        "where do i cut the dendrogram",
+        "organise species by likeness from pairs upward",
+        "small groups nested within larger ones"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "DBSCAN",
+      "aka": [
+        "Density-based spatial clustering of applications with noise"
+      ],
+      "plain": [
+        "find crowded spots on a map and ignore stray points",
+        "groups of any shape without saying how many",
+        "where do the incidents bunch together"
+      ],
+      "definition": "A density-based clustering method that finds groups as crowded areas separated by emptier ones. It needs no number of groups, handles odd shapes, and marks lonely points as noise. HDBSCAN is a newer version that copes with varying density.",
+      "sentence": "DBSCAN found the crowd along the tram track, which k-means had chopped into three round blobs.",
+      "method": "Find dense groups of any shape, label isolated points as noise instead of forcing them into a group, and explain how the distance setting was chosen.",
+      "prompt": "leaks.csv lists 4,800 reported water leaks with latitude, longitude and date. Use DBSCAN with the haversine metric to find streets where they bunch together: at least 8 leaks within 60 meters. Compare 30, 60 and 120 meters. Export the groups as GeoJSON with count, first and last date, keep stray leaks in a separate layer, and rank the ten worst spots for Monday's crew.",
+      "use": "code",
+      "asks": [
+        "taxi pickups form odd snake shapes on the city plan",
+        "ignore the lonely dots in my gps data",
+        "where are bike thefts concentrated",
+        "min samples and eps how do i choose",
+        "banana shaped groups that the usual method cuts in half"
+      ],
+      "caution": "The haversine metric wants radians, not degrees or meters. Convert the distance setting, or the groups are nonsense.",
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ]
+    },
+    {
+      "title": "Gaussian mixture model",
+      "aka": [
+        "GMM",
+        "Mixture of Gaussians"
+      ],
+      "plain": [
+        "each item can belong a bit to two groups",
+        "overlapping groups with percentages instead of hard borders",
+        "several bell curves hidden in one lumpy chart"
+      ],
+      "definition": "A model that treats data as several overlapping bell curves and gives each item a probability of belonging to each one. That makes it a soft clustering: a customer can be 70 percent one type and 30 percent another.",
+      "sentence": "The histogram has two humps, so fit a Gaussian mixture model instead of one average.",
+      "method": "Describe the data as a few overlapping groups, give each item its probability for every group, and list the items that sit in between.",
+      "prompt": "Wash times at our laundromat have two humps, at about 35 and 70 minutes. Fit a Gaussian mixture model in Python with 1 to 5 groups and choose the number by BIC. Plot the histogram with each curve on top. For every wash, output the probability of \"quick\" and \"heavy\", and show me the 20 most undecided ones.",
+      "use": "code",
+      "asks": [
+        "shopper is 70 percent bargain hunter and 30 percent loyal",
+        "heights of men and women mixed in a single histogram with two humps",
+        "round clusters fail because mine are stretched ovals",
+        "separate two speakers by voice pitch with odds"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Elbow method",
+      "aka": [
+        "Elbow plot",
+        "Elbow criterion"
+      ],
+      "plain": [
+        "how many groups should i make",
+        "the point where adding another group stops helping much",
+        "look for the bend in the curve"
+      ],
+      "definition": "A way to choose the number of clusters: plot the leftover spread inside clusters for 1, 2, 3 and more of them, and pick the point where the curve bends and further clusters bring little gain.",
+      "sentence": "The elbow method pointed to four, though you had to squint to see it.",
+      "method": "Try a range of group counts, show how much each extra group helps, and suggest the point where the gain becomes small.",
+      "prompt": "Use the elbow method on these k-means results for 900 users of a crop diary app. Clusters 1 to 8 give a within-cluster sum of squares of 1000, 520, 310, 255, 225, 205, 190 and 178. Show the drop at each step, choose a number of clusters, and tell me what you would check if a colleague insists on five.",
+      "use": "chat",
+      "asks": [
+        "kmeans asks me for k and i have no idea",
+        "three customer types or six",
+        "the line drops steeply and then goes flat",
+        "where do i stop splitting my users"
+      ],
+      "caution": "Many real datasets show no clear bend. Compare with the silhouette score and with what the groups mean."
+    },
+    {
+      "title": "Silhouette score",
+      "aka": [
+        "Silhouette coefficient",
+        "Silhouette width"
+      ],
+      "plain": [
+        "does each item really belong in its group",
+        "close to its own group and far from the next one",
+        "a mark from minus one to one for how clean the groups are"
+      ],
+      "definition": "A measure of how well items fit their clusters. For each item it compares the average distance to its own cluster with that to the nearest other one. Near 1 is a clear fit, near 0 borderline, below 0 probably misplaced.",
+      "sentence": "An average silhouette score of 0.2 means these segments mostly blur into each other.",
+      "method": "Score how well each item fits its own group compared with the nearest other group, and list the ones that seem misplaced.",
+      "prompt": "Work out the silhouette score for three items, using s = (b - a) / max(a, b). Distances to own cluster (a) and to the nearest other cluster (b): item 1: 2 and 8; item 2: 4 and 5; item 3: 6 and 3. Give each score and the average, and say in plain words what I should do with item 3.",
+      "use": "chat",
+      "asks": [
+        "are my customer types real or just mush",
+        "compare two ways of splitting survey answers",
+        "some points sit right between two blobs",
+        "number that says whether k equals 4 beats k equals 5"
+      ]
+    },
+    {
+      "title": "Cluster profiling",
+      "aka": [
+        "Cluster interpretation",
+        "Segment profiling"
+      ],
+      "plain": [
+        "describe what makes each group special",
+        "give the groups names people understand",
+        "turn group 1 2 3 into real kinds of customers"
+      ],
+      "definition": "Describing each cluster after it is found: its size, how it differs from the average and what is typical of it, usually with a short name. This is how numbers become something a team can act on.",
+      "sentence": "The clustering took an hour and the cluster profiling took all week.",
+      "method": "For each group, give its size, the traits that differ most from the overall average, a typical member and a neutral short name.",
+      "prompt": "Do the cluster profiling for a community kitchen's 800 visitors. Group 1: 420 people, 1 visit a month, 70% on weekends. Group 2: 260 people, 4 visits, 20% on weekends. Group 3: 120 people, 9 visits, 10% on weekends. Compute the overall average number of visits first, then show how each group differs from it. Suggest respectful names, and one question to ask each group. Do not guess income or age, since we never asked.",
+      "use": "chat",
+      "asks": [
+        "the algorithm spat out four piles, now what",
+        "my boss wants to know who these shoppers are",
+        "explain what sets pile two apart from the rest",
+        "catchy labels for the user types please"
+      ]
+    },
+    {
+      "title": "Dimensionality reduction",
+      "aka": [
+        "Dimension reduction"
+      ],
+      "plain": [
+        "squeeze fifty columns into two or three",
+        "make a picture out of data with too many measurements",
+        "keep the big picture and drop the detail"
+      ],
+      "definition": "Compressing many features into a few new ones while keeping most of the structure. It makes data easier to plot, faster to process and less noisy; PCA, t-SNE and UMAP are common methods.",
+      "sentence": "Try dimensionality reduction before the clustering, because 800 columns will drown it.",
+      "method": "Compress the many inputs into a few, say how much information is kept, and explain what each new dimension roughly stands for.",
+      "prompt": "Which kind of dimensionality reduction fits each of these jobs, and why? 1) Plot 3,000 translated sentences, each stored as 768 numbers, so that I can see topics. 2) Shrink 120 crane sensor columns before a regression that I must still explain to an inspector. 3) Speed up a search over 5 million vectors on one server. For each: the method, how many dimensions to try, what gets lost, and one mistake beginners make.",
+      "use": "chat",
+      "asks": [
+        "my survey has 80 questions and i want to plot people on paper",
+        "too many sensors for the model to handle",
+        "simplify wide table before grouping",
+        "can i throw several columns together without losing much",
+        "computer runs out of memory with 5000 fields"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ]
+    },
+    {
+      "title": "Principal component analysis",
+      "aka": [
+        "PCA"
+      ],
+      "plain": [
+        "find the main directions in which the data varies",
+        "combine related columns into one summary score",
+        "turn ten measurements into two that say almost the same"
+      ],
+      "definition": "A method that finds the directions in which data varies most and describes each item by its position along them. The first few components often keep most of the information in far fewer numbers.",
+      "sentence": "Principal component analysis shows that the first component is basically overall size, so divide by weight first.",
+      "method": "Scale the inputs, find the directions of greatest variation, report how much each explains, and say in words what the first two represent.",
+      "prompt": "Eleven foot and leg measurements of 640 toddlers, collected to size rain boots. Run a principal component analysis in R: scale first, show the share of variance per component, and draw a biplot of the first two with arrows for foot length, foot width, calf and ankle. Explain in words what components 1 and 2 mean for a shoemaker. Are two numbers enough to choose a size, or do we lose the wide-footed kids?",
+      "use": "code",
+      "asks": [
+        "height weight and shoe size all say how big you are",
+        "biplot with arrows how do i read it",
+        "explained variance 85 percent with two axes",
+        "make one wealth index out of car house and income",
+        "rotate the cloud to see it from its widest side"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_probability_and_statistics",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Factor analysis",
+      "aka": [
+        "Exploratory factor analysis"
+      ],
+      "plain": [
+        "find the hidden attitudes behind many survey answers",
+        "which questions measure the same thing",
+        "a few causes behind twenty ratings"
+      ],
+      "definition": "A statistical method that explains many related measures by a few hidden factors, such as \"trust\" behind ten survey questions. Unlike PCA, which only summarizes, it assumes that the factors cause the answers.",
+      "sentence": "The factor analysis says our twenty questions really measure two things: price worry and trust.",
+      "method": "Find the few hidden factors that explain why groups of answers move together, show which items belong to each, and name the factors cautiously.",
+      "prompt": "Survey of 820 standing desk buyers, 18 statements rated 1 to 7. Do a factor analysis in R with the psych package. Check first that the data suits it (KMO and Bartlett), choose the number of factors by parallel analysis, and use an oblique rotation. Table the loadings above 0.4, suggest a cautious name for each factor, and list statements that load on two or on none. End with one paragraph for the marketing team that contains no statistics words.",
+      "use": "code",
+      "asks": [
+        "do these six items really measure stress",
+        "personality test with five traits from fifty statements",
+        "loadings table how do i read it",
+        "which questions can i merge in our staff questionnaire",
+        "is there one intelligence underneath all the exam scores"
+      ],
+      "caution": "The factor names are your interpretation, not something the math proves.",
+      "listed": [
+        "https://en.wikipedia.org/wiki/Outline_of_marketing",
+        "https://www.knime.com/blog/data-science-glossary"
+      ],
+      "also": [
+        {
+          "field": "gtm",
+          "topic": "Surveys and research analysis"
+        }
+      ]
+    },
+    {
+      "title": "t-SNE",
+      "aka": [
+        "t-distributed stochastic neighbor embedding"
+      ],
+      "plain": [
+        "turn thousands of items into dots where similar ones sit close",
+        "colorful map of blobs that shows what is alike",
+        "see groups in complicated data"
+      ],
+      "definition": "A method that draws complex data as a 2D map, keeping close neighbors close together. It is good at showing local groups, but the sizes of the blobs and the gaps between them mean little.",
+      "sentence": "The t-SNE map looks lovely, but don't tell the client that the far-apart islands are more different.",
+      "method": "Make a 2D map that keeps similar items close, try several settings, and state that group sizes and distances between groups should not be read.",
+      "prompt": "Plot 5,000 photos from a recycling plant with t-SNE. Embeddings are in photos.npy, material names in labels.csv. Reduce to 50 dimensions with PCA first, then run perplexity 5, 30 and 100 with fixed seeds, side by side, colored by material, with a thumbnail on hover. Under the chart, write what viewers may and may not conclude from the islands, for Basil, who sorts by hand.",
+      "use": "code",
+      "asks": [
+        "plot of handwritten digits as islands",
+        "perplexity setting changes my whole picture",
+        "are the distances between islands meaningful",
+        "visualise word vectors on a slide",
+        "single cell data drawn as colorful galaxies"
+      ],
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "UMAP",
+      "aka": [
+        "Uniform manifold approximation and projection"
+      ],
+      "plain": [
+        "fast map of similar items for very large collections",
+        "see how ten thousand texts relate to each other",
+        "dots on a page with neighbors kept together"
+      ],
+      "definition": "A fast method for drawing complex data as a 2D or 3D map. Like t-SNE it keeps neighbors together, but it usually runs quicker on large data, may keep more overall layout, and can place new points on an existing map.",
+      "sentence": "Use UMAP for the two million songs, because t-SNE would still be running on Thursday.",
+      "method": "Map the items so that neighbors stay together, try several neighborhood sizes, and check that groups seen on the map also exist in the original data.",
+      "prompt": "I have 90,000 customer questions with embeddings (384 numbers each) in questions.parquet, and I want them on one map. Use umap-learn with cosine distance, n_neighbors 15 and 50, min_dist 0.1, and a fixed random_state. Color by month, so that I can see new topics appear. Cluster with HDBSCAN on a 10-dimension UMAP version, not on the picture, and label each group with its five most typical words. Save the fitted reducer, because next month's questions must land on the same map.",
+      "use": "code",
+      "asks": [
+        "tsne takes hours on 200000 rows",
+        "n neighbors and min dist sliders",
+        "interactive atlas of all our support tickets",
+        "scatter of embeddings that runs on my laptop",
+        "can i add new points to the picture later"
+      ]
+    },
+    {
+      "title": "Anomaly detection",
+      "aka": [
+        "Outlier detection",
+        "Novelty detection"
+      ],
+      "plain": [
+        "spot the odd one out automatically",
+        "warn me when something unusual happens",
+        "find strange payments among thousands of normal ones"
+      ],
+      "definition": "Finding items or moments that do not fit the normal pattern, such as an odd payment or a machine that suddenly runs hot. An alert means unusual, not necessarily wrong, so someone still has to look.",
+      "sentence": "The anomaly detection woke me at three because of a public holiday, so teach it the calendar.",
+      "method": "Learn what normal looks like, flag items that differ clearly, explain why each was flagged, and keep the number of alerts small enough to check.",
+      "prompt": "Water use at an ice rink is logged every 5 minutes, with no record of past leaks. Write anomaly detection in Python that learns normal use per hour and weekday, and catches a slow night leak as well as a burst pipe. Send at most two alerts a week, because Omar works alone and will switch it off otherwise. Each alert says what was expected, what was measured, and for how long. Replay last year and list every alert it would have sent.",
+      "use": "code",
+      "asks": [
+        "my water meter reading tripled last night flag it",
+        "one sensor in the freezer is acting weird",
+        "catch card theft from a purchase in another country",
+        "login at 4 am from a new city should ring a bell",
+        "no broken samples only good ones to train on"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://www.knime.com/blog/data-science-glossary"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Monitoring and observability"
+        },
+        {
+          "field": "data",
+          "topic": "Cleaning data"
+        }
+      ]
+    },
+    {
+      "title": "Isolation forest",
+      "aka": [
+        "iForest"
+      ],
+      "plain": [
+        "strange points are easier to cut off from the crowd",
+        "find odd readings without any examples of odd",
+        "keep slicing the data until the weird one stands alone"
+      ],
+      "definition": "An anomaly detector made of many random trees. Each tree keeps splitting the data at random; unusual points end up alone after only a few splits, so a short path means a high anomaly score.",
+      "sentence": "Let the isolation forest rank the odd ones, then have a person look at the top twenty.",
+      "method": "Rank the records by how unusual they are, show the top ones with the values that look odd, and leave the final decision to a person.",
+      "prompt": "Write Python that runs scikit-learn's isolation forest on 90 days of grain silo readings, one every 10 minutes: temperature, humidity, carbon dioxide. That is 12,960 rows. Add the change over the last hour for each column, set contamination to 0.005, and expect about 65 flagged rows. Merge flags less than an hour apart into one event, and print the events with the readings that stand out. Fix the random seed.",
+      "use": "code",
+      "asks": [
+        "spot broken sensors and nobody has labeled any",
+        "which of these million payments look fishy",
+        "two values are normal alone but bizarre together",
+        "quick outlier finder in sklearn for many columns"
+      ],
+      "caution": "The share of anomalies you set decides how many it flags, even in perfectly normal data.",
+      "source": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html"
+    },
+    {
+      "title": "Association rule mining",
+      "aka": [
+        "Market basket analysis"
+      ],
+      "plain": [
+        "people who buy this also buy that",
+        "which items end up in the same basket",
+        "find products that go together"
+      ],
+      "definition": "Searching many transactions for items that often occur together, giving rules such as \"garden shears, so also gloves\". A measure called lift shows whether the pair is truly linked or both items are simply popular.",
+      "sentence": "The market basket analysis pairs mosquito nets with hooks and cord, so let's hang them side by side.",
+      "method": "Find items that occur together more often than chance, report how frequent and how reliable each pair is, and ignore trivial ones.",
+      "prompt": "Run a market basket analysis on receipts.csv from a hardware store: 62,000 receipts, 2,100 products. Use FP-growth from mlxtend, with at least 150 receipts per combination. Rank rules by lift, show the counts in plain words (\"412 of 1,030 ladder buyers also took...\"), and ignore shopping bags. I want the ten most useful, with one shelf idea each.",
+      "use": "code",
+      "asks": [
+        "what should i put next to the bread shelf in my grocery",
+        "frequently bought together box for my shop",
+        "receipts say beer and diapers sell on the same trip",
+        "which add on should the cashier offer with a tent",
+        "support confidence and lift explained"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Recommender system",
+      "aka": [
+        "Recommendation engine",
+        "Recommendation system"
+      ],
+      "plain": [
+        "suggest things this person will probably like",
+        "what should I show next",
+        "more like this for every visitor"
+      ],
+      "definition": "A system that suggests items a person may like, based on their past behavior, similar people, the items' own features, or a mix. It shapes what people see, so its goal needs careful choosing.",
+      "sentence": "Our recommender system keeps showing canoes to people who bought one yesterday.",
+      "method": "Suggest items for each person from their behavior and item features, explain each suggestion, keep some variety, and have a plan for newcomers.",
+      "prompt": "Does a shop with 340 products and 2,000 orders a month even need a recommender system? Most of our customers buy once. Compare three options: best sellers by category, \"often bought together\", and similar product descriptions. For each, say what data we need, what a first-time visitor sees, and how to measure whether it helps. Also tell me how to avoid suggesting a second folding canoe to someone who just bought one.",
+      "use": "chat",
+      "asks": [
+        "how does netflix know what i want tonight",
+        "add a you may also enjoy row under each dress",
+        "pick the next song without me choosing",
+        "my bookstore newsletter shows everyone the same titles",
+        "new members see boring stuff because we know nothing about them"
+      ],
+      "listed": [
+        "https://arxiv.org/pdf/2310.19852v3",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Collaborative filtering",
+      "aka": [],
+      "plain": [
+        "people with the same taste as me also liked this",
+        "use what similar users chose to suggest something",
+        "no need to know what the item is only who liked it"
+      ],
+      "definition": "Recommending from people's behavior alone: users who agreed before will probably agree again (user-based), or items liked by the same people belong together (item-based). It needs no item descriptions but struggles with new users and new items.",
+      "sentence": "Collaborative filtering knows nothing about the song, only that the same 300 listeners replay both.",
+      "method": "Recommend from what similar users or similar items share in past behavior, and fall back to popular or described items when history is missing.",
+      "prompt": "A community radio station logs which of 3,000 shows each of 12,000 listeners finished. Write item-based collaborative filtering with SciPy sparse matrices, corrected so that the most popular shows don't win everywhere. Print five suggestions for a given listener with the reason \"because you finished...\". Hold out each listener's latest show, and report how often it appears in the top ten compared with simply suggesting the most popular.",
+      "use": "code",
+      "asks": [
+        "my film taste matches annas so show me her favorites",
+        "fans of this band also listen to",
+        "only have star ratings and no descriptions of the books",
+        "new product nobody has clicked yet never gets shown",
+        "find customers whose history looks like mine"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Content-based filtering",
+      "aka": [
+        "Content-based recommendation",
+        "Content-based recommender"
+      ],
+      "plain": [
+        "suggest things similar to what this person already liked",
+        "match by topic and features and not by what others did",
+        "because you liked this here is more like it"
+      ],
+      "definition": "Recommending items whose own attributes, such as topic, author or ingredients, resemble what a person liked before. It needs no data about other people, but tends to offer more of the same.",
+      "sentence": "Content-based filtering got us through the first year, when we had articles but hardly any readers.",
+      "method": "Build a profile from the features of the items this person liked, score new items against it, and give the matching features as the reason.",
+      "prompt": "Try content-based filtering by hand. A kindergarten teacher liked three picture books, tagged animals and rhyme; animals and counting; rain and rhyme. Candidates: P (animals, rhyme, farm), Q (trains, counting), R (rain, animals), S (knights). Give one point for each liked tag, counted as often as it was liked. Rank P, Q, R and S, showing the sums.",
+      "use": "chat",
+      "asks": [
+        "she enjoyed two picture books about animals, what next",
+        "only 40 members so no crowd data to lean on",
+        "he cooks with lentils and lime, find more dishes for him",
+        "brand new article nobody has read, who would want it"
+      ]
+    },
+    {
+      "title": "Hybrid recommender",
+      "aka": [
+        "Hybrid recommendation system",
+        "Hybrid recommendation"
+      ],
+      "plain": [
+        "mix what similar people liked with what the item is about",
+        "two ways of suggesting things joined into one",
+        "use tags when there are no ratings yet"
+      ],
+      "definition": "A recommender that combines methods, usually behavior-based (people like you chose this) and attribute-based (this resembles what you liked). Each covers the other's weak spot, above all when an item or user has little history.",
+      "sentence": "We built a hybrid recommender because half the catalog changes every season.",
+      "method": "Blend suggestions from similar people's behavior with suggestions from item features, and lean on features when there is little behavior data.",
+      "prompt": "Design a hybrid recommender for a shop that sells portable projectors and parts. Weight for the behavior score: n / (n + 20), where n is the item's number of ratings; the rest goes to the feature score. Work it out for one item with 5 ratings and one with 80, both with behavior score 0.9 and feature score 0.5. Then name one case in which this formula misleads us.",
+      "use": "chat",
+      "asks": [
+        "our also bought list is empty for fresh products",
+        "combine reviews and descriptions to pick films",
+        "which signal wins when the two disagree",
+        "suggestions are great for old stock and random for new"
+      ]
+    },
+    {
+      "title": "Matrix factorization",
+      "aka": [
+        "Latent factor model"
+      ],
+      "plain": [
+        "find hidden tastes behind who liked what",
+        "split a big table of ratings into two small ones",
+        "guess the empty boxes in a ratings table"
+      ],
+      "definition": "Splitting the large, mostly empty table of users and items into two small tables of hidden taste factors. Multiplying them fills in the blanks with predicted likes. Alternating least squares (ALS) is one common way to compute it.",
+      "sentence": "After matrix factorization, every student and every exercise is just a list of sixteen numbers.",
+      "method": "Represent each user and each item by a short list of hidden factors, predict missing preferences from them, and compare with a popularity baseline.",
+      "prompt": "Half the class is behind, and Astrid, who tutors them, wants better exercise suggestions. Data: 480 students, 900 exercises, solved or not yet tried, about 4 percent of the table filled. Use matrix factorization (ALS from the implicit library, 16 factors to start). Show the ten most promising unsolved exercises for one student, and look at three factors to see whether they mean something, such as fractions or reading. Compare precision at 5 with just suggesting the most solved exercises.",
+      "use": "code",
+      "asks": [
+        "svd on user and film stars",
+        "predict how many stars tom would give a movie he has not watched",
+        "netflix prize method that used hidden dimensions",
+        "my table of clicks is 99 percent blank",
+        "embeddings for shoppers and goods whose product gives a score"
+      ],
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Cold-start problem",
+      "aka": [
+        "Cold start",
+        "Personalization cold start"
+      ],
+      "plain": [
+        "nothing to go on because the user just joined",
+        "the app does not know me yet so it suggests junk",
+        "brand new product that nobody has clicked"
+      ],
+      "definition": "The trouble a recommender has with a new user or a new item: without any history it cannot tell what fits. Common ways out are a few questions, popular choices, item features and a little trial and error.",
+      "sentence": "New sellers keep complaining that the cold-start problem buries their listings.",
+      "method": "When there is no history, ask at most three quick questions, start with safe popular choices, and learn from each reaction.",
+      "prompt": "Solve the cold-start problem for a phone app with meal plans for shift workers. New users leave within two minutes if the plan does not fit. Write three questions that can be answered with one tap, say which starting plan each combination leads to, and describe what the app should learn from the first three meals that someone skips.",
+      "use": "chat",
+      "asks": [
+        "first visit feels generic, how do i fix it",
+        "no ratings for our latest arrivals so they stay invisible",
+        "what should i ask at signup without annoying folks",
+        "tiny startup with zero past orders wants suggestions"
+      ]
+    },
+    {
+      "title": "Candidate generation and ranking",
+      "aka": [
+        "Candidate generation",
+        "Candidate retrieval",
+        "Two-stage recommender"
+      ],
+      "plain": [
+        "quickly cut a million items to a few hundred and then sort those carefully",
+        "two steps for picking what to show first",
+        "fast rough filter before the slow smart one"
+      ],
+      "definition": "The two stages of large recommendation and search systems. Candidate generation quickly cuts millions of items to a few hundred plausible ones; ranking then scores that shortlist with a slower, more precise model, the heavy ranker.",
+      "sentence": "If the right job never makes it through candidate generation, the best ranker on earth can't show it.",
+      "method": "Use a fast method to narrow everything to a shortlist, then a precise one to order it, and measure each stage separately.",
+      "prompt": "Our job board for drywall installers, crane operators and other trades has 1.4 million listings and must answer in 150 milliseconds. Sketch candidate generation and ranking for the home feed. For each stage: which methods, how many items go in and out, the time budget, and the metric that shows it is failing. Then name three complaints a user might send us, and say which stage each one points to.",
+      "use": "chat",
+      "asks": [
+        "feed takes three seconds because we score the whole catalog for every visitor",
+        "how does youtube choose ten clips out of billions",
+        "first grab a rough shortlist then order it with a heavy model",
+        "good items never reach the final list because the first pass drops them"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/"
+      ]
+    },
+    {
+      "title": "Sequential recommendation",
+      "aka": [
+        "Next-item recommendation",
+        "Next-item prediction"
+      ],
+      "plain": [
+        "guess what someone wants next from the order of their clicks",
+        "what usually comes after this step",
+        "suggestions that follow what i am doing right now"
+      ],
+      "definition": "Recommending the next item from a person's recent actions in order, not just from a pile of past likes. When only the current visit is known, it is called session-based recommendation.",
+      "sentence": "Sequential recommendation finally stopped offering umbrellas to people who had just bought one.",
+      "method": "Suggest the next step from my most recent actions and their order, weigh the latest ones most, and skip what is already done.",
+      "prompt": "Before anyone trains a transformer for sequential recommendation, give me an honest baseline in pandas. Input: 50,000 shop sessions with session_id, timestamp, item_id. Build an item-to-next-item count table from the first 80% of sessions by time, and predict the ten likeliest next items. On the last 20%, report hit rate at 10 and mean reciprocal rank next to plain bestsellers. Fall back to bestsellers for items never seen before.",
+      "use": "code",
+      "asks": [
+        "i bought the tent already so stop showing tents",
+        "phone, then case, then what",
+        "use the last five songs and forget my taste from 2019",
+        "visitors are anonymous but i can see this visit"
+      ]
+    },
+    {
+      "title": "Click-through rate prediction",
+      "aka": [
+        "CTR prediction",
+        "Click prediction"
+      ],
+      "plain": [
+        "how likely is this person to click",
+        "guess the clicks before showing the ad",
+        "chance that somebody taps this banner"
+      ],
+      "definition": "Estimating the chance that a given person will click a given item, ad or link when it is shown. Ad auctions and feeds multiply it by the value of a click, so the percentages must be accurate, not only well ordered.",
+      "sentence": "Our click-through rate prediction is 40% too high on phones, so we overbid there every day.",
+      "method": "Estimate the chance of a click for each option, check the estimates against real click rates by group, and do not mistake clicks for value.",
+      "prompt": "Check our click-through rate prediction for a bamboo toothbrush banner. The model expected an average of 3.0% over 10,000 views; we got 210 clicks. On phones: 6,000 views, 3.2% expected, 108 clicks. Compute the real rates for phones and for other devices, the expected rate on other devices, and where the model is off. We pay per view, so what does the error cost us? State what is missing for that last answer.",
+      "use": "chat",
+      "asks": [
+        "pick which of 40 promos goes on top for each visitor",
+        "model promised three taps per hundred and we got two",
+        "how do ad auctions know what my listing is worth",
+        "the headline everybody opens is not the one that sells"
+      ],
+      "caution": "Aiming only at clicks rewards teasing headlines. Also track purchases, returns or time well spent."
+    },
+    {
+      "title": "Popularity bias",
+      "aka": [],
+      "plain": [
+        "the famous stuff gets shown to everyone again",
+        "small and new items never get a chance",
+        "hits become bigger hits because the app keeps pushing them"
+      ],
+      "definition": "The tendency of recommenders to favor items that are already popular. Being shown brings more clicks, which brings more showing, so well-known items grow while good but lesser-known ones stay unseen.",
+      "sentence": "There is so much popularity bias in this feed that a new author has no chance before Christmas.",
+      "method": "Compare how often each item is recommended with how often people truly choose it, and give good but little-known items a fair share.",
+      "prompt": "Measure popularity bias in our catalog of 2,000 repair guides. The top 20 guides get 40% of all reads but fill 75% of the recommendation slots. Put this into one ratio. Suggest three fixes, from a simple cap to re-ranking, say what each could cost in clicks, and tell me how to test the winner without hurting beginners who really need the popular guides.",
+      "use": "chat",
+      "asks": [
+        "why does everybody get the same ten songs",
+        "our niche authors sold nothing since the new widget went live",
+        "long tail products sit in the dark",
+        "is the list good or is it just the bestsellers in disguise"
+      ]
+    },
+    {
+      "title": "Recommendation diversity",
+      "aka": [
+        "Intra-list diversity",
+        "List diversity"
+      ],
+      "plain": [
+        "do not show me five versions of the same thing",
+        "mix different kinds in the suggestions",
+        "more variety in one list"
+      ],
+      "definition": "How different the items in one recommended list are from each other, often measured as the average dissimilarity over all pairs. More of it covers more tastes and needs, usually at some cost in close matches.",
+      "sentence": "Recommendation diversity is low on the home page: four of the six tiles are the same kettle.",
+      "method": "Keep the suggestions relevant but clearly different from each other, with at most two of the same kind.",
+      "prompt": "A shop page recommends five items: four kinds of frozen dumplings and one chili sauce. Compute the recommendation diversity as the share of item pairs from different categories. Then find a mix of five that reaches at least 0.7 while keeping as many dumplings as possible, and show the pair counts for both lists.",
+      "use": "chat",
+      "asks": [
+        "i searched for one pan and now it is all pans",
+        "ten nearly identical results on my page",
+        "every movie row is superheroes",
+        "my newsletter picks are relevant but all look alike"
+      ]
+    },
+    {
+      "title": "Serendipity",
+      "aka": [],
+      "plain": [
+        "a happy surprise i would never have searched for",
+        "suggest something unexpected that i end up loving",
+        "show me what i did not know i wanted"
+      ],
+      "definition": "The quality of a suggestion that is both useful and unexpected: something the person would not have found or thought of alone. It asks for more than variety, because the surprise also has to be welcome.",
+      "sentence": "Leave two slots for serendipity, and measure how often people save what lands there.",
+      "method": "Include a few suggestions I would not expect, explain the hidden link to what I like, and leave out the obvious choices.",
+      "prompt": "I fix old radios at a neighborhood repair club on Saturdays, sing bass, and like walking in empty places such as salt flats. Suggest six things to read, learn or visit, chosen for serendipity: useful to me, but nothing I would have searched for. Give the hidden connection for each in one sentence. Skip electronics courses and choirs.",
+      "use": "chat",
+      "asks": [
+        "my playlists are accurate and dull",
+        "recommend a book far from my usual shelf that still fits me",
+        "bring back the feeling of wandering through a record store",
+        "everything it picks i already knew about"
+      ]
+    },
+    {
+      "title": "Interleaving",
+      "aka": [
+        "Interleaved experiment"
+      ],
+      "plain": [
+        "mix results from two versions in one list and see which gets picked",
+        "faster way than splitting users to compare two rankings",
+        "let the same person judge both at once"
+      ],
+      "definition": "Comparing two ranking systems by mixing their results into one list for the same user and counting whose items are chosen. It usually needs far fewer users than an A/B test, but only shows which ranking people prefer.",
+      "sentence": "Use interleaving to drop the weak rankers this week, and save the A/B test for the last two.",
+      "method": "Mix results from both rankings fairly into one list, record which source each chosen item came from, and name the winner with its uncertainty.",
+      "prompt": "Does ranker B beat ranker A on our search page? We only get 3,000 searches a day, so implement team-draft interleaving in Python: merge both top-20 lists fairly, keep a hidden tag for which ranker supplied each result, remove duplicates, and credit clicks to the source. Write a test showing that two identical rankers tie in the long run. Then add an analysis script with wins, losses, ties and a confidence interval, and tell me how many days to run it.",
+      "use": "code",
+      "asks": [
+        "test new search order against the old order on little traffic",
+        "alternate results like picking teams at school",
+        "ab test needs six weeks and i have one",
+        "which engine supplied the links people actually clicked"
+      ],
+      "caution": "The word also means mixing topics while studying, so say \"interleaved ranking experiment\" when that could confuse.",
+      "source": "https://confidence.spotify.com/glossary/interleaving"
+    },
+    {
+      "title": "Filter bubble",
+      "aka": [
+        "Information bubble"
+      ],
+      "plain": [
+        "the app only shows me what i already agree with",
+        "my feed never lets other opinions in",
+        "trapped in a world picked by an algorithm"
+      ],
+      "definition": "A narrowed view of the world that can arise when software keeps choosing content like what you clicked before. The name was made popular by Eli Pariser in 2011. An echo chamber is similar, but formed by the people around you.",
+      "sentence": "I made a second account with no history, just to see how thick my filter bubble was.",
+      "method": "Show several serious viewpoints beyond the ones I already hold, each in its strongest form, and say what kind of source supports each.",
+      "prompt": "Get me out of my filter bubble on one question: should our town make buses free? I am for it, and so is everything I read. Give the four strongest arguments against it or for a middle way, as their supporters would put them. For each, name the type of evidence that would settle it and what to search for.",
+      "use": "chat",
+      "asks": [
+        "my brother and i googled the same thing and saw different news",
+        "how do i hear the other side for once",
+        "since i watched one video it is all conspiracy stuff",
+        "do social networks make us more divided"
+      ],
+      "caution": "Studies are mixed: results depend on how it is measured, and how much is due to software or to people's own choices remains unclear.",
+      "also": [
+        {
+          "field": "consumer",
+          "topic": "Online and mobile shopping"
+        },
+        {
+          "field": "research",
+          "topic": "Web searching"
+        }
+      ]
+    },
+    {
+      "title": "Uplift modeling",
+      "aka": [
+        "Incremental response modeling",
+        "True lift modeling",
+        "Net lift modeling"
+      ],
+      "plain": [
+        "who will buy only because we sent the coupon",
+        "do not waste discounts on people who buy anyway",
+        "find the ones our message really changes"
+      ],
+      "definition": "Predicting how much an action, such as a coupon or a call, changes each person's behavior, instead of how likely they are to buy. It needs data from people who got the action and, ideally at random, people who did not.",
+      "sentence": "Uplift modeling told us to stop mailing our best customers, which nobody in the room wanted to hear.",
+      "method": "Estimate the difference the action makes for each group, compared with doing nothing, and target only those where the gain is larger than the cost.",
+      "prompt": "Use the logic of uplift modeling on a randomized coupon test with 1,000 people in each cell. Order rates with and without a coupon: new customers 12% and 8%; loyal ones 40% and 41%; lapsed ones 9% and 2%. Sending a coupon costs $1.50, an extra order earns $50. For each group, compute extra orders and profit per 1,000 coupons. Who should get one in January, when orders drop?",
+      "use": "chat",
+      "asks": [
+        "half of those vouchers went to regulars who needed no push",
+        "which members should we phone before they quit",
+        "some folks cancel because we emailed them",
+        "is the promo creating sales or just giving money away"
+      ]
+    }
+  ]
+}

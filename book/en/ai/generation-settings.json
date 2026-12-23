@@ -1,0 +1,704 @@
+{
+  "topic": "Generation settings",
+  "art": "bars",
+  "entries": [
+    {
+      "title": "Max output tokens",
+      "aka": [
+        "max tokens",
+        "output token limit"
+      ],
+      "plain": [
+        "limit how long the answer can get",
+        "the reply stops in the middle of a sentence",
+        "set the longest response i will pay for"
+      ],
+      "definition": "A setting that caps how much text, counted in tokens (word pieces), a model may write in one reply. The model does not plan around it: at the cap the text simply stops, even mid-sentence.",
+      "sentence": "The report ends halfway through a table because somebody set max output tokens to 500.",
+      "method": "Set a cap on reply length with room for a complete answer, detect when a reply was cut off, and never show the broken text.",
+      "prompt": "Fix the summary feature in our library app, which sometimes ends mid-sentence. In summarize.py we call the model with max output tokens set to 150. Check the stop reason on every response. If the limit cut the reply off, retry once with double the cap; if it is cut again, show \"Summary not available\". Move the cap into the config file and add unit tests with fake responses for both cases.",
+      "use": "code",
+      "asks": [
+        "claude stopped halfway through my essay with finish reason length",
+        "json from the api is cut and will not parse",
+        "keep my bill low by capping each reply",
+        "my story always ends abruptly around 4000 words",
+        "which number do i raise so the whole report comes out"
+      ],
+      "caution": "On reasoning models, hidden thinking often counts toward this cap, so leave extra room.",
+      "listed": [
+        "https://smcleod.net/2025/04/llm-sampling-parameters-guide/"
+      ]
+    },
+    {
+      "title": "Next-token prediction",
+      "aka": [
+        "causal language modeling",
+        "next-word prediction"
+      ],
+      "plain": [
+        "guess the word that comes next again and again",
+        "how a chatbot really writes its sentences",
+        "like phone autocomplete but much bigger"
+      ],
+      "definition": "The basic job of a language model: given the text so far, estimate which token, a word or piece of a word, comes next. Repeating that guess is how it learns in training and how it writes answers.",
+      "sentence": "It is all next-token prediction underneath, which is why it can sound sure and still be wrong.",
+      "method": "Continue from the exact words I give you, keeping the same pattern, tone and format, and add nothing that the pattern does not call for.",
+      "prompt": "Explain next-token prediction to a village choir whose members are mostly over sixty. Use the unfinished line \"Bring your umbrella, it looks like...\" and show five possible next words with made-up percentages that add up to 100. Then change the words before it so that a different word wins. Finish with one sentence on why fluent text is not proof of true text.",
+      "use": "chat",
+      "asks": [
+        "does chatgpt plan the sentence or just roll forward",
+        "explain to my class how gpt produces text",
+        "phone keyboard suggests three words is that the same thing",
+        "what is a base model actually trained to do",
+        "why can it finish shakespeare lines"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://arxiv.org/html/2404.14082v3"
+      ]
+    },
+    {
+      "title": "Autoregressive generation",
+      "aka": [
+        "autoregressive model",
+        "autoregressive decoding"
+      ],
+      "plain": [
+        "it writes one piece at a time and never goes back",
+        "every new word depends on the words before it",
+        "an early mistake spoils the rest of the answer"
+      ],
+      "definition": "Producing output one piece at a time, with each new token depending on all the ones already written. The model cannot go back and fix an early token, so a wrong start can bend everything after it.",
+      "sentence": "Because of autoregressive generation, asking for the verdict first means the reasons get invented to fit it.",
+      "method": "Work through the facts and the reasoning first, and write the conclusion last, so that an early guess does not steer the rest.",
+      "prompt": "You write by autoregressive generation, so an early guess can steer everything after it. Do the working first and give the verdict last. Zoltan repairs clocks and wants to charge $340 for a job with $85 in parts and six hours of work at $38 an hour, minus 10% for a returning client. List the costs, add them, apply the discount, compare, and only then say whether he makes or loses money.",
+      "use": "chat",
+      "asks": [
+        "why cant the bot correct what it already wrote",
+        "it said yes first and then had to defend it",
+        "diffusion text models write everything at once what do normal ones do",
+        "longer replies take longer in a straight line why",
+        "image model that paints from top left to bottom right"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Completion",
+      "aka": [
+        "Generation"
+      ],
+      "plain": [
+        "the text the model sends back",
+        "what comes out after i press enter",
+        "the ai's answer to one request"
+      ],
+      "definition": "The text a model produces for a given prompt. The word comes from models that simply continued whatever they were given, and it still appears in programming tools and price lists.",
+      "sentence": "Each completion is billed by length, so asking for fewer words saves real money.",
+      "method": "Save the model's full reply together with its prompt, length and stop reason, and mark replies that were cut off.",
+      "prompt": "Write a Python script that reads prompts.txt, about 60 practice questions for weather forecasters, one per line. Send each to our model API and save every completion to results.jsonl with the prompt, the text, the finish reason and the number of output tokens. If the finish reason says the length limit was hit, mark the row \"cut off\". Retry failed calls twice, print the average length at the end, and read the API key from an environment variable.",
+      "use": "code",
+      "asks": [
+        "bill says 4000 tokens out what is that",
+        "api response has a field called choices what's inside",
+        "it stopped halfway through the sentence",
+        "save the reply but not my question",
+        "why am i charged for both directions"
+      ]
+    },
+    {
+      "title": "Logit",
+      "aka": [
+        "raw score",
+        "unnormalized score"
+      ],
+      "plain": [
+        "the raw number behind each possible word before percentages",
+        "the score the model gives each choice",
+        "numbers you see before they become chances"
+      ],
+      "definition": "The raw score a model gives each candidate, such as each possible next token, before the scores become probabilities. It can be any number, positive or negative, and only the gaps between scores matter once softmax is applied.",
+      "sentence": "The two top answers have almost the same logit, so a tiny change in wording flips the result.",
+      "method": "Show the raw score of each candidate next to its final probability, sorted from highest to lowest, so that close calls are easy to see.",
+      "prompt": "Load a small open language model in PyTorch and print the ten highest logits for the next token after \"The vet gave the dog a\". For each, show the token, the logit and the softmax probability. Then subtract 3 from the top logit, recompute, and print the new probabilities so I can see what changed. One commented script that runs on a laptop CPU.",
+      "use": "code",
+      "asks": [
+        "api gives minus 0.02 and minus 5.3 for each word what are those",
+        "what goes into the softmax at the end of my network",
+        "ban a word by setting bias to minus 100",
+        "classifier outputs 4.2 and minus 1.7 instead of percentages",
+        "huggingface outputs have a tensor of vocabulary size"
+      ],
+      "caution": "In statistics, logit means the log of the odds; it is a close relative, not the same use.",
+      "listed": [
+        "https://odp.library.tamu.edu/appliedstatswithjamovi/chapter/glossary/",
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/"
+      ]
+    },
+    {
+      "title": "Log probability",
+      "aka": [
+        "Logprob"
+      ],
+      "plain": [
+        "a number that shows how likely the model found each word",
+        "why are the scores all negative",
+        "how sure was it about this answer"
+      ],
+      "definition": "The natural logarithm of the probability a model gave to a token. Zero means complete certainty, and more negative means less likely; -0.69 is about 50 percent. Adding the values scores a whole sentence.",
+      "sentence": "Route anything with a log probability below minus one to a person.",
+      "method": "Convert each score to a percentage, point out the least certain parts, and don't present a likely wording as a proven fact.",
+      "prompt": "Explain log probability with my numbers. A photo sorter for our parking app labeled one picture with a logprob of -0.105 and another with -1.609. Turn both into percentages and show the formula. Then take a three-token answer at -0.05, -0.22 and -1.20: give the sum, the joint probability and the weakest token, and check the joint figure by multiplying the three percentages. Why doesn't a high value prove the answer is true?",
+      "use": "chat",
+      "asks": [
+        "api returns -2.3 next to yes what does it tell me",
+        "turn those minus figures into percent",
+        "find spots where it was wavering between two names",
+        "rank five drafts by which it considered most natural",
+        "add them up or multiply them"
+      ],
+      "caution": "It measures how expected the wording was, not whether the statement is true."
+    },
+    {
+      "title": "Decoding strategy",
+      "aka": [
+        "decoding method",
+        "sampling method",
+        "sampling strategy"
+      ],
+      "plain": [
+        "how the model chooses each word from its list of guesses",
+        "play it safe or roll the dice",
+        "pick the rule for choosing the next word"
+      ],
+      "definition": "The rule that turns a model's predicted probabilities into actual text. It may always take the top token, draw at random from the best few, or keep several drafts alive and choose between them at the end.",
+      "sentence": "Before you blame the model, check the decoding strategy, because we were sampling at random for a job that needs exact dates.",
+      "method": "Match the way words are chosen to the task: no randomness for exact facts and copying, some for writing, more for collecting ideas.",
+      "prompt": "Recommend a decoding strategy for each of these jobs, using one small open model on our own server: reading serial numbers out of crane inspection notes, translating bus depot signs into three languages, and inventing names for a new range of wall paint. For each, name the method, give starting values, and describe the typical failure if I picked wrongly. Put it in a table that Marisol can follow; she starts Monday and has never changed these settings.",
+      "use": "chat",
+      "asks": [
+        "greedy beam or random which should i use for stories",
+        "llama cpp has twenty knobs for picking words where do i start",
+        "generate() options in huggingface confuse me",
+        "translations need one setting and poems another why",
+        "same model feels dull in one app and lively in another"
+      ],
+      "listed": [
+        "https://media3.bournemouth.ac.uk/spss/focus_pages/main_glossary.htm"
+      ]
+    },
+    {
+      "title": "Candidate count",
+      "aka": [
+        "Number of completions",
+        "n parameter"
+      ],
+      "plain": [
+        "get five answers from one request",
+        "give me several versions at once",
+        "how many alternatives should it return"
+      ],
+      "definition": "The setting for how many separate answers one request returns. Asking for five lets you compare them or take a vote, but you pay for the output of all five.",
+      "sentence": "Set the candidate count to four for headlines and leave it at one for everything else.",
+      "method": "Produce several separate versions instead of one, make them clearly different, and drop near-duplicates before showing them.",
+      "prompt": "Give the message editor of our tutoring service a candidate count setting: default 3, allowed 1 to 6, passed to the model API. If the provider has no such option, send parallel requests. Use temperature 0.9 so the versions differ, drop candidates that are identical after trimming and lowercasing, and log output tokens summed over all of them. Test 1, 3 and 6 with a fake client, plus two identical answers.",
+      "use": "code",
+      "asks": [
+        "want ten slogans without pressing the button ten times",
+        "what does n=4 do in the api call",
+        "same thing asked thrice then take the majority",
+        "will it charge me triple",
+        "show three headlines and let the editor click one"
+      ],
+      "caution": "With temperature at zero, the copies come out nearly the same.",
+      "source": "https://developers.openai.com/api/docs/api-reference/completions/create"
+    },
+    {
+      "title": "Temperature",
+      "aka": [
+        "sampling temperature"
+      ],
+      "plain": [
+        "make the ai more predictable or more surprising",
+        "the dial between boring and wild answers",
+        "how much chance goes into each word"
+      ],
+      "definition": "A setting that controls how much chance goes into picking each word. Low values keep the model close to its likeliest choices; high values let rarer words through, so the text is more varied and sometimes strange.",
+      "sentence": "Drop the temperature for the invoice reader, and keep it higher for the tool that suggests puzzle names.",
+      "method": "Use a low randomness setting for facts, extraction and code, and a higher one for ideas and names, then compare repeated runs of the same request.",
+      "prompt": "Write a Python script that tests temperature on two jobs from our paint shop: inventing color names, and copying the price out of a supplier's email. Run each job 10 times at 0, 0.5 and 1.0 through our existing call_model() helper. Print one small table: how many different names came out, and how often the price was exactly right. Keep the prompt and every other setting unchanged.",
+      "use": "code",
+      "asks": [
+        "set it to 0 for invoices and 1 for poems right",
+        "my bot gives crazy names when i put 1.8",
+        "slogans all sound identical how do i loosen it up",
+        "api playground slider from 0 to 2",
+        "medical summary should never get creative"
+      ],
+      "caution": "A low value makes answers steadier, not truer, and some models ignore or lock this setting.",
+      "listed": [
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/",
+        "https://uppmax.github.io/LLM-workshop/glossary"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Roleplay with AI"
+        }
+      ]
+    },
+    {
+      "title": "Top-p sampling",
+      "aka": [
+        "nucleus sampling",
+        "top-p"
+      ],
+      "plain": [
+        "only choose from the likely words that add up to ninety percent",
+        "cut off the long tail of odd words",
+        "a word list that grows when the model is unsure"
+      ],
+      "definition": "A sampling setting that lets the model pick only from the smallest group of likely tokens whose probabilities add up to p, such as 0.9. The group shrinks when the model is sure and widens when many words fit.",
+      "sentence": "Leave temperature alone and set top-p to 0.9, so the really odd words can never come up.",
+      "method": "Suggest how much of the unlikely tail of words to cut off for this task, change only that setting, and compare several outputs before deciding.",
+      "prompt": "Work through top-p sampling with me by hand. After \"At the tram stop, Bronwyn opened her\", the next word has these odds: umbrella 45%, bag 25%, phone 15%, book 8%, letter 5%, ukulele 2%. Show which words survive at top-p 0.7 and at 0.9, and rescale the survivors so that they add up to 100%. Then give me one new list and let me try it before you show the answer.",
+      "use": "chat",
+      "asks": [
+        "0.9 in the api settings what does lowering it do",
+        "change this or the other slider but not both they say",
+        "strange foreign words pop up in my story now and then",
+        "probability mass cutoff for picking words",
+        "holtzman paper on boring machine text"
+      ],
+      "caution": "Change this or temperature, not both at once, or you cannot tell which one helped.",
+      "listed": [
+        "https://sebastianraschka.com/glossary.md",
+        "https://smcleod.net/2025/04/llm-sampling-parameters-guide/"
+      ]
+    },
+    {
+      "title": "Top-k sampling",
+      "aka": [
+        "top-k"
+      ],
+      "plain": [
+        "pick only from the forty most likely words",
+        "keep a fixed number of best guesses and drop the rest",
+        "a short list of allowed next words"
+      ],
+      "definition": "A sampling setting that keeps only the k most likely next tokens, such as the best 40, and drops the rest before picking. The list has the same length however sure or unsure the model is.",
+      "sentence": "With top-k at one there is no choice left, so the model gives you its first guess every time.",
+      "method": "Limit each choice to a fixed number of the most likely options, then pick among them according to their probabilities.",
+      "prompt": "Implement top-k sampling in plain NumPy as sample_top_k(logits, k, rng). Work on a copy, handle k larger than the vocabulary, and avoid loops over tokens. Test that k=1 always returns the highest logit, and that 10,000 draws with k=5 never return a token outside the top five.",
+      "use": "code",
+      "asks": [
+        "ollama default 40 what is that number",
+        "set it to 1 and it always says the same",
+        "limit candidates to the best 20 when naming babies",
+        "google ai studio has a field next to temperature",
+        "fixed amount of candidates even if only two make sense"
+      ],
+      "caution": "Do not confuse it with top-k retrieval, which means fetching the k best documents in a search.",
+      "listed": [
+        "https://uppmax.github.io/LLM-workshop/glossary",
+        "https://sebastianraschka.com/glossary.md"
+      ]
+    },
+    {
+      "title": "Min-p sampling",
+      "aka": [
+        "min-p"
+      ],
+      "plain": [
+        "drop any word far less likely than the best one",
+        "keep wild writing from turning into nonsense",
+        "a word cutoff that moves with how sure the model is"
+      ],
+      "definition": "A sampling rule that keeps only tokens whose chance is at least a set fraction of the top token's chance. If the best token has 60% and min-p is 0.1, everything under 6% is dropped.",
+      "sentence": "Try min-p at 0.05 before you give up on the high temperature, because it cuts the garbage and keeps the surprises.",
+      "method": "Suggest a cutoff that drops words far less likely than the best one, so the text stays clear while the choice of words stays free.",
+      "prompt": "My local model writes dull ghost stories at temperature 0.7 and nonsense at 1.5. Explain how min-p could hold the text together at the higher setting, using two moments from a story at a river lock: one where the next word is obvious, and one where twenty would do. Then give me three values to try and what to look for as I read.",
+      "use": "chat",
+      "asks": [
+        "sillytavern people recommend 0.05 why",
+        "high creativity but my roleplay bot starts babbling",
+        "keep words with a tenth of the leader's chance",
+        "llama cpp setting for writers who like heat",
+        "better than nucleus for fiction or hype"
+      ],
+      "listed": [
+        "https://smcleod.net/2025/04/llm-sampling-parameters-guide/"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Roleplay with AI"
+        }
+      ]
+    },
+    {
+      "title": "Mirostat sampling",
+      "aka": [
+        "mirostat"
+      ],
+      "plain": [
+        "steer how surprising the text is while it is being written",
+        "stop long stories from looping or drifting",
+        "a word picker that adjusts itself as it goes"
+      ],
+      "definition": "A sampling method that measures how surprising the text has been so far and keeps moving the cutoff to hold that surprise near a target. It aims to avoid both dull loops and rambling in long texts.",
+      "sentence": "For the two-hour audio tour I switched to Mirostat, because top-p kept looping after the third page.",
+      "method": "Keep the level of surprise steady through the whole text: loosen the choice of words when it turns repetitive, tighten it when it starts to ramble.",
+      "prompt": "Our local model writes long audio tours for a temple garden, and after about 800 words it either loops or wanders. Write a bash script that runs the same five prompts twice against our llama.cpp server with a fixed seed: once with top-p 0.9, once with Mirostat version 2, target 5.0 and rate 0.1. Save the pairs side by side and count repeated four-word phrases in each text.",
+      "use": "code",
+      "asks": [
+        "tau 5 eta 0.1 in koboldcpp what are they",
+        "my 20 page tale gets dull and then weird",
+        "hold the text at a constant level of unexpectedness",
+        "feedback control for word picking in local llms",
+        "which setting replaces fiddling with k and p"
+      ],
+      "caution": "Many tools ignore top-k and top-p while it is on, so tune it alone.",
+      "source": "https://arxiv.org/abs/2007.14966"
+    },
+    {
+      "title": "Greedy decoding",
+      "aka": [
+        "greedy search",
+        "greedy sampling"
+      ],
+      "plain": [
+        "always take the single most likely word",
+        "no randomness at all in the answer",
+        "the safest guess every time"
+      ],
+      "definition": "Always taking the single most likely next token, with no chance involved. It is fast and steady, but the best token at each step does not always add up to the best whole sentence.",
+      "sentence": "Use greedy decoding for the meter readings; there's exactly one right number and no reason to roll dice.",
+      "method": "Take the most likely option at every step with no randomness, so that the same input gives the same result as far as the system allows.",
+      "prompt": "The script extract_orders.py pulls cheese, weight and quantity out of order emails for our dairy. Switch its model call to greedy decoding by turning sampling off. Run the same 30 emails three times and list every field that still differs between runs, with the likely cause. Leave the prompt and the parser alone.",
+      "use": "code",
+      "asks": [
+        "switch sampling off in huggingface what happens",
+        "temperature zero is that the same as picking the top one",
+        "i want the identical label for each ticket",
+        "story gets stuck in and then and then and then",
+        "fastest way to get a repeatable translation"
+      ],
+      "caution": "In long free text this rule often falls into loops, so save it for short, exact answers.",
+      "listed": [
+        "https://smcleod.net/2025/04/llm-sampling-parameters-guide/"
+      ]
+    },
+    {
+      "title": "Beam search",
+      "aka": [
+        "beam decoding"
+      ],
+      "plain": [
+        "keep a few best sentence drafts going at the same time",
+        "follow several paths and choose the best at the end",
+        "look a little further ahead before picking words"
+      ],
+      "definition": "A way of generating text that keeps a few of the best partial sentences at every step, extends them all, and returns the one with the best total score. It suits translation better than open writing.",
+      "sentence": "Translation got better with beam search, because the first word that looked best often led to a clumsy ending.",
+      "method": "Keep several of the best partial answers alive, extend each one, drop the weakest at every step, and return the best complete answer.",
+      "prompt": "Write beam search from scratch in Python for a toy translator. It gets a function next_probs(words) that returns possible next words with probabilities. Keep the best 3 partial sentences, add up log probabilities, finish a beam at \"<end>\", and divide by length so that short sentences do not always win. Print the live beams at every step. Include a tiny hand-made example where picking the top word each time loses and the beam wins.",
+      "use": "code",
+      "asks": [
+        "num_beams 5 in my translation script",
+        "speech to text keeps several guesses until the sentence ends",
+        "whisper option that makes it slower but better",
+        "chess player exploring five lines at once but for sentences",
+        "captions come out short and generic when i raise the width"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Frequency and presence penalty",
+      "aka": [
+        "frequency penalty",
+        "presence penalty"
+      ],
+      "plain": [
+        "make it stop using the same word so often",
+        "push the text toward new words and topics",
+        "charge the model for repeating itself"
+      ],
+      "definition": "Two settings that steer a model away from tokens it has already used. The frequency penalty grows each time a token appears again; the presence penalty is one flat cost once a token has appeared at all.",
+      "sentence": "Give it a small frequency penalty, because \"cozy\" shows up in every line of that brochure.",
+      "method": "Avoid repeating words you have already used in this text, and prefer a fresh word or a new point, except for names, units and technical terms.",
+      "prompt": "Our tool writes shop texts for 60 ukuleles, one request per instrument, and the word \"warm\" is in nearly all of them. Could a frequency and presence penalty fix this, given that each text is a separate request? If not, explain why in two sentences and give me a better fix. Then suggest starting values for a different job: one long page that covers twenty instruments in a single reply.",
+      "use": "chat",
+      "asks": [
+        "every paragraph says delve and crucial can a setting stop that",
+        "brainstorm list circles around the same three ideas",
+        "openai playground sliders minus 2 to 2",
+        "product descriptions all use stunning ten times",
+        "raise it and it starts using odd synonyms"
+      ],
+      "caution": "High values can push out words you need, such as names, units and code symbols.",
+      "listed": [
+        "https://smcleod.net/2025/04/llm-sampling-parameters-guide/"
+      ]
+    },
+    {
+      "title": "Repetition penalty",
+      "aka": [
+        "repeat penalty",
+        "rep penalty"
+      ],
+      "plain": [
+        "stop the bot saying the same line over and over",
+        "my local model is stuck in a loop",
+        "punish words that were already written"
+      ],
+      "definition": "A setting, common with models you run yourself, that lowers the score of tokens already in the text so the model stops looping. A newer kind, DRY sampling, punishes only repeated phrases and leaves single common words alone.",
+      "sentence": "Nudge the repetition penalty up to 1.1, since the model has written the same apology four times.",
+      "method": "Check your last few sentences before you write the next one, and do not reuse the same phrase, opening or list item.",
+      "prompt": "The information bot at our bus depot runs on a small local model, and after four or five turns it answers everything with \"Please wait at bay 4.\" Repetition penalty is at 1.0, which I read means off. Is that the likely cause, or is the old chat history feeding the loop? Give me three tests in order, cheapest first, the value to try in each, and the sign that I have gone too far.",
+      "use": "chat",
+      "asks": [
+        "ollama llama3 says thank you thank you thank you forever",
+        "set 1.1 or 1.3 in lm studio",
+        "roleplay character repeats its greeting each turn",
+        "code output loses brackets when i turn this up",
+        "small model on my laptop goes in circles after 200 words"
+      ],
+      "caution": "Raise it in small steps; too much makes grammar fall apart and lists break.",
+      "source": "https://docs.aspose.com/llm/net/developer-reference/parameters/sampler/dry-multiplier/",
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Roleplay with AI"
+        }
+      ]
+    },
+    {
+      "title": "Stop sequence",
+      "aka": [
+        "Stop string"
+      ],
+      "plain": [
+        "make it quit writing when it reaches a certain word",
+        "it keeps going and plays both sides of the chat",
+        "cut the reply at the end mark"
+      ],
+      "definition": "A piece of text you choose that makes the model quit writing the moment it would produce it, such as a closing tag or \"User:\". The marker itself is normally left out of the reply.",
+      "sentence": "Add a stop sequence at the closing tag and you won't get that chatty paragraph afterward.",
+      "method": "End the output at the marker I set, don't include the marker itself, and write nothing after it.",
+      "prompt": "Our script asks a model for one chess exercise per call, but it often adds a second one. Change the prompt so each exercise ends with the line ###END, and set ###END as a stop sequence in the API call. The saved text must not contain the marker. If the finish reason is \"length\", raise the limit from 300 to 500 tokens and retry once.",
+      "use": "code",
+      "asks": [
+        "bot answers then invents the customer's next line too",
+        "only want the first item not the full list",
+        "halt as soon as it prints three dashes",
+        "sql comes back followed by a long explanation",
+        "saving tokens by finishing early"
+      ],
+      "caution": "Pick something that can't appear in a normal answer, or the reply ends too early.",
+      "source": "https://developers.openai.com/api/docs/api-reference/completions/create"
+    },
+    {
+      "title": "Logit bias",
+      "aka": [],
+      "plain": [
+        "stop the model from ever using a certain word",
+        "make it pick only yes or no",
+        "push one word up or down in its choices"
+      ],
+      "definition": "A setting that raises or lowers the model's raw scores for chosen tokens before the next one is picked. Strong values practically ban a word or force it; small ones only nudge.",
+      "sentence": "Instead of begging in the prompt, we put a logit bias of minus 100 on the word.",
+      "method": "Raise or lower the scores of the listed tokens, cover every spelling and spacing variant, and confirm the effect with a test.",
+      "prompt": "Write a small experiment with logit bias, using any small open model in Hugging Face transformers. Prompt: \"The color of the new wall paint is\". Print the ten likeliest next tokens with probabilities, add +4 to \" green\" and -100 to \" white\", and print the list again after softmax. Assert that the probabilities still sum to 1 and that \" white\" ends below 0.0001. Comment on why \" White\" and \"white\" are different tokens.",
+      "use": "code",
+      "asks": [
+        "it says moreover in every paragraph and i'm sick of it",
+        "the api may only reply with a or b",
+        "competitor's name must never be printed",
+        "block curse words at token level",
+        "why does banning cat not ban cats"
+      ],
+      "caution": "Not every provider offers it, and one word may be several tokens.",
+      "source": "https://developers.openai.com/api/docs/api-reference/completions/create"
+    },
+    {
+      "title": "Nondeterminism",
+      "aka": [
+        "non-deterministic output",
+        "nondeterministic behavior"
+      ],
+      "plain": [
+        "same question but a different answer each time",
+        "the test passes today and fails tomorrow",
+        "results that change although i changed nothing"
+      ],
+      "definition": "When the same input gives different results on different runs. In language models the cause is random word choice plus small effects of hardware and batching; in ordinary code it is often timing, unordered data or random numbers.",
+      "sentence": "That failure is just nondeterminism in the model, so rerun it five times before you touch the prompt.",
+      "method": "Run the same input several times, report how often each result appears, and judge by the pattern, not by a single lucky or unlucky run.",
+      "prompt": "One in six runs of our test suite fails, and I think the cause is nondeterminism in the support bot for our door locks. The tests in test_answers.py compare whole sentences. Rewrite them so that each question runs five times and passes if at least four answers contain the required facts, such as the right lock model and the reset steps. Log every failed answer. Keep the tests for our own code strict.",
+      "use": "code",
+      "asks": [
+        "ran my script twice and got two different summaries",
+        "temperature is zero and yet the replies differ",
+        "auditor asks to reproduce last months decision exactly",
+        "ci fails randomly since we added gpt",
+        "why did two students get different grades for the same essay"
+      ],
+      "caution": "Setting temperature to zero reduces the differences but does not promise identical output.",
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "AI code quality and risks"
+        }
+      ]
+    },
+    {
+      "title": "Constrained decoding",
+      "aka": [
+        "grammar-constrained decoding",
+        "guided decoding",
+        "structured decoding"
+      ],
+      "plain": [
+        "force the answer to fit my format every time",
+        "make it impossible to write broken json",
+        "only allow words that follow the rules"
+      ],
+      "definition": "Blocking, at every step, any token that would break a chosen format, such as a JSON schema or a grammar. The shape of the output is then always valid, but the values inside can still be wrong.",
+      "sentence": "With constrained decoding the JSON always parses, so the bugs we have left are wrong dates, not missing brackets.",
+      "method": "Allow only output that fits the given schema at every step, then check the values separately, because a valid shape can still hold wrong facts.",
+      "prompt": "Our vet practice turns phone notes into intake records, and about 4% of the replies are broken JSON. Use constrained decoding with a schema: pet name (text), species (dog, cat, rabbit, other), visit reason (text), urgent (true or false), callback number (text or null). Write the Python request for our vLLM server, then a validator for what the schema cannot catch, such as a phone number with too few digits. Remove the old retry loop.",
+      "use": "code",
+      "asks": [
+        "outlines or guidance library for my local llm",
+        "it adds a comma at the end and my parser dies",
+        "must output one of A B C D and nothing else",
+        "openai strict true how does that work inside",
+        "vllm regex for a phone number"
+      ],
+      "caution": "If the schema has no \"unknown\" or null option, the model must invent a value.",
+      "listed": [
+        "https://nvidia.github.io/TensorRT-LLM/key-features.html"
+      ]
+    },
+    {
+      "title": "Best-of-N sampling",
+      "aka": [
+        "Best-of-N"
+      ],
+      "plain": [
+        "make ten and keep the best one",
+        "let it try several times and pick the winner",
+        "generate a bunch then score them"
+      ],
+      "definition": "Generating several answers to the same prompt and returning the one that a scoring model, a test or a judge rates highest. Quality usually goes up, and the cost grows roughly N times.",
+      "sentence": "With best-of-N sampling at eight, the code passed its tests far more often, for eight times the bill.",
+      "method": "Create several independent attempts, score them against the criteria I give, and return the best one with its score.",
+      "prompt": "Use best-of-N sampling by hand, with N = 5. Write five different opening lines for a weekly email that nobody reads, from a shop selling mosquito nets. Score each 1 to 10 for saying something concrete and for sounding like a person. Show the score table, keep only the winner, and say what the runner-up did better.",
+      "use": "chat",
+      "asks": [
+        "run the code writer eight times and use whichever passes",
+        "images vary a lot can a judge choose for me",
+        "is four tries enough or should i go sixteen",
+        "hand me just the finest draft out of twenty",
+        "spend more compute for one good email subject"
+      ],
+      "caution": "It is only as good as its scorer. A weak one rewards answers that merely look good."
+    },
+    {
+      "title": "Test-time compute",
+      "aka": [
+        "inference-time compute",
+        "test-time scaling",
+        "inference-time scaling"
+      ],
+      "plain": [
+        "let it think longer for a better answer",
+        "spend more computer time on the hard question",
+        "try several solutions and keep the best one"
+      ],
+      "definition": "Extra computing work spent while a model answers, not while it is trained. It may reason longer, write several answers and compare them, or check its own work, trading time and money for better results.",
+      "sentence": "The model is the same size as last year's; the gain comes from test-time compute, and so does the bill.",
+      "method": "Solve this several different ways, check each solution against the requirements, compare them, and return only the one that holds up best.",
+      "prompt": "Spend extra test-time compute on this one: build three separate rosters, each by a different method, check all three against the rules, and show me only the best. Four ice rink drivers, seven days, two shifts a day, one driver per shift. Nobody works a late shift and then the early one next morning. Ayesha is away Friday, and Piotr takes no late shifts. Share the shifts as evenly as possible. Below the roster, list every rule and how it is met.",
+      "use": "chat",
+      "asks": [
+        "o1 style models cost more per question why",
+        "ask it 20 times and take the most common solution",
+        "is it better to buy a larger model or let the small one ponder",
+        "arc prize run spent thousands per puzzle",
+        "wait token trick that makes it reconsider"
+      ],
+      "listed": [
+        "https://sebastianraschka.com/glossary.md"
+      ]
+    },
+    {
+      "title": "Reasoning effort",
+      "aka": [
+        "effort level",
+        "thinking level"
+      ],
+      "plain": [
+        "tell it how hard to think before answering",
+        "quick reply or deep thinking",
+        "the switch for how long it works on a problem"
+      ],
+      "definition": "A setting on some models that controls how much thinking they do before they answer. Higher levels help with hard, many-step problems; lower levels are faster and cheaper for simple ones.",
+      "sentence": "Turn the reasoning effort down for sorting emails, and save the high setting for the contract questions.",
+      "method": "Use the least thinking that gives correct results on simple requests, and spend more only on problems with many steps or hidden traps.",
+      "prompt": "Write a script that helps us choose a reasoning effort for our meal planner for shift workers. Run each of the 25 requests in cases.json at low and at high. Record whether the plan meets every listed rule, the seconds taken and the tokens used, then list the requests that only high got right. Read the setting's name and values from config, because they differ by provider.",
+      "use": "code",
+      "asks": [
+        "low medium high in the gpt5 api which for emails",
+        "claude takes a minute for hello turn that down",
+        "my maths homework needs the strongest setting",
+        "budget tokens for thinking how many",
+        "bill exploded since i put it on max"
+      ],
+      "caution": "More thinking does not add missing facts, and on easy tasks it only costs time.",
+      "listed": [
+        "https://code.claude.com/docs/en/glossary"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Coding agents and permissions"
+        }
+      ]
+    },
+    {
+      "title": "Thinking budget",
+      "aka": [
+        "Reasoning budget"
+      ],
+      "plain": [
+        "limit how long the ai thinks before answering",
+        "it takes forever on easy questions",
+        "let it think harder on this one"
+      ],
+      "definition": "A cap on how many tokens a reasoning model may spend working through a problem before it writes the answer. More can help with hard tasks; for simple ones it only adds cost and waiting.",
+      "sentence": "Drop the thinking budget for the FAQ bot; nobody needs ten seconds of reasoning about opening hours.",
+      "method": "Spend little thought on simple parts and more on hard ones, and stop when further thinking no longer changes the answer.",
+      "prompt": "Help me find the right thinking budget by testing. The task: assigning 14 school bus drivers to routes under 9 rules. Plan 20 cases at 0, 2,000, 8,000 and 24,000 thinking tokens, three runs each, counting rule violations and seconds. Confirm that this makes 240 runs, and work out the most the thinking could cost at $12 per million tokens. Then explain how to read the results and when more budget stops being worth it.",
+      "use": "chat",
+      "asks": [
+        "40 seconds for what's the capital of peru",
+        "the part i never see doubled my invoice",
+        "math contest problems need extra effort how do i allow it",
+        "set 2000 for the chat and 20000 for planning",
+        "does more pondering always give smarter results"
+      ],
+      "caution": "The cap is an upper limit, not a target, and some models decide for themselves how much to use."
+    }
+  ]
+}

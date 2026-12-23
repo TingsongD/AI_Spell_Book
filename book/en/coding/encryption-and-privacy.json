@@ -1,0 +1,657 @@
+{
+  "topic": "Encryption and privacy",
+  "art": "lock",
+  "entries": [
+    {
+      "title": "Encryption",
+      "aka": [
+        "Data encryption",
+        "Encrypt"
+      ],
+      "plain": [
+        "scramble a file so only I can read it",
+        "lock data so a stolen laptop shows nothing",
+        "turn my notes into nonsense for anyone without the key"
+      ],
+      "definition": "Scrambling data with a key so that only someone who holds the right key can read it. Turning it back is called decryption. Unlike hashing, it can be undone, so whoever guards the key guards the data.",
+      "sentence": "Encryption won't save you if the key sits in the same folder as the file.",
+      "method": "Protect sensitive data so it is unreadable without the key, use a well-tested library instead of inventing anything, and keep the key somewhere separate.",
+      "prompt": "Write a small Python command-line tool that locks and unlocks one file, for a radio host who carries interviews on a USB stick. Use the cryptography package for the encryption: Fernet, or AES-GCM if you can argue it fits better. Derive the key from a passphrase with scrypt and a random salt. Warn clearly that a forgotten passphrase means the file is gone. Never overwrite the original. Include tests for a wrong passphrase and a damaged file.",
+      "use": "code",
+      "asks": [
+        "my usb stick with tax papers got lost on the train",
+        "how do i put a lock on a folder with photos",
+        "journalist wants to hide interview notes from police at the border",
+        "what does aes 256 mean",
+        "is my whatsapp backup readable by others"
+      ],
+      "caution": "Never write your own cipher. Use a maintained library and plan where the key lives.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://developers.cloudflare.com/glossary/index.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    },
+    {
+      "title": "Encryption at rest and in transit",
+      "aka": [
+        "Encryption at rest",
+        "Encryption in transit"
+      ],
+      "plain": [
+        "protect the data while saved and while it is being sent",
+        "is my information safe on the disk and on the wire",
+        "a stolen drive and a spied network should both be useless"
+      ],
+      "definition": "Two moments when data needs protection. At rest means it is encrypted where it is stored, such as on a disk or in a backup. In transit means it is encrypted while moving across a network, usually with TLS.",
+      "sentence": "The customer asks whether we have encryption at rest and in transit, and for the nightly backups I honestly don't know.",
+      "method": "Check that data is encrypted both where it is stored, backups included, and wherever it moves between systems. List each gap.",
+      "prompt": "Here's how paramedic trip reports travel: a tablet in the ambulance, our API over HTTPS, PostgreSQL on a rented server, a nightly dump copied to a storage box in the office, and a monthly CSV emailed to the region. For each stop and each hop, tell me whether we have encryption at rest and in transit, lack it, or can't tell from what I wrote. Rank the gaps by the harm a thief could do, with a fix for each. Say which points about health data a lawyer should confirm.",
+      "use": "chat",
+      "asks": [
+        "customer questionnaire asks if we protect s3 buckets and connections",
+        "is https enough or should the disk be locked too",
+        "doctor office must secure backups and uploads",
+        "auditor checkbox about stored files and tls",
+        "someone listens on the cafe wifi and someone else steals the server"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    },
+    {
+      "title": "End-to-end encryption",
+      "aka": [
+        "E2EE"
+      ],
+      "plain": [
+        "only me and the person i write to can read it",
+        "not even the company that runs the app can see the messages",
+        "the text stays locked all the way between two phones"
+      ],
+      "definition": "Encryption in which only the sender and the receiver hold the keys. The servers in between pass along locked data they can't read. It doesn't hide who talks to whom, and it can't protect a phone that is already compromised.",
+      "sentence": "With end-to-end encryption, our support team won't be able to open a customer's conversation, even to help.",
+      "method": "Plan encryption that locks content on the sender's device and opens it only on the receiver's, name a proven library, and explain what the server still sees and what lost keys mean.",
+      "prompt": "We're adding chat to an app for school bus drivers and parents. Should it have end-to-end encryption? Compare it with ordinary encryption in transit and at rest: what our staff could see, how we'd handle a report of abuse, search, lost phones, and effort for two developers. Recommend one and name the proven protocol you'd build on. Children are involved, so list the legal questions for a lawyer.",
+      "use": "chat",
+      "asks": [
+        "can my provider look at the photos i share",
+        "is zoom private enough for talks with my lawyer",
+        "forgot my passcode and support says old chats are gone forever",
+        "is the cloud backup covered too",
+        "what would the police get if they asked the service"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Privacy settings"
+        }
+      ]
+    },
+    {
+      "title": "Symmetric encryption",
+      "aka": [
+        "Shared key encryption",
+        "Secret-key encryption",
+        "Symmetric-key encryption"
+      ],
+      "plain": [
+        "the same key locks and unlocks",
+        "one shared password for both of us",
+        "the fast way to lock big files"
+      ],
+      "definition": "Encryption that uses one shared key both to lock and to unlock. It is fast, so it protects files, disks and most web traffic; AES is the standard choice. The hard part is getting the key to the other side safely.",
+      "sentence": "For the backups we use symmetric encryption, since the same server writes them and reads them back.",
+      "method": "When the same party locks and unlocks the data, use one strong shared key and a modern method that also detects changes, and keep the key apart from the data.",
+      "prompt": "Teach me symmetric encryption with a story about two people and one locked tool chest in a boat shed. Then leave the story and show the real thing: 20 lines of Node, built-in crypto module only, that encrypt and decrypt \"tent pegs, 40 boxes\" with AES-256-GCM. Explain the key, the nonce and the tag in one sentence each. What goes wrong if I use the same nonce twice?",
+      "use": "code",
+      "asks": [
+        "zip file with a password for my accountant",
+        "how do we get the code word to each other safely",
+        "aes for a 40 gb video",
+        "same house key for all family members",
+        "is one key enough or do i need a pair"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Asymmetric encryption",
+      "aka": [
+        "Public-key encryption",
+        "Public-key cryptography"
+      ],
+      "plain": [
+        "a mailbox anyone can drop letters into but only I can open",
+        "one key to lock and a different key to unlock",
+        "send me a secret without us meeting first"
+      ],
+      "definition": "Encryption with a pair of keys. Anyone may use your public key to lock a message, but only your private key can open it, so strangers can write to you safely without first sharing a secret.",
+      "sentence": "With asymmetric encryption I can print my public key on the website, and still only I can read what people send.",
+      "method": "Let others send me protected data using a key I can publish, keep the matching private key secret, and never send it to anyone or write it to a log.",
+      "prompt": "People want to send documents to our small radio station about a noisy night bus depot, and we share no password with them. Would asymmetric encryption solve this? Compare three ways for a sender who isn't technical: a web form that encrypts in the browser with our public key, a command-line tool such as age, and a messenger with end-to-end encryption. For each, say who holds which key and what a stolen laptop would expose. Recommend one and name its weak point.",
+      "use": "chat",
+      "asks": [
+        "what are the two ssh files id rsa and id rsa pub",
+        "can i post one of my keys on my website",
+        "how does pgp email work",
+        "strangers should be able to write to me without a shared code word",
+        "rsa explained for a school talk"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://developers.cloudflare.com/glossary/index.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    },
+    {
+      "title": "Cryptographic hash",
+      "aka": [
+        "Message digest",
+        "One-way hash",
+        "Hash digest"
+      ],
+      "plain": [
+        "a short fingerprint that proves a file was not changed",
+        "turn data into a fixed code that nobody can turn back",
+        "check that the download is the same as the original"
+      ],
+      "definition": "A fixed-length fingerprint computed from any data, such as the 64-character result of SHA-256. The same input always gives the same result, the smallest change gives a different one, and nobody can work backward to the data.",
+      "sentence": "Publish the cryptographic hash next to the download and let people check it themselves.",
+      "method": "Compute a fingerprint of each file with a modern function such as SHA-256, store it separately, and compare again later to detect changes.",
+      "prompt": "Build a Python command-line tool for a court archive. It walks a folder of scanned documents, computes a cryptographic hash (SHA-256) of each file in chunks so 5 GB files don't fill the memory, and saves path, size and hash to a CSV. A second command reports changed, missing and new files. Include tests. Where should the CSV live so nobody can alter both?",
+      "use": "code",
+      "asks": [
+        "website shows a long string beside the installer, what do i do with it",
+        "two contracts look equal, how can i be sure",
+        "find duplicate photos without opening them all",
+        "is md5 still okay for this",
+        "the judge wants proof that our recording was never altered"
+      ],
+      "caution": "Don't use plain SHA-256 for passwords. Use a slow password hash such as Argon2id, scrypt or bcrypt.",
+      "source": "https://csrc.nist.gov/glossary/term/hash_function"
+    },
+    {
+      "title": "Password hashing",
+      "aka": [
+        "Password hash",
+        "Hashed passwords"
+      ],
+      "plain": [
+        "how do I store passwords safely",
+        "save a fingerprint of the password and not the password",
+        "if the database leaks nobody should learn the passwords"
+      ],
+      "definition": "Storing a slow, one-way fingerprint of each password instead of the password itself. A random salt makes equal passwords look different, and algorithms such as Argon2 and bcrypt are slow on purpose, so stolen lists are hard to crack.",
+      "sentence": "We're still on MD5 from 2011, so moving to proper password hashing is this sprint's first ticket.",
+      "method": "Never store passwords in readable or reversible form. Store a slow, salted one-way hash from a maintained library, and upgrade old ones at the next sign-in.",
+      "prompt": "Our tutoring service stores 6,200 passwords as unsalted SHA-256. Move to proper password hashing with Argon2id in the Express app, without forcing everyone to reset. Wrap the old hashes in Argon2id today, then replace each with a clean one the next time that person signs in. Add a column that says which scheme a row uses. Choose the cost settings by measuring on our server, aiming for about a quarter of a second. Test both paths and a wrong password.",
+      "use": "code",
+      "asks": [
+        "is md5 ok for user logins",
+        "developer can see everybodys login words in the table",
+        "what are bcrypt and argon2",
+        "forgot my login and the site mailed me the old one is that bad",
+        "what is a salt for"
+      ],
+      "caution": "Fast hashes such as MD5 or plain SHA-256 are wrong for passwords, because an attacker can try billions per second.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "HMAC",
+      "aka": [
+        "Hash-based message authentication code",
+        "Keyed hash"
+      ],
+      "plain": [
+        "how do I know this message really came from our partner",
+        "a seal on a message made with a shared secret",
+        "detect if someone edited the data on the way"
+      ],
+      "definition": "A short code made from a message and a shared secret key. The receiver makes the same code and compares: if they match, the message came from someone who has the key, and nobody changed it.",
+      "sentence": "Check the HMAC before you parse the webhook, otherwise anyone who finds the URL can fake an order.",
+      "method": "Attach a code made from the exact message and a shared secret, recompute it on arrival, compare the two in constant time, and reject any mismatch.",
+      "prompt": "Write verifySignature(rawBody, header, secret) in Go for the payment webhooks of our mosquito net shop. The header holds a hex HMAC-SHA256 of the raw bytes. Compare with hmac.Equal, and accept a second secret while we change keys. My first try failed because the JSON was parsed and printed again before the check, so add a test for exactly that mistake.",
+      "use": "code",
+      "asks": [
+        "verify that a stripe webhook is genuine",
+        "the signature header does not match what i computed",
+        "stop fake calls to my order endpoint",
+        "sha256 with a secret in node js",
+        "our partner sends an x signature field what do i do with it"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Digital signature",
+      "aka": [
+        "Cryptographic signature"
+      ],
+      "plain": [
+        "proof that this file really comes from us",
+        "anyone can check who approved this and that nobody edited it",
+        "a seal that breaks when a single letter changes"
+      ],
+      "definition": "A code made with a private key that anyone can check with the matching public key. It proves who signed the data and that nothing changed since. Unlike with an HMAC, the person checking cannot forge one.",
+      "sentence": "The installer carries our digital signature, so if someone swaps the file on a download site, the check fails.",
+      "method": "Sign the exact bytes with a private key, publish the matching public key, and make the reader verify before trusting or running anything.",
+      "prompt": "Certificates from our language course keep getting edited and passed off as real. Explain to our school principal, in half a page and without math, how a digital signature in each PDF would let any employer check it. Say who should hold the private key, what happens if it leaks, and why a scanned pen signature isn't the same thing.",
+      "use": "chat",
+      "asks": [
+        "is this pdf contract still the one the boss approved",
+        "check that the linux download was not tampered with",
+        "how does docusign know that the file was altered",
+        "signed git commits show a green verified badge",
+        "verify a jwt with the public key"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    },
+    {
+      "title": "Data masking",
+      "aka": [
+        "Data obfuscation"
+      ],
+      "plain": [
+        "show only the last four digits",
+        "hide real names before giving the data to testers",
+        "blur private details but keep the table usable"
+      ],
+      "definition": "Hiding all or part of sensitive values, for example showing a phone number as ***-***-0142 or swapping customers' names for made-up ones in test data. Removing a value completely, as with black bars in a document, is redaction.",
+      "sentence": "Staging gets a fresh copy every Sunday, with data masking on names, emails and phones.",
+      "method": "Replace or partly hide names, contacts, account numbers and free text, keep formats and links between tables working, and check that nobody can be recognized from what remains.",
+      "prompt": "Outside developers need a copy of our furniture moving company's PostgreSQL database. Write a data masking script for customers and quotes: fake names, emails, phones and street addresses, with the same person getting the same fake name in both tables. Cut ZIP codes to three digits and blank all free-text notes. End with queries that prove no real email is left.",
+      "use": "code",
+      "asks": [
+        "developers want a copy of production to try things on",
+        "call center should confirm a client without reading the entire card",
+        "may i share our sales sheet with a student",
+        "can i paste my customer list into a chatbot if i change the emails",
+        "screenshot for the manual contains someone's home address"
+      ],
+      "caution": "Masked data can still point to someone when details are combined, such as a rare job and a small town.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Sharing and documenting"
+        }
+      ]
+    },
+    {
+      "title": "Data tokenization",
+      "aka": [],
+      "plain": [
+        "swap the card number for a harmless stand-in",
+        "keep the real value in one safe place and use a code everywhere else",
+        "remember a card for next time without storing it ourselves"
+      ],
+      "definition": "Replacing a sensitive value, such as a card number, with a random token that means nothing by itself. The real value sits in a separate, guarded vault, and only the vault can match the two, so a stolen token is of little use.",
+      "sentence": "Thanks to data tokenization, our order system has never seen a full card number.",
+      "method": "Replace each sensitive value with a random stand-in at the point of entry, keep the real one in a separate restricted store, and let only named services look it up.",
+      "prompt": "Nine systems at our US staffing agency each store workers' Social Security numbers. Design data tokenization in Java: a small vault service returns a random token, the same number always gets the same token, and only payroll and tax filing may turn it back. Show the API, the table, how lookups are logged, and how we move the nine systems over one at a time. What breaks if the vault is down for an hour?",
+      "use": "code",
+      "asks": [
+        "one click checkout for regulars, may we hold on to their visa",
+        "ssn appears in nine different systems, help",
+        "analytics just has to know it is the same shopper",
+        "what are those pm_ strings from stripe",
+        "if hackers copy our orders table what do they get"
+      ],
+      "caution": "In AI, tokenization means something else: splitting text into small pieces for a language model."
+    },
+    {
+      "title": "Data retention",
+      "aka": [
+        "Retention policy",
+        "Retention period",
+        "Data retention policy",
+        "Records retention schedule",
+        "Disposition schedule"
+      ],
+      "plain": [
+        "how long should we keep customer records",
+        "delete old recordings automatically after some time",
+        "when is it ok to throw this information away"
+      ],
+      "definition": "Rules that say how long each kind of information is kept and what happens after that, usually deletion or anonymizing. Keeping less means less to leak, but tax or labor law may require some records for years.",
+      "sentence": "Our data retention rule says 30 days for call recordings, and I just found some from 2022 on the old server.",
+      "method": "Set a time limit for each kind of data, delete it automatically when the limit passes, include backups and logs, and prove that the deletion works.",
+      "prompt": "Help a school principal draft a data retention table. The school holds pupil records, camera footage, visitor sign-in sheets, chats from an AI homework helper, staff contracts and photos from trips. For each: why it's kept, a suggested period, what starts the clock, who deletes it and how. Put a question mark on any period that law may set, since it depends on our country and our lawyer must confirm it. Then tell me which item would worry parents most.",
+      "use": "chat",
+      "asks": [
+        "gdpr says i cannot store applicants resumes forever",
+        "security camera footage how many days",
+        "clean out invoices older than seven years",
+        "former patients files take up a whole room",
+        "log files from 2015 are still on the server"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Privacy and data protection"
+        },
+        {
+          "field": "research",
+          "topic": "Records, archives and history"
+        },
+        {
+          "field": "tech",
+          "topic": "Storage and backup"
+        },
+        {
+          "field": "law",
+          "topic": "Privacy and data rights"
+        }
+      ]
+    },
+    {
+      "title": "Right to erasure",
+      "aka": [
+        "Right to be forgotten",
+        "Right to deletion"
+      ],
+      "plain": [
+        "a customer asks us to delete everything we have about them",
+        "how do people get their personal data removed",
+        "must i wipe someone's account if they ask"
+      ],
+      "definition": "A person's legal right, for example under the EU's GDPR, to have an organization delete their personal data. It has exceptions, such as records that tax law requires. It is one kind of data subject request, and asking for a copy is another.",
+      "sentence": "His right to erasure covers the marketing profile, but the invoices stay until the tax period ends.",
+      "method": "Find every place that holds the person's data, delete or anonymize what must go, keep what the law requires with the reason noted, and draft a reply confirming the result.",
+      "prompt": "Build an admin command for the right to erasure in our Rails app for summer camps. Given a verified parent's email, it finds their data in users, children, messages, photos and the newsletter tool's API, deletes what can go, anonymizes booking rows needed for accounting, and reports what was kept and why. Start with a dry run. How should we deal with nightly backups? List the legal points a privacy lawyer should confirm for the EU and for US states.",
+      "use": "code",
+      "asks": [
+        "former client from germany writes that we should destroy his file",
+        "what about backups and old invoices",
+        "how many days do we have to answer",
+        "newsletter tool, crm and excel all hold her address",
+        "how can i check he is really who he says"
+      ],
+      "caution": "Under the GDPR you normally have one month to answer. Check who is asking before you delete or send anything.",
+      "source": "https://gdpr-info.eu/art-17-gdpr/",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Privacy settings"
+        },
+        {
+          "field": "law",
+          "topic": "Privacy and data rights"
+        }
+      ]
+    },
+    {
+      "title": "Consent management",
+      "aka": [],
+      "plain": [
+        "keep a record of what each visitor agreed to",
+        "let people change their mind about cookies and emails",
+        "prove that someone said yes to our newsletter"
+      ],
+      "definition": "Asking people for permission to use their data, recording exactly what they accepted and when, and making every system respect it, also after they change their mind. Cookie banners are only the visible part.",
+      "sentence": "Does our consent management remember which wording people actually saw?",
+      "method": "Record each permission separately with its purpose, wording, time and source, treat silence as no, make saying no as easy as yes, and pass changes on to every connected tool.",
+      "prompt": "Add consent management to our Next.js shop for cast-iron pans, with separate choices for analytics, marketing cookies and the newsletter. Nothing optional may load before a yes. Save each choice with the text version, time and country in PostgreSQL, and give people a settings page to change it. Write a Playwright test proving that no analytics request leaves the browser after \"Reject all\". Which points depend on the visitor's country and need legal advice?",
+      "use": "code",
+      "asks": [
+        "google analytics loads before anybody clicked okay",
+        "unsubscribed lady still gets texts from us",
+        "regulator wants evidence for our older signups",
+        "our text was different in march, do they have to click again",
+        "one checkbox for five different things"
+      ]
+    },
+    {
+      "title": "Privacy by design",
+      "aka": [
+        "Data protection by design"
+      ],
+      "plain": [
+        "collect as little about people as we can from the start",
+        "make the private setting the normal one",
+        "do not add privacy at the last minute"
+      ],
+      "definition": "Building a product so that it protects people's privacy from the first plan: collect little, hide what others need not see, delete on time. Privacy by default means users get that protection without changing any setting.",
+      "sentence": "Privacy by design means asking why we need a birth date before we add the field, not after the complaint.",
+      "method": "For each piece of personal data, state why it is needed, drop what is not, keep it private by default and set when it is deleted.",
+      "prompt": "A language exchange club asks new members for full name, birth date, home address, phone, photo, native language, target language, level and nationality, and shows it all to every member. All it needs is to match people for a weekly evening on a night bus route. Redo the form with privacy by design. Go field by field: keep, change or drop, with a one-line reason. Then write the new form text, who sees each field by default, and what happens to the data when someone leaves.",
+      "use": "chat",
+      "asks": [
+        "building a baby monitor app and i want to respect families",
+        "do we need a birth date just to send a newsletter",
+        "should location be off when somebody installs our program",
+        "lawyer says think about gdpr before writing code",
+        "school app should not show kids full names to other parents"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://aiethicslab.rutgers.edu/index/glossary"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Privacy and data protection"
+        },
+        {
+          "field": "tech",
+          "topic": "Privacy settings"
+        },
+        {
+          "field": "law",
+          "topic": "Privacy and data rights"
+        }
+      ]
+    },
+    {
+      "title": "Data residency",
+      "aka": [
+        "Data residency requirements",
+        "Regional data storage"
+      ],
+      "plain": [
+        "which country is my customers' information kept in",
+        "the client insists that nothing leaves Europe",
+        "can we use a foreign service for these records"
+      ],
+      "definition": "Rules or promises about the country where data is stored and processed. Data sovereignty goes a step further: it is about which country's laws apply to that data, wherever the company is based.",
+      "sentence": "The hospital's contract has a data residency clause, so their transcripts can't go to a model hosted abroad.",
+      "method": "List each place where data is stored or processed, backups, logs and outside services included, with its country, and flag anything outside the allowed region.",
+      "prompt": "A ferry company in Norway will only sign if passenger data stays in the EEA. Check our data residency. The app and database run in Frankfurt, backups in Dublin, error reports go to a US service, support chat is answered from Manila, and an AI model with no fixed region summarizes complaints. Table: system, what personal data it sees, country, fine or problem, cheapest fix. Point out where remote access from another country may count as a transfer, and which questions need our lawyer.",
+      "use": "chat",
+      "asks": [
+        "german hospital says files must be stored in frankfurt",
+        "aws region matters for our canadian government client",
+        "is it legal to use an american mail tool for eu customers",
+        "russian users records must be on local servers",
+        "where does chatgpt save what our staff types"
+      ],
+      "listed": [
+        "https://purplesec.us/resources/ai-security-glossary/"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Privacy and data protection"
+        },
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        },
+        {
+          "field": "law",
+          "topic": "Privacy and data rights"
+        }
+      ]
+    },
+    {
+      "title": "Data breach",
+      "aka": [
+        "Personal data breach",
+        "Data leak"
+      ],
+      "plain": [
+        "customer information got into the wrong hands",
+        "we sent the list to the wrong person and now what",
+        "strangers downloaded our members' details"
+      ],
+      "definition": "An incident in which private data is seen, taken, changed or lost when it shouldn't be. It may be a break-in, a stolen laptop or a misaddressed email. Many laws set short deadlines for reporting it.",
+      "sentence": "Treat the lost phone as a data breach until we know the screen lock was on.",
+      "method": "Give the first steps in order: stop the leak, preserve logs, note what data and how many people are affected, check reporting deadlines, and prepare honest messages.",
+      "prompt": "This morning I emailed a spreadsheet with 214 children's names, birthdays and allergies to the wrong parent. It's from a summer course at a public swimming pool in Ireland. Is this a data breach? Give me today's steps in order, what must happen within the GDPR's 72 hours, what to write down, and what to ask the person who received it. Draft a short, honest note to the parents. Mark what the data protection authority or a lawyer should confirm.",
+      "use": "chat",
+      "asks": [
+        "laptop with all our patient files is missing from my car",
+        "backup folder was public for three weeks",
+        "haveibeenpwned says our domain is in there",
+        "do i have to tell every client",
+        "what do we say on the phone when worried parents call"
+      ],
+      "caution": "The GDPR gives 72 hours to report many breaches to the authority. Other countries and US states have their own rules.",
+      "source": "https://gdpr-info.eu/art-4-gdpr/",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Malware and attacks"
+        },
+        {
+          "field": "law",
+          "topic": "Privacy and data rights"
+        }
+      ]
+    },
+    {
+      "title": "Audit trail",
+      "aka": [
+        "Audit log",
+        "Activity log"
+      ],
+      "plain": [
+        "who changed this price and when",
+        "a history of every important change that nobody can erase",
+        "show me what the assistant did and on whose order"
+      ],
+      "definition": "A lasting record of important actions: who did what, to which item, when, and what changed. People use it to answer questions later, so nobody should be able to edit it quietly.",
+      "sentence": "Check the audit trail, because someone changed Rosalind's pay rate on Sunday night and it wasn't payroll.",
+      "method": "Record each important action with who, what, when, the old and new value and the result. Make entries impossible to edit and leave secrets out.",
+      "prompt": "Add an audit trail to our choir rehearsal app (Rails 8, PostgreSQL). Track changes to members, fees and roles, plus everything our AI assistant does, marked with the person who asked for it. Store actor, action, record, old and new values and UTC time, never passwords or bank numbers. The app may insert rows but not update or delete them.",
+      "use": "code",
+      "asks": [
+        "somebody deleted a customer and everybody denies it",
+        "which nurse opened this patient file",
+        "bank inspector wants proof of who approved the loan",
+        "stock was edited at 3 am by whom",
+        "who gave this person admin rights"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns",
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Workflows and approvals"
+        },
+        {
+          "field": "data",
+          "topic": "Sharing and documenting"
+        },
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        }
+      ]
+    },
+    {
+      "title": "PCI DSS",
+      "aka": [
+        "PCI compliance",
+        "Payment Card Industry Data Security Standard"
+      ],
+      "plain": [
+        "the rules for anyone who takes card payments",
+        "what must a small shop do to handle cards safely",
+        "the yearly form my payment company makes me fill in"
+      ],
+      "definition": "The security standard for every business that accepts, stores, processes or passes on payment card data. It comes from the card brands and is enforced through contracts with banks. Using a provider's hosted payment page makes your share much smaller.",
+      "sentence": "We dropped our own card form mostly to get out of the long PCI DSS questionnaire.",
+      "method": "Show how card data moves through the business, suggest changes that keep it off our systems, name the self-assessment form that probably fits, and list what to confirm with the payment provider.",
+      "prompt": "A seamstress takes cards in three ways: a terminal in the shop, a hosted payment page on her website, and numbers read out over the phone, which she writes in a notebook. What does PCI DSS ask of her in each case, in plain words? Which habit is the most dangerous, and what could replace it? Tell her what to verify with her bank and on the PCI council's website.",
+      "use": "chat",
+      "asks": [
+        "i pay a 20 dollar monthly penalty because some questionnaire is missing",
+        "may staff write a visa number on paper for phone orders",
+        "saq a or saq d, which am i",
+        "can we keep the three digits from the back",
+        "do i need this if stripe does everything"
+      ],
+      "caution": "Never store the card's three- or four-digit security code after a payment is authorized, not even encrypted.",
+      "source": "https://pcisecuritystandards.org/standards/pci-dss"
+    },
+    {
+      "title": "SOC 2 and ISO 27001",
+      "aka": [
+        "SOC 2",
+        "SOC 2 report",
+        "ISO 27001",
+        "ISO 27001 certification"
+      ],
+      "plain": [
+        "big customers want proof that we handle data safely",
+        "an outside auditor checks our security once a year",
+        "which security certificate should a small software company get"
+      ],
+      "definition": "Two independent checks that business customers ask for. SOC 2 is an auditor's report on a company's security controls, most common in the United States. ISO 27001 is an international standard for managing security, with a certificate that must be renewed.",
+      "sentence": "Procurement wants our SOC 2 report by June, and the observation period alone is three months.",
+      "method": "Compare what each audit covers, which customers ask for it, the likely time and cost, and what we already do, then list the gaps and a realistic order of work.",
+      "prompt": "We're 14 people selling noise-monitoring software. A US city asks for a SOC 2 report, and a German builder asks about ISO 27001. We have single sign-on, backups and code review, but no written policies. Compare SOC 2 Type I, SOC 2 Type II and ISO 27001 for us: purpose, who issues it, rough time, which to do first and what work counts for both. Give costs only as ranges marked as estimates, and list questions for an auditor.",
+      "use": "chat",
+      "asks": [
+        "enterprise deal is stuck until we send some audit paper",
+        "type 1 or type 2, how long does that take",
+        "vendor questionnaire with 180 lines landed on my desk",
+        "is this ai tool okay for our client files",
+        "european buyer and american buyer want different papers"
+      ],
+      "caution": "Neither one proves that a product has no flaws. Read the scope to see which services were checked.",
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Governance and regulation"
+        },
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,906 @@
+{
+  "topic": "Mobile apps",
+  "art": "phone",
+  "entries": [
+    {
+      "title": "Native app",
+      "aka": [],
+      "plain": [
+        "an app made just for iphone or just for android",
+        "written in the phone maker's own language",
+        "fast app that feels like it belongs on the phone"
+      ],
+      "definition": "An app built for one platform with that platform's own language and tools, such as Swift for iPhone or Kotlin for Android. It gets new phone features first and usually feels smoothest, but each platform needs its own code.",
+      "sentence": "The drivers need the Bluetooth scale and work offline all day, so I'd go for a native app.",
+      "method": "Build for one platform with its official language, standard controls and permissions, and follow that platform's own design rules.",
+      "prompt": "Create a small native app for Android in Kotlin with Jetpack Compose. It is for a mushroom farmer who checks 14 growing rooms with wet hands and no signal. One screen lists the rooms; tapping one opens big plus and minus buttons for temperature and humidity, then Save. Store readings with Room on the phone. No account, no internet permission. Include a test that saves ten readings and reads them back after a restart.",
+      "use": "code",
+      "asks": [
+        "swift or react for my iphone idea",
+        "should we hire separate android and ios developers",
+        "my game needs full speed and the camera",
+        "expensive but smooth is it worth it",
+        "kotlin project for samsung phones only"
+      ],
+      "listed": [
+        "https://clutch.co/resources/app-development-glossary-64-essential-terms",
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary"
+      ]
+    },
+    {
+      "title": "Cross-platform app",
+      "aka": [
+        "Cross-platform development"
+      ],
+      "plain": [
+        "write one app and run it on both iphone and android",
+        "one set of code for every phone",
+        "avoid building the same app twice"
+      ],
+      "definition": "An app for both iPhone and Android made from one shared codebase, with a framework such as Flutter or React Native. It saves double work, though some features still need code for each platform.",
+      "sentence": "We're two people, so a cross-platform app is the only way both phones get the update on the same day.",
+      "method": "Share one codebase across platforms, keep platform-specific code in clearly named files, and test each feature on both systems.",
+      "prompt": "Our swimming club wants a lane booking app on iPhone and Android, and I'm the only developer. Set it up as a cross-platform app in Flutter: three screens (pool plan, my bookings, profile), one shared theme, and an interface for reminders with one implementation per platform. Tell me which parts can't be shared. Add widget tests for the pool plan at a small and a large screen size.",
+      "use": "code",
+      "asks": [
+        "flutter or react native for a startup with one developer",
+        "small budget but customers have both kinds of phones",
+        "does it look odd on ios if made with flutter",
+        "kotlin multiplatform worth it",
+        "half the team knows javascript and we need phones"
+      ],
+      "listed": [
+        "https://clutch.co/resources/app-development-glossary-64-essential-terms"
+      ]
+    },
+    {
+      "title": "Hybrid app",
+      "aka": [
+        "Web app wrapper"
+      ],
+      "plain": [
+        "put my website inside an app so it can go in the store",
+        "an app that is really web pages in a shell",
+        "reuse the web code on phones"
+      ],
+      "definition": "An app made mostly of web pages, packed in a thin native shell that can be installed from a store and use phone features such as the camera. Capacitor and Cordova are common tools for it.",
+      "sentence": "Keep it a hybrid app for now: the web version works, and we only need the camera on top.",
+      "method": "Reuse the existing web pages inside a native shell, add only the phone features that are needed, and handle being offline.",
+      "prompt": "We have a working Vue site that insurance adjusters use to file damage reports. Turn it into a hybrid app with Capacitor. Add three things the browser version lacks: camera photos attached to a report, reports saved on the phone when there is no signal, and a badge with the number waiting to be sent. Keep one codebase for site and app. List the store requirements that a plain web wrapper might fail.",
+      "use": "code",
+      "asks": [
+        "capacitor or cordova for my existing site",
+        "turn my wordpress shop into something on google play",
+        "apple rejected it because it is just a website",
+        "ionic for my club",
+        "is a website in a shell slow"
+      ],
+      "caution": "Apple can reject an app that is only a website in a shell. Add something useful of its own.",
+      "listed": [
+        "https://clutch.co/resources/app-development-glossary-64-essential-terms"
+      ]
+    },
+    {
+      "title": "WebView",
+      "aka": [
+        "Embedded browser",
+        "Embedded web view"
+      ],
+      "plain": [
+        "show a web page inside the app",
+        "the link opens without leaving my app",
+        "a little browser window built into a screen"
+      ],
+      "definition": "A component that shows web pages inside an app, without an address bar or tabs; many in-app browsers are built on one. It is handy for help pages, but the app can read or change what happens in it, so it needs strict limits.",
+      "sentence": "The help section is just a WebView, so we can fix a typo without a new release.",
+      "method": "Show the page inside the app, allow only trusted addresses, open every other link in the phone's own browser, and handle errors and loading.",
+      "prompt": "Review HelpActivity.kt, where a WebView shows our rice cooker manuals. JavaScript is on, file access is on, and any link stays inside the app. Restrict it to https pages on our help domain, send other links to the phone's browser, turn off what the manuals don't need, and add a loading bar and an offline message with a retry button. Explain each risk you remove in one line.",
+      "use": "code",
+      "asks": [
+        "terms of service page inside my android program",
+        "google sign in is refused when opened inside my program",
+        "instagram opens links without chrome",
+        "pass the login to a page shown in my program",
+        "how do i go back from the page to my screen"
+      ],
+      "caution": "Never collect passwords or card details in one. Use the system browser for sign-in.",
+      "listed": [
+        "https://clutch.co/resources/app-development-glossary-64-essential-terms"
+      ]
+    },
+    {
+      "title": "Native module",
+      "aka": [
+        "Native plugin"
+      ],
+      "plain": [
+        "reach a phone feature that my shared code can't touch",
+        "write a small piece in Swift and Kotlin and call it from JavaScript",
+        "the gadget maker only gives us iPhone and Android code"
+      ],
+      "definition": "A piece of Swift, Kotlin or other platform code packaged so that shared React Native or Flutter code can call it. It reaches phone features the shared code cannot. In Flutter, the connection is called a platform channel.",
+      "sentence": "There's no ready-made package for that label printer, so we'll have to write a native module for it.",
+      "method": "Keep the platform code small behind one interface that is the same on both systems, return errors the shared code can handle, and test on real devices.",
+      "prompt": "The maker of our moisture meter ships only a Swift and a Kotlin library, but the chimney sweeps' app is React Native. Write a native module for it as a TurboModule: connect(id), readMoisture() and an event for a lost connection, with the same names and error codes on both systems. Include a fake version for people without the meter.",
+      "use": "code",
+      "asks": [
+        "react native package does not support the new scanner",
+        "expo says i need a development build",
+        "talk to bluetooth hardware from flutter",
+        "flutter cannot open the cash drawer so i need android code for it",
+        "vendor sdk is only for swift"
+      ]
+    },
+    {
+      "title": "Declarative UI",
+      "aka": [
+        "Declarative interface"
+      ],
+      "plain": [
+        "describe what the screen should look like and let the system update it",
+        "the label changes by itself when the number changes",
+        "stop changing every button by hand in code"
+      ],
+      "definition": "A way to build interfaces where you describe what the screen shows for each state, and the framework updates it when the state changes. SwiftUI, Jetpack Compose, Flutter and React work like this.",
+      "sentence": "It's a declarative UI, so don't go hunting for the label: change the score and the label follows.",
+      "method": "Describe the screen as a result of its data, keep that data in one place, and never change single controls by hand.",
+      "prompt": "This referee screen in UIKit updates eleven labels by hand, and after a goal is canceled two of them still show the old score. Rebuild it as a declarative UI in SwiftUI. One MatchState holds score, period, clock and cards, and every label is derived from it; buttons only change the state. Add previews for kickoff, extra time and a red card, plus a test that canceling a goal brings back the state before it.",
+      "use": "code",
+      "asks": [
+        "new style of building iphone screens where i just list what is shown",
+        "jetpack compose state changes and the screen follows",
+        "usestate in react why do i not touch the element myself",
+        "flutter redraws everything when a number is raised is that right",
+        "counter text does not change when i add one"
+      ]
+    },
+    {
+      "title": "App lifecycle",
+      "aka": [
+        "Application lifecycle"
+      ],
+      "plain": [
+        "the form is empty after I answer a phone call and come back",
+        "know when the user leaves and returns",
+        "my app starts from the beginning when I switch back to it"
+      ],
+      "definition": "The states an app moves through: starting, on screen, in the background, and closed by the user or the system. Phones may end a background app at any time to free memory, so work must be saved early.",
+      "sentence": "The timer resets because nobody thought about the app lifecycle: Android shut the app down during the phone call.",
+      "method": "Save unfinished input whenever the app leaves the screen, restore it on return, and test by letting the system end the app in the background.",
+      "prompt": "Midwives fill in a long visit form in our Android app, take a phone call, and come back to an empty page. Walk through the app lifecycle of VisitActivity (Kotlin, Jetpack Compose) and find every place we lose data. Save drafts to Room as people type, keep the scroll position and the open step with rememberSaveable, and restore both after the system has killed the process. Give me the adb steps that force this, so I can check the fix.",
+      "use": "code",
+      "asks": [
+        "onpause and onresume when are they called",
+        "music should stop when somebody goes home",
+        "android killed my program and the text was lost",
+        "save the draft before it is closed",
+        "game keeps running while the phone is in the pocket"
+      ]
+    },
+    {
+      "title": "App launch time",
+      "aka": [
+        "App startup time"
+      ],
+      "plain": [
+        "the app takes six seconds to open",
+        "how long until I can tap something after touching the icon",
+        "make my app open faster on old phones"
+      ],
+      "definition": "The time from tapping an app's icon until the screen can be used. A cold launch starts from nothing and is slowest; a warm launch is quicker because part of the app is still in memory.",
+      "sentence": "Five seconds is a terrible app launch time; can we stop loading the whole product list before drawing anything?",
+      "method": "Measure the time from tap to usable screen on a slow device, move everything not needed for the first screen to later, and measure again.",
+      "prompt": "People open our tram app while running for the tram, and on a four-year-old Android phone it takes 5.2 seconds. Cut the app launch time below two. Read MyApplication.kt and MainActivity.kt, list everything that runs before the first frame, and mark each item as needed now, later or never. Move analytics, maps and the ad library out of startup. Add a Macrobenchmark test for cold launches, so we notice when it creeps up again.",
+      "use": "code",
+      "asks": [
+        "users uninstall because it opens slowly",
+        "measure cold and warm start on android",
+        "first screen waits for five requests",
+        "icon tapped and nothing for three seconds",
+        "google says under two seconds is good"
+      ]
+    },
+    {
+      "title": "Splash screen",
+      "aka": [
+        "Launch screen"
+      ],
+      "plain": [
+        "the logo that appears while the app is opening",
+        "first picture before anything loads",
+        "white flash when I start my app"
+      ],
+      "definition": "The simple screen, often just a logo on a color, that shows while an app is starting. It should give way to the real first screen as soon as possible, not add waiting time.",
+      "sentence": "Someone put a three-second timer in the splash screen, so everyone waits even when the app is ready.",
+      "method": "Show one plain background with a small centered logo only while the app really loads, match the first screen's colors, and add no delay.",
+      "prompt": "In dark mode our Flutter app flashes white before the splash screen appears. It should show a shoe repair shop's logo on dark green, #12372A, from the very first moment. Set it up with flutter_native_splash for iOS, for Android 12 and newer, and for older Android. Remove the fixed two-second delay in main.dart and move on as soon as the saved tickets are loaded.",
+      "use": "code",
+      "asks": [
+        "our brand picture when somebody taps the icon",
+        "android 12 shows its own circle with my icon",
+        "how long may the opening picture stay",
+        "blank white moment before my flutter program",
+        "ad on the opening screen allowed or not"
+      ]
+    },
+    {
+      "title": "Background task",
+      "aka": [
+        "Background work"
+      ],
+      "plain": [
+        "keep uploading after I switch to another app",
+        "do something at night while the phone is charging",
+        "download new data before the user opens the app"
+      ],
+      "definition": "Work an app does while it is not on screen, such as finishing an upload or fetching news. Phones limit it to save battery, and the system, not the app, decides exactly when it runs.",
+      "sentence": "Don't promise an update every ten minutes, because iOS decides when a background task runs, not us.",
+      "method": "Hand work that can wait to the system scheduler with conditions such as Wi-Fi or charging, make it safe to run twice, and save progress.",
+      "prompt": "Stone masons take photos in a quarry with no signal, and the pictures only upload if the app stays open. Move the upload into a background task with WorkManager in Kotlin: network required, longer pauses after each failure, no doubles if it runs twice. Show \"4 photos waiting\" on the home screen. Which of this can the iPhone version not promise?",
+      "use": "code",
+      "asks": [
+        "photo backup stops when the screen goes dark",
+        "android stops my download the moment i lock the phone",
+        "ios gives me only 30 seconds",
+        "sync my step counter every hour",
+        "podcast should be there in the morning"
+      ]
+    },
+    {
+      "title": "Navigation stack",
+      "aka": [
+        "Back stack"
+      ],
+      "plain": [
+        "the back button takes me to the wrong screen",
+        "screens piled on top of one another like plates",
+        "go back to where I was in the list"
+      ],
+      "definition": "The pile of screens a person has opened, with the current one on top. Opening a screen adds one; going back, by button or swipe, removes it and shows the one below.",
+      "sentence": "After paying, clear the checkout from the navigation stack, so back doesn't drop people into a finished order.",
+      "method": "Decide for each screen what going back should show, remove finished steps so nobody returns to them, and keep the list's scroll position.",
+      "prompt": "Check our navigation stack like an impatient user. Flow: product list, trail shoes, cart, address, payment, confirmation. Back from confirmation goes to the list, never to payment. An order opened from a notification still has the home screen beneath it. Each tab remembers its place. The app uses React Navigation 7 with a stack inside each tab. Go through src/navigation, show where these rules break, and fix them for Android's back gesture and the iOS edge swipe.",
+      "use": "code",
+      "asks": [
+        "pressing back closes the whole program",
+        "after login i can still go back to the login page",
+        "same page opened five times",
+        "react navigation push and replace and reset",
+        "close the popup first and then the page"
+      ]
+    },
+    {
+      "title": "Safe area",
+      "aka": [
+        "Safe area insets"
+      ],
+      "plain": [
+        "stop my buttons from hiding under the camera notch",
+        "keep content away from the rounded corners and home bar",
+        "the part of the screen nothing covers"
+      ],
+      "definition": "The part of a phone screen not covered by the notch or camera cutout, rounded corners, status bar or home bar. Backgrounds can run edge to edge, but text and buttons should stay inside it.",
+      "sentence": "Pull the Pay button up into the safe area; the home bar is sitting right on top of it.",
+      "method": "Let backgrounds fill the whole screen, but keep all text and controls inside the area that system bars and camera cutouts never cover.",
+      "prompt": "On newer iPhones our React Native map hides its search box behind the camera cutout, and the \"Start route\" button sits on the home bar. Fix both with react-native-safe-area-context. The map still fills the whole screen; only the controls stay inside the safe area. Check landscape too, and remove the old hard-coded 44-point padding.",
+      "use": "code",
+      "asks": [
+        "iphone 15 dynamic island covers my title",
+        "bottom bar sits under the white line",
+        "env safe inset css",
+        "black strip next to the camera hole on android",
+        "my game score is cut off by round edges"
+      ],
+      "listed": [
+        "https://developer.android.com/design/ui/mobile/guides/foundations/glossary"
+      ]
+    },
+    {
+      "title": "Keyboard avoidance",
+      "aka": [
+        "Keyboard avoiding view"
+      ],
+      "plain": [
+        "the typing panel covers the box I'm filling in",
+        "I can't see the send button when the letters pop up",
+        "move the form up while someone types"
+      ],
+      "definition": "Moving or shrinking a screen when the on-screen keyboard opens, so the field being filled in and its button stay visible. Without it, the keyboard covers the lower half and people type blind.",
+      "sentence": "Keyboard avoidance is broken on the small phone: you tap the code field and it disappears behind the keys.",
+      "method": "Keep the active field and its main button visible whenever the on-screen keyboard is open, let the page scroll, and test on the smallest phone.",
+      "prompt": "On small iPhones the keys hide the \"Send report\" button and the last two fields of our plumbing job form. Fix the keyboard avoidance in JobForm.tsx (React Native, Expo): the focused field scrolls into view, the button sits right above the keys, and \"Next\" jumps to the following field. It has to work on Android too.",
+      "use": "code",
+      "asks": [
+        "android adjustresize or adjustpan",
+        "login field disappears behind qwerty",
+        "chat box should sit right above the keys",
+        "react native form on iphone hides the lower half",
+        "scroll to the active box when typing starts"
+      ]
+    },
+    {
+      "title": "Screen orientation",
+      "aka": [
+        "Portrait and landscape",
+        "Device orientation"
+      ],
+      "plain": [
+        "the app turns sideways when I tilt the phone",
+        "keep the picture upright however I hold it",
+        "the video should fill the screen when the phone is on its side"
+      ],
+      "definition": "Whether a device's screen is held upright, called portrait, or sideways, called landscape. An app can support both, rearrange itself when the device turns, or lock to one.",
+      "sentence": "Court stenographers clamp their tablets sideways next to the machine, so please don't lock the screen orientation to upright.",
+      "method": "Support both upright and sideways unless there is a strong reason not to, keep input and scroll position when the device turns, and rearrange instead of stretching.",
+      "prompt": "When a court stenographer turns the tablet, our transcript app jumps back to the top and loses the selected line. Handle the change of screen orientation properly in this Jetpack Compose screen. Portrait: transcript only, speaker names above each paragraph. Landscape: speakers in a left column, text on the right. Keep the top visible line and the selection. Don't solve it by locking the rotation. Add a UI test that rotates twice.",
+      "use": "code",
+      "asks": [
+        "lock my game so it does not rotate",
+        "screen turns while i lie in bed",
+        "the form resets when i rotate the phone",
+        "video full width when held sideways",
+        "tablet at the cash desk should always lie flat"
+      ]
+    },
+    {
+      "title": "Density-independent pixel",
+      "aka": [
+        "dp",
+        "dip"
+      ],
+      "plain": [
+        "a size that looks the same on every phone",
+        "why is my button tiny on the new screen",
+        "measure layouts without counting real screen dots"
+      ],
+      "definition": "A layout unit that appears about the same physical size on screens with different sharpness. Android calls it dp and iPhone uses points (pt). Images ship at several scales, such as @2x and @3x, to stay crisp.",
+      "sentence": "Make the tap area 48 dp, not 48 pixels, or it'll be a speck on the good phones.",
+      "method": "Set sizes in units that adapt to screen sharpness, never raw pixels, and supply images at each scale the platform needs.",
+      "prompt": "Find every size given in raw px in our Android ferry crew app, in res/layout and in the Kotlin custom views. Convert each to a density-independent pixel value, assuming a 160 dpi design, and use sp for text. Then list every control smaller than 48 by 48 dp, since deckhands wear gloves.",
+      "use": "code",
+      "asks": [
+        "48 dp what is that in pixels",
+        "designer gives me sizes in px and the phone looks wrong",
+        "figma at 1x 2x 3x",
+        "hdpi and xxhdpi folders",
+        "one px line is invisible on a sharp screen"
+      ],
+      "source": "https://developer.android.com/training/multiscreen/screendensities?hl=en"
+    },
+    {
+      "title": "Tablet and foldable layout",
+      "aka": [
+        "Large-screen layout",
+        "Tablet layout",
+        "Foldable layout"
+      ],
+      "plain": [
+        "my phone app looks like a giant stretched phone on an iPad",
+        "use the extra room on a big screen",
+        "what happens when someone opens a folding phone"
+      ],
+      "definition": "An app layout that adapts to large and folding screens, for example by showing a list and its details side by side. It reacts to the space available at that moment, not to the device's name.",
+      "sentence": "For the tablet layout, keep the list on the left and open the recipe next to it, not on a new screen.",
+      "method": "Choose the layout from the current window width, show list and detail side by side when there is room, and keep content off the fold.",
+      "prompt": "A community kitchen mounted a 12-inch tablet on the wall, and our recipe app shows one lonely column in the middle. Build a tablet and foldable layout in Compose with window size classes: under 600 dp one screen at a time, from 840 dp the recipe list on the left and steps on the right; suggest what fits in between. On a half-folded phone, ingredients go above the fold and steps below. Folding or resizing must not restart a running timer.",
+      "use": "code",
+      "asks": [
+        "samsung z fold shows my program only on half",
+        "ipad users give one star because it is all stretched",
+        "mail list on the left and message on the right",
+        "two columns when there is space",
+        "google play warns about big screens"
+      ]
+    },
+    {
+      "title": "Platform conventions",
+      "aka": [],
+      "plain": [
+        "iPhone people expect different buttons than Android people",
+        "where do users look for the back arrow and the menu",
+        "make it feel normal on each phone"
+      ],
+      "definition": "The habits and design rules people expect on a system, such as where back, menus and confirm buttons sit. Following them means nobody has to relearn the basics; iOS and Android differ in several.",
+      "sentence": "That round floating button looks odd on an iPhone, so let's follow the platform conventions and put it in the top bar.",
+      "method": "Follow each system's usual placement for back, menus, dialogs and sharing, use its standard controls, and deviate only where my users clearly gain.",
+      "prompt": "Compare platform conventions on iOS and Android for one small app: a tutoring service where parents book, move and cancel lessons. Go through the lesson list, booking form, date choice, cancel confirmation and settings. Is one shared design fine for each? Finish with the three differences worth building twice, given two weeks and one developer.",
+      "use": "chat",
+      "asks": [
+        "should the save button be left or right on android",
+        "my ios program looks like android and people are confused",
+        "swipe from the edge does not go back",
+        "bottom tabs or drawer menu",
+        "do i draw my own switches or use the usual ones"
+      ]
+    },
+    {
+      "title": "Material Design",
+      "aka": [],
+      "plain": [
+        "Google's rulebook for how apps should look",
+        "the cards and floating buttons you see on Android",
+        "ready-made switches and colors from Google"
+      ],
+      "definition": "Google's public design system, with rules and ready-made components for color, type, shape, motion and layout. It is the usual starting point for Android apps and is also used on the web.",
+      "sentence": "We don't have time to draw our own switches, so start with plain Material Design components and change the colors.",
+      "method": "Use standard components with their built-in states, define colors as named roles with enough contrast, and customize only color, type and shape.",
+      "prompt": "Write a Compose theme file based on Material Design 3 for a rural post office app: parcels waiting, opening hours, a form to redirect mail. Many users are over 60. From the seed color #8A3B12, define color roles for light and dark, and a type scale with a larger body size. Add a short list of which component to use on each screen, and explain any place where you bend the guidelines.",
+      "use": "code",
+      "asks": [
+        "flutter default look where does it come from",
+        "react buttons that look like gmail and google drive",
+        "round plus button in the corner",
+        "elevation and shadow values from google",
+        "material you colors from the wallpaper"
+      ]
+    },
+    {
+      "title": "Human Interface Guidelines",
+      "aka": [
+        "HIG",
+        "Apple HIG"
+      ],
+      "plain": [
+        "Apple's rulebook for iPhone and Mac apps",
+        "how big should a button be on an iPhone",
+        "what does Apple want my screens to look like"
+      ],
+      "definition": "Apple's published design advice for iPhone, iPad, Mac, Watch and its other platforms. It covers layout, controls, wording, icons and accessibility, for example touch targets of at least 44 by 44 points.",
+      "sentence": "The Human Interface Guidelines ask for 44 points for anything you tap, and our close button is barely 24.",
+      "method": "Check each screen against Apple's published advice on touch size, navigation, text size, contrast and wording, and name the rule behind every finding.",
+      "prompt": "Review this screen against Apple's Human Interface Guidelines. It's a recording app for a radio station booth: a record button 30 points wide at the top left, a hidden side menu with four items, light gray 11-point text on white for the guest's name, and an alert with the buttons \"Yes\" and \"No\" when a recording is deleted. List what goes against the advice, how much it matters for someone live on air, and a better version of each. Say where you're unsure, so I can look it up.",
+      "use": "chat",
+      "asks": [
+        "44 points for something you can tap",
+        "sf symbols where do i get them",
+        "my program was rejected for its design",
+        "does apple say where tabs should be",
+        "learn how a good mac program should look"
+      ]
+    },
+    {
+      "title": "Font scaling",
+      "aka": [
+        "Dynamic Type",
+        "Large text support"
+      ],
+      "plain": [
+        "people who set bigger letters on their phone should see them in my app",
+        "text gets cut off when someone enlarges it",
+        "respect the reader's own text size"
+      ],
+      "definition": "Letting app text follow the text size a person has chosen in the phone settings. iPhones call it Dynamic Type; Android measures text in scalable pixels (sp). Layouts must grow with it, not cut words off.",
+      "sentence": "My dad runs his phone at the largest size, and without font scaling your app is unreadable to him.",
+      "method": "Make all text follow the system text size, let containers grow or wrap, and check every screen at the largest setting.",
+      "prompt": "Check our SwiftUI library app for font scaling problems. Many readers over 70 use the largest accessibility text size. Replace fixed font sizes with text styles, let the loan cards grow in height, stack the title and due date vertically when text gets very large, and never shorten a due date with dots. Add previews at the default size and at accessibility5 for the three main screens.",
+      "use": "code",
+      "asks": [
+        "my grandmother uses huge letters and my buttons break",
+        "ios accessibility sizes xxl",
+        "sp or dp for words on android",
+        "turn off big letters in react native is that bad",
+        "title overlaps the price when enlarged"
+      ],
+      "source": "https://developer.android.com/training/multiscreen/screendensities?hl=en"
+    },
+    {
+      "title": "Touch gesture",
+      "aka": [
+        "Touchscreen gesture",
+        "Finger gesture"
+      ],
+      "plain": [
+        "two fingers to make a photo bigger",
+        "flick left or right to move to the next picture",
+        "control the app by moving fingers instead of pressing buttons"
+      ],
+      "definition": "A finger movement on a screen that triggers an action, such as swiping to the next photo or pinching to zoom. Gestures are quick but invisible, so there should be a visible way to do the same.",
+      "sentence": "Nobody found the two-finger touch gesture in testing, so we added an ordinary Next button as well.",
+      "method": "Make the content follow the finger, cancel if the movement stops early, avoid clashes with the system's own edge swipes, and offer a button too.",
+      "prompt": "Children look at photos from a kids' microscope in our Flutter app and keep poking at the pictures. Support these touch gestures in the viewer: pinch to zoom up to 8x around the fingers, double tap for 3x and back, drag to move while zoomed, swipe for the next photo only when not zoomed. Pictures follow the fingers without lag and spring back at the edges. Add plus, minus and arrow buttons for anyone who can't pinch.",
+      "use": "code",
+      "asks": [
+        "zoom into a map with fingers in my own program",
+        "tinder style left and right",
+        "onpan and ontap in flutter",
+        "rotate a picture with two fingers",
+        "scroll and swipe fight with each other"
+      ]
+    },
+    {
+      "title": "Long press",
+      "aka": [
+        "Tap and hold",
+        "Press and hold"
+      ],
+      "plain": [
+        "keep your finger on something until a menu opens",
+        "touch a photo longer to see more choices",
+        "what happens if I don't let go"
+      ],
+      "definition": "Pressing an item and keeping the finger there, usually about half a second, to open a menu, select it or start dragging. Few people discover it alone, so it should only be a shortcut.",
+      "sentence": "Keep delete behind a long press if you like, but it also has to be in the menu where people can see it.",
+      "method": "Open a short menu after about half a second of holding, give a small vibration, and offer the same actions somewhere visible.",
+      "prompt": "In our olive oil tasting app, a long press on a bottle in the list should open a menu with Edit note, Share and Delete. Use SwiftUI's own context menu with a preview of the label photo. A normal tap still opens the bottle. Everything in the menu must also be on the detail page and work with VoiceOver.",
+      "use": "code",
+      "asks": [
+        "iphone icons start wobbling when i hold them",
+        "hold a message to copy or react",
+        "extra options hidden nobody discovers",
+        "right click on a phone",
+        "record voice while the finger stays down"
+      ]
+    },
+    {
+      "title": "Swipe action",
+      "aka": [
+        "Swipeable row",
+        "Row swipe"
+      ],
+      "plain": [
+        "slide a line in the list to see delete",
+        "push an email to the side to archive it",
+        "hidden buttons behind each row"
+      ],
+      "definition": "A shortcut in a list: sliding a row sideways uncovers buttons such as Delete or Archive, and a longer slide may run the first one. It keeps rows clean but needs an undo and another way in.",
+      "sentence": "The mechanics tap through three screens with greasy fingers just to mark a job done; a swipe action would fix that.",
+      "method": "Put one or two frequent actions behind a sideways slide, color the risky one, offer undo, and provide the same actions elsewhere.",
+      "prompt": "Bus mechanics mark forty small jobs as done each shift. Add a swipe action to each side of a job row in Kotlin and Compose: right for Done in green with a check mark, left for Postpone in amber. Both need a deliberate slide of at least 40 percent, a six-second undo, and a matching action for TalkBack. No delete here at all.",
+      "use": "code",
+      "asks": [
+        "gmail archive by pushing sideways",
+        "remove an item from my shopping list with one move",
+        "react native row with red trash behind it",
+        "customers do not know they can push the line",
+        "undo after somebody throws an entry away by accident"
+      ]
+    },
+    {
+      "title": "Pull to refresh",
+      "aka": [
+        "Swipe to refresh"
+      ],
+      "plain": [
+        "drag the list down to get new messages",
+        "the little spinning circle at the top of the feed",
+        "how do people reload a page in an app"
+      ],
+      "definition": "Dragging a list downward from its top to load the newest content, with a small spinner while it works. It suits lists sorted newest first; the app should still update by itself where it can.",
+      "sentence": "People at the stop keep closing the app just to reload the times, so give the list pull to refresh.",
+      "method": "Let people drag the list down to reload, keep the old content visible while loading, show when it was last updated, and report failure calmly.",
+      "prompt": "Travelers at a border crossing stare at our waiting-time list and don't trust it. Add pull to refresh in React Native with RefreshControl. The old times stay visible while loading, \"Updated 14:32\" changes only on success, and a failed reload says \"No connection, showing 14:32\". Ignore a second pull while the first is still running.",
+      "use": "code",
+      "asks": [
+        "news stays old until i close and open",
+        "twitter style reload by dragging",
+        "spinner never goes away after dragging down",
+        "flutter code for reloading my recipe feed with a finger",
+        "do i need a reload button too"
+      ]
+    },
+    {
+      "title": "Haptic feedback",
+      "aka": [
+        "Haptics",
+        "Vibration feedback"
+      ],
+      "plain": [
+        "a tiny buzz when I press the button",
+        "feel that it worked without looking",
+        "make the phone tap back"
+      ],
+      "definition": "Small vibrations that a phone or controller gives in answer to a touch or event. A light tick can confirm a switch and a double buzz can signal an error, even when nobody is looking at the screen.",
+      "sentence": "Add haptic feedback when the count goes up, since the referee is watching the field and not the phone.",
+      "method": "Use short system vibrations for a few meaningful moments such as success, error and limits, keep them consistent, and respect the user's vibration setting.",
+      "prompt": "A referee taps my stoppage timer without looking at it, often in heavy rain. Add haptic feedback in Swift: one firm tap for start, two for stop, a warning pattern when added time passes ten minutes. Prepare the generator early so there is no delay. Nothing vibrates while the clock simply runs. Which iPhone settings would keep it silent?",
+      "use": "code",
+      "asks": [
+        "phone should tremble when the payment is done",
+        "controller shakes when the car hits a wall",
+        "uiimpactfeedbackgenerator light or heavy",
+        "keyboard clicks i can feel",
+        "customers want to notice a scan in a noisy hall"
+      ]
+    },
+    {
+      "title": "Thumb zone",
+      "aka": [
+        "One-handed reach",
+        "Thumb reach"
+      ],
+      "plain": [
+        "the part of the screen I can touch while carrying a bag",
+        "where to put the main button on a big phone",
+        "the top corner is hard to get to with one hand"
+      ],
+      "definition": "The area of a phone screen you can comfortably reach with the thumb of the hand holding it, mostly the lower and middle part. Frequent buttons belong there; rare or risky ones can sit higher.",
+      "sentence": "Checkout is up in the corner, outside the thumb zone, and our customers are holding a laundry basket.",
+      "method": "Put frequent actions in the lower third of the screen, move rare or risky ones to the top, and make it work for either hand.",
+      "prompt": "Rearrange this screen for the thumb zone. The app starts washing machines, and people use it in a laundromat at midnight with a basket on one arm. Now: Start button top right, machine number typed at the top, price in the middle, a big advertising banner at the bottom, Cancel right next to Start. Phone: 6.7 inches. Draw the new layout as a simple text sketch and give the reason for each place. What changes for left-handed people?",
+      "use": "chat",
+      "asks": [
+        "holding a baby and using the phone with the other hand",
+        "my phone is too big to reach the menu",
+        "safari moved the address bar down why",
+        "put the buy button low",
+        "small hands and a large screen"
+      ],
+      "caution": "The popular colored thumb maps are rough averages. Hands and grips differ, so test with real people."
+    },
+    {
+      "title": "Home screen widget",
+      "aka": [
+        "App widget"
+      ],
+      "plain": [
+        "show today's number without opening the app",
+        "a little box next to the app icons",
+        "put my to-do list on the front of the phone"
+      ],
+      "definition": "A small view of an app that sits among the icons on a phone's home screen. It shows one useful thing at a glance, refreshes now and then, and opens the app when tapped.",
+      "sentence": "Nobody reads five lines at that size, so the home screen widget should show the next appointment and nothing else.",
+      "method": "Show one useful piece of information, state when it was updated, open the matching screen on tap, and design what appears when there is nothing to show.",
+      "prompt": "Build a home screen widget for iOS with WidgetKit that tells a shoe repairer's customers when their shoes are ready. Small size: \"Ready today\" or \"Thursday\", plus the ticket number. Medium: up to three pairs. Refresh when our server sends a push, and otherwise every few hours, since the system limits updates. Tapping opens that ticket. Include versions for no open repairs and for signed-out users, and leave out names, because others may see the screen.",
+      "use": "code",
+      "asks": [
+        "weather on the front of my phone all the time",
+        "my calendar should be visible between the icons on iphone",
+        "steps today visible at a glance",
+        "android square with next appointments",
+        "how often may it update itself"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Phones and tablets"
+        }
+      ]
+    },
+    {
+      "title": "Live activity",
+      "aka": [
+        "Lock screen activity"
+      ],
+      "plain": [
+        "see where the delivery is without unlocking the phone",
+        "a score that keeps changing on the locked screen",
+        "progress bar that stays up until the taxi comes"
+      ],
+      "definition": "An ongoing status, such as a delivery or a match score, that updates on the iPhone's lock screen and in the Dynamic Island until the event ends. Android has a similar feature called Live Updates.",
+      "sentence": "Start a live activity when the driver leaves, so customers stop opening the app every two minutes.",
+      "method": "Use it only for something happening now with a clear end, show one key fact and the time left, and remove it when finished.",
+      "prompt": "Frozen dumplings thaw quickly, so customers want to know exactly when the courier arrives. Add a live activity to our iPhone app with ActivityKit: stage, minutes left and a thin progress bar on the lock screen, plus the Dynamic Island views. Update it by push from our Node server. Set a stale date, so old data says \"Waiting for news\" instead of a wrong time, and end it ten minutes after delivery.",
+      "use": "code",
+      "asks": [
+        "pizza order status on the lock screen like uber",
+        "dynamic island for my timer",
+        "football result without opening anything",
+        "marathon runner time ticking on a locked iphone for the family",
+        "how many minutes until the train visible while locked"
+      ]
+    },
+    {
+      "title": "Geofencing",
+      "aka": [
+        "Geofence"
+      ],
+      "plain": [
+        "do something when the phone gets near a place",
+        "remind me to buy milk when I pass the shop",
+        "know when the van arrives at the yard"
+      ],
+      "definition": "Drawing a virtual border around a real place, so an app can act when a phone or vehicle enters or leaves it. The phone watches the border itself, even when the app is closed.",
+      "sentence": "Let's use geofencing around the quarry, so the safety checklist opens by itself when someone drives in.",
+      "method": "Trigger the action on entering or leaving a generous radius, wait a little to avoid false alarms, explain why location is needed, and offer a manual way.",
+      "prompt": "When a driver enters the stone quarry, our Android app should offer the safety checklist, and when they leave, it should ask whether the gate is locked. Add geofencing in Kotlin with GeofencingClient: a 200-meter radius from our server, and a short dwell time that filters out cars passing on the road. Register it again after the phone restarts. No location history leaves the phone. Which permission do we need, and how do we explain it in one sentence?",
+      "use": "code",
+      "asks": [
+        "punch in automatically when workers arrive at the building site",
+        "tell me when my child leaves school",
+        "coupon when a customer walks near our store",
+        "dog collar alarm when he leaves the garden",
+        "how big should the circle around the warehouse be"
+      ],
+      "caution": "It is not exact: phones may react minutes late, and circles smaller than about 100 meters often misfire.",
+      "source": "https://developer.android.com/develop/sensors-and-location/location/geofencing",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Smart home"
+        }
+      ]
+    },
+    {
+      "title": "Share sheet",
+      "aka": [
+        "Share menu"
+      ],
+      "plain": [
+        "the panel with message and mail and other apps that slides up",
+        "send this photo from my app to a friend",
+        "let people pass a page on without copying the link"
+      ],
+      "definition": "The system panel that slides up when you tap Share, listing people and apps that can receive a link, photo or file. Your app hands over the content, and the system does the rest.",
+      "sentence": "Don't build your own row of social icons, just open the share sheet and let people pick.",
+      "method": "Open the system's own sharing panel with a clear title, a link and a preview image, and offer a plain text version for simple apps.",
+      "prompt": "Parents want to send their child's microscope pictures to the grandparents. Open the share sheet from our Flutter app with share_plus: the photo as a JPEG and a caption like \"Onion skin, 40x\", but no link, because the gallery is private. Remove location data from the image first. On iPad, anchor the panel to the button so it doesn't crash.",
+      "use": "code",
+      "asks": [
+        "whatsapp and airdrop icons when i press the square with an arrow",
+        "my program should appear when someone sends a photo",
+        "navigator share on my website",
+        "send a recipe to my sister in two taps",
+        "copy or print or save option menu on iphone"
+      ]
+    },
+    {
+      "title": "Deep link",
+      "aka": [
+        "Mobile deep link"
+      ],
+      "plain": [
+        "open the exact product in the app instead of its start page",
+        "tap a link in an email and land on my order",
+        "people without the app should see the website instead"
+      ],
+      "definition": "A link that opens a specific screen inside an app, such as one product, instead of its start page. Verified kinds, called universal links or App Links, open the website if the app is missing; deferred ones survive the install.",
+      "sentence": "Can the email button be a deep link to the order? Right now everyone lands on the home screen and gives up.",
+      "method": "Make every shared link open the exact matching screen, fall back to the same web page without the app, and keep the target after sign-in.",
+      "prompt": "Our reminder email says \"Choose a new lesson time\", but tapping it opens the tutoring app on its start page. Set up a deep link for https://example.com/lessons/{id}/move in our Expo app: universal links on iOS, App Links on Android, both files for the .well-known folder, and the route in Expo Router. Signed-out people continue to the lesson after signing in. Past lessons get a friendly page. Tell me which mail apps to test, since some open links in their own browser.",
+      "use": "code",
+      "asks": [
+        "whatsapp link should open the coupon page in our program",
+        "newsletter opens the browser although it is installed",
+        "universal links apple app site association",
+        "qr code on the table opens the right menu",
+        "ad for red shoes lands on the front page"
+      ],
+      "caution": "Anyone can craft such a link. Check sign-in and rights, and ask before anything is changed or paid.",
+      "also": [
+        {
+          "field": "gtm",
+          "topic": "Tracking and web analytics"
+        }
+      ]
+    },
+    {
+      "title": "Push notification",
+      "aka": [
+        "Remote notification",
+        "Mobile push"
+      ],
+      "plain": [
+        "a message that pops up on the phone even when the app is closed",
+        "remind people without sending email",
+        "alert users from my server"
+      ],
+      "definition": "A message a server sends to a device, shown even when the app is closed. Each device gets a token that serves as its address. A silent push shows nothing and only wakes the app to fetch data.",
+      "sentence": "Send the push notification when the bus actually leaves the depot, not when it was supposed to.",
+      "method": "Send a short alert only for something the person asked to know, let them choose the types, and open the exact screen it mentions.",
+      "prompt": "Add one push notification to our vet clinic app: \"Bella can go home now\", sent when staff press Ready. Expo app, Node backend. Ask for permission only after an owner checks in a pet, and explain why first. Store device tokens per owner, delete a token when the push service reports it invalid, and show no medical details on the lock screen. Tapping opens that pet's page. Write tests with a fake push client.",
+      "use": "code",
+      "asks": [
+        "firebase cloud messaging setup",
+        "people turned off our alerts because we sent too many",
+        "apple wants a key file before my backend can buzz an iphone",
+        "tell the customer the parcel is at the door",
+        "when is the best hour to buzz my users"
+      ],
+      "caution": "Too many alerts make people switch them all off. In many places, marketing ones need consent.",
+      "listed": [
+        "https://clutch.co/resources/app-development-glossary-64-essential-terms"
+      ],
+      "also": [
+        {
+          "field": "gtm",
+          "topic": "Lists, SMS and deliverability"
+        },
+        {
+          "field": "tech",
+          "topic": "Phones and tablets"
+        }
+      ]
+    },
+    {
+      "title": "Local notification",
+      "aka": [
+        "Scheduled notification"
+      ],
+      "plain": [
+        "a reminder the phone shows without any server",
+        "ring at seven even with no internet",
+        "tell me when the timer is done"
+      ],
+      "definition": "A reminder that an app schedules on the phone itself, such as an evening alarm or a finished timer. Unlike a push notification, it needs no server or internet at that moment.",
+      "sentence": "It's just a reminder at six every evening, so a local notification will do and we don't need a server.",
+      "method": "Schedule the reminder on the device at the user's local time, let people change or stop it easily, and cancel it once the thing is done.",
+      "prompt": "Dough in our community kitchen has to be turned after 45, 90 and 150 minutes, and the cooks put their phones away. When someone taps Start, schedule a local notification for each step with expo-notifications in React Native, naming the batch. Tapping one opens that batch, and Stop cancels the rest. It must work without internet and after the app is closed.",
+      "use": "code",
+      "asks": [
+        "water drinking alert each two hours",
+        "medicine at 8 pm without any backend",
+        "habit program that nags in the evening",
+        "cancel the alert when the task is done",
+        "flutter schedule daily ringing"
+      ],
+      "caution": "iOS keeps only 64 scheduled reminders per app, so queue a long series in portions."
+    },
+    {
+      "title": "Runtime permission",
+      "aka": [
+        "App permission"
+      ],
+      "plain": [
+        "the pop-up that asks to use my camera",
+        "people tap don't allow and then the feature is dead",
+        "when should the app ask for location"
+      ],
+      "definition": "Access to something private, such as camera, location or contacts, that an app must ask for while it is running. After a refusal the system may not show the question again, so explain the reason first and ask at the right moment.",
+      "sentence": "Don't ask for the runtime permission at first launch; wait until they tap \"Scan ticket\" and the reason is obvious.",
+      "method": "Ask for access only at the moment it is needed, explain the benefit in one sentence first, and keep the rest working after a refusal.",
+      "prompt": "Half our users refuse the camera at first launch, and then the parcel scanner is useless. Rework how this post office app asks for each runtime permission: only when someone taps Scan, first our own short screen with the reason and a \"Type the number instead\" button, then the system question. After a final refusal, explain how to open Settings. Kotlin and Compose. Write the exact sentences people will see, in plain, friendly English.",
+      "use": "code",
+      "asks": [
+        "users say no to camera and i cannot ask again",
+        "explain why before the system question appears",
+        "android 13 asks for notifications",
+        "contacts access only when inviting friends",
+        "send them to settings to turn the microphone on"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Phones and tablets"
+        }
+      ]
+    },
+    {
+      "title": "Secure device storage",
+      "aka": [
+        "Secure storage",
+        "Keychain and Keystore"
+      ],
+      "plain": [
+        "where to keep the login token on a phone",
+        "a locked drawer for passwords inside the device",
+        "is it safe to save this in the app settings"
+      ],
+      "definition": "A protected place on a phone for small secrets such as login tokens and encryption keys. Apple's is the Keychain, Android's the Keystore; both can use special hardware and ask for a fingerprint or face.",
+      "sentence": "The token is sitting in plain preferences, so move it to secure device storage before the next release.",
+      "method": "Keep tokens and keys only in the system's protected storage, never in plain settings, files or logs, and delete them when someone signs out.",
+      "prompt": "Audit where our React Native app keeps secrets. I found the refresh token in AsyncStorage and an API key in config.ts. Move user tokens to secure device storage with expo-secure-store, and migrate existing users without signing them out. Delete everything on sign-out, and deal with iOS keeping Keychain items after the app is uninstalled. For the API key, explain why nothing on the phone can hide it and what to do instead.",
+      "use": "code",
+      "asks": [
+        "jwt in asyncstorage is that bad",
+        "refresh token on ios where",
+        "stolen phone should not reveal logins",
+        "fingerprint before reading the pin",
+        "android place for a bank pin that other programs cannot open"
+      ]
+    },
+    {
+      "title": "Offline sync",
+      "aka": [
+        "Offline synchronization",
+        "Offline-first sync"
+      ],
+      "plain": [
+        "keep working without a signal and send it later",
+        "two people changed the same note while disconnected",
+        "my changes should appear on the other phone when I'm back in range"
+      ],
+      "definition": "Saving changes on the device while there is no connection and exchanging them with the server later. The hard part is deciding what wins when the same record was changed in two places.",
+      "sentence": "With offline sync, Olu can log repairs down in the tunnel, and they upload once the phone has a signal again.",
+      "method": "Save every change locally first, queue it with a unique ID, send it when connected, and show clearly what is still waiting or in conflict.",
+      "prompt": "Halvard inspects chimneys in valleys with no signal and fills in reports on a tablet, while the office edits the same customers. Design offline sync for our Flutter app with SQLite and a REST API: a queue of changes with IDs, retries that never create a report twice, and deleted records that don't come back. Merge conflicts field by field, and ask a person only when both sides changed the same field. Write the rules as a table first, then the code, then tests for three nasty cases.",
+      "use": "code",
+      "asks": [
+        "farmers fill in forms in fields without coverage",
+        "salesman writes orders on the plane",
+        "firestore cache how does it merge",
+        "last one wins or ask the user",
+        "notes from laptop and phone differ after the holiday"
+      ]
+    }
+  ]
+}

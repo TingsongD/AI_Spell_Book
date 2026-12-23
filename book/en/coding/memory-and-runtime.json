@@ -1,0 +1,679 @@
+{
+  "topic": "Memory and runtime",
+  "art": "server",
+  "entries": [
+    {
+      "title": "Call stack",
+      "aka": [
+        "execution stack",
+        "program stack"
+      ],
+      "plain": [
+        "the list of which function called which one",
+        "how the program remembers where to go back to",
+        "the pile of unfinished function calls at the moment of a crash"
+      ],
+      "definition": "The running program's list of functions that have started but not finished, newest on top. Each entry, called a frame, holds that call's local values and the place to return to. Error reports print it as a stack trace.",
+      "sentence": "Look at the call stack: the discount function was called from the email job, not from checkout.",
+      "method": "When something crashes, list the chain of function calls that led there, newest first, with the values each call was holding.",
+      "prompt": "This Python script adds up a scrapyard's parts list, where parts can contain other parts. It dies with RecursionError inside total_weight() in parts.py. Draw the call stack for the last five calls, showing what part and total hold in each frame, and point to the reason it never stops. Then change the code so a part listed inside itself raises a clear error naming that part, and add a test with exactly that loop.",
+      "use": "code",
+      "asks": [
+        "visual studio panel with names stacked up",
+        "who called this method",
+        "maximum depth exceeded what is getting full",
+        "read the crash from top to bottom or bottom to top",
+        "local variables disappear when a function ends"
+      ],
+      "caution": "Calls that never stop calling themselves fill it up. That crash is a stack overflow.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Stack overflow",
+      "aka": [
+        "stack overflow error",
+        "call stack overflow"
+      ],
+      "plain": [
+        "a function keeps calling itself until the program dies",
+        "it crashes because unfinished steps pile up without end",
+        "too many steps waiting for each other to finish"
+      ],
+      "definition": "A crash that happens when nested function calls use up the small memory area that keeps track of them. The usual cause is a function that calls itself without ever reaching a stopping point.",
+      "sentence": "Somebody made a category its own parent, so the menu code hit a stack overflow at startup.",
+      "method": "Check every function that calls itself for a condition that always stops it, and use a loop where the input could be very deep.",
+      "prompt": "\"RangeError: Maximum call stack size exceeded\" appears the moment I write new Singer(\"Birgit\"). In our choir attendance app, in TypeScript, the class has this setter: set name(value) { this.name = value.trim(); }. Write out the first four calls so I can see where the stack overflow comes from. Fix it with a private field, then search src/models for other getters and setters that use their own name. Add a test that creates a singer and reads the name back.",
+      "use": "code",
+      "asks": [
+        "python says maximum recursion depth exceeded in my folder script",
+        "my family tree tool blows up only with big families",
+        "browser shows a rangeerror as soon as the page loads",
+        "comment thread with ten thousand replies kills the server"
+      ],
+      "caution": "The question-and-answer website Stack Overflow is only named after this error."
+    },
+    {
+      "title": "Stack and heap memory",
+      "aka": [
+        "heap memory",
+        "stack memory",
+        "stack allocation",
+        "heap allocation"
+      ],
+      "plain": [
+        "where a program keeps short notes and where it keeps things that last",
+        "why some values vanish when a function ends",
+        "two storage areas in a program with different rules"
+      ],
+      "definition": "Two areas where a running program keeps data. The stack holds a function's local values and empties itself when the function returns. The heap holds data that can live longer and must be freed by you, an owner object or a garbage collector.",
+      "sentence": "That table is four megabytes, so a stack allocation will crash the worker threads, which only get one.",
+      "method": "Show which values live only during one function call and which outlive it, keep small ones local, and avoid creating long-lived objects inside loops.",
+      "prompt": "I'm a driving instructor learning C++ in the evenings. Explain stack and heap memory with this function: it makes one Lesson struct, with a date and a length in minutes, as a local variable, fills a std::vector<Lesson> with 200 items, and returns the vector. Draw a small text diagram of what sits where before and after the return. Then tell me what would break if I returned a pointer to the local Lesson, and why the vector is fine.",
+      "use": "code",
+      "asks": [
+        "c++ book says new is slow and gives no reason",
+        "should this big array go inside main or not",
+        "rust makes me write box and nobody explains why",
+        "game stutters since it creates thousands of bullets each frame"
+      ]
+    },
+    {
+      "title": "Pointer",
+      "aka": [],
+      "plain": [
+        "a variable that stores where something is and not the thing itself",
+        "the address of data in the computer's memory",
+        "changing the original from inside another function in C"
+      ],
+      "definition": "A value that holds the memory address of other data instead of the data itself. Following it to reach that data is called dereferencing. Two of them can lead to the same place, so a change through one shows through the other.",
+      "sentence": "You're passing the whole struct by value; pass a pointer so the function can update the original.",
+      "method": "Show which variables hold data and which hold only an address, and check every address for empty or already freed memory before using it.",
+      "prompt": "I know Python but not C. My function remove_first(struct job *head) should delete the first repair job from a linked list, yet main() still sees the old first job afterward. Draw the memory before and after the call with made-up addresses like 0x10 and 0x20, and show why changing the pointer inside the function changes only a copy. Then rewrite it to take a pointer to a pointer, handle the empty list, and give me a main() that proves both cases.",
+      "use": "code",
+      "asks": [
+        "asterisk and ampersand in c confuse me",
+        "segmentation fault core dumped",
+        "why does swap not change my numbers",
+        "null what does it point at",
+        "linked list homework in c"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary"
+      ]
+    },
+    {
+      "title": "Use-after-free",
+      "aka": [
+        "UAF"
+      ],
+      "plain": [
+        "the program keeps using something it already threw away",
+        "an old address still points at space that was given back",
+        "reading a thing after deleting it"
+      ],
+      "definition": "A bug where code reads or writes memory after releasing it. The leftover address is called a dangling pointer. The memory may already hold something else, so the result can be a crash, corrupted data or a security hole.",
+      "sentence": "The tool reports a use-after-free in the audio thread, so someone is closing the clip while it still plays.",
+      "method": "Check every place where memory is released, find later uses of the same address, and give each object one clear owner that outlives all its users.",
+      "prompt": "My C program drives the score display that referees use, and it crashes about once a match. AddressSanitizer says heap-use-after-free in draw_score() at board.c:88, memory freed in end_period() at board.c:141. Explain what happened between those two lines. Then compare two fixes: setting the pointer to NULL after free, and changing ownership so the board outlives the period. Which one only hides the problem? Apply the better one and tell me how to replay a full match with the sanitizer on.",
+      "use": "code",
+      "asks": [
+        "c++ game dies a few seconds after i destroy an enemy",
+        "weird numbers appear in an object that should be gone",
+        "scanner says our image parser is exploitable",
+        "behaves in debug and goes mad in release"
+      ],
+      "caution": "Setting one pointer to null helps only if no other copy of that address is still around."
+    },
+    {
+      "title": "Buffer overflow",
+      "aka": [
+        "buffer overrun"
+      ],
+      "plain": [
+        "the program writes more letters than the box can hold",
+        "long input spills over into other memory",
+        "typing a very long name crashes the program or lets attackers in"
+      ],
+      "definition": "A bug where a program writes past the end of a fixed-size block of memory and damages whatever sits next to it. It can crash the program or let an attacker run their own code. Security reports also call it an out-of-bounds write.",
+      "sentence": "That strcpy is a buffer overflow waiting to happen, because nobody checks how long the name is.",
+      "method": "Check the length of every piece of outside input before copying it into fixed-size memory, and reject whatever does not fit.",
+      "prompt": "Audit label.c, which prints tile adhesive labels for a warehouse. It copies the product name into a 32-byte array with strcpy, and the name comes straight from a web form, so I suspect a buffer overflow. What is the shortest name that writes past the end, counting the zero byte? Replace the copy with one that checks the length and refuses names that are too long. Add tests at 31, 32 and 33 characters, and show the AddressSanitizer flag that makes the old code fail visibly.",
+      "use": "code",
+      "asks": [
+        "strcpy is unsafe says my compiler",
+        "how did old hackers take over a server with a long string",
+        "gets function warning in c",
+        "my c homework aborts when the username has 300 letters",
+        "my array of 10 but i wrote 12 items"
+      ],
+      "caution": "Mostly a risk in C and C++. Python, Java and Go check bounds, and so does Rust outside unsafe code.",
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary"
+      ]
+    },
+    {
+      "title": "Memory leak",
+      "aka": [
+        "leaked memory"
+      ],
+      "plain": [
+        "the program gets heavier the longer it runs",
+        "it never gives back space it is done with",
+        "app is fine in the morning and crawls by evening"
+      ],
+      "definition": "Memory that a program goes on holding although it will never use it again. Each forgotten piece may be small, but they add up until the program slows down or is stopped. Languages with garbage collection can leak too.",
+      "sentence": "Is that dashboard still open from yesterday? It has a memory leak, so close the tab and start fresh.",
+      "method": "Look for listeners, timers, caches and lists that only ever grow, release each one when it is no longer needed, and measure memory before and after.",
+      "prompt": "The wall screen in a rural post office shows our React parcel board day and night. By Thursday the browser tab uses 2.9 GB and stutters. Hunt for the memory leak in src/board: timers and event listeners started in useEffect with no cleanup function, chart objects nobody destroys, a list of scans that only grows. Give me the suspects by file and line, with how sure you are, then a ten-minute check in Chrome DevTools that shows whether a fix worked. No edits yet.",
+      "use": "code",
+      "asks": [
+        "server needs a restart every night or it dies",
+        "browser tab grows to three gigabytes if i leave it open",
+        "ram keeps climbing in task manager",
+        "our kiosk freezes after about two days"
+      ],
+      "caution": "Memory that rises and then levels off is often a cache doing its job.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Errors, crashes and slowdowns"
+        }
+      ]
+    },
+    {
+      "title": "Segmentation fault",
+      "aka": [
+        "segfault",
+        "SIGSEGV",
+        "access violation"
+      ],
+      "plain": [
+        "my program touched memory that is not its own and was killed",
+        "c program stops with a strange two word crash message",
+        "the system shut it down for reading a forbidden spot"
+      ],
+      "definition": "The crash you get when a program touches memory it is not allowed to use, such as address zero or a place past the end of an array. The operating system ends it at once.",
+      "sentence": "It segfaults only when the input file is empty, which smells like an unchecked pointer.",
+      "method": "Compile with debug information, find the exact line that touches bad memory, check for empty pointers and indexes past the end, and explain the cause before fixing it.",
+      "prompt": "\"Segmentation fault (core dumped)\" is all my C program says. It reads wall paint names from colors.txt into char name[20]. It works for \"Moss\" and dies on \"Slightly Burnt Apricot\". I'm new to C, so show me how to find the failing line with gcc -g and gdb, explain the cause, and give me a fix that isn't just a bigger array.",
+      "use": "code",
+      "asks": [
+        "terminal prints core dumped and nothing else",
+        "homework blows up when i type a long name",
+        "windows error 0xc0000005 when opening the file",
+        "exit code 139 in my container"
+      ]
+    },
+    {
+      "title": "Memory safety",
+      "aka": [],
+      "plain": [
+        "a language that rules out whole families of crashes and break-ins",
+        "code that cannot read or overwrite what it should not",
+        "why people want to rewrite old c programs in rust"
+      ],
+      "definition": "A guarantee that a program cannot read or write outside the memory it properly holds. Rust, Java, Go and Python give it in normal use. C and C++ leave it to the programmer, and slips can become security holes.",
+      "sentence": "We picked Rust for the file parser, since memory safety matters most where strangers send us input.",
+      "method": "Prefer language features that check bounds and ownership for me, keep any unsafe code in one small place, and explain why each unsafe line is needed.",
+      "prompt": "Should we rewrite everything? Our C program reads badge files from USB sticks at the gate office of a tea plantation. It's 9,000 lines, and both serious bugs so far were buffer overflows in the parser. Compare three ways to get more memory safety: port only the 1,100-line parser to Rust, switch on compiler hardening plus sanitizers in tests, or rewrite all of it. For each, give the effort, what it prevents and what it doesn't. We are two C developers with eight weeks.",
+      "use": "code",
+      "asks": [
+        "which one gives hackers less room for my next project",
+        "government agency tells vendors to move away from c++",
+        "can kotlin have buffer bugs too",
+        "is it worth porting our file reader to go"
+      ],
+      "caution": "It does not prevent logic mistakes, leaked passwords or wrong calculations."
+    },
+    {
+      "title": "Garbage collection",
+      "aka": [
+        "GC",
+        "garbage collector"
+      ],
+      "plain": [
+        "the language cleans up memory I no longer use by itself",
+        "why my app pauses for a moment every few minutes",
+        "automatic cleanup of old objects while the program runs"
+      ],
+      "definition": "Automatic memory cleanup done by a language's runtime. It finds objects that the program can no longer reach and frees their space, so you don't release memory by hand. The price is some extra work and, at times, short pauses.",
+      "sentence": "Those half-second freezes line up with garbage collection, so let's create fewer throwaway objects in that loop.",
+      "method": "Find code that creates many short-lived objects or keeps old ones reachable by accident, and reduce both without changing the results.",
+      "prompt": "Our Java 21 appointment service for a mobile clinic freezes for about two seconds, several times an hour. Here is the GC log from this morning: [paste about 50 lines]. Do garbage collection pauses explain the freezes? Tell me which collector is running and how full the heap is after each full collection. If that number keeps climbing, treat it as a leak and say what to capture next. Suggest one setting to try first, not ten.",
+      "use": "code",
+      "asks": [
+        "java heap grows then drops like a saw",
+        "minecraft server lags every few seconds because of gc",
+        "do i need to free objects in c#",
+        "unreachable things still sit in ram",
+        "tune the jvm so trades do not wait"
+      ],
+      "caution": "It does not prevent memory leaks: anything your code still refers to, such as a growing list, stays forever.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "GC pause",
+      "aka": [
+        "stop-the-world pause",
+        "garbage collection pause"
+      ],
+      "plain": [
+        "the app freezes for a blink while it tidies up",
+        "short hiccups at random moments in a java or go program",
+        "everything halts while old objects are cleared away"
+      ],
+      "definition": "A moment when the garbage collector stops the whole program to find and free unused memory. Creating many short-lived objects makes it happen more often, a load often called GC pressure.",
+      "sentence": "Those spikes line up with a GC pause every time, so open the collector log before you blame the database.",
+      "method": "Find the code that creates the most temporary objects, reuse or avoid them in busy loops, and measure how long the longest freeze lasts afterward.",
+      "prompt": "Our Unity game about refereeing street hockey should hold 60 frames per second, 16.7 ms each. Every six seconds one frame takes 70 ms, and the Profiler shows GC.Collect inside it. Find the code in Assets/Scripts that creates garbage every frame, such as text joined for the score, new lists inside Update(), or pucks created and destroyed instead of reused. Fix the three worst, and tell me how to check in the GC Alloc column that the GC pause is gone.",
+      "use": "code",
+      "asks": [
+        "game drops frames every few seconds on android",
+        "one request in a thousand takes half a second",
+        "latency spikes with no extra visitors",
+        "log line says full and 1.8 s and is that bad"
+      ]
+    },
+    {
+      "title": "Reference counting",
+      "aka": [
+        "refcounting"
+      ],
+      "plain": [
+        "count how many places still use an object and delete it at zero",
+        "why two objects that point at each other never go away",
+        "free something once nobody is holding it"
+      ],
+      "definition": "A way to free memory by keeping, for each object, a tally of how many places refer to it. At zero the object is released at once. Python and Swift use it (Swift's version is ARC); objects that refer to each other can get stuck.",
+      "sentence": "Swift does reference counting, so if the closure holds self strongly, that screen never goes away.",
+      "method": "Check for objects that hold on to each other in a circle, and make one of the two links weak so both can be released.",
+      "prompt": "In my Swift app for a radio station booth, PlayerScreen is never freed after I close it. Swift uses reference counting, so find out who is still holding on. PlayerScreen owns a repeating Timer, and the timer's closure uses self. Walk through the count step by step, break the cycle with a weak capture, and stop the timer when the screen closes.",
+      "use": "code",
+      "asks": [
+        "swift weak self in closures why",
+        "shared ptr use count in c++",
+        "memory leak in ios because parent and child hold each other",
+        "sys getrefcount in python",
+        "phone program never lets go of old view controllers"
+      ],
+      "caution": "Two objects that refer to each other never reach zero on their own. Use a weak link on one side.",
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html",
+        "https://docs.python.org/3.12/glossary.html"
+      ]
+    },
+    {
+      "title": "Retain cycle",
+      "aka": [
+        "reference cycle",
+        "strong reference cycle",
+        "circular reference"
+      ],
+      "plain": [
+        "two objects hold on to each other so neither ever goes away",
+        "closed screens stay in memory because they point at each other",
+        "the screen and its helper keep one another around forever"
+      ],
+      "definition": "A group of objects that each keep the next one alive, so none is ever freed, even after the rest of the program has let go. The cure is to make one link a weak reference, which does not count as ownership.",
+      "sentence": "Instruments shows four copies of the settings screen, so there's a retain cycle somewhere in that closure.",
+      "method": "Look for objects that own each other, closures that capture their owner, and strong links back to a parent, then make one side of each loop weak.",
+      "prompt": "Every morning our Swift app loads a new Tour for each chimney sweep, and yesterday's never leaves memory: deinit stays silent. Tour holds an array of Stop, and each Stop has var tour: Tour. Is that a retain cycle? Draw the arrows, tell me which side should be weak, and say when unowned would be risky here. Then write an XCTest that fails if the old tour is still alive after we replace it.",
+      "use": "code",
+      "asks": [
+        "deinit never prints when i leave the page on iphone",
+        "swift app grows each time i open the photo view",
+        "how should i declare the delegate in my view",
+        "self inside a closure and my controller survives"
+      ],
+      "caution": "Python and JavaScript usually clean these up by themselves. Swift, Objective-C and C++ shared pointers do not.",
+      "source": "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/MemoryMgmt/Articles/mmPractical.html"
+    },
+    {
+      "title": "Smart pointer",
+      "aka": [],
+      "plain": [
+        "a wrapper that deletes the thing for me when nobody needs it",
+        "c++ without having to write delete myself",
+        "one owner that cleans up after itself"
+      ],
+      "definition": "A small object that holds a memory address and frees that memory automatically when its last owner goes away. In C++, unique_ptr has one owner and shared_ptr counts several. Rust has Box, Rc and Arc.",
+      "sentence": "Return a smart pointer from the factory, and callers can't forget to delete the device anymore.",
+      "method": "Replace manual freeing with automatic owners, use a single owner by default, share ownership only where two parts really need it, and point out each exception.",
+      "prompt": "Convert tool_belt.cpp to smart pointers wherever there's ownership. It's C++17. ToolBelt creates up to 12 Tool objects with new, deletes them in its destructor, and caused a double free last week when it was copied. Use std::unique_ptr, keep plain pointers for code that only looks at a tool, and add one test that moves a belt.",
+      "use": "code",
+      "asks": [
+        "which kind should i pick for my game inventory",
+        "i keep forgetting to release what i create",
+        "teacher says never type new in modern code",
+        "what replaced auto_ptr in my old project"
+      ]
+    },
+    {
+      "title": "RAII",
+      "aka": [
+        "resource acquisition is initialization",
+        "scope-bound resource management"
+      ],
+      "plain": [
+        "close the file automatically when the function ends",
+        "tie cleanup to an object so I can't forget it",
+        "release locks and memory even when an error happens halfway"
+      ],
+      "definition": "A C++ and Rust habit where an object takes a resource, such as a file, lock or block of memory, when it is created and gives it back when it goes out of scope. Cleanup then happens on every exit, even after an error.",
+      "sentence": "Use RAII for the lock, so an exception halfway through can't leave everyone else waiting.",
+      "method": "Tie every file, lock, connection and memory block to an object that releases it automatically when the block ends, on every exit path.",
+      "prompt": "Rewrite export_orders() in report.cpp with RAII. It opens a FILE*, locks a mutex and allocates a 64 KB block with new, and three early returns skip the cleanup. Use std::ofstream, std::lock_guard and std::vector instead. Keep the signature and the output bytes the same. Add one test that throws halfway and then shows the mutex can be locked again.",
+      "use": "code",
+      "asks": [
+        "lock guard in c++ what does it do",
+        "unique ptr instead of new and delete",
+        "destructor closes the socket",
+        "early return forgets to unlock the mutex",
+        "my c++ teacher says never call delete yourself"
+      ],
+      "listed": [
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "Ownership",
+      "aka": [
+        "ownership model",
+        "ownership and borrowing"
+      ],
+      "plain": [
+        "only one variable is allowed to hold this value at a time",
+        "why Rust says my variable was moved and I can't use it",
+        "lend data to a function without giving it away"
+      ],
+      "definition": "Rust's rule that each value belongs to exactly one variable, which frees it when it ends. Assigning it elsewhere moves it; other code can borrow it through references. A part of the compiler called the borrow checker enforces this before the program runs.",
+      "sentence": "Don't clone it just to please the compiler; think about ownership and lend the function a reference instead.",
+      "method": "Decide which part of the code is responsible for each value, let other parts borrow it, and avoid copying data only to silence errors.",
+      "prompt": "Explain Rust ownership to me through my own mistake. I build let route = String::from(\"Bus 14\"), pass route to print_sign(route), then try to log route on the next line, and the compiler says borrow of moved value. Say what moved, when, and why Rust forbids it. Show two fixes, one with a reference and one with a clone, and tell me which you'd pick here and why. End with one small exercise, but hold back the answer until I try.",
+      "use": "code",
+      "asks": [
+        "borrow checker is driving me crazy",
+        "value used here after move",
+        "cannot borrow as mutable more than once",
+        "ampersand mut in function arguments",
+        "when do i clone and when do i pass a reference in rust"
+      ],
+      "source": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+    },
+    {
+      "title": "Resource leak",
+      "aka": [],
+      "plain": [
+        "files or connections are opened and never closed",
+        "too many things left open until nothing new can start",
+        "forgot to hang up after talking to the database"
+      ],
+      "definition": "Something a program opens, such as a file, socket or database connection, and never gives back. Systems track each one by a number, the file descriptor or handle, and allow only so many, so later attempts fail.",
+      "sentence": "Every failed upload leaves its temp file open, so that's a resource leak on the error path.",
+      "method": "Make sure everything my code opens is closed on every path, including errors and early returns, using the language's automatic cleanup feature where there is one.",
+      "prompt": "\"OSError: [Errno 24] Too many open files\" stops our Python importer after roughly 1,000 pharmacist price lists. I suspect a resource leak: load_list() opens each file, and two early returns skip close(). Rewrite it with a with block, check importer.py for the same pattern in sockets and sqlite3 connections, and give me an lsof command to watch the count.",
+      "use": "code",
+      "asks": [
+        "error 24 after a thousand csv imports",
+        "postgres refuses new clients after a few hours",
+        "windows will not let me delete a report because my script still has it",
+        "pool timeout every afternoon and a restart helps"
+      ],
+      "caution": "Raising the system limit only delays the failure."
+    },
+    {
+      "title": "Memory footprint",
+      "aka": [
+        "memory usage",
+        "memory consumption"
+      ],
+      "plain": [
+        "how much ram the program takes while it runs",
+        "make my app lighter so it fits on a small computer",
+        "how heavy a program is for the machine"
+      ],
+      "definition": "The amount of memory a program occupies while it runs. The highest point, called peak memory, decides how big a machine you need, because one short spike is enough to get the program stopped.",
+      "sentence": "We cut the memory footprint in half just by storing the categories as numbers instead of text.",
+      "method": "Measure the highest memory use first, find the largest things held in memory, and shrink or drop them without changing the results.",
+      "prompt": "readings.csv is 1.8 GB, and pandas needs 7 GB to load it on a machine that has 8. Reduce the memory footprint of load_readings.py without changing the monthly totals. The columns are meter_id, building, date, liters and note; there are only about 300 buildings, and nothing uses the note. Try column types, skipping columns, and chunks, in that order. Report peak memory after each step, and compare the totals with the old ones. The data comes from rooftop water tanks.",
+      "use": "code",
+      "asks": [
+        "fine on my laptop but the raspberry pi has one gigabyte",
+        "cloud bill jumps because every copy needs a bigger server",
+        "chrome extension eats 400 mb",
+        "loading a 2 gb table needs 9"
+      ]
+    },
+    {
+      "title": "Out of memory",
+      "aka": [
+        "OOM",
+        "out-of-memory error"
+      ],
+      "plain": [
+        "the program wanted more ram than there was",
+        "the system killed my job because it ate everything",
+        "container keeps dying and restarting with nothing in the log"
+      ],
+      "definition": "A failure that occurs when a program needs more memory than it can get. It may receive an error it can report, or the system may end it without warning, as Linux does with its OOM killer and Kubernetes shows as OOMKilled.",
+      "sentence": "The nightly export died with out of memory again, right after a customer uploaded four years of invoices.",
+      "method": "Work out which step needs the most memory, process the data in smaller pieces, and set a limit that fails with a clear message instead of a sudden kill.",
+      "prompt": "kubectl describe says OOMKilled, exit code 137, for the pod that prepares pictures for our puzzles of old maps. The limit is 512Mi, and a scan can be 12,000 by 9,000 pixels. How much does one such image need once decoded, at 4 bytes per pixel? With that number, was running out of memory to be expected? Then choose between a higher limit, resizing in tiles, and one image at a time, and show the change.",
+      "use": "code",
+      "asks": [
+        "exit code 137 and no message",
+        "java heap space exception when exporting the whole year",
+        "cuda tried to allocate 2 gib",
+        "training my model stops at epoch 2 with one word"
+      ]
+    },
+    {
+      "title": "Cache locality",
+      "aka": [
+        "locality of reference",
+        "data locality"
+      ],
+      "plain": [
+        "keep things that are used together next to each other",
+        "why going through a table row by row beats column by column",
+        "same loop yet one order is ten times slower"
+      ],
+      "definition": "How close together in memory a program's next pieces of data are. A processor loads data into its small, fast cache in blocks called cache lines, often 64 bytes, so neighbors come along almost for free.",
+      "sentence": "The array version does more comparisons and still wins, purely on cache locality.",
+      "method": "Arrange the data so that values used together sit side by side, loop in the order they are stored, and measure before and after.",
+      "prompt": "Prove cache locality to me with a measurement. Write a small C program that allocates an 8,000 by 8,000 array of ints and adds it up twice: once row by row, once column by column. Build with -O1, print both times and check that the sums match. Then explain the gap with 64-byte cache lines, in numbers.",
+      "use": "code",
+      "asks": [
+        "swapped two for statements and it suddenly flew",
+        "linked list loses to a plain array although the textbook says otherwise",
+        "matrix multiplication crawls on large sizes",
+        "perf complains about too many misses here"
+      ]
+    },
+    {
+      "title": "Data-oriented design",
+      "aka": [
+        "DOD"
+      ],
+      "plain": [
+        "plan the code around how the data is stored and read",
+        "keep all positions in one list instead of inside each object",
+        "write for what the machine reads rather than for neat little classes"
+      ],
+      "definition": "An approach that starts from which data the program processes, and in what order, and lays it out to suit. A typical step turns an array of objects into one array per field, called a struct of arrays.",
+      "sentence": "The crowd simulation is a good place for data-oriented design, because every frame touches all the positions and almost none of the names.",
+      "method": "Start from the data each busy loop reads, store exactly those fields together in arrays, and keep rarely used fields somewhere else.",
+      "prompt": "Our avalanche training game for ski patrollers moves 80,000 chunks of snow, each a C++ object with position, velocity, color, name and a sound handle. The update loop needs only position and velocity. Refactor it with data-oriented design: a struct of arrays for those two, everything else kept apart, same public functions. Time one frame before and after with std::chrono, and tell me what became harder to read or to delete.",
+      "use": "code",
+      "asks": [
+        "fifty thousand bullets on screen and it cannot keep up",
+        "how do big engines move so many units at once",
+        "entity component system and why it helps",
+        "particles are slow although the math is trivial"
+      ],
+      "caution": "It pays off in loops over many thousands of items; elsewhere, plain objects are easier to live with."
+    },
+    {
+      "title": "Buffer",
+      "aka": [],
+      "plain": [
+        "a waiting area for data between something fast and something slow",
+        "collect small pieces first and write them all together",
+        "the part of the video that loads before it plays"
+      ],
+      "definition": "A stretch of temporary storage that holds data on its way from one place to another. It evens out differences in speed, so a fast producer and a slow consumer don't have to wait on each other for every small piece.",
+      "sentence": "Put a buffer in front of the disk, because writing one line at a time is killing us.",
+      "method": "Collect small writes in memory and send them in groups, by count or by time, and empty what is left before shutting down.",
+      "prompt": "A sensor on a crane sends 200 readings a second, and our Python logger writes each one to the SD card separately, so it falls behind. Add a buffer to logger.py: keep readings in memory and write them together after 500 readings or 2 seconds, whichever comes first. Empty it on a normal shutdown too. State how much we could lose if the power is cut. Test the count rule, the time rule and the shutdown.",
+      "use": "code",
+      "asks": [
+        "youtube stops and shows the turning wheel",
+        "python print appears only at the end",
+        "flush what does it do",
+        "audio crackles in my recording program",
+        "keyboard strokes wait until the program reads them"
+      ],
+      "caution": "Whatever is still waiting in memory is lost if the power goes out before it is written.",
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Data stream",
+      "aka": [
+        "stream",
+        "I/O stream"
+      ],
+      "plain": [
+        "handle a huge file a little at a time",
+        "start working before everything has arrived",
+        "read bit by bit instead of loading it all"
+      ],
+      "definition": "Data that a program reads or writes in small pieces, in order, instead of holding all of it at once. It keeps memory use low and lets work begin before the last piece arrives.",
+      "sentence": "Pipe the response as a data stream straight to disk, and the video never has to fit in memory.",
+      "method": "Process input piece by piece as it arrives, keep only the current piece in memory, and handle errors that happen halfway through.",
+      "prompt": "export.js builds the delivery log of a newsletter service for tenant associations as one string of 900,000 lines, then sends it. Rewrite it as a data stream in Node.js: read rows from Postgres with a cursor, turn each into a CSV line, and connect everything with pipeline from stream/promises. What happens if the visitor closes the tab halfway? Handle that too.",
+      "use": "code",
+      "asks": [
+        "log is 40 gb and my editor refuses",
+        "show the chatbot answer while it is still typing",
+        "send a big zip to the visitor without saving it on the server first",
+        "copy between two websites without filling the disk"
+      ]
+    },
+    {
+      "title": "Runtime",
+      "aka": [
+        "runtime environment",
+        "runtime system"
+      ],
+      "plain": [
+        "the thing that has to be installed before my program can start",
+        "my code works here but the server says a function does not exist",
+        "the engine that sits under my script while it is going"
+      ],
+      "definition": "The software that supports a program while it runs, such as Node.js for JavaScript or the Java Virtual Machine. It provides memory handling, built-in functions and access to the system. The word also means the period when a program is running.",
+      "sentence": "It's the same code, but the server has an older runtime, so that function doesn't exist there.",
+      "method": "Name the exact language version and environment this code needs, and pin the same one on my machine, in the tests and on the server.",
+      "prompt": "The parcel tracker works on my laptop with Node 22 but crashes on the server with \"structuredClone is not defined\". Is my code wrong, or is the runtime different? Show me how to check the version in both places, name the first Node release that has this function, and pin one version in package.json, the Dockerfile and the CI config.",
+      "use": "code",
+      "asks": [
+        "node 18 or 22 on my server",
+        "you must install .net desktop to run this",
+        "java version error class file 61",
+        "lambda asks me to pick python 3.12",
+        "bun or deno instead of node"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/",
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Kernel",
+      "aka": [
+        "OS kernel",
+        "operating system kernel"
+      ],
+      "plain": [
+        "the deepest part of Windows or Linux that talks to the hardware",
+        "the piece of the system that decides which program runs next",
+        "what every app has to ask before using the disk"
+      ],
+      "definition": "The central part of an operating system. It shares out processor time and memory, talks to the hardware, and keeps programs apart from each other. Ordinary programs reach files, networks and devices by asking it through system calls.",
+      "sentence": "The app can't crash the whole machine by itself, but a bad driver running inside the kernel can.",
+      "method": "Explain which work the program does itself and which it must ask the operating system for, and point out where those requests are slow.",
+      "prompt": "A security guard at our bus depot asked why one frozen program doesn't freeze the whole ticket computer. Write an answer I can say out loud in under a minute. Explain what the kernel does with a depot comparison: buses, one dispatcher, a limited number of bays. Then say what would freeze everything after all, and tell me privately where the comparison stops working.",
+      "use": "chat",
+      "asks": [
+        "linux update asks for reboot because of something 6.8",
+        "panic message with black screen at boot",
+        "is android built on linux",
+        "what is a system call",
+        "blue screen came from deep inside windows"
+      ],
+      "caution": "In machine learning and image processing, a kernel is something else: a small grid of weights or a similarity function.",
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Systems, apps and updates"
+        }
+      ]
+    },
+    {
+      "title": "System call",
+      "aka": [
+        "syscall"
+      ],
+      "plain": [
+        "how a program asks the operating system for a file or the network",
+        "the moment my code hands work to the kernel",
+        "request from an app to the core of linux"
+      ],
+      "definition": "A request from a program to the operating system's kernel for something it may not do alone, such as opening a file or sending network data. Each request takes a little time, so thousands of tiny ones add up.",
+      "sentence": "Every log line is its own system call right now, so collect them and write once per second.",
+      "method": "Show which requests my program makes to the operating system, group many tiny ones into fewer larger ones, and explain any that fail.",
+      "prompt": "strace -c counts 2.16 million write() calls in a 90-minute run of my C logger. It records the outdoor temperature in a mosque courtyard ten times a second, about 40 characters per line. So is it making one system call per character? Check my math, find the cause in logger.c, and switch to buffered output that loses at most one second of data if the power fails. What do fflush and fsync each promise?",
+      "use": "code",
+      "asks": [
+        "strace output is full of openat and read",
+        "saving one byte at a time drags forever",
+        "what does a sandbox block exactly",
+        "go service sits in futex and does nothing"
+      ]
+    },
+    {
+      "title": "Inter-process communication",
+      "aka": [
+        "IPC",
+        "interprocess communication"
+      ],
+      "plain": [
+        "let two separate programs talk to each other",
+        "my python script has to send results to my java app",
+        "pass messages between programs on one computer"
+      ],
+      "definition": "Any way for separately running programs to exchange data, such as pipes, sockets, shared memory or message queues. The operating system keeps their memory apart, so they cannot simply read each other's variables.",
+      "sentence": "If the scanner runs as its own program, we'll need some inter-process communication, and a local socket is the simplest.",
+      "method": "Compare the ways my programs could exchange data on this machine, choose the simplest that is fast enough, and handle one side being closed or slow.",
+      "prompt": "Two programs on one Windows PC need to talk. A C# app takes orders for standing desks, and a Python script prepares the cutting files. The app sends about one order a minute and wants progress every second. Which inter-process communication fits best: a named pipe, local HTTP or a watched folder? Choose one, define the messages in JSON, and write both sides, including what the app shows when the script isn't running.",
+      "use": "code",
+      "asks": [
+        "electron main window and renderer trade information how",
+        "tray icon must tell the background service to pause",
+        "should these tools share a temp folder or something smarter",
+        "feed one worker from three producers"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,728 @@
+{
+  "topic": "Compilers and toolchains",
+  "art": "terminal",
+  "entries": [
+    {
+      "title": "Compiler",
+      "aka": [],
+      "plain": [
+        "turns the code I wrote into a program the computer can run",
+        "the tool that refuses to build until I fix my mistakes",
+        "translate the whole source file before running it"
+      ],
+      "definition": "A program that translates source code into another form before it runs, usually machine code or bytecode. Along the way it checks the code against the language's rules and reports errors. Languages such as C, Rust and Go use one.",
+      "sentence": "The compiler is complaining about line 40, but the real mistake is the missing bracket on line 38.",
+      "method": "Build the project, start with the first error in the output, explain it in plain words, fix it, and build again until it is clean.",
+      "prompt": "After I renamed one struct field in my elevator inspection app, the Rust compiler prints 23 errors and I don't know where to start. The full output is in build.log. Sort them into real causes and knock-on ones, and tell me which single fix removes the most. Fix in that order, running cargo check after each. Explain any message with the word lifetime as if I had never heard it.",
+      "use": "code",
+      "asks": [
+        "gcc what does it do with my c file",
+        "why do I press build in c++ but not in python",
+        "errors listed before my java homework even starts",
+        "which program makes an exe out of my source"
+      ],
+      "caution": "Fix the first error first. Many of the later ones are usually caused by it.",
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://github.com/ephraimduncan/awesome-developer-dictionary"
+      ]
+    },
+    {
+      "title": "Interpreter",
+      "aka": [],
+      "plain": [
+        "runs my script directly without building a file first",
+        "the program that reads my code line by line and does it",
+        "what starts when I type python in the terminal"
+      ],
+      "definition": "A program that runs code directly instead of first producing a separate machine code file. Most, including Python's usual one, turn the source into bytecode behind the scenes and then execute that step by step.",
+      "sentence": "You don't build anything here; save the script and the interpreter runs it as it is.",
+      "method": "Tell me which program must be installed to run this script, which version it needs, and the exact command that starts it.",
+      "prompt": "Write a tiny interpreter in Python for a language that moves an ice rink machine around a grid. The commands are FORWARD 3, LEFT, RIGHT, and REPEAT 4 with an END line. Read a text file, run it, print the final position. One file, standard library only. An unknown command stops with its line number. Add pytest cases for a square path, a REPEAT inside a REPEAT, and a missing END.",
+      "use": "code",
+      "asks": [
+        "is python slower because it reads as it goes",
+        "which python exe should vs code use",
+        "ruby and php don't need a build why",
+        "error only appears when it reaches row 40"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Transpiler",
+      "aka": [
+        "source-to-source compiler",
+        "transpilation"
+      ],
+      "plain": [
+        "turn my modern code into an older style that old browsers accept",
+        "change one programming language into another that reads much the same",
+        "write typescript and ship plain javascript"
+      ],
+      "definition": "A tool that rewrites source code in one language as source code in another of a similar level, such as TypeScript as JavaScript. An ordinary compiler goes further down, to machine code or bytecode.",
+      "sentence": "The transpiler handles the new syntax, but it won't give old browsers a function they never had.",
+      "method": "Write modern code, then convert it for the oldest version I must support, and list any features that conversion alone cannot provide.",
+      "prompt": "Sixty CoffeeScript files run the order page of our print studio, and nobody here can read them anymore. Turn them into modern JavaScript with decaffeinate as the transpiler, five files at a time. After each batch, run the tests and show me anything that is correct but odd, such as needless Array.from calls or extra return lines, with a cleaner version. Tidy up only when the whole folder works, and make every batch its own commit so I can go back.",
+      "use": "code",
+      "asks": [
+        "customer tablet from 2018 shows a blank page",
+        "what does babel actually do to my files",
+        "unexpected token error but only on grandma's phone",
+        "can i move coffeescript to something current"
+      ]
+    },
+    {
+      "title": "Just-in-time compilation",
+      "aka": [
+        "JIT",
+        "JIT compiler",
+        "JIT compilation"
+      ],
+      "plain": [
+        "my program starts slow and gets faster after a few seconds",
+        "turn the busy parts into fast code while it is already running",
+        "why the first run is always the slowest"
+      ],
+      "definition": "Turning code into machine code while the program is running, usually just the parts that run most often. Java and JavaScript engines do this, so programs start a little slower and speed up as they warm up.",
+      "sentence": "Ignore the first thousand calls in that timing, because the JIT hasn't warmed up yet.",
+      "method": "Warm the code up before measuring, discard the early runs, and report start-up time and steady speed as two separate numbers.",
+      "prompt": "My JavaScript route planner takes 90 ms for the first delivery route and 6 ms for the fiftieth. Same input size, Node 22, no network calls. Could just-in-time compilation explain that, or is it a cold cache in my own code? Suggest two quick experiments that would tell the two causes apart, with the commands to run them.",
+      "use": "code",
+      "asks": [
+        "java warm up in my benchmark",
+        "how did javascript in chrome get so quick",
+        "pypy versus normal python",
+        "numba decorator made my function fly on the second call"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Ahead-of-time compilation",
+      "aka": [
+        "AOT",
+        "AOT compilation"
+      ],
+      "plain": [
+        "turn the whole program into native code before anyone runs it",
+        "make my command line tool start instantly instead of warming up",
+        "build a real program file instead of translating on the fly"
+      ],
+      "definition": "Translating a program fully into machine code before it runs, so it starts fast and needs no compiler on the user's machine. Just-in-time compilation does that work while the program runs, using what it learns there.",
+      "sentence": "With ahead-of-time compilation the tool opens right away, but every release build now takes six minutes instead of one.",
+      "method": "Compile the program fully before it ships, find features that need run-time information, and report startup time, file size and memory compared with the usual way.",
+      "prompt": "A tailor runs my Java command line tool, hem-calc, dozens of times a day, and each run spends 1.3 seconds starting up. Try ahead-of-time compilation with GraalVM native-image. Add the Maven plugin, find the reflection that Jackson needs and configure it, and build on Linux. Then give me a table of old versus new: startup, file size, build time, peak memory. If long runs get slower, say so.",
+      "use": "code",
+      "asks": [
+        "java utility takes two seconds just to print help",
+        "flutter release is quick but debug mode is not",
+        "can my c# service wake up faster in a small cloud function",
+        "graalvm complains about reflection in my jar"
+      ]
+    },
+    {
+      "title": "Compile time",
+      "aka": [],
+      "plain": [
+        "the moment the code is being built and not used yet",
+        "catch the mistake before anyone runs the program",
+        "errors that show up while building rather than when customers click"
+      ],
+      "definition": "The stage when source code is being translated into a program, before anyone runs it. Mistakes caught then never reach users, unlike runtime errors. People also use the phrase for how long a build takes.",
+      "sentence": "Make the status an enum, so a typo fails at compile time and not in front of a customer.",
+      "method": "Move checks into types and constants so that mistakes stop the build, and keep live checks only for data that arrives from outside.",
+      "prompt": "Our C++20 firmware for a garage door opener checks at start-up that the settings block fits in 512 bytes and that no two buttons share a pin. By then the thing is already screwed to somebody's ceiling. Move both checks to compile time with constexpr and static_assert, so a bad table stops the build, and let each message name the rule that was broken. Show me the error for a duplicate pin. Which start-up checks must stay, because they depend on a real sensor?",
+      "use": "code",
+      "asks": [
+        "typescript error in the terminal but not on the website",
+        "constexpr in c++ is worked out when",
+        "generic types vanish in java after what stage",
+        "is this value known before the app launches"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Lexer",
+      "aka": [
+        "tokenizer",
+        "lexical analyzer",
+        "scanner",
+        "lexical analysis"
+      ],
+      "plain": [
+        "cut a line of code into words numbers and symbols",
+        "the first step when a computer reads a program",
+        "decide where one piece of code ends and the next begins"
+      ],
+      "definition": "The first stage of reading code. It cuts raw text into small labeled pieces called tokens, such as names, numbers and operators, and usually drops the spaces. It does not check whether the pieces are in a sensible order.",
+      "sentence": "The lexer splits \"x>=10\" into three tokens, so fix the bug there before you touch the grammar.",
+      "method": "Split the input text into labeled pieces first, keep the line and column of each, and report any character that fits no known piece.",
+      "prompt": "For a small rule language that a water filter company uses, I need a lexer in TypeScript. A typical rule: IF flow < 2.5 AND age_days >= 180 THEN alert \"Change filter\". Output a list of tokens with type, text, line and column. Support keywords, names, decimal numbers, quoted text and the operators < <= > >= =. Watch out that >= becomes one token, not two. Unclosed quotes need a clear error. Only this stage, please; I'll handle the structure next.",
+      "use": "code",
+      "asks": [
+        "school project write my own calculator language where to begin",
+        "split 3 + 4*x into bits",
+        "how does the editor know which part is a keyword",
+        "compiler class homework stage one"
+      ],
+      "caution": "AI language models also have a tokenizer, but that one cuts text into word pieces for the model, not into code symbols.",
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Parser",
+      "aka": [
+        "parsing",
+        "syntax analysis",
+        "syntax analyzer"
+      ],
+      "plain": [
+        "work out the structure of a line of text or code",
+        "turn a messy text file into data my program can use",
+        "the step that says there is a missing bracket"
+      ],
+      "definition": "Code that reads text or tokens, checks them against a set of rules, and builds a structure the program can work with. Compilers use one for source code; others read JSON, dates or log files. A common handwritten style is recursive descent.",
+      "sentence": "Don't pull the price out with a regex; use a real parser, because the file has nested quotes.",
+      "method": "Read the input with a proper reader for its format instead of splitting strings, and report the exact line where it stops making sense.",
+      "prompt": "Court transcripts arrive as plain text: a speaker name in capitals, a colon, then speech that may run over several lines, with notes such as (Recess 10:15) in round brackets. Write a parser in Python that turns a file into a list of speeches and notes, each with its starting line number. Speech that itself contains a colon must not start a new speaker. When a line fits no rule, keep it and add a warning instead of dropping it. Include tests for all three traps.",
+      "use": "code",
+      "asks": [
+        "unexpected token at line 7",
+        "read a log line and pull out date and user",
+        "how does my calculator know times comes before plus",
+        "turn a config text into objects",
+        "date string into day month year"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Grammar",
+      "aka": [
+        "formal grammar"
+      ],
+      "plain": [
+        "written rules for what counts as correct code in a language",
+        "describe exactly which commands are allowed and in what order",
+        "the rule sheet a program uses to check my syntax"
+      ],
+      "definition": "A precise set of rules that says which texts are valid in a language and how their pieces nest. Most programming languages use the kind called a context-free grammar, written in BNF or EBNF, and tools can build a parser from it.",
+      "sentence": "Write the grammar down first, or we'll keep arguing about whether \"or\" binds tighter than \"and\".",
+      "method": "Write exact rules for the allowed input format, show how the parts nest, and list a few examples that pass and a few that fail.",
+      "prompt": "Bird feeder refill schedules in my app are typed by users, like \"every Monday and Friday at 7am\" or \"every 3 days at noon until March 1\". Write a grammar for them in EBNF. It should cover weekdays, intervals, one time of day and an optional end date, and nothing more. Then give eight sentences it accepts and eight it must refuse, and point out any sentence that could be read in two ways. No parser code yet.",
+      "use": "code",
+      "asks": [
+        "is a sentence with nested brackets allowed in my mini language",
+        "describe valid phone commands for a voice robot",
+        "make the llm output only legal chess moves",
+        "homework with arrows like expr goes to expr plus term"
+      ],
+      "caution": "This has nothing to do with spelling or good writing. It describes structure for a machine to check.",
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/",
+        "https://computer.org/education/bodies-of-knowledge/software-engineering/topics"
+      ]
+    },
+    {
+      "title": "Abstract syntax tree",
+      "aka": [
+        "AST",
+        "syntax tree"
+      ],
+      "plain": [
+        "a tree diagram of how a piece of code is built",
+        "how tools understand code without looking at spaces and brackets",
+        "change code safely by its structure and not by find and replace"
+      ],
+      "definition": "A tree that shows how a piece of code is built: which operation contains which values, which function contains which steps. Brackets and spacing are left out. Compilers, linters and automatic code changes work on it instead of raw text.",
+      "sentence": "A find-and-replace will hit the comments too, so do the rename on the abstract syntax tree instead.",
+      "method": "Make this change by working on the code's structure with a proper tool, not by text search, so that strings and comments stay untouched.",
+      "prompt": "We're replacing getPrice(id, true) with getPrice(id, { withTax: true }) in about 300 JavaScript files. Text search is too risky because the call appears in comments and is sometimes spread over several lines. Write a jscodeshift script that finds the calls through the AST, changes only those with a literal true or false as the second argument, and lists every call it skipped with file and line. Show a before and after for four cases, and do a dry run first.",
+      "use": "code",
+      "asks": [
+        "astexplorer what am I looking at",
+        "write a babel plugin",
+        "rename a function across 400 files without hitting strings",
+        "2 plus 3 times 4 drawn as branches homework"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Intermediate representation",
+      "aka": [
+        "IR"
+      ],
+      "plain": [
+        "the halfway form of code inside the tool that builds programs",
+        "a step between what i write and what the chip runs",
+        "in-between language that many languages have in common"
+      ],
+      "definition": "The form a compiler translates source code into before producing machine code. Many improvements are made on this form, so one compiler core can serve several languages and several kinds of chip. LLVM IR is a well-known one.",
+      "sentence": "Dump the intermediate representation after each pass, and you'll see where that check went missing.",
+      "method": "Design one simple in-between form, translate the source into it first, run each improvement on that form, and only then produce the final output.",
+      "prompt": "Help me read an intermediate representation. My C function is: int area(int w, int h) { return w * h + 0; } Show roughly what clang -S -emit-llvm prints for it at -O0 and at -O1, and explain each line in plain words. Where did the \"+ 0\" go? End with the exact commands, so I can compare with my own output.",
+      "use": "code",
+      "asks": [
+        "what is that .ll file full of percent signs",
+        "swift and rust use the same back end somehow",
+        "how does clang improve my loop before it becomes assembly",
+        "mlir and why ai hardware people care"
+      ]
+    },
+    {
+      "title": "Bytecode",
+      "aka": [
+        "p-code"
+      ],
+      "plain": [
+        "the in-between form of my program that is not text and not machine language",
+        "what is inside a Java class file",
+        "code that runs on any computer that has the right engine"
+      ],
+      "definition": "Compact instructions that a language's virtual machine runs, rather than the processor itself. Java and Python turn source into this form, so the same file works on different kinds of computers that have the right virtual machine.",
+      "sentence": "The .pyc file is just cached bytecode, so you can delete it and Python will make a new one.",
+      "method": "Show the lower-level instructions this code turns into, line by line, and use them to explain why one version does more work.",
+      "prompt": "Two Python functions build the same list of 10,000 bus stop names: one uses a for loop with append, the other a list comprehension, which is faster here. Use the dis module to show the bytecode of each and explain in plain words which instructions repeat on every step. Say which Python version you assume, since the output changes between versions.",
+      "use": "code",
+      "asks": [
+        "pyc files in __pycache__ what are they",
+        "jvm runs what exactly",
+        "javap output looks like iconst and iload",
+        "does the same jar work on mac and windows and why"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/",
+        "https://docs.python.org/3.12/glossary.html"
+      ]
+    },
+    {
+      "title": "Machine code",
+      "aka": [
+        "native code",
+        "machine language"
+      ],
+      "plain": [
+        "the ones and zeros the processor understands directly",
+        "the final form of a program with nothing left to translate",
+        "why the same program file won't run on a different chip"
+      ],
+      "definition": "The numeric instructions a processor carries out directly, with no further translation. Each processor family has its own, so a program built for one type of chip will not run on another without being rebuilt or emulated.",
+      "sentence": "Go compiles straight to machine code, so the customer gets one file and doesn't have to install anything.",
+      "method": "Build a program that runs without extra software installed, one file per processor and operating system, and name each file for its target.",
+      "prompt": "The village hall's booking kiosk is an old ARM board, and my laptop has an Intel chip. I built the Go program on the laptop, copied it over, and the board says \"exec format error\". Tell me in three sentences what machine code has to do with it, then give me the exact build command for 32-bit ARMv7 Linux and a way to check the file before I copy it.",
+      "use": "code",
+      "asks": [
+        "hex dump of an exe",
+        "my intel app on an apple m1 laptop",
+        "what does the cpu see in the end",
+        "0s and 1s how do they make a game run"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary"
+      ]
+    },
+    {
+      "title": "Assembly language",
+      "aka": [
+        "assembly",
+        "assembly code",
+        "asm"
+      ],
+      "plain": [
+        "tiny instructions like move and add written out by hand",
+        "the lowest level of code a person can still read",
+        "see what the processor is really told to do"
+      ],
+      "definition": "A readable text form of machine code, where short words like mov and add stand for single processor instructions. An assembler turns it into the real thing. People use it for tiny devices, speed-critical parts and studying compiled programs.",
+      "sentence": "I read the assembly for that loop, and the compiler had already removed the check we were worried about.",
+      "method": "Show the low-level processor instructions produced for this function, with a comment on each group saying what it does in plain words.",
+      "prompt": "Walk me through the x86-64 assembly for this C function, compiled with gcc -O2:\nint clamp(int v) { if (v < 0) return 0; if (v > 255) return 255; return v; }\nComment on each instruction you expect, and explain how the compiler can avoid jumping at all. Then show me how to print the real output on my machine, since my gcc version may differ.",
+      "use": "code",
+      "asks": [
+        "mov eax ebx homework",
+        "registers and jumps for my microcontroller",
+        "debugger shows weird short commands beside my c lines",
+        "how did they program the first consoles"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Instruction set architecture",
+      "aka": [
+        "ISA",
+        "instruction set"
+      ],
+      "plain": [
+        "why software for a phone chip won't run on an old PC",
+        "the list of commands a type of processor understands",
+        "x86 or ARM and what the difference means for my program"
+      ],
+      "definition": "The set of commands and rules that a family of processors understands, such as x86-64, ARM or RISC-V. Different chips can share one, so software built for that set runs on all of them.",
+      "sentence": "Check the instruction set before you order those servers, because our PDF library only ships for x86.",
+      "method": "List which processor families this software must run on, and check that every compiled dependency has a version for each of them.",
+      "prompt": "We might move a hospital corridor display system from x86 servers to cheaper ARM ones, and the budget was just cut by a third. The parts are a Python 3.12 web app, PostgreSQL, a closed-source PDF label tool from 2017, and a small C++ driver we wrote ourselves. Explain in one paragraph how the change of instruction set architecture affects each part. Then sort them into \"should just work\", \"must be rebuilt\" and \"could block us\", and give me one test per part that I can run this week.",
+      "use": "chat",
+      "asks": [
+        "raspberry pi says exec format error",
+        "which download do I choose amd64 or arm64",
+        "apple changed chips and old programs need translation",
+        "risc-v what is the fuss"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://computer.org/education/bodies-of-knowledge/software-engineering/topics"
+      ]
+    },
+    {
+      "title": "Code generation",
+      "aka": [
+        "codegen",
+        "code generator"
+      ],
+      "plain": [
+        "let a tool write the repetitive code from a description file",
+        "make the API client automatically instead of typing it by hand",
+        "stop copying the same field names into five files"
+      ],
+      "definition": "Producing code automatically from another source, such as an API description, a database schema or a compiler's inner model. A common case is a ready-made client for an API. Today people also use the phrase for code written by AI.",
+      "sentence": "Nobody edits that file by hand; it comes from codegen, so change the schema and run it again.",
+      "method": "Generate the repetitive code from one source file, mark the output as do not edit, and add a command that rebuilds it.",
+      "prompt": "Both our web app and our mobile app call the same tent rental API, and their hand-typed request types no longer match the server. Set up code generation from openapi.yaml: TypeScript types and a small fetch client, written to packages/api/generated. Pick one well-kept open-source generator, and say why in a sentence. Add an npm script, a header that says not to edit the files, and a CI step that fails when the generated code is out of date.",
+      "use": "code",
+      "asks": [
+        "turn our swagger file into typescript types",
+        "prisma generate what is it doing",
+        "protobuf makes files I shouldn't edit",
+        "write one table definition and get classes in java and python"
+      ],
+      "caution": "Never fix the generated file by hand. The next run wipes your change; fix the source or the template.",
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Compiler optimization",
+      "aka": [],
+      "plain": [
+        "the build tool makes my code faster without me changing it",
+        "why the release version is so much quicker than the test version",
+        "settings like o2 that trade waiting for speed"
+      ],
+      "definition": "Rewriting that the compiler does on its own so the program runs faster or takes less space while giving the same results. You choose the effort with a level such as -O0, -O2 or -Os. Each single rewriting step is a pass.",
+      "sentence": "Turn on compiler optimization before you compare those two versions, or you're timing code nobody will ever ship.",
+      "method": "Compare the build at each speed and size setting, report run time, file size and build time, and check that the results stay identical.",
+      "prompt": "My benchmark claims the loop takes 0 nanoseconds. It's C, built with gcc -O2, and it adds up the stitches in a sewing machine pattern but never uses the sum. Which compiler optimization removed it? Show me how to keep the work without slowing it down, and how to check the assembly myself.",
+      "use": "code",
+      "asks": [
+        "should i ship with dash o3 or stay lower",
+        "debugger jumps around and variables are missing",
+        "firmware is 4 kilobytes too big for the chip",
+        "my empty timing loop disappeared"
+      ],
+      "caution": "Code that relies on undefined behavior, such as overflowing a signed integer in C, may break at higher levels."
+    },
+    {
+      "title": "Systems programming",
+      "aka": [
+        "system programming"
+      ],
+      "plain": [
+        "writing the software that other programs stand on",
+        "code for drivers and operating systems",
+        "programming close to the hardware"
+      ],
+      "definition": "Writing software that other programs depend on, such as operating systems, drivers, databases and compilers. It works close to the hardware, with tight control over memory and timing, usually in C, C++, Rust or Zig.",
+      "sentence": "She moved from web work to systems programming, and now she argues about cache misses at lunch.",
+      "method": "Favor predictable memory and timing, check every result from the operating system, avoid hidden allocations, and explain the cost of each design choice.",
+      "prompt": "I repair shoes for a living and write JavaScript at night. I want to learn systems programming with one project: a tiny Unix shell in Rust that runs a command, supports cd and one pipe, and survives Ctrl-C. Split it into six evenings of about 90 minutes. For each, give the goal, what it teaches me about the operating system, and one command that proves it works. Don't write the code for me.",
+      "use": "code",
+      "asks": [
+        "which language first if i want to make gadgets",
+        "career that builds kernels rather than websites",
+        "write my own shell or allocator for fun",
+        "which book teaches what happens under the hood of a pc"
+      ]
+    },
+    {
+      "title": "Decompiler",
+      "aka": [
+        "decompilation"
+      ],
+      "plain": [
+        "get readable code back from a finished program file",
+        "I lost the source and only have the exe or jar",
+        "look inside a compiled app to see how it works"
+      ],
+      "definition": "A tool that turns a compiled program back into something like source code. Names and comments are often lost, so the result needs study. A disassembler does less: it shows only the low-level processor instructions.",
+      "sentence": "We lost the source years ago, so I ran the jar through a decompiler and got most of the logic back.",
+      "method": "Rebuild readable source from this compiled file, give the functions sensible names, and mark every part where you are guessing at the meaning.",
+      "prompt": "Our co-op owns a Java tool that calculates rice payments. The developer has moved away and only rice-pay.jar is left, with no source. I ran it through a decompiler, and the main class has names like a(), b() and var7: [paste the class]. Suggest clear names, add comments, and explain the payment rule in plain words. Mark anything you can't be sure of. Then propose five input and output checks I can run against the original jar to prove that a rewrite pays the same.",
+      "use": "code",
+      "asks": [
+        "contractor vanished and I only own the finished apk",
+        "see how the old game calculated damage",
+        "dll without source needs one fix",
+        "can someone copy my program from the installer I sell"
+      ],
+      "caution": "Check the license and local law first. Many products forbid taking the program apart.",
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Reverse engineering",
+      "aka": [],
+      "plain": [
+        "figure out how something works when there are no instructions",
+        "work out an unknown file format by studying examples",
+        "take a finished product apart to understand it"
+      ],
+      "definition": "Working out how a finished program, file format or device works by studying it from the outside or taking it apart, without the original source or documents. It is used for repair, compatibility, security research and saving old systems.",
+      "sentence": "There's no documentation for that scale, so I'm reverse engineering what it sends over the cable.",
+      "method": "Work out how this system behaves from examples, write down each rule with the evidence for it, and separate facts from guesses.",
+      "prompt": "Help me with some reverse engineering on equipment we own. The old weighbridge at our recycling plant sends lines like these to a PC, and the maker closed in 2009:\n02 47 30 31 32 34 35 30 6B 67 03 (display showed 12450 kg)\n02 47 30 30 38 32 30 30 6B 67 03 (display showed 8200 kg)\nDecode the bytes, propose what each position means, and tell me which three extra readings would confirm it. Then write a Python function that reads the weight and rejects a damaged line.",
+      "use": "code",
+      "asks": [
+        "old scale sends bytes over usb and there is no manual",
+        "copy how the competitor's gadget talks to its app",
+        "unlock saved games from a 1995 title",
+        "is it legal to study a device by opening it"
+      ],
+      "caution": "Whether it is allowed depends on the license and the country. Get legal advice before you publish or sell the result.",
+      "listed": [
+        "https://computer.org/education/bodies-of-knowledge/software-engineering/topics"
+      ]
+    },
+    {
+      "title": "Linker",
+      "aka": [
+        "linking",
+        "link editor"
+      ],
+      "plain": [
+        "joins all the compiled pieces into one program",
+        "undefined reference error when everything else built fine",
+        "the last build step that connects my code to the library"
+      ],
+      "definition": "The tool that joins separately compiled files and libraries into one program and connects each function call to its code. If a needed piece is missing, it stops with an error such as \"undefined reference\" or \"unresolved symbol\".",
+      "sentence": "Your code compiles fine; it's the linker that can't find the sound library.",
+      "method": "When a build fails, say whether it stopped while compiling or while joining the pieces, and name the missing function and the library that should supply it.",
+      "prompt": "Every .cpp file in my museum audio guide compiles, and then the linker stops with \"undefined reference to AudioClip::play(int)\". The function is declared in audio_clip.h and written in audio_clip.cpp, I think. Read CMakeLists.txt first. If the cause isn't there, give me the four usual reasons for this exact message in the order I should check them.",
+      "use": "code",
+      "asks": [
+        "ld returned 1 exit status",
+        "unresolved external symbol visual studio",
+        "library is installed but the c program can't find its function",
+        "dll or static file what is the difference"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Static and dynamic linking",
+      "aka": [
+        "static linking",
+        "dynamic linking"
+      ],
+      "plain": [
+        "put the library inside my program or let it load one from the computer",
+        "one big file that needs nothing or a small one that needs others",
+        "why my program works here and misses a file there"
+      ],
+      "definition": "Two ways to give a program its library code. Static linking copies it into the program file, which gets bigger but stands alone. Dynamic linking loads a separate library file when the program runs, so it can be shared and updated.",
+      "sentence": "Dynamic linking means we patch OpenSSL once, while every static tool on that list has to be rebuilt.",
+      "method": "Compare putting the libraries inside the program with loading them at run time: file size, updates, licenses and what the target computer must have.",
+      "prompt": "The control program for a river lock runs on 14 small Linux boxes that I can reach only twice a year. It's C++ and uses SQLite, OpenSSL and glibc. Weigh static and dynamic linking for each library: what breaks when a box is updated, how a security fix gets there, file size, license conditions. Recommend a mix, show the CMake lines, and flag anything a lawyer should confirm.",
+      "use": "code",
+      "asks": [
+        "copied the tool to another server and it says not found",
+        "go binary goes anywhere but the c++ one does not",
+        "can i bundle an lgpl component into something i sell",
+        "patch openssl without shipping again"
+      ]
+    },
+    {
+      "title": "Shared library",
+      "aka": [
+        "dynamic library",
+        "dynamic-link library",
+        "DLL",
+        "shared object"
+      ],
+      "plain": [
+        "a file of ready code that several programs use at the same time",
+        "the missing dll message on windows",
+        "one copy of common code instead of one in every app"
+      ],
+      "definition": "Compiled code kept in its own file so that many programs can load it while they run, instead of each carrying a copy. Windows calls it a DLL; Linux uses .so files and macOS .dylib files.",
+      "sentence": "Put the barcode code in a shared library, and the desktop app and the command line tool get fixes together.",
+      "method": "Find which separate library files my program needs, where it looks for them, and which are missing or the wrong version, then fix the lookup.",
+      "prompt": "\"error while loading shared libraries: libsprout.so.2: cannot open shared object file\" stops my greenhouse heater program on a fresh Debian box. The file does exist, in /opt/greenhouse/lib. How does Linux look for a shared library, and how do I check with ldd? Compare three fixes: LD_LIBRARY_PATH, an entry in /etc/ld.so.conf.d, and an rpath set at build time. Which would you choose for a box nobody logs into?",
+      "use": "code",
+      "asks": [
+        "cannot open libpng16.so.16 no such thing",
+        "installer forgot to bring vcruntime140",
+        "homebrew upgrade and now a command on my mac refuses to start",
+        "two tools want different versions of the same helper"
+      ],
+      "caution": "Never download a missing DLL from a random website. Reinstall the program or its maker's official package."
+    },
+    {
+      "title": "Macro",
+      "aka": [],
+      "plain": [
+        "a shortcut that writes the longer code for me before it is built",
+        "code that creates other code",
+        "why this define line gives a strange result"
+      ],
+      "definition": "A named piece of code that is replaced by other code before or during compilation. It can remove repetition or add new syntax. Some languages have hygienic ones, whose names cannot clash with yours; C's simple text replacement can surprise you.",
+      "sentence": "That macro runs its argument twice, so passing i++ to it is asking for trouble.",
+      "method": "Use an ordinary function where one will do, and where code must be generated, show what the short form expands to.",
+      "prompt": "Look at this C line from the firmware of a desk fan: #define SQUARE(x) x * x. A colleague wrote SQUARE(speed + 1) and the fan ran at the wrong speed. Show step by step what the macro expands to. Add proper brackets, explain why SQUARE(i++) still misbehaves, then replace it with a static inline function.",
+      "use": "code",
+      "asks": [
+        "SQUARE(x+1) gives nonsense in c",
+        "println with an exclamation mark in rust why",
+        "excel recording button is that the same idea as in c",
+        "same ten lines for each field can the preprocessor type them"
+      ],
+      "caution": "In office software the word means something else: a recorded or scripted set of steps, as in a spreadsheet.",
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Foreign function interface",
+      "aka": [
+        "FFI"
+      ],
+      "plain": [
+        "call a C library from my Python program",
+        "use code written in one language inside another",
+        "borrow a fast function from a different programming language"
+      ],
+      "definition": "A way for code in one language to call functions written in another, most often C. Ready-made wrappers built on it are called bindings. You must match data types on both sides and agree on who frees the memory.",
+      "sentence": "We don't need to rewrite the image code; call the C version from Python through FFI.",
+      "method": "Wrap the outside library in one small module, convert the types there, and state clearly which side frees each piece of memory.",
+      "prompt": "There is a tested C library, libterrain.so, that a map maker gave us, and I need one function from it in Python: double slope_at(const double *heights, int rows, int cols, int r, int c). Call it with ctypes through a foreign function interface. Put everything in terrain.py so no other file knows that C is involved. Accept a NumPy array, check that it is 2D, float64 and contiguous, and raise a normal Python error when the row or column is out of range. Test it on a flat surface and a simple ramp.",
+      "use": "code",
+      "asks": [
+        "ctypes load a dll from python",
+        "use a rust crate inside node",
+        "matlab people gave me a c routine and I write java",
+        "wrapper around an old fortran solver"
+      ],
+      "caution": "Wrong types across the border often crash the whole program instead of raising a tidy error, so check inputs first.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Cross-compilation",
+      "aka": [
+        "cross-compiling"
+      ],
+      "plain": [
+        "build on my laptop for a different kind of chip",
+        "make a windows program without owning windows",
+        "create the file for a tiny computer that is too weak to build it"
+      ],
+      "definition": "Building a program on one kind of machine for another kind, such as a laptop producing software for a small ARM board. The goal is described by a target triple, for example aarch64-unknown-linux-gnu.",
+      "sentence": "The board needs an hour to compile anything, so we set up cross-compilation on Bram's desktop.",
+      "method": "Build for the target machine from this one, name the exact processor and system, check that every library matches, and list what must be tested on the real device.",
+      "prompt": "Cross-compilation fails and I'm stuck. I write Rust on an x86 Ubuntu laptop for a bird feeder camera, a Raspberry Pi Zero 2 W with the 64-bit OS. cargo build --target aarch64-unknown-linux-gnu ends in a linker error, \"file in wrong format\". Which toolchain package do I install, what goes in .cargo/config.toml, and how do I check with the file command that the result is really for ARM? One of my crates uses openssl-sys, so say what that changes.",
+      "use": "code",
+      "asks": [
+        "exec format error on the raspberry pi",
+        "apple silicon at home and an intel server at work",
+        "android phone app from ubuntu",
+        "cargo wants another linker for arm64"
+      ]
+    },
+    {
+      "title": "Toolchain",
+      "aka": [
+        "compiler toolchain",
+        "build toolchain"
+      ],
+      "plain": [
+        "all the programs needed to get from code to something that runs",
+        "the set of build tools that must match each other",
+        "compiler and linker and friends as one package"
+      ],
+      "definition": "The group of tools that turn source code into a running program: usually a compiler, assembler, linker, standard library and debugger. They have to fit together, so teams fix one version of the whole set.",
+      "sentence": "Magnus upgraded the toolchain on Friday, and now three old warnings are errors.",
+      "method": "List every build tool and version my project needs, keep the versions fixed in a file, and add a check that stops with a clear message when one differs.",
+      "prompt": "Ngozi builds our door lock firmware with arm-none-eabi-gcc 13.2, I have 10.3, and our binaries differ by 2 KB. Make the toolchain the same for both of us and for GitHub Actions. Offer one way with a container and one without, show the files to add, and make the build stop with a clear message when the version is wrong.",
+      "use": "code",
+      "asks": [
+        "new laptop and nothing compiles until i install xcode stuff",
+        "teammate has gcc 9 and i have 13",
+        "pin the same rust release for everyone",
+        "what do i need before i can write for arduino"
+      ]
+    },
+    {
+      "title": "WebAssembly",
+      "aka": [
+        "Wasm"
+      ],
+      "plain": [
+        "run fast C or Rust code inside a web page",
+        "heavy calculations in the browser without slowing down",
+        "make a desktop program work on a website"
+      ],
+      "definition": "A compact binary format that browsers and some servers can run at close to native speed. You write in a language such as Rust or C++ and compile to it, usually for heavy work, while JavaScript still handles the page.",
+      "sentence": "The image filter was too slow in JavaScript, so we moved that one function to WebAssembly.",
+      "method": "Move only the slow calculation into a compiled module, keep the page itself in ordinary web code, and measure the speed before and after.",
+      "prompt": "Students at a tiny island school look at photos from a kids' microscope in the browser, and our cell-counting function in JavaScript takes 4 seconds per picture on their old tablets. Port only count_cells() to Rust and compile it to WebAssembly with wasm-pack. Run it in a web worker so the page stays usable. Keep the JavaScript version as a fallback. Both must give the same count on the ten sample images in test/photos. Report load size and time for each, and tell me honestly if the gain isn't worth it.",
+      "use": "code",
+      "asks": [
+        "photoshop in chrome how is that possible",
+        "figma is quick because of what",
+        "compile my c++ game for itch io",
+        "run python inside the page with pyodide"
+      ],
+      "caution": "It is not automatically faster. Copying a lot of data in and out can eat the gain, so measure first.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Compiler warning",
+      "aka": [],
+      "plain": [
+        "yellow message during the build although the program still works",
+        "the tool says my code looks suspicious",
+        "should i care about notes that are not errors"
+      ],
+      "definition": "A message saying that code is allowed but looks like a mistake, such as an unused variable or a number squeezed into a smaller type. The build continues, unless the team turns on warnings as errors.",
+      "sentence": "That crash had been a compiler warning for two years, and we all scrolled past it.",
+      "method": "Read every build message that is not an error, fix the real mistakes, explain the harmless ones, and never silence them in bulk.",
+      "prompt": "Building my C++ code for a kids' microscope prints 212 warnings, and last month a real bug hid among them. Group them by type with a count, then put each type of compiler warning in one of three piles: probable bug, harmless but easy to fix, noise from other people's headers. Fix only the first pile now. After that, make new warnings fail the build in src/ but not in third_party/.",
+      "use": "code",
+      "asks": [
+        "340 lines of colored text scroll past and we ignore them",
+        "declared a thing and never used it",
+        "implicit conversion loses integer precision",
+        "stop the pipeline when someone sneaks in something fishy"
+      ]
+    }
+  ]
+}

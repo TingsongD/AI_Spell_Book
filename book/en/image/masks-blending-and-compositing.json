@@ -1,0 +1,1352 @@
+{
+  "topic": "Masks, blending and compositing",
+  "art": "layers",
+  "entries": [
+    {
+      "title": "Selection",
+      "aka": [
+        "Active selection",
+        "Marching ants"
+      ],
+      "plain": [
+        "draw a dotted line around the part I want to change",
+        "pick only the sky before editing",
+        "choose an area so the rest stays safe"
+      ],
+      "definition": "The area you mark so that edits affect only that part, often shown by a moving dashed line. You can grow, shrink or soften it, flip it to everything else with inverse, and save it for later.",
+      "sentence": "Save that selection before lunch, or you'll be tracing the violin scroll twice.",
+      "method": "Mark exactly the area to be edited, follow its real edge, include thin parts and holes, and leave everything outside it unchanged.",
+      "prompt": "I need a clean selection of a ukulele lying on a striped blanket. The body has a hard edge, the four strings are thin and cross the stripes, and the sound hole must be left out. Recommend which selection tools to use for body, neck and strings, in which order, and how to join them. Then explain when to expand or contract by a pixel, how to flip the selection so I can change the blanket instead, and how to save it inside the file.",
+      "use": "chat",
+      "asks": [
+        "how do i grab just the car in photoshop",
+        "my brush paints everywhere even outside the shirt",
+        "lasso the hair",
+        "ctrl d to get rid of the crawling dashes"
+      ],
+      "listed": [
+        "https://magichour.ai/glossary",
+        "https://support.apple.com/guide/pixelmator-pro/939df316f12f/mac"
+      ]
+    },
+    {
+      "title": "Lasso selection",
+      "aka": [
+        "Lasso tool",
+        "Freehand selection"
+      ],
+      "plain": [
+        "draw around the thing with my mouse to pick it",
+        "loose loop around an object",
+        "trace a box with straight clicks"
+      ],
+      "definition": "Selecting part of an image by drawing around it by hand. The polygonal lasso makes straight edges from click to click, and the magnetic lasso sticks to strong edges as you move along them.",
+      "sentence": "Grab it roughly with the lasso tool, since we're only filling the hole behind it anyway.",
+      "method": "Recommend freehand, straight-line or edge-following selection for each part of my picture, and say how to correct small misses without starting over.",
+      "prompt": "Which lasso for what? I'm cutting three things out of photos for a bookbinder's flyer: a stack of books with straight edges, a curled strip of leather, and a bone folder lying on patterned paper of nearly the same color. For each, choose the freehand, polygonal or magnetic lasso tool, give a zoom level, and explain how to add a missed corner.",
+      "use": "chat",
+      "asks": [
+        "cut my cat out of the garden snapshot",
+        "quick rough grab of a cloud",
+        "corners of the picture frame keep coming out wobbly",
+        "my wrist shakes on long outlines",
+        "which option for a sign with angular sides"
+      ],
+      "caution": "Zoom in and close the loop where you began. An early release joins the ends with a straight line.",
+      "source": "https://cod.pressbooks.pub/photoshopmastery1250/chapter/selections/"
+    },
+    {
+      "title": "Magic wand",
+      "aka": [
+        "Magic wand tool"
+      ],
+      "plain": [
+        "one click picks everything of the same color nearby",
+        "select the plain white background fast",
+        "it grabs too much or too little of the wall"
+      ],
+      "definition": "A tool that selects pixels similar in color to the spot you click. Tolerance sets how similar they must be, and the contiguous option limits the selection to connected areas. It works best on flat, even backgrounds.",
+      "sentence": "For a scan of black ink on white paper, the magic wand is still the quickest thing there is.",
+      "method": "Suggest tolerance and connected-area settings for selecting by color in my picture, and warn me where similar colors in the subject would be lost.",
+      "prompt": "The magic wand keeps eating my product. I click on the white background behind a first-aid kit, tolerance 32, but the white label on the lid disappears too, and the soft gray shadow leaves a ring. What should I change first: tolerance, contiguous, sample size or anti-alias? Give me values to try in order, and one sign that I should switch to another tool.",
+      "use": "chat",
+      "asks": [
+        "blue sky between tree branches should go in one go",
+        "logo needs to be transparent",
+        "number at the top says 32, what does it do",
+        "speckled leftovers after i press delete",
+        "cartoon shirt from green to pink"
+      ],
+      "caution": "Avoid it on photos with shadows, hair or gradients. It is made for flat, even color.",
+      "source": "https://cod.pressbooks.pub/photoshopmastery1250/chapter/selections/"
+    },
+    {
+      "title": "Subject selection",
+      "aka": [
+        "Select subject",
+        "AI subject mask"
+      ],
+      "plain": [
+        "one button finds the person in my photo",
+        "pick the main thing without drawing around it",
+        "computer guesses what i want to cut out"
+      ],
+      "definition": "Automatic selection of the main person, animal or object, found by a trained model. Related tools let you brush over an area, as with quick selection, or click or box one item to get an object mask.",
+      "sentence": "Select subject got me most of the way, but it decided the bicycle was part of him.",
+      "method": "Find the main subject automatically, include thin and attached parts, leave out shadows and neighbors, and mark uncertain edges for a manual check.",
+      "prompt": "Write cut_subjects.py: loop over photos/*.jpg, make an AI subject mask with the rembg library, and save a transparent PNG to out/. The pictures show trail shoes held in someone's hand, so the hand will often be selected too. Flag a file for review when the mask touches the image border or covers under 10 or over 80 percent of the frame. Print how many were done, flagged and failed. Test the flag rule with two small dummy masks.",
+      "use": "code",
+      "asks": [
+        "forty team portraits need the same gray behind them",
+        "it forgets the chair legs",
+        "tap on the dog and only the dog",
+        "phone sticker trick but on my laptop",
+        "half the backpack is missing from the result"
+      ],
+      "caution": "Check feet, straps, fingers and the gaps between arm and body. Automatic masks miss those first."
+    },
+    {
+      "title": "Color range selection",
+      "aka": [
+        "Color range",
+        "Select by color"
+      ],
+      "plain": [
+        "grab every red thing in the photo at once",
+        "pick all the leaves by their green",
+        "choose a color and catch all its shades everywhere"
+      ],
+      "definition": "Selecting all pixels close to a sampled color across the whole image, wherever they are. A slider, often called fuzziness, sets how far the color may vary, and similar shades are only partly selected.",
+      "sentence": "There must be four hundred poppies in that field, so use color range and go get a coffee.",
+      "method": "Change only areas close to the named color, wherever they appear, with soft transitions, and protect other things that happen to share it.",
+      "prompt": "A tea grower stands between rows of bushes in my uploaded photo. Work like a color range selection on the fresh yellow-green of the young leaf tips, everywhere in the picture, and make only those cooler and slightly darker. The old dark leaves, the yellow raincoat and the skin stay as they are. Soft transitions, no gray edges around the leaves.",
+      "use": "image",
+      "asks": [
+        "teal umbrellas all over the crowd should be orange",
+        "sunburned noses need toning down",
+        "blossoms all over the tree, can't outline each one",
+        "the lawn is too neon",
+        "lipstick got included when i went for the jacket"
+      ],
+      "caution": "Look for the same color elsewhere, often in skin, lips or reflections, and leave those areas out.",
+      "source": "https://cod.pressbooks.pub/photoshopmastery1250/chapter/selections/"
+    },
+    {
+      "title": "Select and mask",
+      "aka": [
+        "Refine edge",
+        "Edge refinement"
+      ],
+      "plain": [
+        "clean up the rough outline of my cutout",
+        "get wispy hair right after the first quick pick",
+        "smooth, soften or shift the border of what i chose"
+      ],
+      "definition": "The step of improving a selection's border before making the mask. You smooth it, soften it, shift it inward or outward, and brush over hair or fur so that the tool recalculates those areas.",
+      "sentence": "Before you send that cutout anywhere, refine the edge around the ears.",
+      "method": "Clean the cutout's border: keep fine strands, smooth hard parts, remove leftover background color, and check the result against the final background.",
+      "prompt": "Talk me through select and mask for a portrait of a kindergarten teacher with loose curly hair in front of a light green wall. The automatic selection is fine on the sweater but cuts the curls into a helmet. The new background will be dark blue. In order: which preview background to choose, where to brush, sensible starting values for radius, smooth, feather and shift edge, and which output option keeps the edge editable.",
+      "use": "chat",
+      "asks": [
+        "fluffy dog looks like it was cut with garden scissors",
+        "jagged shoulder line on a profile picture",
+        "bits of brick are stuck in the horse's mane",
+        "wool scarf needs its fuzz back",
+        "why should i view it on black, then on white"
+      ],
+      "caution": "Preview on the final background color. An edge that looks clean on white can glow on dark."
+    },
+    {
+      "title": "Mask",
+      "aka": [
+        "Image mask"
+      ],
+      "plain": [
+        "stencil that decides where an effect shows",
+        "hide part of a picture without deleting it",
+        "white shows, black hides"
+      ],
+      "definition": "A grayscale image that controls where another image or effect appears: white shows it, black hides it, gray shows it partly. Nothing is erased, so you can repaint the control at any time.",
+      "sentence": "The mask is still gray over her face, so you're only getting half of the sharpening there.",
+      "method": "Control where the effect appears with white for full strength, black for none and gray for partial, following the real edges and softness of the subject.",
+      "prompt": "Black and white mask for the attached photo of a bike courier in front of a warehouse, same size and position. Pure white: the courier, the bike, the bag, both wheels with their spokes. Pure black: everything else, including the gaps between spokes, between the arm and the body, and under the saddle. Hard edges on the frame, soft gray only on loose hair and the blurred rear wheel. No other shades, no outline, no texture.",
+      "use": "image",
+      "asks": [
+        "effect should hit the sky and not the house",
+        "i erased part of my photo and want it back",
+        "paint where the blur goes",
+        "what is that black and white thumbnail for"
+      ],
+      "caution": "Look at it alone in black and white. Small gray spots that you missed show up as dirt later.",
+      "listed": [
+        "https://en.wikipedia.org/wiki/Index_of_painting-related_articles",
+        "https://magichour.ai/glossary"
+      ]
+    },
+    {
+      "title": "Layer mask",
+      "aka": [],
+      "plain": [
+        "hide part of one level without erasing it",
+        "paint black to make it disappear and white to bring it back",
+        "better way than the eraser"
+      ],
+      "definition": "A mask attached to one layer. Painting on it in black hides that part of the layer, white brings it back, and gray makes it half transparent. The layer's own pixels are never deleted.",
+      "sentence": "Put the eraser down and use a layer mask, then you can get that corner back when the client asks for it.",
+      "method": "Hide unwanted parts of the layer by masking, not erasing, with a hard edge on solid objects and a soft one on hair, glass and shadows.",
+      "prompt": "A beginner in my evening class keeps using the eraser and then regrets it. Write a ten-minute exercise that teaches the layer mask. Material: a photo of a clear plastic seed packet on top of a photo of a hay barn. They must hide the packet's background, keep its see-through window slightly transparent, bring back a corner they hid by mistake, and switch the mask off and on. Number the actions, name one typical mistake after each, and finish with a question that shows whether they understood.",
+      "use": "chat",
+      "asks": [
+        "eraser destroyed my picture",
+        "blend two shots of the same street by brushing",
+        "bring back the hat i removed",
+        "gray half transparent zones when i paint",
+        "x key swaps colors"
+      ],
+      "caution": "Check which thumbnail is active before painting. Painting on the picture instead of its mask is the most common slip.",
+      "listed": [
+        "https://magichour.ai/glossary",
+        "https://affinity.help/photo/en-US.lproj/pages/Appendix/glossary.html"
+      ]
+    },
+    {
+      "title": "Vector mask",
+      "aka": [],
+      "plain": [
+        "cut a shape out of a photo with perfectly sharp edges",
+        "crop my picture into a circle that stays crisp at any size",
+        "hide parts with a drawn outline, not a brush"
+      ],
+      "definition": "A mask made from a drawn path instead of painted pixels. Its edge stays perfectly crisp at any size and can be reshaped by moving points, which suits logos, badges and hard-edged products.",
+      "sentence": "The badge is going on a truck as well, so give it a vector mask or that circle will turn into stairs.",
+      "method": "Limit the picture to a clean geometric or drawn outline with a crisp, resizable edge, and keep the picture inside it movable and complete.",
+      "prompt": "In badge.svg I want a swim school badge with a photo inside a wave-shaped outline. Write the SVG by hand, 400 by 400: a clipPath made of one smooth path (rounded top, two waves along the bottom) that acts as the vector mask for an image element pointing to pool.jpg. Add a 6-unit outline that follows the same path without copying its coordinates. The photo must be easy to move by changing x and y only. Explain which three points to drag to make the waves higher.",
+      "use": "code",
+      "asks": [
+        "round avatar with clean rim for print",
+        "hide the corners of a photo with a star shape",
+        "soft brush edges are too mushy for my bottle",
+        "cut with anchor points and keep it editable"
+      ],
+      "listed": [
+        "https://magichour.ai/glossary",
+        "https://support.apple.com/guide/pixelmator-pro/939df316f12f/mac"
+      ]
+    },
+    {
+      "title": "Clipping mask",
+      "aka": [],
+      "plain": [
+        "put a photo inside big letters",
+        "texture should show only on the shape below",
+        "color change that affects just one item"
+      ],
+      "definition": "A way to show a layer only where the layer below it has content. The lower shape acts as a cookie cutter: a photo can fill letters, or a color change can touch one cutout only.",
+      "sentence": "Clip the tile photo to the letters with a clipping mask, so we can still change the word on Friday.",
+      "method": "Show the picture or texture only inside the shape below it, keep both separately editable, and let nothing spill past the shape's edge.",
+      "prompt": "The word \"BRIDGE\" in very wide, heavy capitals fills the frame from left to right, on plain off-white. A clipping mask effect: inside the letters, and only there, we see one continuous photo of an iron railway bridge in fog, running across all six letters without a break. Nothing outside the letters, no outline, no shadow. The darkest girders sit in the lower half, so the letter shapes stay easy to read.",
+      "use": "image",
+      "asks": [
+        "glitter only on the word sale",
+        "picture inside the letters of paris",
+        "shade the hat without painting over the line",
+        "alt click between two sheets in photoshop"
+      ],
+      "caution": "Use thick letters and a simple picture. Thin type shows too little of the image to understand it.",
+      "listed": [
+        "https://magichour.ai/glossary",
+        "https://www.zilliondesigns.com/blog/?p=33862"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Image treatment and effects"
+        }
+      ]
+    },
+    {
+      "title": "Gradient mask",
+      "aka": [
+        "Mask gradient"
+      ],
+      "plain": [
+        "fade one photo slowly into another",
+        "darken the sky more at the top and less below",
+        "picture that disappears softly on one side"
+      ],
+      "definition": "A mask that runs smoothly from white to black, so an effect or image fades in across the frame instead of stopping at an edge. It is typical for skies, text areas and joining two photos.",
+      "sentence": "Use a gradient mask on the pool photo, so it melts into the page color before the headline starts.",
+      "method": "Let the effect fade gradually in one direction, from full strength to nothing, with no visible start or end line and no change to the subject.",
+      "prompt": "The hero section of our choir website has a wide photo, hero.jpg, with the text on the left. Fade the photo out toward the left with a gradient mask in CSS, so the page's own background color shows through; do not paint a colored overlay, because the color changes in dark mode. Fully visible from 60 percent of the width, gone at 15 percent. On screens under 700 pixels, fade from bottom to top instead. Give me the HTML and CSS only, with a plain fallback for browsers without mask-image.",
+      "use": "code",
+      "asks": [
+        "blend mountains into sea on one banner",
+        "make the bottom vanish into white for text",
+        "warm on the left and cool on the right gradually",
+        "hero image fades under the menu"
+      ],
+      "listed": [
+        "https://www.smartphotoeditors.com/glossary.php"
+      ]
+    },
+    {
+      "title": "Luminosity mask",
+      "aka": [
+        "Luminance mask"
+      ],
+      "plain": [
+        "change only the bright parts of the picture",
+        "make shadows lighter but leave the sky alone",
+        "pick areas by how light or dark they are"
+      ],
+      "definition": "A mask built from the brightness of the photo itself, so an edit touches only the lights, the middle tones or the darks. Transitions look natural because the picture draws its own soft edges.",
+      "sentence": "Use a luminosity mask for the highlights, then you won't have to trace every single leaf against the sky.",
+      "method": "Apply the change only to the bright, middle or dark tones of the picture, with soft natural transitions, and leave the other tone ranges as they are.",
+      "prompt": "Landscape photo at sunrise: wind turbines on a ridge, very bright clouds, a dark valley with thin fog. I want calmer clouds and a slightly lighter valley, but no bright outline around the turbine blades. Explain how a luminosity mask helps here, which ranges to build (brights, mids, darks), and what adjustment to put on each. Tell me how to see the mask before I trust it, and what to do if the white blades get darker together with the clouds.",
+      "use": "chat",
+      "asks": [
+        "bright windows should come down but not the walls",
+        "sharpen only midtones",
+        "real estate photo with blown lamps",
+        "grade the dark parts blue without touching skin"
+      ],
+      "listed": [
+        "https://magichour.ai/glossary"
+      ]
+    },
+    {
+      "title": "Channel mask",
+      "aka": [],
+      "plain": [
+        "cut out flying hair without drawing each strand",
+        "use the red green or blue version of the photo to separate things",
+        "tree branches against the sky are impossible to trace"
+      ],
+      "definition": "A mask made from the color channel in which subject and background differ most. You raise its contrast until one side is black and the other white; it is good for hair, fur and branches.",
+      "sentence": "In the blue channel her hair is almost black, so that's where I'd start the channel mask.",
+      "method": "Separate the subject where color contrast is strongest, keep fine strands and small gaps, and push only the background to pure white or black.",
+      "prompt": "Portrait of a sheep shearer with a curly beard and loose hair against a pale blue sky, dark blue jacket. Guide me through a channel mask: which color channel probably has the best contrast here and why, how far to raise that contrast before thin hairs break off, and at which point I should finish by hand with a brush.",
+      "use": "chat",
+      "asks": [
+        "curly head on a gray wall how do i cut it",
+        "lace and feathers are a nightmare to select",
+        "fur of my cat for a new backdrop",
+        "duplicate blue and push the contrast"
+      ],
+      "caution": "Work on a duplicate. Changing an original color channel changes the colors of the photo."
+    },
+    {
+      "title": "Color channel",
+      "aka": [
+        "RGB channel",
+        "Channel"
+      ],
+      "plain": [
+        "red, green and blue parts of a photo looked at one by one",
+        "three black and white pictures that make the color one",
+        "why does the red version look brighter on skin"
+      ],
+      "definition": "A grayscale record of how much of one basic color each pixel holds. An RGB photo has three, red, green and blue; together they make the full color. Each can be viewed or edited alone.",
+      "sentence": "The photo looks fine overall, but check the red channel on that jacket: it's completely blown out.",
+      "method": "Look at red, green and blue separately, find the one with lost detail, noise or best contrast, and edit only that one instead of the whole picture.",
+      "prompt": "Write a small Python script, split_channels.py, with Pillow and numpy for a school lesson about light. It opens a photo, saves each color channel as a grayscale picture (red.png, green.png, blue.png), and builds one overview image with the original on top and the three below, each labeled. For each channel, print the share of pixels at 0 and at 255, with a plain sentence such as \"Red: 7 percent has no detail left in the brightest areas\". Convert other modes to RGB first, and test it on a tiny generated image.",
+      "use": "code",
+      "asks": [
+        "what is the alpha thing beside r g b",
+        "noise is mostly in the blue one",
+        "shift just the reds sideways for a glitch",
+        "use the greens as black and white photo"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Lumel"
+      ]
+    },
+    {
+      "title": "Pen tool path",
+      "aka": [
+        "Pen tool",
+        "Pen path"
+      ],
+      "plain": [
+        "draw a perfect outline by clicking points around an object",
+        "smooth curved line with little handles",
+        "trace my product cleanly by hand"
+      ],
+      "definition": "A smooth vector outline drawn by placing anchor points and pulling handles to bend the lines. A clipping path is one that is saved with a photo and hides everything outside it, for crisp product edges.",
+      "sentence": "Use fewer points on that curve: with the pen tool, two good anchors beat ten shaky ones.",
+      "method": "Trace the hard outer edge with as few smooth points as possible, stay about one pixel inside the object, and cut separate shapes for the holes.",
+      "prompt": "Coach me through my first pen tool path. The object is a child's car seat shot from the front: a long smooth outer curve, two sharp corners at the base, and a gap between belt and padding. Where do the anchor points go, how many are enough, and when do I make a corner instead of pulling a handle? Then list the three most common beginner mistakes and how each one looks on the finished cutout.",
+      "use": "chat",
+      "asks": [
+        "how do i outline a sneaker for the catalog",
+        "those handles drive me crazy in illustrator",
+        "auto cutout leaves ragged edges on my mug",
+        "printer asks for an outline stored inside the tif"
+      ],
+      "caution": "Do not use it for hair or fur. A hard outline makes them look cut with scissors; use a mask there.",
+      "listed": [
+        "https://support.apple.com/guide/pixelmator-pro/939df316f12f/mac",
+        "https://www.smartphotoeditors.com/glossary.php"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Digital files and vector tools"
+        }
+      ]
+    },
+    {
+      "title": "Blend mode",
+      "aka": [
+        "Blending mode",
+        "Layer mode"
+      ],
+      "plain": [
+        "make the top picture mix with the one below",
+        "white paper should disappear and only the ink stay",
+        "add light or shadow without covering the photo"
+      ],
+      "definition": "A rule for how a layer's colors mix with what lies below. Multiply darkens and hides white, Screen lightens and hides black, and Overlay adds contrast. Normal simply covers.",
+      "sentence": "Set the blend mode of the signature scan to Multiply, and the white paper around it vanishes.",
+      "method": "Mix the added texture, light or shadow into the picture below so that its details still show through, and keep the strength moderate.",
+      "prompt": "Quiz me on blend modes with real jobs, one question at a time, and wait for my answer. Use these cases: a scanned ink stamp on brown wrapping paper, a photo of sparks on black over a picture of a welder, a paper texture over a flat illustration, a painted shadow under a desk fan, and a color tint that must not change brightness. After each answer, say which mode you would try first, what it does with white, black and middle gray, and one other mode worth testing. Eight sentences at most per case.",
+      "use": "chat",
+      "asks": [
+        "scan of my signature on a colored page without white box",
+        "add smoke or rain from a black clip",
+        "what do multiply and screen do",
+        "texture over a photo looks like a lid"
+      ],
+      "caution": "Judge the result on light and dark areas. The same mode can look right on one and vanish on the other.",
+      "listed": [
+        "https://magichour.ai/glossary",
+        "https://www.zilliondesigns.com/blog/?p=33862"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Image treatment and effects"
+        }
+      ]
+    },
+    {
+      "title": "Multiply blend mode",
+      "aka": [
+        "Multiply",
+        "Multiply mode"
+      ],
+      "plain": [
+        "white part of my scan disappears and the ink stays",
+        "lay a shadow over a photo so it only darkens",
+        "put a drawing on top of paper texture"
+      ],
+      "definition": "A blend mode that multiplies the colors of two layers, so the result is always as dark or darker. White becomes invisible and black stays black, which suits shadows, scanned ink and tinted overlays.",
+      "sentence": "Set the ink layer to multiply and the paper will show through.",
+      "method": "Lay the dark parts of one image over the other so that white vanishes and shadows or ink only darken what lies beneath.",
+      "prompt": "Line drawings on my web page are JPEGs with white backgrounds, and on the beige paper texture each one shows an ugly white box. Fix it in CSS with the multiply blend mode instead of editing 140 files. HTML: section.paper has the texture as background-image, img.drawing sits inside it. Use mix-blend-mode, warn me what in a parent element could stop it from working, and add a fallback for dark mode, where multiply would hide black lines.",
+      "use": "code",
+      "asks": [
+        "signature from a contract drags its pale background along",
+        "how do i fake lamp shade on the wall",
+        "tattoo design over old parchment, keep the wrinkles",
+        "red over blue, what comes out",
+        "coffee stain effect looks like a sticker"
+      ],
+      "caution": "Colors shift as well as darken. Use a neutral gray shadow unless you want a tint.",
+      "source": "https://en.wikipedia.org/wiki/Blend_modes"
+    },
+    {
+      "title": "Screen blend mode",
+      "aka": [
+        "Screen mode"
+      ],
+      "plain": [
+        "black background of the fire picture disappears",
+        "add light flares without cutting them out",
+        "lay glowing sparks over a night photo"
+      ],
+      "definition": "A blend mode that only brightens. Black in the top layer becomes invisible and light parts add to what is below, which suits sparks, smoke, rain, light leaks and glows shot on black.",
+      "sentence": "Put the smoke on screen mode and you won't need a mask at all.",
+      "method": "Add only the bright parts of the second image as light, let its black vanish, and darken nothing in the picture below.",
+      "prompt": "Combine my two uploads the way a screen blend mode does. Bottom: a stone bridge at night over almost black water. Top: heavy snowfall, photographed with flash against a pure black sky. The black vanishes completely and only the flakes remain, large and soft near the camera, small over the far arch. In front of the one lit window they nearly disappear, because light on light adds little. Darken nothing.",
+      "use": "image",
+      "asks": [
+        "downloaded fireworks on a dark square, how to get rid of the square",
+        "neon sign needs a halo",
+        "double exposure with a city",
+        "steam above a mug on a gloomy evening",
+        "dust floating in a sunbeam"
+      ],
+      "caution": "Use it over dark areas. On a bright sky or white wall the light simply disappears.",
+      "source": "https://en.wikipedia.org/wiki/Blend_modes"
+    },
+    {
+      "title": "Overlay blend mode",
+      "aka": [
+        "Overlay mode"
+      ],
+      "plain": [
+        "texture on top that makes the photo punchier",
+        "dark parts get darker and light parts lighter",
+        "lay a grungy wall over my poster without hiding it"
+      ],
+      "definition": "A blend mode that adds contrast: where the lower layer is dark it darkens, where it is light it brightens. A top layer of middle gray changes nothing, which makes it useful for textures and painted light.",
+      "sentence": "Drop the paper texture in, set it to overlay mode, and pull it down until you almost miss it.",
+      "method": "Lay the texture over the picture so it raises contrast in the midtones, leaves pure black and white alone, and stays subtle.",
+      "prompt": "Climbing rope in a high school gym, seen from below, faded green walls. A scratched blackboard texture lies over the whole picture in overlay blend mode: clear in the middle tones of the wall, gone in the white ceiling lights and the black corner, with slightly more contrast overall. The rope stays readable from top to bottom. Cold color, vertical 2:3.",
+      "use": "image",
+      "asks": [
+        "my flat portrait needs some depth",
+        "scratched metal feel for a band flyer",
+        "dodge and burn on one neutral sheet, how",
+        "my pattern vanishes on the white shirt",
+        "cheap trick for a crunchy look"
+      ],
+      "caution": "Keep the opacity low, often 10 to 40 percent. At full strength, skin turns orange and shadows close up."
+    },
+    {
+      "title": "Soft light and hard light blend modes",
+      "aka": [
+        "Soft light mode",
+        "Hard light mode",
+        "Soft light blend mode",
+        "Hard light blend mode"
+      ],
+      "plain": [
+        "gentle contrast from a layer on top",
+        "strong version that looks like a harsh lamp",
+        "painting light and shade with a gray layer over a photo"
+      ],
+      "definition": "Two blend modes that darken or brighten depending on the top layer. Soft light does it gently, like a diffused lamp; hard light does it strongly, as if a harsh spotlight shone through the layer. Middle gray changes nothing.",
+      "sentence": "Hard light mode makes the crest look burned in, while soft light mode makes it look woven.",
+      "method": "Use the top layer to brighten or darken by its tone: gently for skin and mood, strongly for texture, with middle gray leaving things unchanged.",
+      "prompt": "I have a photo of walking poles leaning on a rock and, above it, a 50 percent gray layer on which I painted light and dark strokes. Explain what I will see in soft light mode and then in hard light mode: in the shadows, in the highlights, and where the gray is untouched. Name three jobs where the gentle one is better and two for the strong one. End with a one-minute test that lets me see the difference myself.",
+      "use": "chat",
+      "asks": [
+        "overlay is too much for this face, anything milder",
+        "shape the cheekbones without touching color",
+        "warm tint for a whole series",
+        "print a bold logo into concrete",
+        "which of those similar options in the menu should i pick"
+      ],
+      "caution": "These are not lighting tools. Avoid pure black or white in hard light, because it covers the photo completely."
+    },
+    {
+      "title": "Color dodge",
+      "aka": [
+        "Color dodge mode"
+      ],
+      "plain": [
+        "make light look burning bright and colorful",
+        "glowing eyes or sparks in a digital painting",
+        "bright layer that turns highlights to white"
+      ],
+      "definition": "A blend mode that brightens the lower layer strongly and makes its colors more intense, which gives fiery glows. Black areas stay black. Linear dodge, also called add, brightens more evenly, dark areas included.",
+      "sentence": "One soft dab of color dodge on the coal, and stop there.",
+      "method": "Make the light source burn from white in the center to saturated color around it, and keep distant areas dark and untouched.",
+      "prompt": "Digital painting of a puppet maker's workbench at night. One small wooden puppet stands there with its chest door open and a coal glowing inside. Paint the glow like color dodge: white-hot in the center, then saturated orange, then deep red where it grazes the ribs, never milky. Everything beyond the tabletop stays dark and cool. Visible brushwork, square.",
+      "use": "image",
+      "asks": [
+        "lantern in my fantasy drawing is dull",
+        "laser beam that really shines",
+        "molten metal, how do artists do it",
+        "sun through leaves should sting a little",
+        "the magic orb is just a pale dot"
+      ],
+      "caution": "Use dark, saturated colors on the glow layer, softly. Bright ones burn out to flat white at once.",
+      "source": "https://en.wikipedia.org/wiki/Blend_modes"
+    },
+    {
+      "title": "Color burn",
+      "aka": [
+        "Color burn mode"
+      ],
+      "plain": [
+        "make dark areas deeper and more colorful",
+        "scorched edges on an old map",
+        "rich dark corners in a painting"
+      ],
+      "definition": "A blend mode that darkens the lower layer strongly and makes its colors more saturated. White in the top layer has no effect. Linear burn, its relative, darkens more evenly with less extra saturation.",
+      "sentence": "Color burn on the corners, maybe fifteen percent, and the whole page suddenly looks a century older.",
+      "method": "Darken the chosen areas while making their colors richer, keep texture visible in the shadows, and leave light areas clean.",
+      "prompt": "Old paper label on a wooden tea chest, photographed straight on. Age its edges as if with color burn: the beige turns deep orange-brown, then almost black at the corners, and the paper grain shows more strongly there, not less. The middle stays clean and light, with a faded drawing of a mountain. No readable words. Low window light, close crop.",
+      "use": "image",
+      "asks": [
+        "sunset photo is washed out near the horizon",
+        "antique parchment that has been near a fire",
+        "ink stain soaking into wood",
+        "grunge poster with heavy reds",
+        "normal shading turns everything gray, help"
+      ],
+      "caution": "Work at low opacity. At full strength, shadows lose all detail and colors break into bands.",
+      "source": "https://en.wikipedia.org/wiki/Blend_modes"
+    },
+    {
+      "title": "Darken and lighten blend modes",
+      "aka": [
+        "Darken mode",
+        "Lighten mode",
+        "Darken blend mode",
+        "Lighten blend mode"
+      ],
+      "plain": [
+        "keep only the darker dots of two photos",
+        "stack star pictures so every trail shows",
+        "lay text on a page and lose the white paper"
+      ],
+      "definition": "Two blend modes that compare layers and keep one value: darken keeps the darker, lighten the lighter. They compare each color channel separately; darker color and lighter color compare the whole pixel, so they create no new hues.",
+      "sentence": "Leave the tripod where it is, and tomorrow we'll put the headlights together in lighten mode.",
+      "method": "Combine the layers by keeping only the brighter, or only the darker, value at each point, so nothing is averaged or made transparent.",
+      "prompt": "Stack my star photos in Python with NumPy and Pillow. Read all JPEGs in night/, same size, shot from a tripod, and merge them the way the lighten blend mode does: for every pixel and channel, keep the highest value. Load one file at a time, so 300 images of 24 megapixels never fill the memory. Option --mode darken does the opposite. Skip files of another size and name them. Save a PNG, and include a test with three tiny arrays.",
+      "use": "code",
+      "asks": [
+        "sixty frames from the backyard, want circles in the night sky",
+        "car headlights over half an hour in a single frame",
+        "sensor dust left black specks, trick to hide them",
+        "fireworks from three exposures together",
+        "take the brightest bits of each version"
+      ],
+      "caution": "Keep the camera fixed. If the frames do not line up, edges double and trails look jagged.",
+      "source": "https://en.wikipedia.org/wiki/Blend_modes"
+    },
+    {
+      "title": "Difference blend mode",
+      "aka": [
+        "Difference mode"
+      ],
+      "plain": [
+        "find out what changed between two versions",
+        "spot the one pixel that moved",
+        "black where both pictures are the same"
+      ],
+      "definition": "A blend mode that subtracts one layer from the other and shows the gap. Identical areas turn black, and anything different lights up. Exclusion works in a similar way with lower contrast and grayer results.",
+      "sentence": "Stack the two proofs in difference mode, and if the page isn't solid black, somebody moved something.",
+      "method": "Subtract one version from the other, show identical areas as black, and make every real change clearly visible and marked.",
+      "prompt": "Compare two versions of our label, label_v3.png and label_v4.png, both 1800 by 1200. Write a short Python script that works like the difference blend mode: subtract, take the absolute value, and save the result brightened eight times so tiny changes show. Draw a thin red box around each changed area larger than 20 pixels and print its coordinates. Ignore differences below 4 of 255 levels. If the sizes differ, stop with a clear message.",
+      "use": "code",
+      "asks": [
+        "line up my scans of a page exactly",
+        "did the printer alter the proof",
+        "compare the old and the new packaging for mistakes",
+        "weird negative colors for a techno flyer",
+        "did my retouch spill outside the face"
+      ],
+      "caution": "Align both layers first. A shift of one pixel makes every edge light up as a change.",
+      "source": "https://en.wikipedia.org/wiki/Blend_modes"
+    },
+    {
+      "title": "Color blend mode",
+      "aka": [],
+      "plain": [
+        "paint color onto a black and white photo",
+        "change the car's paint but keep its shadows",
+        "tint only, light and dark stay the same"
+      ],
+      "definition": "A blend mode that takes hue and saturation from the top layer and brightness from below, so shading stays while color changes. The hue blend mode changes only the hue and keeps the original saturation too.",
+      "sentence": "Paint the door red on a layer set to color blend mode, and you keep all the scratches.",
+      "method": "Change only hue and saturation of the chosen area, and keep its original light, shadow, texture and highlights exactly as they are.",
+      "prompt": "Colorize my uploaded black and white photo of a rural post office, about 1950, as if painting on a layer in color blend mode: only color is added, every light and dark value stays exactly the same. Cream walls, dark green counter, brown linoleum, brass bars. The people's clothes get quiet grays and blues, since nobody knows the real ones. No sharpening, no scratch repair, no change to any face.",
+      "use": "image",
+      "asks": [
+        "grandfather's 1948 portrait with blue eyes again",
+        "sofa in six fabrics from a single shot",
+        "turn a gray cat ginger",
+        "dress should be mustard, folds untouched",
+        "why won't this pale cup turn red"
+      ],
+      "caution": "The colors are a guess, so say so when you share old photos. Pure white and black take no color this way.",
+      "source": "https://borisfx.com/documentation/silhouette-2026.0/Silhouette-2026/Appendices-Blend%20Modes.html"
+    },
+    {
+      "title": "Luminosity blend mode",
+      "aka": [
+        "Luminosity mode"
+      ],
+      "plain": [
+        "sharpen or add contrast without the colors going crazy",
+        "use only the light and dark of the top layer",
+        "curves make my skin tones orange, how to stop it"
+      ],
+      "definition": "A blend mode that takes only the brightness of the top layer and keeps the colors below. Set a sharpening or contrast layer to it, and the picture gets crisper without oversaturated colors or colored edges.",
+      "sentence": "Switch that curve to luminosity mode before her scarf catches fire.",
+      "method": "Change only brightness and contrast, keep hue and saturation as they were, and watch skin and strong colors for unwanted shifts.",
+      "prompt": "My contrast curve looks right in the shadows, but in a group photo of bike couriers the yellow jackets turn neon and skin goes orange. A colleague said to set the curve to luminosity mode. Explain in plain words why contrast changes color in the first place and what this blend mode does about it. Then give me two other cases where it helps, and one where normal mode is better because richer color is what I want.",
+      "use": "chat",
+      "asks": [
+        "more punch turned the lips bright red",
+        "purple lines around trees in a landscape edit",
+        "how do i borrow the depth of my monochrome version",
+        "faces turn into tomatoes when i push the slider",
+        "want drama in the clouds, same blue"
+      ],
+      "caution": "Colors can look a little dull afterward. Mix in some of the normal layer if the picture feels gray.",
+      "source": "https://borisfx.com/documentation/silhouette-2026.0/Silhouette-2026/Appendices-Blend%20Modes.html"
+    },
+    {
+      "title": "Blend If",
+      "aka": [
+        "Blend-if sliders",
+        "Blend range"
+      ],
+      "plain": [
+        "hide the dark parts of a texture with a slider",
+        "make the text sit behind the bright clouds without tracing",
+        "show the top picture only where the photo below is dark"
+      ],
+      "definition": "Sliders that hide parts of a layer according to brightness, either its own or that of the picture below. Splitting a slider into two halves makes the change gradual, so you often need no hand-made mask.",
+      "sentence": "Try Blend If on the snow texture first, it'll fall off the dark jacket by itself and save you an hour of masking.",
+      "method": "Show the added layer only where the picture below falls within a chosen brightness range, with a gradual fade at the limits instead of a hard cut.",
+      "prompt": "Peeling white paint should appear only in the dark joints of my red brick wall, not on the brick faces. I have a photo of each and do not want to draw a mask. How do I do it with Blend If: which of the two sliders, which end, and how do I split it so the change is soft? Tell me when this fails and what to add then.",
+      "use": "chat",
+      "asks": [
+        "double click the thing and drag the split triangles",
+        "logo should look painted on bricks and vanish in the cracks",
+        "put fireworks onto a night sky fast",
+        "lettering appears through leaves"
+      ],
+      "listed": [
+        "https://affinity.help/photo/en-US.lproj/pages/Appendix/glossary.html"
+      ]
+    },
+    {
+      "title": "Compositing",
+      "aka": [
+        "Photo compositing",
+        "Image compositing",
+        "Composite image"
+      ],
+      "plain": [
+        "put parts of several photos together so it looks like one",
+        "place my product in a scene it was never in",
+        "person from one picture into another place"
+      ],
+      "definition": "Joining parts of several images into one picture that looks as if it was taken in a single moment. Perspective, light direction, color, sharpness and grain all have to agree, or the eye notices.",
+      "sentence": "Before we start compositing, where was the sun in the background shot? The swimmer was lit from the right.",
+      "method": "Place the added element at the correct scale and camera height, match the light direction, color, sharpness and grain of the scene, and ground it with a shadow.",
+      "prompt": "Compositing job with two uploads: a studio photo of a wooden board game box, and a photo of a picnic table under trees. Place the box on the table, left of the water jug, about as wide as a dinner plate, turned slightly to follow the planks. The light comes through leaves from the upper right, so let a few soft light spots fall on the lid. Add a dark contact line under the box, a soft shadow to the left, and the same slight grain as the table photo.",
+      "use": "image",
+      "asks": [
+        "add my late grandfather to the family picture",
+        "sofa into a living room i never rented",
+        "movie poster from ten shoots",
+        "pasted person looks fake what do i check"
+      ],
+      "caution": "Say openly that it is a composite when the picture reports news, results or real events.",
+      "listed": [
+        "https://magichour.ai/glossary",
+        "https://blog.flippednormals.com/the-ultimate-3d-dictionary-for-beginners/"
+      ]
+    },
+    {
+      "title": "Multi-shot composite",
+      "aka": [
+        "Multi-plate composite"
+      ],
+      "plain": [
+        "one perfect photo built from several shots",
+        "light each part separately and join them later",
+        "everything sharp because parts come from different photos"
+      ],
+      "definition": "One image assembled from several photos taken with the camera fixed, each lit, exposed or focused for a different part. It is standard for shiny products, car shots and interiors with bright windows.",
+      "sentence": "That watch picture is a multi-plate composite, eleven frames, and the client thinks we got lucky with one.",
+      "method": "Plan one locked camera position and a separate frame for each difficult part, then list which area to keep from which frame.",
+      "prompt": "Write a shot list for a multi-shot composite of reading glasses on dark slate, camera locked on a tripod. I need the lenses without window reflections, a thin highlight along the metal frame, sharp focus from hinge to nose pad, and the slate's texture in low side light. Equipment: one flash, one white card, one black card. For each frame give the light position, what is exposed and focused for, and which part I keep. Then give the order for stacking and masking.",
+      "use": "chat",
+      "asks": [
+        "watch face, strap and buckle never look good together",
+        "hotel room is fine but the view is pure white",
+        "bottle reflections are a nightmare with one lamp",
+        "plan for a chrome faucet on a small table",
+        "how many frames do i need before i tear down the set"
+      ],
+      "caution": "Lock camera and object before the first frame. A small bump ruins every later join."
+    },
+    {
+      "title": "Cutout",
+      "aka": [
+        "Background removal",
+        "Cutout image",
+        "Knockout image",
+        "Knockout background",
+        "Deep etch"
+      ],
+      "plain": [
+        "take the background away and keep only my product",
+        "person on a see-through background",
+        "cut the item out like with scissors"
+      ],
+      "definition": "A subject separated from its background, so that it can stand on white, on a color or in another scene. Good ones keep holes, fine hair and see-through parts, with no leftover halo.",
+      "sentence": "Send me the grab rail as a cutout with the holes for the screws open, not filled with bathroom tile.",
+      "method": "Remove the background completely, keep every edge, hole, thin part and transparent area of the subject, leave no halo, and save it with a transparent background.",
+      "prompt": "Background removal for the attached photo of a violin maker's folding stool. Keep the whole stool: four legs, the rope between them, the worn leather seat, the loose thread on the left. Open every gap between legs and rope. No white halo, no leftover floor under the feet. Transparent background, original size and colors, nothing repainted.",
+      "use": "image",
+      "asks": [
+        "amazon wants my item on pure white",
+        "png of my dog without the grass",
+        "remove whatever is behind the chair",
+        "make a transparent logo out of a jpg"
+      ],
+      "caution": "Check it on both black and white. Halos that hide on one background show up at once on the other.",
+      "listed": [
+        "https://magichour.ai/glossary",
+        "https://www.zilliondesigns.com/blog/?p=33862"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Image treatment and effects"
+        },
+        {
+          "field": "ai",
+          "topic": "Computer vision and 3D"
+        }
+      ]
+    },
+    {
+      "title": "Hair masking",
+      "aka": [
+        "Hair cutout",
+        "Hair selection"
+      ],
+      "plain": [
+        "cut out curly hair without a hard edge",
+        "keep the loose strands when i change the background",
+        "fluffy dog looks like a helmet after cutting"
+      ],
+      "definition": "Separating hair or fur from its background so that fine strands stay visible and half-transparent. A hard outline fails here, so editors combine automatic edge tools, contrast in one color channel and a few painted strands.",
+      "sentence": "The hair cutout took longer than everything else on that cover put together.",
+      "method": "Keep fine strands and their see-through tips, remove old background color between them, and add no hard outline or invented hair.",
+      "prompt": "Cut the long-haired cat and its scratching post out of my uploaded photo and place both on plain mustard yellow. Hair masking is the hard part: keep single hairs, whiskers and ear tufts, half-transparent at their tips, with none of the old gray wall showing between them. The body's outline may be soft but not blurry. Do not invent extra fur, and do not change the coat pattern, the eyes or the crop.",
+      "use": "image",
+      "asks": [
+        "my sister's afro got chopped on the invitation",
+        "still see the old beach between her braids",
+        "rabbit whiskers vanish every time",
+        "beard against a dark suit",
+        "how do pros rescue a ruined ponytail"
+      ],
+      "caution": "Photograph against a plain background that contrasts with the hair. It saves more time than any tool."
+    },
+    {
+      "title": "Image matting",
+      "aka": [
+        "Alpha matting",
+        "Matte extraction"
+      ],
+      "plain": [
+        "find out how see-through each edge pixel is",
+        "cut out smoke, glass or hair with soft edges",
+        "separate the front from the back with half-clear borders"
+      ],
+      "definition": "Estimating, for every pixel, how much belongs to the subject and how much to the background. The result is an alpha matte, a grayscale transparency map. Many methods start from a trimap: sure foreground, sure background and an unknown band.",
+      "sentence": "Plain segmentation is fine for the crates, but the mosquito net needs proper image matting.",
+      "method": "Work out the transparency of every edge pixel, keep hair, smoke, glass and blur partly transparent, and remove background color from those areas.",
+      "prompt": "Add an image matting step to our Python pipeline. Input: photo.jpg and a rough binary mask. Make a trimap with OpenCV: the eroded mask is sure foreground, everything outside the dilated mask is sure background, and the band between them gets 128. Band width is an option, default 15 pixels. Run closed-form matting from the pymatting package, estimate the foreground colors, and save an RGBA PNG plus the trimap as a preview. Assert that the trimap holds only 0, 128 and 255.",
+      "use": "code",
+      "asks": [
+        "veil and wine goblet look solid after removing the backdrop",
+        "video call software eats my ears",
+        "research code asks for three gray zones, what is that",
+        "plastic bag should stay translucent",
+        "net curtain with a new view behind it"
+      ],
+      "caution": "Estimate the subject's colors as well as its transparency, or the old background still shows in soft edges.",
+      "source": "https://github.com/pymatting/pymatting",
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Computer vision and 3D"
+        }
+      ]
+    },
+    {
+      "title": "Chroma key",
+      "aka": [
+        "Green screen",
+        "Blue screen",
+        "Keying",
+        "Chroma key backdrop"
+      ],
+      "plain": [
+        "stand in front of a green cloth and be somewhere else",
+        "replace the single colored wall behind me",
+        "weather report trick with a fake map"
+      ],
+      "definition": "Filming or photographing a subject in front of one solid color, usually green or blue, and then removing that color to put in another scene. A luma key removes by brightness instead, for example pure black.",
+      "sentence": "No green jerseys tomorrow, please, we're shooting on green screen, and I don't want a choir of floating heads.",
+      "method": "Place the subject well in front of an evenly lit, single-color backdrop that appears nowhere on the subject, with no shadows, wrinkles or color reflections.",
+      "prompt": "Full-body photo of a swim teacher in a navy tracksuit and white sandals, blowing a whistle and pointing to the left, standing two meters in front of a chroma key backdrop. The backdrop is one flat, evenly lit green with no wrinkles and no shadow. Soft white light on the figure, no green reflections on skin, clothes or whistle. Sharp from head to toe, space on all sides, so the figure can be cut out and placed beside a pool.",
+      "use": "image",
+      "asks": [
+        "be on the moon in my school video",
+        "zoom room without a real office",
+        "what cloth color for filming at home",
+        "remove the wall in capcut"
+      ],
+      "caution": "Choose blue if the subject wears or holds green, and keep shiny objects away from the backdrop.",
+      "listed": [
+        "https://magichour.ai/glossary"
+      ]
+    },
+    {
+      "title": "Head swap",
+      "aka": [
+        "Expression swap",
+        "Face swap from another frame"
+      ],
+      "plain": [
+        "someone blinked in the group photo, use the face from the next shot",
+        "everybody looks good in one of five pictures",
+        "take a better look from another frame"
+      ],
+      "definition": "Replacing someone's head in a photo with the same person's head from another frame of the same shoot, usually because of closed eyes or an odd look. Unlike AI face swapping, nobody gets another person's face.",
+      "sentence": "Keep shooting after you've got it, because there's always one blinker and I'll need a head swap.",
+      "method": "Use the better head from another frame of the same subject, join it at a natural edge, and match size, tilt, light and sharpness.",
+      "prompt": "My two uploads show the same three shelter dogs on a bench, taken seconds apart from the same spot. Base: photo 1. Head swap for the middle dog only: take its head from photo 2, where it looks at the camera. Join it under the collar, match size, tilt, light and fur direction, and keep the shadow on its neighbor's shoulder. The other two dogs, the bench and the leash stay exactly as in photo 1.",
+      "use": "image",
+      "asks": [
+        "twelve cousins and always one who looks asleep",
+        "dog turned away just when the baby smiled",
+        "class portrait caught the principal mid-sneeze",
+        "can two family snaps be merged so all seem happy",
+        "neck line shows after i pasted it"
+      ],
+      "caution": "Use frames from the same shoot and ask the person first. Never use it to fake who was there or how they felt."
+    },
+    {
+      "title": "Color matching",
+      "aka": [
+        "Tone matching",
+        "Match color"
+      ],
+      "plain": [
+        "the pasted person looks too yellow for this scene",
+        "make both photos look like the same evening",
+        "five pictures from five phones should fit together"
+      ],
+      "definition": "Adjusting separate pictures or pasted parts until they share the same whites, shadows, saturation and overall tint. It makes a composite believable and holds a series of photos together.",
+      "sentence": "Start the color matching with the shadows: hers are brown, and the parking lot's are green.",
+      "method": "Match the added part to the scene in this order: black and white points, contrast, color of the shadows, color of the lights, then saturation.",
+      "prompt": "In this composite, the welder on the left was photographed in a studio, and the underground parking lot behind is real. Do the color matching: the scene has greenish tube light, dull blacks and weak saturation, while the welder is too warm and too crisp. Bring the skin, the leather apron and the metal mask into the same greenish light, with darker, slightly green shadows. Keep the background untouched, and keep the welder's pose, face and edges exactly as they are.",
+      "use": "image",
+      "asks": [
+        "my friend cut into the beach shot looks orange",
+        "product pages look like five different shops",
+        "make her skin fit the evening scene",
+        "two cameras at a wedding do not agree"
+      ],
+      "caution": "Compare neutral gray and white areas, not skin. Skin differs between people; a white wall should agree.",
+      "listed": [
+        "https://support.apple.com/guide/pixelmator-pro/939df316f12f/mac",
+        "https://pixelz.com/blog/glossary-retouching-product-images"
+      ]
+    },
+    {
+      "title": "Light direction matching",
+      "aka": [
+        "Lighting match",
+        "Light matching"
+      ],
+      "plain": [
+        "shadow falls left on the man but right on the car",
+        "pasted person looks wrong and i can't say why",
+        "make all parts look lit by the same sun"
+      ],
+      "definition": "Making every part of a combined picture agree about where the light comes from. You compare highlights, shadow direction, shadow softness and color, then flip, relight or replace the parts that disagree.",
+      "sentence": "Something's off with the lighting match, probably the truck, because its highlights are on the wrong side.",
+      "method": "Give all parts the same light direction, softness and color, with highlights on the same side and shadows falling the same way.",
+      "prompt": "Check my uploaded composite for light direction matching before I send it. A driving instructor was photographed outdoors at noon and placed next to a small car shot in late afternoon sun. Go through the nose shadow, the highlights on the car roof, and the direction, softness and color of the shadows on the ground. Say for each whether the two parts agree and how sure you are. Then name the cheapest fix: flip, darken, warm up, repaint the shadow, or photograph again.",
+      "use": "chat",
+      "asks": [
+        "my collage feels fake even though the cutouts are clean",
+        "noon shoes on an evening street",
+        "can i mirror the bike so it fits",
+        "where is the lamp in this stock image",
+        "one mug with flash, the other by a window"
+      ],
+      "caution": "Look at the nose shadow and the ground shadow first. They show the direction most clearly."
+    },
+    {
+      "title": "Perspective matching",
+      "aka": [
+        "Perspective match",
+        "Vanishing point matching"
+      ],
+      "plain": [
+        "pasted table looks like it is tipping over",
+        "camera height of both photos does not fit",
+        "make the new object stand on the same floor"
+      ],
+      "definition": "Making combined parts share one viewpoint: the same horizon height, camera angle and vanishing points. If a chair was shot from above and the room from eye level, the chair seems to slide or float.",
+      "sentence": "Shoot the jar from the same height as the kitchen, and the perspective match will take care of itself.",
+      "method": "Give every part the same horizon height, camera angle and vanishing points, so that added things stand firmly on the same ground.",
+      "prompt": "I'm adding a cat scratching post to a photo of an open-plan office. The office was shot from 1.5 m above the floor with a 24mm lens, camera level. The post is 1.2 m tall and should stand 4 m from the camera. For perspective matching, tell me the height, distance and tilt for photographing the post, and whether the horizon passes above or below its top. Can I use a 35mm lens from the same spot and scale the picture down later? Explain simply.",
+      "use": "chat",
+      "asks": [
+        "couch from the catalog looks crooked in my den",
+        "model comes across as a giant in a hole",
+        "which lens should i use for the second shoot",
+        "edges of the crate go somewhere else than the street",
+        "billboard on a side wall, how do i slant it"
+      ],
+      "caution": "Find the horizon in both pictures first. Matching it fixes more than any warping afterward."
+    },
+    {
+      "title": "Scale matching",
+      "aka": [
+        "Size matching"
+      ],
+      "plain": [
+        "pasted dog is as big as the car",
+        "is the person too large for that door",
+        "make things smaller when they stand farther away"
+      ],
+      "definition": "Making inserted things the right size for where they stand. You compare them with something of known size nearby, such as a door, a step or a person, and remember that size shrinks with distance.",
+      "sentence": "Something's wrong with the scale matching, unless that pigeon really is the size of a stroller.",
+      "method": "Size every added thing against a known object at the same distance, shrink it with distance, and keep its feet on the same ground.",
+      "prompt": "Help me with scale matching in a composite. Background: a tram stop photographed at eye level, 1.6 m, on flat ground. The shelter is 2.5 m high and measures 500 pixels in the picture. I want to add a courier, 1.8 m tall, right beside it, and a second one, equally tall, twice as far from the camera. Give me the height in pixels for both, where their feet go, and what the horizon line tells me about their eyes. Show the arithmetic.",
+      "use": "chat",
+      "asks": [
+        "our tent looks like a dollhouse on the meadow",
+        "how tall should a cyclist be next to a bus",
+        "product mockup, mug seems like a bucket",
+        "crowd behind the stage, everyone identical height",
+        "trick for believable walkers all along a beach"
+      ],
+      "caution": "Measure against a door, step or person. Judging size by feeling often makes giants."
+    },
+    {
+      "title": "Focus matching",
+      "aka": [
+        "Depth-of-field matching",
+        "Blur matching"
+      ],
+      "plain": [
+        "pasted thing is sharper than everything around it",
+        "blur the new part so it fits the photo",
+        "background is soft but my cutout has a razor edge"
+      ],
+      "definition": "Giving inserted parts the same sharpness as the scene at that distance. Something placed in the blurred background must be just as soft, including its edge, and something near the focused subject must be equally crisp.",
+      "sentence": "The logo on the far wall needs focus matching, since right now it's the sharpest thing in the room.",
+      "method": "Give each added part the same blur or sharpness as its surroundings at that distance, edges and highlights included.",
+      "prompt": "Add garden shears to my uploaded photo, lying on the bench behind the gardener. The hands are in focus and the bench is about 2 m farther back, so use focus matching: the shears are as blurred as the bench planks beside them, edges included, and highlights on the steel spread into small soft discs. Same weak afternoon light, soft shadow under the blades. Leave everything else unchanged.",
+      "use": "image",
+      "asks": [
+        "stock butterfly looks like a decal on my portrait",
+        "how much softening for a house on the far hill",
+        "phone picture mixed with a studio one",
+        "the added cup on the front table should be hazy too",
+        "lens was wide open at f2, does that matter"
+      ],
+      "caution": "Blur the edge together with the object. A soft object with a crisp outline is the usual giveaway."
+    },
+    {
+      "title": "Grain matching",
+      "aka": [
+        "Noise matching"
+      ],
+      "plain": [
+        "the added object looks too clean next to the old photo",
+        "give the new part the same speckles as the rest",
+        "pasted piece is smooth and gives it away"
+      ],
+      "definition": "Giving a pasted or retouched part the same grain or noise as the picture around it, in size, strength and color. Without it, the new part looks too smooth and people sense the edit.",
+      "sentence": "The light is right, but you skipped the grain matching, and now your new window is cleaner than the rest of 1974.",
+      "method": "Add noise of the same size, strength and color as the surrounding picture to every new or repaired area, a little more in the mid-tones and shadows.",
+      "prompt": "I repaired a torn corner of this 1974 photo of a small-town library, and the new piece of ceiling looks as smooth as plastic. Do grain matching on that corner only: copy the coarse, uneven film grain of the ceiling right next to it, same size and contrast, same faint yellow tone. Leave everything else unchanged.",
+      "use": "image",
+      "asks": [
+        "new head on an old film photo is too smooth",
+        "ai filled patch looks like plastic",
+        "retouched wall is cleaner than the rest",
+        "add dust and speckle to the inserted car"
+      ],
+      "caution": "Do this last, at final size. Resizing or sharpening afterwards changes the grain again."
+    },
+    {
+      "title": "Contact shadow",
+      "aka": [
+        "Grounding shadow"
+      ],
+      "plain": [
+        "my product seems to float above the table",
+        "small dark line right where it stands",
+        "make the feet look like they press on the floor"
+      ],
+      "definition": "The small, dark, tight shadow right where an object touches a surface. It is what makes the object seem to stand there; without it, a pasted product appears to float.",
+      "sentence": "The big soft shadow is fine, but there's no contact shadow under the feet, so the chair looks like it's hovering.",
+      "method": "Add a thin, dark, soft-edged shadow exactly where the subject touches the surface, darkest at the point of contact and fading out within a very short distance.",
+      "prompt": "The desk fan in my composite floats. Its round metal base has four rubber feet on a wooden desk. Add a contact shadow under each foot and a thin dark line along the front edge of the base, darkest where rubber meets wood. Keep the larger soft shadow falling to the right. Do not move, recolor or relight the fan.",
+      "use": "image",
+      "asks": [
+        "my chair hovers in the ai room",
+        "person pasted on the lawn has no weight",
+        "vase needs darkness right under it",
+        "render looks unreal where the wheel meets asphalt"
+      ]
+    },
+    {
+      "title": "Drop shadow",
+      "aka": [],
+      "plain": [
+        "make the box look like it floats a little above the page",
+        "soft dark edge behind a button",
+        "card should stand out from the background"
+      ],
+      "definition": "An effect that places a soft, dark copy of an element behind it, slightly shifted, so the element seems to float above the page. Common on cards, buttons, windows and labels.",
+      "sentence": "That drop shadow is so dark, the card looks like it's falling off the screen; halve it and blur it more.",
+      "method": "Give the raised element a soft, low-contrast shadow, shifted slightly down, with a wide blur, the same direction for all elements, and no shadow on flat ones.",
+      "prompt": "Clean up the shadows in our language course website. In src/styles, there are eleven different box-shadow values. Replace them with three CSS custom properties for a small, medium and large drop shadow: same light from above, color mixed from the dark blue text color instead of pure black, bigger blur as the height grows. Cards use small, menus medium, dialogs large. In dark mode, use a lighter surface color plus a thin border instead. Show the diff, and list every selector whose look changes in a visible way.",
+      "use": "code",
+      "asks": [
+        "white card on white page cannot be seen",
+        "css for making a popup lift",
+        "letters hover over the photo",
+        "shade offset ten pixels down and right"
+      ],
+      "caution": "Do not put it on everything. If every element floats, none of them stands out.",
+      "listed": [
+        "https://www.zilliondesigns.com/blog/?p=33862",
+        "https://support.apple.com/guide/pixelmator-pro/939df316f12f/mac"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Image treatment and effects"
+        }
+      ]
+    },
+    {
+      "title": "Natural shadow",
+      "aka": [
+        "Original shadow"
+      ],
+      "plain": [
+        "keep the real shadow from the photo when I remove the background",
+        "product on white but with the shadow it really had",
+        "shadow that belongs to the light in the shot"
+      ],
+      "definition": "The real shadow that the product threw during the shoot, kept when the background is replaced with clean white, or carefully rebuilt to look the same. It suits the light on the product better than an added effect.",
+      "sentence": "Cut out the backdrop but keep the natural shadow, because that soft gradient on the right took us an hour to light.",
+      "method": "Replace the backdrop with pure white, but keep the shadow the subject really cast, in the same direction, softness and strength, fading cleanly into the white.",
+      "prompt": "Product photo cleanup: a bag of tile adhesive with a trowel leaning on it, shot on wrinkled gray paper. Turn the background pure white, but keep the natural shadow, long and soft toward the lower right, darker near the bag and gone before the frame ends. Leave the bag's creases and the dust on the trowel as they are.",
+      "use": "image",
+      "asks": [
+        "white backdrop but do not lose the shade below the shoe",
+        "retoucher deleted everything and now it looks fake",
+        "how to order catalog images with original darkness beneath",
+        "bag looks real when its own shade stays"
+      ],
+      "listed": [
+        "https://pixelz.com/blog/glossary-retouching-product-images"
+      ]
+    },
+    {
+      "title": "Reflection shadow",
+      "aka": [
+        "Mirror reflection effect",
+        "Product reflection"
+      ],
+      "plain": [
+        "product standing on shiny black glass",
+        "faint upside-down copy under the bottle",
+        "like it is standing on a wet table"
+      ],
+      "definition": "A faded, upside-down copy of a product directly below it, as if it stood on polished glass. It is often added in editing to give a plain cutout some ground and a clean, shiny look.",
+      "sentence": "Fade the product reflection out sooner, please. I'm reading the label twice, once upside down.",
+      "method": "Mirror the subject directly below its base, touching at the contact line, at low strength, slightly blurred, fading to nothing within a third of its height.",
+      "prompt": "A dark red ukulele standing upright on its lower edge, held by a nearly invisible stand, against a plain charcoal background. The floor is polished black acrylic. Reflection shadow below: the mirrored body starts exactly at the contact line, shows at about a quarter of full strength, softens as it goes down and is gone before the sound hole would appear. One long soft light from the left draws a clean line along the side. No other objects.",
+      "use": "image",
+      "asks": [
+        "perfume bottle on black mirror like in ads",
+        "2008 apple style flipped image fading out",
+        "phone on a glossy surface",
+        "flip and fade a copy beneath my product"
+      ],
+      "caution": "For an object with a round or angled base, do not just flip the picture. The mirrored side shows its underside.",
+      "listed": [
+        "https://pixelz.com/blog/glossary-retouching-product-images"
+      ]
+    },
+    {
+      "title": "Edge spill",
+      "aka": [
+        "Color spill",
+        "Green spill"
+      ],
+      "plain": [
+        "green glow around the person after changing the background",
+        "the hair has a colored rim that does not belong",
+        "skin near the edge looks sick and green"
+      ],
+      "definition": "Color from the backdrop that reflects onto the subject's edges, most often green from a green screen on hair, shoulders and shiny things. It gives a composite away even when the cutout itself is clean.",
+      "sentence": "There's green spill all along his collar, so he still looks like he's standing in our studio, not on the pier.",
+      "method": "Check hair, shoulders, glasses and pale clothes for a colored rim from the old background, and note where it is strongest before correcting anything.",
+      "prompt": "Look at the attached picture of a librarian that was cut out from a green screen and placed in front of a sunset. I suspect edge spill. Go around the outline clockwise, starting at the top of the hair, and list every place with a green rim or tint: position, how strong from 1 to 3, and whether it sits on hair, skin, glasses, white blouse or a see-through part. Separate it from real green, such as the plant pin on the collar. Then say what you would fix first.",
+      "use": "chat",
+      "asks": [
+        "my blond hair turned lime after the zoom background",
+        "cloth was too near and now his ears are tinted",
+        "blue wall reflects on the silver mug",
+        "collar looks poisonous in my video"
+      ],
+      "caution": "Prevent it on set: move the subject farther from the backdrop and light the two separately."
+    },
+    {
+      "title": "Spill suppression",
+      "aka": [
+        "Despill",
+        "Decontaminate colors"
+      ],
+      "plain": [
+        "take the green out of the hair but keep the hair",
+        "remove the colored rim after cutting someone out",
+        "edges should lose the old background color"
+      ],
+      "definition": "Removing the old background's color from a subject's edges, usually by lowering that color and replacing it with a neutral or scene color. The shape of the edge, fine hair included, stays as it is.",
+      "sentence": "Go easy on the despill, because you've taken the green out of the rim and out of his olive shirt too.",
+      "method": "Neutralize the leftover background color along the edges only, keep brightness, fine hair and shape, and leave objects that truly have that color alone.",
+      "prompt": "Spill suppression on my cutout of an irrigation engineer who was photographed in front of a blue screen. There is a blue rim on the gray hair, along the white shirt sleeve and inside the lenses of the glasses. Remove that blue and replace it with a neutral, slightly warm tone that fits a dry field at noon. Keep single strands of hair, and do not touch the blue work trousers, because they are really blue. Edge shape, sharpness and brightness stay the same.",
+      "use": "image",
+      "asks": [
+        "how do i fix lime strands after keying",
+        "advanced slider in premiere for the tint",
+        "replace the leftover hue around her shoulders with gray",
+        "defringe the bottle"
+      ],
+      "listed": [
+        "https://magichour.ai/glossary"
+      ]
+    },
+    {
+      "title": "Edge feathering",
+      "aka": [
+        "Feathered edge",
+        "Feathered selection",
+        "Feather",
+        "Soft edge"
+      ],
+      "plain": [
+        "make the border of my cutout less hard",
+        "fade softly from edited to not edited",
+        "the pasted part looks cut with scissors"
+      ],
+      "definition": "Softening the border of a selection or mask over a few pixels, so the change fades in instead of stopping at a line. A small amount suits most edges; a large amount gives a misty fade.",
+      "sentence": "Feather the edge by two pixels, not twenty, or the barn door will look like it's made of fog.",
+      "method": "Soften the edge just enough to match the picture's own sharpness: almost none where the subject is in focus, more where it is blurred.",
+      "prompt": "Suggest feather amounts in pixels for a 5000-pixel-wide photo, for four cases: a crisp metal grab rail in focus, the blurred shoulder of a person in the background, a cloud I want to darken, and a hay bale pasted into a foggy field. For each, say what too little and too much would look like. Then explain why the numbers change for a small web image.",
+      "use": "chat",
+      "asks": [
+        "scissor look on my collage",
+        "one or two pixels softer around the shape",
+        "retouch patch has a visible border",
+        "oval portrait that melts into white"
+      ],
+      "caution": "Do not hide a bad cutout with a wide soft edge. Fix the outline first, then soften it slightly.",
+      "listed": [
+        "https://www.zilliondesigns.com/blog/?p=33862"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Image treatment and effects"
+        }
+      ]
+    },
+    {
+      "title": "Edge fringe",
+      "aka": [
+        "Cutout halo",
+        "Fringing in cutouts",
+        "Matte line"
+      ],
+      "plain": [
+        "thin white line around my cut out person",
+        "leftover bits of the old background on the edge",
+        "dark outline after i put the logo on blue"
+      ],
+      "definition": "A thin leftover line of the old background around a cutout, often white, black or green. It shows when the cutout moves to a different color, and is removed by shrinking the mask slightly or recoloring the border.",
+      "sentence": "You can't see the cutout halo on white, but wait until it sits on the navy page.",
+      "method": "Remove any leftover line of the old background around the cutout, keep thin parts intact, and take the edge color from the subject itself.",
+      "prompt": "Clean the edge fringe on my uploaded PNG, a bookbinder's press cut out from white and now shown on dark brown. A pale line about 2 pixels wide runs around the iron wheel and the wooden base. Shift the edge inward and take the border color from the press itself, iron gray or oak. Keep the thin spokes at full width and the scratches as they are.",
+      "use": "image",
+      "asks": [
+        "icon was fine until i switched to night theme",
+        "glowing contour on my sticker",
+        "pale ring by the trees after replacing the sky",
+        "hair has a light rim that wasn't lamp light",
+        "saved it badly as a jpeg, can i rescue it"
+      ],
+      "caution": "Test every cutout on white, black and a strong color. Each one reveals a different leftover."
+    },
+    {
+      "title": "Light wrap",
+      "aka": [],
+      "plain": [
+        "bright background should shine a little around the person's edges",
+        "pasted person looks stuck on in front of the window",
+        "let the sunset touch the outline"
+      ],
+      "definition": "A thin glow of the background's light and color laid over the edges of a pasted subject, as happens in a real camera with a bright scene behind. It helps the subject sit in the scene.",
+      "sentence": "Add a tiny light wrap where the window is behind her, and leave the side by the dark shelf alone.",
+      "method": "Let light and color from bright background areas spill slightly over the subject's nearest edges, only where the background is brighter, thin and at low strength.",
+      "prompt": "Final touch on my composite of a choir leader in front of a tall window at sunset. The figure looks pasted on. Add a light wrap: a thin orange glow that softens the edge of the hair, the left ear and the raised hand, about as wide as a pencil line. No glow along the dark curtain. Face, clothes and background stay as they are.",
+      "use": "image",
+      "asks": [
+        "guy in front of a bright beach looks glued",
+        "bleed some glow from behind onto her shoulders",
+        "vfx scene with sun behind the hero",
+        "composite needs radiance creeping over the contour"
+      ],
+      "caution": "Keep it thinner than you think. A wide, even glow around the whole body looks like a cheap effect."
+    },
+    {
+      "title": "Atmospheric haze matching",
+      "aka": [
+        "Haze matching"
+      ],
+      "plain": [
+        "far mountain i pasted in looks too dark and clear",
+        "add mist so the distance feels real",
+        "things far away should be paler and bluer"
+      ],
+      "definition": "Adding the right amount of haze to parts placed in the distance. Air makes far things paler, softer and closer to the sky's color, so a far element with deep blacks seems to stick out in front.",
+      "sentence": "That tower needs haze matching, or people will think it's standing in the front yard.",
+      "method": "Make far parts paler, softer, lower in contrast and closer to the sky's color, in step with everything else at the same distance.",
+      "prompt": "Insert a small walled hill town on the third ridge of my uploaded valley photo, with atmospheric haze matching. The first ridge is dark green, the second gray-green, the third almost the blue-gray of the sky. The town belongs to the third: no pure white on the walls, no black in the windows, contrast as low as the trees around it, its lower edge dissolving slightly into the mist. Leave the valley itself unchanged.",
+      "use": "image",
+      "asks": [
+        "castle on the horizon looks like a sticker",
+        "smog covers the skyline but not my new skyscraper",
+        "shadows on the rear hills are wrong",
+        "how thick should fog be on each hill at sunrise",
+        "drone shot, new silos pop out"
+      ],
+      "caution": "Compare black with black: the darkest spot of the added part should match its neighbors at that distance."
+    },
+    {
+      "title": "Batch color consistency",
+      "aka": [
+        "Batch color matching"
+      ],
+      "plain": [
+        "all photos in my shop should have the same white",
+        "first and last picture of the series do not match",
+        "same jacket looks green here and blue there"
+      ],
+      "definition": "Keeping white balance, brightness, contrast and color equal across all photos of a set. A gray card, fixed camera settings and one corrected reference image make it possible; automatic settings work against it.",
+      "sentence": "There's no batch color consistency in these eighty files, so I suspect somebody left auto white balance on.",
+      "method": "Match white balance, brightness, contrast and color of every image to one corrected reference, and point out images that still stand out.",
+      "prompt": "120 photos of e-reader cases, shot on three days in the same room, must look like one set. Day 1 is slightly yellow, day 2 is fine, day 3 is about half a stop darker. A gray card appears in the first photo of each day. Plan the work for batch color consistency: which photo becomes the reference, what to correct per day before touching single images, how to apply it to all files, and what to check by eye. Add the camera settings to lock next time.",
+      "use": "chat",
+      "asks": [
+        "clouds came and went during the catalog shoot",
+        "my brochure has pictures from different photographers",
+        "how do i treat eighty files without opening each",
+        "returns because the beige arrived pink",
+        "my grid of posts jumps from warm to cold"
+      ],
+      "caution": "Use the same gray card, light and fixed white balance for the whole set. Auto white balance changes from frame to frame."
+    }
+  ]
+}

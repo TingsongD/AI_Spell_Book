@@ -1,0 +1,1301 @@
+{
+  "topic": "Generation settings and controls",
+  "art": "bars",
+  "entries": [
+    {
+      "title": "Seed",
+      "aka": [
+        "Generation seed",
+        "Random seed",
+        "Fixed seed",
+        "Noise seed",
+        "Seed locking",
+        "Lock the seed"
+      ],
+      "plain": [
+        "get the same picture again tomorrow",
+        "change one word without getting a totally new image",
+        "the number that decides the random start"
+      ],
+      "definition": "The number that decides the random noise an image starts from. The same seed with the same model, prompt and settings gives the same or nearly the same picture; a new seed gives a new one.",
+      "sentence": "Lock the seed and change only the jacket color, so we can see what that one word really does.",
+      "method": "Keep the same starting number, model and settings, and change one word or one value at a time, so that every difference has a single cause.",
+      "prompt": "Seed 48213, 28 steps, and I nearly love the picture: an electric cargo bike under a bridge in rain. The bike is right, but the light is dull. Keep the seed fixed and write five versions of this prompt that each change exactly one thing about the light, nothing else: \"Electric cargo bike under a railway bridge, light rain, puddles, side view, documentary photo, dull daylight\". Mark the changed words in bold.",
+      "use": "chat",
+      "asks": [
+        "loved that one and cannot get it back",
+        "same number same picture right",
+        "compare two prompts fairly",
+        "type 42 or leave minus one",
+        "my friend shares digits with her prompt"
+      ],
+      "caution": "It works only in tools that expose a seed, and a new model version or image size breaks the match.",
+      "listed": [
+        "https://aivideobootcamp.com/blog/ai-image-video-glossary-2026/",
+        "https://runware.ai/docs/learn/glossary"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Common directions"
+        },
+        {
+          "field": "ai",
+          "topic": "How image generators work"
+        }
+      ]
+    },
+    {
+      "title": "Guidance scale",
+      "aka": [
+        "CFG",
+        "CFG scale",
+        "Classifier-free guidance",
+        "Guidance"
+      ],
+      "plain": [
+        "how strictly the picture follows my words",
+        "slider between obey me and surprise me",
+        "colors look burnt when I push this number up"
+      ],
+      "definition": "A setting for how strongly the model is pushed toward your prompt. Low values give looser, softer, more varied pictures; very high values give harsh contrast, burnt color and stiff shapes.",
+      "sentence": "Your guidance is at eighteen, no wonder the cheese is glowing, so bring it down and add the detail in words instead.",
+      "method": "Stay in the model's recommended guidance range, raise the value slightly if parts of the prompt are ignored, and lower it when colors look burnt.",
+      "prompt": "My pictures of a cheese maker's cellar come out with neon orange cheese, black shadows and crunchy edges. Settings: CFG scale 16, 30 steps, 1024 by 1024, a general diffusion model from the last two years. When I drop CFG to 3, the copper kettle I asked for disappears. Explain in plain words what is happening at both ends, suggest a value to try next and why, and rewrite this prompt so that the kettle survives at a lower value: \"cheese cellar, wheels on shelves, warm, kettle\".",
+      "use": "chat",
+      "asks": [
+        "7 is default what happens at 15",
+        "it ignores half my sentence what do i raise",
+        "flux wants 3.5 and sd wants something else",
+        "everything turns neon at 20",
+        "dial between creative and obedient"
+      ],
+      "caution": "Good values differ by model. Fast distilled models often need guidance near 1.",
+      "listed": [
+        "https://aivideobootcamp.com/blog/ai-image-video-glossary-2026/",
+        "https://runware.ai/docs/learn/glossary"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "How image generators work"
+        }
+      ]
+    },
+    {
+      "title": "Sampling steps",
+      "aka": [
+        "Steps",
+        "Inference steps",
+        "Denoising steps",
+        "Step count"
+      ],
+      "plain": [
+        "how many rounds the computer spends on one picture",
+        "does a longer wait give a better image",
+        "the number that makes it slower but cleaner"
+      ],
+      "definition": "How many passes the model uses to turn random noise into one finished image. Too few leave it rough or mushy; past a certain point, more passes cost time and change almost nothing.",
+      "sentence": "You're paying for eighty steps and I honestly can't see a difference after thirty.",
+      "method": "Start at the model's recommended number of steps, compare half and double with everything else fixed, and use the lowest number where fine detail stops improving.",
+      "prompt": "Find the cheapest good step count for my image model. In Python with diffusers, write a script that makes the same picture (\"old clock tower stairwell, brass pendulum, dust in the light\") at 8, 12, 20, 30 and 50 inference steps, for three fixed seeds. Save the images, record the seconds for each, and build one contact sheet with steps as columns and seeds as rows, labels included. Print a table at the end. Make model id, prompt and step list command-line options, and free GPU memory between runs.",
+      "use": "code",
+      "asks": [
+        "20 or 50 is there a real difference",
+        "it takes a minute per picture what do i lower",
+        "turbo model only wants 4 of them",
+        "there is still grain at 8",
+        "doubling the count did nothing for my portrait"
+      ],
+      "listed": [
+        "https://runware.ai/docs/learn/glossary",
+        "https://runware.ai/docs/learn/glossary.md"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "How image generators work"
+        }
+      ]
+    },
+    {
+      "title": "Sampler",
+      "aka": [
+        "Sampling method",
+        "Solver",
+        "KSampler"
+      ],
+      "plain": [
+        "the menu with strange names like Euler and Heun",
+        "which method should clean up the noise",
+        "same settings but a slightly different picture from another option"
+      ],
+      "definition": "The method that works out how to remove noise at each step of making an image. Euler, DDIM, Heun, UniPC and DPM++ are well-known ones; they differ in speed, sharpness and how steady the results are.",
+      "sentence": "Don't lose an evening on samplers: pick one the model page recommends and work on the prompt.",
+      "method": "Use the noise-removal method the model's authors recommend, keep it fixed while you work on the prompt, and compare others only with the same seed and steps.",
+      "prompt": "My image tool lists 19 samplers and I understand none of the names. I make 1024-pixel pictures of trail shoes on wet rock, on a mid-range graphics card, and I need the same result when I repeat a run. Sort the common choices (Euler, Euler ancestral, DDIM, Heun, UniPC, DPM++ 2M, DPM++ SDE) into a table: speed per step, usual step range, repeatable or not, and what it is good for. End with the two I should try first, and one I can ignore for now.",
+      "use": "chat",
+      "asks": [
+        "comfyui box with twenty names",
+        "automatic1111 dropdown",
+        "which one is best for portraits",
+        "my friend uses another one and gets a different face",
+        "converge or keep changing"
+      ],
+      "caution": "Some code libraries call the sampler a scheduler, while other tools use that word for the noise schedule.",
+      "listed": [
+        "https://aivideobootcamp.com/blog/ai-image-video-glossary-2026/",
+        "https://runware.ai/docs/learn/glossary"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "How image generators work"
+        }
+      ]
+    },
+    {
+      "title": "Euler sampler",
+      "aka": [
+        "Euler method"
+      ],
+      "plain": [
+        "the simplest option in the noise removal menu",
+        "safe first choice for steady results",
+        "what does the letter a after this name mean"
+      ],
+      "definition": "The simplest common method for removing noise: one straight, even move per step, fast and predictable. The ancestral version, marked with an a, adds fresh noise at every step, so pictures vary more and keep changing.",
+      "sentence": "Run the test with the plain Euler sampler; the ancestral one gives you a different door handle at every step count.",
+      "method": "Use a simple, non-random sampler for fair comparisons and repeatable results; choose a version that adds noise only when you want more variety.",
+      "prompt": "In generate.py, add a --sampler option with two values: euler and euler_a. Map them to EulerDiscreteScheduler and EulerAncestralDiscreteScheduler from diffusers, built from the pipeline's existing scheduler config. The Euler sampler is the default. Write the chosen name, seed and step count into the PNG metadata. Unknown values should stop with a clear message that lists the options. Add one unit test for the mapping that does not load a model.",
+      "use": "code",
+      "asks": [
+        "plain or with the little a",
+        "picture keeps changing when i add rounds",
+        "flux default",
+        "which for beginners",
+        "softer result than the others"
+      ],
+      "listed": [
+        "https://education.civitai.com/generative-ai-glossary/"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "How image generators work"
+        }
+      ]
+    },
+    {
+      "title": "DPM++ sampler",
+      "aka": [
+        "DPM++ 2M",
+        "DPM-Solver++"
+      ],
+      "plain": [
+        "popular menu choice for good detail with fewer rounds",
+        "the option with plus signs in its name",
+        "sharp results in about twenty passes"
+      ],
+      "definition": "A family of noise-removal methods that use earlier steps to plan the next one, so they reach good detail in roughly 20 to 30 steps. The SDE versions add some random noise back at each step.",
+      "sentence": "Switch to DPM++ 2M with twenty-five steps and you'll get the same hinge detail in half the time.",
+      "method": "Use a multi-step sampler at about twenty to thirty steps for finished pictures, and pick its random version only when you want extra texture and variety.",
+      "prompt": "Write me a settings card I can tape to my monitor for one job: pictures of a brass door lock on old painted wood, made on my own graphics card. Compare plain DPM++ 2M with DPM++ SDE for this job. For each, give a step range to start from, what the picture tends to gain or lose, whether the same seed repeats reliably, and roughly how the speed compares. Keep it under 120 words and mark anything that depends on the model with a star.",
+      "use": "chat",
+      "asks": [
+        "everyone recommends the 2m one with karras",
+        "the sde version is slower but nicer",
+        "are 25 rounds enough for crisp skin",
+        "long cryptic name in the civitai settings",
+        "stable diffusion setting for fast and detailed portraits"
+      ],
+      "caution": "Many flow-based models use their own default method. Changing it can make results worse, not better.",
+      "source": "https://huggingface.co/docs/diffusers/api/schedulers/multistep_dpm_solver",
+      "also": [
+        {
+          "field": "ai",
+          "topic": "How image generators work"
+        }
+      ]
+    },
+    {
+      "title": "Noise schedule",
+      "aka": [
+        "Scheduler",
+        "Sigma schedule",
+        "Beta schedule"
+      ],
+      "plain": [
+        "how much of the cleaning happens early and how much at the end",
+        "the second menu beside the sampler",
+        "plan for big steps first and tiny steps later"
+      ],
+      "definition": "The plan for how much noise is left after each step. It decides whether steps go to the big layout or to fine detail. The popular Karras schedule saves many small steps for the end.",
+      "sentence": "Keep the sampler and just switch the noise schedule to Karras, so more of the steps go into the grain of the wood.",
+      "method": "Leave the noise plan on the model's default; if fine detail looks unfinished at low step counts, try one that spends more steps near the end.",
+      "prompt": "Plot two noise schedules so that a beginner can see the difference. Use Python with numpy and matplotlib: 20 steps, sigma from 14.6 down to 0.03, one schedule with equal steps in sigma and one Karras schedule with rho 7. Draw both as lines with dots on one chart, log scale on the vertical axis, plain labels, and a short note where most steps fall. Put each formula in its own small function with a docstring. Save as schedule.png, and explain the picture in three sentences.",
+      "use": "code",
+      "asks": [
+        "karras or simple or normal",
+        "sigmas graph in comfyui",
+        "washed out unless i change the second dropdown",
+        "shift value for sd3",
+        "training paper talks about cosine"
+      ],
+      "listed": [
+        "https://runware.ai/docs/learn/glossary",
+        "https://runware.ai/docs/learn/glossary.md"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "How image generators work"
+        }
+      ]
+    },
+    {
+      "title": "Denoising strength",
+      "aka": [
+        "Img2img strength",
+        "Strength",
+        "Edit strength"
+      ],
+      "plain": [
+        "how much may the computer change my photo",
+        "keep the layout but repaint it a little",
+        "my picture came back totally different"
+      ],
+      "definition": "A setting from 0 to 1 for how far an uploaded image may change. Near 0 it returns almost untouched; around the middle it keeps the layout but redraws surfaces; near 1 little of it survives.",
+      "sentence": "At a strength of 0.7 it moved the crane to the other side of the river, so try 0.4.",
+      "method": "Start low and raise the amount of change in small steps until the materials change as wanted, and stop before the layout or faces start to move.",
+      "prompt": "This plain photo shows our pressure cooker on a counter, and I want it to look like a 1970s cookbook picture: warmer light, brown tiles, soft print grain. The lid valve and both handles must keep their exact shape. Which denoising strength should I start from in image-to-image, and what will I see if it is too low or too high? Give me three values to test.",
+      "use": "chat",
+      "asks": [
+        "0.3 or 0.7 for my anime selfie",
+        "came back identical nothing happened",
+        "upscale but it grew extra faces",
+        "my sketch got ignored",
+        "middle value for restyling the kitchen"
+      ],
+      "caution": "Check which way the slider runs. In some tools a high image strength means more of the original stays.",
+      "listed": [
+        "https://aivideobootcamp.com/blog/ai-image-video-glossary-2026/",
+        "https://runware.ai/docs/learn/glossary"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Image generation and control"
+        }
+      ]
+    },
+    {
+      "title": "Clip skip",
+      "aka": [],
+      "plain": [
+        "strange setting that anime models tell me to put on two",
+        "stop reading my words so literally",
+        "use an earlier part of the text reader"
+      ],
+      "definition": "A setting that takes the meaning of your prompt from an earlier layer of the text-reading part of the model and skips the last one or more. It mostly matters for some older anime models.",
+      "sentence": "The model page says clip skip 2, so set that first and only then judge the prompt.",
+      "method": "Leave the text-encoder layer setting at its default unless the model's own page asks for another value, and write that value down with the seed and steps.",
+      "prompt": "The page of an older anime model says: \"Use clip skip 2, 28 steps, 832 by 1216.\" Explain clip skip to me as if I had never heard of text encoders, in five sentences with one everyday comparison. Then tell me what I would probably notice if I left it at 1, and how to test that with a single seed.",
+      "use": "chat",
+      "asks": [
+        "civitai page says set it to 2",
+        "booru tags model",
+        "what does the number 1 or 2 near the text encoder do",
+        "last layer or the one before",
+        "pony model looks bad without it"
+      ],
+      "caution": "Do not use it as a general quality trick. In many newer models it does nothing or makes results worse.",
+      "source": "https://runware.ai/docs/learn/clip-skip",
+      "also": [
+        {
+          "field": "ai",
+          "topic": "How image generators work"
+        }
+      ]
+    },
+    {
+      "title": "Output resolution setting",
+      "aka": [
+        "Image size setting",
+        "Generation resolution"
+      ],
+      "plain": [
+        "how many pixels the new picture should have",
+        "pick small, medium or large before it draws",
+        "my generated image is too small to print"
+      ],
+      "definition": "The pixel width and height a model creates the image at. Each model was trained around certain sizes, its native resolution; going far above that can repeat heads or objects, and smaller sizes lose detail.",
+      "sentence": "Check the image size setting before you run forty of them, or we'll be upscaling all afternoon.",
+      "method": "Calculate the pixels my final use needs, choose the closest size the model handles well, and say how much enlarging remains.",
+      "prompt": "I need a poster of an olive grove at dawn, 40 by 60 cm, printed at 200 dots per inch. My tool's output resolution setting offers 1K, 2K and 4K on the long side. Work out how many pixels the print needs, which option comes closest, and how much enlarging is left after that. Show the calculation. Then tell me whether cheap tests at 1K will still show me the same composition, and what may change when I switch.",
+      "use": "chat",
+      "asks": [
+        "poster came out fuzzy at the copy place",
+        "my horse got a second face when i went wide",
+        "which option for a phone wallpaper",
+        "does 4k cost more credits than 1k",
+        "upright story format for social media"
+      ],
+      "caution": "Changing the size usually changes the whole picture, even with the same seed. Settle the composition at the final shape."
+    },
+    {
+      "title": "Stylize setting",
+      "aka": [
+        "Stylization strength",
+        "Stylize parameter"
+      ],
+      "plain": [
+        "how much the tool adds its own artistic taste",
+        "slider between plain and fancy looking",
+        "picture is pretty but ignores what i asked"
+      ],
+      "definition": "A control for how much of its own artistic taste a tool adds. Low values stick closer to your words and look plainer; high values give richer light, color and composition but may drift from the request.",
+      "sentence": "Drop the stylization strength, please, because a fuse box doesn't need a sunset.",
+      "method": "Keep the tool's own artistic flourishes low when the picture must be accurate, and raise them only when mood matters more than detail.",
+      "prompt": "Help me use the stylize setting in my image tool, where it runs from 0 to 1000 with a default of 100. I need two kinds of pictures for a tiny island school: plain drawings that show children how to fold a paper boat, and a dreamy poster for the summer play. Suggest a starting value for each and what to test next. Then write both prompts, 30 to 45 words each, and explain in one sentence why the drawings should sit low.",
+      "use": "chat",
+      "asks": [
+        "my bike manual needs boring accurate diagrams, no mood",
+        "everything comes out like a fantasy movie",
+        "how do i get a simple snapshot of a wrench",
+        "more wow for the concert flyer",
+        "where did the fog and gold come from, nobody wanted that"
+      ],
+      "caution": "Scales and defaults differ between tools and versions, so a value copied from a forum may do something else.",
+      "source": "https://docs.midjourney.com/hc/en-us/articles/32196176868109-Stylize"
+    },
+    {
+      "title": "Chaos setting",
+      "aka": [
+        "Variety setting",
+        "Chaos parameter"
+      ],
+      "plain": [
+        "make the four pictures less alike",
+        "more different ideas from the same words",
+        "all my results look the same"
+      ],
+      "definition": "A control for how much the images in one batch differ from each other. Low values give close relatives; high values give very different compositions and ideas, some of which ignore parts of the prompt.",
+      "sentence": "Crank up the variety setting for the first round, then bring it back to zero when we've picked a favorite.",
+      "method": "Make the images in this batch clearly different in composition, viewpoint, medium and scale, while the fixed elements stay in every one.",
+      "prompt": "Eight thumbnail ideas for a chess club poster, chaos setting high: I want them as unlike each other as possible. The only fixed points are one chess knight and the color red. Let the camera, the medium, the scale and the place vary: one may be a paper cutout, one a photo in a hay barn, one almost empty. No text. Rough quality is fine, I'm choosing a direction.",
+      "use": "image",
+      "asks": [
+        "stuck on one layout, show me wild options",
+        "every try puts the cup in the middle",
+        "brainstorming logos and need surprises",
+        "cats in identical poses every time, boring",
+        "when should i stop exploring and settle"
+      ],
+      "caution": "Use it early, for ideas. Turn it down again once you have chosen a direction.",
+      "source": "https://docs.midjourney.com/hc/en-us/articles/32099348346765-Chaos"
+    },
+    {
+      "title": "Weirdness setting",
+      "aka": [
+        "Weird parameter",
+        "Weird setting"
+      ],
+      "plain": [
+        "make the picture stranger on purpose",
+        "push it away from the usual pretty look",
+        "more odd and experimental results"
+      ],
+      "definition": "A control that pushes results toward unusual, offbeat choices of color, shape and subject. It changes how strange each picture is, while the chaos setting changes how much the pictures in one batch differ.",
+      "sentence": "Somebody set the weird parameter to maximum, and now the toaster has teeth.",
+      "method": "Choose unexpected colors, shapes and combinations, but keep the main subject recognizable and one part of the scene completely ordinary.",
+      "prompt": "Weirdness setting at about a third of its range: strange, but still readable. A ukulele grows like a mushroom from the floor of a laundromat at midnight, its strings running into three washing machines. Nobody around. The colors are slightly wrong, lilac steel and mustard shadows. Flash photo look, straight-on, deadpan, no smoke, no glowing eyes, nothing floating.",
+      "use": "image",
+      "asks": [
+        "album cover for a noise band, nothing normal please",
+        "stock photo vibes are killing my zine",
+        "surprise me with a surreal sofa",
+        "how far can i go before it stops making sense",
+        "dreamlike perfume ad without the cliches"
+      ],
+      "caution": "Raise it in small steps. High values often drop the subject you asked for.",
+      "source": "https://docs.midjourney.com/docs/weird"
+    },
+    {
+      "title": "Raw mode",
+      "aka": [
+        "Raw style"
+      ],
+      "plain": [
+        "turn off the automatic prettiness",
+        "less polished and more like a normal photo",
+        "follow my words without extra drama"
+      ],
+      "definition": "A setting that reduces a tool's automatic beautifying, so results look plainer and follow your words more literally. It has nothing to do with raw camera files.",
+      "sentence": "Switch to raw mode for the repair guide, because the default makes every screw look like jewelry.",
+      "method": "Follow the description literally, with plain natural light, ordinary framing and realistic imperfections, and add no extra drama, glow or decoration.",
+      "prompt": "Raw mode. Ordinary phone photo of a wet market stall at six in the morning: crates of bok choy, a plastic stool, a handwritten price sign turned away from us, water on the tiles. Greenish tube light, slight tilt, one thumb-sized blur in the corner. The vendor is half out of the frame, sorting. No golden light, no shallow focus, no smile for the camera.",
+      "use": "image",
+      "asks": [
+        "every portrait gets glowing skin i never asked for",
+        "want it to seem like my phone took it",
+        "how do i stop the golden sunsets",
+        "just a bucket for the catalog, no magic",
+        "documentary feel, bad fluorescent tubes and all"
+      ],
+      "caution": "With the automatic polish off, your words do more work, so state light, camera and mood yourself.",
+      "source": "https://docs.midjourney.com/hc/en-us/articles/32634113811853-Raw"
+    },
+    {
+      "title": "Personalization profile",
+      "aka": [
+        "Taste profile"
+      ],
+      "plain": [
+        "tool that learns which pictures i like",
+        "results that fit my taste after i rate some images",
+        "why do two people get different images from the same words"
+      ],
+      "definition": "A saved setting that learns your taste from images you have rated or liked, then steers new pictures toward it. Some tools also build one from a moodboard, a set of pictures you upload.",
+      "sentence": "It only looks like that because my taste profile is switched on, so yours will come out greener.",
+      "method": "Separate what comes from the saved taste and what comes from the prompt, by writing tests that run the same words with and without it.",
+      "prompt": "I'm about to rate 200 image pairs to build a personalization profile for our second-hand uniform shop, and I don't want to click at random. We like honest, sunny, slightly messy pictures of real wear, never glossy fashion. Give me six yes-or-no rules for choosing between two images, with an example for each, and warn me of two traps, such as always picking the brighter one. Finish with three test prompts that would show whether the profile learned this taste.",
+      "use": "chat",
+      "asks": [
+        "clicked hearts on a thousand of them, now what",
+        "my coworker types the identical sentence and theirs comes out colder",
+        "everything i make turns beige lately",
+        "separate looks for client work and private stuff",
+        "how do i reset what it has picked up about me"
+      ],
+      "caution": "Turn it off when you test a prompt for others. Your taste changes the result they will see."
+    },
+    {
+      "title": "Quality setting",
+      "aka": [
+        "Quality parameter",
+        "Render quality setting"
+      ],
+      "plain": [
+        "low, medium or high before it makes the picture",
+        "pay more and wait longer for finer detail",
+        "cheaper images for drafts"
+      ],
+      "definition": "A setting for how much computing effort goes into each image. Higher levels take longer and cost more, and mostly help fine detail and small text; they do not fix a weak prompt or composition.",
+      "sentence": "Leave the quality setting on low until she signs off the layout, then run the final three on high.",
+      "method": "Use low effort for drafts, medium for normal pictures, and high only where small text or fine detail must survive at final size.",
+      "prompt": "In our Node.js script generate.mjs, every image is requested with quality \"high\". Make the quality setting depend on the job: \"low\" for prompt files under drafts/, \"high\" when the file's front matter says text: true, \"medium\" for the rest. If both apply, low wins. Log file name, level and seconds to a CSV. Add a --dry-run flag that prints how many images fall into each level without calling the API, and node:test unit tests for the rules.",
+      "use": "code",
+      "asks": [
+        "bill for last month's generations shocked me",
+        "tiny letters on the package come out as gibberish",
+        "is the best option worth it for thumbnails",
+        "500 catalog shots by monday on a budget",
+        "what do i lose if i choose the middle one"
+      ],
+      "caution": "Run your real prompt at two levels and compare at final size. Often the middle level is enough.",
+      "source": "https://docs.midjourney.com/hc/en-us/articles/32176522101773-Quality"
+    },
+    {
+      "title": "Draft mode",
+      "aka": [
+        "Fast preview mode"
+      ],
+      "plain": [
+        "quick rough pictures to try an idea",
+        "cheaper version before the good one",
+        "test twenty ideas in a few minutes"
+      ],
+      "definition": "A mode that makes rougher images much faster and for less money, so you can try many ideas. When one works, you run it again at full quality, where details will change a little.",
+      "sentence": "Let's stay in draft mode while the client is on the call and only polish what they pick.",
+      "method": "Make many fast, rough versions that differ in idea, viewpoint and layout, skip fine detail, and wait for a choice before polishing.",
+      "prompt": "Draft mode, twelve quick versions, nothing polished. Cover for a meal plan booklet for shift workers: an empty break room at night, one lit vending machine, a lunch container with a name sticker. Try a different viewpoint each time: from the ceiling, through the door's window, close on the container, reflected in the machine, and so on. Dark blue and warm white only.",
+      "use": "image",
+      "asks": [
+        "burning through my credits just experimenting",
+        "need to show the boss something before lunch",
+        "sketching out loud while the team watches",
+        "when do i switch to the final render",
+        "waiting a minute each time kills my flow"
+      ],
+      "caution": "Judge only idea, layout and color here. Hands, text and texture are meant to be rough."
+    },
+    {
+      "title": "Real-time image generation",
+      "aka": [
+        "Real-time generation",
+        "Live canvas"
+      ],
+      "plain": [
+        "picture changes while I am still typing",
+        "draw a blob and watch it become a tree at once",
+        "no waiting between tries"
+      ],
+      "definition": "Image making that updates almost at once while you type, draw or move a slider, usually with a small, fast model. It is made for exploring shapes and ideas, less for finished detail.",
+      "sentence": "Put the live canvas on the projector, and the kids can shout changes while Kenji draws.",
+      "method": "Work with big rough shapes and a short prompt, change one thing at a time while watching the picture, and save every version you like at once.",
+      "prompt": "Live canvas, update while I draw. My blue blob at the bottom is a public swimming pool, the yellow stripe is a diving board, the pink dot is a very nervous camp counselor. Style: loose crayon drawing, summer noon, long view from the shallow end. Follow my shapes closely for position and size, and keep the paper color wherever I have not drawn anything yet.",
+      "use": "image",
+      "asks": [
+        "krea draw left see right",
+        "dream while i scribble",
+        "webcam turns me into a robot at once",
+        "show clients changes during the meeting",
+        "lcm model on my gpu"
+      ],
+      "caution": "Expect rough results. Remake the version you choose with a full model before you publish or print it.",
+      "listed": [
+        "https://zsky.ai/ai-glossary-complete"
+      ]
+    },
+    {
+      "title": "Thinking mode for images",
+      "aka": [
+        "Reasoning before generation",
+        "Image planning step"
+      ],
+      "plain": [
+        "let it plan the picture before it draws",
+        "model checks the count and the layout first",
+        "slower but gets the diagram right"
+      ],
+      "definition": "A mode in which the model first works out the request in text, such as layout, counts, wording and logic, and sometimes checks a draft, before making the final image. It is slower and usually costs more.",
+      "sentence": "We only pay for thinking mode for images when there's a diagram or a lot of text involved.",
+      "method": "Plan layout, counts, exact wording and logic before drawing, check the draft against the request, and correct mistakes before showing the final picture.",
+      "prompt": "Turn on thinking mode for images and plan before you draw. Teaching poster titled \"White wins in one move\": a chess board from above, a1 dark at the lower left. White: king g1, rook e1, pawns f2, g2, h2. Black: king g8, pawns f7, g7, h7. Nine pieces in total, check every square. One thin arrow runs from e1 to e8. Flat style, two colors, large clear pieces.",
+      "use": "image",
+      "asks": [
+        "infographic always shows seven boxes instead of six",
+        "seating chart with names on the correct chairs",
+        "clock should show ten past four",
+        "arrows on my map point the wrong direction",
+        "family tree with everyone linked properly"
+      ],
+      "caution": "Check counts, spelling and logic yourself. Planning lowers the number of mistakes but does not remove them.",
+      "source": "https://ai.google.dev/gemini-api/docs/image-generation?batch=file"
+    },
+    {
+      "title": "Web-grounded image generation",
+      "aka": [
+        "Search grounding for images",
+        "Search-grounded image generation"
+      ],
+      "plain": [
+        "look up the facts online before making the picture",
+        "picture with today's real data in it",
+        "draw the actual building and not an invented one"
+      ],
+      "definition": "Image generation in which the model first searches the web for facts, such as current data or how a real place looks, and then draws with what it found. It helps with maps, charts and real objects.",
+      "sentence": "Without search grounding for images it kept giving the old bridge four arches instead of three.",
+      "method": "Search reliable pages for the facts and real appearance first, draw only what they support, and list the sources beside the picture.",
+      "prompt": "Search first, then draw: web-grounded image generation for a science lab wall. The four stages of the monarch butterfly: egg, caterpillar, chrysalis, adult. Look up museum or university pages for the markings and the length of each stage in days. Botanical drawing, stages clockwise around a milkweed leaf, short labels. Below it, list the pages used and any number on which they disagree.",
+      "use": "image",
+      "asks": [
+        "weather poster for this weekend in our town",
+        "it shows a bridge that doesn't exist",
+        "graph with the latest numbers instead of made up ones",
+        "flag of a small country must be correct",
+        "beetle for a school worksheet, right number of spots"
+      ],
+      "caution": "Open the sources it names. A search can return old or wrong pages, and the drawing may still misread them.",
+      "source": "https://ai.google.dev/gemini-api/docs/image-generation?batch=file"
+    },
+    {
+      "title": "Seamless tiling mode",
+      "aka": [
+        "Tile parameter",
+        "Tiling mode",
+        "Tile"
+      ],
+      "plain": [
+        "pattern for wrapping paper that joins up at the sides",
+        "repeat one square without seeing the edges",
+        "background texture that goes on forever"
+      ],
+      "definition": "An option that makes the left edge of an image match the right and the top match the bottom, so that copies placed side by side form one endless pattern without visible joins.",
+      "sentence": "Did you turn on tiling mode? Fixing those edges by hand will take the whole afternoon.",
+      "method": "Make a square pattern whose opposite edges match exactly, spread the elements evenly, and avoid one large object that would show where the square repeats.",
+      "prompt": "Tiling mode on. A pattern for the inside of a knitwear designer's shipping boxes: small balls of wool, wooden needles, stitch markers and loose loops of yarn, scattered evenly with no top or bottom. Flat drawing with a slightly dry brush, moss green and cream on pale gray, thin outlines. Objects near an edge continue on the opposite edge. No large object, no shadows, no border, no text. Square.",
+      "use": "image",
+      "asks": [
+        "gift paper from midjourney",
+        "two pillows with a pattern that lines up",
+        "checkbox in stable diffusion for wallpaper",
+        "brick surface for unity without a line",
+        "fabric yardage from ai"
+      ],
+      "caution": "Place four copies in a two by two block before you print. Even light and balanced gaps matter as much as matching edges.",
+      "listed": [
+        "https://github.com/willwulfken/MidJourney-Styles-and-Keywords-Reference/blob/main/Pages/MJ_V4/Style_Pages/Just_The_Style/Materials.md",
+        "https://docs.midjourney.com/parameter-list"
+      ]
+    },
+    {
+      "title": "Batch size",
+      "aka": [
+        "Image count",
+        "Number of images"
+      ],
+      "plain": [
+        "how many pictures i get from one click",
+        "make eight at once so i can choose",
+        "my graphics card runs out of memory when i ask for more"
+      ],
+      "definition": "How many images are made from one prompt at the same time. A larger batch gives more choice but needs more graphics memory or credits. Batch count, in local tools, means how many batches run one after another.",
+      "sentence": "Set the batch size to four, and if none of them works we rewrite the prompt.",
+      "method": "Calculate how many images can run at once within the memory or budget given, and how many rounds are needed for the total.",
+      "prompt": "My graphics card has 12 GB of memory. One 1024-pixel image takes about 7 GB, and every extra image in the same batch adds roughly 1.5 GB. I want 60 pictures of winter tires tonight to choose from. Which batch size leaves at least 1 GB free, and how many rounds is that? If one round takes 50 seconds, how long will it all take? Show the sums, and say what to lower first if it still crashes.",
+      "use": "chat",
+      "asks": [
+        "only one result shows up and i want to compare several",
+        "computer crashes when i request ten",
+        "is it cheaper to order four or go one by one",
+        "out of vram error at night while generating",
+        "how often should i try before rewriting the sentence"
+      ],
+      "caution": "More images do not rescue a vague prompt. After two or three weak batches, change the words."
+    },
+    {
+      "title": "Input fidelity",
+      "aka": [
+        "Reference fidelity setting"
+      ],
+      "plain": [
+        "keep the face and logo from my photo exactly",
+        "stop the edit from changing small details",
+        "how carefully should it copy my original"
+      ],
+      "definition": "A setting in some image editors for how closely the result keeps the details of the pictures you upload, above all faces, logos and textures. High keeps more, and usually costs more time or money.",
+      "sentence": "Set input fidelity to high for the team photo, or everyone comes back looking like their cousins.",
+      "method": "Keep faces, printed text, logos and fine texture from the uploaded picture exactly as they are, and change only the part named in the request.",
+      "prompt": "Edit my uploaded photo with high input fidelity. Keep Uma's face, short gray hair, freckles and glasses exactly as they are, and keep the woven label on her blue work jacket readable. Change only the place: she now stands at the foot of a wind farm tower, morning light from the left. Match the light on her face without smoothing the skin.",
+      "use": "image",
+      "asks": [
+        "openai parameter high or low",
+        "bottle label got rewritten after the edit",
+        "my daughters face turned into someone else",
+        "costs more tokens when set high",
+        "logo must stay letter perfect"
+      ],
+      "caution": "Ask the people shown before you place them in a scene where they have never been.",
+      "source": "https://developers.openai.com/cookbook/examples/generate_images_with_high_input_fidelity"
+    },
+    {
+      "title": "ControlNet",
+      "aka": [
+        "Structural conditioning",
+        "Structure control",
+        "Control adapter"
+      ],
+      "plain": [
+        "make the picture follow my outline exactly",
+        "keep the shape of my building but change everything else",
+        "use a line drawing as a strict guide"
+      ],
+      "definition": "An add-on network that makes an image model follow a structure you supply, such as an edge drawing, a pose or a depth map. The words decide the look; the control image decides where things go.",
+      "sentence": "Run the stadium tunnel through ControlNet with an edge map, and the arches will stay where the architect drew them.",
+      "method": "Follow the supplied control image exactly for outline and placement, and use the text only for materials, light and mood.",
+      "prompt": "ControlNet, edge map attached at medium-high strength: the outline of a clock tower with one arched door and eleven steps. Keep every line. Everything else is free: a wet evening in late autumn, pale limestone with moss, warm light inside the door, a furniture mover resting on step six beside a wrapped mirror. Realistic photo, no extra windows, no other buildings.",
+      "use": "image",
+      "asks": [
+        "canny edges keep my logo",
+        "interior same walls new design",
+        "scribble model",
+        "hide a word in a landscape like those spirals",
+        "qr code that is art"
+      ],
+      "caution": "Use a control model made for your exact image model, and lower its strength if the result looks stiff.",
+      "listed": [
+        "https://aivideobootcamp.com/blog/ai-image-video-glossary-2026/",
+        "https://runware.ai/docs/learn/glossary"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Image generation and control"
+        }
+      ]
+    },
+    {
+      "title": "Edge control",
+      "aka": [
+        "Canny edge",
+        "Canny control",
+        "Canny conditioning",
+        "Edge map conditioning"
+      ],
+      "plain": [
+        "keep the outlines of my photo and change everything else",
+        "computer traces the edges and fills them with a new look",
+        "same shapes with new materials"
+      ],
+      "definition": "Guiding an image with an outline picture, usually made automatically from a photo by the Canny edge detector. The result keeps those outlines closely, while materials, colors and light come from the prompt.",
+      "sentence": "With Canny control the windows stay where the architect put them, whatever mad style we try.",
+      "method": "Follow the outlines of the supplied image exactly, add no new contours, and take materials, colors and light from the description.",
+      "prompt": "Edge control from my uploaded photo of a bicycle helmet: keep its outlines, vents and strap positions exactly. New material: woven willow, like a basket, with the weave following the curve of each rib. Natural tan, two darker bands, leather straps where the nylon was. Plain gray background, soft light from above, same three-quarter view, no text.",
+      "use": "image",
+      "asks": [
+        "want this chair in marble with the same curves",
+        "restyle my storefront as a winter version",
+        "logo silhouette made of moss",
+        "the product's contour must stay correct",
+        "old blueprint scan into a realistic facade"
+      ],
+      "caution": "Clean the outline first. Every shadow edge and background line in it turns into a real shape.",
+      "source": "https://huggingface.co/docs/diffusers/using-diffusers/controlnet.md"
+    },
+    {
+      "title": "Depth control",
+      "aka": [
+        "Depth-map conditioning",
+        "Depth conditioning",
+        "Depth-to-image",
+        "Depth2img"
+      ],
+      "plain": [
+        "keep what is near and far the same but change the scene",
+        "same room layout with new furniture",
+        "copy the space of my photo without its details"
+      ],
+      "definition": "Guiding an image with a depth map, a gray picture that shows how near or far each point is. The new image keeps the space and layout but is free to change objects, materials and style.",
+      "sentence": "For the lobby, depth control is the better choice: it keeps the space without copying every line of the old furniture.",
+      "method": "Keep the same distances, camera position and main volumes as in the supplied picture, and replace surfaces, objects and light with what the text describes.",
+      "prompt": "Depth-to-image from my photo of an empty airport baggage hall. Keep the camera position, the curve of the belt and the distance to the back wall. Turn the belt into a slow river between mossy stones, the pillars into tree trunks, the ceiling panels into leaves with light falling through. One small red suitcase floats in the middle distance. Early mist, natural color.",
+      "use": "image",
+      "asks": [
+        "redecorate my bedroom but bed and window stay",
+        "replace mountains with candy in the same place",
+        "midas or depth anything",
+        "gray distances as a guide",
+        "statue becomes a robot with the same volume"
+      ],
+      "listed": [
+        "https://education.civitai.com/generative-ai-glossary/"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Image generation and control"
+        }
+      ]
+    },
+    {
+      "title": "Pose control",
+      "aka": [
+        "OpenPose",
+        "Pose conditioning",
+        "Skeleton reference",
+        "Skeleton control",
+        "OpenPose control"
+      ],
+      "plain": [
+        "put my character in exactly this body position",
+        "copy how the person stands but not who they are",
+        "stick figure that tells the picture where arms and legs go"
+      ],
+      "definition": "Guiding a figure with a stick-figure map of the joints, so the new person takes the same position with another face, build and clothes. Some versions also use hand and face landmarks, small points for fingers and expression.",
+      "sentence": "The skeleton reference has one arm behind the back, so of course the arm vanishes in every picture.",
+      "method": "Match the body position, head turn and limb angles of the supplied pose, and take the face, body type, clothes and place only from the text.",
+      "prompt": "Pose control from the attached skeleton: a runner bent forward, hands on knees, head up. New figure: Fergus, a drywall installer in his sixties, white beard, race number on a paint-stained T-shirt, laughing just past a marathon finish line. Keep the joint positions, but give him a heavy build and thick forearms. Low sun from behind, wet road, 50mm photo look.",
+      "use": "image",
+      "asks": [
+        "my heroine must do this yoga move",
+        "colorful bones on black",
+        "dance from tiktok onto my cartoon",
+        "mannequin app to set the arms",
+        "group of three exactly standing like that"
+      ],
+      "caution": "Check for joints that are hidden or cross over each other in the map. Extra arms and swapped legs start there.",
+      "listed": [
+        "https://education.civitai.com/generative-ai-glossary/"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Image generation and control"
+        }
+      ]
+    },
+    {
+      "title": "Segmentation control",
+      "aka": [
+        "Segmentation map control",
+        "Segmentation conditioning",
+        "Semantic map control"
+      ],
+      "plain": [
+        "paint areas in flat colors to say what goes where",
+        "green patch becomes grass and blue patch becomes lake",
+        "coloring-book map for the picture tool"
+      ],
+      "definition": "Guiding an image with a map of flat color areas, where each color stands for one kind of thing, such as sky, road or person. It fixes which region becomes what, not the exact details inside.",
+      "sentence": "The segmentation control kept the road in place, but it turned my red blob into a barn instead of a tent.",
+      "method": "Turn each flat color area into the thing it stands for, keep the borders where they are, and add natural detail inside them.",
+      "prompt": "Segmentation control with my uploaded color map. Dark green is tea plantation, light brown a dirt road, blue the sky, red one small tin-roofed hut. Keep every border where I painted it, but make it natural: tea rows follow the slope, grass softens the road's edge. Morning mist low down, sun not yet over the hill. Realistic photo, wide.",
+      "use": "image",
+      "asks": [
+        "i know where the river and the houses should be but can't draw",
+        "room redesign, sofa zone and window zone must stay",
+        "my kid's blobs should end up as a landscape",
+        "split the street scene into labeled parts",
+        "keep the counter and restyle the rest"
+      ],
+      "caution": "Use the colors your model was trained on, if it has a fixed list, or name each color in the prompt."
+    },
+    {
+      "title": "Line-art control",
+      "aka": [
+        "Lineart control",
+        "Lineart conditioning"
+      ],
+      "plain": [
+        "color in my drawing without moving the lines",
+        "finished picture from an inked sketch",
+        "keep my pen drawing and add light and shade"
+      ],
+      "definition": "Guiding an image with a clean line drawing. The lines stay where you drew them, and the model adds color, light, texture and depth. It follows finished ink lines, while sketch-based tools allow loose scribbles.",
+      "sentence": "Scan the inks at full size, and line-art control will do the flat colors while you draw page two.",
+      "method": "Keep every drawn line in place, add color, light and texture inside and around them, and introduce no new lines.",
+      "prompt": "Line-art control: my uploaded ink drawing of a moth above two thistles, made for a tattoo. Keep every line exactly, including the gap in the left wing and the broken circle behind the body. Add color only: rust and gray wings, dull green stems, a muted coral circle, thin watercolor washes. White paper stays white between the thistles. No new lines, no skin, no frame.",
+      "use": "image",
+      "asks": [
+        "comic page is done in black and i hate the tones part",
+        "how would this fish doodle look with oil paint",
+        "mandala my daughter made, now in stained glass",
+        "render the architect's elevation with bricks",
+        "it redraws my character's nose every time"
+      ],
+      "caution": "Use clean dark lines on white. Smudges and paper texture are read as lines too.",
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Image generation and control"
+        }
+      ]
+    },
+    {
+      "title": "Control strength",
+      "aka": [
+        "Conditioning scale",
+        "Control weight"
+      ],
+      "plain": [
+        "how strictly it follows my sketch or depth picture",
+        "result copies the guide too stiffly",
+        "slider between obey the drawing and be free"
+      ],
+      "definition": "A number for how firmly the output follows a control image, such as an outline, pose or depth map. High values lock the shapes; low values treat them as a hint, so the prompt has more say.",
+      "sentence": "At full control strength she looks like a cardboard copy of the pose, so try about half.",
+      "method": "Lower the influence of the guide image when shapes look stiff, raise it when the layout drifts, and change nothing else in the same test.",
+      "prompt": "Explain my results and suggest the next test. I'm turning a line drawing of a rice cooker into a product photo, with an edge map as control image. Control strength 1.0: shape perfect, but the steam looks like wire. At 0.4: lovely steam, but the lid has moved and the cable is gone. My tool can also stop the control early, for example after 60 percent of the steps. Give me a small table with four combinations to try and what each should show.",
+      "use": "chat",
+      "asks": [
+        "body position is right but the clothes look carved from wood",
+        "it ignores my layout completely at 0.3",
+        "traced edges showing in the final render",
+        "can it let go halfway through",
+        "castle is perfect, now the trees seem fake"
+      ],
+      "caution": "Scales differ between tools and models. Test low, middle and high once before you trust a number.",
+      "source": "https://huggingface.co/docs/diffusers/using-diffusers/controlnet.md"
+    },
+    {
+      "title": "Preprocessor",
+      "aka": [
+        "Control preprocessor",
+        "Annotator",
+        "Control image preprocessor",
+        "Control map extractor"
+      ],
+      "plain": [
+        "turn my photo into a line drawing the tool can follow",
+        "make a stick figure from a picture",
+        "the step before the shape guide starts working"
+      ],
+      "definition": "The step that turns an ordinary photo into the map a control model needs, such as an edge drawing, a depth map or a stick-figure pose. If your picture already is such a map, you skip it.",
+      "sentence": "The hands were gone before we even started, so look at what the preprocessor gave you, not at the final picture.",
+      "method": "Look at the extracted map before generating. Check that the important outlines or joints are there, clean up stray marks, then use it as the guide.",
+      "prompt": "I have three photos and want to guide new images with each one, but I do not know which preprocessor to choose: canny edges, soft edges, depth, or pose. Photo A: walking poles laid out on a flat rock, where the exact shape matters. Photo B: a temple garden, where I want the space but new plants. Photo C: a translator gesturing on a stage, and I only want her gesture. For each one give the best choice, one runner-up, what the extracted map should look like, and one sign that it failed.",
+      "use": "chat",
+      "asks": [
+        "canny or hed or lineart dropdown",
+        "comfyui aux nodes",
+        "output is only a black square",
+        "upload raw or already converted",
+        "what turns my snapshot into colored joints"
+      ],
+      "caution": "Turn it off when you upload a finished map. Processing a map twice ruins it.",
+      "listed": [
+        "https://runware.ai/docs/learn/glossary",
+        "https://runware.ai/docs/learn/glossary.md"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Image generation and control"
+        }
+      ]
+    },
+    {
+      "title": "IP-Adapter",
+      "aka": [
+        "Image prompt adapter"
+      ],
+      "plain": [
+        "use a picture as if it were part of my words",
+        "show an example image instead of describing it",
+        "mix the feel of a photo with my text"
+      ],
+      "definition": "An add-on that lets an image model read a picture almost like words in the prompt. It passes on the picture's subject, style or face without copying its exact layout, and mixes with your text.",
+      "sentence": "Describing that glaze took me forty words, so I fed the photo to the IP-Adapter at half strength instead.",
+      "method": "Use one clear example image for the look or subject, set its influence around the middle, and let the text decide the scene and the composition.",
+      "prompt": "Help me split a job between tools. I want a label picture for a hot sauce: the crackled red glaze from a photo of my own bowl, the layout from my pencil sketch, and the words \"small volcano on a plate\" as the subject. I can use an IP-Adapter, an edge-based ControlNet and a text prompt. Say what each one should carry, a starting strength for each between 0 and 1, and which to lower first if the result is a bowl instead of a volcano. Then write the text prompt.",
+      "use": "chat",
+      "asks": [
+        "that tencent add on for comfyui",
+        "blend grandmas portrait with my written wish",
+        "plus face version what is it for",
+        "copy a look without training a lora",
+        "error says clip vision model is missing"
+      ],
+      "source": "https://huggingface.co/docs/diffusers/using-diffusers/ip_adapter",
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Image generation and control"
+        }
+      ]
+    },
+    {
+      "title": "Regional prompting",
+      "aka": [
+        "Regional prompter",
+        "Regional prompt",
+        "Area prompting",
+        "Area conditioning",
+        "Region-specific prompt",
+        "Zone-by-zone prompt"
+      ],
+      "plain": [
+        "different instructions for the left and the right side",
+        "say what goes in the top half and what in the bottom",
+        "blue shirt keeps jumping to the wrong person"
+      ],
+      "definition": "Giving different parts of the frame their own prompt, for example one text for the left half and another for the right, so colors and traits do not mix. Attention masking, which limits each text's influence to its own area, is a common method.",
+      "sentence": "Regional prompting finally got the two coats right, after an hour of the green one jumping to the wrong person.",
+      "method": "Apply each description only to its own area of the frame, keep light, horizon and perspective shared, and let nothing spill into neighboring areas.",
+      "prompt": "Regional prompting, three vertical zones of equal width, with one continuous fish market counter running through all of them. Left: oysters on crushed ice, cold blue light. Center: one whole salmon, its head toward the left, neutral light. Right: a brass scale and a stack of brown paper, warm lamp light. No oysters outside the left zone, no brass outside the right. The light changes gradually across the borders. Photo from above, very wide.",
+      "use": "image",
+      "asks": [
+        "she gets the red coat, he should have green, it swaps them",
+        "day over the house and night over the lake",
+        "menu board with three separate dishes",
+        "sky full of kites but the beach must stay empty",
+        "stop the sunset tint from spreading to the table"
+      ],
+      "caution": "Also describe what runs through all areas, such as floor, horizon and light. Otherwise it looks like a collage.",
+      "source": "https://arxiv.org/html/2411.02395v1",
+      "also": [
+        {
+          "field": "design",
+          "topic": "AI-assisted design"
+        },
+        {
+          "field": "ai",
+          "topic": "Image generation and control"
+        }
+      ]
+    },
+    {
+      "title": "Layout control",
+      "aka": [
+        "Bounding-box prompting",
+        "Box layout",
+        "Box layout prompt"
+      ],
+      "plain": [
+        "draw boxes to say where each thing should stand",
+        "put the dog exactly in the lower left corner",
+        "position items in the picture without drawing them"
+      ],
+      "definition": "Telling the model where things go by giving each one a box with a short description. The box sets position and size, while the model decides the rest. Some models also accept coordinates written in the prompt.",
+      "sentence": "The template uses layout control, so the bottle lands in the same spot on all thirty banners.",
+      "method": "Place each named thing inside its given box, at that size, keep empty boxes empty, and build one natural scene around them.",
+      "prompt": "Layout control with boxes, given as left, top, right, bottom in percent of the frame. Furniture restorer's workshop, photo, daylight. Armchair stripped of its cover: 8, 35, 48, 95. Workbench: 52, 50, 98, 90. Wall clock showing half past eight: 62, 8, 76, 28. Keep the area 5, 5, 45, 28 an empty plaster wall for a headline. Things fill their boxes without being stretched, and the floor runs unbroken beneath them.",
+      "use": "image",
+      "asks": [
+        "ad template needs the bottle on the right third every time",
+        "the moon ends up wherever it likes",
+        "how do i give numbers for two cats and a sofa",
+        "space for a price tag must be free",
+        "group photo order, tallest in the middle"
+      ],
+      "caution": "Give boxes realistic sizes. A large box for a far object and a small one for a near object break the perspective.",
+      "source": "https://arxiv.org/abs/2301.07093v1",
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Image generation and control"
+        }
+      ]
+    },
+    {
+      "title": "Edit mask",
+      "aka": [
+        "Inpaint mask",
+        "Brush mask"
+      ],
+      "plain": [
+        "paint over the part the computer may change",
+        "protect the rest of my photo from edits",
+        "the white area that tells it where to work"
+      ],
+      "definition": "A black-and-white picture, or a painted area, that tells the model which part it may change and which part is protected. Mask blur softens the border so that the new part fades into the old.",
+      "sentence": "Your brush mask stops right at the glove, so there's no room left for the new shadow.",
+      "method": "Change only what lies inside the marked area, blend the last few pixels at its border, and return everything outside exactly as it was.",
+      "prompt": "Write make_mask.py with Python and Pillow. Input: a photo and a list of boxes such as \"120,80,460,300\", given on the command line. Output: an edit mask the same size as the photo, white inside the boxes and black elsewhere, plus a preview with the boxes tinted red at 40 percent. Options: --grow in pixels, --blur in pixels, and --invert for tools that expect the opposite. Refuse boxes outside the picture with a clear message. Include pytest tests that check size, corner values and inversion.",
+      "use": "code",
+      "asks": [
+        "white means change black means keep",
+        "feather 8 pixels",
+        "it modified everything though i marked only the cup",
+        "brush too tight around the hat",
+        "invert it changed the wrong side"
+      ],
+      "caution": "Check which color your tool changes. Some use white, some black, and some use transparent areas.",
+      "listed": [
+        "https://runware.ai/docs/learn/glossary.md"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Image generation and control"
+        }
+      ]
+    },
+    {
+      "title": "Soft inpainting",
+      "aka": [
+        "Differential diffusion"
+      ],
+      "plain": [
+        "change fades out gently instead of stopping at a hard edge",
+        "repair a spot so nobody sees where it begins",
+        "gray mask means change it only a little"
+      ],
+      "definition": "Editing part of an image with a mask that has grays as well as black and white. The change is strong where the mask is white and weaker where it is gray, so the new part blends in without a visible border.",
+      "sentence": "Use soft inpainting around the chimney, or the new sky will end in a hard ring.",
+      "method": "Make the change strongest in the center of the marked area and fade it gradually to nothing, so that no border is visible.",
+      "prompt": "Soft inpainting on my uploaded photo of a scrapyard fence, using the gradient mask I attached: white at the bottom, fading to black at shoulder height. Grow moss and small ferns on the fence. At the bottom they cover the metal completely, halfway up only thin green patches remain, and at shoulder height the rusty sheet is untouched. No visible line where the change begins. Keep the rust pattern, the padlock and the light.",
+      "use": "image",
+      "asks": [
+        "you can see a circle where i fixed the wall",
+        "want more snow near the front and less in the back",
+        "mended sky has a stripe through it",
+        "slowly turn the left half from summer to winter",
+        "wood grain jumps at the join"
+      ],
+      "caution": "Paint a wide gray border around the change. A narrow one still shows a seam.",
+      "source": "https://differential-diffusion.github.io"
+    },
+    {
+      "title": "Highres fix",
+      "aka": [
+        "Hires fix",
+        "High-resolution fix",
+        "Two-pass generation"
+      ],
+      "plain": [
+        "make it small first and then bigger with more detail",
+        "big pictures come out with two heads",
+        "second round that sharpens the first image"
+      ],
+      "definition": "Making an image in two passes: first small, so the composition is right, then enlarged and partly redrawn at a lower strength to add detail. If the enlarging happens before decoding to pixels, it is called latent upscaling.",
+      "sentence": "The horse had five legs every single time until I turned on the highres fix.",
+      "method": "Work out a first-pass size near the model's native resolution, an enlargement factor, and a low second-pass strength that adds detail without changing the composition.",
+      "prompt": "Set up a highres fix for me. My local tool draws well at around one megapixel, but I need a street drummer for a concert poster at 1536 by 2304 pixels, and at that size he appears twice. Give me a first-pass size in the same 2:3 shape, the enlargement factor, and steps and denoising strength for the second pass, each with a short reason. The card has 8 GB of memory. Then say what to lower if the second pass changes his face, and what to raise if the drum stays soft.",
+      "use": "chat",
+      "asks": [
+        "giraffe with a double neck at 2048 wide",
+        "old gaming pc, how do i reach wall mural format",
+        "it altered my boat too much on the rerun",
+        "still blurry after that, which slider",
+        "is it better than running an upscaler afterwards"
+      ],
+      "caution": "Keep the second pass gentle, often around 0.3 to 0.5. Higher values start changing the composition.",
+      "source": "https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Features",
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Image generation and control"
+        }
+      ]
+    },
+    {
+      "title": "Upscale creativity",
+      "aka": [
+        "Creativity slider"
+      ],
+      "plain": [
+        "how much new detail may be invented while enlarging",
+        "bigger photo but the face changed",
+        "stay true to the original or make it prettier"
+      ],
+      "definition": "A setting for how much new detail an upscaler may invent. Low values stay close to the original; high values add texture and can change faces, text and products. Some tools add a resemblance slider that pulls the other way.",
+      "sentence": "What was the creativity slider on when it gave Grandpa a different nose?",
+      "method": "Add new fine detail only in textures such as grass, bark or stone, and keep faces, letters, products and large shapes exactly as they are.",
+      "prompt": "Upscale my generated picture of a mossy forest floor to four times its size, with upscale creativity at about 70 percent: here invention is welcome. Add single moss strands, tiny beetles, wet grains of soil and fine cracks in the bark, all in the same light. The large shapes stay the same size and place: the fallen trunk, the three mushrooms and the dark gap behind them.",
+      "use": "image",
+      "asks": [
+        "old family scan now shows a stranger",
+        "the label turned into fake letters after i made it larger",
+        "landscape print needs more grass",
+        "which number is safe for shoe ads",
+        "ai picture only 1024 wide but i want rich fur"
+      ],
+      "caution": "Keep it low for people, text, products and old photos. Invented detail there is simply false."
+    },
+    {
+      "title": "Tiled upscaling",
+      "aka": [
+        "Tiled diffusion",
+        "Tile-based upscaling"
+      ],
+      "plain": [
+        "enlarge a huge picture piece by piece",
+        "upscale without running out of memory",
+        "squares that overlap and get joined again"
+      ],
+      "definition": "Enlarging an image by processing it in overlapping squares, so it fits into limited graphics memory. The overlaps are blended to hide the joins. A tile control model can guide each square so that it stays true to the original.",
+      "sentence": "My card can't hold the whole mural, so tiled upscaling it is, and we check the seams by eye.",
+      "method": "Process the image in overlapping squares at low strength, blend the overlaps, and keep every square faithful to the original so no seams or extra objects appear.",
+      "prompt": "Small faces are growing in the grass. I'm enlarging a farm picture from 1536 by 1024 to 6144 by 4096 with tiled upscaling: squares of 1024 pixels, overlap 64, strength 0.5, and the full prompt \"farmer in front of a hay barn\" for every square. Explain the cause in plain words. Give me new values for overlap, strength and prompt, with a reason for each, and say how many squares my current settings need. Then suggest a test on one corner.",
+      "use": "chat",
+      "asks": [
+        "wall mural file, 12000 pixels wide, laptop gives up",
+        "tiny faces show up in the clouds after going bigger",
+        "checkerboard seams in my big print",
+        "how much should neighbors share",
+        "gpu has 8 gb and the poster needs 6k"
+      ],
+      "caution": "Use a neutral prompt and low strength. With the full prompt, every square tries to draw the whole subject again."
+    },
+    {
+      "title": "Face restoration",
+      "aka": [
+        "Face fix",
+        "Face enhancer"
+      ],
+      "plain": [
+        "small faces in the crowd look melted",
+        "repair a blurry face in an old photo",
+        "make eyes and mouths look normal again"
+      ],
+      "definition": "Repairing blurred, tiny or broken faces with a model trained only on faces. It rebuilds eyes, skin and mouth, but it guesses, so a real person can end up looking like someone else.",
+      "sentence": "Go easy on the face restoration. At full strength everyone in the choir has the same nose.",
+      "method": "Repair only damaged or blurred faces, at a low strength, keep age, wrinkles, asymmetry and expression, and match the grain of the rest of the picture.",
+      "prompt": "Light face restoration on this scanned photo of a camp kitchen crew, about 1978: six people, faces small and slightly out of focus. Bring back clear eyes and edges, but keep each person's wrinkles, crooked teeth, squint and skin texture. Do not make anyone younger or more symmetrical. Keep the faded orange color cast and the film grain.",
+      "use": "image",
+      "asks": [
+        "gfpgan or codeformer which is better",
+        "class photo from 1962 with foggy heads",
+        "it made my grandma look like a stranger",
+        "what do i set the 0.5 slider to",
+        "wedding crowd with smeared noses"
+      ],
+      "caution": "Do not rely on it to identify anyone. The restored face is a guess, not evidence.",
+      "listed": [
+        "https://zsky.ai/ai-glossary-complete",
+        "https://lovino.ai/blog/ai-image-generation-glossary"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Image generation and control"
+        }
+      ]
+    },
+    {
+      "title": "Detailer pass",
+      "aka": [
+        "ADetailer",
+        "Face detailer"
+      ],
+      "plain": [
+        "fix all faces and hands automatically after the picture is made",
+        "redraw small faces bigger and put them back",
+        "my people in the background have broken fingers"
+      ],
+      "definition": "An automatic extra step that finds faces, hands or other small parts in a finished image, enlarges each one, redraws it with more detail and pastes it back. The rest of the image stays as it was.",
+      "sentence": "The crowd looks fine at normal size, so run a detailer pass on the three faces in front and leave the rest.",
+      "method": "Find the small faces and hands, redraw each one larger with the same light, angle and expression, and blend it back without touching the rest.",
+      "prompt": "My picture shows five furniture movers carrying a piano across a square. At full size, two faces are smudged and one hand has six fingers. Plan a detailer pass for me. For faces and for hands, give a starting denoising strength, how much padding to leave around each box, how soft the mask edge should be, and a short extra prompt. Explain why the faces must not all get the same prompt. If the hand is still wrong after two tries, what should I do instead?",
+      "use": "chat",
+      "asks": [
+        "extension that repairs my small people",
+        "hands get redone too with yolo",
+        "second pass for heads at higher size",
+        "gives the kid an adult face",
+        "comfyui impact pack"
+      ],
+      "caution": "Keep the strength low to middle. Too high, and every person gets a new face that does not fit the body.",
+      "listed": [
+        "https://education.civitai.com/generative-ai-glossary/"
+      ]
+    },
+    {
+      "title": "Parameter grid",
+      "aka": [
+        "XYZ plot",
+        "X/Y/Z grid",
+        "XY plot"
+      ],
+      "plain": [
+        "one big sheet that shows many settings next to each other",
+        "compare numbers side by side to see which is best",
+        "test table made of pictures"
+      ],
+      "definition": "One large image that shows the same prompt with different settings in rows and columns, for example guidance across and steps down. It lets you see what each setting does at a glance.",
+      "sentence": "Send me an XY plot before you tell me which sampler is best, with the same seed in every square.",
+      "method": "Change one setting across the columns and one down the rows, keep the prompt and everything else fixed, and label both edges.",
+      "prompt": "Design an XY plot for me before I waste a night on it. Goal: find good settings for close-up pictures of hand cream on a gardener's cracked hands. I can change steps, guidance, denoising strength and three prompt wordings. One image takes 11 seconds and I have 15 minutes. Pick the two settings worth comparing first, give the exact values for rows and columns, work out the time, and tell me what to look for in the corners of the grid. Then say what the second grid should test.",
+      "use": "chat",
+      "asks": [
+        "compare cfg 3 5 7 with 20 30 40",
+        "how do youtubers make those charts",
+        "which lora weight is best shown together",
+        "script at the bottom of automatic1111",
+        "label every column with the number"
+      ],
+      "caution": "Repeat the best cell with two or three other seeds. One lucky picture proves nothing about a setting.",
+      "listed": [
+        "https://zsky.ai/ai-glossary-complete"
+      ]
+    },
+    {
+      "title": "Node-based workflow",
+      "aka": [
+        "Node graph",
+        "Node workflow"
+      ],
+      "plain": [
+        "boxes connected with lines, each doing one step",
+        "picture making like a wiring diagram",
+        "build my own chain of steps once and reuse it"
+      ],
+      "definition": "An image process built by connecting boxes, each doing one step such as loading a model, reading a prompt, masking or upscaling. You see the whole chain, can swap single parts, and can save or share it.",
+      "sentence": "I can't follow this node graph, so please group the masking part and give it a color.",
+      "method": "Break the job into single steps with clear inputs and outputs, connect them in order, and mark where a person should check the result.",
+      "prompt": "Plan a node-based workflow as a numbered list: node, input, output, connects to. The job: 300 phone photos of used uniforms need the same treatment. Remove the background, correct color with the gray card that is in every photo, place the garment on light gray, add a soft shadow, crop to 4:5, save under the original file name. Mark the two steps most likely to fail, and add a branch that sends doubtful photos to a folder for a human check.",
+      "use": "chat",
+      "asks": [
+        "downloaded a json file with spaghetti cables, what now",
+        "same routine for every product shot, can i automate it",
+        "where does the background removal plug in",
+        "colleague wants to repeat my exact recipe",
+        "error at the red block in the middle"
+      ],
+      "caution": "Be careful with shared files. Custom nodes are program code, so install only ones you trust."
+    }
+  ]
+}

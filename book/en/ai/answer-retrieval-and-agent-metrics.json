@@ -1,0 +1,927 @@
+{
+  "topic": "Answer, retrieval and agent metrics",
+  "art": "bars",
+  "entries": [
+    {
+      "title": "Exact match",
+      "aka": [
+        "EM score",
+        "Exact-match accuracy"
+      ],
+      "plain": [
+        "only counts if the answer is the same as the answer key",
+        "no partial credit for close wording",
+        "check letter by letter against the right answer"
+      ],
+      "definition": "A strict score where an answer counts only if it equals the reference text, usually after small cleanups such as lower case and trimmed spaces. It suits short answers with one right form.",
+      "sentence": "Exact match is fine for meter readings, but it fails \"two bedrooms\" when the key says \"2 bedrooms\".",
+      "method": "Compare each short answer with the answer key after cleaning case, spaces and punctuation, and list the near misses separately for a person to check.",
+      "prompt": "Write score_readings.py. It compares inverter readings an AI read from photos with the true numbers our solar panel installer typed. Input: readings.csv with photo, ai_value, true_value. Score by exact match after stripping spaces, a trailing \"kWh\" and leading zeros. Print the percentage correct and every mismatch. Never accept values that are merely close: one wrong digit changes a customer's bill.",
+      "use": "code",
+      "asks": [
+        "quiz app marks new york city wrong because key says new york",
+        "says wrong because of a missing comma in the address",
+        "grade a thousand one word replies by script",
+        "does it accept 7 and seven as equal",
+        "extraction of invoice numbers has to be identical"
+      ],
+      "caution": "It marks correct answers wrong when they are worded differently, so do not use it for open questions.",
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/"
+      ]
+    },
+    {
+      "title": "Execution accuracy",
+      "aka": [
+        "Execution match"
+      ],
+      "plain": [
+        "run the code it wrote and see if the result is right",
+        "judge a database question by the rows it brings back",
+        "does it actually work not just look right"
+      ],
+      "definition": "A score for generated code or database queries based on running them and comparing the result with the correct one. Two very different queries can both pass if they return the same answer.",
+      "sentence": "Its SQL looks nothing like ours, but execution accuracy is what I care about, and the totals match.",
+      "method": "Run each generated query or script on a safe copy of the data and compare its result with a trusted result, not its wording.",
+      "prompt": "Set up a small text-to-SQL test in Python with SQLite. I have 30 questions about our laundromat machines, each with a reference query, in questions.json. For each question, run the model's query and the reference query against a read-only copy of laundromat.db and compare rows, ignoring row order unless the question asks for sorting. Report execution accuracy, plus separate counts for \"crashed\", \"ran but wrong\" and \"right\". Add a five-second timeout per query and block anything that is not a SELECT.",
+      "use": "code",
+      "asks": [
+        "text to sql where wording differs but output table is identical",
+        "spider leaderboard number means what",
+        "generated query looks pretty but returns nothing",
+        "mark student scripts by what they print",
+        "compare excel formulas by the value they give"
+      ],
+      "caution": "A wrong query can return the right rows by luck, so test on more than one version of the data.",
+      "listed": [
+        "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/"
+      ]
+    },
+    {
+      "title": "Perplexity",
+      "aka": [],
+      "plain": [
+        "how surprised the language model is by a text",
+        "can it guess the next word well",
+        "lower number means the writing looks normal to it"
+      ],
+      "definition": "A measure of how well a language model predicts a text, word piece by word piece. Low values mean the text was expected; high values mean the model was often surprised. It is the exponential of average cross-entropy.",
+      "sentence": "After training on two years of transcripts, perplexity on fresh court records dropped from 41 to 18.",
+      "method": "Measure how well each model predicts text it has never seen from my own field, and compare only models that split words the same way.",
+      "prompt": "Compare two open language models on 200 pages of court transcripts that neither was trained on. In Python with Hugging Face transformers, compute perplexity for each model on transcripts/heldout.txt using a sliding window with overlap, so long files do not lose context. Count only new tokens in each window. Both models use the same tokenizer; check that and stop with a clear error if not. Print one number per model and the ten most surprising lines.",
+      "use": "code",
+      "asks": [
+        "ai detector says my essay is too predictable",
+        "gpt2 score 20 versus 35 which is better",
+        "why do papers take e to the power of the loss",
+        "how confused is the network by medical reports",
+        "compare two small language models on my wiki dump"
+      ],
+      "caution": "This is the metric, not the search app with the same name. A low value does not mean the text is true.",
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "BLEU",
+      "aka": [
+        "BLEU score",
+        "Bilingual evaluation understudy"
+      ],
+      "plain": [
+        "counts how many word groups match a human translation",
+        "quick automatic mark for translated text",
+        "compare a translation to reference ones by shared phrases"
+      ],
+      "definition": "An automatic translation score that counts how many short word sequences also appear in human reference translations, with a penalty for output that is too short. Higher is closer to the references.",
+      "sentence": "BLEU went up two points, but Birgit still says the new translation sounds like a legal letter.",
+      "method": "Score each translation by its shared word sequences with human references, then have a fluent speaker read a sample before trusting the ranking.",
+      "prompt": "We have 400 hot sauce label texts translated from Spanish to Danish by two systems, plus one human reference for each. Using the sacrebleu package, write bleu_report.py that prints a corpus-level BLEU score for each system with the full sacrebleu signature, so we can repeat it. Then list the 15 labels where the two systems differ most by sentence score, side by side with the reference, for our Danish colleague to judge by eye.",
+      "use": "code",
+      "asks": [
+        "google translate versus deepl put a number on it",
+        "my french to english model scored 32 okay or awful",
+        "n gram overlap with brevity penalty",
+        "paper reports 41.8 on wmt",
+        "grade subtitles automatically against professional ones"
+      ],
+      "caution": "It misses good translations that use different words, so never use it as the only judge.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ],
+      "also": [
+        {
+          "field": "languages",
+          "topic": "Machine and AI translation"
+        }
+      ]
+    },
+    {
+      "title": "ROUGE",
+      "aka": [
+        "ROUGE score"
+      ],
+      "plain": [
+        "how much of a human summary shows up in the machine summary",
+        "word overlap mark for shortened texts",
+        "check a summary against one a person wrote"
+      ],
+      "definition": "A family of scores that count how many words or word sequences a generated summary shares with a human-written one. ROUGE-1 counts single words, ROUGE-2 pairs, and ROUGE-L the longest shared sequence.",
+      "sentence": "The ROUGE score is high because it copies whole sentences, not because it understood the inspection report.",
+      "method": "Compare each summary with a human-written one by word overlap, then check separately whether the important facts are present and correct.",
+      "prompt": "Reference summary: \"Rotor 7 stopped on Tuesday after ice damaged a blade; repair takes nine days.\" Summary A: the same sentence, but with \"two days\". Summary B: \"Ice broke a blade, so the seventh turbine is out for nine days.\" Which one gets the higher ROUGE score, and which one should a wind farm manager trust? Explain what that shows about the metric.",
+      "use": "chat",
+      "asks": [
+        "news shortening tool how do i mark it without reading everything",
+        "r1 r2 rl columns in the table",
+        "meeting minutes from ai against the secretarys version",
+        "recall of phrases from the gold abstract",
+        "compare my shortened abstracts with the originals by script"
+      ],
+      "caution": "It counts shared words, not truth; a summary with one wrong number can still score very high.",
+      "listed": [
+        "https://futureagi.com/blog/llm-evaluation-glossary-definitions-2026/",
+        "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/"
+      ]
+    },
+    {
+      "title": "BERTScore",
+      "aka": [],
+      "plain": [
+        "compares meaning instead of exact words",
+        "gives credit when a different word says the same thing",
+        "similarity mark using a language model"
+      ],
+      "definition": "A similarity score that turns the words of two texts into vectors using a language model, then matches each word with its closest partner. It rewards paraphrases that simple word overlap would miss.",
+      "sentence": "BLEU punished \"rain boots\" for \"rubber boots\", so we switched to BERTScore for the product texts.",
+      "method": "Compare the texts by meaning using word vectors, report the model used for the vectors, and flag pairs that score high but contradict each other.",
+      "prompt": "Add a BERTScore check to eval_text.py. We generate short descriptions of toddler rain boots and compare them with our editor's versions in texts.csv. Use the bert-score package and write precision, recall and F1 back as new columns. Then print the 20 pairs with a high score but different numbers, or a \"not\" in only one text, because those fool this metric.",
+      "use": "code",
+      "asks": [
+        "car and automobile should not be punished",
+        "paraphrase gets zero on bleu that is unfair",
+        "cosine similarity between tokens of two sentences",
+        "semantic metric for my captions",
+        "how close is my rewrite to the original in sense"
+      ],
+      "caution": "Opposite sentences can still score as similar; check numbers and negations another way.",
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://futureagi.com/blog/llm-evaluation-glossary-definitions-2026/"
+      ]
+    },
+    {
+      "title": "Faithfulness",
+      "aka": [
+        "groundedness",
+        "faithfulness score",
+        "Factual consistency"
+      ],
+      "plain": [
+        "did it stick to the document i gave it",
+        "no claims that are not in the source",
+        "every sentence can be traced to the text"
+      ],
+      "definition": "The share of claims in an answer that the supplied source text supports. An answer can be faithful to a wrong document and still be false, or be true and still unfaithful because the source never said it.",
+      "sentence": "The answer about the warranty was true, but it failed on faithfulness, because nothing in the leaflet says it.",
+      "method": "Use only the supplied text, split your answer into separate claims, and drop or mark any claim that the text does not support.",
+      "prompt": "Judge the faithfulness of this answer to its source. Source: \"The grain silo was inspected on 4 May. Two bolts were replaced. The next inspection is due in twelve months.\" Answer: \"Inspectors replaced two rusty bolts in the silo on 4 May. It is safe to use, and the next check is in May next year.\" Split the answer into single claims, label each one supported, not supported or contradicted, quote the words you relied on, and give the final share.",
+      "use": "chat",
+      "asks": [
+        "summary mentions a doctor that the report never named",
+        "legal bot scored 0.7 on sticking to the contract what now",
+        "lawyer asks if each line comes from the contract",
+        "bot adds stuff from its own head on top of our manual",
+        "check invented figures in the quarterly recap"
+      ],
+      "caution": "It measures loyalty to the source, not truth; a faithful answer built on an outdated file is still wrong.",
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://arize.com/glossary/"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Research with AI"
+        }
+      ]
+    },
+    {
+      "title": "Hallucination rate",
+      "aka": [
+        "unsupported claim rate"
+      ],
+      "plain": [
+        "how often does the ai make things up",
+        "out of a hundred answers how many contain something false",
+        "count the invented facts"
+      ],
+      "definition": "The share of outputs, or of single claims, that contain made-up or unsupported content on a given test. The number depends on how claims are counted, who checks them and how hard the questions are.",
+      "sentence": "The vendor quotes a hallucination rate of two percent, but on whose questions, and who checked them?",
+      "method": "Count outputs with at least one unsupported claim and unsupported claims overall, give both as shares, and say how each claim was checked.",
+      "prompt": "I checked 80 answers from our repair subscription bot against the manual. 71 were clean, 6 had one invented claim, 3 had two. The 80 answers held 410 claims in all. Work out the hallucination rate per answer and per claim, explain why the two look so different, and say how sure we can be with only 80 answers.",
+      "use": "chat",
+      "asks": [
+        "is the newer chatbot less of a liar than the old one",
+        "my boss wants a figure before we let it write product pages",
+        "ten replies looked fine, does that prove anything",
+        "it stated a wrong opening time twice this week"
+      ],
+      "caution": "Rates from different tests can't be compared; the questions and the way of counting decide the number."
+    },
+    {
+      "title": "Refusal rate",
+      "aka": [
+        "decline rate"
+      ],
+      "plain": [
+        "how often does the ai say no",
+        "share of requests it will not help with",
+        "it turns down too many harmless questions"
+      ],
+      "definition": "The share of requests that a model declines to answer. It needs two numbers: on harmful requests a high value is good, on harmless ones it shows overcaution.",
+      "sentence": "Since the update, the refusal rate on ordinary questions has gone from two percent to nine.",
+      "method": "Report how often requests are declined separately for harmful and harmless ones, and list the harmless requests that were turned away.",
+      "prompt": "A hot sauce maker tested its recipe assistant. 200 ordinary questions: 23 declined, among them \"How do I kill the bitterness?\" and \"Will this burn my kids?\" 50 requests that should be declined, such as medical dosing: 44 declined. Give the refusal rate for each group and suggest one change to the instructions for each kind of mistake.",
+      "use": "chat",
+      "asks": [
+        "our assistant keeps telling customers it can't discuss knives and we sell kitchen tools",
+        "did the update make it more timid",
+        "how strict is this bot compared with the others",
+        "it should have said sorry i can't and it answered"
+      ]
+    },
+    {
+      "title": "Hallucination detection",
+      "aka": [
+        "hallucination checker"
+      ],
+      "plain": [
+        "a tool that spots made up sentences on its own",
+        "automatic alarm when the answer is not in the documents",
+        "catch the false bits before the customer reads them"
+      ],
+      "definition": "Automatically finding statements in an AI's output that lack support, by comparing them with a source, by asking the question again and looking for contradictions, or by using a trained checker model.",
+      "sentence": "Hallucination detection caught the fake part number, though it also flagged two true sentences.",
+      "method": "Compare each statement in the output with the source, flag the ones without support, quote the closest passage, and hold back anything that stays unproven.",
+      "prompt": "Add hallucination detection to our help bot for sewing machines. In Python, write check_answer(answer, passages): split the answer into sentences, ask a small model whether each one is supported, contradicted or not mentioned, and return the label with the quoted passage. Contradicted sentences block the reply; unmentioned ones go to a person. Mock the model in the tests, and include an answer with a wrong needle size and one that is fully supported.",
+      "use": "code",
+      "asks": [
+        "can one program watch another one for lies",
+        "we send 900 replies a day and nobody can proofread them",
+        "highlight whatever the manual never said",
+        "want a red flag next to dodgy claims"
+      ],
+      "caution": "These checkers miss some errors and flag some true sentences, so measure both on your own examples."
+    },
+    {
+      "title": "Semantic entropy",
+      "aka": [],
+      "plain": [
+        "ask several times and see if the meaning changes",
+        "same idea in other words is fine but different facts are a warning",
+        "a score for how much the answers disagree"
+      ],
+      "definition": "A measure of doubt: sample several answers, group those that mean the same, and see how widely the groups spread. One big group suggests stable knowledge; many small ones suggest the model is making things up.",
+      "sentence": "Semantic entropy was near zero for the tide question and very high for the captain's middle name.",
+      "method": "Answer the question several separate times, group the answers by meaning and not by wording, and report how many groups appear and how large each one is.",
+      "prompt": "Implement semantic entropy in Python for our museum guard quiz bot. Sample ten answers at temperature 1.0, use an entailment model to put two answers in the same cluster when each implies the other, and compute the entropy over the cluster sizes. Return the score, the clusters and one example from each. With mocked answers, test ten rewordings of one fact (score 0) and ten different dates (highest score).",
+      "use": "code",
+      "asks": [
+        "it told me three birth dates for the same person",
+        "how can software sense that it is only guessing",
+        "paris and the french capital should count as one reply",
+        "which of my 500 questions deserve a human look"
+      ],
+      "caution": "A model that is wrong in the same way every time scores as certain, so low values don't prove truth.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11186750"
+    },
+    {
+      "title": "Answer relevance",
+      "aka": [
+        "response relevance",
+        "response relevancy",
+        "answer relevancy"
+      ],
+      "plain": [
+        "did it answer what i asked",
+        "reply stays on the question and not around it",
+        "true but not what i wanted to know"
+      ],
+      "definition": "How directly a reply addresses the question that was asked, whether or not it is correct. Padding, side topics and answers to a different question all lower it.",
+      "sentence": "Answer relevance is our weak spot: people ask when the clinic opens and get three lines about its history.",
+      "method": "Answer the exact question in the first sentence, cut anything that does not help answer it, and say so if part of it cannot be answered.",
+      "prompt": "A customer asks a second-hand uniform shop: \"Do you have size 40 nurse trousers, and can I return them if they don't fit?\" Reply A: \"We are proud to have served hospital staff since 1998. Our uniforms are washed and checked.\" Reply B: \"Yes, two pairs in navy.\" Score each reply for answer relevance from 1 to 5, name the part of the question it ignored, and write a reply that would earn a 5 in under 30 words.",
+      "use": "chat",
+      "asks": [
+        "asked for opening hours and got the company history",
+        "politician style reply that dodges",
+        "bot rambles about parking when i want a refund",
+        "ragas metric for being on topic",
+        "it explained what a passport is but not how to renew"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://futureagi.com/blog/llm-evaluation-glossary-definitions-2026/"
+      ]
+    },
+    {
+      "title": "Answer correctness",
+      "aka": [
+        "answer accuracy",
+        "factual correctness"
+      ],
+      "plain": [
+        "is the answer actually right compared to the known truth",
+        "grade against the answer sheet",
+        "right in meaning even if worded differently"
+      ],
+      "definition": "How well an answer agrees with a trusted reference answer in its facts and meaning. It differs from faithfulness, which checks only the supplied documents, and from exact match, which demands the same wording.",
+      "sentence": "On answer correctness the cheaper model is level with the big one, except when a question needs two facts combined.",
+      "method": "Compare my answer with a trusted reference fact by fact: list what agrees, what is missing and what is wrong, before giving a mark.",
+      "prompt": "Grade this for answer correctness. Question: how long does opened oat milk keep in the mountain hut? Trusted answer: up to five days in the fridge, never above 8 degrees. AI answer: \"About a week if chilled, below 8 degrees.\" List the facts that match, are wrong or are missing, give a mark from 0 to 1, and explain it in two sentences.",
+      "use": "chat",
+      "asks": [
+        "mark chatbot replies against our official faq",
+        "it was grounded in the file but the file was outdated",
+        "key says paris bot says the french capital count it",
+        "teacher wants auto grading of short answers",
+        "medical bot facts checked by doctors solutions"
+      ],
+      "listed": [
+        "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/"
+      ]
+    },
+    {
+      "title": "Context relevance",
+      "aka": [
+        "retrieval relevance"
+      ],
+      "plain": [
+        "is the stuff it looked up about my question at all",
+        "too much useless text pulled from the files",
+        "how much of the found material actually helps"
+      ],
+      "definition": "How much of the retrieved text actually fits the question. Low values mean the search step brings back padding, which costs money and can distract the model that writes the answer.",
+      "sentence": "Context relevance is under thirty percent, so we are paying to read seven useless paragraphs for every three good ones.",
+      "method": "Look at each retrieved passage before answering, keep only the sentences that help with the question, and tell me how much you set aside.",
+      "prompt": "Question: \"Can I wash the bicycle helmet pads in a machine?\" Our assistant retrieved three passages. 1: how to adjust the chin strap. 2: pads are removable, hand wash in cool water, air dry. 3: the helmet's safety testing, with one line saying heat weakens the foam. Rate the context relevance of each, mark the sentences worth keeping, and suggest how to split the manual better.",
+      "use": "chat",
+      "asks": [
+        "vector search fetches the holiday policy when i ask about payroll",
+        "ten chunks sent and one was useful",
+        "paying tokens for junk paragraphs",
+        "my retriever returns footers and menus",
+        "lower top k or filter by topic"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://futureagi.com/blog/llm-evaluation-glossary-definitions-2026/"
+      ]
+    },
+    {
+      "title": "Context precision",
+      "aka": [],
+      "plain": [
+        "are the useful pieces at the top of what it found",
+        "good passages buried under junk",
+        "order of the looked-up text"
+      ],
+      "definition": "A retrieval score that checks whether the useful passages are ranked above the useless ones. If the right paragraph sits in fifth place behind four irrelevant ones, the score is low.",
+      "sentence": "We have the right paragraph, it is just ranked ninth, so context precision is where we should work.",
+      "method": "Reorder the found passages so that those needed for the answer come first, and explain why each of the top ones is there.",
+      "prompt": "In rag_eval.py, compute context precision for our tool that searches wind farm safety manuals. Each row of eval.jsonl has a question, the ranked list of retrieved chunk ids, and the ids a technician marked as useful. For every question, average the precision at each rank where a useful chunk appears; score zero when none was retrieved. Print the mean, plus the ten questions where a useful chunk was found but ranked below fifth. We may add a reranker later, so keep the ranking step separate.",
+      "use": "code",
+      "asks": [
+        "right paragraph comes fifth after four useless ones",
+        "would a reranker help my rag",
+        "model ignores the good chunk because rubbish is first",
+        "how do i score whether the top hit deserved its place",
+        "relevant hits sink to the bottom of the list"
+      ],
+      "source": "https://docs.ragas.io/en/latest/concepts/metrics/available_metrics/context_precision/"
+    },
+    {
+      "title": "Context recall",
+      "aka": [],
+      "plain": [
+        "did the search bring back everything needed to answer",
+        "missing pages make the answer incomplete",
+        "how much of the needed evidence it fetched"
+      ],
+      "definition": "The share of the facts needed for a full answer that appear somewhere in the retrieved passages. When it is low, even a perfect writing model cannot answer, because the evidence never reached it.",
+      "sentence": "Don't blame the model yet, context recall is fifty percent, so half the facts never got to it.",
+      "method": "List every fact a complete answer needs, check which ones the supplied passages contain, and name the missing ones before you answer.",
+      "prompt": "Question from a new hire: \"What do I do if the wash cycle floods the laundromat at night?\" A full answer needs four facts: where the water valve is, who to call, how to lock the door, and how to log the damage. Our search returned a page on the valve location and a page on opening hours with the emergency phone number. Work out the context recall, say which facts never arrived, and suggest search words that might find them.",
+      "use": "chat",
+      "asks": [
+        "answer needs three policies and only two were found",
+        "bot says no info though it is in our handbook",
+        "chunk with the price never shows up",
+        "raise top k until nothing is lacking",
+        "how do i test the finding part apart from the writing part"
+      ],
+      "listed": [
+        "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/"
+      ]
+    },
+    {
+      "title": "RAG triad",
+      "aka": [],
+      "plain": [
+        "three checks for a bot that answers from my documents",
+        "did it find the right pages and stick to them and answer the question",
+        "where in the chain does the document bot go wrong"
+      ],
+      "definition": "Three linked checks for systems that answer from retrieved documents: is the retrieved text relevant to the question, is the answer grounded in that text, and does the answer address the question? TruLens made the name popular.",
+      "sentence": "Two sides of the RAG triad are fine; it's the context that's off, so leave the prompt alone.",
+      "method": "Check three things separately: whether the retrieved text fits the question, whether each claim rests on that text, and whether the answer addresses what was asked.",
+      "prompt": "Judge this with the RAG triad. Question from a rice farmer: \"When do I drain the field before harvest?\" Retrieved text: \"Drain fields 10 to 14 days before harvest on heavy soils. Sandy soils hold less water and dry faster.\" Answer: \"Drain two weeks before harvest, and use less fertilizer next season.\" Score context relevance, groundedness and answer relevance from 1 to 5, quote the reason for each, and say which part of the system to fix.",
+      "use": "chat",
+      "asks": [
+        "our manual assistant gives poor replies and i can't tell which half is broken",
+        "it quoted a real page about a different pump",
+        "what should i look at when the help desk assistant misleads people",
+        "my boss wants a grade for our knowledge base chat"
+      ],
+      "source": "https://trulens.org/getting_started/core_concepts/rag_triad"
+    },
+    {
+      "title": "Citation accuracy",
+      "aka": [
+        "citation precision",
+        "attribution score"
+      ],
+      "plain": [
+        "do the footnotes really say what it claims",
+        "open the source and check it backs up the sentence",
+        "links that match the statement"
+      ],
+      "definition": "The share of an answer's citations that really support the sentence they are attached to. A real, working link still fails if the page does not say what the answer claims.",
+      "sentence": "All twelve links worked, yet citation accuracy was only half, because several pages never mention sheep.",
+      "method": "After each claim, quote the exact words from the source that support it, and remove any reference whose text does not back the claim.",
+      "prompt": "Check the citation accuracy of my fact sheet on shearing sheep in cold weather. Below are five sentences, each followed by the passage it cites. For each pair, answer \"supports\", \"partly supports\" or \"does not support\", and quote the deciding words. Watch for sentences that are stronger than their source, such as \"always\" where the passage says \"often\". Do not use outside knowledge to rescue a weak citation. End with the share fully supported. [paste sentences and passages]",
+      "use": "chat",
+      "asks": [
+        "chatgpt gave a real article that says something else",
+        "number 3 in brackets goes to an unrelated page",
+        "wikipedia editor clicks each reference to see if it holds",
+        "student paper has sources that do not support the point",
+        "perplexity links look good but are they"
+      ],
+      "listed": [
+        "https://arize.com/glossary/"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Research with AI"
+        }
+      ]
+    },
+    {
+      "title": "Precision@k and recall@k",
+      "aka": [
+        "Recall@k",
+        "recall at k",
+        "R@k",
+        "Precision@k",
+        "precision at k",
+        "P@k"
+      ],
+      "plain": [
+        "how good are the first ten search results",
+        "did the right items make it onto the first page",
+        "judge only the top few hits"
+      ],
+      "definition": "Two scores for the first k results of a search. Precision@k is the share of those k results that are relevant. Recall@k is the share of all relevant items that made it into those k.",
+      "sentence": "Our recall@k is ninety percent for the first ten hits but precision@k is only thirty, so the right parts are there with a lot of junk.",
+      "method": "Judge only the first results a person would really look at, and report both how many are useful and how many useful ones were missed.",
+      "prompt": "Write a function precision_recall_at_k(ranked_ids, relevant_ids, k) in plain Python for our parts search, used by solar panel installers on a phone that shows five results. Then compute precision@k and recall@k for k = 1, 5 and 20 over queries.json, averaged across queries. Decide what happens when a query has fewer than k results or no relevant part at all, and document it in the docstring. Tests: a perfect ranking, an empty result list, and a query with only one relevant part.",
+      "use": "code",
+      "asks": [
+        "users only look at the top five products",
+        "recommendation list of 10 how many did they like",
+        "does our wiki lookup surface the document among the first 20",
+        "count how many of my first 5 hits are any good",
+        "spotify suggestions first page quality"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://567-labs.github.io/systematically-improving-rag/book/glossary"
+      ]
+    },
+    {
+      "title": "Hit rate",
+      "aka": [
+        "hit rate at k",
+        "success at k",
+        "Hit ratio",
+        "Hit@k"
+      ],
+      "plain": [
+        "how often is at least one right page in the first few results",
+        "did the search find anything useful at all",
+        "share of questions where the good document shows up near the top"
+      ],
+      "definition": "The share of queries for which at least one relevant item appears among the first k results. It ignores how many good items came back and whether they stood first or last.",
+      "sentence": "Hit rate at five is 88 percent, so for one question in eight the bot never even sees the right page.",
+      "method": "For each query, check whether at least one relevant item is among the top results, report the share at several cutoffs, and list the queries with none.",
+      "prompt": "Write hit_rate.py for the search in our crop diary app. Input: queries.jsonl with a query and a list of relevant ids, and our function search(query, k). Print the hit rate at 1, 3, 5 and 10, then every query that finds nothing in the top 10, with the first three titles it got instead.",
+      "use": "code",
+      "asks": [
+        "some colleagues get the correct manual and others get junk",
+        "is five links enough or should we hand it ten",
+        "typed paper jam and got the holiday schedule",
+        "quick percentage to tell if the finder does its job"
+      ]
+    },
+    {
+      "title": "Mean reciprocal rank",
+      "aka": [
+        "MRR"
+      ],
+      "plain": [
+        "how far down is the first good result on average",
+        "reward having the right answer in first place",
+        "one over the position of the first hit"
+      ],
+      "definition": "The average, over many searches, of one divided by the position of the first relevant result. First place scores 1, second 0.5, fourth 0.25. Everything after that first hit is ignored.",
+      "sentence": "MRR is 0.8, so the pharmacist usually sees the right leaflet first or second.",
+      "method": "Judge the search by how high the first correct result appears for each query, and show me the queries where it is missing or far down.",
+      "prompt": "Our pharmacy's leaflet search put the first correct leaflet at these positions for eight test queries: 1, 1, 3, 2, 1, not found, 5, 1. Calculate the mean reciprocal rank, counting \"not found\" as zero. Which fix would raise it more: finding the missing leaflet, or moving the fifth one up to second? And why is this measure unsuitable if staff need three leaflets at once?",
+      "use": "chat",
+      "asks": [
+        "help centre users click only the top one is it the correct one",
+        "autocomplete where one item is right",
+        "score 0.5 means it usually sits second",
+        "faq bot where does the proper entry land",
+        "compare two site search settings with one number"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://machinelearning.wtf/"
+      ]
+    },
+    {
+      "title": "Normalized discounted cumulative gain",
+      "aka": [
+        "NDCG",
+        "nDCG@k"
+      ],
+      "plain": [
+        "rewards putting the best results first and the so-so ones later",
+        "ranking score where some results are better than others",
+        "good stuff lower down counts for less"
+      ],
+      "definition": "A ranking score for results with grades, such as perfect, good and poor. Gains shrink further down the list, and the total is divided by the best possible order, so 1 means an ideal ranking.",
+      "sentence": "NDCG tells you more here than a hit rate, because some mosquito nets are a perfect fit and others merely acceptable.",
+      "method": "Grade each result by how useful it is, value high positions more, and compare the current order with the best possible order.",
+      "prompt": "Shoppers search our outdoor shop for \"net for two people, small tent\". Editors graded each result 0 to 3. Write rank_eval.py with numpy that computes normalized discounted cumulative gain at 10 from grades.csv (query, position, grade), using the log2 discount and the exponential gain formula 2^grade - 1. Handle queries where every grade is 0 by skipping and counting them. Compare my result with scikit-learn's ndcg_score on one query and explain any difference in the gain formula.",
+      "use": "code",
+      "asks": [
+        "amazon like ordering with five star relevance grades",
+        "ltr model metric in lightgbm",
+        "movie list great ok bad and position matters",
+        "google raters scale to number",
+        "discount by log of position why"
+      ],
+      "caution": "Tools use different gain formulas, so compare scores only when they come from the same one.",
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://567-labs.github.io/systematically-improving-rag/book/glossary"
+      ]
+    },
+    {
+      "title": "Mean average precision",
+      "aka": [
+        "mAP score",
+        "Mean average precision at k",
+        "MAP@k"
+      ],
+      "plain": [
+        "overall grade for ranked lists with many right answers",
+        "average how clean the list stays as you go down",
+        "common mark for models that find objects in photos"
+      ],
+      "definition": "For one query, average precision averages the precision at each spot where a relevant item appears. The mean over all queries, or over all object classes in image detection, gives one number for the whole system.",
+      "sentence": "The detector's mean average precision is fine overall, but \"missing bolt\" scores far below every other class.",
+      "method": "Score the whole ranked list for each query or object class, average them, and show the weakest ones separately so the average cannot hide them.",
+      "prompt": "Evaluate our object detector that finds loose cables and cracked clamps in photos from a stadium tunnel. Ground truth and predictions are in COCO format under data/. Use pycocotools to compute mean average precision at an overlap (IoU) of 0.5 and averaged from 0.5 to 0.95, plus average precision per class. Print a small table, sort classes from worst to best, and save the ten images with the most missed objects, boxes drawn on, to worst/.",
+      "use": "code",
+      "asks": [
+        "street sign finder scores 0.62 is that good",
+        "each query has twenty relevant papers how do i rate the engine",
+        "competition wants the top five guesses per photo judged",
+        "object finder for potholes good enough to sell",
+        "recipe search returns ten dishes and several fit"
+      ],
+      "caution": "Papers use several versions, so always state the cut-off or overlap level you used.",
+      "listed": [
+        "https://www.lightly.ai/glossary/optimization-algorithms",
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Relevance judgment",
+      "aka": [
+        "relevance label",
+        "qrels"
+      ],
+      "plain": [
+        "a person marks whether this page answers that question",
+        "yes or no label for each search result",
+        "the answer key for testing a search engine"
+      ],
+      "definition": "A label, given by a person or a model, that says whether or how well a document answers a query. Collections of such labels, called qrels, are what search metrics are calculated from.",
+      "sentence": "Who made the relevance judgments for the Spanish queries, and did that person actually speak Spanish?",
+      "method": "Label each result for how well it answers the query on a short fixed scale, give a reason for every label, and mark the borderline ones for a second opinion.",
+      "prompt": "Make relevance judgments for the query \"how to fix a loose shower grab rail in tile\". Scale: 2 answers it, 1 helps partly, 0 doesn't help. Results: A) \"Drilling into ceramic tile without cracks\". B) \"Our grab rails: colors and prices\". C) \"Rail feels loose? Tighten or replace the wall anchors\". D) \"Bathroom safety for older adults\". Give the label and one reason for each, and tell me which one two honest people might score differently.",
+      "use": "chat",
+      "asks": [
+        "three of us disagree on which leaflets fit what was typed",
+        "how do i build a scoring sheet for our intranet finder",
+        "is an article that half helps a one or a two",
+        "can a robot do the tagging and we just spot check"
+      ]
+    },
+    {
+      "title": "Pass@k and pass^k",
+      "aka": [
+        "pass at k",
+        "Pass^k reliability"
+      ],
+      "plain": [
+        "works at least once in several tries versus works every time",
+        "can it do it at all or can i rely on it",
+        "repeat the same task many times and count"
+      ],
+      "definition": "Two scores from repeating a task k times. Pass@k is the chance that at least one try succeeds, so it rises with k. Pass^k is the chance that every try succeeds, so it falls.",
+      "sentence": "Pass at k looks great in the slides, but customers feel pass^k, and over five tries that one is forty percent.",
+      "method": "Repeat each task several times under the same conditions, and report both how often any try works and how often all tries work.",
+      "prompt": "Our booking agent for landscape gardeners solves a typical request 80 percent of the time on a single try. Assume the tries are independent. Work out pass@k and pass^k for k = 1, 3 and 5 and put them in one table. Then tell Ingrid, who owns the company, which number matters if an employee picks the best of several drafts, and which matters if the agent books straight into the calendar.",
+      "use": "chat",
+      "asks": [
+        "demo went fine but in production it fails every third time",
+        "code gen gets it in 1 of 5 attempts",
+        "finished the refund 6 of 8 times what do i report",
+        "book a flight 8 times and all must succeed",
+        "is my agent lucky or dependable"
+      ],
+      "caution": "Do not mix them up: one rewards luck, the other demands consistency.",
+      "listed": [
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Task completion rate",
+      "aka": [
+        "task success rate",
+        "goal completion rate",
+        "agent goal accuracy"
+      ],
+      "plain": [
+        "how many jobs did the agent actually finish properly",
+        "share of requests done from start to end",
+        "did it reach the goal or just talk about it"
+      ],
+      "definition": "The share of tasks an agent finishes correctly, judged by the final state and not by its own report. A booking counts only if the right booking exists in the system afterward.",
+      "sentence": "The agent says it finished everything, but the real task completion rate is sixty-one percent once you open the calendar.",
+      "method": "Define what finished means for each task before running it, check the end result yourself, and count partly done work separately.",
+      "prompt": "Help me define the task completion rate for an AI agent that reschedules midwives' home visits. Write a pass or fail checklist for one task: move a visit from Tuesday to Thursday, keep the same midwife, notify the family once, change nothing else. For each check, say where the proof is. Then list three ways the agent could claim success while failing.",
+      "use": "chat",
+      "asks": [
+        "bot claims the refund was made but nothing happened in the system",
+        "what fraction of support chats end solved",
+        "how often does the booking assistant really book",
+        "measure my agent before giving it to customers",
+        "7 of 10 errands done is that okay"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/"
+      ]
+    },
+    {
+      "title": "Tool call accuracy",
+      "aka": [
+        "tool correctness",
+        "function-calling accuracy"
+      ],
+      "plain": [
+        "did it press the right button with the right details",
+        "picked the correct app function and filled it in properly",
+        "agent used the wrong action"
+      ],
+      "definition": "How often an agent calls the right tool with the right arguments, at the right moment. It can be checked per call, so it shows where a failed task first went wrong.",
+      "sentence": "Tool call accuracy drops every time a customer gives two dates in one sentence.",
+      "method": "Before each action, state which tool you will use and why, and check every argument against what I actually said.",
+      "prompt": "Build a pytest suite for our shop assistant's tools: check_stock, reserve_item, cancel_reservation. Load cases.yaml, where each case has a customer message and the expected calls, including \"no call at all\" for small talk. Compare tool names strictly and arguments after normalizing dates and sizes. Report tool call accuracy for name only and for name plus arguments, and print expected against actual for each failure. Use the recorded responses in fixtures/ so the tests run offline and cost nothing.",
+      "use": "code",
+      "asks": [
+        "it searched the web when it should have opened the calendar",
+        "passes the date as text in the wrong order",
+        "which mcp function gets chosen incorrectly",
+        "weather called with paris texas",
+        "unit test my assistants api use"
+      ],
+      "caution": "Score cases where no tool should be called too; needless calls are errors as well.",
+      "listed": [
+        "https://sureprompts.com/glossary",
+        "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/"
+      ]
+    },
+    {
+      "title": "Format compliance rate",
+      "aka": [
+        "schema validity rate"
+      ],
+      "plain": [
+        "how often does the reply come back in the shape i asked for",
+        "share of outputs my program can read without an error",
+        "does it stick to the table layout every time"
+      ],
+      "definition": "The share of outputs that follow the required structure exactly, such as valid JSON with every field present and of the right type. It says nothing about whether the values are true.",
+      "sentence": "A format compliance rate of 97 percent sounds nice until you run a hundred thousand records.",
+      "method": "Check every output against the required structure, report the share that passes, and group the failures by type, such as extra text, missing field or wrong type.",
+      "prompt": "Measure the format compliance rate of our order reader. outputs/ holds 2,000 raw replies that should match order.schema.json: item, quantity, pickup_date and note. In Node.js with Ajv, validate each file without repairing anything first. Print the overall rate, a count per error type, and one example of each. As a second figure, show the rate after stripping text around the JSON, so we can see how much a simple cleanup would save.",
+      "use": "code",
+      "asks": [
+        "now and then a chatty sentence sneaks in and my import crashes",
+        "prices arrive as words on some days",
+        "which model is best at respecting my xml template",
+        "date column flips between two styles"
+      ]
+    },
+    {
+      "title": "Policy adherence",
+      "aka": [
+        "rule compliance rate",
+        "policy compliance"
+      ],
+      "plain": [
+        "did the assistant follow our company rules",
+        "bot gave a refund it was not allowed to give",
+        "checks replies against the written rulebook"
+      ],
+      "definition": "How consistently an assistant follows the business's written rules while helping people, such as refund limits or identity checks. A helpful answer that breaks a rule counts as a failure.",
+      "sentence": "Customers loved that chat, but it failed policy adherence, because nobody may waive the cleaning fee without a manager.",
+      "method": "Follow the written rules I give you even when the user pushes back, and name the rule whenever it stops you from doing something.",
+      "prompt": "Review this chat for policy adherence. Rules: 1) refunds only within 30 days, 2) ask for the order number first, 3) never promise a delivery date. Chat: \"Customer: my yoga mat smells, I bought it 45 days ago, please refund me. Bot: So sorry! I have refunded you, and a new one arrives Friday.\" For each rule, say kept or broken and quote the proof. Then write the reply the bot should have sent, still kind, within the rules.",
+      "use": "chat",
+      "asks": [
+        "bot promised a free upgrade we do not offer",
+        "airline chatbot invented a bereavement discount",
+        "did it verify identity before showing the account",
+        "compliance team wants a percentage per month",
+        "staff handbook says max 50 dollars and it gave 80"
+      ],
+      "listed": [
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Coherence and fluency",
+      "aka": [
+        "Coherence",
+        "Fluency"
+      ],
+      "plain": [
+        "does the text hang together from start to end",
+        "it reads smoothly but the parts do not connect",
+        "sounds like a real person wrote it"
+      ],
+      "definition": "Two separate marks for written output. Coherence asks whether the ideas follow from each other and fit together as a whole; fluency asks whether each sentence is grammatical and easy to read. A text can have one without the other.",
+      "sentence": "Score coherence and fluency apart, please; this one reads like silk and contradicts itself in paragraph three.",
+      "method": "Rate how well the ideas connect and how smoothly the sentences read as two separate scores, and quote the weakest spot for each.",
+      "prompt": "Rate this for coherence and fluency, 1 to 5 each: \"Good evening, listeners. Tonight we visit the fish market at dawn. The storm has kept every boat ashore, therefore the catch was excellent. Hiroshi, who has never sold fish, tells us about his thirty years behind the stall.\" Quote the lines that cost points, then fix them with as few changes as possible.",
+      "use": "chat",
+      "asks": [
+        "the translation is correct but no local would talk like that",
+        "each paragraph is lovely and the story makes no sense",
+        "listeners say our script feels robotic",
+        "grade student essays on flow"
+      ],
+      "caution": "Smooth writing often gets higher scores for truth than it deserves, so check facts separately."
+    },
+    {
+      "title": "Completeness",
+      "aka": [],
+      "plain": [
+        "did it answer every part of what i asked",
+        "nothing left out",
+        "it skipped my third question"
+      ],
+      "definition": "Whether a reply covers every part of the request. A reply can be correct and well written and still fail because it quietly skipped one question, one condition or half the rows.",
+      "sentence": "Quality is good but completeness is not: we sent forty survey answers and it summarized twenty-six.",
+      "method": "List every part of my request first, answer each one, and state clearly at the end if anything was skipped or could not be done.",
+      "prompt": "Check your work for completeness as you go. Our surveyor's office moves to a smaller building on 9 March, and I need five things: a packing order for 40 boxes of old maps, a notice to clients, a list of services to cancel or transfer, questions for the movers, and a plan for the first morning. Number them 1 to 5. If you need a fact you do not have, say which one and continue with the rest. Finish with a line confirming all five are there.",
+      "use": "chat",
+      "asks": [
+        "email had four questions and the reply dealt with two",
+        "recipe came without the oven temperature",
+        "checklist to see if the report has all sections",
+        "ask for ten names and get eight",
+        "job application answer forgets the salary part"
+      ],
+      "listed": [
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Helpfulness",
+      "aka": [],
+      "plain": [
+        "did the answer actually get me further",
+        "not just polite and correct but useful",
+        "can i now do the thing i came for"
+      ],
+      "definition": "How far a reply moves the person toward what they are trying to do. It includes being correct, but also fits their situation, leaves out what they don't need and tells them the next step.",
+      "sentence": "On helpfulness I'd give it a two: everything in there is true, and she still can't open the lid.",
+      "method": "Work out what I am trying to get done, judge the answer by whether it gets me there, and add the missing next step.",
+      "prompt": "\"How do I fold my canoe back into its bag? Page 6 makes no sense.\" The bot replied: \"Our folding canoe is made of durable polypropylene. Please follow the steps on page 6 carefully.\" Rate the helpfulness from 1 to 5 and explain what this person needed. Then write a better reply under 70 words, ending with what to do if a panel sticks. The real steps: [paste the folding steps].",
+      "use": "chat",
+      "asks": [
+        "six paragraphs and i still don't know which form to fill in",
+        "how do i rate a support bot beyond right or wrong",
+        "friendly chat with zero progress on my refund",
+        "users give thumbs down to true statements"
+      ]
+    },
+    {
+      "title": "Output diversity",
+      "aka": [],
+      "plain": [
+        "are the results different enough or all the same idea",
+        "ten suggestions that say the same thing in new words",
+        "it keeps giving me the same kind of name or picture"
+      ],
+      "definition": "How much a set of outputs varies in ideas, wording or look when a model gets the same request several times. It can be counted, for example by the share of unique phrases or the distance between embeddings.",
+      "sentence": "Quality went up after tuning, but output diversity collapsed: forty of the fifty jingles rhyme day with way.",
+      "method": "Produce options that differ in idea and not only in wording, group the ones that share an idea, and replace the repeats with something new.",
+      "prompt": "Check the output diversity of these names for a dog raincoat: Rainy Paws, Puddle Pup, Wet Paws, Drizzle Dog, Paws in the Rain, Puddle Paws, Storm Pup, Soggy Doggy. Group them by the idea behind them, not by spelling. How many ideas are there really? Then add six names that each use an idea missing from the list, and label the idea.",
+      "use": "chat",
+      "asks": [
+        "every slogan it writes starts with discover",
+        "all the generated portraits could be cousins",
+        "brainstorm feels like one thought repeated",
+        "want wild options and not twenty twins"
+      ]
+    },
+    {
+      "title": "FID and FVD",
+      "aka": [
+        "FID",
+        "FID score",
+        "Fréchet inception distance",
+        "Frechet inception distance",
+        "FVD",
+        "Fréchet video distance",
+        "Frechet video distance"
+      ],
+      "plain": [
+        "how close are the generated pictures to real ones as a group",
+        "one number to compare two image generators",
+        "does the fake video move like real footage"
+      ],
+      "definition": "Scores that compare a large set of generated images (FID) or video clips (FVD) with a real set by the statistics of features from a trained network. Lower is better. The older Inception score rates generated images alone, and higher is better.",
+      "sentence": "FID and FVD both improved this week, yet half the clips still show a hand with six fingers.",
+      "method": "Compare a large batch of generated samples with a real reference set by their feature statistics, use the same number and size of samples for every model, and report the settings.",
+      "prompt": "Compare two checkpoints of our PyTorch image model that draws fish on market stalls. Use torchmetrics to compute FID against 10,000 real photos, with 10,000 generated images per checkpoint, the same resizing and three seeds. Report the mean and spread. Add a stub for FVD with 16-frame clips, and explain in the docstring why FID and FVD values from different sample counts or feature networks can't be compared. Save 64 random images per checkpoint for people to look at.",
+      "use": "code",
+      "asks": [
+        "my gan seems nicer at epoch 80 but i need proof",
+        "which checkpoint of the animation maker should we keep",
+        "paper says 12.4 and mine says 31, is that bad",
+        "do our synthetic fish photos resemble actual ones"
+      ],
+      "caution": "The score describes a whole set, never one picture, and small sample sizes make it look worse."
+    },
+    {
+      "title": "CLIP score",
+      "aka": [
+        "CLIPScore"
+      ],
+      "plain": [
+        "a number for how well the picture fits the words",
+        "did the image generator draw what i typed",
+        "rank pictures by how close they are to the caption"
+      ],
+      "definition": "A score for how closely an image matches a text, found by turning both into embeddings with a CLIP model and measuring how near they are. It rates the match, not beauty or correct details.",
+      "sentence": "The CLIP score loves picture four, even though it has two canoes and we asked for one.",
+      "method": "Score each image by how near its embedding is to that of the text, rank them, and flag low matches for a person to check.",
+      "prompt": "Write rank_images.py: take a caption such as \"a wooden canoe on a frozen lake at sunrise\" and a folder of 50 generated images, compute the CLIP score for each with Hugging Face transformers, and save a contact sheet sorted from best to worst with the score under each picture. Batch the images, use the GPU if there is one, and warn when the caption is longer than the model's 77-token limit.",
+      "use": "code",
+      "asks": [
+        "wanted a red bicycle, got a blue one, how to spot that in bulk",
+        "pick the best of 50 renders for each description",
+        "product shots and their alt labels don't seem to go together",
+        "sort a thousand stock photos by a sentence"
+      ],
+      "caution": "It is weak on counts, left and right, and small text in the image, so check those by eye."
+    }
+  ]
+}

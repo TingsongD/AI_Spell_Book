@@ -1,0 +1,991 @@
+{
+  "topic": "Checking images, video and accounts",
+  "art": "frame",
+  "entries": [
+    {
+      "title": "Image geolocation",
+      "aka": [
+        "Geolocating an image",
+        "Photo geolocation",
+        "Geolocation"
+      ],
+      "plain": [
+        "working out where a picture was taken from what you can see",
+        "finding the exact spot shown in an old photo"
+      ],
+      "definition": "Working out exactly where a photo or video was taken from visible clues such as signs, buildings, terrain and road markings, then confirming it on maps. A guess counts only when several details match.",
+      "sentence": "Geolocating the image took an hour: the tram wires gave us the city, and a chimney gave us the street.",
+      "method": "List visible clues to place, give two or three candidate locations with reasons, and tell me which details to compare on a map.",
+      "prompt": "I've attached a 1974 slide from my late aunt's travels: a cable car over a gorge, with a church on the left bank. Help me with image geolocation. First list only what you can see, including letters on signs, roof shapes, road markings and plants, and don't name a place yet. Then give up to three candidate places, and for each one your confidence, what to compare on a map and the one detail that would rule it out. If the clues fit too many places, say so.",
+      "use": "chat",
+      "asks": [
+        "dad's 1970s slide shows a mountain and no label",
+        "which town is this church tower in",
+        "movie has a cliff i want to visit",
+        "postcard says greetings but the name rubbed off"
+      ],
+      "caution": "Do not use it to find where a private person lives or is staying.",
+      "listed": [
+        "https://cloudstreet-dev.github.io/The-Open-Source-Intelligence-Bible/appendices/appendix-d-glossary",
+        "https://datajournalism.com/read/handbook/verification-1/verifying-user-generated-content/3-verifying-user-generated-content"
+      ]
+    },
+    {
+      "title": "Chronolocation",
+      "aka": [
+        "Time verification",
+        "Dating an image"
+      ],
+      "plain": [
+        "working out when a picture was taken",
+        "telling the hour or the year of a photo from clues in it"
+      ],
+      "definition": "Working out the moment a photo or video was made, from an exact hour to a rough decade, using shadows, weather, clocks, posters, car models and the first time it appeared online.",
+      "sentence": "Chronolocation puts the video between four and five in the afternoon, so it can't show the morning crash.",
+      "method": "Estimate when the image was made from visible clues, give a time range instead of a single moment, and say how sure each clue makes you.",
+      "prompt": "The attached photo is supposed to show opening night at our community hall in March 1962. Test that by chronolocation. For each clue you can see, such as cars, clothes, posters or leaves on the trees, give the earliest and latest date it allows. Then say whether March 1962 is possible, unlikely or ruled out.",
+      "use": "chat",
+      "asks": [
+        "is this snapshot from the fifties or the sixties",
+        "they claim it was filmed last night but the trees are bare",
+        "the wall behind them reads ten past four",
+        "which summer was this family reunion"
+      ]
+    },
+    {
+      "title": "Time zone check",
+      "aka": [
+        "Timestamp check",
+        "Timestamp conversion"
+      ],
+      "plain": [
+        "putting all the times into one clock before comparing them",
+        "a post looks earlier than the event because of different local times"
+      ],
+      "definition": "Turning every post, photo and message time into a single time zone, usually UTC, before putting events in order. Many sites show times in the viewer's own zone, so the same post can seem to carry two.",
+      "sentence": "Do a time zone check first, because her phone shows Lisbon time and the server uses UTC.",
+      "method": "Convert all times to UTC, show the original zone beside each one, account for daylight saving, and flag any whose zone is unknown.",
+      "prompt": "Write a Python 3.11 script, timeline.py, that runs a time zone check on events.csv, with columns id, source, local_time and tz (such as Asia/Manila). Use zoneinfo to convert to UTC, sort, and write timeline.csv with both times and the offset used. Rows with a missing or unknown tz go to problems.csv, never guessed. When clocks go back and an hour happens twice, mark the row \"ambiguous\". Add pytest tests for that hour and for a blank tz.",
+      "use": "code",
+      "asks": [
+        "text says 3am but she lives in manila",
+        "did he email me ahead of the call in berlin or later",
+        "logs from our two offices don't line up",
+        "how was the video up before kickoff"
+      ]
+    },
+    {
+      "title": "Shadow analysis",
+      "aka": [
+        "Sun position analysis",
+        "Sun-angle check"
+      ],
+      "plain": [
+        "using shadows in a photo to tell the time of day",
+        "where the sun was when the picture was taken"
+      ],
+      "definition": "Using the length and direction of shadows, with the place and date, to estimate the time a picture was taken. It can also show that a claimed time is impossible.",
+      "sentence": "Shadow analysis says mid-morning, which rules out his story about sunset.",
+      "method": "Estimate the sun's height and direction from shadows in the image, show the geometry, and give the range of times that fits the place and date.",
+      "prompt": "A photo from a salt flat at 20.3 degrees south, 67 degrees west, is said to have been taken at noon on June 21. A pole 1.5 m tall throws a shadow 2.9 m long toward the southwest. Use shadow analysis to test the claim. Work out the sun's height from the pole, compare it with noon on that date, and say whether it was morning or afternoon. Then tell me which error in my measurements would change the answer.",
+      "use": "chat",
+      "asks": [
+        "pole casts a long line to the left",
+        "could this really be noon in july",
+        "two people standing together are lit from opposite sides",
+        "was it morning judging by the sidewalk"
+      ],
+      "caution": "Use flat ground and an upright object, because slopes and camera angle distort the lengths."
+    },
+    {
+      "title": "Landmark matching",
+      "aka": [
+        "Feature matching"
+      ],
+      "plain": [
+        "comparing roofs and hills in a picture with a map point by point",
+        "lining up buildings to prove two photos show the same place"
+      ],
+      "definition": "Comparing fixed features in an image, such as roads, roofs, hills and signs, with maps and other pictures, one by one. Several matches in the right arrangement, with no unexplained mismatch, confirm the place.",
+      "sentence": "Landmark matching gave us five points, including the odd bend in the wall, so I'm calling it confirmed.",
+      "method": "Compare the two images feature by feature in a table, mark match, mismatch or unclear, and explain any mismatch before concluding.",
+      "prompt": "Two pictures are attached: a hay barn on a hill in 1938, and a barn I photographed last week. Same place? Use landmark matching: number at least six fixed features in the old photo and find each one in the new one. Ignore trees, paint and fences, since those change.",
+      "use": "chat",
+      "asks": [
+        "is that the same water tower i can see from the highway",
+        "windows on the house look different from the listing",
+        "how many things have to agree before i say it's the spot",
+        "ridge line behind the stadium looks familiar"
+      ]
+    },
+    {
+      "title": "Satellite imagery comparison",
+      "aka": [
+        "Before-and-after satellite images"
+      ],
+      "plain": [
+        "looking at a place from above on two different dates",
+        "pictures from space that show what changed"
+      ],
+      "definition": "Setting overhead images of one spot from different dates side by side, to confirm a place or see changes such as a cleared field. Check the capture date, since map views are often months or years old.",
+      "sentence": "The satellite imagery comparison shows the pond was already there in 2019, two years before the permit.",
+      "method": "Compare overhead images of the place by capture date, describe only visible changes, and separate real change from season, shadow, cloud and image angle.",
+      "prompt": "I'm a map maker, and I need to know whether a vehicle track across a salt flat is new. Walk me through a satellite imagery comparison using free tools: where to find dated images from 2016 and from this year, how to match the season, and how to note the capture date and provider. Then give me a short form with separate boxes for what I see and what I think it means.",
+      "use": "chat",
+      "asks": [
+        "did the lake shrink since i was a kid",
+        "when was the new road cut through the forest",
+        "farmer swears the pasture never flooded",
+        "is the demolished factory still visible from the air"
+      ]
+    },
+    {
+      "title": "Street-level imagery",
+      "aka": [
+        "Street view",
+        "Street-level view"
+      ],
+      "plain": [
+        "photos taken along the road that let you look around",
+        "seeing the front of a building on a map website"
+      ],
+      "definition": "Panoramic photos taken along roads and shown on map sites, so you can look around from the ground. Researchers use them to match a building or corner in a picture, often with older views for comparison.",
+      "sentence": "Pull up street-level imagery for that corner and count whether the balcony has three rails or four.",
+      "method": "Suggest which roads and viewing directions to check in ground-level map photos, what details to compare, and which capture dates to choose.",
+      "prompt": "Tuyet has a photo of her grandparents' noodle shop, with a curved balcony and a tiled corner post, somewhere in Hai Phong around 1965. Plan a search for the building with street-level imagery. How do we narrow down the streets, and which of its features are likely to have survived? Don't guess an address.",
+      "use": "chat",
+      "asks": [
+        "want to check out the shop entrance before i drive there",
+        "does the crossing in this clip really exist",
+        "how was our block in 2009 before the condos",
+        "number 14 in the listing is actually a parking lot"
+      ],
+      "listed": [
+        "https://datajournalism.com/read/handbook/verification-1/verifying-user-generated-content/3-verifying-user-generated-content"
+      ]
+    },
+    {
+      "title": "Weather check",
+      "aka": [
+        "Historical weather check"
+      ],
+      "plain": [
+        "seeing if the sky in the photo matches the records for that day",
+        "it was sunny in the picture but it rained on that date"
+      ],
+      "definition": "Comparing the sky, ground and clothing in an image with recorded weather for the claimed place and day. A clash can disprove a date, while a match only shows that the date is possible.",
+      "sentence": "The weather check killed it: the airport recorded rain all day, and that sidewalk is bone dry.",
+      "method": "Compare visible weather in the image with station records for the claimed place and date, link the records, and say possible or ruled out.",
+      "prompt": "I'm a tax preparer in the United States. A client sent a photo of a greenhouse broken by hail, dated January 14, 2026, to support a loss claim. Show me how to do a weather check: which official records cover hail in one town on one day, how close the station must be, and what a match does not prove. Say when this belongs with the insurer's adjuster.",
+      "use": "chat",
+      "asks": [
+        "he says the crash was in heavy fog",
+        "snow on the lawn in a snapshot from may",
+        "was it windy in lisbon on the tenth",
+        "puddles everywhere but the post says drought"
+      ],
+      "listed": [
+        "https://datajournalism.com/read/handbook/verification-1/verifying-user-generated-content/3-verifying-user-generated-content"
+      ]
+    },
+    {
+      "title": "Keyframe search",
+      "aka": [
+        "Reverse video search",
+        "Video still search"
+      ],
+      "plain": [
+        "taking still pictures from a clip and searching for them",
+        "finding out if a video was online before"
+      ],
+      "definition": "Pulling still frames from a video and running an image search on each to find earlier copies. Most image search tools can't take a whole clip, so clear frames do the work.",
+      "sentence": "The keyframe search turned up the same clip from 2016, with a different caption and no logo.",
+      "method": "Pick the clearest, most distinctive frames from the video, say why each is useful, and list where to run image searches on them.",
+      "prompt": "Write a bash script that prepares a keyframe search with ffmpeg. Input: one video file. Output: a folder of JPGs with the first frame, the last frame and one per scene change, named by timestamp, like 00-01-12.jpg. Keep the original resolution and skip near-duplicates. Print how many frames were saved, and stop with a clear message if ffmpeg is missing. Don't upload anything: I'll run the image searches by hand.",
+      "use": "code",
+      "asks": [
+        "this landslide footage might be from another year",
+        "where did this dance first come from",
+        "can i look up a movie by one shot",
+        "thumbnails lead to a spanish channel"
+      ],
+      "caution": "Finding no match does not prove a video is new, because search tools miss cropped, mirrored or unindexed copies.",
+      "source": "https://firstdraftnews.org/long-form-article/verifying-online-information/"
+    },
+    {
+      "title": "Original upload",
+      "aka": [
+        "Earliest version",
+        "First upload",
+        "Original post"
+      ],
+      "plain": [
+        "the very first time this picture or video went online",
+        "finding who put the clip up before everyone copied it"
+      ],
+      "definition": "The earliest known posting of an image or video, closest to who made it, where and when. Later copies often lose quality, captions and sound, so checks should start from this one.",
+      "sentence": "Find the original upload before you call anyone, because the version we have is cropped at both ends.",
+      "method": "Search for the earliest copy of this media, compare length, quality and captions across copies, and say how sure you are that it is the first.",
+      "prompt": "Six accounts posted the same clip of an electric cargo bike balancing on a frozen canal, and each says it's theirs. Which is most likely the original upload? I noted account, post time in UTC, length and resolution for each: [paste your table]. Tell me which clues you used, what could fool us, such as a deleted first post, and what to ask the likely owner before I share it.",
+      "use": "chat",
+      "asks": [
+        "ten accounts claim they filmed the meteor",
+        "who filmed this dog so i can ask permission",
+        "the watermark got cropped off",
+        "need the full length one that isn't blurry"
+      ],
+      "listed": [
+        "https://datajournalism.com/read/handbook/verification-1/verifying-user-generated-content/3-verifying-user-generated-content"
+      ]
+    },
+    {
+      "title": "Miscaptioned image",
+      "aka": [
+        "Mislabeled photo",
+        "Recycled photo",
+        "Old photo, new claim"
+      ],
+      "plain": [
+        "a real photo with a false description",
+        "a picture from another country used for today's news"
+      ],
+      "definition": "A real picture shared with wrong details about what, when or where it shows. Nothing in the image has been altered, so a search for edits finds nothing, and the words beside it need testing.",
+      "sentence": "We ran a miscaptioned image last week: right storm, wrong town, and eighty emails by noon.",
+      "method": "Test the caption separately from the picture: check the place, date and event it claims, and write a corrected caption from confirmed facts only.",
+      "prompt": "Our tenant association newsletter shows a flooded apartment stairwell with the caption \"Our building, last Tuesday.\" Hedda says she saw the same picture in 2021. If it's a miscaptioned image, I need to know tonight. Give me the checks from fastest to slowest and the result that would settle each one. Then write a short correction that doesn't blame the neighbor who sent it in.",
+      "use": "chat",
+      "asks": [
+        "flood pic is actually bangladesh in 2007",
+        "empty shelves shot was from a hurricane not the strike",
+        "says protest but it's a football parade",
+        "did this riot happen here at all"
+      ]
+    },
+    {
+      "title": "Five pillars of verification",
+      "aka": [
+        "Provenance, source, date, location, motivation"
+      ],
+      "plain": [
+        "five questions to ask about a video before using it",
+        "who filmed it and when and where and why"
+      ],
+      "definition": "Five checks for a photo or video from the public: provenance, source, date, location and motivation. In plain words: is this the original, who made it, when, where and why.",
+      "sentence": "We have four of the five pillars of verification, and the missing one is who filmed it.",
+      "method": "For each photo or video, report on originality, maker, date, place and motive separately, with the evidence for each and a confidence level.",
+      "prompt": "I'm a weather forecaster, and a viewer sent a clip of egg-size hail hitting a football field. Grade it against the five pillars of verification. What I know: it came from an email address with no name, the file is called final2.mp4, the scoreboard says Northfield, and our radar showed hail there on May 9. One row per pillar: what we have, what's missing, next step. Then tell me whether we could air it tonight.",
+      "use": "chat",
+      "asks": [
+        "training new volunteers to handle clips people send in",
+        "one clean form for judging footage from strangers",
+        "producer wants the same routine every night",
+        "how sure are we about this hail recording"
+      ],
+      "source": "https://firstdraftnews.org/long-form-article/verifying-online-information/"
+    },
+    {
+      "title": "Eyewitness media",
+      "aka": [
+        "Eyewitness footage",
+        "Eyewitness video"
+      ],
+      "plain": [
+        "pictures and clips filmed by ordinary people who were there",
+        "phone videos from the scene used in the news"
+      ],
+      "definition": "Photos and video shot by members of the public at an event, not by hired journalists. Careful newsrooms check them, ask permission, credit the maker, and never push anyone into danger to film.",
+      "sentence": "Half our coverage of the storm was eyewitness media, and every clip carries the filmer's name.",
+      "method": "Before using footage from the public, check that it is real, draft a clear permission request, and include a credit in the form the maker wants.",
+      "prompt": "Write house rules for eyewitness media at a small local news site. Eight numbered rules in plain words, short enough to read on one phone screen. Cover checking before publishing, asking the person who filmed it and not just whoever posted it, never asking anyone to go closer to danger, how to credit, what to do when someone wants their name left off, and faces of children or injured people. Finish with the two situations where the editor must call a lawyer first.",
+      "use": "chat",
+      "asks": [
+        "tv station wants my recording of the tornado",
+        "a neighbor caught the rescue from her balcony",
+        "do we have to pay bystanders",
+        "is it safe for folks to stand near a fire with a camera"
+      ]
+    },
+    {
+      "title": "Contacting the uploader",
+      "aka": [
+        "Uploader interview",
+        "Asking for the original file"
+      ],
+      "plain": [
+        "messaging the person who posted the video to ask questions",
+        "asking whoever filmed it for the full clip"
+      ],
+      "definition": "Asking the account that shared footage how, where and when they got it, and for extra shots and the original file. Someone who made it can usually answer easily, while a copier often can't.",
+      "sentence": "Contacting the uploader settled it, because she sent three more angles from the same balcony.",
+      "method": "Draft a short, polite message to the person who posted the media, asking first if they are safe, then who filmed it, when, where, and for the original file.",
+      "prompt": "Jamal posted a video of a ferry ramming the dock at the terminal at dawn, and I want to use it in a safety talk. Write the first message for contacting the uploader, under 50 words: who I am, is he all right, did he film it himself. Then write a second one asking for the original file, the time, the exact spot and permission. Which two answers would make you doubt that he filmed it?",
+      "use": "chat",
+      "asks": [
+        "what do i write to a stranger who went viral",
+        "she recorded the crash but might be in shock",
+        "how do i know he really took the photo himself",
+        "they only put up ten seconds and i want the rest"
+      ],
+      "listed": [
+        "https://datajournalism.com/read/handbook/verification-1/verifying-user-generated-content/3-verifying-user-generated-content"
+      ]
+    },
+    {
+      "title": "Metadata stripping",
+      "aka": [
+        "Stripped metadata",
+        "Removed EXIF data"
+      ],
+      "plain": [
+        "the hidden date and place info disappears from the photo",
+        "an app wiped the camera details when i sent it"
+      ],
+      "definition": "The loss of a file's hidden details, such as date, device and location, when an app or platform processes it or someone removes them on purpose. Missing details are normal for a shared copy and prove nothing by themselves.",
+      "sentence": "Don't read anything into the blank fields, since metadata stripping happens every time that app sends a picture.",
+      "method": "Treat missing hidden file details as normal for shared copies, do not count them as proof of tampering, and ask for the original file.",
+      "prompt": "I coach a youth chess club, and parents send me tournament photos to post. Explain metadata stripping in everyday words, and why a picture sent as an email attachment might still carry a child's home location. Then give me the steps to remove location data on purpose before I post.",
+      "use": "chat",
+      "asks": [
+        "downloaded my own picture and the gps is gone",
+        "the one from the chat shows no phone model",
+        "does posting a snapshot reveal my home",
+        "properties window says created today but i shot it in march"
+      ],
+      "source": "https://firstdraftnews.org/long-form-article/verifying-online-information/"
+    },
+    {
+      "title": "Image forensics",
+      "aka": [
+        "Photo forensics",
+        "Digital image forensics"
+      ],
+      "plain": [
+        "looking for signs that a picture was edited",
+        "examining the pixels and file data to see if something was changed"
+      ],
+      "definition": "Examining a file's pixels, compression, lighting and stored data for signs of editing. Results are clues that need a trained reader and the best copy of the file, and a single tool rarely settles it.",
+      "sentence": "Get the original off his phone before image forensics starts, since the forwarded copy has lost too much.",
+      "method": "Describe possible signs of editing and the innocent explanation for each, say what a specialist would need, and never declare an image fake from one sign.",
+      "prompt": "A customer sent our shop a photo of a cracked bicycle helmet to get a $65 refund, and the crack looks odd to me. What could image forensics tell us here, and what couldn't it? Give me three things to look at, each with a harmless explanation. Then write a friendly request for one more photo that accuses nobody.",
+      "use": "chat",
+      "asks": [
+        "the dent in this insurance claim seems pasted in",
+        "can an expert prove this was doctored",
+        "edges around the man are blurry",
+        "before accusing him i want more than a gut feeling"
+      ]
+    },
+    {
+      "title": "Error level analysis",
+      "aka": [
+        "ELA"
+      ],
+      "plain": [
+        "a test that turns a photo dark and shows uneven compression as bright spots",
+        "checking which parts of a jpeg were saved differently"
+      ],
+      "definition": "A view that shows how unevenly the parts of a JPEG picture have been compressed. Edited areas may stand out, but so do sharp edges, text and resaved copies, so experts treat it as a hint.",
+      "sentence": "Somebody posted an error level analysis as proof, and all it shows is that road signs have sharp letters.",
+      "method": "If compression maps are used, explain what bright areas could mean besides editing, and require separate evidence before calling the image altered.",
+      "prompt": "People in our fishing club call Piotr a cheat because an error level analysis of his contest photo shows the fish glowing white. Write a calm reply of about 90 words: what this test measures, why shiny, high-contrast things light up anyway, and what would be fair evidence, such as the original file or other photos from that day.",
+      "use": "chat",
+      "asks": [
+        "website made my selfie black with glowing patches",
+        "youtuber says the shiny bit proves it's fake",
+        "why do the letters light up in this online tool",
+        "forum post claims the birth certificate was pasted"
+      ],
+      "caution": "Often misread: resaving, sharp edges and text also light up, so it proves nothing alone.",
+      "source": "https://fotoforensics.com/tutorial-mistakes.php"
+    },
+    {
+      "title": "Cheapfake",
+      "aka": [
+        "Shallowfake"
+      ],
+      "plain": [
+        "a misleading video made with basic editing and no ai",
+        "a clip slowed down to make someone seem drunk"
+      ],
+      "definition": "An image or video made misleading with simple tools: slowing, cropping, cutting or relabeling. Unlike a deepfake it needs no artificial intelligence, and it can be just as convincing.",
+      "sentence": "Everyone was watching for deepfakes, and what fooled them was a cheapfake slowed to 75 percent.",
+      "method": "Check for simple tricks first: changed speed, cropped edges, missing seconds, swapped sound or a false label, and compare with a longer original.",
+      "prompt": "Plan a ten-minute exercise on cheapfakes for new volunteers at a fact-checking club. They film one harmless clip themselves, such as a referee waving during a pickup game, then make four versions: slowed down, cropped, two seconds cut, new caption. For each, give the sign a viewer could spot and the check that exposes it. Every version stays labeled and never goes online.",
+      "use": "chat",
+      "asks": [
+        "politician sounds slurred but my friend heard it normally",
+        "they passed off a computer game as war footage",
+        "somebody sped up the shove so it looks violent",
+        "no fancy software and it still fooled people"
+      ],
+      "listed": [
+        "https://www.disinfo.eu/publications/disinformation-glossary-150-terms-to-understand-the-information-disorder/"
+      ]
+    },
+    {
+      "title": "Deceptive editing",
+      "aka": [
+        "Selective editing",
+        "Misleading edit"
+      ],
+      "plain": [
+        "cutting a video so it tells a different story",
+        "they left out the part that changes the meaning"
+      ],
+      "definition": "Trimming or joining a clip, photo or interview so that what is missing changes the sense. Every frame may be real. Ordinary cuts for length are fine as long as the speaker's point survives.",
+      "sentence": "Post the full eleven minutes next to our cut, and nobody can accuse us of deceptive editing.",
+      "method": "Compare the edited version with the full one, list what was removed or reordered, and say whether each cut changes the meaning.",
+      "prompt": "A midwife was filmed saying: \"People ask if they can skip the second visit. No. But if the first one went well, we can sometimes do it by phone.\" The version online runs: \"People ask if they can skip the second visit. If the first one went well, we can sometimes do it by phone.\" Is this deceptive editing? Show what was cut, what a viewer would now believe, and a fair version under 20 words that uses only her own words.",
+      "use": "chat",
+      "asks": [
+        "my tv segment aired without the second answer",
+        "picture hides the police officer standing next to him",
+        "it starts right after he got hit",
+        "two halves of a sentence were glued together"
+      ]
+    },
+    {
+      "title": "Fake screenshot",
+      "aka": [
+        "Fabricated screenshot",
+        "Doctored screenshot"
+      ],
+      "plain": [
+        "a made up picture of a text message or a post",
+        "an image of a headline that was never published"
+      ],
+      "definition": "An invented image of a post, chat or headline. It takes minutes to make and carries no link to check, so look for the live page, an archived copy or the person named.",
+      "sentence": "Ask for the link, because anyone can make a fake screenshot but a live post is harder to fake.",
+      "method": "Treat any screenshot as unproven: look for the original page or an archived copy, check dates, fonts and handles, and say what could not be confirmed.",
+      "prompt": "A picture going around our chess club shows Keiko calling the other team cheaters. She says she never wrote it. I'm the coach. Could it be a fake screenshot? Tell me what to check in the picture, what to check outside it, and how to handle the group chat tonight without taking sides. Include a short message asking everyone to stop forwarding it until we know.",
+      "use": "chat",
+      "asks": [
+        "someone shared a conversation where i supposedly insulted my boss",
+        "i can't find this tweet in her profile",
+        "how hard is it to forge a bank balance",
+        "newspaper denies running that front cover"
+      ]
+    },
+    {
+      "title": "AI image tells",
+      "aka": [
+        "Signs of an AI-generated image"
+      ],
+      "plain": [
+        "strange hands or garbled words that give away a computer made picture",
+        "how to spot that a photo was generated"
+      ],
+      "definition": "Small mistakes that suggest a picture came from a generator: odd fingers, unreadable signs, wrong reflections, repeated textures or objects that run into each other. Finding some is a clue, and finding none tells you nothing.",
+      "sentence": "I looked for AI image tells and found one: the reflection in the window has an extra chair.",
+      "method": "Point out possible generation errors in the image, mark how strong each clue is, and never call an image real just because none appear.",
+      "prompt": "A dog groomer's ad shows a poodle that somebody online calls AI-made. The photo is attached. Go through AI image tells one at a time: paws, lettering, reflections, leash and collar, repeated curls in the coat. Describe what you see before you judge, and give an ordinary explanation too, such as motion blur. Then say what evidence outside the picture would decide it.",
+      "use": "chat",
+      "asks": [
+        "menu behind her has letters that aren't letters",
+        "the woman has three thumbs",
+        "this puppy ad looks too perfect",
+        "earrings don't match and the fence melts into the wall"
+      ],
+      "caution": "Newer generators often get hands and text right, so a clean image proves nothing. AI detectors err both ways: their score is no proof.",
+      "source": "https://gijn.org/resource/guide-detecting-ai-generated-content/"
+    },
+    {
+      "title": "Open-source intelligence",
+      "aka": [
+        "OSINT",
+        "Open-source investigation"
+      ],
+      "plain": [
+        "finding things out from public maps and posts and records",
+        "detective work using only what anyone can see"
+      ],
+      "definition": "Finding facts from material anyone can lawfully reach, such as maps, posts, records, photos and news. The skill lies in combining and checking it, and it has nothing to do with open-source software.",
+      "sentence": "Everything in the report came from open-source intelligence, so any reader can retrace the steps.",
+      "method": "Use only lawfully public material, log every source and step so that someone else can repeat them, and state how sure each finding is.",
+      "prompt": "Plan a small open-source intelligence project in Pima County, Arizona. Question: who owns the empty lot at the end of our street, and has anyone applied to build on it? List the public records to check in order, what each can and can't show, and how to log what I find. Stay with records about the property. Beyond the name on the deed, collect nothing personal about the owner, and don't contact anyone yet.",
+      "use": "chat",
+      "asks": [
+        "how did those hobbyists locate the missing plane",
+        "want to look into illegal dumping without special access",
+        "job ad wants someone good at searching what's freely available",
+        "is it legal to dig through company filings"
+      ],
+      "listed": [
+        "https://josephstreeter.github.io/docs/security/osint/07-glossary.html",
+        "https://www.disinfo.eu/publications/disinformation-glossary-150-terms-to-understand-the-information-disorder/"
+      ]
+    },
+    {
+      "title": "Social media intelligence",
+      "aka": [
+        "SOCMINT",
+        "Social media investigation"
+      ],
+      "plain": [
+        "learning what is going on from public posts and profiles",
+        "watching what people say online to understand an event"
+      ],
+      "definition": "Research built on public social posts, profiles and networks, for example to follow a storm as it unfolds. What is visible isn't always fair to use, because privacy law, platform rules and ethics still apply.",
+      "sentence": "Our social media intelligence was good on where the crowd moved and useless on how many were there.",
+      "method": "Collect only public posts about the event, remove usernames, record time and link for each, and warn where the posts may not represent everyone.",
+      "prompt": "A storm hit our county on Saturday. The attached spreadsheet has 120 public posts about blocked roads, with time and place. Turn this social media intelligence into a list for the road crew: latest report per road, roads with only one report marked, no usernames. State that silence about a road doesn't mean it's open.",
+      "use": "chat",
+      "asks": [
+        "how did residents describe the outage as it happened",
+        "which hashtags came up during the strike",
+        "can a landlord read my tweets before renting to me",
+        "aid group wants to know where families are stuck"
+      ],
+      "listed": [
+        "https://josephstreeter.github.io/docs/security/osint/07-glossary.html",
+        "https://cloudstreet-dev.github.io/The-Open-Source-Intelligence-Bible/appendices/appendix-d-glossary"
+      ]
+    },
+    {
+      "title": "Intelligence disciplines",
+      "aka": [
+        "Collection disciplines"
+      ],
+      "plain": [
+        "the different ways spies and analysts gather information",
+        "what the abbreviations ending in int mean"
+      ],
+      "definition": "Kinds of intelligence named by how it is collected. HUMINT comes from people, SIGINT from signals such as radio, GEOINT and IMINT from maps and images, and OSINT from open, public sources.",
+      "sentence": "The course starts with the intelligence disciplines, then spends a month on OSINT, the one anyone can practice.",
+      "method": "Group the evidence by how it was gathered: people, signals, images and maps, or public sources, and note the typical weakness of each group.",
+      "prompt": "I'm designing a board game about building bridges in wartime, and each player controls one of the intelligence disciplines: HUMINT, SIGINT, IMINT or OSINT. For each, tell me what it can reveal, what it can't see, one way it gets fooled, and a game effect in under 15 words. Keep the four balanced, and say where you've simplified real practice.",
+      "use": "chat",
+      "asks": [
+        "what's the difference between a secret agent and a satellite expert",
+        "show keeps mentioning listening stations and informants",
+        "want to understand the jobs at a spy agency",
+        "what snooping can regular folks do"
+      ],
+      "listed": [
+        "https://josephstreeter.github.io/docs/security/osint/07-glossary.html",
+        "https://cloudstreet-dev.github.io/The-Open-Source-Intelligence-Bible/appendices/appendix-d-glossary"
+      ]
+    },
+    {
+      "title": "Bot account",
+      "aka": [
+        "Social bot",
+        "Automated account"
+      ],
+      "plain": [
+        "a profile run by a program instead of a person",
+        "an account that posts all day and never sleeps"
+      ],
+      "definition": "A social media account run by software that posts, likes or follows, sometimes at large scale. Some are open and useful, like earthquake alerts, and the trouble comes from those that pose as people.",
+      "sentence": "She posts every eleven minutes around the clock, so either it's a bot account or she needs a nap.",
+      "method": "List signs of automation, such as posting rhythm, repeated text and profile gaps, with a fair human explanation for each, and give a likelihood, not a verdict.",
+      "prompt": "Is this a bot account? Created in March, 14,000 posts since then, active at every hour, replies within 20 seconds, the same six sentences about a water filter. Weigh each sign against the best innocent explanation, then give me a likelihood and tell me what else to look at without contacting the account.",
+      "use": "chat",
+      "asks": [
+        "forty replies in one second with the same sentence",
+        "user named emily84736251 hearts everything i write",
+        "is this commenter a real human",
+        "can i set up something that tweets storm warnings by itself"
+      ],
+      "caution": "Detection tools often misjudge real people, so treat a bot score as a hint."
+    },
+    {
+      "title": "Fake followers",
+      "aka": [
+        "Bought followers",
+        "Fake engagement"
+      ],
+      "plain": [
+        "paid likes that make an account look popular",
+        "a huge audience that never comments"
+      ],
+      "definition": "Paid or automated followers, likes and views that make an account look more popular or trusted than it is. Signs include sudden jumps, very little real conversation and followers with empty profiles.",
+      "sentence": "Half of them are fake followers, which explains why a post to 90,000 people sold two aprons.",
+      "method": "Estimate how much of an audience looks real by comparing growth, comments and follower profiles, show the numbers, and state how uncertain the estimate is.",
+      "prompt": "Our frozen dumpling brand has $1,200 to spend on one food creator, and I worry about fake followers.\nA: 84,000 followers, on average 210 likes and 4 comments per post, gained 30,000 in one week in May.\nB: 9,500 followers, on average 640 likes and 55 comments, steady growth.\nWork out both engagement rates. Say what looks odd and what could explain it innocently, then list three things to request from each creator before we sign.",
+      "use": "chat",
+      "asks": [
+        "influencer with 200k and eleven hearts per photo",
+        "agency offers five thousand fans for twenty dollars",
+        "before we sponsor her are those numbers legit",
+        "count shot up overnight and then dropped"
+      ],
+      "caution": "United States rules ban buying or selling fake followers to mislead people for business.",
+      "listed": [
+        "https://firstdraftnews.org/wp-content/uploads/2018/07/infoDisorder_glossary.pdf?x19006"
+      ]
+    },
+    {
+      "title": "Sock puppet account",
+      "aka": [
+        "Sock puppet",
+        "Sockpuppet"
+      ],
+      "plain": [
+        "a fake identity someone uses to agree with themselves online",
+        "pretending to be a different person in the comments"
+      ],
+      "definition": "A false identity someone runs to deceive others, for example to praise their own work. Some investigators also use one to browse unseen, which many platforms forbid. An openly declared second account is not one.",
+      "sentence": "Two of the five voices in that argument were the author's own sock puppet accounts.",
+      "method": "Compare the accounts' wording, timing and interests for signs of one hidden owner, list evidence for and against, and avoid naming anyone publicly.",
+      "prompt": "I moderate a forum about cast-iron pans. \"RustyPete\" and \"PanLady\" post within minutes of each other, make the same spelling mistake (\"seasonning\") and defend the same seller. One may be a sock puppet account, or they may be a married couple. List the evidence for each explanation, what else a moderator may fairly look at, and a neutral private message to send both. Don't advise a ban yet.",
+      "use": "chat",
+      "asks": [
+        "shop owner seems to be praising his own place under another name",
+        "three users defend the author and all write alike",
+        "same typos in both profiles",
+        "the wiki banned him for being four editors"
+      ],
+      "listed": [
+        "https://josephstreeter.github.io/docs/security/osint/07-glossary.html",
+        "https://www.disinfo.eu/publications/disinformation-glossary-150-terms-to-understand-the-information-disorder/"
+      ]
+    },
+    {
+      "title": "Impersonation account",
+      "aka": [
+        "Imposter account",
+        "Lookalike account",
+        "Impersonator account"
+      ],
+      "plain": [
+        "a profile pretending to be a real person or company",
+        "someone copied my photos and is messaging my friends"
+      ],
+      "definition": "An account that pretends to be a real person or organization, usually by copying the name, pictures and style. Many run scams, so check the handle letter by letter and ask through a channel you already know.",
+      "sentence": "That's an impersonation account: our handle has no underscore, and we never ask for card numbers.",
+      "method": "Compare the suspicious profile with the official one, list every difference in handle, links, age and requests, and draft a report to the platform.",
+      "prompt": "Someone set up an impersonation account for our shop, which sells tile adhesive. Same logo, one extra letter in the name, and it tells customers they've won a prize and must pay $9 for shipping. Write three things: a warning for our real page that doesn't link to the fake one, a short report to the platform with the evidence to attach, and a reply for customers who already paid, telling them to call their bank right away.",
+      "use": "chat",
+      "asks": [
+        "customers got a prize notice from a page with our logo",
+        "grandma has a second request from her own sister",
+        "there's one extra dot in the username",
+        "how do i get this copycat taken down"
+      ]
+    },
+    {
+      "title": "Account history check",
+      "aka": [
+        "Account age check",
+        "Profile vetting"
+      ],
+      "plain": [
+        "looking at how old a profile is and what it posted before",
+        "seeing if an account suddenly changed topic"
+      ],
+      "definition": "Looking at when an account began, what it has posted, how often its name changed and whom it follows, before trusting it. An old account can still have been sold or hacked, so watch for sudden shifts.",
+      "sentence": "Do an account history check on him: the page was about fishing until May, and now it only sells concert tickets.",
+      "method": "Summarize the account's age, past topics, name changes and gaps from what is public, and point out sudden shifts without guessing at the reason.",
+      "prompt": "I'm about to pay $1,900 for a used electric cargo bike from someone I know only online. Walk me through a five-minute account history check on my phone, using what's public on the seller's profile. What should reassure me, what means nothing, and what should stop me? Finish with the safest way to see the bike and pay.",
+      "use": "chat",
+      "asks": [
+        "seller joined yesterday and wants a deposit",
+        "used to be a gardening page and now it's all crypto",
+        "should i accept the invite from this recruiter",
+        "lots of selfies but nothing earlier than june"
+      ]
+    },
+    {
+      "title": "Verified badge",
+      "aka": [
+        "Blue check",
+        "Verification badge"
+      ],
+      "plain": [
+        "the little check mark next to a name online",
+        "does that small icon mean the account is really them"
+      ],
+      "definition": "A mark a platform puts beside an account name. Depending on the site, it may mean that identity was checked, that someone pays a monthly fee, or both, so look up what it means there.",
+      "sentence": "The blue check only tells me he pays for the subscription, so call the office and ask if it's really him.",
+      "method": "Do not treat a platform's check mark as proof: say what it means on that site today, link the rule, and confirm identity another way.",
+      "prompt": "What does a verified badge mean today on four large social platforms? For each: what gets checked, whether it can be bought, which colors exist, and a link to the official help page with the date you read it. Rules change often, so mark anything you couldn't confirm. Then write one sentence my dad can remember when a \"verified\" stranger messages him.",
+      "use": "chat",
+      "asks": [
+        "page with the symbol asked me for a gift card",
+        "do celebrities pay to get that now",
+        "what's the difference between the gold one and the gray one",
+        "my shop wants to seem more official"
+      ]
+    },
+    {
+      "title": "Username search",
+      "aka": [
+        "Handle search",
+        "Username lookup"
+      ],
+      "plain": [
+        "looking for the same screen name on other websites",
+        "seeing where else a person uses that nickname"
+      ],
+      "definition": "Looking for one account name across many sites to connect profiles or find forgotten ones. Different people often pick the same name, so confirm with a second detail before linking them.",
+      "sentence": "I ran a username search on my old gamer tag and found a forum profile with my home address on it.",
+      "method": "Look up where this account name appears publicly, group profiles by how likely they share one owner, say what links them, and leave out home addresses and family details.",
+      "prompt": "I start a new job on Monday and want to clean up my own online past. I've used the handles \"nikhil_spins\" and \"spinnerNik88\" since 2009. Plan a username search on myself: which kinds of sites to check, how to tell my old profiles from a stranger's, and how to ask for deletion.",
+      "use": "chat",
+      "asks": [
+        "i forgot what i signed up for in high school",
+        "want my shop to be called one thing on every platform",
+        "old gaming tag leads straight to my job page",
+        "is the artist here also the one selling prints over there"
+      ],
+      "caution": "Do not use it to follow, expose or pressure a private person.",
+      "listed": [
+        "https://josephstreeter.github.io/docs/security/osint/07-glossary.html"
+      ]
+    },
+    {
+      "title": "Pivoting",
+      "aka": [
+        "Pivot on a detail"
+      ],
+      "plain": [
+        "using one clue you are sure of to find the next one",
+        "jumping from an email address to other linked records"
+      ],
+      "definition": "In research on public material, using one confirmed detail, such as a username, logo or address, to reach the next account or record. Each jump needs its own check, or one wrong link spoils the chain.",
+      "sentence": "Pivoting on the phone number gave us two more ads with the same photos.",
+      "method": "From each confirmed detail, suggest the next public record or account it could lead to, log how strong each link is, and leave private people's home and family life out.",
+      "prompt": "Three rental ads in our town look like one scam, and I'm writing a warning for tenants. All I have confirmed is a phone number and a photo of a dish rack by a green-tiled window that appears in all three. Show me how pivoting from each detail could lead to other public ads or reports. Use a table: detail, where it led, how sure. Tell me when to stop and hand it to the police.",
+      "use": "chat",
+      "asks": [
+        "only have a business card and want to know who's behind it",
+        "same phone number shows up on three rental ads",
+        "company mailbox is shared by forty other firms",
+        "stuck in my digging what do i follow now"
+      ],
+      "caution": "In network security the word means something else: moving on from one hacked computer to others.",
+      "listed": [
+        "https://cloudstreet-dev.github.io/The-Open-Source-Intelligence-Bible/appendices/appendix-d-glossary"
+      ]
+    },
+    {
+      "title": "Mosaic effect",
+      "aka": [
+        "Mosaic theory",
+        "Data aggregation problem"
+      ],
+      "plain": [
+        "small harmless facts that reveal a secret when combined",
+        "piecing together someone's private life from public bits"
+      ],
+      "definition": "When separate pieces of ordinary public information give away something sensitive once they are put together. A school logo, a street corner and a weekly schedule can add up to a child's location.",
+      "sentence": "No single photo gives it away, but with the mosaic effect anyone could work out when the house is empty.",
+      "method": "Before publishing, check what a stranger could work out by combining this material with other public facts, and suggest what to blur, delay or drop.",
+      "prompt": "Our swim club plans to post a team photo in school shirts, the practice schedule, a map of the carpool stops and the kids' first names. Each seems harmless. Check for the mosaic effect: what could a stranger work out from all four together? Rank the risks, then suggest the smallest changes that fix them.",
+      "use": "chat",
+      "asks": [
+        "jogging map plus a birthday post shows where she lives",
+        "we removed names but patients can still be recognized",
+        "is it risky to post our guards' shifts and a floor plan",
+        "each spreadsheet looks fine alone"
+      ],
+      "caution": "In finance, mosaic theory means something else: judging a company from many small legal clues.",
+      "listed": [
+        "https://cloudstreet-dev.github.io/The-Open-Source-Intelligence-Bible/appendices/appendix-d-glossary"
+      ]
+    },
+    {
+      "title": "Backgrounding a person",
+      "aka": [
+        "Background search",
+        "People search"
+      ],
+      "plain": [
+        "finding out who someone is from public records and old news",
+        "reading up on a person before a meeting or an interview"
+      ],
+      "definition": "Building a sourced picture of someone from records, profiles and past coverage, with each fact tied to where it was found. Common names cause mix-ups, so confirm that every item belongs to the right individual.",
+      "sentence": "Backgrounding a person with a name that common takes two days, because half the records belong to someone else.",
+      "method": "Gather only public facts relevant to the person's professional role, link each one, note possible mix-ups with namesakes, and leave out private life.",
+      "prompt": "On Friday I introduce Rosalind Okafor, a tea grower and author, to an audience of 200. She sent a two-line bio and is happy for me to look her up. Plan how to go about backgrounding a person for this: what to search and in which order, how to be sure it's the right Rosalind Okafor, and what to leave out. Then write three questions so that she can confirm the facts herself.",
+      "use": "chat",
+      "asks": [
+        "speaker bio says he won an olympic medal",
+        "is the roofer licensed and has he been sued",
+        "hosting a chef tomorrow and i know nothing about her",
+        "new business partner seems too good to be true"
+      ],
+      "caution": "Checks for jobs, housing or credit have their own legal rules, and stalking or harassment is illegal.",
+      "listed": [
+        "https://ftc.gov/business-guidance/resources/background-checks-what-employers-need-know"
+      ]
+    },
+    {
+      "title": "Reverse phone and email lookup",
+      "aka": [
+        "Reverse phone lookup",
+        "Reverse email lookup"
+      ],
+      "plain": [
+        "finding out who is calling from an unknown number",
+        "typing in an email address to see who owns it"
+      ],
+      "definition": "Searching a phone number or email address to learn who may be behind it. Caller ID and sender names can be faked, so a hit shows who the number belongs to, not who really contacted you.",
+      "sentence": "The reverse phone lookup says it's the tax office's number, but the caller could still be faking it.",
+      "method": "Look up the number or address in public listings and scam reports, say how reliable each hit is, and do not suggest calling back.",
+      "prompt": "My mom, in the United States, got a voicemail from \"the tax office\" telling her to call 202-555-0147 today. Walk me through a free reverse phone and email lookup, and explain why the number on her screen may be forged. Then write her four simple sentences on how to reach the real tax agency.",
+      "use": "chat",
+      "asks": [
+        "three missed rings today from a strange area code",
+        "a message from billing at a firm i've never heard of",
+        "who keeps texting me about my car warranty",
+        "somebody left a voicemail and no name"
+      ],
+      "caution": "Use it to judge a message, not to track down or confront a private person."
+    },
+    {
+      "title": "Domain lookup",
+      "aka": [
+        "WHOIS lookup",
+        "Domain registration lookup",
+        "Domain age check",
+        "WHOIS"
+      ],
+      "plain": [
+        "finding out when a website was registered and by whom",
+        "checking if a shop's web address is only a week old"
+      ],
+      "definition": "Checking when a web address was registered, through which company and, if shown, by whom. Owner names are often hidden for privacy. The old WHOIS system is giving way to a newer one called RDAP.",
+      "sentence": "Run a domain lookup first, because a bank founded in 1890 shouldn't have a website from last Tuesday.",
+      "method": "Check the registration date and registrar of the web address, link the record, and compare them with what the site claims about itself.",
+      "prompt": "A shop sells water filters at 80 percent off and says it has been in business since 2003. My domain lookup shows the address was registered 19 days ago, with the owner hidden. Which of those facts should worry me and which is normal? Give me three more checks that take a minute each, then a straight answer: do I enter my card?",
+      "use": "chat",
+      "asks": [
+        "too cheap sneaker store i've never heard of",
+        "news page says since 1995 but something's off",
+        "who do i contact about my article being copied on another site",
+        "bank email links to a strange dot com"
+      ],
+      "source": "https://icann.org/en/announcements/details/icann-update-launching-rdap-sunsetting-whois-27-01-2025-en"
+    },
+    {
+      "title": "Network analysis of accounts",
+      "aka": [
+        "Link analysis",
+        "Social network analysis"
+      ],
+      "plain": [
+        "drawing a map of who shares whom to find groups",
+        "showing that many profiles act together"
+      ],
+      "definition": "Mapping who shares, follows or mentions whom as dots and lines, to spot clusters, central accounts and signs of coordination. Close links show contact or a common interest, not proof of a secret plan.",
+      "sentence": "Our network analysis of accounts shows two clusters that never talk, joined by one very busy page.",
+      "method": "Build a map of accounts and the links between them, find clusters and the busiest connectors, and give innocent explanations alongside signs of coordination.",
+      "prompt": "With Python, pandas and networkx, write a network analysis of accounts from shares.csv, which has the columns sharer, original_poster, url and shared_at (UTC). Build a directed graph weighted by number of shares. Report the ten accounts shared most, the clusters, and every pair that posted the same url within 60 seconds at least five times. Replace names with short hashes in all output, keep the thresholds at the top of the file, and add a test on a tiny made-up dataset. Print a reminder that timing alone doesn't prove coordination.",
+      "use": "code",
+      "asks": [
+        "fifty pages put up the same meme within a minute",
+        "is this a grassroots campaign or one office",
+        "want a diagram of who retweets who",
+        "a handful of users start every rumor in our forum"
+      ],
+      "listed": [
+        "https://josephstreeter.github.io/docs/security/osint/07-glossary.html"
+      ]
+    },
+    {
+      "title": "Flight and ship tracking",
+      "aka": [
+        "Flight tracking",
+        "Ship tracking",
+        "Vessel tracking"
+      ],
+      "plain": [
+        "following planes and boats on a live map",
+        "checking if a boat was really where they said it was"
+      ],
+      "definition": "Using the position signals that aircraft (ADS-B) and ships (AIS) send out to test claims about movements. Signals can be switched off, faked or out of range, so a gap doesn't prove that nothing was there.",
+      "sentence": "Flight tracking shows the plane turned back over the coast an hour before the airline said anything.",
+      "method": "Check public position records for the craft and time in question, give the source and gaps, and treat missing signals as unknown, not as absence.",
+      "prompt": "A company says its 5:40 a.m. ferry on October 12 \"never stopped.\" Passengers say it left the terminal at dawn and then drifted for half an hour. How could ship tracking settle this? Explain what AIS data would show, where past tracks can be found, free or paid, and what a gap in the signal could mean. Then give me careful wording to use if the track is incomplete.",
+      "use": "chat",
+      "asks": [
+        "what is that helicopter circling over my house",
+        "container with my furniture is late where is it",
+        "they swear the tanker never entered the port",
+        "which jet made that loud noise at 3am"
+      ],
+      "listed": [
+        "https://cloudstreet-dev.github.io/The-Open-Source-Intelligence-Bible/appendices/appendix-d-glossary"
+      ]
+    },
+    {
+      "title": "Evidence capture",
+      "aka": [
+        "Preserving online evidence",
+        "Archiving a post",
+        "Capture before deletion",
+        "Archive it before it disappears"
+      ],
+      "plain": [
+        "saving a web page or post before someone deletes it",
+        "keeping a copy with the link and time as proof"
+      ],
+      "definition": "Recording a page, post or video with its address, the time and a full copy while it is still there. An outside archive copy is stronger than a screenshot alone, because anyone can check it.",
+      "sentence": "Archive it before it disappears: link, time, full page, and one copy with somebody who isn't us.",
+      "method": "For every online item, record the full address, date and time with zone, an archived copy and a saved file, and note who captured it.",
+      "prompt": "An online seller promised \"free returns for 90 days\" on a $240 set of cast-iron pans, and I expect that line to vanish once I complain. Give me an evidence capture routine I can finish in ten minutes on a laptop: what to save, how to show the date and address, how to get an outside archive copy, and how to name the files. Say which parts of using it in small claims court depend on where I live.",
+      "use": "chat",
+      "asks": [
+        "he'll erase those threats once he sees my complaint",
+        "landlord's ad still lists the old rent",
+        "how do i store a story that's gone in 24 hours",
+        "will a judge accept a picture of my phone"
+      ]
+    },
+    {
+      "title": "Operational security",
+      "aka": [
+        "OPSEC"
+      ],
+      "plain": [
+        "not giving away who you are or what you are planning while you research",
+        "keeping your real name out of the accounts you use"
+      ],
+      "definition": "Protecting your identity, sources and plans by asking what an opponent could learn from small traces, and then closing those gaps. The idea comes from the military and now covers reporting, research and daily life online.",
+      "sentence": "Good operational security starts with the dull stuff: a separate browser, a work number, and no selfies from the stakeout.",
+      "method": "Before the research starts, list what the other side could learn about me from each step, and suggest a simple safeguard for each.",
+      "prompt": "I'm a volunteer reporter looking into a firm that dumps waste near our river, and its owner knows everyone in town. Help me with operational security for ordinary, legal research. What could give me away, from profile views to photo locations to loose talk? Pick the five habits that matter most, in order, and say why. Skip anything that needs expert skills, and tell me when to ask a press freedom group or a lawyer for help.",
+      "use": "chat",
+      "asks": [
+        "the firm i'm looking into can see who viewed its page",
+        "don't want the scammer to get my home address",
+        "is my work laptop ok for this",
+        "our volunteers keep posting the meeting place"
+      ],
+      "listed": [
+        "https://josephstreeter.github.io/docs/security/osint/07-glossary.html",
+        "https://cloudstreet-dev.github.io/The-Open-Source-Intelligence-Bible/appendices/appendix-d-glossary"
+      ]
+    },
+    {
+      "title": "Passive and active collection",
+      "aka": [
+        "Passive collection",
+        "Active collection",
+        "Passive reconnaissance",
+        "Active reconnaissance"
+      ],
+      "plain": [
+        "just looking versus actually contacting the target",
+        "researching quietly without the other side noticing"
+      ],
+      "definition": "Passive means studying open material without touching the target. Active means messaging, following or probing it, which can bring better answers but may alert people and raises more legal and ethical limits.",
+      "sentence": "Stay with passive collection this week, and we'll talk about calls once the lawyer has seen the plan.",
+      "method": "Sort each research step by whether the other side could notice it, do the unnoticeable ones first, and ask me before anything that makes contact.",
+      "prompt": "Sort these steps into passive and active collection for a school project on our local water company: reading its annual report, following its page, calling the help line, looking at satellite images of the plant, emailing a former worker, checking court records, walking past the gate. Say whether the company could notice each one, flag any that need a teacher's or parent's permission, and put them in a sensible order.",
+      "use": "chat",
+      "asks": [
+        "can the company tell that i visited its site",
+        "is a friend request allowed while i investigate",
+        "should i read everything before i make the call",
+        "our tester pinged the server and it set off an alarm"
+      ],
+      "listed": [
+        "https://josephstreeter.github.io/docs/security/osint/07-glossary.html",
+        "https://cloudstreet-dev.github.io/The-Open-Source-Intelligence-Bible/appendices/appendix-d-glossary"
+      ]
+    }
+  ]
+}

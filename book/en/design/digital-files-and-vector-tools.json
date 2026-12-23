@@ -1,0 +1,615 @@
+{
+  "topic": "Digital files and vector tools",
+  "art": "pen",
+  "entries": [
+    {
+      "title": "Vector graphic",
+      "aka": [
+        "Vector",
+        "Vector image",
+        "Vector file",
+        "Vector format"
+      ],
+      "plain": [
+        "picture that stays sharp at any size",
+        "my logo gets blurry when I make it big",
+        "drawing made of lines instead of tiny squares"
+      ],
+      "definition": "An image stored as points, lines and filled shapes instead of a grid of pixels. It can grow from a pen to a truck without going blurry, which suits logos, icons and signs, but not photographs.",
+      "sentence": "The sign shop sent back your logo because it's a tiny JPEG, and they need a vector graphic.",
+      "method": "Draw it with clean shapes, flat fills and as few points as possible, with no photo texture or blur, so that it stays sharp at every size.",
+      "prompt": "Draw a logo for a ladder repair shop as a vector graphic, returned as one SVG file. A ladder leans to the right, and its two top rungs form a check mark. One color, #1F4E3D, transparent background, viewBox 0 0 200 200, at most eight simple shapes, no gradients or embedded pictures. It must still read at 16 pixels.",
+      "use": "chat",
+      "asks": [
+        "blow up the logo for a truck without fuzz",
+        "should i ask for an svg or a png for the shop window",
+        "tshirt printer rejected my jpg",
+        "draw a sign that scales from pen to billboard"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Lumel",
+        "https://magichour.ai/glossary"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "File formats and color management"
+        }
+      ]
+    },
+    {
+      "title": "Effective resolution",
+      "aka": [
+        "Effective PPI"
+      ],
+      "plain": [
+        "my photo was sharp until I stretched it across the page",
+        "how many dots are left per inch after I enlarge it",
+        "is this picture big enough for the size I want"
+      ],
+      "definition": "Pixels per inch that a picture really has at the size it is placed on the page. Doubling the width of a 300 ppi image in the layout cuts it to 150, so it prints softer.",
+      "sentence": "The file says 300, but you enlarged it four times, so the effective resolution is only 75.",
+      "method": "Divide each picture's pixel width by its placed width in inches, compare the result with what the print method needs, and flag every image that falls short.",
+      "prompt": "Check the effective resolution of four pictures in a park ranger's printed trail guide. Map: 3,000 pixels wide, placed 10 inches wide. Heron: 1,200 pixels, placed 8 inches. Badge: 900 pixels, placed 3 inches. Cover valley: 2,550 pixels, wrapped 17 inches across back and front. Show the division for each, mark anything under 250 ppi, and give the widest size at which each weak one would still pass. Then tell me which photo to reshoot first and why.",
+      "use": "chat",
+      "asks": [
+        "can i blow up this phone shot into a wall poster",
+        "camera file is 12 megapixels but the brochure came out fuzzy",
+        "how large can i go before it turns blurry",
+        "the upload tool says low quality about my snapshot",
+        "will grandma's scanned portrait hold up on a banner"
+      ],
+      "caution": "Raising the ppi number in software invents pixels; it does not bring back real detail."
+    },
+    {
+      "title": "Path",
+      "aka": [
+        "Vector path",
+        "Shape path"
+      ],
+      "plain": [
+        "the line that makes the edge of a shape in a drawing program",
+        "points joined by straight or curved lines",
+        "the invisible outline I can color or fill"
+      ],
+      "definition": "A line or outline in vector software, defined by points and the straight or curved segments between them. An open one has two ends, while a closed one can be filled with color. It stays invisible until it gets a stroke or a fill.",
+      "sentence": "The bottom of the boat won't fill because the path is still open, right there near the last point.",
+      "method": "Draw each shape with one closed outline, use only the points it needs, and put them at corners and at the far ends of curves.",
+      "prompt": "This SVG icon of a camping stove looks fine, but our cutting machine stops at every tiny bump: [paste the SVG code]. Clean up each path. Close any open shape, remove doubled points, join the short pieces that should be one line, and round coordinates to one decimal place. The outline may not move by more than half a unit. Return the new code, then a small table with each path, the number of points before and after, and anything you weren't sure about.",
+      "use": "chat",
+      "asks": [
+        "how do i bend text around a circle",
+        "line with anchor points in illustrator",
+        "close the outline so i can pour color into it",
+        "laser cutter follows which line"
+      ],
+      "listed": [
+        "https://magichour.ai/glossary"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Layers and editing tools"
+        }
+      ]
+    },
+    {
+      "title": "Anchor point",
+      "aka": [
+        "Node",
+        "Vector point"
+      ],
+      "plain": [
+        "the little squares I drag to change a drawn line",
+        "the dot where a curve starts or turns",
+        "one of the spots that hold an outline in place"
+      ],
+      "definition": "Marker on a vector path that fixes where a segment begins, ends or changes direction. A corner point makes a sharp turn, and a smooth point has two handles that shape the curve on each side.",
+      "sentence": "Delete that extra anchor point near the ear and the curve will calm down by itself.",
+      "method": "Put points only where the outline turns sharply or changes the direction of its curve, make each one clearly a corner or a smooth point, and use as few as possible.",
+      "prompt": "Draw a tea leaf as inline SVG, 300 by 300, using exactly four anchor points: a corner at the tip, a corner at the stem, and one smooth point at the widest part of each side. Show each anchor point as a red dot and its handles as thin gray lines. Add a checkbox that hides them, so students can compare. Plain HTML and JavaScript in one file, no libraries.",
+      "use": "code",
+      "asks": [
+        "my leaf sketch has a bump and i can't flatten it",
+        "tiny boxes appear when i click the drawing with the white arrow",
+        "how do i switch something pointy to a rounded bend in inkscape",
+        "my traced logo has hundreds of specks along the edge"
+      ]
+    },
+    {
+      "title": "Bézier curve",
+      "aka": [
+        "Bézier handles"
+      ],
+      "plain": [
+        "how to draw a smooth bend with little levers on the points",
+        "the curve tool with handles I pull",
+        "why do my hand-drawn curves look lumpy"
+      ],
+      "definition": "A smooth curve defined by its end points and by control points that pull it into shape. In drawing programs these appear as handles: their direction sets where the line heads, and their length sets how strongly it bends.",
+      "sentence": "You've got nine points on that S, and two good Bézier curves would do the same job without the lumps.",
+      "method": "Use smooth curves with as few points as possible. Put points at the widest and highest parts of the shape, and keep the handles on both sides in one straight line.",
+      "prompt": "Write a small teaching page in plain HTML, SVG and JavaScript that lets a driving instructor's students play with a cubic Bézier curve. Show one road-like curve between two fixed points and two draggable round handles joined to them by thin lines. Update the path while dragging, and print the \"C\" command under it with whole numbers. Support mouse, touch and arrow keys. Add three buttons that load a gentle bend, a hairpin and an S-shape. No libraries, one file.",
+      "use": "code",
+      "asks": [
+        "pen tool drives me crazy",
+        "smooth car outline in illustrator",
+        "those whiskers sticking out of the dot",
+        "animation easing editor with two knobs"
+      ],
+      "listed": [
+        "https://magichour.ai/glossary",
+        "https://morphic.com/3d-glossary"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Layers and editing tools"
+        }
+      ]
+    },
+    {
+      "title": "Compound path",
+      "aka": [],
+      "plain": [
+        "make a real see-through hole in the middle of a shape",
+        "the center of my letter O filled in with color",
+        "turn a ring and its opening into one object"
+      ],
+      "definition": "Two or more outlines joined into one object, where an inner outline knocks a transparent hole in the outer one. The letter O works this way: background shows through its center.",
+      "sentence": "That white circle is just sitting on top; make it a compound path so the van color shows through.",
+      "method": "Join the outer and inner outlines into one shape and make every inner area truly transparent, never covered with a white patch that imitates a hole.",
+      "prompt": "Create an SVG icon for a parking app: a solid round map pin with the letter P cut out of it. Use one compound path, a single path element with fill-rule set to evenodd, so the letter is a real hole and the small island inside the P stays solid. No white shape on top, no text element. Show it at 24, 64 and 256 pixels over CSS stripes, so I can check that they run through the letter.",
+      "use": "code",
+      "asks": [
+        "donut icon appears as a solid circle on our site",
+        "the window in my house logo should reveal the photo behind it",
+        "vinyl cutter ignored the inside of the capital a",
+        "can one symbol be empty at the core without a white patch on top"
+      ],
+      "caution": "If the hole fills in after export, check the fill rule and the direction of the inner path.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/fill-rule"
+    },
+    {
+      "title": "Boolean operations",
+      "aka": [
+        "Boolean modeling"
+      ],
+      "plain": [
+        "cut one shape out of another shape",
+        "join two circles into one single shape",
+        "keep only the part where the shapes overlap"
+      ],
+      "definition": "Ways to build a new shape from two or more others: unite them, subtract one from another, keep only the overlap or remove the overlap. Drawing programs offer them under names such as Pathfinder or Shape Builder, and 3D programs use them on solid objects.",
+      "sentence": "Don't draw the crescent by hand, use Boolean operations and punch one circle out of the other.",
+      "method": "Build each complex shape from simple ones by joining, subtracting or keeping only the overlap. Leave one clean outline at the end, with no hidden pieces underneath.",
+      "prompt": "Teach me to build a padlock icon with Boolean operations, using only circles and rectangles. I work in a free vector program and have never done this. Give numbered steps with exact sizes on a 100 by 100 grid. For each step say which shapes to select, which one must be on top, whether to unite, subtract or intersect, and what I should see afterward. The keyhole must be a real hole, so that a colored background shows through. Warn me at the step where beginners usually lose their original shapes.",
+      "use": "chat",
+      "asks": [
+        "punch a hole in the square",
+        "pathfinder unite minus front",
+        "make a crescent moon from two discs",
+        "merge overlapping bits in tinkercad"
+      ],
+      "caution": "Keep a copy of the original shapes, since a finished cut is hard to change.",
+      "listed": [
+        "https://support.apple.com/guide/pixelmator-pro/939df316f12f/mac"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "3D modeling and materials"
+        }
+      ]
+    },
+    {
+      "title": "Fill and stroke",
+      "aka": [
+        "Fill",
+        "Stroke",
+        "Fill and outline"
+      ],
+      "plain": [
+        "the color inside a shape and the line around it",
+        "how to give my circle a thick border and no inside",
+        "pick the middle color and the edge color separately"
+      ],
+      "definition": "Two paint settings every vector shape has: fill is the color, gradient or pattern inside, and stroke is the line that follows its edge. Either one can be changed or switched off alone.",
+      "sentence": "Keep the fill and stroke in the same blue, only two shades apart, and the icons will feel related.",
+      "method": "Give every shape one flat inside color and one even outline, keep the outline the same thickness everywhere, and use the same two or three colors throughout.",
+      "prompt": "Set of six flat icons for a food court map, two rows of three on off-white: noodle bowl, juice cup, dumpling steamer, taco, tray return, sink. Consistent fill and stroke on all six: solid mustard fill, dark green stroke of one even thickness, rounded corners. No gradients, shadows or lettering. Equal size and spacing, readable on a phone. Square format.",
+      "use": "image",
+      "asks": [
+        "my star is hollow and i need it solid yellow",
+        "how heavy should the contour on my icons be",
+        "tshirt sketch has a black rim i can't get rid of",
+        "want an empty square with just a blue frame in figma"
+      ]
+    },
+    {
+      "title": "Expanded stroke",
+      "aka": [
+        "Outlined stroke",
+        "Outline stroke",
+        "Stroke to path"
+      ],
+      "plain": [
+        "turn a drawn line into a solid shape",
+        "the thin lines of my logo got thicker when I made it small",
+        "make the line part of the shape so its thickness stays in proportion"
+      ],
+      "definition": "Line that has been converted into a filled shape with its own edges. Its thickness now grows and shrinks with the artwork, but you can no longer adjust it with a simple width setting.",
+      "sentence": "Send the sign maker the version with expanded strokes, and keep the original lines for yourself.",
+      "method": "Convert every line in the final artwork into a filled shape so its thickness scales with the whole, and keep a separate editable copy with the original lines.",
+      "prompt": "The logo for Lars's roof-thatching business is a straw bundle drawn with 3 pt lines. On his card, 40 mm wide, it looks right. On the truck door, 800 mm wide, the lines stay 3 pt and almost vanish. Explain why, then give me the steps for an expanded stroke in Illustrator and in Inkscape. Say what I should save first, what I lose by doing it, and how thick the lines will be on the truck afterward.",
+      "use": "chat",
+      "asks": [
+        "my signature mark looks fat on the business card but skinny on the van",
+        "embroidery shop says there is nothing here to stitch",
+        "plotter cuts one groove instead of a band",
+        "how do i lock the weight before emailing the emblem"
+      ]
+    },
+    {
+      "title": "Offset path",
+      "aka": [
+        "Path offset",
+        "Offset outline"
+      ],
+      "plain": [
+        "a bigger outline that follows my shape at the same distance all around",
+        "draw a border exactly a few millimeters outside my logo",
+        "make a slightly smaller copy inside the edge"
+      ],
+      "definition": "New outline drawn at a constant distance outside or inside an existing one. Plain scaling makes the gap uneven on long or uneven shapes, while this keeps it the same all the way around.",
+      "sentence": "Run an offset path at two millimeters first, then round the corners, or the cutter will tear the tips.",
+      "method": "Draw a second outline that follows the shape at one constant distance on every side, with rounded corners, and fill in any gaps too narrow to cut cleanly.",
+      "prompt": "Write a Python script, sticker_lines.py, with shapely and svgpathtools. It reads one closed outline from an SVG measured in millimeters and writes a new SVG with three layers: the original art, a cut line made by an offset path 3 mm outward with round joins, and a safety line 2 mm inward. If the inward version splits into pieces or disappears, print a warning instead of failing. Add pytest tests for a 40 mm square and a thin star.",
+      "use": "code",
+      "asks": [
+        "need a white rim on the sticker before it gets cut",
+        "the bear needs a halo that hugs it evenly",
+        "my cookie cutter design needs a wall 2 mm away from the picture",
+        "i made the star larger and the rim came out lopsided"
+      ]
+    },
+    {
+      "title": "Clean vector paths",
+      "aka": [
+        "Clean paths",
+        "Simplified paths",
+        "Simplify path"
+      ],
+      "plain": [
+        "too many tiny points on my traced drawing",
+        "make the wobbly outline smooth",
+        "tidy a messy logo so machines can cut it"
+      ],
+      "definition": "Outlines built with as few points as the shape needs, smooth curves, closed ends and no stray or doubled pieces. They are easier to edit, load faster and cut or stitch without stutters.",
+      "sentence": "I spent an hour getting clean vector paths out of a logo that somebody had auto-traced from a fax.",
+      "method": "Keep every outline to the fewest points that hold its shape, smooth the curves, close open ends, and remove doubled, overlapping or stray pieces.",
+      "prompt": "The plotter shop rejected an irrigation engineer's logo: a water drop over three furrows, auto-traced, 1,900 points, doubled outlines, two open ends. Write a short brief asking Ama to redraw it with clean vector paths. Say roughly how many points the drop and each furrow need and why, what to delete, which corners must stay sharp, and five checks I can make in outline view before I pay the invoice.",
+      "use": "chat",
+      "asks": [
+        "illustrator turned my fish photo into a jagged mess",
+        "cnc router shakes on every bend of our emblem",
+        "the svg weighs 2 mb for one little tree",
+        "edges look shaky when i zoom in on the crest",
+        "sign shop rejected the art my freelancer delivered"
+      ]
+    },
+    {
+      "title": "Outlined fonts",
+      "aka": [
+        "Outlined text",
+        "Convert text to outlines",
+        "Create outlines",
+        "Outline your fonts",
+        "Convert your type to outlines"
+      ],
+      "plain": [
+        "turn letters into shapes so the printer doesn't need my font",
+        "my text changed to a different typeface on their computer",
+        "make the words part of the drawing"
+      ],
+      "definition": "Text that has been converted into ordinary vector shapes. The file then looks the same on any computer, even without the font installed, but the words can no longer be edited, searched or spell-checked as text.",
+      "sentence": "The badge maker doesn't have our typeface, so send a copy with outlined fonts and keep the live one here.",
+      "method": "Save an editable copy first, then turn all text into shapes in the version for the printer. Check spelling before converting, not after.",
+      "prompt": "Our printer asked for outlined fonts and I don't know what that will do to my file. It's a two-page tenant association newsletter with about 700 words of small text, one headline in a font I bought, and a logo. Tell me what changes when text becomes outlines, whether I should convert everything, only the headline, or send a PDF with fonts embedded instead, and what to ask the printer. Then give me a short checklist in the right order, so I don't destroy my only editable copy.",
+      "use": "chat",
+      "asks": [
+        "tattoo lettering looks different at the sign shop",
+        "missing font warning at the press",
+        "illustrator shift ctrl o",
+        "can i still fix a typo once it is only curves"
+      ],
+      "caution": "Keep an editable copy: outlined text cannot be corrected.",
+      "also": [
+        {
+          "field": "design",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Live text",
+      "aka": [
+        "Editable text"
+      ],
+      "plain": [
+        "words in a design that I can still click and retype",
+        "the price on my poster is just a picture so I can't fix it",
+        "can people find and copy the words in my file"
+      ],
+      "definition": "Lettering stored as real characters with a font, so it can be corrected, searched, translated and read by screen readers. Once it is turned into shapes or pixels, all of that is lost.",
+      "sentence": "Keep the prices as live text until the owner signs off, because they change every Thursday.",
+      "method": "Keep all wording as real, selectable characters with a named font and fallback fonts, never as drawn shapes or part of a picture.",
+      "prompt": "Build a printable SVG price sign, A4 portrait, for Wanjiru's pickled vegetables stall at the fish market. Items: cabbage $6.50, radish $5, cucumber $4.75, mixed jar $8. Every word and price must be live text in its own text element with a clear id, so she can change a number in a plain text editor. Sans-serif stack, prices lined up on the right, readable from two meters.",
+      "use": "code",
+      "asks": [
+        "typo in the finished banner and the letters are frozen",
+        "how do we swap the date on next year's flyer",
+        "blind visitors' software skips the headline because it is an image",
+        "spanish edition needs its own sentence in the same spot",
+        "google does not see what our graphic says"
+      ],
+      "caution": "The other computer needs the same font, or the words will shift. Embed it, or send the printer an outlined copy too."
+    },
+    {
+      "title": "Artboard",
+      "aka": [],
+      "plain": [
+        "one white page inside my design file",
+        "draw all the sizes side by side in one document",
+        "the area that gets saved as a picture"
+      ],
+      "definition": "A separate drawing area inside a design file, one for each page, size or version. Several can sit side by side in one document, and each can be exported alone at its own size.",
+      "sentence": "Put the poster, the ticket and the phone version on three artboards, so we can compare them at a glance.",
+      "method": "Give each size or version its own separate drawing area in one file. Name each area with its use and dimensions, and keep shared parts in the same relative place.",
+      "prompt": "Plan the artboards for a beach safety campaign. One design must become an A3 poster, a square social post, a vertical phone story, a website banner and a 60 by 90 millimeter wallet card. For each artboard give a name, size, color mode, and which parts stay: photo, headline, dates, map, logo. Which one should I design first, and why?",
+      "use": "chat",
+      "asks": [
+        "canvas for each instagram size in illustrator",
+        "export only frame 3",
+        "business card front and back in one document",
+        "how do i add another page in the drawing app"
+      ],
+      "listed": [
+        "https://creativeedgesigns.com/resources/glossary.html"
+      ]
+    },
+    {
+      "title": "Master page",
+      "aka": [
+        "Parent page"
+      ],
+      "plain": [
+        "put the page number on every page without copying it by hand",
+        "one background design that repeats through the whole booklet",
+        "change the header once and it changes everywhere"
+      ],
+      "definition": "Hidden template in layout software that holds what repeats, such as margins, columns, page numbers and headers. Pages based on it update together when the template changes.",
+      "sentence": "Somebody typed the footer by hand on every spread instead of using a master page, so now we have forty different heights.",
+      "method": "Work out which elements repeat, group the pages into a few templates, and list for each one what stays fixed and what changes from page to page.",
+      "prompt": "Plan the master pages for a 96-page field guide by a soil scientist, 120 by 190 mm, to be laid out in InDesign. Page types: 8 chapter openers, 60 soil profile pages with one tall photo and a data strip, 20 text pages, 8 index pages. For each master page, list margins, columns, header, page number position and empty frames. Say which should be based on another one, so that a change of font happens in one place.",
+      "use": "chat",
+      "asks": [
+        "catalog has 80 sheets and i keep pasting the same logo",
+        "footer sits a bit higher on the left than on the right",
+        "indesign won't let me select the chapter name",
+        "how do magazines stay so consistent in every issue"
+      ],
+      "caution": "InDesign now calls these parent pages; older tutorials use the earlier name.",
+      "source": "https://ittrainingcontent.iu.edu/training/indba/files/pc/understanding-doc-parent-pages.c.html"
+    },
+    {
+      "title": "Embedded and linked images",
+      "aka": [
+        "Embedded images",
+        "Linked images"
+      ],
+      "plain": [
+        "the printer opened my file and the photos were missing",
+        "is the picture saved inside the document or somewhere else on my computer",
+        "why is my layout file suddenly so huge"
+      ],
+      "definition": "Two ways a layout holds pictures: embedded ones are stored inside the file, which makes it self-contained but heavy. Linked ones stay outside, so the file is light but breaks when a picture is moved or renamed.",
+      "sentence": "Half the linked images live on Anders's laptop, and Anders is on vacation.",
+      "method": "Check whether each picture is stored inside the file or beside it, list any that are missing or outdated, and give the safest way to send everything together.",
+      "prompt": "My Illustrator poster for a late-night skate at the ice rink opened at the print shop with three gray boxes. My file is 12 MB; each of the three photos is about 40 MB in a folder on my desktop. Explain embedded and linked images using this case. Then compare two fixes, packaging the job and embedding the photos: exact steps, rough final file size, and what happens if the photographer sends a corrected picture tomorrow.",
+      "use": "chat",
+      "asks": [
+        "gray boxes instead of snapshots after i emailed the poster",
+        "reorganized a folder and now indesign displays question marks",
+        "retouched the portrait but the brochure still has the old one",
+        "my flyer is 600 mb and will not upload",
+        "what do i put in the zip for the sign shop"
+      ]
+    },
+    {
+      "title": "EPS",
+      "aka": [
+        "Encapsulated PostScript"
+      ],
+      "plain": [
+        "old kind of logo file the sign maker asks for",
+        "the file won't open on my phone but the printer wants it",
+        "what do I send to the embroidery shop"
+      ],
+      "definition": "An older file format, Encapsulated PostScript, that can hold vector shapes, text and pictures. Printers, sign makers and embroidery shops still ask for it, although PDF and SVG now do most of the same jobs and handle transparency better.",
+      "sentence": "The guy who paints the ferry only takes EPS, so export the logo once more and check it opens.",
+      "method": "Provide the artwork as clean vector shapes with text converted to outlines, solid colors and no transparency, so that older print and sign software can open it.",
+      "prompt": "A shop that makes embroidered patches asked Colette for her logo \"in EPS\". She has a 400-pixel PNG from her website and a PDF from the designer who made it. Explain in plain words which one to start from, and why converting the PNG won't help. Then write the short message asking whether a vector PDF would do as well.",
+      "use": "chat",
+      "asks": [
+        "cap maker asked for a strange format from the nineties",
+        "windows cannot preview the logo they sent",
+        "newspaper ad department needs vector artwork older style",
+        "illustrator save as for stitching"
+      ],
+      "caution": "An EPS can also hold an ordinary pixel picture, so the file ending alone doesn't prove it will scale.",
+      "listed": [
+        "https://www.zilliondesigns.com/blog/?p=33862",
+        "https://creativeedgesigns.com/resources/glossary.html"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "File formats and color management"
+        }
+      ]
+    },
+    {
+      "title": "PDF",
+      "aka": [
+        "Portable Document Format"
+      ],
+      "plain": [
+        "a file that looks the same on every computer and printer",
+        "send my flyer so nobody can move things by accident",
+        "which file should I give the print shop"
+      ],
+      "definition": "A file format that keeps pages, fonts, pictures and colors fixed, so a document looks the same on any device. One design may need two exports: a small one for screens and a high-quality one for printing.",
+      "sentence": "Send the client the small PDF to read, and send the printer the big one with bleed.",
+      "method": "Export two versions: a light one for reading on screen with working links, and a print one with fonts embedded, full-size pictures and the printer's color settings.",
+      "prompt": "I have to send the same 12-page course guide to 90 parents by email and to a print shop that will staple 200 copies. Give me the export settings for each PDF in two columns: picture resolution, color, fonts, bleed and marks, single pages or spreads, links, tagging for screen readers, and file size. My layout program has presets called \"Smallest file size\", \"High quality print\" and \"PDF/X-4\". Tell me which preset to start from in each case, what to change, and four things to check in the finished files.",
+      "use": "chat",
+      "asks": [
+        "resume shifted when the recruiter opened my word document",
+        "send my menu to the copy place",
+        "flatten the form so no one edits it",
+        "combine scans into something i can email"
+      ],
+      "listed": [
+        "https://magichour.ai/glossary",
+        "https://olc-creative.uta.edu/graphic-design/design-glossary"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "File formats and color management"
+        },
+        {
+          "field": "tech",
+          "topic": "Files and formats"
+        }
+      ]
+    },
+    {
+      "title": "Layered file",
+      "aka": [
+        "Layered artwork"
+      ],
+      "plain": [
+        "the file where I can still move the text and the photo",
+        "not one flat picture but separate parts on top of each other",
+        "ask the designer for the version I can edit"
+      ],
+      "definition": "A design file, such as a PSD, that keeps text, pictures and effects on separate layers that can still be moved, hidden or changed. A flat file such as a JPEG melts everything into one picture.",
+      "sentence": "They sent a JPEG, so we can't fix one wrong date. Ask for the layered file.",
+      "method": "Keep text, pictures, background and effects on separate, clearly named layers grouped by section. Save that version before making a flat copy.",
+      "prompt": "Write a friendly email to our former designer, Hector, asking for the layered file of last year's chess camp poster. We only have a flat JPEG, and the date, price and one sponsor have changed. Our contract doesn't mention source files, so don't claim we're owed them. Ask what he'd charge, or whether he'd rather make the changes himself.",
+      "use": "chat",
+      "asks": [
+        "photoshop original please not the png",
+        "text baked into the picture and i need to change the year",
+        "ask the freelancer to send the psd",
+        "background and person should be separately movable"
+      ],
+      "listed": [
+        "https://www.zilliondesigns.com/blog/?p=33862"
+      ]
+    },
+    {
+      "title": "Flattened artwork",
+      "aka": [
+        "Flattened file",
+        "Flattened image",
+        "Flattening"
+      ],
+      "plain": [
+        "everything merged into one picture that nobody can edit",
+        "all the parts squashed into a single layer",
+        "why can't I move the logo in the file you sent me"
+      ],
+      "definition": "Design whose layers, effects and lettering have been merged into one. It looks the same on every machine and is safe to send, but single parts can no longer be moved or corrected.",
+      "sentence": "All they had was flattened artwork from ten years ago, so I redrew the whole label.",
+      "method": "Merge a copy of the finished design into one layer for delivery, keep the layered original untouched, and name the two files so nobody mixes them up.",
+      "prompt": "I have a folder, layered, with about 200 PSD files of paint-can labels. Write a bash script using ImageMagick that saves flattened artwork as TIFF copies in a folder called flat, keeping the size, resolution and color profile. Never write to the originals. Add _flat to each name, skip files already converted and unchanged, and log any file that has no color profile. Include a dry-run option that only prints what would happen.",
+      "use": "code",
+      "asks": [
+        "got a jpg of the menu and need to change one word",
+        "is it okay to combine it all before uploading to the t-shirt site",
+        "shadow behind the title printed as an ugly box",
+        "lost the original photoshop and only have a png",
+        "client wants something small that can't be messed with"
+      ],
+      "caution": "Never flatten your only copy. Transparency flattening for old printing systems is a separate, smaller step."
+    },
+    {
+      "title": "Anti-aliasing",
+      "aka": [
+        "Smoothed edges"
+      ],
+      "plain": [
+        "make the stair steps on slanted lines disappear",
+        "why do my circles have jagged edges",
+        "soft pixels around letters so they look smooth"
+      ],
+      "definition": "Smoothing the jagged edges of curves, diagonals and letters on a screen by giving the edge pixels in-between colors. It looks better at normal size, but it can blur tiny icons and pixel art that need hard edges.",
+      "sentence": "Turn off anti-aliasing for the pixel map, because it's making every little square look out of focus.",
+      "method": "Smooth curves and diagonal edges by blending the edge pixels, but keep straight horizontal and vertical lines sharp by lining them up with whole pixels.",
+      "prompt": "Lines in our seat map look fuzzy. The file src/seatMap.js draws a stadium on an HTML canvas with 1-pixel gray grid lines and round seats. I think it's anti-aliasing plus missing support for high-density screens. Scale the canvas by devicePixelRatio, line the straight grid lines up with whole device pixels, and leave the circles smooth. Don't change colors, sizes in CSS pixels, or the click handling. Explain in a comment why a 1-pixel line at a whole coordinate gets blurred. Add a test page with ratios 1, 1.5 and 2.",
+      "use": "code",
+      "asks": [
+        "my minecraft like circle is full of staircases",
+        "game lines shimmer and look blocky",
+        "logo edges crunchy on the web",
+        "pixel art gets fuzzy when i scale it and i dont want that"
+      ],
+      "listed": [
+        "https://www.zilliondesigns.com/blog/?p=33862",
+        "https://typography.guru/term/"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "3D graphics"
+        }
+      ]
+    },
+    {
+      "title": "FPO image",
+      "aka": [
+        "For position only",
+        "FPO"
+      ],
+      "plain": [
+        "put in a fake photo until the real one is ready",
+        "stand-in picture so we can finish the layout",
+        "how do I mark a photo that must be swapped later"
+      ],
+      "definition": "A temporary, often low-quality picture that shows where the final one will go and how big it will be. The letters FPO, for position only, are written across it so that nobody prints it by mistake.",
+      "sentence": "That dog photo is just an FPO image, so please don't fall in love with it.",
+      "method": "Use an obvious stand-in at the exact final size and shape. Mark it clearly across the middle, and list the size and subject of the real picture needed there.",
+      "prompt": "Create a Node script, scripts/make-fpo.mjs, that makes FPO images for our office chair catalog. It reads shots.csv with the columns page, slot, width_mm, height_mm and subject. For each row, write an SVG at that exact size: light gray fill, a thin diagonal cross, and centered text \"FPO\", the subject and the size. Name the files page-slot.svg. Stop with a clear message if a size is missing or zero. Also write missing-shots.md, a table the photographer can use as a to-do list. Test it with three sample rows.",
+      "use": "code",
+      "asks": [
+        "photographer delivers friday but layout is due today",
+        "grey box with a cross for the picture",
+        "low res snapshot went to press by mistake",
+        "watermark stock pic for now"
+      ],
+      "caution": "Search the final file for stand-ins before printing. Forgotten ones really do get printed.",
+      "listed": [
+        "https://olc-creative.uta.edu/graphic-design/design-glossary"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Art direction"
+        }
+      ]
+    }
+  ]
+}

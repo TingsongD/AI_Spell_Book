@@ -1,0 +1,571 @@
+{
+  "topic": "Optimization, geometry and simulation",
+  "art": "target",
+  "entries": [
+    {
+      "title": "Euclidean distance",
+      "aka": [
+        "straight-line distance",
+        "L2 distance"
+      ],
+      "plain": [
+        "how far apart two points are as the crow flies",
+        "measure with a ruler from one dot to another",
+        "find the nearest place to where I am standing"
+      ],
+      "definition": "The ordinary straight-line distance between two points, as measured with a ruler. The same formula works with hundreds of numbers per item, so AI tools use it to judge how alike two pieces of data are.",
+      "sentence": "Sort the towers by Euclidean distance from the swimmer, and send the lifeguard from the first one.",
+      "method": "Measure how close two items are by the straight line between them, with all values in the same units, and return the nearest one first.",
+      "prompt": "A swimmer waves for help at (210, 60). The lifeguard towers stand at A (0, 0), B (150, 10) and C (320, 5), all in meters. Write a short Python function that returns the nearest tower by Euclidean distance, with the arithmetic for each tower in comments. When may I skip the square root, and why would this go wrong with latitude and longitude?",
+      "use": "code",
+      "asks": [
+        "length of the diagonal between (1,2) and (4,6)",
+        "robot at one corner and charger at the other how long is the direct way",
+        "k nearest neighbors homework",
+        "how alike are two customers with 20 numbers each",
+        "color closest to this rgb"
+      ],
+      "caution": "Do not use it directly on latitude and longitude, or on columns with very different scales, before converting them.",
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Embeddings and vector search"
+        }
+      ]
+    },
+    {
+      "title": "Haversine formula",
+      "aka": [
+        "haversine distance"
+      ],
+      "plain": [
+        "how many kilometers between two spots on the globe",
+        "distance between two GPS pins as a bird flies",
+        "sort shops by how far they are from my phone"
+      ],
+      "definition": "A short piece of math that takes two latitude and longitude points and gives the shortest distance between them over the Earth's curved surface, called the great-circle distance. It ignores roads, rivers and mountains.",
+      "sentence": "Use the haversine formula for the first list, then ask the map service for real driving times on the top five.",
+      "method": "Measure distance between coordinates along the Earth's curve, not on a flat grid, and state the unit and the Earth radius you use.",
+      "prompt": "Write a TypeScript function that uses the haversine formula to sort repair workshops by distance from the visitor's phone. Input: one position and an array of shops with id, lat and lng in degrees. Return the ten nearest with the distance in kilometers, rounded to one decimal. Convert degrees to radians, use 6371 km for the Earth's radius, and add tests: same point gives 0, one degree of latitude gives about 111.2, and two points either side of the 180 degree line stay close.",
+      "use": "code",
+      "asks": [
+        "gps track of my run how long was it",
+        "london to new york in miles from coordinates",
+        "sql query for stores within 10 miles with lat lng",
+        "earth is round so pythagoras is wrong",
+        "cab fare estimate from two coordinates"
+      ],
+      "caution": "It treats the Earth as a perfect ball, so results can be off by up to about half a percent."
+    },
+    {
+      "title": "Geohash",
+      "aka": [
+        "geohashing"
+      ],
+      "plain": [
+        "turn a place on the map into a few letters",
+        "nearby places get codes that start the same",
+        "find things close to me without checking every row"
+      ],
+      "definition": "A code that packs a latitude and longitude into a short string by cutting the map into smaller and smaller rectangles. Places that share a longer beginning are close together, so a plain text index can find neighbors.",
+      "sentence": "Store a geohash next to each address and the nearby search becomes a simple prefix lookup.",
+      "method": "Give each location a short text code for its map square, and search the matching square plus the eight squares around it.",
+      "prompt": "Our library app lists 60,000 little street libraries and must work without internet, so the data sits in SQLite on the phone. Add a geohash column to the places table, seven characters long, with an index. Then write nearby(lat, lng) in Kotlin: look up the user's cell and its eight neighbors, and sort the hits by true distance. Show me the migration, the query, and a test with two places on opposite sides of a cell border.",
+      "use": "code",
+      "asks": [
+        "u4pruydqqvj what does this location code mean",
+        "share my rough area with a dating site and not the exact spot",
+        "firestore show cafes around me",
+        "two houses across the street have totally different codes",
+        "group taxi pickups by area"
+      ],
+      "caution": "Two places a few steps apart can have completely different codes if a cell border runs between them, so always check neighboring cells."
+    },
+    {
+      "title": "Knapsack problem",
+      "aka": [
+        "0/1 knapsack"
+      ],
+      "plain": [
+        "choose which things to pack when not everything fits",
+        "get the most value under a weight limit",
+        "spend a fixed budget on the best mix of items"
+      ],
+      "definition": "Choosing which items to take when each has a value and a weight and the total weight is limited, so that the value is as high as possible. Bin packing is a cousin: fit everything into as few boxes as possible.",
+      "sentence": "Forty stories and sixty minutes of airtime is just a knapsack problem with minutes instead of kilos.",
+      "method": "Choose the mix of items with the highest total value that stays within the limit. Show the total used, and what was left out.",
+      "prompt": "Our electric cargo bike carries 60 kilos, and 23 parcels are waiting, each with a weight and a delivery fee in parcels.csv. Which ones should ride first? Treat it as a knapsack problem and solve it exactly in Python with dynamic programming. Weights have one decimal, so turn them into whole 100-gram units. Print the chosen parcels, the weight and the fees. How much would we lose with the quick rule \"best fee per kilo first\"?",
+      "use": "code",
+      "asks": [
+        "suitcase may weigh 23 kilos what do i take",
+        "5000 dollars for ads which ones do i choose",
+        "dynamic programming exam with weights",
+        "thief in a museum puzzle",
+        "which features fit in two sprints for the most benefit"
+      ],
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html",
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Planning and optimization"
+        }
+      ]
+    },
+    {
+      "title": "Bin packing",
+      "aka": [
+        "bin packing problem"
+      ],
+      "plain": [
+        "fit all the boxes into as few vans as possible",
+        "how many trips do I need for these loads",
+        "which parcels go together so no space is wasted"
+      ],
+      "definition": "The problem of fitting items of different sizes into the smallest number of containers of a fixed size. Finding the perfect answer gets very slow as the list grows, so programs usually use quick rules that come close.",
+      "sentence": "Loading the trucks is just bin packing, so try the biggest items first before you buy fancy software.",
+      "method": "Put the largest items in first, place each one where it still fits, and open a new container only when nothing else has room.",
+      "prompt": "Treat this as bin packing. A freight elevator carries 900 kg per trip, and tonight we move 74 crates of dish racks and pressure cookers, each between 12 and 310 kg. Write a Python script that reads crates.csv (id, weight) and plans the fewest trips with first-fit decreasing. Print each trip's crate ids and total weight, plus the lowest number of trips that could be possible, so I can see how close we got. Stop with a clear error if one crate is over the limit.",
+      "use": "code",
+      "asks": [
+        "how many pallets for this order",
+        "cut pipes of 6 meters with little waste",
+        "pack songs onto cds",
+        "place containers on as few servers as we can",
+        "sort big suitcases first and then fill the trunk"
+      ]
+    },
+    {
+      "title": "Interval scheduling",
+      "aka": [
+        "activity selection"
+      ],
+      "plain": [
+        "pick the most bookings that don't clash",
+        "one room and too many requests",
+        "fit as many jobs as possible into one day"
+      ],
+      "definition": "Choosing as many time ranges as possible from a list so that none of them overlap, for example bookings for one room. Always taking the one that finishes earliest gives the best count.",
+      "sentence": "It's plain interval scheduling: sort by end time, take what fits, and stop arguing about who asked first.",
+      "method": "Sort the requests by finishing time, accept each one that starts after the last accepted one ends, and list what was turned down.",
+      "prompt": "Greta is a court stenographer and can sit in only one hearing at a time. Write a JavaScript function that takes tomorrow's hearings (title, start, end) and returns the largest set she can cover without a clash. Use interval scheduling by earliest finish, count a hearing that starts exactly when another ends as fine, and add a travel gap in minutes as an option. Test it with an empty list, one very long hearing, and two identical ones.",
+      "use": "code",
+      "asks": [
+        "tennis court with 30 requests today",
+        "which films can i see at the festival without missing any",
+        "babysitter wants as many separate evenings as she can take",
+        "greedy homework with start and end times",
+        "meeting room maximum number of groups"
+      ],
+      "caution": "The earliest-finish rule gives the most bookings, not the most money. If items have different values, use weighted interval scheduling."
+    },
+    {
+      "title": "Merge intervals",
+      "aka": [
+        "merging intervals",
+        "merge overlapping intervals"
+      ],
+      "plain": [
+        "join booked times that run into each other",
+        "turn ten messy busy slots into three clean ones",
+        "combine shifts that overlap into one long block"
+      ],
+      "definition": "Turning a messy list of ranges into a clean one by joining any that overlap or touch. The usual way is to sort by start, then walk through once and stretch the last range when the next one runs into it.",
+      "sentence": "Merge intervals first, and the free gaps in the calendar show up by themselves.",
+      "method": "Sort the ranges by start, combine every pair that overlaps, say how touching ranges are handled, and return a clean list in order.",
+      "prompt": "Three calendars show when Nikhil, our dental hygienist, is busy, and they overlap everywhere. In Ruby, merge intervals from all three into one list, then return the free gaps of at least 20 minutes between 8:00 and 17:00. Ranges that touch become one. Write the tests first, including a range completely inside another and one that starts before opening time.",
+      "use": "code",
+      "asks": [
+        "calendar shows 9 to 10 and 9:30 to 11 and i want one",
+        "when is everybody free",
+        "two holidays share three days so make them a single trip",
+        "union of time spans in sql",
+        "total hours worked without counting twice"
+      ]
+    },
+    {
+      "title": "Hill climbing",
+      "aka": [
+        "greedy local search"
+      ],
+      "plain": [
+        "keep making small changes and keep only the ones that help",
+        "improve the plan step by step until nothing gets better",
+        "try swapping two things and see if it is shorter"
+      ],
+      "definition": "A simple way to improve a solution: change one small thing, keep the change if the result is better, and stop when no small change helps. It is quick, but it can stop at a good answer when a much better one exists.",
+      "sentence": "Hill climbing got us a decent roster in two seconds, and ten random restarts got us a really good one.",
+      "method": "Start from a working solution, make one small change at a time, keep only improvements, and repeat from several random starting points.",
+      "prompt": "A crane operator has 40 lifts to do in any order, and most of the day goes into swinging the empty hook from one spot to the next. Write a Python program that uses hill climbing to shorten the total swing. Start with a random order, swap two lifts, keep the swap if the distance drops, and stop after 2,000 swaps in a row without a gain. Restart 25 times and keep the best. Print the starting distance, the final one, and how much the 25 runs differ.",
+      "use": "code",
+      "asks": [
+        "my timetable got better and then stuck",
+        "nudge one number and see if the score rises",
+        "traveling salesman with two swaps",
+        "local peak and not the highest mountain",
+        "tune ad settings little by little by code"
+      ],
+      "caution": "One run can get stuck on a so-so answer, so restart it from different points and compare."
+    },
+    {
+      "title": "Simulated annealing",
+      "aka": [],
+      "plain": [
+        "keep improving a plan but sometimes accept a worse one to get unstuck",
+        "shuffle the schedule a little at a time until it is good",
+        "try random swaps that get calmer over time"
+      ],
+      "definition": "A search method that improves a solution by small random changes. Early on it often accepts a worse one, so it does not get stuck, and it accepts fewer as it \"cools\", like metal cooling slowly.",
+      "sentence": "Swapping scenes by hand got us stuck, so let simulated annealing try a few hundred thousand orders overnight.",
+      "method": "Improve the plan through small random changes, accept worse ones now and then at first, less and less later, and keep the best version seen.",
+      "prompt": "Our community theater has 22 scenes and 16 actors, and everyone hates sitting around. Find a rehearsal order with little waiting, using simulated annealing in Python: swap two scenes, keep any improvement, and sometimes keep a worse order, less and less often as the temperature falls. Remember the best order seen. Run it five times with different random seeds. Do the runs agree?",
+      "use": "code",
+      "asks": [
+        "metal cooling idea for optimization",
+        "seating plan for a wedding with 120 guests by computer",
+        "temperature goes down in the loop",
+        "my optimizer stays stuck at a local best",
+        "sudoku solver with random swaps"
+      ],
+      "caution": "It gives a good answer, not a proven best one. Run it several times and compare.",
+      "listed": [
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence",
+        "https://xlinux.nist.gov/dads/terms.html"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Planning and optimization"
+        }
+      ]
+    },
+    {
+      "title": "Genetic algorithm",
+      "aka": [
+        "GA"
+      ],
+      "plain": [
+        "breed better solutions from the best ones like farm animals",
+        "mix two good plans and change a bit at random",
+        "let the strongest answers survive each round"
+      ],
+      "definition": "A search method that copies evolution: start with many random solutions, keep the better ones, combine them in pairs, change a few at random and repeat. It is the best-known kind of evolutionary algorithm.",
+      "sentence": "The genetic algorithm found a shift plan with two broken rules, while ours by hand had eleven.",
+      "method": "Start with many varied solutions, score them, keep and combine the best, change a few at random, and repeat until there is no more progress.",
+      "prompt": "Tram conductors at our depot hate the shift plan. Search for a better one with a genetic algorithm in Python: 18 conductors, 14 days, three shifts. Each candidate is a complete plan, and it loses points for back-to-back shifts, missed rest days and ignored requests. Write selection, crossover and mutation as three short functions, and carry the best two plans over unchanged. Stop after 50 rounds without progress, then list the rules the winner still breaks.",
+      "use": "code",
+      "asks": [
+        "evolution in python for my science fair",
+        "antenna shape by nasa",
+        "crossover and mutation rate",
+        "population of 100 timetables",
+        "little cars that learn to drive over hills in the browser"
+      ],
+      "caution": "It is slow and gives no guarantee. Use an exact scheduling solver when one fits the problem.",
+      "listed": [
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Planning and optimization"
+        }
+      ]
+    },
+    {
+      "title": "Minimax",
+      "aka": [
+        "minimax algorithm"
+      ],
+      "plain": [
+        "choose the move that leaves my opponent the least",
+        "a computer player that looks a few turns ahead",
+        "assume the other player always answers with their best move"
+      ],
+      "definition": "A way to choose a move in a two-player game: assume your opponent always answers with their best move, then choose the option whose worst outcome is best for you. Alpha-beta pruning gives the same answer while skipping hopeless branches.",
+      "sentence": "With minimax looking five moves ahead, the kids stop winning by accident and start thinking.",
+      "method": "For every option, assume the strongest possible reply, then choose the option whose worst result is the best. Limit how many moves it looks ahead.",
+      "prompt": "Chess coach Walter teaches children to think ahead with a four-in-a-row game in plain JavaScript. Add a computer opponent that uses minimax with alpha-beta pruning, at three levels: one, three and five moves deep. A coaching switch explains its choice in plain words, such as \"if you play here, I block there\". Even on an old tablet, no move may take longer than a second.",
+      "use": "code",
+      "asks": [
+        "unbeatable tic tac toe",
+        "chess bot for my class",
+        "my chess program is too slow when it thinks five moves deep",
+        "score board positions from both sides",
+        "connect four against the machine"
+      ],
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Flood fill",
+      "aka": [
+        "seed fill"
+      ],
+      "plain": [
+        "click once and the whole area turns blue",
+        "the paint bucket in a drawing program",
+        "find every square connected to this one"
+      ],
+      "definition": "Starting from one cell of a grid and spreading to every connected cell that has the same color or value, stopping at borders. Paint bucket tools, minesweeper boards and counting separate regions all work this way.",
+      "sentence": "The bucket tool leaks because your flood fill also moves diagonally through the gaps in the outline.",
+      "method": "Start from the chosen cell, spread to matching neighbors with a queue instead of recursion, and never visit the same cell twice.",
+      "prompt": "Add a paint bucket to our canvas drawing page, where puppet makers color printed face templates. Use flood fill from the clicked pixel in plain JavaScript. Spread in four directions only, so paint can't slip diagonally through thin black outlines, and accept a tolerance from 0 to 60 for scanned paper. Use a queue, because recursion crashes on large areas. A 2000 by 2000 image must fill in under 200 ms. Clicking an area that already has the chosen color should do nothing.",
+      "use": "code",
+      "asks": [
+        "minesweeper opens a whole empty region",
+        "bucket tool leaks out through a gap",
+        "count islands in a map",
+        "how big is the lake that contains this square on my map",
+        "select all touching pixels of the same shade"
+      ]
+    },
+    {
+      "title": "Cellular automaton",
+      "aka": [
+        "cellular automata"
+      ],
+      "plain": [
+        "a grid where each square changes by looking at its neighbors",
+        "simple rules that grow into natural patterns",
+        "make moss or fire spread square by square"
+      ],
+      "definition": "A grid of cells that all change step by step, each following the same simple rule about its neighbors. Simple rules can produce lifelike patterns, so people use it for fire, crowds, caves in games and art.",
+      "sentence": "Write the moss as a cellular automaton, and the ragged edges come for free.",
+      "method": "Update a grid step by step, where each cell's next state depends only on itself and its neighbors, and change all cells at the same moment.",
+      "prompt": "Moss creeps over gravestones in a hillside cemetery. Simulate it as a cellular automaton on a 120 by 80 grid, in HTML canvas and plain JavaScript. A cell is dry stone, damp stone or moss. Damp stone touching two or more moss cells becomes moss, and moss with no damp neighbor dries out after five steps. Work out the whole next grid from the old one before drawing. Add play, pause and a slider for rain, which turns dry stone damp.",
+      "use": "code",
+      "asks": [
+        "game of life by conway",
+        "sand and water game made of pixels that affect their neighbours",
+        "simulate a forest burning on squares",
+        "cave generator with random walls smoothed",
+        "how do shells get their pattern"
+      ],
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Procedural generation",
+      "aka": [
+        "procedural content generation",
+        "procgen"
+      ],
+      "plain": [
+        "let the computer invent a new map every time I play",
+        "make endless levels without drawing each one",
+        "create textures and landscapes from rules and a random number"
+      ],
+      "definition": "Creating maps, levels, textures or 3D shapes with rules and controlled randomness instead of drawing each one by hand. The same starting number, called a seed, gives the same result every time. For 3D models it is often called procedural modeling.",
+      "sentence": "The caves come from procedural generation, so send me the seed and I can walk through the same one you got.",
+      "method": "Create the content from rules and a random seed, so the same seed always gives the same result, and put the main settings where I can change them easily.",
+      "prompt": "I'm a map maker who draws by hand, and I want a program that invents coastlines for me to practice on. Use procedural generation in Python: layered noise for height, falling off toward the edges so land never touches the border, then sea, beach, grass, rock and snow by height. The same seed must give the same island, and the seed goes into the file name. Save 1,024-pixel PNG files. Put every setting I might play with at the top, each with a one-line comment.",
+      "use": "code",
+      "asks": [
+        "how does minecraft make its world",
+        "no mans sky planets",
+        "dungeon rooms and corridors by code",
+        "thousands of trees that all look different",
+        "city generator for my film"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Lumel",
+        "https://morphic.com/3d-glossary"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "3D modeling and materials"
+        },
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Perlin noise",
+      "aka": [],
+      "plain": [
+        "random bumps that flow smoothly into each other",
+        "make hills and clouds that look natural",
+        "not wild static but soft random waves"
+      ],
+      "definition": "A way to make random numbers that change smoothly from point to point, unlike the jumpy static of ordinary random values. Games and art use it for hills, clouds and textures. Simplex noise is a later relative that does the same job.",
+      "sentence": "Drop the pure random heights and use Perlin noise, otherwise the ground looks like broken glass.",
+      "method": "Use smooth random values that change gradually, layer a large slow pattern with smaller fine ones, and keep the seed fixed so results repeat.",
+      "prompt": "Build a Three.js scene of a frozen lake with wind-blown snow drifts, all from Perlin noise and no image files. One broad layer shapes the drifts, a second at four times the frequency adds ripples, and the drifts sink toward the middle so bare ice shows. Add sliders for scale, drift height and seed. The same seed must always give the same lake.",
+      "use": "code",
+      "asks": [
+        "terrain height for my voxel world",
+        "flowing lines art in p5js",
+        "torch light should flicker naturally",
+        "random mountains look like spikes",
+        "marble or wood texture from code"
+      ]
+    },
+    {
+      "title": "Wave function collapse",
+      "aka": [
+        "WFC"
+      ],
+      "plain": [
+        "fill a map with tiles so the edges always match",
+        "build a level where pipes and stairs connect",
+        "make a big pattern that looks like my small sample"
+      ],
+      "definition": "A method that fills a grid with tiles so that every neighbor fits. Each square starts with all options open, the most limited square is decided first, and that choice removes options from the squares around it.",
+      "sentence": "Wave function collapse gives us new street layouts all day, as long as we're honest about which tiles may touch.",
+      "method": "List which tiles may sit next to each other, always fill the square with the fewest options left, and restart when a square has none.",
+      "prompt": "I'm making a puzzle game inside a clock tower and I want a new floor plan for every run. In Python, write wave function collapse for a 12 by 12 grid with six tiles: wall, floor, stairs, gear shaft, ladder and door. Describe allowed neighbors in a small JSON file I can edit. Stairs must always lead to floor, doors never face walls. Print the map as text, take a seed, and after a dead end start again, giving up after 50 tries.",
+      "use": "code",
+      "asks": [
+        "place village houses and paths so that nothing gets cut off at a border",
+        "carcassonne tiles placed by the computer",
+        "roads never end in a wall please",
+        "contradiction no option left",
+        "sudoku like way to fill in a dungeon"
+      ],
+      "caution": "The name is borrowed from quantum physics, but nothing quantum happens here. Tell the AI you mean the tile algorithm."
+    },
+    {
+      "title": "Convex hull",
+      "aka": [
+        "convex envelope"
+      ],
+      "plain": [
+        "stretch a rubber band around all the dots",
+        "the outline that holds every pin on the map",
+        "the shortest fence around a group of points"
+      ],
+      "definition": "The smallest shape without dents that contains every point in a set, like a rubber band snapped around nails in a board. It gives the outer outline and ignores everything inside.",
+      "sentence": "Draw the convex hull of the GPS pins and you'll see how far the group really spread out.",
+      "method": "Find the outermost points, return them in order around the edge, and handle fewer than three points or points that all sit on one line.",
+      "prompt": "Camp counselors drop a phone pin at every tent, and each evening we need to know how much rope goes around the whole group. In Python, take the pins in meters, compute the convex hull, and return the rope length plus 10 percent spare. Plot the tents and the rope. Two tents, or five in a straight row, must not crash it.",
+      "use": "code",
+      "asks": [
+        "how much rope do i need around these trees",
+        "graham scan or jarvis",
+        "outer border of animal sightings",
+        "wrap string around nails hammered in a plank",
+        "simplify the collision shape of my rock"
+      ]
+    },
+    {
+      "title": "Point in polygon",
+      "aka": [
+        "point-in-polygon test",
+        "PIP test"
+      ],
+      "plain": [
+        "is this address inside our delivery zone",
+        "did the click land inside the shape",
+        "check which area on the map a pin belongs to"
+      ],
+      "definition": "A check that tells whether a point lies inside a shape drawn from straight edges. A common method, ray casting, draws a line outward from the point and counts how many edges it crosses: odd means inside.",
+      "sentence": "The booking page does a point in polygon check before it shows any prices, so nobody pays for a visit we can't make.",
+      "method": "Check whether each location falls inside the drawn area, decide what happens exactly on the border, and handle shapes with holes.",
+      "prompt": "Our repair subscription covers four hand-drawn zones saved as GeoJSON. Write a Node function zoneFor(lng, lat) that runs a point in polygon check with Turf.js and returns the zone name or null. One zone has a hole in the middle, where the airport is. Remember that GeoJSON puts longitude first, because mixing the two up was our last bug. Give me tests for inside, outside, in the hole, and on a border.",
+      "use": "code",
+      "asks": [
+        "is my gps position in this school district",
+        "click on a country in my svg map",
+        "lat lng and a geojson border",
+        "even or odd number of crossings",
+        "which voting area does this house belong to"
+      ]
+    },
+    {
+      "title": "Voronoi diagram",
+      "aka": [
+        "Voronoi tessellation",
+        "Thiessen polygons"
+      ],
+      "plain": [
+        "color the map by which shop is closest",
+        "split an area so everyone gets their nearest helper",
+        "a pattern of cells like giraffe skin or cracked mud"
+      ],
+      "definition": "A map cut into cells, one around each given point, so that everywhere inside a cell is closer to that point than to any other. It answers which one is nearest and also makes organic, cell-like patterns.",
+      "sentence": "Overlay a Voronoi diagram on the clinics and you'll notice that one of them serves half the valley.",
+      "method": "Divide the area so that every spot belongs to its nearest point, then clip the cells to the real outline and label each one.",
+      "prompt": "Lupita runs a team of 14 midwives and wants to see who is nearest to whom. With D3, draw a Voronoi diagram over an SVG map of the district from midwives.json (name, x, y). Clip the cells to the district outline, tint each one lightly, put the name at the point, and highlight the three largest cells, because those midwives probably drive the most.",
+      "use": "code",
+      "asks": [
+        "which hospital serves which streets",
+        "which fire station is nearest for every house",
+        "broken glass effect in blender",
+        "cell towers coverage regions",
+        "d3 mosaic from random dots"
+      ],
+      "caution": "Nearest in a straight line is not always quickest by road: a river or a mountain can change everything."
+    },
+    {
+      "title": "Bounding box",
+      "aka": [
+        "axis-aligned bounding box",
+        "AABB"
+      ],
+      "plain": [
+        "the smallest straight rectangle that fits around a shape",
+        "draw a frame around the object in the picture",
+        "quick check whether two things might be touching"
+      ],
+      "definition": "The smallest upright rectangle, or box in 3D, that fits around a shape. Programs use it for a quick \"could these touch?\" check in games, and to mark where an object is in a photo.",
+      "sentence": "The bounding box of a turned car has big empty corners, so it hits things that aren't there.",
+      "method": "Wrap each object in the smallest upright rectangle, use it as a quick first check, and do exact work only where the rectangles overlap.",
+      "prompt": "In our underground parking lot game, cars crash into thin air. The check in collision.ts compares bounding boxes, but the cars turn, and an upright box around a turned car has large empty corners. Show me the problem in a small text drawing. Keep the cheap box check as a first step, and add an exact test for rotated rectangles only when two boxes overlap. Pressing B should draw both outlines so I can watch.",
+      "use": "code",
+      "asks": [
+        "yolo gives me x y width height",
+        "rectangle around my rotated sprite",
+        "label cars in photos for training",
+        "min and max of all corners",
+        "zoom the map so that all markers fit"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Fast Fourier transform",
+      "aka": [
+        "FFT"
+      ],
+      "plain": [
+        "find out which notes are inside a sound",
+        "split a signal into its low and high parts",
+        "what frequency is this hum"
+      ],
+      "definition": "A quick method for turning a signal, such as a sound recording, into the list of frequencies it contains and how strong each one is. It is used for tuning, noise removal, vibration checks and image work.",
+      "sentence": "Run an FFT on the recording, and that hum will show up as a sharp spike at 60 hertz.",
+      "method": "Convert the signal into its frequencies, state the sampling rate and how fine the steps are, and label the strongest peaks with units.",
+      "prompt": "Oksana tunes pianos and wants to see how far a note is from A at 440 hertz. Read a one-second WAV file with 44,100 samples per second in Python, and use NumPy's fast Fourier transform with a Hann window. Find the strongest peak near 440, and estimate between the steps, because one second of sound only gives steps of 1 hertz. Report the difference in cents. Plot up to 5,000 hertz with the overtones marked, and explain why a piano's overtones run a little sharp.",
+      "use": "code",
+      "asks": [
+        "bars that dance to the bass in my music video",
+        "guitar tuner app how does it know the note",
+        "find the vibration of a broken motor",
+        "remove a 50 hz buzz",
+        "which pitch does the singer hit in this recording"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://xlinux.nist.gov/dads/terms.html"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Probability and math"
+        }
+      ]
+    }
+  ]
+}

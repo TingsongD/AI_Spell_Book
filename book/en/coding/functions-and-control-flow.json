@@ -1,0 +1,771 @@
+{
+  "topic": "Functions and control flow",
+  "art": "logic",
+  "entries": [
+    {
+      "title": "Function",
+      "aka": [
+        "subroutine",
+        "procedure"
+      ],
+      "plain": [
+        "a named set of steps I can run again and again",
+        "write it once and use it in many places",
+        "put in some numbers and get an answer back"
+      ],
+      "definition": "A named block of code that does one job. You call it by name, usually give it some inputs, and it may hand back a result. It saves you from writing the same steps twice.",
+      "sentence": "That's the third time you've pasted the tax math, so turn it into a function and call it.",
+      "method": "Put each distinct job in its own named block with clear inputs and one result. Reuse it instead of repeating the same lines.",
+      "prompt": "Write one Python function that quotes a job for a piano tuner. Inputs: distance in km, piano age in years, and whether the last tuning was more than two years ago. The base price is 120 dollars. Add 1 dollar per km beyond 20, 45 if the piano was neglected, and 30 if it is older than 60 years. Return the total and a list of what was added. Reject negative numbers with a clear message, and include five tests.",
+      "use": "code",
+      "asks": [
+        "i paste the same ten lines over and over in my script",
+        "what does def mean in python",
+        "turn my tax calculation into something i can call",
+        "how do i name a chunk of code",
+        "give it a radius and it returns the area"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Parameter",
+      "aka": [
+        "formal parameter"
+      ],
+      "plain": [
+        "the blank that gets filled when I run a named set of steps",
+        "the name between the round brackets after def",
+        "make a fixed value something I can choose each time"
+      ],
+      "definition": "A name in a function's definition that stands for a value the caller will supply. The actual value passed in is called the argument: in greet(\"Hana\"), the argument \"Hana\" fills the parameter.",
+      "sentence": "Add a parameter for the currency, otherwise we'll be copying this whole function for every new country.",
+      "method": "Make values that may change into inputs of the function instead of fixing them inside. Give each a clear name, and a default only when one is obvious.",
+      "prompt": "print_label() in labels.py has the paper size, the language and the printer name fixed inside it, so our second shop copied the file and changed three lines. Turn each of those into a parameter. Today's values become the defaults, so existing calls keep working. Switch both shops to the same file, then delete the copy.",
+      "use": "code",
+      "asks": [
+        "greet anyone and not only bob",
+        "what goes inside the parentheses when i define something",
+        "missing 1 required positional thing error",
+        "make my discount code work for any percentage",
+        "difference between what i declare and what i pass"
+      ],
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding",
+        "https://github.com/ephraimduncan/awesome-developer-dictionary"
+      ]
+    },
+    {
+      "title": "Default argument",
+      "aka": [
+        "default parameter"
+      ],
+      "plain": [
+        "a value the function uses when i do not pass one",
+        "make some inputs optional",
+        "fill in the usual setting unless someone says otherwise"
+      ],
+      "definition": "A value written into a function's definition that is used when the caller leaves that input out. Common cases stay short to write, and older calls keep working when a new input is added.",
+      "sentence": "Give the tax rate a default argument of zero and the old invoices won't need touching.",
+      "method": "Give rarely changed inputs a safe default, put them after the required ones, and check that calls which leave them out behave exactly as before.",
+      "prompt": "Every work order our seamstress opened this week says Monday, 8:02 AM, the minute the program was started:\n\ndef open_order(customer, opened=datetime.now()):\n    return {\"customer\": customer, \"opened\": opened}\n\nExplain when Python works out this default argument. Fix the function without changing how it's called, and keep the option to pass a time. Test two orders opened a moment apart. Then search the project for other defaults with the same problem, such as now(), lists and dicts, and give file and line for each.",
+      "use": "code",
+      "asks": [
+        "tired of typing the same currency on every line",
+        "my python list grows each time and i never asked",
+        "extra option for two customers without breaking everybody else",
+        "may people skip the third thing in the brackets"
+      ],
+      "caution": "In Python, a list or dict used as a default is created once and shared by every call. Use None instead.",
+      "source": "https://docs.python.org/3/faq/programming.html"
+    },
+    {
+      "title": "Named argument",
+      "aka": [
+        "keyword argument"
+      ],
+      "plain": [
+        "write the label next to each value when calling something",
+        "I never remember which number comes first",
+        "say width equals ten and not just ten"
+      ],
+      "definition": "A value passed to a function together with the name of the input it belongs to, as in resize(width=300, height=200). Order stops mattering, and the call explains itself to the next reader.",
+      "sentence": "Use a named argument for that True, because nobody knows what book(table, True, False) means.",
+      "method": "Where a call passes several values of the same type, or bare true and false, write each value with its name so the call explains itself.",
+      "prompt": "Calls like create_rental(\"van\", 3, True, False, 2) are all over our Python backend for van rentals, and last week someone swapped insurance and child seat. Change create_rental so everything after the vehicle must be a keyword argument, then update every call. Where the meaning is unclear, leave a TODO with your question instead of guessing.",
+      "use": "code",
+      "asks": [
+        "mixed up width and height when calling",
+        "what does f(x=3) do in python",
+        "got multiple values for error",
+        "true true false in a call and nobody knows what they mean",
+        "skip the optional ones and set only the color"
+      ],
+      "listed": [
+        "https://docs.python.org/3.12/glossary.html"
+      ]
+    },
+    {
+      "title": "Function signature",
+      "aka": [
+        "method signature",
+        "type signature"
+      ],
+      "plain": [
+        "the first line that shows what goes in and what comes out",
+        "what do I need to give it and what do I get back",
+        "agree on the outside before writing the inside"
+      ],
+      "definition": "The outside description of a function: its name, its inputs with their types, and the type of result it returns. You can call a function correctly from this alone, without reading its body.",
+      "sentence": "Don't change the function signature now, because the mobile team already calls it with three inputs.",
+      "method": "List each function's name, inputs, types and result before writing any body. Keep existing ones unchanged unless I approve the change.",
+      "prompt": "Give me signatures only, no bodies. I'm planning a TypeScript module for a laundromat that is open all night: start a machine, check the minutes left, text the customer when it's done, refund a failed cycle. Each function signature needs parameter names, types, the return type, and one line on what happens when it fails. Share one Machine type. Point out any function that knows too much. I'll approve the list before you write code.",
+      "use": "code",
+      "asks": [
+        "vs code shows a line with types when i open the parenthesis",
+        "two people split the work and need to agree what each piece takes",
+        "what does def add(a: int) to int tell me",
+        "no overload matches this call in typescript",
+        "read the docs line for a method i have never used"
+      ],
+      "caution": "In Java, the official signature leaves out the return type, though people often include it when they talk.",
+      "listed": [
+        "https://github.com/hemanth/functional-programming-jargon"
+      ]
+    },
+    {
+      "title": "Call site",
+      "aka": [],
+      "plain": [
+        "the spot in the code where the function gets used",
+        "what does true false 3 mean on this line",
+        "how it reads for the person using my function"
+      ],
+      "definition": "The line where a function is used, as opposed to where it is defined. Looking there shows whether the name and inputs make sense to a reader, and which lines must change if the function does.",
+      "sentence": "The function looks fine by itself, but at the call site nobody can tell what that second false means.",
+      "method": "Judge the function by how each line that uses it reads. When its inputs change, find and update every one of those lines, and list them.",
+      "prompt": "distanceTo() in geo.ts returns miles, and our trail app is switching to kilometers. Before you change anything, list every call site: file, line, and what that code does with the number, such as showing it, comparing it with a limit or multiplying it by a price. Include tests, and places that pass the function along without calling it. Then add distanceInKm beside the old function and move the call sites over one folder at a time, with tsc --noEmit passing after each. Delete distanceTo when nothing uses it.",
+      "use": "code",
+      "asks": [
+        "need to update every place that asks for the tax rate",
+        "three booleans in a row and nobody knows which is which",
+        "find who still passes the old price",
+        "swapped two settings and now half the app is broken"
+      ]
+    },
+    {
+      "title": "Pass by value or reference",
+      "aka": [
+        "pass by value",
+        "pass by reference",
+        "call by reference"
+      ],
+      "plain": [
+        "does the function get a copy or my original",
+        "i changed the list inside and it changed outside too",
+        "why did my number stay the same after the function ran"
+      ],
+      "definition": "Two ways to hand data to a function. By value, it works on its own copy, so the caller's variable is safe. By reference, it works on the original, so its changes show outside.",
+      "sentence": "In C# that struct is passed by value, so your edit vanished with the copy.",
+      "method": "Say for each input whether the function works on a copy or the original, avoid changing the caller's data unasked, and mark any place that must.",
+      "prompt": "I expected either M or S here, and JavaScript printed L.\n\nfunction relabel(glove) {\n  glove.size = \"L\";\n  glove = { size: \"S\" };\n}\nconst g = { size: \"M\" };\nrelabel(g);\nconsole.log(g.size);\n\nExplain pass by value or reference with this example. After each line, draw the variables and the object as plain text. Then tell me which result Java, Python and C++ would give for the same idea, and what I'd write to leave g untouched.",
+      "use": "chat",
+      "asks": [
+        "my array got modified and i never asked for that",
+        "does javascript clone objects when i send them somewhere",
+        "java method was meant to swap x and y but nothing happened",
+        "why did editing the duplicate ruin the first one"
+      ],
+      "caution": "Java, JavaScript and Python copy the reference: changing the object shows outside, replacing it does not."
+    },
+    {
+      "title": "Anonymous function",
+      "aka": [
+        "lambda",
+        "lambda expression",
+        "arrow function",
+        "function literal"
+      ],
+      "plain": [
+        "a tiny piece of logic without a name written right where it is needed",
+        "the little arrow thing in javascript",
+        "a throwaway one-line rule for sorting a list"
+      ],
+      "definition": "A function written right where it is needed, without a name, often to tell another function how to sort or filter. Python calls it a lambda, and JavaScript's short form is the arrow function.",
+      "sentence": "A lambda is fine for the sort key, but anything longer than a line deserves a real name.",
+      "method": "Use short unnamed functions only for simple one-line rules. Give anything longer or used twice a proper name that says what it does.",
+      "prompt": "What does the anonymous function in this line do, piece by piece?\n\norders.sort(key=lambda o: (o[\"due\"], -o[\"total\"]))\n\nI'm a tailor who learned Python from videos to automate invoices. Explain what goes in, what comes out and why there is a minus sign. Then rewrite the line with a named function, and tell me which version you would keep.",
+      "use": "chat",
+      "asks": [
+        "sort people by age in one line of python",
+        "what does x equals greater than x times 2 mean",
+        "filter numbers without writing def",
+        "onclick with code written straight inside",
+        "do i have to name every little function"
+      ],
+      "listed": [
+        "https://github.com/hemanth/functional-programming-jargon",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Closure",
+      "aka": [],
+      "plain": [
+        "a function that remembers values from where it was made",
+        "an inner function still knows the outer one's data",
+        "a private counter without using a class"
+      ],
+      "definition": "A function together with the variables around it at the moment it was created. It can still use those variables later, even after the code that made them has finished, so it carries a small private memory.",
+      "sentence": "Each button handler is a closure over its own table number, so you don't need a lookup.",
+      "method": "When a function needs to remember something between calls, keep that value private to it instead of using shared data. Explain what is remembered and for how long.",
+      "prompt": "My laundromat page has three buttons, and every one of them says \"machine 4\". The old JavaScript adds the click handlers in a loop: for (var i = 1; i <= 3; i++). Explain the bug through the idea of a closure: what does each handler remember, and why do all three share it? Fix it with one changed word. Then show me a case where the same memory is useful, a makeCounter() that keeps its count private.",
+      "use": "code",
+      "asks": [
+        "my buttons all show the last number of the for loop",
+        "make adder that keeps the five for later",
+        "how can a variable survive after the function returned",
+        "react state is old inside my timer",
+        "interview question in javascript about scope"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://github.com/hemanth/functional-programming-jargon"
+      ]
+    },
+    {
+      "title": "Callback",
+      "aka": [
+        "callback function"
+      ],
+      "plain": [
+        "run this code when the other thing finishes",
+        "give it something to do later",
+        "tell me when the download is done"
+      ],
+      "definition": "A function you hand to other code so that it can run it later, for example when a button is clicked, a file has loaded or each item in a list is processed.",
+      "sentence": "Pass a callback that updates the progress bar, and the uploader will run it after every chunk.",
+      "method": "Let the caller supply a function to run when the work finishes or fails. State exactly when it runs, how often, and with what values.",
+      "prompt": "Write a small Node.js helper, watchScale(port, onWeight, onError), for a floor scale in a hay barn that sends one line of text per second. The callback onWeight gets the weight in kg, but only after it has stayed within 0.5 kg for three readings. onError runs once if the scale is silent for ten seconds. The only package allowed is serialport. Document when each callback fires, and test with a fake port that sends steady, jumping and missing readings.",
+      "use": "code",
+      "asks": [
+        "settimeout with a function inside",
+        "how do i know when the picture has loaded in js",
+        "pass my own function to the library so it calls me",
+        "nested functions ten levels deep after each request",
+        "pressing the button should run my method"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://github.com/ephraimduncan/awesome-developer-dictionary"
+      ]
+    },
+    {
+      "title": "Recursion",
+      "aka": [
+        "recursive function"
+      ],
+      "plain": [
+        "a function that uses itself on a smaller piece",
+        "go through folders inside folders inside folders",
+        "keep splitting the problem until it is tiny"
+      ],
+      "definition": "Solving a problem with a function that calls itself on a smaller part of it. A base case, such as an empty folder, tells it when to stop. It suits nested things like folders, menus and comment threads.",
+      "sentence": "Folders contain folders, so recursion is the natural fit here, as long as the base case is right.",
+      "method": "For nested data, handle one level and apply the same step to each inner part. State clearly when it stops, and protect it against endless depth.",
+      "prompt": "Count the parts of a harbor crane. Its manual is nested JSON: every assembly has a name, a quantity and children, which are parts or further assemblies, up to nine levels deep. Write a Ruby method that uses recursion to total each basic part, multiplying quantities on the way down. State the base case in a comment. If an assembly contains itself, raise an error that shows the path. Test an empty assembly, one level and three levels.",
+      "use": "code",
+      "asks": [
+        "print every file in a directory and its subdirectories",
+        "factorial homework without a for",
+        "maximum call stack size exceeded",
+        "walk through a family tree",
+        "reply threads inside reply threads"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Tail recursion",
+      "aka": [
+        "tail-recursive function"
+      ],
+      "plain": [
+        "the very last step is running itself again",
+        "stop a self-calling function from filling up memory",
+        "repeats itself but runs like a plain loop"
+      ],
+      "definition": "A form of recursion in which calling itself is the very last thing the function does. Languages with tail call optimization (TCO) can then reuse the same stack space, so it runs like a loop and never overflows.",
+      "sentence": "Rewrite it with tail recursion and an accumulator, and Scala will compile it down to a plain loop.",
+      "method": "Make the self-call the last step and carry the running result as an input. If the language does not reuse the stack, write a loop instead.",
+      "prompt": "Is tail recursion worth it here? My Scala function adds up 400,000 water levels from a river lock and dies with StackOverflowError. Rewrite it with an accumulator and @tailrec, and explain in three sentences why the first version needed a growing stack. Would the same trick save me in Python? If a simple fold is clearer, tell me that too.",
+      "use": "code",
+      "asks": [
+        "stack overflow in scheme when counting to a million",
+        "pass the running total along as an extra input",
+        "does python optimize the last call",
+        "haskell or elixir way to go on forever",
+        "professor wants factorial with an accumulator"
+      ],
+      "caution": "Python, Java and most JavaScript engines do not do this optimization, so very deep recursion still fails there.",
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Helper function",
+      "aka": [
+        "utility function"
+      ],
+      "plain": [
+        "a small one that does a little chore for a bigger one",
+        "pull out the repeated bit into its own tiny piece",
+        "the main code is long because of all the cleaning up"
+      ],
+      "definition": "A small function that handles one minor job for a bigger one, such as formatting a phone number. It keeps the main function short and readable, and other code can often reuse it.",
+      "sentence": "Pull the phone formatting into a helper function, so the booking code reads like the actual steps.",
+      "method": "Move small supporting steps into separate, well-named functions near the code that uses them. Skip any that would only hide a single clear line.",
+      "prompt": "createAppointment() in our optician's booking app is 140 lines long, and half of it cleans up input: trimming names, fixing phone numbers, reading dates like \"3/4\". Move that work into helper functions, so the main function reads as six or seven clear steps. Names must say what they return; no handleData or processStuff. Check utils/ first, because some of these may already exist. Behavior stays the same, and the existing tests must still pass.",
+      "use": "code",
+      "asks": [
+        "my main script has date formatting everywhere",
+        "where do i put little things like capitalize name",
+        "utils folder is that a good idea",
+        "same three lines to clean a phone number in four files",
+        "make the big one readable"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Wrapper function",
+      "aka": [
+        "wrapper"
+      ],
+      "plain": [
+        "put a thin layer around something to add a little extra",
+        "call the old one but also note how long it took",
+        "make a hard tool easier to use everywhere"
+      ],
+      "definition": "A function that mainly calls another function, adding or adapting something around it: a log line, a retry, simpler inputs or a different error. The original stays untouched.",
+      "sentence": "Put a thin wrapper around the SMS client, so the retries live in one place and not in nine.",
+      "method": "Add the extra behavior around the existing function without changing it. Keep the same inputs and results, and pass errors through unless I ask otherwise.",
+      "prompt": "We call fetch() directly in 31 places, and each one handles timeouts differently or not at all. Write a wrapper function, request(path, options), in src/lib/request.ts. It adds our base URL, a 10-second timeout and one retry for network errors on GET only, and it turns any non-2xx answer into an ApiError with status and body. Move the five calls on the checkout page to it now. Leave the rest and give me the list, so Kenji can do them next week.",
+      "use": "code",
+      "asks": [
+        "i want to retry the api without touching the vendor code",
+        "log before and after someone elses function",
+        "hide ugly ffmpeg options behind a simple call",
+        "library throws strange errors and i want my own",
+        "measure the time of each database call"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Ternary operator",
+      "aka": [
+        "conditional expression"
+      ],
+      "plain": [
+        "a short if else on one line",
+        "that question mark and colon thing",
+        "pick one of two values without writing five lines"
+      ],
+      "definition": "A compact if-else that produces a value: a condition, the result when it is true, and the result when it is false. In many languages it is written with a question mark and a colon.",
+      "sentence": "One ternary operator for the plural is fine, but don't hang a second one off the end of it.",
+      "method": "Use a one-line condition only to choose between two simple values. Rewrite nested ones as clear branches or a small function with the same results.",
+      "prompt": "Which of these should stay a ternary operator? They're from a motel's room page.\n\nconst word = nights === 1 ? \"night\" : \"nights\";\nconst label = free === 0 ? \"Full\" : free === 1 ? \"Last room\" : free < 6 ? `${free} rooms left` : \"Plenty of rooms\";\n\nRewrite only what is hard to read. Test free at 0, 1, 2, 5 and 6.",
+      "use": "code",
+      "asks": [
+        "show open or closed depending on the hour",
+        "what does ? \"yes\" : \"no\" do in this file",
+        "my react label has four of these stuck inside each other",
+        "shorten an if that only sets a word"
+      ]
+    },
+    {
+      "title": "Boolean logic",
+      "aka": [],
+      "plain": [
+        "and or not rules in an if statement",
+        "combine several yes or no questions into one answer",
+        "who gets in if they are a member or a child but not banned"
+      ],
+      "definition": "Combining true and false values with AND, OR and NOT to get one true or false answer. A boolean expression such as (member OR child) AND NOT banned decides which code runs or which records match.",
+      "sentence": "Your boolean logic is missing one pair of parentheses: it lets anyone under twelve in, even when the pool is closed.",
+      "method": "Write out each combined condition as a truth table, add parentheses so the order is clear, and point out cases that can never be true.",
+      "prompt": "Check my boolean logic before it goes live. A night nurse may open the supply cabinet if they are on shift and certified, or if a supervisor has approved it, but never while a stock count is running. My condition:\n\nonShift && certified || approved && !counting\n\nMake the full truth table for the four values and mark the rows where my code disagrees with the sentence. Then rewrite it as two or three named conditions that a hospital manager could read.",
+      "use": "code",
+      "asks": [
+        "discount if student or over 65 and not on sale",
+        "my condition with and plus or gives wrong people",
+        "de morgan rules for homework",
+        "alarm rings if door open and nobody home",
+        "what does the exclamation mark do before a variable"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Short-circuit evaluation",
+      "aka": [
+        "short-circuiting"
+      ],
+      "plain": [
+        "it stops checking as soon as the answer is clear",
+        "the second half of my and check never runs",
+        "check it exists first then look inside it"
+      ],
+      "definition": "A rule for \"and\" and \"or\": the computer reads left to right and stops once the result is certain. The right side may never run, which protects risky checks but can also skip code you wanted.",
+      "sentence": "Put the cheap test first and short-circuiting will spare us most of the database lookups.",
+      "method": "Order conditions so that safety checks and cheap tests come first. Never hide work that must always run on the right side of an and or an or.",
+      "prompt": "When a park ranger has no reports, our React page shows a lonely 0 where the list should be:\n\n{reports.length && <ReportList items={reports} />}\n\nExplain how short-circuit evaluation leads to that 0. Fix it here and wherever src/ has a number on the left of &&. Done means a test renders an empty list and finds no stray 0.",
+      "use": "code",
+      "asks": [
+        "random zero showing on my react page",
+        "does the order matter in if a && b",
+        "do the slow lookup only when the cheap test passes",
+        "sendEmail() does not fire when it sits after ||"
+      ]
+    },
+    {
+      "title": "Truthiness",
+      "aka": [
+        "truthy",
+        "falsy"
+      ],
+      "plain": [
+        "why does zero count as no in my if statement",
+        "empty text gets treated like a no",
+        "things that act like yes or no without being true or false"
+      ],
+      "definition": "Whether a value counts as true or false when used in a condition, even if it is not a boolean. In JavaScript, 0, an empty string and null are falsy, while most other values are truthy.",
+      "sentence": "A price of 0 is falsy in JavaScript, so your free item gets treated as if it had no price at all.",
+      "method": "Test for the exact case meant, such as missing, empty or zero, instead of relying on how the language turns values into true or false.",
+      "prompt": "Free water has vanished from our food court menu app. The code says if (item.price) { show(item) }, and the water costs 0, so I blame truthiness. Find every condition in src/menu/ where 0 or an empty string is a real answer but counts as no. Replace each with an exact check, and leave the others alone.",
+      "use": "code",
+      "asks": [
+        "if my list is empty python skips the block why",
+        "javascript says empty array is yes but empty string is no",
+        "quantity 0 is shown as missing in my shop",
+        "double exclamation mark in js",
+        "or operator gives me the default when value is 0"
+      ],
+      "caution": "The rules differ by language: an empty list is falsy in Python but truthy in JavaScript.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Loop",
+      "aka": [],
+      "plain": [
+        "do the same thing for every item in a list",
+        "repeat until the work is done",
+        "go through each row one by one"
+      ],
+      "definition": "Code that repeats a block of steps, either once for each item in a collection or for as long as a condition stays true. In many languages it starts with the word for or while.",
+      "sentence": "Put the discount check inside the loop, or you'll only ever test the first item.",
+      "method": "Go through every item and apply the same steps to each. Say what happens with an empty list, and move work that never changes outside the repetition.",
+      "prompt": "One page of tattoo appointments takes 600 database queries. My loop goes through the appointments, fetches the artist, then the client, then prints a line. Rewrite it in Python with SQLAlchemy so that three queries at most load everything, and the loop only prints. How do I count the queries before and after?",
+      "use": "code",
+      "asks": [
+        "print the numbers from 1 to 100",
+        "send a mail to each person on my list",
+        "for or while which one do i need",
+        "rename 500 photos with a script",
+        "add up all the prices in a column"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Infinite loop",
+      "aka": [
+        "endless loop"
+      ],
+      "plain": [
+        "my program never stops and the fan gets loud",
+        "it keeps repeating forever",
+        "the page froze because it repeats without an end"
+      ],
+      "definition": "A loop whose stopping condition is never reached, so it runs until something kills the program. Usually it is a mistake, such as a counter that never changes, though servers and games use one on purpose.",
+      "sentence": "The tablet got hot because of an infinite loop: the retry never counts down when the network is gone.",
+      "method": "Make sure every repetition moves toward its end. Add a limit on tries or time, and report clearly when that limit is reached.",
+      "prompt": "The screen in a dental waiting room freezes about once a day, with the browser tab at 100 percent CPU. I suspect an infinite loop in queue.js, probably in nextPatient(), which skips people marked absent. What if everybody is absent? Walk through that case step by step and show which condition never becomes true. Fix it, add a hard limit with an error message, and write a test for a queue where nobody has come.",
+      "use": "code",
+      "asks": [
+        "how do i stop my python script with ctrl c",
+        "while true ate my cpu",
+        "browser tab says page unresponsive after my js",
+        "i forgot to increase i",
+        "react keeps rendering again and again"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Guard clause",
+      "aka": [
+        "guard statement",
+        "early return",
+        "early exit",
+        "return early",
+        "bail out early",
+        "replace nested conditional with guard clauses"
+      ],
+      "plain": [
+        "check for problems first and leave right away",
+        "get rid of all those ifs inside ifs",
+        "stop at the top if something is missing"
+      ],
+      "definition": "A check at the top of a function that leaves at once when something is wrong or there is nothing to do. The main work then sits flat below it instead of deep inside nested ifs.",
+      "sentence": "Start with a guard clause for canceled bookings, and the rest of the function loses two levels of indentation.",
+      "method": "Check for invalid or trivial cases first and leave right away. Keep the main work at the lowest level of indentation, after all checks.",
+      "prompt": "Flatten canBook() in app/Subscriptions.php with guard clauses. It decides whether someone on our repair subscription can book a visit, and it is nested five levels deep: has an account, subscription active, fewer than four visits this year, address in the service area, no unpaid bill. Give each check its own return and its own message, in the order a customer would find most helpful. Results must stay the same. Write one test per exit, plus one where everything is fine.",
+      "use": "code",
+      "asks": [
+        "my function has six levels of indentation",
+        "return at the top if the user is missing",
+        "else after else after else is hard to read",
+        "linter says unnecessary else after return",
+        "bouncer at the door sends people away before they enter"
+      ],
+      "listed": [
+        "https://dev.to/tbeijen/introducing-the-zen-of-devops-3khm",
+        "https://refactoring.guru/catalog"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Iterator",
+      "aka": [
+        "iterator pattern"
+      ],
+      "plain": [
+        "hand me the items one by one without showing how they are stored",
+        "the thing that knows what comes next",
+        "walk through a collection and stop any time"
+      ],
+      "definition": "An object that hands out the items of a collection one at a time and remembers where it is. Your code just asks for the next item and never needs to know how the data is stored.",
+      "sentence": "The database driver gives you an iterator, so you can walk through a million rows and hold only one.",
+      "method": "Let callers step through the items one at a time, without showing how they are stored. Make it possible to stop early and start again.",
+      "prompt": "Ice readings from a frozen lake are split across 365 daily files. Write a Java class, ReadingArchive, that implements Iterable<Reading>, so other code can use a plain for-each loop and never see the files. The iterator opens a file only when it gets there, closes it afterwards, and logs missing days instead of failing. Two loops at the same time must not disturb each other. JUnit tests: an empty folder, one file, a gap of three days.",
+      "use": "code",
+      "asks": [
+        "for each does not work on my own class",
+        "what do next and stopiteration do",
+        "go through my playlist without knowing how it is kept inside",
+        "java asks if there is another element and then hands it over",
+        "loop over a tree like it was an array"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Generator",
+      "aka": [
+        "generator function"
+      ],
+      "plain": [
+        "read a huge file bit by bit without loading it all",
+        "it pauses and continues where it stopped",
+        "make the next value only when somebody asks"
+      ],
+      "definition": "A function that hands back values one at a time and pauses in between, continuing where it left off when asked for more. It can work through huge or endless data without holding everything in memory.",
+      "sentence": "Swap that list for a generator, and the script stops eating four gigabytes of memory.",
+      "method": "Produce results one at a time as they are needed instead of building the whole list first. Keep memory use flat however large the input grows.",
+      "prompt": "This Python script reads a 9 GB log from a library app into a list and then dies. Rewrite it as a chain of generators: one yields lines, one turns them into dictionaries and skips broken ones, one keeps only failed logins. The last step counts them per hour. Nothing may hold more than one line plus the counts. Show me how to test each step with a list of five strings and no file.",
+      "use": "code",
+      "asks": [
+        "10 gb csv kills my ram in python",
+        "what does yield do",
+        "endless series of prime numbers on demand",
+        "process a log line after line as it arrives",
+        "function that hands out ids one after another and remembers where it was"
+      ],
+      "caution": "You can go through a generator only once. Create a new one to read the data again.",
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Comprehension",
+      "aka": [
+        "list comprehension",
+        "dictionary comprehension",
+        "dict comprehension"
+      ],
+      "plain": [
+        "build a new list in one line with for inside the brackets",
+        "pick and change items from a list without a long loop",
+        "the short python way to filter names"
+      ],
+      "definition": "Short syntax, best known from Python, that builds a new list, set or dictionary from an existing collection in one expression. It can change each item and keep only those that pass a test.",
+      "sentence": "That four-line loop is a one-line list comprehension, but don't nest three of them just to show off.",
+      "method": "Build simple filtered or changed collections in one short expression. Switch back to an ordinary loop when it needs several conditions or does not fit on a line.",
+      "prompt": "Teach me list comprehension with my own code. I sell travel cribs, and my scripts are full of loops like this:\n\ncheap = []\nfor p in products:\n    if p[\"price\"] < 40:\n        cheap.append(p[\"name\"].title())\n\nConvert this one and label its three parts: what I keep, where it comes from, the test. Then give me three loops to convert myself, and check them one at a time.",
+      "use": "chat",
+      "asks": [
+        "squares of all even numbers in a single python line",
+        "turn my for with append into something shorter",
+        "keep only words longer than five letters",
+        "what is this for x in y between square brackets",
+        "swap keys and values of a dict quickly"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/",
+        "https://docs.python.org/3.12/glossary.html"
+      ]
+    },
+    {
+      "title": "Destructuring",
+      "aka": [
+        "unpacking",
+        "destructuring assignment"
+      ],
+      "plain": [
+        "pull several fields out of an object in one line",
+        "split a pair into two names at once",
+        "get name and price without typing order dot every time"
+      ],
+      "definition": "Syntax that pulls several values out of an object, list or tuple straight into separate variables, as in const { name, price } = item. Python programmers usually call it unpacking.",
+      "sentence": "Use destructuring in the function header, so everyone sees at a glance that it needs only name and size.",
+      "method": "Take only the fields you need from a structure, in one statement near the top. Give missing fields a default and keep the original data unchanged.",
+      "prompt": "Clean up this React component with destructuring. It writes props.booking.customer.name, props.booking.customer.phone and props.booking.van.size about twenty times. Pull out what it needs once at the top, and give phone a default of \"not given\". Be careful: customer can be null for walk-in rentals, and that must not crash. Show me only the top of the component, before and after.",
+      "use": "code",
+      "asks": [
+        "a comma b equals b comma a in python",
+        "what do curly braces on the left of equals mean in js",
+        "react props in the function header with braces",
+        "take the first item and put the rest in another list",
+        "too many values to unpack error"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Spread operator",
+      "aka": [
+        "splat operator"
+      ],
+      "plain": [
+        "those three dots in front of a list",
+        "pour all items of one list into another",
+        "copy an object and change just one field"
+      ],
+      "definition": "A mark, three dots in JavaScript or a star in Python and Ruby, that unpacks a collection into its separate items. It is used to fill a function's inputs or to build a new list or object.",
+      "sentence": "With the spread operator, whatever comes last wins, so put the customer's color after our defaults.",
+      "method": "Unpack collections with the language's own short syntax when building new lists or objects. Don't spread very large lists into a function call, and remember that nested items stay shared.",
+      "prompt": "Our soil app finds the wettest reading like this: const max = Math.max(...readings). With 5,000 readings it works. With 200,000, Node 22 throws \"RangeError: Maximum call stack size exceeded\". Explain what the spread operator does here and why size matters. Replace it with something that handles a million readings and an empty array, and keep the same result for small ones. Check whether push(...rows) appears elsewhere with the same risk.",
+      "use": "code",
+      "asks": [
+        "what does ... mean in my js file",
+        "join two arrays without a loop",
+        "what does f(*args) do that f(args) does not",
+        "Math.max wants numbers but i only have an array"
+      ],
+      "caution": "It copies only the top level: objects inside the new list or object are still shared with the old one."
+    },
+    {
+      "title": "Optional chaining",
+      "aka": [
+        "safe navigation",
+        "null-conditional operator"
+      ],
+      "plain": [
+        "that question mark and dot between names",
+        "read a nested value without crashing when part of it is missing",
+        "go deeper only if there is something there"
+      ],
+      "definition": "A short way to read a value deep inside an object, often written ?. between the names. If any part on the way is null or undefined, the whole expression gives undefined or null instead of an error.",
+      "sentence": "Use optional chaining on the middle name, not on the account, because an order without an account is a real bug.",
+      "method": "Read fields that may truly be absent with safe access and a sensible fallback. Where a value must exist, let the failure show instead of hiding it.",
+      "prompt": "The baggage desk page crashes with \"TypeError: Cannot read properties of undefined (reading 'city')\" on this line:\n\nconst city = claim.passenger.address.city;\n\nSome claims have no address, but every claim must have a passenger. Use optional chaining only where a gap is normal, and show \"No address on file\" there. A missing passenger should still raise a clear error with the claim number.",
+      "use": "code",
+      "asks": [
+        "typeerror whenever a profile has no city filled in",
+        "some customers have no address and the page dies",
+        "five if statements just to get a phone number",
+        "api leaves out half of the fields sometimes"
+      ],
+      "caution": "Sprinkled everywhere, it hides real bugs: missing data travels on silently and fails somewhere else.",
+      "source": "https://kotlinlang.org/docs/null-safety.html"
+    },
+    {
+      "title": "Null coalescing",
+      "aka": [
+        "nullish coalescing",
+        "Elvis operator"
+      ],
+      "plain": [
+        "use this value or else fall back to that one",
+        "the double question mark in the code",
+        "keep zero as zero but fill in what is truly empty"
+      ],
+      "definition": "An operator, often written ??, that gives the first value unless it is null or undefined, and then gives the second. Unlike \"or\" in JavaScript, it keeps real values such as 0 and empty text.",
+      "sentence": "Swap that double pipe for null coalescing, or a zero discount turns into the standard ten percent.",
+      "method": "Fall back to a default only when a value is truly missing. Keep zero, false and empty text as real answers, and test each of them.",
+      "prompt": "Regulars pay no deposit on our rental ladders, so staff type 0, and the site charges them $50 anyway. The line is: const deposit = booking.deposit || 50; Switch it to null coalescing, then list every other || with a fallback value in src/pricing/. For each, say whether 0, false or \"\" is a real answer there. Change only those, and add a test with a deposit of 0, null and 20.",
+      "use": "code",
+      "asks": [
+        "customer set the deposit to 0 and it charged 50",
+        "blank nickname turns into the placeholder again",
+        "what is ?? in php or c#",
+        "give the name guest when nobody signed in"
+      ],
+      "caution": "In PHP and Groovy, the Elvis operator ?: also replaces 0 and empty text. PHP's null check is ??.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing"
+    },
+    {
+      "title": "Control flow",
+      "aka": [
+        "flow of control"
+      ],
+      "plain": [
+        "which line runs next and why",
+        "the path a program takes through its ifs and repeats",
+        "how did it get to this line without passing that one"
+      ],
+      "definition": "The order in which a program's lines run, including the branches, loops, function calls and errors that change that order. Following it by hand shows you why a line never ran.",
+      "sentence": "Walk me through the control flow when the card is declined, because I think we skip the refund.",
+      "method": "Trace the order in which the steps run for one concrete input. Show every branch taken, every repeat, and each point where it can leave early.",
+      "prompt": "Draw the control flow of nightly_close.py as a Mermaid flowchart. Our accounting app runs it at 2 a.m., and since May it sometimes ends without a report and without an error. Include every return, raise, break and except, and number the exits. Which ones skip write_report()? Don't fix anything yet.",
+      "use": "code",
+      "asks": [
+        "my print never shows up although it is in the code",
+        "in which order does python execute my script",
+        "break and continue and return confuse me",
+        "draw arrows of what happens after the if",
+        "code after the error is skipped"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://github.com/ephraimduncan/awesome-developer-dictionary"
+      ]
+    }
+  ]
+}

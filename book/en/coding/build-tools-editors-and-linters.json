@@ -1,0 +1,1091 @@
+{
+  "topic": "Build tools, editors and linters",
+  "art": "terminal",
+  "entries": [
+    {
+      "title": "Build",
+      "aka": [
+        "build process",
+        "software build"
+      ],
+      "plain": [
+        "turn my code into something people can install",
+        "make the finished version from the source files",
+        "it works while I edit but won't make the final app"
+      ],
+      "definition": "Turning source files into something that can run or be shipped, by compiling, bundling and copying files. The word is also used for the finished result itself, for example the version you hand to testers.",
+      "sentence": "The build fails on the server but not on my laptop, so I bet a package is missing from the list.",
+      "method": "Make the project produce its finished version with one command from a clean copy, and stop with a clear message at the first error.",
+      "prompt": "The build fails and I don't understand why. It's a Vue 3 and TypeScript site for a fishmonger. npm run dev works, but npm run build stops with \"Type 'string | undefined' is not assignable to type 'string'\" in src/components/CatchOfDay.vue. Why does development mode let this through? Fix it at the source, without any or a ts-ignore comment, then build from a clean clone and tell me how to catch this earlier.",
+      "use": "code",
+      "asks": [
+        "npm run what does it do",
+        "dist folder where does it come from",
+        "compile errors stop me from making the exe",
+        "turn my unity project into an apk"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Build system",
+      "aka": [
+        "build tool",
+        "build automation"
+      ],
+      "plain": [
+        "run all the steps to make the app in the right order",
+        "only redo the parts that changed",
+        "one command instead of nine by hand"
+      ],
+      "definition": "The tool that runs compile, test and packaging steps in the right order and skips what has not changed. Its instructions sit in a build file, such as a Makefile, and each named job in it is a target.",
+      "sentence": "Our build system redid everything for a one-letter change, so somebody declared the dependencies wrong.",
+      "method": "Describe every step and what it depends on, so that one command runs them in order and repeats only what changed.",
+      "prompt": "Nine manual commands produce our weather station software, and only Dariusz knows the order. Replace them with a Makefile as our build system. The steps are written down in docs/how-to-release.txt: compile the C code for two boards, convert the icons, run the tests, and zip everything with the version number. Declare the real dependencies, so that a changed icon doesn't recompile the C code. Make help the default target, and comment each rule for someone who has never used make.",
+      "use": "code",
+      "asks": [
+        "make gradle cmake bazel what are these",
+        "compiling takes 20 minutes after a one line edit",
+        "shell script with nine commands is getting out of hand",
+        "tests should run before packaging"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Task runner",
+      "aka": [
+        "script runner"
+      ],
+      "plain": [
+        "short names for long commands in my project",
+        "type one word to start test or publish",
+        "a menu of jobs everybody on the team can run"
+      ],
+      "definition": "A tool that gives a project's common commands short names and runs them, alone or in sequence. Examples are npm scripts, Make and just.",
+      "sentence": "Put that long deploy command in the task runner, so I'm not copying it out of chat every time.",
+      "method": "Give every repeated command in my project a short, clear name, document each in one line, and stop the sequence at the first failure.",
+      "prompt": "Create a justfile as the task runner for our Python and Vue project. Commands: setup, dev for both servers, test, lint, db-reset, and release with a version argument. db-reset must ask first and refuse to run unless DATABASE_URL points to localhost. Typing just \"just\" should list every command with one plain line, because the crew speaks three languages.",
+      "use": "code",
+      "asks": [
+        "nobody remembers the docker line with nine flags",
+        "package.json or a makefile for a tiny site",
+        "new colleague asks how to launch the thing every week",
+        "lint then build then upload in a row"
+      ]
+    },
+    {
+      "title": "Incremental build",
+      "aka": [
+        "incremental compilation"
+      ],
+      "plain": [
+        "only rebuild the parts i touched",
+        "why does one small edit take six minutes",
+        "skip everything that stayed the same"
+      ],
+      "definition": "A build that redoes only the parts affected by your latest changes and keeps the earlier results for the rest. It depends on the tool knowing exactly which file needs which.",
+      "sentence": "The incremental build is down to four seconds, so people finally run it before every commit.",
+      "method": "Find out why small edits trigger large rebuilds, correct the declared links between files, and report the time for one small change before and after.",
+      "prompt": "A one-line change in format.ts makes our TypeScript monorepo rebuild all 11 packages, four minutes each time. Turn on an incremental build with project references, composite and tsBuildInfoFile. First draw which package depends on which, because I suspect a shared utils package drags everything along. Then change one line in the seed-packets package, measure, and tell me what got rebuilt and why.",
+      "use": "code",
+      "asks": [
+        "typed one comma and the whole c++ thing starts over",
+        "header included everywhere makes me wait",
+        "tsbuildinfo appeared and what is it for",
+        "old text shows up even though i corrected it"
+      ]
+    },
+    {
+      "title": "Watch mode",
+      "aka": [
+        "file watching"
+      ],
+      "plain": [
+        "rerun the checks each time i hit save",
+        "keep looking at my folder and react to edits",
+        "no more pressing the up arrow and enter"
+      ],
+      "definition": "A setting in which a tool stays running, notices when files change, and repeats its job by itself, such as testing, compiling or restarting a server.",
+      "sentence": "Leave the tests in watch mode on the second screen, and you'll see red within a second of breaking something.",
+      "method": "Start the tool so that it reruns after every saved change, only for affected files, and ignore output folders so it does not trigger itself.",
+      "prompt": "Vitest in watch mode reruns all 900 tests on nearly every save, and my own build sets it off again by writing into src/generated. The project is a baggage belt timetable for an airport, in TypeScript. Find out why so many tests count as related, make it ignore generated files, and show me the keys for filtering by file or test name while it's running.",
+      "use": "code",
+      "asks": [
+        "tired of killing and launching node after every tweak",
+        "sass should turn into css without me asking",
+        "fans spin because it is scanning node_modules",
+        "inside docker it never sees that i typed something"
+      ]
+    },
+    {
+      "title": "Clean build",
+      "aka": [
+        "full rebuild",
+        "build from scratch"
+      ],
+      "plain": [
+        "delete all the leftovers and start over",
+        "have you tried removing the old output and compiling again",
+        "make sure it works from nothing"
+      ],
+      "definition": "A build that starts with no earlier output, so everything is made again from the source. It is slower, but it gets rid of stale files that make a project seem to work, or fail, for no reason.",
+      "sentence": "Do a clean build before you tell the client it's fixed, just in case you're running last week's file.",
+      "method": "Remove all old output and caches, build everything again from the source, and report anything that worked only because of leftovers.",
+      "prompt": "Something stale is fooling me: I removed PriceBadge.kt, yet the app still shows the badge. Write clean-build.sh for our Android project. It should stop the Gradle daemon, delete only build output and the project's own cache, and build again. It must list what it will delete and ask first, and never touch local.properties or keystores. Which of these steps can I normally skip, so that a clean build doesn't become a daily ritual?",
+      "use": "code",
+      "asks": [
+        "erased the page yesterday yet the app still shows it",
+        "xcode derived data voodoo and what to erase",
+        "runs for me and a fresh checkout does not",
+        "error points to a line that no longer exists"
+      ],
+      "caution": "Needing this often means the build misses a dependency. Fix that instead."
+    },
+    {
+      "title": "Build cache",
+      "aka": [
+        "build caching",
+        "artifact cache"
+      ],
+      "plain": [
+        "reuse results from the last time instead of doing the work again",
+        "ci downloads and compiles the same stuff on each run",
+        "one person builds it and the others get the finished piece"
+      ],
+      "definition": "Stored results of earlier build steps, looked up by their inputs, so that unchanged steps are skipped. A remote one is shared, so your laptop can reuse what the build server already made.",
+      "sentence": "Check the key of the build cache, because it ignores the Node version and we're getting yesterday's output.",
+      "method": "Order the build so that rarely changed steps come first, store their results, and make sure every input that matters is part of the lookup.",
+      "prompt": "Every CI run of this Dockerfile takes 11 minutes, because COPY . . comes before npm ci. Reorder it so the build cache survives a change in the source code, add a cache mount for npm, and set up layer caching in GitHub Actions with type=gha. Which of the two still helps on a CI machine that starts empty? What must be in .dockerignore, and which change should still cause a full reinstall?",
+      "use": "code",
+      "asks": [
+        "docker reinstalls every package when i touch one html line",
+        "turborepo says hit or miss",
+        "pipeline takes 14 minutes and most is npm install",
+        "got an outdated page because something was kept too long"
+      ]
+    },
+    {
+      "title": "Reproducible build",
+      "aka": [
+        "deterministic build"
+      ],
+      "plain": [
+        "same source gives exactly the same file every time",
+        "prove that this download was really made from this code",
+        "two people build it and every byte matches"
+      ],
+      "definition": "A build that gives a byte-for-byte identical result whenever anyone repeats it with the same source, tools and steps. Anyone can then verify that a published program matches its code. A hermetic build, cut off from outside inputs, helps achieve it.",
+      "sentence": "We can't call it a reproducible build while the installer still writes today's date into the file.",
+      "method": "Remove dates, random values, machine paths and unpinned versions from the build, then build twice in different folders and compare the results byte by byte.",
+      "prompt": "Two builds of the same commit give different checksums for our Go command line tool, which elevator technicians use for safety logs. Make it a reproducible build. Check for embedded paths (-trimpath), a build date passed through -ldflags, an unpinned Go version, and timestamps in the tar.gz. Fix each one, then add a CI job that builds twice on separate runners and fails if sha256sum differs.",
+      "use": "code",
+      "asks": [
+        "checksum changes though i touched nothing",
+        "timestamps inside the zip make them differ",
+        "how can strangers trust the installer i upload",
+        "auditor wants to compile it and compare"
+      ],
+      "source": "https://reproducible-builds.org/docs/definition/"
+    },
+    {
+      "title": "Build artifact",
+      "aka": [
+        "build output"
+      ],
+      "plain": [
+        "the finished file that comes out at the end",
+        "the thing we upload or hand to customers",
+        "keep the exact file we tested"
+      ],
+      "definition": "A file produced by a build that can be stored, tested and shipped, such as an executable, an app package or a container image. It is generated from source, so you rebuild it instead of editing it.",
+      "sentence": "Deploy the same build artifact we tested, don't make a new one on the server.",
+      "method": "Produce the finished file once, record which source version it came from, and use that same file for testing and release.",
+      "prompt": "Change our GitLab pipeline so that every stage ships the same build artifact. Right now the test, staging and production jobs each run npm run build, and last week production got a different version of a library. Build once, put the commit hash in the archive name, write hash and date to version.json, keep it for 30 days, and let the later jobs download it. The app does the accounts for window cleaners. Show the full .gitlab-ci.yml and how I check which version is live.",
+      "use": "code",
+      "asks": [
+        "where is the exe or jar after compiling",
+        "zip from github actions how do I download it",
+        "which exact binary did the tester approve",
+        "don't commit the dist folder"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Single-file executable",
+      "aka": [
+        "standalone executable",
+        "standalone binary",
+        "single binary"
+      ],
+      "plain": [
+        "send one file and it just runs",
+        "my friend should not have to install python first",
+        "pack my script into a program to double click"
+      ],
+      "definition": "A program packed into one file together with everything it needs, so people can run it without installing a language or libraries first. A portable app is similar but may be a whole folder.",
+      "sentence": "Ship a single-file executable to the translators; none of them will install Python for us.",
+      "method": "Package the program and everything it needs as one file per operating system, and report its size, start time and any security warnings users may see.",
+      "prompt": "Package label_maker.py as a single-file executable for Windows, so that a mail-order seed seller can double-click it. It uses Pillow and reads fonts from assets/. Use PyInstaller with --onefile, show how the code finds bundled files at run time, and explain why it starts slowly. Can I build the Windows version on my Mac? Also say how Windows treats unsigned downloads and what I can honestly do about that.",
+      "use": "code",
+      "asks": [
+        "exe from pyinstaller gets flagged by antivirus",
+        "put the tool on a usb stick for my aunt",
+        "go gives me one thing to copy while node gives me hundreds",
+        "start takes five seconds because it unpacks"
+      ]
+    },
+    {
+      "title": "Broken build",
+      "aka": [
+        "red build",
+        "failed build",
+        "build failure"
+      ],
+      "plain": [
+        "the project does not compile anymore",
+        "the light on the build server is red",
+        "nobody can continue because the last change does not work"
+      ],
+      "definition": "The state of a project when its current code no longer compiles or fails its automatic checks. Because everyone builds on it, teams usually fix or undo the cause before doing anything else.",
+      "sentence": "Nobody merges anything until the broken build is fixed, and that includes documentation.",
+      "method": "Find the first real error in the log, name the change that caused it, and restore a working state before improving anything else.",
+      "prompt": "Red since 9:40, and eight people are waiting. Read this CI log and get our broken build working again: [paste the log]. Ignore errors that only follow from the first one. Tell me the cause, the commit that brought it in, and whether reverting or repairing is quicker. Then give me the exact commands for the quicker one. Improvements can wait.",
+      "use": "code",
+      "asks": [
+        "who repairs it when it goes down on friday evening",
+        "pulled this morning and nothing starts",
+        "slack bot says pipeline stopped 14 minutes ago",
+        "merged two good branches and together they blow up"
+      ]
+    },
+    {
+      "title": "Debug and production builds",
+      "aka": [
+        "debug build",
+        "development build",
+        "production build",
+        "release build"
+      ],
+      "plain": [
+        "one version for me with extra checks and one for customers",
+        "why is the app so slow when i run it from my editor",
+        "the version people download should be smaller"
+      ],
+      "definition": "Two versions of the same program. The debug build keeps checks, readable names and debugging information for developers. The production build is optimized, smaller and quieter, and is what users get.",
+      "sentence": "You measured the debug build, so of course it's slow; try the production build before changing anything.",
+      "method": "Compare the settings of the developer version and the version users get, and make sure test accounts, verbose logs and internal messages never reach users.",
+      "prompt": "Audit how our debug and production builds differ. It's a React and Spring Boot site for funeral directors, and last week a family saw a page with a full Java stack trace. Check the Vite modes, Spring profiles, source maps, log output, test accounts and error pages. List each setting with its value in both and what it should be. Then add one CI check that fails if the production build still contains the word DEV_LOGIN.",
+      "use": "code",
+      "asks": [
+        "works with npm start and crashes once minified",
+        "forgot to turn off test mode before publishing",
+        "visitors see error pages with my file paths",
+        "which flag makes my rust tool fast"
+      ]
+    },
+    {
+      "title": "Bundler",
+      "aka": [
+        "module bundler",
+        "JavaScript bundler"
+      ],
+      "plain": [
+        "pack a hundred script files into a few for the browser",
+        "make my website load fewer files",
+        "glue all the pieces of code together"
+      ],
+      "definition": "A tool that follows the imports between your source files and packs them into a few optimized files for the browser. It can also shrink them, split them by page and handle styles and images.",
+      "sentence": "The bundler pulled in the whole date library just because we import one function.",
+      "method": "Pack the code into as few small files as sensible, load large parts only when needed, and report the size of each file.",
+      "prompt": "Our page for trail shoes sends 1.9 MB of JavaScript, and phones need seven seconds before a tap works. The bundler is Vite. Add a report of what's inside each output file, then name the five largest things and whether we need them. Load the 3D shoe viewer only when someone opens it, and move the checkout into its own chunk. Aim for under 250 KB compressed on the first page, and show the sizes before and after. Nothing on the page may look different.",
+      "use": "code",
+      "asks": [
+        "webpack vite esbuild rollup difference",
+        "import statements don't work in plain html",
+        "200 requests for js slow my page",
+        "npm library inside my website"
+      ],
+      "caution": "In Ruby projects, Bundler is a different tool: it installs a project's gems.",
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Minification",
+      "aka": [
+        "minify",
+        "minifying",
+        "uglify"
+      ],
+      "plain": [
+        "squeeze my code so it downloads faster",
+        "remove spaces and comments before putting it online",
+        "why is the website's code all on one line"
+      ],
+      "definition": "Shrinking code by removing spaces, comments and line breaks and shortening local names, without changing what it does. The file downloads faster but is hard for people to read.",
+      "sentence": "Turn on minification for production only, or nobody will be able to debug the test site.",
+      "method": "Shrink the code for the live version only, keep a readable copy for developers, and check that it still behaves the same.",
+      "prompt": "Set up minification for the plain website of a language exchange club: three JavaScript files, two stylesheets, no framework. Use esbuild in one npm script that writes to dist/ and leaves src/ alone. Compare the sizes in a table: original, minified, and minified plus gzip. Then show Folake, who is learning, one function before and after, and explain each difference.",
+      "use": "code",
+      "asks": [
+        "jquery.min.js what is the min for",
+        "view source is an unreadable blob",
+        "css file is 300 kb make it lighter",
+        "error at line 1 column 48213"
+      ],
+      "caution": "It hides nothing: anyone can reformat the code and read it.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Tree shaking",
+      "aka": [
+        "treeshaking"
+      ],
+      "plain": [
+        "drop the parts of a library I never use",
+        "I only need one function but get the whole package",
+        "remove unused code from the final file"
+      ],
+      "definition": "Leaving exported code that nothing imports out of the final bundle. The bundler follows the import statements, keeps what is used and drops the rest, so it works best with standard ES modules.",
+      "sentence": "Tree shaking did nothing there, because that package still ships in the old CommonJS format.",
+      "method": "Make sure that only the code we really use ends up in the final files, and show which unused parts were dropped.",
+      "prompt": "Why isn't tree shaking working in our webpack 5 project? We import only formatPrice from ./utils, yet all 84 helpers end up in the bundle for our pressure cooker shop. My suspects: Babel turning imports into require, no sideEffects entry in package.json, or code in utils that runs on import. Prove which one it is, fix only that, and compare the sizes.",
+      "use": "code",
+      "asks": [
+        "lodash adds 70 kb for one helper",
+        "import star makes my download heavy",
+        "vite output still contains icons I never show",
+        "sideeffects false in package json"
+      ],
+      "source": "https://developer.mozilla.org/en-US/docs/Glossary/Tree_shaking"
+    },
+    {
+      "title": "Hot reloading",
+      "aka": [
+        "hot reload",
+        "hot module replacement",
+        "HMR"
+      ],
+      "plain": [
+        "see my change in the running app without starting again",
+        "the page updates while the form stays filled in",
+        "no more refreshing after each edit"
+      ],
+      "definition": "Swapping changed code into a running app while keeping its state, so you see an edit at once. Live reload is simpler: it refreshes the whole page, and things like typed text are lost.",
+      "sentence": "With hot reloading I can adjust the third step of the wizard without clicking through the first two again.",
+      "method": "Update the running app after each edit without losing its current state, and explain which kinds of changes still need a full restart.",
+      "prompt": "Vite's hot reloading stopped working in one file. When I edit OrderSteps.tsx for our instant noodles shop, the whole page reloads and I lose the half-filled order. The terminal says \"Could not Fast Refresh\" and complains about an export. The file exports a component and also an array called PACK_SIZES. Explain why that matters, fix it, and check which other files in src/steps have the same problem.",
+      "use": "code",
+      "asks": [
+        "thrown back to screen one every time i tweak a color",
+        "flutter r key in the terminal",
+        "vite does the slow full thing since tuesday",
+        "nothing appears until i press f5"
+      ]
+    },
+    {
+      "title": "Polyfill",
+      "aka": [
+        "browser polyfill"
+      ],
+      "plain": [
+        "make new features work in old browsers",
+        "the site is broken on my grandmother's old tablet",
+        "fill in a function the browser doesn't have"
+      ],
+      "definition": "Code that adds a missing standard feature to an older browser or runtime, so that newer code works there too. Shim is the broader word for any thin layer that makes two things fit together.",
+      "sentence": "We can drop that polyfill now, because fewer than one visitor in a thousand needs it.",
+      "method": "Support older browsers by adding only the missing features that my code uses, and only for the browsers that lack them.",
+      "prompt": "Window cleaners open our booking page on tablets stuck at Safari 13.0, and it crashes on replaceAll. Find every feature in src/ that this browser lacks. For each, choose between a small polyfill, a rewrite in older syntax, or dropping the feature, and give the size cost. Newer browsers must not download the extra code. Set browserslist to match, and tell me what no polyfill can fix, such as missing CSS layout features.",
+      "use": "code",
+      "asks": [
+        "promise is undefined in internet explorer",
+        "does safari 12 know about the newest array methods",
+        "computers at our school have an ancient chrome",
+        "users with old phones see a blank page after I used modern javascript"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "ES modules and CommonJS",
+      "aka": [
+        "ES modules",
+        "ES module",
+        "ESM",
+        "CommonJS",
+        "CJS"
+      ],
+      "plain": [
+        "import on one line and require on another and they fight",
+        "two ways to load files in javascript",
+        "which style should a new node project use"
+      ],
+      "definition": "JavaScript's two module formats. ES modules are the language standard and use import and export. CommonJS is Node's older format and uses require and module.exports. Mixing them is a common source of errors.",
+      "sentence": "That package went ES modules only in version 5, so either we convert or we stay on 4.",
+      "method": "Check which module format my project and each package use, keep one format in my own code, and show the safest way to load the other.",
+      "prompt": "\"ReferenceError: require is not defined in ES module scope\" appeared after I added \"type\": \"module\" to package.json. It's a Node 22 script that prints certificates for a judo teacher. Explain ES modules and CommonJS with my two files, then convert certificate.js and config.js to import and export. Replace __dirname the modern way, keep reading names.json, and say what would break for someone on Node 18.",
+      "use": "code",
+      "asks": [
+        "cannot use import statement outside of one",
+        "err_require_esm after upgrading a package",
+        "__dirname is not defined all of a sudden",
+        "what does the type setting in package.json change"
+      ],
+      "source": "https://nodejs.org/api/esm.html"
+    },
+    {
+      "title": "Barrel file",
+      "aka": [
+        "barrel",
+        "barrel export"
+      ],
+      "plain": [
+        "one file that passes on everything from a folder",
+        "import ten things from one place",
+        "the index file that just lists other files"
+      ],
+      "definition": "A file, often named index.ts, that only re-exports things from other files, so others can import everything from one place. It shortens import lines but can slow builds and cause circular imports.",
+      "sentence": "Import it straight from its own file, because the barrel file pulls in all sixty components.",
+      "method": "Give each folder one clear public entry point, export only what outsiders need, and avoid import loops.",
+      "prompt": "Running a single test takes 90 seconds, and I suspect the barrel file at src/components/index.ts. It re-exports 130 components of a zoo's feeding planner, including a heavy chart library. Measure first: time one test that imports through it and one with a direct import. If I'm right, write a codemod that rewrites the imports to direct paths, and run it on src/pages/schedule/ only. Then check types and tests. Outside users of the package must not notice anything.",
+      "use": "code",
+      "asks": [
+        "index.ts with export star from",
+        "circular import after adding a folder index",
+        "jest got slow since we import from components",
+        "shorten ten import rows in react"
+      ],
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Path alias",
+      "aka": [
+        "import alias",
+        "path mapping"
+      ],
+      "plain": [
+        "replace dot dot slash dot dot slash with one short symbol",
+        "write at sign slash components instead of a long route",
+        "imports that survive moving a file"
+      ],
+      "definition": "A short name that stands for a folder in import lines, for example @/components instead of ../../../components. Every tool that reads the code, such as the editor, bundler and test runner, must know about it.",
+      "sentence": "Add the path alias to the Jest config as well, or the tests won't find anything under @.",
+      "method": "Set up one short import name for the source folder, configure it in every tool that resolves files, and convert existing long imports.",
+      "prompt": "tsc passes, but node dist/index.js dies with \"Cannot find module '@/lib/weight'\". In tsconfig.json I set a path alias so that \"@/*\" points to \"src/*\". Why didn't the compiler replace it in the output? Our plain Node service records weights at a cattle auction. Compare two ways out, the \"imports\" field in package.json with # names or a bundler step, recommend one, and show every file that changes.",
+      "use": "code",
+      "asks": [
+        "cannot find module '@/utils' only when jest starts",
+        "red underline in vscode though the page loads",
+        "all these ../../../../ make me dizzy",
+        "is tsconfig enough or does vite want it too"
+      ]
+    },
+    {
+      "title": "Development environment",
+      "aka": [
+        "dev environment",
+        "dev setup"
+      ],
+      "plain": [
+        "everything I need installed before I can start coding",
+        "get the project running on my new laptop",
+        "it works on her computer but not on mine"
+      ],
+      "definition": "Everything needed to work on a project: the editor, language version, tools, settings, test data and services such as a database. It is kept separate from the live system that customers use.",
+      "sentence": "It took Kenji two days to set up the development environment, so let's script it.",
+      "method": "Give me a setup that a newcomer can run with one command, with fixed tool versions, sample data and a check that everything works.",
+      "prompt": "New people need two days to get our project running, and I want 20 minutes. It's a Flask app with Postgres and Redis that schedules stage hands. Create a development environment with a dev container and Docker Compose: Python 3.12, both services, and 30 made-up shifts as sample data. Add a script, bin/doctor, that checks each part and says in plain words how to fix what's missing. It must work on Windows with WSL 2, macOS and Linux, and contain no real customer data.",
+      "use": "code",
+      "asks": [
+        "first day at work spent installing node and docker",
+        "which python version does this project want",
+        "devcontainer so interns can begin in an hour",
+        "my friend cloned the repo and nothing starts"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://computer.org/education/bodies-of-knowledge/software-engineering/topics"
+      ]
+    },
+    {
+      "title": "Developer experience",
+      "aka": [
+        "DX",
+        "DevEx"
+      ],
+      "plain": [
+        "make our tool nice for programmers to use",
+        "how quickly can a coder get something working",
+        "less waiting and fewer confusing errors for the team"
+      ],
+      "definition": "How easy, quick and pleasant it is for developers to work with a tool, a codebase or an API. Setup time, error messages, documentation, waiting time and sensible defaults all count.",
+      "sentence": "The API is powerful, but the developer experience is awful: it took me an hour to send the first request.",
+      "method": "Look at this as a developer seeing it for the first time. Note every wait, unclear error and extra step, and fix the worst first.",
+      "prompt": "Judge our developer experience as a newcomer would. We sell an API for tide and wind forecasts. To start today you email us for a key and wait a day, read a 40-page PDF, sign each request by hand, and get errors like \"E1172\". Rank these by how many people they probably drive away. Rewrite E1172, which means the date is too far ahead, so that it tells the developer what to do. Then describe the ideal first ten minutes, minute by minute.",
+      "use": "chat",
+      "asks": [
+        "our sdk has great features but coders give up in the first ten minutes",
+        "engineers complain about slow builds and flaky tools",
+        "make the docs for our payment library lovable",
+        "survey what annoys our programmers"
+      ],
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding"
+      ]
+    },
+    {
+      "title": "Dev container",
+      "aka": [
+        "development container"
+      ],
+      "plain": [
+        "the whole coding setup in a box that is the same for everyone",
+        "start working without installing anything by hand",
+        "open the project and all tools are already there"
+      ],
+      "definition": "A container holding everything needed to work on a project: the language, tools, editor extensions and often a database. The setup is described in a file, usually devcontainer.json, so everyone gets the same one.",
+      "sentence": "Open it in the dev container and skip that whole page of install instructions.",
+      "method": "Describe the complete working setup in a file, with exact versions, tools and a sample database, so a newcomer can start with one command.",
+      "prompt": "Lesson one of my evening C++ class always goes to installing compilers: 14 students, with Windows, Mac and Linux laptops. Write a dev container so that it starts with code instead. I need g++, CMake and gdb, the C++ extension for VS Code, formatting on save, and a small program that sorts wool blankets by size, with one failing test to repair. Then write half a page for students who have never installed Docker, and suggest what to do with a laptop too weak to run it.",
+      "use": "code",
+      "asks": [
+        "took our last hire two days to get going",
+        "mac windows and linux people in the same group",
+        "different postgres on each laptop",
+        "can vs code fetch ruby and node for me on a fresh machine"
+      ]
+    },
+    {
+      "title": "Configuration file",
+      "aka": [
+        "config file"
+      ],
+      "plain": [
+        "settings kept apart from the code",
+        "change how the program behaves without editing it",
+        "where do i set the port and the language"
+      ],
+      "definition": "A file with settings that a program reads, usually at startup, such as a port, a language or a folder. It lets people change behavior without touching the code. Common formats are JSON, YAML, TOML and INI.",
+      "sentence": "The time zone lives in the configuration file, so you don't need a developer to change it.",
+      "method": "Move fixed values out of the code into a settings file, document each one with a safe default, and stop with a clear message when one is invalid.",
+      "prompt": "Move the magic numbers out of rink.py into a configuration file. Closing time 22:00, the ice temperature limit of minus 4 degrees Celsius, the alarm email and the 60-second check interval are scattered through the code. Use TOML and tomllib, with a comment for each setting. On startup, a wrong type or an unknown key should stop the program with a message that names the key and shows a valid example. Passwords stay out of it.",
+      "use": "code",
+      "asks": [
+        "nothing but indentation mistakes when my boss opens it",
+        "one wrong space and it refuses to launch",
+        "different values on my laptop and on the live server",
+        "let users switch off the sound permanently"
+      ]
+    },
+    {
+      "title": "Dotenv file",
+      "aka": [
+        ".env file",
+        ".env"
+      ],
+      "plain": [
+        "a small hidden file for my keys and passwords on this computer",
+        "settings my app reads that must not go online",
+        "different secrets for me and for the server"
+      ],
+      "definition": "A plain text file, named .env, with settings such as keys and addresses, one NAME=value per line. The app loads it on your computer. It stays out of version control because it often holds secrets.",
+      "sentence": "Bogdan will share the dotenv file through the password manager, so please don't ask for it in chat.",
+      "method": "Keep keys and local settings in an ignored file, provide an example file with empty values, and stop with a clear list when something is missing.",
+      "prompt": "Check how this Next.js project handles its dotenv file. I want .env.local ignored by Git, a committed .env.example that lists every variable with a short comment, and a startup check with zod that reports all missing values at once. Flag any variable starting with NEXT_PUBLIC_ that should be secret, since those reach the browser. Also search the Git history for a .env that was committed earlier, and tell me which keys to replace.",
+      "use": "code",
+      "asks": [
+        "uploaded my api token to github by accident",
+        "database_url comes out undefined when node starts",
+        "new teammate has no idea which values to fill in",
+        "does vite show these to visitors"
+      ],
+      "caution": "It is not encrypted. If it was ever pushed, replace every key in it."
+    },
+    {
+      "title": "Project scaffolding",
+      "aka": [
+        "scaffold",
+        "starter template",
+        "project template",
+        "boilerplate generator"
+      ],
+      "plain": [
+        "set up an empty project with all the usual folders",
+        "start a new app without copying an old one",
+        "give me the skeleton and I'll fill it in"
+      ],
+      "definition": "Generating the first files of a new project, such as folders, settings, a sample page and a test, so that you start from something that already runs. A command or a ready-made template usually does it.",
+      "sentence": "Start from the team's scaffold, so your new service gets logging and tests from day one.",
+      "method": "Create the folders, settings, one sample page and one passing test for a new project, and nothing more. Explain each file in one line.",
+      "prompt": "Create the project scaffolding for a small Go web service that records which swimming goggles a swim school has lent out. I want SQLite, one working endpoint for loans, GET /health, a migrations folder, a Dockerfile and one passing test. No login, no front end, no packages except the SQLite driver. Print the folder tree and wait for my OK first.",
+      "use": "code",
+      "asks": [
+        "create react app or vite command",
+        "rails new makes all those files",
+        "hate copying my last repo and deleting stuff",
+        "template for company microservices"
+      ],
+      "listed": [
+        "https://addyosmani.com/agentic-engineering/"
+      ]
+    },
+    {
+      "title": "Folder structure",
+      "aka": [
+        "directory structure",
+        "project structure",
+        "project layout"
+      ],
+      "plain": [
+        "where should each file go in my project",
+        "how to arrange the code so people can find things",
+        "everything is in one giant folder"
+      ],
+      "definition": "The way a project's files are arranged into folders. A good arrangement shows what the project does, keeps things that change together close, and makes the right place for a new file obvious.",
+      "sentence": "Your folder structure tells me you use React; I'd rather it told me what the app does.",
+      "method": "Suggest an arrangement of files that fits my project's size, group things that change together, and explain where a new file of each kind belongs.",
+      "prompt": "Propose a new folder structure for our car seat rental app. Today src/ has components (96 files), hooks (31), utils (54) and pages (12), and one change to returns touches all four. Group by feature instead: search, booking, returns, account, shared. Show the tree two levels deep, the rule for what may go into shared, and a plan in four small pull requests that keeps Git history readable. Don't move files yet.",
+      "use": "code",
+      "asks": [
+        "140 items in components and i scroll forever",
+        "group by type or by feature",
+        "ai puts new stuff in random spots",
+        "should tests live next to each component or apart"
+      ]
+    },
+    {
+      "title": "SDK",
+      "aka": [
+        "software development kit"
+      ],
+      "plain": [
+        "a ready-made kit for connecting to a service",
+        "use their service without writing raw web requests",
+        "tools a company gives to people who build on it"
+      ],
+      "definition": "A package of code and tools for building on one platform or service: libraries, examples, documentation and sometimes a simulator. A client library, which only wraps a service's API calls, is often called one too.",
+      "sentence": "Use their SDK instead of raw requests, because it already handles retries and login.",
+      "method": "Use the platform's official library instead of handwritten requests. Show the shortest working example first, then error handling and retries.",
+      "prompt": "Design a small TypeScript SDK for our radio archive API, so that other developers can write archive.shows.search({ host: \"Winston\", year: 2024 }) instead of building URLs. The API is described in openapi.yaml. Cover sign-in with a key, typed results, automatic paging, clear error classes, and retries for 429 and 503 with growing waits. No dependencies. Before coding, show me only the public interface with three usage examples, and point out what would be painful to change after version 1.0.",
+      "use": "code",
+      "asks": [
+        "stripe python library or raw http",
+        "android tools from google to build with",
+        "npm package made by the vendor for their service",
+        "hue lamps developer kit"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://clutch.co/resources/app-development-glossary-64-essential-terms"
+      ]
+    },
+    {
+      "title": "IDE",
+      "aka": [
+        "integrated development environment"
+      ],
+      "plain": [
+        "the program where I write and run and fix my code",
+        "an editor that warns me while I type",
+        "which app should I use to start coding"
+      ],
+      "definition": "A program that combines a code editor with tools to run, test, debug and move around a project. Plain code editors are lighter, but with plugins they can come very close.",
+      "sentence": "Open the whole folder in your IDE, not just the one file, or it can't find the imports.",
+      "method": "Give me the steps inside my editor: which menu, shortcut or setting to use, what I should see, and how to undo it.",
+      "prompt": "Which IDE should I learn? I'm a dental hygienist taking an evening Python course on a six-year-old laptop with 8 GB of memory. The teacher uses PyCharm, my cousin swears by VS Code. Compare the two on setup effort, speed on this laptop, help with mistakes, and cost, then choose one and name five features to learn in the first week.",
+      "use": "chat",
+      "asks": [
+        "vs code or intellij for a beginner",
+        "my university uses eclipse what is it",
+        "notepad is painful for java",
+        "where do I set breakpoints and press play"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://github.com/ephraimduncan/awesome-developer-dictionary"
+      ]
+    },
+    {
+      "title": "Cloud development environment",
+      "aka": [
+        "cloud IDE",
+        "CDE",
+        "browser-based IDE"
+      ],
+      "plain": [
+        "code in the browser on a computer somewhere else",
+        "work on the project from a weak laptop or tablet",
+        "my files and tools live online and not here"
+      ],
+      "definition": "A complete coding setup, with editor, tools and files, that runs on a remote computer and opens in your browser or local editor. Every task can start from the same clean, ready machine.",
+      "sentence": "I reviewed and fixed it from a cloud development environment on my tablet, somewhere between two trains.",
+      "method": "Compare working on a remote coding machine with working locally for my project: speed, cost, offline use, security and how secrets are handled.",
+      "prompt": "Should our six-person team switch to a cloud development environment? The build needs 16 GB of memory, two of us have 8 GB laptops, and one works from a mountain hut where the internet drops for hours. Compare buying two laptops with paying per hour, assuming 120 hours a month each, and give me the formula so I can enter current prices. Cover machines left running by accident, secrets and offline work. End with a cheap two-week trial.",
+      "use": "chat",
+      "asks": [
+        "my chromebook cannot handle the android build",
+        "company does not allow source on private machines",
+        "the codespaces bill surprised me last month",
+        "fix a typo from a borrowed pc without installing"
+      ]
+    },
+    {
+      "title": "Autocomplete",
+      "aka": [
+        "code completion",
+        "autocompletion"
+      ],
+      "plain": [
+        "the editor guesses the rest of the word",
+        "list of choices pops up while i type",
+        "it finishes my line in gray text"
+      ],
+      "definition": "An editor feature that offers ways to finish what you are typing. Classic versions list names that really exist in your code and libraries. AI versions predict whole lines, which may be wrong.",
+      "sentence": "Autocomplete suggested a method that doesn't exist, and three of us nodded it through.",
+      "method": "Offer short completions that match the style of my existing code, use only functions that really exist in it, and mark anything uncertain.",
+      "prompt": "Autocomplete shows nothing useful for our own code, only plain words. It's a Python 3.12 project in VS Code with a src folder, a virtual environment in .venv, and functions without type hints. Give me a checklist in the order you'd test it: interpreter, missing stubs, excluded folders, the extension itself. Then add type hints to src/tickets.py, so that typing \"ticket.\" lists the right fields.",
+      "use": "code",
+      "asks": [
+        "tab key accepts something i did not want",
+        "no hints appear for my own functions in vscode",
+        "turn off the robot helper for an exam",
+        "how do i teach it our own style"
+      ]
+    },
+    {
+      "title": "Language server protocol",
+      "aka": [
+        "LSP"
+      ],
+      "plain": [
+        "the common way code editors learn to understand a language",
+        "go to definition and error underlines in any editor",
+        "one helper program for many editors"
+      ],
+      "definition": "A shared standard for how code editors talk to a language server, a separate program that understands a language and supplies completion, errors and jump to definition. One server then works in many editors.",
+      "sentence": "Since the tool speaks the language server protocol, our Vim people get the same error messages as everyone else.",
+      "method": "Separate the language knowledge from the editor, send features such as errors and definitions through the common standard, and support the basics first.",
+      "prompt": "We have a small rules language for sorting at a recycling plant, in files ending in .sort. Write a minimal server in TypeScript that speaks the language server protocol, using vscode-languageserver. The first version reports unknown material names as errors and completes the 14 known ones from materials.json. Skip everything else. Show how to try it in VS Code and in Neovim, and how to log messages when nothing happens.",
+      "use": "code",
+      "asks": [
+        "neovim should know python as well as vscode does",
+        "gopls or pyright eats two gigabytes",
+        "made my own little syntax and want hover help",
+        "rust plugin says it needs another download first"
+      ]
+    },
+    {
+      "title": "REPL",
+      "aka": [
+        "read-eval-print loop",
+        "interactive shell",
+        "interactive console"
+      ],
+      "plain": [
+        "type one line of code and see the answer at once",
+        "try a small piece without making a file",
+        "the prompt where Python answers me right away"
+      ],
+      "definition": "An interactive prompt that reads the code you type, runs it, prints the result and waits for more. It is handy for trying one idea without creating a file or starting the whole program.",
+      "sentence": "Try it in the REPL first, it takes ten seconds to see what that method returns.",
+      "method": "Show me how to try this one line at a time in an interactive prompt, with each input and the output I should see.",
+      "prompt": "Teach me Python dates in the REPL, not in a script. I'm sorting a year of lunch box sales and keep getting the weeks wrong. Give me one line at a time to type after >>>, let me predict what it prints, then tell me the real output and why. Cover reading \"14/03/2026\", the days between two dates, and the ISO week number.",
+      "use": "code",
+      "asks": [
+        "what are the three arrows in my python window",
+        "use node like a calculator",
+        "irb in ruby what is it for",
+        "test a date function quickly before pasting it into my homework"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Computational notebook",
+      "aka": [
+        "notebook",
+        "code notebook"
+      ],
+      "plain": [
+        "a page where i run code and write notes between the results",
+        "charts and text and code in one document",
+        "try numbers step by step and see each answer"
+      ],
+      "definition": "A document that mixes runnable code, its results and ordinary text, in blocks called cells. You run cells one at a time and see tables and charts in between. Jupyter is the best known.",
+      "sentence": "Send me the computational notebook, not just the chart, so I can see how you dropped the outliers.",
+      "method": "Write the analysis as short runnable steps with a plain sentence before each, and make sure it gives the same results from top to bottom.",
+      "prompt": "Clean up my computational notebook before I give it to a school principal. It compares snowfall with absences over 60 school days. I ran the cells out of order, so restart it, run it from the top, and fix whatever breaks. Put imports first, turn repeated code into one function, write a sentence before each chart, and move my experiments to an appendix. Finish with the three numbers a busy reader needs.",
+      "use": "code",
+      "asks": [
+        "colab or something else for a school science report",
+        "restarted and the variables are gone",
+        "14 went before 9 and now it is all strange",
+        "git diff of an ipynb is unreadable"
+      ],
+      "caution": "Cells run out of order can leave hidden values behind. Restart and run everything before you trust a result.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data types and files"
+        }
+      ]
+    },
+    {
+      "title": "Playground",
+      "aka": [
+        "code playground",
+        "code sandbox",
+        "online compiler",
+        "fiddle"
+      ],
+      "plain": [
+        "a website where i can try code without installing anything",
+        "share a small running example with a link",
+        "test one idea in the browser"
+      ],
+      "definition": "A web page where you type code, run it at once and share it by link, with nothing to install. Many languages offer an official one, and it suits small experiments and bug examples.",
+      "sentence": "Don't explain it in chat; put it in a playground and send me the link.",
+      "method": "Write a small complete example that runs on its own in a browser page, with sample data inside and no private keys or company code.",
+      "prompt": "Write a tiny example I can paste into the TypeScript playground to show why my Price type accepts a weight by accident. Two number types, one function and two calls: one that should be an error and isn't, then a corrected version below it. Under 25 lines, no imports, with comments that a street musician learning to code would understand.",
+      "use": "code",
+      "asks": [
+        "see what this sql does before i touch the real table",
+        "show my friend a css trick",
+        "learn a bit of go at work where i cannot set up software",
+        "is it safe to paste our stuff there"
+      ]
+    },
+    {
+      "title": "Static analysis",
+      "aka": [
+        "static code analysis"
+      ],
+      "plain": [
+        "find mistakes by reading the code without running it",
+        "a tool that warns about risky lines",
+        "check the whole project for holes automatically"
+      ],
+      "definition": "Examining code for likely bugs, security holes or rule violations without running it. Linters, type checkers and security scanners all do this. Some follow values through the whole program.",
+      "sentence": "Static analysis pointed at that unclosed connection two weeks before a customer would have.",
+      "method": "Check the code without running it, group findings by real risk, explain the worst ones with the path to the problem, and mark likely false alarms.",
+      "prompt": "Run static analysis on api/ with Semgrep and Bandit, then be my filter, because I don't want 300 raw findings. Merge duplicates, drop false alarms with a one-line reason each, and give me the ten that matter, worst first, with the route a bad value would take. The service stores home addresses for a repair subscription, so rank leaks of personal data above crashes.",
+      "use": "code",
+      "asks": [
+        "semgrep codeql or sonar for a two person shop",
+        "something that spots sql made from user input",
+        "600 findings and where do i begin",
+        "can a robot tell me a null will reach this spot"
+      ]
+    },
+    {
+      "title": "Linter",
+      "aka": [
+        "linting",
+        "lint tool"
+      ],
+      "plain": [
+        "warn me about likely mistakes before I run the code",
+        "a spell checker for programs",
+        "complain about unused variables and bad habits"
+      ],
+      "definition": "A tool that reads code without running it and flags likely mistakes, risky patterns and style problems. Each check is a lint rule, which a team can turn on, turn off or adjust.",
+      "sentence": "The linter caught an unused variable that turned out to be the whole bug.",
+      "method": "Check the code for likely mistakes and risky habits without running it. Fix the safe ones, and explain the rest before changing them.",
+      "prompt": "Add a linter to a JavaScript project that has never had one: the stock system of a tile adhesive wholesaler, 310 files, two developers who hate noise. Use ESLint with the flat config, and start with rules that find real bugs, such as unused variables, unreachable code, duplicate object keys and == comparisons. No style rules. Run it, count the findings per rule, and fix only what's clearly safe. For the rest, record a baseline so that CI fails only on new problems.",
+      "use": "code",
+      "asks": [
+        "eslint keeps underlining stuff in red",
+        "flake8 or ruff for my class project",
+        "forgot a variable and only found out from customers",
+        "teammates leave leftover imports everywhere"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Formatter",
+      "aka": [
+        "code formatter",
+        "auto-format",
+        "prettifier",
+        "pretty-printer"
+      ],
+      "plain": [
+        "tidy up the spacing in my code automatically",
+        "make all files look the same when I save",
+        "stop arguing about where the brackets go"
+      ],
+      "definition": "A tool that rewrites the layout of code, such as spaces, line breaks and quotes, into one fixed style without changing what it does. Many teams run it each time a file is saved.",
+      "sentence": "Don't comment on the spacing, the formatter fixes that when you save.",
+      "method": "Apply one consistent layout to the code automatically, keep that change separate from real edits, and don't alter what the code does.",
+      "prompt": "Introduce a code formatter in our Python repo without ruining the history. It's a booking tool for county fair stalls: 140 files, mixed tabs and spaces, six open branches. Use Ruff's formatter. I want one commit with nothing but formatting, its hash in .git-blame-ignore-revs, a pre-commit hook and a CI check. Tell the owners of the six branches, step by step, how to update without conflicts. Let me read the plan before any file changes.",
+      "use": "code",
+      "asks": [
+        "prettier or black for my repo",
+        "semicolons and indentation fights at work",
+        "my json is one ugly row make it neat",
+        "student hands in code with random tabs"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Lint suppression",
+      "aka": [
+        "suppression comment",
+        "ignore comment"
+      ],
+      "plain": [
+        "tell the checker to be quiet about this one line",
+        "a comment that hides a warning",
+        "switch a style rule off in a single spot"
+      ],
+      "definition": "A comment or setting that tells a checking tool to skip a certain rule at one place, such as eslint-disable-next-line. It is fair when the tool is wrong, and risky when it hides a real problem.",
+      "sentence": "Every lint suppression needs a reason next to it, otherwise I'll ask you for one in review.",
+      "method": "Fix warnings instead of hiding them. Where hiding is justified, silence only one rule on one line and write the reason beside it.",
+      "prompt": "Count and review every lint suppression in src/: eslint-disable, @ts-ignore, @ts-expect-error. Sort them into three groups: fix now, justified but missing a reason, no longer needed. Turn on the ESLint option that reports unused disable comments. Where @ts-ignore must stay, use @ts-expect-error and tell me what's different about it. Don't add a single new one while you work.",
+      "use": "code",
+      "asks": [
+        "ai sprinkled ts-ignore everywhere to get green",
+        "how do i write noqa for just one code",
+        "old disables that no longer do anything",
+        "reviewer wants to know why i silenced it"
+      ]
+    },
+    {
+      "title": "Lines of code",
+      "aka": [
+        "LOC",
+        "source lines of code",
+        "SLOC"
+      ],
+      "plain": [
+        "how big is this program",
+        "count how much has been written",
+        "is a thousand a lot for a project"
+      ],
+      "definition": "A count of the lines in a program, usually without blank lines and comments. It gives a rough idea of size and reading effort, but says little about quality, value or a person's work.",
+      "sentence": "It's forty thousand lines of code, half of it generated, so don't let the number scare you.",
+      "method": "Count my code by folder and language, leave out generated files, packages and comments, and use the result only as a rough measure of size.",
+      "prompt": "My boss wants to rate developers by lines of code per week, and I need a friendly reply that talks them out of it. Use one everyday comparison and one example from our team: last month Kofi deleted 1,800 lines and the app got faster. Offer three better signals we can already measure without extra tools. Under 180 words, no jargon.",
+      "use": "chat",
+      "asks": [
+        "client pays by length and i think that is silly",
+        "cloc output and which columns matter",
+        "ai added 12000 in a day and manager is thrilled",
+        "compare two apps before a takeover"
+      ]
+    },
+    {
+      "title": "Quality gate",
+      "aka": [
+        "code quality gate"
+      ],
+      "plain": [
+        "rules a change has to pass before it goes in",
+        "no entry unless the checks are fine",
+        "automatic stop for bad code before release"
+      ],
+      "definition": "A set of limits a change must meet before it can move on, for example all tests pass, no new serious findings and enough new code tested. GitHub enforces single ones as required status checks.",
+      "sentence": "The quality gate only looks at new code, so the old mess won't block you.",
+      "method": "Define a few measurable limits for changed code only, make them run automatically, explain each failure, and describe how an exception gets approved.",
+      "prompt": "Design a quality gate for our team of nine. We have ESLint, 52 percent coverage, a test suite that takes seven minutes, and a habit of merging on red. One big customer brings in most of the money, so billing code deserves stricter limits. Choose at most five conditions, each with a number, for changed code only. Say which block and which only warn, who may approve an exception, and what we'd review after a month.",
+      "use": "chat",
+      "asks": [
+        "sonar says failed and i cannot press merge",
+        "what should be mandatory and what just advice",
+        "too strict and everybody asks for exceptions",
+        "bot wants more coverage for my three lines"
+      ]
+    },
+    {
+      "title": "Type definitions",
+      "aka": [
+        "type declaration file",
+        ".d.ts file",
+        "type stub"
+      ],
+      "plain": [
+        "tell the editor what an old library's functions expect",
+        "a file that describes code without containing it",
+        "types for a package that has none"
+      ],
+      "definition": "A file that describes the functions and data of some code for the type checker, without containing the code itself. TypeScript uses .d.ts files and Python .pyi files, often for libraries written without types.",
+      "sentence": "The package ships no type definitions, so for now everything it returns is any.",
+      "method": "Describe only the functions I actually use, with exact input and output types, avoid catch-all types, and check the description against real calls.",
+      "prompt": "\"Could not find a declaration file for module 'stair-calc'\", says TypeScript about a small JavaScript package we use to measure apartment stairwells. Write type definitions in types/stair-calc.d.ts. We call countSteps(heightCm, riserCm), which returns a number, and plan(options), which returns a Promise of an array. Infer the option fields from our own calls in src/, avoid any, and add a test file that must fail to compile when someone passes a string.",
+      "use": "code",
+      "asks": [
+        "npm install @types something and hope",
+        "red squiggle under an import that works fine",
+        "annotate a django plugin i cannot change",
+        "everything from this plugin is any and i get no hints"
+      ]
+    },
+    {
+      "title": "Call graph",
+      "aka": [
+        "call hierarchy"
+      ],
+      "plain": [
+        "a map of which function uses which",
+        "who calls this code and what does it call",
+        "what might break if I change this function"
+      ],
+      "definition": "A map of which functions call which others in a program. It shows what might break if you change a function, and which code nothing reaches any more.",
+      "sentence": "Check the call graph before you rename that, since the night job uses it too.",
+      "method": "Trace which functions call the one we're changing and which ones it calls, directly and indirectly. Mark the paths that reach saved data or outside services.",
+      "prompt": "Draw the call graph around applyDiscount() in this PHP shop for school backpacks. Go two levels up and two levels down, as a Mermaid flowchart with file names, and mark the functions that write to the database or send email. Some hooks have names built from strings, so draw those as dotted lines. If I add a second parameter, which callers break?",
+      "use": "code",
+      "asks": [
+        "find all usages before I rename calculateTax",
+        "draw boxes and arrows of a legacy program",
+        "trace how the request ends up in sendInvoice",
+        "circles of methods calling each other in vs code"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Code search",
+      "aka": [
+        "codebase search"
+      ],
+      "plain": [
+        "find every place that uses this function",
+        "look for a word in ten thousand files",
+        "where is this text on the screen coming from"
+      ],
+      "definition": "Finding text or patterns across a whole codebase. Tools such as grep and ripgrep match characters. Structural search understands the code's shape, so it can find every call with two arguments, for example.",
+      "sentence": "A quick code search shows that nobody calls this function except its own test.",
+      "method": "Search the whole project for every use, including strings, comments, settings and tests, group results by meaning, and point out likely misses.",
+      "prompt": "Before I delete get_discount(), do a code search for everything that might use it: direct calls, imports, strings passed to getattr, templates, YAML files and SQL. Give me the ripgrep commands, then the results in two lists, sure and suspicious, with file and line. Our walking poles shop runs on Django, so go through the templates folder with care. Don't delete anything.",
+      "use": "code",
+      "asks": [
+        "rg or the box in my editor for a huge repo",
+        "which pages still mention the old domain",
+        "want all loops that hit the database inside",
+        "regex with brackets confuses me"
+      ]
+    }
+  ]
+}

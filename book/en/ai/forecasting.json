@@ -1,0 +1,979 @@
+{
+  "topic": "Forecasting",
+  "art": "chart",
+  "entries": [
+    {
+      "title": "Time series",
+      "aka": [
+        "Time-series data",
+        "Time series data"
+      ],
+      "plain": [
+        "a list of numbers with a date next to each one",
+        "the same thing measured every day in order",
+        "how one figure changes hour after hour"
+      ],
+      "definition": "Measurements of the same thing recorded in order over time, such as daily sales or hourly temperature. The order carries information, so you cannot shuffle the rows the way you can with a survey.",
+      "sentence": "It's a time series, so don't split it at random: train on the older months and test on the newest ones.",
+      "method": "Keep the records in date order, check for missing or doubled dates, and test any prediction only on dates later than the ones it learned from.",
+      "prompt": "calls.csv is a time series: one row per hour from a call center, two years long, with columns for timestamp and calls. Before we model anything, write a pandas script that sorts it, finds missing hours and duplicates, handles the two clock changes a year, and marks public holidays. Leave the gaps empty rather than filling them in. Print a short report, and plot one ordinary week beside one holiday week.",
+      "use": "code",
+      "asks": [
+        "my steps per day since 2020 in a table",
+        "electricity meter readings for each hour",
+        "heart rate from my watch second by second",
+        "what do you call stock prices listed by date",
+        "why must i not shuffle the rows by day"
+      ],
+      "caution": "Never test on dates older than the training data. The model would be learning from the future.",
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_probability_and_statistics",
+        "https://media3.bournemouth.ac.uk/spss/focus_pages/main_glossary.htm"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Forecasting",
+      "aka": [
+        "Time-series forecasting",
+        "Time series forecasting"
+      ],
+      "plain": [
+        "guess next month's numbers from the past ones",
+        "work out what is likely to happen next",
+        "predict how busy we will be"
+      ],
+      "definition": "Predicting future values from past ones, together with an honest range for how wrong the prediction could be. It assumes that enough of the past pattern will continue.",
+      "sentence": "Good forecasting starts with a dumb baseline, so first show me what \"same as last week\" would have scored.",
+      "method": "Predict the coming periods from past data, compare the result with a simple baseline, and give a likely range instead of one number.",
+      "prompt": "Monthly visits to a mountain hut, January to December: 40, 55, 90, 130, 260, 410, 620, 650, 380, 210, 70, 45. This is one year only. Do some careful forecasting for next March, April and May. Give a low, a likely and a high figure for each month, explain the method in plain words, and say which decision, bread or staff, should use the high figure. Point out what a single year of data cannot tell us.",
+      "use": "chat",
+      "asks": [
+        "how many visitors will the zoo get in august",
+        "cash in the bank at the end of next quarter",
+        "bus passengers over the holidays",
+        "estimate website traffic for the coming weeks in excel",
+        "what will my electricity bill be in winter"
+      ],
+      "caution": "A forecast without a range looks more certain than it is.",
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_probability_and_statistics"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Demand forecasting",
+      "aka": [
+        "Demand prediction"
+      ],
+      "plain": [
+        "how many should we order for next season",
+        "predict how much customers will buy",
+        "avoid running out or having too much stock"
+      ],
+      "definition": "Estimating how much of a product customers will want in a coming period, so that you can order, staff and price for it. A sales forecast can fall short of true demand, because a sold-out item stops selling.",
+      "sentence": "Our demand forecasting is off because it learned from weeks when the camping stoves were sold out.",
+      "method": "Estimate future demand for each product from past sales, correct for sold-out periods and promotions, and turn the range into a clear order quantity.",
+      "prompt": "Rosa sells garden shears by mail. Units per month, March to August last year: 120, 260, 310, 190, 140, 90. In May the shears sold out after the 19th, and June had a 20% discount. The supplier needs one order now for the whole season. Do the demand forecasting: correct May and June, state every assumption, and give a cautious, a likely and a bold order. Unsold pairs cost $4 each; a lost sale costs $11.",
+      "use": "chat",
+      "asks": [
+        "bakery throws away 30 loaves a day",
+        "how many christmas jumpers do i buy",
+        "umbrella orders before the autumn rain",
+        "supermarket milk shelf is empty by five",
+        "new ice cream flavour how many tubs for july"
+      ],
+      "caution": "Sales are not demand. Correct for days when the item was out of stock.",
+      "source": "https://www.e2open.com/blog/demand-planning-vs-demand-forecasting",
+      "also": [
+        {
+          "field": "gtm",
+          "topic": "Market strategy and competition"
+        },
+        {
+          "field": "business",
+          "topic": "Inventory and production planning"
+        },
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Forecast horizon",
+      "aka": [
+        "Prediction horizon"
+      ],
+      "plain": [
+        "how far into the future the guess goes",
+        "next week or next year",
+        "number of days ahead we need to know"
+      ],
+      "definition": "How far ahead a prediction reaches, for example two days or six months. Errors usually grow with distance, so choose the length by the decision it serves and measure accuracy at exactly that length.",
+      "sentence": "Our supplier needs three weeks, so a forecast horizon of seven days is useless however accurate it looks.",
+      "method": "Set how far ahead to predict from the decision being made, and report the expected error separately for near and distant dates.",
+      "prompt": "A mushroom farmer in a winter greenhouse makes three decisions: how many crates to pick tomorrow, how much compost to order (it takes 18 days to arrive), and whether to rent a second greenhouse next autumn. For each decision, suggest a forecast horizon, how often to update the prediction, and what data would help. Put it in a small table. After that, say for which of the three a number is close to guesswork, and what to use instead.",
+      "use": "chat",
+      "asks": [
+        "supplier needs six weeks so how far must i look",
+        "is a 14 day weather report still reliable",
+        "budget needs 18 months but i only trust three",
+        "tomorrow is easy but what about next summer",
+        "energy trader wants the next hour and the planner the next decade"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Judgmental forecast",
+      "aka": [
+        "Judgemental forecast",
+        "Expert forecast",
+        "Judgmental forecasting"
+      ],
+      "plain": [
+        "ask an experienced person what they think will happen",
+        "an estimate from gut feeling and know-how",
+        "prediction when there is no data yet"
+      ],
+      "definition": "A prediction made by people rather than by a model, used when data is missing or when something new is coming. It works best with a written reason, a range and a record of past hits and misses.",
+      "sentence": "There's no history for the new tram line, so we need a judgmental forecast from the conductors.",
+      "method": "Ask for an estimate as a range with written reasons, start from similar past cases, and record it so that it can be checked later.",
+      "prompt": "Interview me to get a judgmental forecast. I am a chess coach opening a second evening class in a town where I have never taught, so there is no data. Ask me one question at a time, six at most: similar classes I have run, what is different here, what could go badly. Do not suggest numbers before I do. Finish with a low, likely and high sign-up figure in my own words, and a date to check who was right.",
+      "use": "chat",
+      "asks": [
+        "brand new gadget with no sales history what do we expect",
+        "sales reps say what they think the quarter will bring",
+        "ask the old farmer how the harvest will be",
+        "manager bumps the computer figure up by ten percent",
+        "how good are pundits at calling elections"
+      ],
+      "caution": "Do not name a number first. People drift toward whatever figure they hear.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Delphi method",
+      "aka": [
+        "Delphi technique",
+        "Delphi study",
+        "Delphi survey"
+      ],
+      "plain": [
+        "ask experts separately and let them change their answers in rounds",
+        "secret estimates that slowly come together",
+        "group guess without the loudest person winning"
+      ],
+      "definition": "A way to collect expert estimates in several anonymous rounds. After each round everyone sees the spread of answers and the reasons, then may revise their own, so that status and loud voices count for less.",
+      "sentence": "Let's run it as a Delphi method, because in a meeting everyone just agrees with the director.",
+      "method": "Collect independent anonymous estimates, share the spread and the reasons without names, let everyone revise, and stop when the answers barely move.",
+      "prompt": "Plan a three-round Delphi method for nine people who run small ferries. Question: how many of our boats will be electric in ten years? Write the exact email for round one, a template for the anonymous summary sent out after each round, and the rule for when we stop. It has to work by email in three weeks, with no meeting. Include one sentence that invites people with an unusual answer to defend it instead of moving toward the middle.",
+      "use": "chat",
+      "asks": [
+        "shy expert is always overruled by the professor in our meeting",
+        "twenty doctors need to agree on a guideline by email",
+        "send the questionnaire again with everybodys replies shown",
+        "how long will the project take asked without peer pressure",
+        "planners guess the cost of the bridge and then revise"
+      ],
+      "caution": "Agreement is not proof. Report the range that remains as well as the middle value.",
+      "listed": [
+        "https://en.wikipedia.org/wiki/Outline_of_marketing",
+        "https://highered.mheducation.com/sites/0073659088/student_view0/glossary.html"
+      ],
+      "also": [
+        {
+          "field": "gtm",
+          "topic": "Surveys and research analysis"
+        },
+        {
+          "field": "psychology",
+          "topic": "Groups and teams"
+        },
+        {
+          "field": "business",
+          "topic": "Decision-making"
+        },
+        {
+          "field": "research",
+          "topic": "Interviews and surveys"
+        },
+        {
+          "field": "productivity",
+          "topic": "Workshops and facilitation"
+        }
+      ]
+    },
+    {
+      "title": "Forecast combination",
+      "aka": [
+        "Ensemble forecast",
+        "Combined forecast",
+        "Forecast averaging"
+      ],
+      "plain": [
+        "take the average of several predictions",
+        "mix different guesses so one bad one matters less",
+        "use three methods instead of picking a favorite"
+      ],
+      "definition": "Averaging several forecasts made in different ways, instead of betting on one. Their separate mistakes partly cancel out, so the simple average is often steadier than most of the single methods.",
+      "sentence": "Nobody could agree on a model, so we used a forecast combination, and the plain average beat all three.",
+      "method": "Produce several forecasts with clearly different methods, average them with equal weights first, and compare the average with each single one on unseen dates.",
+      "prompt": "Add a forecast combination to forecast.py. Three functions already predict daily tram passengers 14 days ahead: seasonal_naive, ets and gradient_boosting. Write combine(), returning their plain average and their median, then backtest over the last 12 two-week periods and print the mean absolute error of all five side by side.",
+      "use": "code",
+      "asks": [
+        "three weather apps disagree so can i just take the middle",
+        "poll of polls for the election",
+        "excel sheet my gut and the software blended together",
+        "do not bet the budget on a single method",
+        "two analysts give 80 and 120 what do i use"
+      ]
+    },
+    {
+      "title": "Point and probabilistic forecasts",
+      "aka": [
+        "Point forecast",
+        "Probabilistic forecast",
+        "Probabilistic forecasting",
+        "Density forecast"
+      ],
+      "plain": [
+        "one best guess or a whole range of outcomes with chances",
+        "not just a number but how sure we are",
+        "say 400 or say how likely each amount is"
+      ],
+      "definition": "Two styles of prediction. A point forecast gives a single expected value; a probabilistic one gives a range or full distribution, with a chance for each part. The second tells you how much to prepare for being wrong.",
+      "sentence": "Give purchasing the probabilistic forecast, and let the newsletter have the single number.",
+      "method": "Give the most likely value and also a low, middle and high value with their chances, and say what each means for the decision.",
+      "prompt": "Help me order desk fans for summer. The point forecast is 400. The probabilistic forecast says 10% chance of 250 or fewer, 50% of 400 or fewer, 90% of 700 or fewer. A fan costs me $18, sells for $35, and leftovers go back for $8. Compute the loss per fan ordered too few and too many, the percentile I should aim for, and the order size, using straight lines between the given points. Contrast that with simply ordering 400.",
+      "use": "chat",
+      "asks": [
+        "how many heaters do i buy if we might sell 30 or 90",
+        "weather app says 70 percent rain, can sales do that too",
+        "my boss only wants a single figure but it is always off",
+        "plan for the bad month as well as the normal one"
+      ],
+      "source": "https://arxiv.org/pdf/2012.03854"
+    },
+    {
+      "title": "Trend",
+      "aka": [
+        "Long-term trend",
+        "Trend component"
+      ],
+      "plain": [
+        "is it slowly going up or down over the years",
+        "the general direction behind the ups and downs",
+        "growing or shrinking if you ignore the noise"
+      ],
+      "definition": "The long-term direction of a series, up, down or flat, once short swings and yearly patterns are set aside. One good month is not enough to show it.",
+      "sentence": "Ignore the Christmas spike; the trend has been falling for two years.",
+      "method": "Separate the long-term direction from yearly patterns and random noise, say how fast it moves, and say how sure the data allows us to be.",
+      "prompt": "A piano tuner's new bookings by quarter over three years: 41, 58, 39, 72, then 44, 63, 40, 79, then 46, 65, 45, 85. Now the tuner wants to hire, because \"business is exploding\". What is the real trend? Compare each quarter with the same one a year earlier, and explain it kindly.",
+      "use": "chat",
+      "asks": [
+        "is the planet getting warmer if you look past winters",
+        "am i running faster than two years ago",
+        "are births declining in canada",
+        "subscriber count creeps up but wobbles daily",
+        "is our shop dying or was it just a bad month"
+      ],
+      "caution": "Pick the start date with care. Starting at a low point can make almost anything look like growth.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Seasonality",
+      "aka": [
+        "Seasonal pattern"
+      ],
+      "plain": [
+        "it goes up every summer and down every winter",
+        "the same busy weeks each year",
+        "a pattern that repeats with the calendar"
+      ],
+      "definition": "A pattern that repeats on a fixed calendar rhythm, such as every December, every Monday or every morning. Because it is predictable, you should compare a month with the same month last year, not with the month before.",
+      "sentence": "That's just seasonality: compost bins always die in November and come back in March.",
+      "method": "Find the patterns that repeat by day, week or year, measure how strong each one is, and compare every period with the same period earlier.",
+      "prompt": "A shop sells hot sauce and camping stoves. Hot sauce by quarter: 300, 310, 290, 480. Stoves: 60, 240, 390, 50. The owner wants to cut the stoves because the last quarter was \"a disaster\". Explain seasonality using these two products, show what share of a year's sales falls in each quarter for both, and suggest when to order, when to discount and when to do nothing. We only have one year, so say what we still need to check.",
+      "use": "chat",
+      "asks": [
+        "gym is full in january and empty in may",
+        "toy orders explode in november",
+        "mondays are dead at my cafe",
+        "heating bills by month look like a wave",
+        "how much extra staff for the tourist months"
+      ],
+      "caution": "You need at least two full cycles before you can call something seasonal.",
+      "listed": [
+        "https://www.scmr.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "business",
+          "topic": "Business basics and models"
+        },
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Time-series decomposition",
+      "aka": [
+        "Seasonal decomposition",
+        "Time series decomposition"
+      ],
+      "plain": [
+        "split the graph into direction and yearly pattern and leftovers",
+        "pull a messy line apart into simple pieces",
+        "see what is left when you remove the usual ups and downs"
+      ],
+      "definition": "Splitting a series into a trend, a repeating seasonal part and a remainder that neither explains. Looking at the pieces separately shows what drives the numbers and which days were truly odd. STL is a common method.",
+      "sentence": "After the time-series decomposition, the spring jump turned out to be season, not our new prices.",
+      "method": "Split the series into long-term direction, repeating pattern and remainder, plot the pieces under each other, and list the dates with the strangest remainder.",
+      "prompt": "Noise complaints at our apartment building seemed to start in spring, but maybe they do that every year. complaints.csv has weekly counts for four years. Run an STL time-series decomposition with statsmodels, period 52, robust on, and plot the parts on one time axis. Then list the five weeks with the largest remainder, so I can look up what happened.",
+      "use": "code",
+      "asks": [
+        "airline passengers dataset break it up how",
+        "which part of gas usage is winter and which is growth",
+        "three small graphs under each other from one sales line",
+        "is the spike in march special or part of the yearly thing",
+        "pull out what neither growth nor the calendar explains"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Seasonal adjustment",
+      "aka": [
+        "Deseasonalizing",
+        "Seasonally adjusted data",
+        "Deseasonalization"
+      ],
+      "plain": [
+        "remove the usual Christmas bump so months can be compared fairly",
+        "take the time of year out of the numbers",
+        "is July really better or is July always good"
+      ],
+      "definition": "Removing the usual calendar pattern from a series, so that neighboring months can be compared fairly. It often includes a calendar or trading-day correction, since some months simply have more working days.",
+      "sentence": "With seasonal adjustment, December's record turns into a slightly weak month.",
+      "method": "Remove the normal effect of the season and the number of working days, then show the original and the adjusted figures side by side.",
+      "prompt": "Do a simple seasonal adjustment for a tailor. Alterations per month this year, January to June: 88, 80, 104, 131, 168, 150. Average of the last three years for the same months: 80, 82, 100, 120, 175, 160, with a yearly average of 110. Work out a seasonal factor for each month, divide, and show raw and adjusted numbers next to each other. Which month was really the best? Keep the arithmetic visible so that anyone can repeat it in a spreadsheet.",
+      "use": "chat",
+      "asks": [
+        "unemployment figure comes in two versions which do i quote",
+        "retail always drops in january so is this drop bad",
+        "february has fewer days than march so sales look lower",
+        "compare an ice cream stand in april with july",
+        "statistics office says raw and corrected what did they do"
+      ],
+      "caution": "Always say whether a number is adjusted. Mixing both kinds in one chart misleads people.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Stationarity",
+      "aka": [
+        "Stationary series",
+        "Stationary time series"
+      ],
+      "plain": [
+        "the numbers keep the same average and spread all the time",
+        "check that the data does not drift",
+        "behaves the same this year as last year"
+      ],
+      "definition": "The property of a series whose average, spread and link to its own past stay the same over time. Many classic models need it, so a drifting series is first differenced. The ADF and KPSS tests help you check.",
+      "sentence": "The series drifts upward, so difference it once and test for stationarity again before you fit anything.",
+      "method": "Check whether the average and spread of the series stay constant, remove any drift by taking differences, and check again before fitting a model.",
+      "prompt": "Check seat_sales.csv (monthly, nine years) for stationarity before I fit a model. In Python, plot the rolling mean and rolling standard deviation, then run both the ADF and the KPSS test from statsmodels. Remember that their null hypotheses point in opposite directions, so print a plain sentence for each result, not only the p-value. If the two disagree, try one regular difference and then one seasonal difference, and stop at the first version that passes both.",
+      "use": "code",
+      "asks": [
+        "my forecasting textbook says difference the sales first why",
+        "adf test gives p 0.6 what do i do now",
+        "stock prices wander off but daily returns hover around zero",
+        "is my electricity load okay for that p d q method",
+        "mean of the river level keeps creeping so the method refuses"
+      ],
+      "caution": "ADF assumes the series wanders, KPSS assumes it is stable. A small p-value means opposite things.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Autocorrelation",
+      "aka": [
+        "Autocorrelation function",
+        "ACF",
+        "Serial correlation"
+      ],
+      "plain": [
+        "does today look like yesterday",
+        "how much a number depends on its own past",
+        "check if the same pattern comes back every seven days"
+      ],
+      "definition": "How strongly a series resembles itself a given number of steps earlier, often drawn as a correlogram. A peak at lag 7 in daily data points to a weekly rhythm. Partial autocorrelation shows the link at one lag after removing the shorter ones.",
+      "sentence": "There's a big autocorrelation at lag 7, so last Tuesday tells you more than yesterday does.",
+      "method": "Measure how closely each value follows earlier values at different time gaps, and explain what the strongest gaps say about the rhythm.",
+      "prompt": "ferry_cars.csv holds the daily number of cars over 18 months. Plot the autocorrelation and partial autocorrelation up to lag 35 with statsmodels. I am a deckhand, not a statistician: explain in everyday words what a tall bar at 1, at 7 and at 14 would mean, and which bars are too small to matter.",
+      "use": "code",
+      "asks": [
+        "bars in statsmodels stick out at 7 and 14 what do they tell me",
+        "hot days tend to come in clusters",
+        "my regression errors follow each other and durbin watson is 0.8",
+        "is a rainy monday followed by a rainy tuesday",
+        "how many past days should my sales predictor look at"
+      ],
+      "caution": "A strong trend makes every lag look related. Remove the trend first, then look again.",
+      "listed": [
+        "https://odp.library.tamu.edu/appliedstatswithjamovi/chapter/glossary/"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Cross-correlation",
+      "aka": [
+        "Lagged correlation",
+        "Cross correlation"
+      ],
+      "plain": [
+        "does one thing go up a few weeks after another",
+        "find the delay between cause and effect",
+        "slide two lines over each other until they match"
+      ],
+      "definition": "The correlation between two series measured at different time offsets. It shows whether one tends to move before the other, and by how many steps, for example calls rising three days after a mailing.",
+      "sentence": "The cross-correlation peaks at nine days, which is about how long the catalog takes to reach people.",
+      "method": "Compare the two series at many time offsets, find the delay with the strongest match, and warn if shared seasons could explain it.",
+      "prompt": "We mail a seed catalog in waves and think orders follow about a week later. Using mailings.csv and orders.csv, both daily, compute the cross-correlation from 0 to 30 days in Python. Remove weekday effects and the trend from both first, otherwise spring alone will make everything match. Plot it, mark the strongest delay, and tell me whether the peak is sharp enough to plan packing shifts around.",
+      "use": "code",
+      "asks": [
+        "how many days after the tv ad do orders rise",
+        "google searches for flu come before the hospital gets busy",
+        "line up two microphones that recorded the same clap",
+        "does the interest rate move house prices half a year later",
+        "umbrella searches first and rain second or the reverse"
+      ],
+      "caution": "Two series with the same season always seem linked. Coming first is also not the same as causing.",
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://www.uvm.edu/~statdhtx/fundamentals9/Glossary/Glossary.html"
+      ]
+    },
+    {
+      "title": "Random walk",
+      "aka": [
+        "Random-walk model",
+        "Drunkard's walk"
+      ],
+      "plain": [
+        "tomorrow is just today plus a random step",
+        "wanders with no plan and no pull back",
+        "prices that drift up and down by chance"
+      ],
+      "definition": "A series in which each value equals the last one plus an unpredictable step. The best guess for the future is simply the latest value, and the uncertainty grows the further ahead you look.",
+      "sentence": "If the exchange rate is close to a random walk, your 40 indicators are decoration.",
+      "method": "Test whether the series can be told apart from pure chance steps, and compare every forecast with simply repeating the last value.",
+      "prompt": "Write Python with NumPy and matplotlib that simulates 500 random walks of 250 steps, each step drawn from a normal distribution with mean 0 and standard deviation 1. Plot 20 of them in light gray and three in color. Check in code that the spread across walks after 100 steps is close to 10, the square root of 100. Then fit a straight trend line to each walk, and report how many look \"significant\" although no trend exists.",
+      "use": "code",
+      "asks": [
+        "can anyone tell where this stock is heading",
+        "coin flips added up make scary looking charts",
+        "why does my stock model never beat yesterday's close",
+        "does a chart that climbs for weeks mean anything"
+      ],
+      "caution": "Chance alone draws convincing trends. Do not read a pattern into such a chart without a test on later data."
+    },
+    {
+      "title": "Moving average",
+      "aka": [
+        "Rolling average",
+        "Rolling mean",
+        "Trailing average"
+      ],
+      "plain": [
+        "smooth out a jumpy line",
+        "average of the last seven days",
+        "hide the daily noise so I can see the direction"
+      ],
+      "definition": "The average of the most recent stretch of values, recalculated as the window slides forward one step. It smooths out noise, but it reacts late, and the longer the window, the later it reacts.",
+      "sentence": "Show the seven-day moving average on top of the daily bars, or everyone will panic about every quiet Sunday.",
+      "method": "Smooth the series with an average over the last full cycle, show it together with the raw values, and mention how much it lags.",
+      "prompt": "Write a PostgreSQL query that returns, per day, the number of support calls and a trailing 7-day moving average including that day. Table: calls(id, started_at). Days without calls must count as zero, so generate the date range first. Leave the average empty for the first six days.",
+      "use": "code",
+      "asks": [
+        "my weight jumps every morning how do i see if i am losing",
+        "news shows covid cases as a 7 day figure",
+        "stock chart with 50 and 200 day curves",
+        "excel formula that always takes the previous twelve months",
+        "pandas rolling window on my shop revenue"
+      ],
+      "caution": "Match the window to the rhythm: seven days for daily data, or weekends will make it wobble.",
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_probability_and_statistics",
+        "https://media3.bournemouth.ac.uk/spss/focus_pages/main_glossary.htm"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Complexity and problem solving"
+        },
+        {
+          "field": "business",
+          "topic": "Financial modeling and spreadsheets"
+        },
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Exponential smoothing",
+      "aka": [
+        "Simple exponential smoothing",
+        "ETS model"
+      ],
+      "plain": [
+        "recent days count more than old ones",
+        "running average that slowly forgets the past",
+        "quick forecast that follows the latest numbers"
+      ],
+      "definition": "A forecast built as a weighted average in which recent values count most and older ones fade step by step. Extended versions add a trend and a season; the Holt-Winters method, or triple exponential smoothing, does both.",
+      "sentence": "Start with exponential smoothing; it takes five minutes to set up and is embarrassingly hard to beat.",
+      "method": "Forecast with a weighted average that favors recent values, choose the weight by testing on past data, and add trend or season only if needed.",
+      "prompt": "Teach me exponential smoothing with real arithmetic. Jars of pickled vegetables sold per week: 210, 225, 198, 240, 260. Start from 210, use a smoothing weight of 0.3, and show every step in a small table: the week, actual sales, the forecast made before that week, the error, the new level. Repeat only the final forecast with a weight of 0.8. Which one would you trust after a week with a one-off bulk order, and why?",
+      "use": "chat",
+      "asks": [
+        "alpha 0.3 in my stock ordering sheet what does it do",
+        "quick guess for tomorrow bread sales where last week matters more",
+        "holt winters in excel forecast sheet",
+        "bakery wants a simple rule that adapts when demand shifts",
+        "old sales from january should hardly matter now"
+      ],
+      "listed": [
+        "https://media3.bournemouth.ac.uk/spss/focus_pages/main_glossary.htm"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "ARIMA",
+      "aka": [
+        "Autoregressive integrated moving average",
+        "ARIMA model"
+      ],
+      "plain": [
+        "classic statistics model that predicts from its own past",
+        "forecast using earlier values and earlier mistakes",
+        "the p d q thing from statistics class"
+      ],
+      "definition": "A classic forecasting model that combines three ideas: past values, differences between them to remove drift, and past errors. The three settings are written (p, d, q); the seasonal version, SARIMA, adds a repeating cycle.",
+      "sentence": "Fit an ARIMA as the baseline, and if the neural net can't beat it, we ship the ARIMA.",
+      "method": "Fit a model on past values, differences and past errors, check that the leftovers look random, and compare it with a simple baseline.",
+      "prompt": "Monthly rentals of portable projectors for seven years are in rentals.csv. In Python, fit a seasonal ARIMA with statsmodels: try a small grid of orders, pick by AIC, and hold out the last 12 months. Show the residual plot and the Ljung-Box test, then compare the error on the held-out year with simply repeating the same month one year before. If the simple version wins, say so on the first line of the output.",
+      "use": "code",
+      "asks": [
+        "software picked 2 1 1 for my sales what do those mean",
+        "box jenkins homework on airline passengers",
+        "econometrics professor wants a model without outside variables",
+        "predict monthly electricity use in r with the forecast package",
+        "sarimax with a yearly part for hotel nights"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Naive forecast",
+      "aka": [
+        "Persistence forecast",
+        "Naive method",
+        "No-change forecast"
+      ],
+      "plain": [
+        "next week will be the same as last week",
+        "just repeat the latest number",
+        "the lazy guess every clever model has to beat"
+      ],
+      "definition": "A forecast that simply repeats the latest known value. The seasonal version repeats the value from the same point in the last cycle, such as last Friday for this Friday. It serves as the minimum any other method must beat.",
+      "sentence": "The vendor's model lost to a naive forecast on four of the five routes.",
+      "method": "Predict each period by repeating the last value or the same period one season ago, and report how much better any other method is.",
+      "prompt": "Riders on our night bus, Monday to Sunday. Last week: 120, 118, 125, 130, 190, 240, 160. This week: 124, 115, 129, 133, 201, 228, 168. Compute the mean absolute error of a seasonal naive forecast that repeats last week. Our paid tool had an error of 7.9 riders for the same days. Is it worth paying for?",
+      "use": "chat",
+      "asks": [
+        "is our expensive prediction tool worth it",
+        "simplest baseline for daily passengers",
+        "compare my neural net with copying last monday",
+        "do i even need machine learning here"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Lag feature",
+      "aka": [
+        "Lagged variable",
+        "Lagged predictor",
+        "Lagged feature"
+      ],
+      "plain": [
+        "give the model yesterday's number as a clue",
+        "add last week's sales as a new column",
+        "use the past value to help predict the next"
+      ],
+      "definition": "A column that holds an earlier value of a series, such as sales seven days ago, so that an ordinary machine-learning model can learn from the past.",
+      "sentence": "Add a lag feature for the same weekday last week and the error should drop a lot.",
+      "method": "Add columns with values from useful earlier dates, and make sure that each one would really have been known when the prediction is made.",
+      "prompt": "Every morning at 6 our model predicts that day's new repair subscriptions with pandas and LightGBM, but it only sees the weekday. Yesterday's total is not final at that hour, so nothing newer than two days ago may be used. Add lag features for 2, 7 and 28 days and a rolling mean of the 7 days that end two days back, computed separately for each city. Write a test that fails if any row uses a value from the day before it or later.",
+      "use": "code",
+      "asks": [
+        "pandas shift(7) to use the sales of the same weekday",
+        "xgboost for tomorrow energy use what inputs should i make",
+        "random forest has no idea about yesterday how do i tell it",
+        "put temperature from the previous hour into my table",
+        "careful not to give the model a number from the future"
+      ],
+      "caution": "Check when each value really becomes known. A late report used as if it were early leaks the future.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Exogenous variable",
+      "aka": [
+        "Exogenous regressor",
+        "External regressor",
+        "External variable"
+      ],
+      "plain": [
+        "outside things that push the numbers, like weather or price",
+        "what else moves our sales besides the past",
+        "add holidays and rain to the prediction"
+      ],
+      "definition": "An input that influences a series from outside, such as price, weather or public holidays, and is not explained by the model itself. To use it for a future date, you must know or predict its value for that date.",
+      "sentence": "Temperature is a useful exogenous variable, but then we are also relying on the weather forecast.",
+      "method": "Add outside drivers to the forecast, mark which ones are known in advance, and compare accuracy with and without each of them.",
+      "prompt": "We forecast weekly sales of seed packets six weeks ahead. Possible exogenous variables: our price, rain, public holidays, a gardening show on TV, a competitor's price, last frost date. Sort them into known in advance, predictable, and unknowable at six weeks. Say which two you would try first and how to prove that each one helps.",
+      "use": "chat",
+      "asks": [
+        "heat waves double our ice sales, tell the model",
+        "my forecast knows nothing about the promotion next week",
+        "does the school calendar explain our dips",
+        "what if i do not know next month's gas price either"
+      ],
+      "source": "https://arxiv.org/pdf/2012.03854"
+    },
+    {
+      "title": "Backtesting",
+      "aka": [
+        "Walk-forward validation",
+        "Rolling-origin evaluation",
+        "Time-series cross-validation"
+      ],
+      "plain": [
+        "pretend it is last year and see how good the prediction would have been",
+        "replay the past step by step",
+        "check a forecast on months we already know"
+      ],
+      "definition": "Testing a forecasting method on past periods as if they were still ahead: train on data up to a date, predict what follows, compare, move the date forward and repeat. Many such rounds show typical errors, not one lucky result.",
+      "sentence": "In backtesting it handled normal weeks well and missed every single holiday.",
+      "method": "Replay the past in steps: train only on data up to each cutoff, predict the next periods, and report the error for every step and on average.",
+      "prompt": "Write a Python backtesting function for weekly parking app revenue in USD, 156 weeks in a pandas Series. It takes any forecasting method as an argument. First training window 104 weeks, forecast 4 weeks, then extend the window by 4 and repeat, which must give 13 rounds. Try it with two methods: the same week last year, and the mean of the last eight weeks. Return a table with one row per round and horizon, plus the average absolute error by horizon. Assert that no training date is later than its cutoff.",
+      "use": "code",
+      "asks": [
+        "would this plan have worked in 2023",
+        "prove your sales predictor before i trust it",
+        "try the method on every quarter since we opened",
+        "practice run on old numbers without cheating"
+      ],
+      "caution": "Trying hundreds of settings on the same past will find one that shines by luck. Keep a last period untouched.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Look-ahead bias",
+      "aka": [
+        "Lookahead bias",
+        "Future leakage"
+      ],
+      "plain": [
+        "the test used information nobody had at that time",
+        "cheating with tomorrow's newspaper",
+        "it looks brilliant because it peeked"
+      ],
+      "definition": "An error in which a model or test uses information that was not yet available at the moment of prediction, such as revised figures or an average that includes later data. Results then look far better than they will in real use.",
+      "sentence": "There was look-ahead bias in the weather column: we had fed it the measured rain, not the forecast.",
+      "method": "For every input, check when it really became known, remove anything later than the moment of prediction, and rerun the test.",
+      "prompt": "Check these inputs for look-ahead bias. Every Sunday at 6 pm we predict how full a motel parking lot will be on each day of the coming week. Inputs: a) last week's occupancy; b) measured rain on the target day; c) the public holiday calendar; d) the average occupancy of the target month; e) bookings on file at the time of the data export, which ran in December. For each: safe, unsafe or unclear, and the fix.",
+      "use": "chat",
+      "asks": [
+        "strategy made 80 percent a year on old data and lost money live",
+        "i filled gaps with the average of the entire file",
+        "government corrected the statistics weeks after my cutoff",
+        "too good to be true results on history"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Analysis mistakes"
+        }
+      ]
+    },
+    {
+      "title": "Forecast bias",
+      "aka": [
+        "Bias of a forecast",
+        "Systematic forecast error"
+      ],
+      "plain": [
+        "we guess too high every single time",
+        "always too hopeful in the same direction",
+        "misses that lean to one side"
+      ],
+      "definition": "A steady tendency to predict too high or too low. It is measured by averaging the errors with their signs, so that random misses cancel out and a constant lean remains visible.",
+      "sentence": "Accuracy is fine, but the forecast bias is +9%, which explains the full stockroom.",
+      "method": "Average the signed errors, say whether the forecasts lean high or low, and show the result after correcting for that lean.",
+      "prompt": "Measure the forecast bias. An upholsterer predicted jobs for six months: 110, 120, 130, 125, 140, 135. Actual: 100, 112, 118, 121, 128, 121. Use forecast minus actual. Give the average error in jobs and as a percentage of actual jobs, and tell me whether luck could explain six misses in one direction. How should next month's forecast of 130 be adjusted?",
+      "use": "chat",
+      "asks": [
+        "sales team promises more than it delivers each month",
+        "we keep running out, are the predictions too low",
+        "planned hours always beat what the crew really needs",
+        "how do i correct a planner who is forever optimistic"
+      ],
+      "caution": "Some people subtract the other way around. State which sign means too high.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Hierarchical forecasting",
+      "aka": [
+        "Hierarchical time series forecasting"
+      ],
+      "plain": [
+        "make the store numbers add up to the company total",
+        "every level tells the same story",
+        "parts and whole must match"
+      ],
+      "definition": "Forecasting at several levels, such as store, region and company, so that the parts add up to the totals. Bringing separate forecasts into agreement is called reconciliation; it can work from the bottom up, from the top down or from all levels at once.",
+      "sentence": "With hierarchical forecasting, finance and the branches finally argue about the same number.",
+      "method": "Forecast each level, adjust the results so that all parts add up to their totals, and show how much each figure had to move.",
+      "prompt": "Explain hierarchical forecasting with our elevator service calls for next quarter. Separate forecasts: company total 1,000; North 380, South 420, East 260, which add up to 1,060. Show the bottom-up answer, the top-down answer that keeps each region's share of 1,060, and a middle way that trusts each number according to its past error. What do you need from me for the third?",
+      "use": "chat",
+      "asks": [
+        "three depots promise 530 tons while head office plans for 480",
+        "plan by product and by country without contradictions",
+        "whose figure wins, the region manager's or the national one",
+        "split a yearly number down to each shop"
+      ],
+      "source": "https://otexts.com/fpp3/single-level.html"
+    },
+    {
+      "title": "Intermittent demand",
+      "aka": [
+        "Sporadic demand"
+      ],
+      "plain": [
+        "nothing sells for months and then three at once",
+        "lots of zero weeks between orders",
+        "spare parts that hardly anyone buys"
+      ],
+      "definition": "Demand with many periods of zero sales and an occasional order in between, typical of spare parts. When the order sizes also vary a lot, it is called lumpy. Ordinary averages and percentage errors work badly on it.",
+      "sentence": "Half of our parts have intermittent demand, so percentage error is useless there.",
+      "method": "Forecast how often an order comes and how large it is separately, then turn that into a stock level for the time a reorder takes.",
+      "prompt": "An elevator technician stocks a rare door motor. Sales over 24 months: 0 0 3 0 0 0 1 0 0 5 0 0 0 0 2 0 0 0 4 0 0 1 0 0. Treat it as intermittent demand: give the share of months with a sale, the average size of a sale, and the average per month. A new motor takes two months to arrive. Compare keeping 2, 4 and 6 in stock by counting how often each would have fallen short in the past two-month windows.",
+      "use": "chat",
+      "asks": [
+        "should i keep this odd motor on the shelf",
+        "excel tells me to hold half a motor, which is silly",
+        "my forecast is a flat line of nearly zero",
+        "slow movers tie up all my cash"
+      ]
+    },
+    {
+      "title": "Changepoint detection",
+      "aka": [
+        "Change point detection",
+        "Breakpoint detection",
+        "Structural break detection"
+      ],
+      "plain": [
+        "find the day when the numbers started behaving differently",
+        "when exactly did things go wrong",
+        "spot the moment the old pattern ended"
+      ],
+      "definition": "Finding the moments at which a series changes its level, trend or spread for good, not just for a day. Such a moment is also called a structural break, or a regime shift when the whole behavior changes.",
+      "sentence": "Changepoint detection put the shift on the 14th, two days after the new schedule started.",
+      "method": "Find the dates at which the level, trend or spread changed lastingly, give the size of each change, and ignore single odd days.",
+      "prompt": "Weekly visits to our library app: 410, 398, 421, 405, 415, 402, 312, 298, 305, 320, 301, 309. Do a simple changepoint detection: find the split that leaves the smallest total squared error, give the average before and after, and the drop in percent. Then list three things to look up in our own calendar for that week.",
+      "use": "chat",
+      "asks": [
+        "visits dropped sometime in spring but nobody noticed the week",
+        "did the new road really alter traffic",
+        "my sensor jumped to another level",
+        "should i throw out data from before the move"
+      ],
+      "caution": "The method finds when something changed, not why. Several events may share the date.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Trends and forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Kalman filter",
+      "aka": [
+        "Kalman filtering"
+      ],
+      "plain": [
+        "combine a guess with shaky sensor readings to find the true position",
+        "smooth a jumpy GPS dot as new data comes in",
+        "keep correcting an estimate every second"
+      ],
+      "definition": "A method that tracks something you cannot measure exactly, such as a position. At each step it predicts the next state, then corrects that guess with the new noisy reading, trusting whichever is more certain.",
+      "sentence": "Run the GPS through a Kalman filter and the bus stops jumping into the river on the map.",
+      "method": "Estimate the true state by predicting it at every step and correcting with each new reading, weighted by how noisy each source is.",
+      "prompt": "Implement a small Kalman filter in Python with NumPy that follows the height and speed of a freight elevator. A distance sensor reads ten times a second with about 4 cm of noise, and some readings go missing: on those, only predict. Simulate five floors with one stop and plot true height, raw readings and estimate together.",
+      "use": "code",
+      "asks": [
+        "drone wobbles because the gps and gyro disagree",
+        "follow a tennis ball that disappears for a few frames",
+        "my robot thinks it jumps two metres each second",
+        "radar blips of a plane turned into a steady track",
+        "estimate battery charge from noisy voltage"
+      ],
+      "caution": "Results depend on the noise settings. Tune them on recorded data rather than guessing.",
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_probability_and_statistics"
+      ]
+    },
+    {
+      "title": "Granger causality",
+      "aka": [
+        "Granger causality test"
+      ],
+      "plain": [
+        "does knowing one series help me guess the other one",
+        "do searches today tell us about sales next week",
+        "which of two lines moves first"
+      ],
+      "definition": "A statistical test of whether past values of one series improve the prediction of another, beyond what the other's own past already gives. It shows useful timing, not true cause and effect.",
+      "sentence": "There is Granger causality from page views to sales at a lag of two weeks, but not the other way around.",
+      "method": "Test whether the past of one series improves the forecast of the other beyond its own past, in both directions, and avoid calling it proof of cause.",
+      "prompt": "In Python with statsmodels, test Granger causality between weekly page views for bike lights and weekly units sold, 150 weeks. First check each series for stationarity, and difference it if needed. Then run lags 1 to 4 in both directions; note in a comment that grangercausalitytests asks whether the second column helps predict the first. Print a small table of p-values corrected for eight tests, and end with one sentence on how nightfall in winter could drive both series.",
+      "use": "code",
+      "asks": [
+        "web visits rise and then the shop gets busy, is that real",
+        "would ad spending give me a head start on orders",
+        "chicken or egg between two time series",
+        "early warning sign for hotel bookings from google trends"
+      ],
+      "caution": "The name misleads: a third factor, such as the season, can move both series.",
+      "source": "https://statsmodels.org/stable/generated/statsmodels.tsa.stattools.grangercausalitytests.html"
+    },
+    {
+      "title": "Nowcasting",
+      "aka": [],
+      "plain": [
+        "guess today's number because the official one comes weeks later",
+        "what is happening right now before the report is out",
+        "fill the gap until the real figures arrive"
+      ],
+      "definition": "Estimating the present or the very recent past from quick signals, because the official figure comes out late. Weather services use the word for forecasts of the next few hours.",
+      "sentence": "Our nowcasting says March was weak, but the statistics office will not confirm it until May.",
+      "method": "Estimate the current value from fast signals, give a range, and update it each time a new signal or the official figure arrives.",
+      "prompt": "Our county learns its number of overnight visitors two months late. We do have daily parking app sessions, weekly night bus scans and motel tax payments, 36 months of each. Plan a simple nowcasting model that gives an estimate and a range every Monday. Say how to test it with only the data that existed on each past Monday, and which event, such as the county fair, could fool it.",
+      "use": "chat",
+      "asks": [
+        "tourism statistics are two months late and the mayor wants to know this month",
+        "is the economy shrinking already",
+        "use card payments to see how busy we are at present",
+        "flu cases take ten days to be counted"
+      ]
+    },
+    {
+      "title": "Time-series foundation model",
+      "aka": [
+        "TSFM",
+        "Foundation model for time series"
+      ],
+      "plain": [
+        "a ready-trained ai that can continue any line of numbers",
+        "forecast without teaching it on my own data first",
+        "paste the history and get the next weeks"
+      ],
+      "definition": "A large model pretrained on huge collections of series from many fields. It can forecast a new series directly from its history, without being trained on it, and is often used as a quick, strong starting point.",
+      "sentence": "The time-series foundation model needed one afternoon to match what took us a quarter to tune.",
+      "method": "Forecast each series directly from its history without training, give a range, and compare the errors with a seasonal repeat of past values.",
+      "prompt": "We sell 40 first-aid products and have three years of weekly sales for each. Write a Python notebook that loads an open time-series foundation model, forecasts 8 weeks ahead without fine-tuning, and compares it with a seasonal naive forecast and exponential smoothing on the last six 8-week windows. Report the scaled error (MASE) per product, how often the 80% range contains the truth, and the run time. Read the model's license before choosing one.",
+      "use": "code",
+      "asks": [
+        "hundreds of products and no time to tune a model for each",
+        "store opened only ten weeks ago, predict sales anyway",
+        "something pretrained like a chatbot but for charts of demand",
+        "can i skip building my own predictor"
+      ],
+      "caution": "Public test data may have been part of its training. Judge it on your own recent data."
+    }
+  ]
+}

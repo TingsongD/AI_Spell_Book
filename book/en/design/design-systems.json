@@ -1,0 +1,409 @@
+{
+  "topic": "Design systems",
+  "art": "nodes",
+  "entries": [
+    {
+      "title": "UI kit",
+      "aka": [
+        "Interface kit",
+        "Design kit"
+      ],
+      "plain": [
+        "a file full of ready buttons and forms to copy from",
+        "ready-made screen parts so I don't draw everything",
+        "a starter pack for designing an app fast"
+      ],
+      "definition": "A file of ready-made interface parts, such as buttons, fields, icons and sample screens, that designers copy into mockups. It speeds up drawing, but unlike a design system it usually has no rules, code or upkeep behind it.",
+      "sentence": "Grab the UI kit for the first draft, and we'll draw our own buttons once the client says yes.",
+      "method": "Lay out the common interface parts on one sheet in the same style: buttons, input fields, checkboxes, cards, menus and icons, all with matching corners, spacing and colors.",
+      "prompt": "UI kit sheet for a language course app, everything on one light gray board in tidy rows, straight from the front. Three button sizes, a text field, a dropdown, two checkboxes, a progress bar, a lesson card, a pop-up message and eight line icons. Deep teal and warm yellow, 8-pixel rounded corners, one friendly sans serif, flat style, crisp edges.",
+      "use": "image",
+      "asks": [
+        "figma file with ios controls",
+        "need a login screen quickly without drawing fields",
+        "buy a bundle of dashboard pieces",
+        "where do i find free ready checkboxes and menus"
+      ],
+      "listed": [
+        "https://designsystems.surf/glossary",
+        "https://www.sap.com/design-system/fiori-design-web/sap-design-system-academy/sap-design-system-basics/sap-design-system-glossary"
+      ]
+    },
+    {
+      "title": "Atomic design",
+      "aka": [
+        "Atoms, molecules, organisms"
+      ],
+      "plain": [
+        "build pages from tiny parts that join into bigger parts",
+        "how to sort interface pieces from smallest to largest",
+        "make small blocks first and whole screens last"
+      ],
+      "definition": "A way of building interfaces from small to large. Atoms such as a label or button join into molecules, molecules into organisms such as a header, and these fill templates that become finished pages.",
+      "sentence": "With atomic design we fixed the input field once, and eleven forms were right without anyone opening them.",
+      "method": "Break the interface into its smallest reusable parts, combine them into groups, then sections, then page layouts, and list what each level is built from.",
+      "prompt": "Reorganize src/components in our Vue 3 parking app using atomic design. There are 38 files in one flat folder, including BaseButton, PriceTag, PlateInput, SearchBar, SpotCard, SpotList, AppHeader and PayPage. First propose a table: component, level (atom, molecule, organism, template or page), and what it is built from. Point out the ones that do two jobs. Wait for my okay, then move the files, fix the imports and run the existing Vitest suite. Don't change any markup or styles.",
+      "use": "code",
+      "asks": [
+        "that brad frost book with the chemistry comparison",
+        "is a search bar a molecule",
+        "organize our component library from label to page",
+        "lego way of making web pages"
+      ],
+      "caution": "Don't argue for hours about levels. If a part fits two, pick one and write it down.",
+      "listed": [
+        "https://designsystems.surf/glossary"
+      ]
+    },
+    {
+      "title": "Primitive token",
+      "aka": [
+        "Global token",
+        "Base token",
+        "Reference token"
+      ],
+      "plain": [
+        "give every raw color a plain name and number",
+        "the basic list of paints before deciding where they go",
+        "named values with no rule about where to use them"
+      ],
+      "definition": "A named raw value, such as blue-500 for one exact blue or space-4 for sixteen pixels, that says nothing about where to use it. Tokens with a role, such as action-background, point to it.",
+      "sentence": "Don't put the primitive token straight on the button, point a role at it, so we can change the blue later.",
+      "method": "List every raw color, size and spacing value once under a neutral name. Let named roles point to these values, and never use the raw names inside components.",
+      "prompt": "Our parking app has 63 different hex colors spread over 40 SCSS files. Find them, group the near-duplicates, and propose one primitive token for each color worth keeping, named by hue and step, such as blue-500 or gray-100. Names must say nothing about use, so no \"primary\" and no \"danger\". Write them to tokens/primitive.json with $type and $value for each. Don't touch any component yet. Return the JSON, a table of old hex to new token, and the pairs you weren't sure about merging.",
+      "use": "code",
+      "asks": [
+        "blue 500 what is that number",
+        "list all our hexes before naming their jobs",
+        "where do i put raw pixel values in the css variables",
+        "gray 100 to gray 900"
+      ]
+    },
+    {
+      "title": "Component token",
+      "aka": [],
+      "plain": [
+        "a setting for the color of just the button",
+        "change one part of one thing without breaking the rest",
+        "named value that belongs to a single interface piece"
+      ],
+      "definition": "A named value tied to one part of one component, such as button-background or input-border-error. Changing it restyles only that part, and it usually points to a role token rather than to a raw color.",
+      "sentence": "Add a component token for the card border, because the partner site wants it thicker and wants nothing else touched.",
+      "method": "Give each visible part of the component its own named value that points to a shared role, so that one part can change without affecting anything else.",
+      "prompt": "Refactor `Button.module.css` so that each visible part reads from its own component token: background, text, border and corner radius, plus hover and disabled versions. Each one is a CSS custom property whose default points to an existing role, for example `--button-background: var(--color-action)`. Then show how the tutoring service's theme can turn only its buttons orange and leave links alone. The default theme must look exactly the same as before, so add a Playwright screenshot test for all three button sizes.",
+      "use": "code",
+      "asks": [
+        "button bg hover variable",
+        "i want only the input border darker",
+        "css variable just for the tooltip",
+        "theming one widget for a client brand"
+      ]
+    },
+    {
+      "title": "Semantic color",
+      "aka": [
+        "Status color",
+        "Functional color"
+      ],
+      "plain": [
+        "red always means error and green means it worked",
+        "colors that carry a message and not decoration",
+        "which color should a warning have"
+      ],
+      "definition": "A color with a fixed job in an interface, such as red for errors, green for success, amber for warnings and blue for information. It is chosen for its meaning and kept out of decoration.",
+      "sentence": "The sale banner uses our semantic color for errors, so half the customers think their payment failed.",
+      "method": "Give error, warning, success and information one color each, use those colors for nothing else, and pair each one with an icon and words.",
+      "prompt": "We make an accounting app, and our brand color is already a strong red, #C8102E. People see red headings and think something broke. Suggest a semantic color for error, warning, success and information, with hex values for a white background and for #16181D. Explain how an error will differ from the brand red in shade, icon and wording. Then write three short rules for the marketing team. Text needs at least 4.5 to 1 contrast: show your calculation, or tell me where to check it.",
+      "use": "chat",
+      "asks": [
+        "should delete be red",
+        "toast after saving which shade",
+        "our brand is red so how do i show errors",
+        "orange or yellow for low battery message"
+      ],
+      "caution": "Meanings differ by place. On Chinese stock screens, for example, red means prices went up."
+    },
+    {
+      "title": "Surface color",
+      "aka": [
+        "Background layer color",
+        "Elevation surface"
+      ],
+      "plain": [
+        "slightly different backgrounds for the page and the card and the pop-up",
+        "make the card stand out from the page behind it",
+        "dark mode where everything melts into one black"
+      ],
+      "definition": "The background color of one layer in an interface: the page, the card on it, the menu above the card. Small, even steps in lightness between layers show what sits on top of what.",
+      "sentence": "Shadows vanish in dark mode, so give the menu a lighter surface color than the card.",
+      "method": "Define three or four background shades, from the page up to the highest panel, with small even steps in lightness. Use each shade for its own layer only.",
+      "prompt": "Dark mode in our crop diary app is one flat black, so cards, menus and dialogs melt together. Define a surface color for each layer as CSS variables: page, card, menu, dialog. Start at #121412, get a little lighter with each layer, and keep a slight green tint. Body text must reach 7 to 1 contrast on all four. Replace the hard-coded backgrounds in `src/styles/`, and give me one HTML page with the four layers stacked, so Greta can check it outdoors in bright sun.",
+      "use": "code",
+      "asks": [
+        "modal looks glued to the page behind",
+        "dark theme cards vanish",
+        "how many greys for sidebar page and popup",
+        "layers in night theme without shadows"
+      ]
+    },
+    {
+      "title": "On-color",
+      "aka": [
+        "Text-on-color",
+        "Content color"
+      ],
+      "plain": [
+        "should the words on this button be black or white",
+        "text color that belongs to a certain background",
+        "letters I can still read on yellow"
+      ],
+      "definition": "The color of text and icons meant to sit on one particular background, matched to it in advance so they stay readable. A dark blue might get white as its partner, and a yellow might get black.",
+      "sentence": "Every new background needs its on-color, otherwise somebody will put white text on yellow by Friday.",
+      "method": "Pair each background color with one text and icon color that reaches at least 4.5 to 1 contrast, and always use the two together.",
+      "prompt": "Write a TypeScript function `onColor(background: string): string` that picks the on-color for any hex background: near-black #1B1B1F or white, whichever has the higher WCAG contrast. Accept three-digit hex and reject bad input. If the better choice still scores under 4.5 to 1, return it but log a warning. Test it with our tire shop palette: #FFC400, #0B5FFF, #D7263D, #6B7280 and #00A676.",
+      "use": "code",
+      "asks": [
+        "white or black lettering on our mint button",
+        "icon on the purple bar is invisible",
+        "material design has a color called onprimary",
+        "label on a tag flips when i change the fill"
+      ]
+    },
+    {
+      "title": "8-point grid",
+      "aka": [
+        "8px grid",
+        "8pt grid",
+        "Eight-point grid system"
+      ],
+      "plain": [
+        "all my gaps should be 8 or 16 or 24 pixels",
+        "stop having gaps of 13 and 15 pixels",
+        "one simple rule for how far apart things sit"
+      ],
+      "definition": "A spacing system in which sizes, gaps and padding are multiples of eight, with steps of four for small details like icons. It keeps layouts consistent and ends arguments about single pixels.",
+      "sentence": "Put it on the 8-point grid and those three almost-equal gaps turn into one.",
+      "method": "Set every size, gap and padding to a multiple of eight, or four for small details. Replace odd values with the nearest step and list what changed.",
+      "prompt": "These are the spacings a contractor left in our sewing machine manual app, in pixels: 5, 7, 10, 13, 15, 18, 22, 25, 30, 37, 50. Move them to an 8-point grid, with 4 allowed for icons and tight labels. Make a table with old value, new value, and why you rounded up or down. Then cut the list to six named steps.",
+      "use": "chat",
+      "asks": [
+        "13px here 17 there my css is random",
+        "why does everyone use 8 16 24 32",
+        "is 20px allowed or do i round to 16",
+        "designer told me to snap everything to multiples"
+      ]
+    },
+    {
+      "title": "Component anatomy",
+      "aka": [
+        "Component anatomy diagram"
+      ],
+      "plain": [
+        "a picture with numbers pointing at each part of the button",
+        "what do we call every piece of this menu",
+        "show me which parts of this form field are always there"
+      ],
+      "definition": "A numbered drawing of one interface component that names each part, such as container, label, icon and hint text, and says which parts are optional. It gives designers and developers the same words.",
+      "sentence": "One team says chip and the other says tag, so draw the component anatomy once and settle it.",
+      "method": "Number and name every part of the component, say in a few words what each one does, and mark which parts are required and which are optional.",
+      "prompt": "Document the component anatomy of the date picker on our summer camp booking site. It has a label, a text field with a calendar icon, a hint below that can turn into an error, and a pop-up with the month name, two arrows, a grid of days and a \"Today\" link. Draw it as simple ASCII art with numbers. Under it, list each number with a name, required or optional, and one short line on its job. The counselors' handbook calls the pop-up \"the window\", so tell me which of my names could confuse them.",
+      "use": "chat",
+      "asks": [
+        "what is that little text under the input called",
+        "docs page showing parts of a dropdown",
+        "number each bit of the card for the developers",
+        "names for the pieces of a dialog"
+      ]
+    },
+    {
+      "title": "Main component and instance",
+      "aka": [
+        "Component instance",
+        "Master component"
+      ],
+      "plain": [
+        "change the original and all the copies change too",
+        "linked copies of one button across many screens",
+        "why did my edit not update the other pages"
+      ],
+      "definition": "The main component is the original of a reusable element, and an instance is a linked copy placed in a design. Editing the original updates every copy, while changes made to one copy stay only there.",
+      "sentence": "He unlinked his component instance, so when we turned the original green, his screen stayed blue.",
+      "method": "Keep one original of each reusable element and place only linked copies in the layouts. Change shared looks in the original, and only text or pictures in the copies.",
+      "prompt": "Explain main component and instance to Renzo, an upholsterer who is drawing his own booking app and has copied the same card 40 times by hand. Start with a comparison from his trade: one cutting pattern, many chair seats. Then give him a safe plan for a design tool that supports components: which card to turn into the original, how to swap the 40 copies for linked ones, what he may change in each copy, and what happens if he unlinks one. Under 250 words, no jargon without a short meaning.",
+      "use": "chat",
+      "asks": [
+        "i edited the button and 80 screens updated",
+        "figma purple diamond icon",
+        "detach by accident and now it doesnt sync",
+        "override the label but keep the link"
+      ],
+      "listed": [
+        "https://designsystems.surf/glossary",
+        "https://www.sap.com/design-system/fiori-design-web/sap-design-system-academy/sap-design-system-basics/sap-design-system-glossary"
+      ]
+    },
+    {
+      "title": "Component slot",
+      "aka": [
+        "Slot",
+        "Swap slot"
+      ],
+      "plain": [
+        "an empty space inside a card where I can put anything",
+        "let people drop their own content into my box",
+        "one frame that can hold a photo or a list or a form"
+      ],
+      "definition": "An open area inside a component where other content can be placed. The component keeps control of the frame, padding and position, while whoever uses it decides what goes inside.",
+      "sentence": "Instead of nine kinds of card, give the card one component slot and let each team fill it.",
+      "method": "Leave a clearly named open area in the reusable part for other content. Fix the frame and spacing around it, and define what appears when it is left empty.",
+      "prompt": "Our Svelte 5 app has five dialog files that differ only in the middle part. Replace them with one Dialog.svelte that has a component slot for the body and another for the footer buttons, using snippets. The title stays a plain prop. If no footer is passed, show a single Close button. Keep focus inside the dialog, and close on Escape. Convert BookingDialog and RefundDialog as the first two examples, and write a Playwright test that opens each one and closes it by keyboard.",
+      "use": "code",
+      "asks": [
+        "react children in a card",
+        "designers keep detaching the modal to add a picture",
+        "frame stays and the middle varies",
+        "placeholder area in our figma dialog"
+      ],
+      "source": "https://help.figma.com/hc/en-us/articles/38231200344599"
+    },
+    {
+      "title": "Auto layout",
+      "aka": [
+        "Stack layout"
+      ],
+      "plain": [
+        "button that grows when the words get longer",
+        "boxes that space themselves without me dragging them",
+        "keep equal gaps when I add one more item"
+      ],
+      "definition": "A setting in design tools that makes a frame arrange its contents by rules for direction, gap and padding. Each part can hug its content, fill the free space or stay fixed, so a button grows with its label.",
+      "sentence": "Rebuild that card with auto layout, because the German text pushes the price right out of the box.",
+      "method": "Arrange the parts by rules, not by hand: set direction, gap and padding, and decide for each part whether it hugs its content, fills the space or stays fixed.",
+      "prompt": "Turn this auto layout frame into HTML and CSS flexbox. Card: vertical, gap 16, padding 24, width fill, height hug. Inside: a photo with a fixed height of 180, a text block (vertical, gap 4, width fill), and a row with two buttons (horizontal, gap 8, aligned right, each hugging its label). The card sells work gloves, and titles run from 8 to 70 characters. It must hold at 280 and 480 pixels wide without cutting any text. Finish with a small table that matches each design setting to its CSS property.",
+      "use": "code",
+      "asks": [
+        "what does shift a do in figma to my frame",
+        "my tag stays 100px though the word is long",
+        "css flexbox but in the design app",
+        "list closes up when i delete a row"
+      ],
+      "caution": "In Apple's developer tools, Auto Layout means something different: placing items with constraints."
+    },
+    {
+      "title": "Layout constraints",
+      "aka": [
+        "Pinning",
+        "Resize constraints"
+      ],
+      "plain": [
+        "keep the close button stuck to the corner",
+        "what should stretch when the screen gets wider",
+        "things float to strange places on a tablet"
+      ],
+      "definition": "Rules that tell an element what to do when the frame around it changes size: stay pinned to an edge, stay centered, stretch or scale. Without them, a wider screen leaves buttons floating in odd places.",
+      "sentence": "Set the layout constraints on that close button, because on a tablet it's drifting toward the middle.",
+      "method": "For every element, say what happens when the frame grows or shrinks: pinned to which edge, centered, stretched or scaled. Check the result at the smallest and largest size.",
+      "prompt": "A harbor pilot's radio panel was drawn for a phone, 390 by 844 pixels, and now has to work on a tablet, 1024 by 768. Tell me the right layout constraints, across and down, for each item: back arrow top left, big channel number in the center, signal icon beside it, mute button bottom right, map strip across the full width, photo background. Then name the two items where pinning isn't enough and the tablet needs a layout of its own.",
+      "use": "chat",
+      "asks": [
+        "figma left and right scale center",
+        "logo drifts when i widen the frame",
+        "footer should hug the bottom",
+        "icon squishes on ipad"
+      ]
+    },
+    {
+      "title": "Display density",
+      "aka": [
+        "Compact and comfortable density",
+        "Density modes"
+      ],
+      "plain": [
+        "fit more rows on the screen for busy workers",
+        "let people choose tight or roomy spacing",
+        "this list wastes too much space"
+      ],
+      "definition": "How tightly an interface packs its rows, buttons and text. Many products offer a compact version for experts who scan long lists and a roomier one for touch screens or occasional use.",
+      "sentence": "The dispatchers begged for a tighter display density, because they scroll through two hundred jobs a day.",
+      "method": "Offer a compact and a comfortable version of the same layout. Change only padding, row height and gaps, and keep text size and touch targets usable in both.",
+      "prompt": "Add a display density switch to the orders table in our React admin for winter tires. Comfortable has 52-pixel rows, compact has 36. Change only padding, row height and icon gaps, through CSS variables, and leave text at 14 pixels. Save the choice in localStorage. On touch devices always use comfortable, since 36 pixels is too small for a thumb.",
+      "use": "code",
+      "asks": [
+        "gmail has default cozy compact",
+        "traders want 50 rows at once",
+        "my mom needs bigger gaps to tap",
+        "warehouse table shows only six orders per page"
+      ]
+    },
+    {
+      "title": "Component naming convention",
+      "aka": [
+        "Naming convention"
+      ],
+      "plain": [
+        "agree on what to call each part so we can find it",
+        "stop having three names for the same button",
+        "a pattern for file and layer names"
+      ],
+      "definition": "An agreed pattern for naming components, their versions and settings such as colors, for example Button/Primary/Large. Designers and developers can then guess a name, search for it and know they mean the same part.",
+      "sentence": "We lost a week because design said chip and code said tag, so now we have a component naming convention.",
+      "method": "Name every reusable part by one written pattern, from general to specific, using purpose instead of looks, and use the same names in design files and code.",
+      "prompt": "Two teams at our recycling plant app call the same things by different names. Design: \"Green Btn\", \"pop up\", \"Card new FINAL\", \"blue-500 text\". Code: PrimaryAction, ModalWindow, PickupCard, textLink. Propose a component naming convention that fits both, in no more than six rules. Names must say what a part is for, not its color, because the green is changing in May. Show a table of old design name, old code name and new shared name, and add how to name a small, disabled version.",
+      "use": "chat",
+      "asks": [
+        "is it btn or button or cta",
+        "slash names in figma make folders",
+        "nobody finds the card because it is called box2",
+        "developers and designers use different words for the popup"
+      ],
+      "listed": [
+        "https://www.sap.com/design-system/fiori-design-web/sap-design-system-academy/sap-design-system-basics/sap-design-system-glossary"
+      ]
+    },
+    {
+      "title": "Design-code parity",
+      "aka": [
+        "Design-development parity",
+        "Design-to-code parity"
+      ],
+      "plain": [
+        "the drawing and the real app don't look the same anymore",
+        "make sure what was built matches what was designed",
+        "two versions of one button and nobody knows which is right"
+      ],
+      "definition": "A state in which the design file and the built product match, with the same names, values, parts and states. When it slips, designers draw buttons that don't exist and developers ship ones nobody designed.",
+      "sentence": "We lost design-code parity last spring, and now there are two menus and nobody trusts either of them.",
+      "method": "Compare the design with what was built, property by property. List every mismatch in name, value or state, and say which side should change before fixing anything.",
+      "prompt": "Check design-code parity for our Alert component. The design is exported to `design/alert.json` (variants, colors, padding, font sizes), and the built side is `src/Alert.tsx`. Write a Node script that prints property, design value, code value, and match or mismatch, and exits with code 1 on any difference. Include variants that exist on only one side. Fix nothing, because Keiko decides which side is right.",
+      "use": "code",
+      "asks": [
+        "figma says 12 radius but the live one is 8",
+        "developer built it from an old file",
+        "which is the truth storybook or figma",
+        "monthly check that the website and the drawings agree"
+      ]
+    },
+    {
+      "title": "Design debt",
+      "aka": [
+        "UX debt"
+      ],
+      "plain": [
+        "all the small shortcuts that made our app look messy",
+        "nine shades of gray and nobody knows why",
+        "every new screen takes longer because the old ones don't match"
+      ],
+      "definition": "The pile of small shortcuts in a product's design, such as a ninth gray or a one-off button, that each saved time but together make it messy and slow to change. When screens slowly move apart, people call it design drift.",
+      "sentence": "That one special button is how design debt starts, and in a year we'll have eleven of them.",
+      "method": "List the one-off colors, sizes, parts and words that don't match the rest. Rank them by harm to users, then by time lost, and fix the worst first.",
+      "prompt": "Help me explain our design debt to the board, on one page. Our tugboat booking site has four date pickers, eleven button styles, three words for \"cancel\", and a settings page from 2019 that nobody dares to touch. Each new screen takes about two days longer than it should, and we make roughly three a month. Rank the problems: hurts customers, slows us down, only ugly. Estimate the yearly cost in days, show your assumptions, and propose the smallest fix that pays for itself within two months. No design jargon.",
+      "use": "chat",
+      "asks": [
+        "we patched the app for five years and it looks like a quilt",
+        "count how many button styles we have",
+        "ask the boss for a cleanup month",
+        "14 date pickers in one product"
+      ]
+    }
+  ]
+}

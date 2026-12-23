@@ -1,0 +1,875 @@
+{
+  "topic": "Web performance",
+  "art": "pulse",
+  "entries": [
+    {
+      "title": "Core Web Vitals",
+      "aka": [
+        "CWV"
+      ],
+      "plain": [
+        "Google's three scores for how fast and steady my page feels",
+        "the speed results that can affect my place in search",
+        "is my site slow or jumpy or late to react"
+      ],
+      "definition": "Google's three measures of how a page feels to real visitors: Largest Contentful Paint for loading, Interaction to Next Paint for response, and Cumulative Layout Shift for stability. Google Search also takes them into account.",
+      "sentence": "Core Web Vitals are red on the product pages only, so start with those big photos.",
+      "method": "Check loading speed, response to taps and layout jumps separately, compare each with Google's published limits, and fix the worst one first.",
+      "prompt": "Our board wants one page and has no technical background. Explain these Core Web Vitals to them. Phone visitors to our caravan park site, last 28 days: Largest Contentful Paint 4.1 seconds, Interaction to Next Paint 180 milliseconds, Cumulative Layout Shift 0.24. Say what each number feels like to someone booking a spot, whether it counts as good by Google's limits, and which to fix first. Don't promise higher rankings or more bookings.",
+      "use": "chat",
+      "asks": [
+        "google search console says poor urls what do i fix",
+        "seo guy says my shop fails the assessment",
+        "green orange red numbers in pagespeed what counts",
+        "do these numbers change my ranking",
+        "monthly report on site quality for my boss"
+      ],
+      "source": "https://web.dev/articles/vitals.md",
+      "also": [
+        {
+          "field": "gtm",
+          "topic": "Technical SEO"
+        }
+      ]
+    },
+    {
+      "title": "Largest Contentful Paint",
+      "aka": [
+        "LCP"
+      ],
+      "plain": [
+        "how long until the main picture or headline appears",
+        "the big photo at the top loads too late",
+        "when does the page look ready"
+      ],
+      "definition": "The time from opening a page until its biggest visible element, usually a main photo or headline, has appeared. Google counts 2.5 seconds or less as good.",
+      "sentence": "The hero photo is our Largest Contentful Paint, and it doesn't start downloading until the slider script runs.",
+      "method": "Find the largest element in the first view, make it start loading at once, shrink it, and remove whatever makes it wait.",
+      "prompt": "Largest Contentful Paint on our picnic table page is 4.6 seconds on phones. The element is the main photo: hero.png, 2.8 megabytes, set as a CSS background and faded in by JavaScript. Fix it in product.html and product.css. Use a real img tag with fetchpriority=\"high\", one size for phones and one for desktop, AVIF with a JPEG fallback, and no fade. Tell me which change you expect to save the most time, and how I can check that.",
+      "use": "code",
+      "asks": [
+        "hero banner on my shop takes 6 seconds to show",
+        "pagespeed complains about my homepage slider",
+        "which picture should i shrink first for google",
+        "lighthouse says 4.8 s in red",
+        "dont lazy load the header photo why"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Interaction to Next Paint",
+      "aka": [
+        "INP"
+      ],
+      "plain": [
+        "the page reacts late when I tap something",
+        "delay between pressing a button and seeing it change",
+        "menus that freeze for a moment on phones"
+      ],
+      "definition": "How long a page takes to show a visible response after a tap, click or key press, judged by about the slowest one in a visit. Google counts 200 milliseconds or less as good. It replaced First Input Delay in 2024.",
+      "sentence": "Loading is fine, but Interaction to Next Paint is 640 milliseconds because the filter redraws the whole list.",
+      "method": "After each tap or key press, show a visible reaction first, then do the heavy work in small pieces afterward.",
+      "prompt": "Typing in the search box of our clinic booking tool feels sticky: Interaction to Next Paint is 520 milliseconds on cheap Android phones. SearchList.tsx filters 1,800 appointments and redraws every row on each letter. Bring it under 200. Consider useDeferredValue and drawing only the visible rows. Change one thing at a time and record the number after each, so we know what helped.",
+      "use": "code",
+      "asks": [
+        "add to cart hangs half a second on android",
+        "dropdown opens long after i touch it",
+        "google says 400 ms is poor for my site",
+        "typing in the filter box stutters",
+        "accordion on the faq feels sticky on cheap phones"
+      ],
+      "source": "https://web.dev/articles/inp"
+    },
+    {
+      "title": "Cumulative Layout Shift",
+      "aka": [
+        "CLS",
+        "Layout shift",
+        "Content jump"
+      ],
+      "plain": [
+        "the page moves while I'm reading",
+        "I pressed the wrong button because everything slid down",
+        "text gets pushed away when the pictures load"
+      ],
+      "definition": "A score for how much visible content moves by itself while people use the page, for example when a late image pushes the text down. Lower is better, and 0.1 or less counts as good.",
+      "sentence": "That cookie bar pushes the whole page down and wrecks our Cumulative Layout Shift.",
+      "method": "Reserve space for images, ads, banners and late content before they load, and never insert anything above what someone is reading.",
+      "prompt": "Parents signing up for the school bus keep pressing \"Cancel\", because a notice loads late and moves the buttons. Cumulative Layout Shift is 0.31. Look in signup.html, signup.css and notice.js for everything that moves: images with no width and height, the notice itself, the web font swap. Reserve the space for each one. List every shift you found with its cause.",
+      "use": "code",
+      "asks": [
+        "ads pop in and shove the article down",
+        "went to hit cancel and bought it because the banner appeared",
+        "page jumps when the picture loads",
+        "set width and height on img why",
+        "cookie bar pushes my whole site"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "First Contentful Paint",
+      "aka": [
+        "FCP"
+      ],
+      "plain": [
+        "how long the screen stays white",
+        "when the first text or picture shows up",
+        "time before people see anything at all"
+      ],
+      "definition": "The time from opening a page until the first text or image appears. It tells you how long people stare at a blank screen, but not whether the main content has arrived.",
+      "sentence": "First Contentful Paint is 3.8 seconds, so for almost four seconds truckers think the link is broken.",
+      "method": "Get some real text on the screen as early as possible by sending it in the first response and delaying scripts and extra styles.",
+      "prompt": "Long-haul truckers open our parking page on a weak highway signal and see white for almost four seconds. First Contentful Paint is 3.8 seconds, yet the server answers in 0.4. What happens in between? Read the head of index.html and list, in order, each file the browser must wait for before it can draw. Then shorten that list until the page title and the number of free spaces show in under 1.8 seconds on slow 4G.",
+      "use": "code",
+      "asks": [
+        "visitors stare at nothing for three seconds",
+        "blank screen before my react app starts",
+        "phone on 3g shows white forever",
+        "how fast should the first thing appear on my blog",
+        "splash of anything on screen sooner"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Time to First Byte",
+      "aka": [
+        "TTFB"
+      ],
+      "plain": [
+        "how long the server takes to start answering",
+        "the page waits before anything even begins to load",
+        "slow at the very start"
+      ],
+      "definition": "The time from asking for a page until the first piece of the answer arrives. It covers both the connection and the server's own work, and every later step waits for it. Around 0.8 seconds or less is good.",
+      "sentence": "Time to First Byte is two seconds, so shrinking images won't save us; look at that database query.",
+      "method": "Measure how long the server takes to start answering, separate network time from server time, and fix the slowest part first.",
+      "prompt": "Our museum's opening hours page has a Time to First Byte of 1.9 seconds, even at night with no visitors. It runs on PHP 8.3 and MySQL on shared hosting, and most visitors live in the same city. Time each step in hours.php and send the results in a Server-Timing header, so I can see the split in my browser. Then tell me which to try first: caching the page for five minutes, an index on the events table, or a CDN.",
+      "use": "code",
+      "asks": [
+        "my hosting is cheap and every page waits a second",
+        "wordpress takes 1.8 s before a single byte comes",
+        "visitors in australia wait longer than those here",
+        "is it my server or my images that is slow",
+        "add caching so php answers quicker"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Total Blocking Time",
+      "aka": [
+        "TBT"
+      ],
+      "plain": [
+        "how long the page is frozen while loading",
+        "scripts that keep the browser too busy to react",
+        "test number for a page that looks ready but won't respond"
+      ],
+      "definition": "A lab measure of how long the browser was too busy to react while a page loaded. For every long task it counts the time beyond 50 milliseconds, then adds it all up. Lower is better.",
+      "sentence": "Total Blocking Time went from 150 to 900 milliseconds the day we added the chat widget.",
+      "method": "Find the scripts that keep the browser busy during loading, remove or delay the ones not needed at first, and split up the rest.",
+      "prompt": "Set up a guard in GitHub Actions that fails a pull request if Total Blocking Time on our van rental homepage goes above 300 milliseconds. Use Lighthouse CI with mobile settings and the median of five runs, because single runs jump around. Print the scripts that blocked the longest. Last month a chat widget slipped in and nobody noticed, so also fail if a new outside script appears that isn't on the list in allowed-scripts.json.",
+      "use": "code",
+      "asks": [
+        "lighthouse says 900 ms in red what is this one",
+        "site looks done but taps do nothing for a while",
+        "chat widget and analytics hog the phone at startup",
+        "my bundle parses for ages on a moto g",
+        "score improves when i remove google tag manager"
+      ],
+      "source": "https://web.dev/articles/tbt"
+    },
+    {
+      "title": "Field data and lab data",
+      "aka": [
+        "Field data",
+        "Lab data",
+        "Real-user data",
+        "Synthetic performance data"
+      ],
+      "plain": [
+        "speed test says fine but customers say it's slow",
+        "numbers from actual visitors against numbers from a test machine",
+        "which speed report should I believe"
+      ],
+      "definition": "Two sources of performance numbers. Field data comes from real visitors with their own phones and connections. Lab data comes from a controlled test on one machine. The first shows what people live with, and the second helps find causes.",
+      "sentence": "Lab data says 98, but field data from actual phones is poor, so trust the phones.",
+      "method": "Compare the numbers from real visitors with the controlled test, explain any gap between them, and use the test mainly to find causes.",
+      "prompt": "Lighthouse gives our ukulele shop 96 out of 100, yet customers keep writing that it's slow. Our field data and lab data disagree: on real phones over 28 days the main photo appears after 4.4 seconds, and in the test on my laptop after 1.3. Half our visitors live in rural areas, and most land on product pages, while I tested the homepage. What are the likeliest reasons for the gap? Rank them and give me a quick way to confirm each.",
+      "use": "chat",
+      "asks": [
+        "lighthouse 98 but search console says poor",
+        "my laptop is quick so i never see what clients see",
+        "crux report versus pagespeed test different",
+        "client shows a screenshot with other numbers than mine",
+        "after the fix the score is still old for weeks"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Performance budget",
+      "aka": [
+        "Speed budget"
+      ],
+      "plain": [
+        "set a limit on how heavy a page may get",
+        "stop the site from getting slower with every new feature",
+        "a maximum size that nobody may go over"
+      ],
+      "definition": "Agreed limits for a page, such as kilobytes of script, number of requests or seconds until the main content appears, that new work must stay within. It is usually checked automatically at every build.",
+      "sentence": "The new carousel blows our performance budget by 90 kilobytes, so what are we taking out?",
+      "method": "Set clear limits for page weight and loading time, check them automatically on every change, and ask for a trade when something goes over.",
+      "prompt": "Set a performance budget for our toddler rain boots shop and enforce it in GitHub Actions. Today the product page weighs 1.9 MB, 410 KB of it compressed JavaScript, and the main photo appears after 3.8 seconds on a mid-range phone. Propose limits for scripts, images, fonts and that loading time, in two stages: no worse than today, then a target for three months from now. The build warns at 90 percent of a limit and fails above it. An exception needs a name and an end date in the config file.",
+      "use": "code",
+      "asks": [
+        "marketing keeps adding pixels and videos and it crawls now",
+        "github should complain when javascript passes 200 kb",
+        "we fixed loading last year and it is bad again",
+        "what wait is ok for a shop on 4g"
+      ]
+    },
+    {
+      "title": "Performance audit",
+      "aka": [
+        "Page speed test",
+        "Site speed audit"
+      ],
+      "plain": [
+        "run a check that tells me why my site is slow",
+        "get a score and a list of things to fix",
+        "find out what makes a page heavy"
+      ],
+      "definition": "A structured test of how fast a page loads and responds, usually with a tool such as Lighthouse, that lists the problems found and suggests fixes. One lab run is only a snapshot.",
+      "sentence": "Don't quote me the score from one performance audit; run it five times and take the median.",
+      "method": "Measure loading and response under the same conditions several times, then list the problems by how much time each fix would save.",
+      "prompt": "Here is the performance audit of our public swimming pool's home page: main image after 5.1 seconds, blocking time 620 ms, layout shift 0.02. Findings: a 2.4 MB PNG at the top, 310 KB of unused script from a chat tool, no cache headers, three font families. Order the fixes by seconds saved for the work involved. What can I ignore for now?",
+      "use": "chat",
+      "asks": [
+        "google gave me 38 out of 100 on mobile",
+        "which of these twelve suggestions is worth doing",
+        "visitors wait ages for our opening hours",
+        "the number is different every time i press the button"
+      ]
+    },
+    {
+      "title": "Perceived performance",
+      "aka": [
+        "Perceived speed"
+      ],
+      "plain": [
+        "make it feel faster even if it isn't",
+        "the wait seems shorter when something is happening",
+        "people think the app is slow although the numbers are fine"
+      ],
+      "definition": "How fast something feels to the person waiting, whatever the stopwatch says. Instant reactions, early content and honest progress messages make the same wait feel shorter, while blank screens make it feel longer.",
+      "sentence": "We can't make the tax calculation any quicker, so let's work on perceived performance while it runs.",
+      "method": "Make the wait feel shorter: react to every press at once, show useful content early, and explain what is happening during longer steps.",
+      "prompt": "Calculating a return takes our tax software 12 seconds, and we can't speed that up this season. Improve the perceived performance instead. Tell me what the person should see at 0, 1, 4, 8 and 12 seconds: the exact words, what moves, what they can already read. No invented steps, and no bar that moves without real progress. The tax preparer often sits beside a nervous client, so keep it calm.",
+      "use": "chat",
+      "asks": [
+        "elevator has mirrors so people complain less can my app do that",
+        "report takes ten seconds and i cannot speed it up",
+        "make checkout seem snappier without new servers",
+        "users say sluggish though logs say 200 ms",
+        "entertain people during a long export"
+      ],
+      "caution": "Do not fake progress; people notice, and then they stop trusting the real numbers.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ],
+      "also": [
+        {
+          "field": "psychology",
+          "topic": "User experience psychology"
+        }
+      ]
+    },
+    {
+      "title": "Critical rendering path",
+      "aka": [],
+      "plain": [
+        "what the browser has to do before anything shows up",
+        "why the screen stays white at first",
+        "the order of steps from file to picture"
+      ],
+      "definition": "The steps a browser must finish before it can show anything: read the HTML, read the CSS, combine the two, work out the layout and paint the pixels. Files that hold up a step delay the first view.",
+      "sentence": "Fonts loaded through @import add a whole extra trip to the critical rendering path.",
+      "method": "Shorten the way to the first visible content: fewer blocking files, styles for the top of the page first, and everything else later.",
+      "prompt": "Explain the critical rendering path to our new hire, who starts Monday, using our own page. The head of index.html has main.css, print.css without a media attribute, a script without defer, and a font that main.css pulls in with @import. Go through what the browser does, in order, and mark each point where it has to wait. Then change the HTML and CSS so that it waits as little as possible, with one line of reason per change.",
+      "use": "code",
+      "asks": [
+        "blank for ages and then everything arrives together",
+        "what is chrome waiting for before it draws",
+        "explain to a trainee what happens after typing an address",
+        "does my printer design slow down the start"
+      ]
+    },
+    {
+      "title": "Render-blocking resource",
+      "aka": [
+        "Render-blocking file"
+      ],
+      "plain": [
+        "file that makes the page stay white until it loads",
+        "scripts at the top that hold everything up",
+        "things the browser must fetch before it can draw"
+      ],
+      "definition": "A file, usually a style sheet or a script in the head, that the browser must download and process before it can draw anything. Each one can keep the screen blank for longer.",
+      "sentence": "That font style sheet is a render-blocking resource, and it comes from a server that takes a full second.",
+      "method": "Let the first view draw without waiting: defer scripts, load non-essential styles later, and keep only the necessary styles in the head.",
+      "prompt": "A speed report lists six render-blocking resources on our board game shop: reset.css, main.css, print.css, slider.js, reviews.js, and a font style sheet from another domain. For each one, decide whether to keep, defer, load later, inline or delete it, and say why in a few words. Then edit the head of layout.html. Scripts that depend on each other must still run in order.",
+      "use": "code",
+      "asks": [
+        "lighthouse says eliminate these css and js files",
+        "google fonts link stops my page from showing",
+        "should i put defer on my script",
+        "jquery in the head slows everything",
+        "bootstrap file holds back the first view"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Critical CSS",
+      "aka": [
+        "Above-the-fold CSS",
+        "Inlined CSS"
+      ],
+      "plain": [
+        "put the styles for the top of the page right in the page",
+        "load only the look needed for the first screen",
+        "show the header fast and the rest of the design later"
+      ],
+      "definition": "The small set of styles needed to draw the first visible part of a page, placed inside the HTML so nothing has to be fetched first. The full style sheet loads afterward.",
+      "sentence": "Inline the critical CSS for the header and booking box, and let the other 90 kilobytes load after.",
+      "method": "Put only the styles the first screen needs directly in the page, keep them small, and load the full style sheet without blocking.",
+      "prompt": "Extract the critical CSS for our laundromat's three page types: home, prices and machine status. Use the critical npm package in the existing Vite build, for a phone 390 pixels wide and a laptop 1280 wide. Keep each page's part under 14 kilobytes compressed, then load styles.css without blocking. It must be made fresh on each build, never by hand, so it can't go stale. Check the machine status page for a flash of unstyled content.",
+      "use": "code",
+      "asks": [
+        "inline only the css for the header and hero",
+        "pagespeed says reduce unused css",
+        "page shows ugly unstyled text for a moment after my trick",
+        "tool that extracts styles for what is seen without scrolling",
+        "wordpress plugin that generates it for each page"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Lazy loading",
+      "aka": [
+        "Deferred loading",
+        "loading=lazy"
+      ],
+      "plain": [
+        "load the pictures only when someone scrolls to them",
+        "don't download everything at once",
+        "wait until it's needed before fetching it"
+      ],
+      "definition": "Waiting to load images, videos or code until they are about to be needed, for example when someone scrolls near them. The first view appears sooner and people download less.",
+      "sentence": "Add lazy loading to the gallery, but not to the first photo, or the page will look slower.",
+      "method": "Load anything below the first screen only when the person gets near it, reserve its space, and load the top content right away.",
+      "prompt": "Our travel crib page has 38 customer photos and two videos, and it opens with a 21-megabyte download. Add lazy loading in reviews.html: the browser's own loading=\"lazy\" for images, and for each video a still picture that fetches the file only when pressed. Every image keeps its width and height so nothing jumps. Report the download size before and after.",
+      "use": "code",
+      "asks": [
+        "my gallery has 200 photos and phones choke",
+        "youtube embeds make my blog heavy",
+        "long product page eats all my mobile data",
+        "comments section only when they get down there",
+        "img attribute so stuff at the bottom waits"
+      ],
+      "caution": "Never apply it to the main image at the top; that one should load first.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Code splitting",
+      "aka": [
+        "Bundle splitting"
+      ],
+      "plain": [
+        "don't send the whole app on the first page",
+        "load the admin part only when someone opens it",
+        "cut my big script into smaller files"
+      ],
+      "definition": "Dividing an app's JavaScript into separate files, called chunks, that load only when a page or feature needs them. A dynamic import() in the code marks a place to split.",
+      "sentence": "The map library loads on the login page; use code splitting so it only comes with the map.",
+      "method": "Load each page's code only when it is opened, keep shared libraries in their own file, and show a small placeholder while a part arrives.",
+      "prompt": "Everyone who opens our customs warehouse app downloads 1.9 megabytes of JavaScript, including a PDF editor that two people use. Add code splitting in src/routes.tsx (React Router, Vite): one chunk per route with React.lazy, and the PDF editor only when someone presses \"Edit document\". Show a fallback while a chunk loads, and a \"Please reload\" message if one has disappeared after a new release. Give me the size of each chunk before and after.",
+      "use": "code",
+      "asks": [
+        "users download the chart library though they never open reports",
+        "webpack says asset exceeds the size limit",
+        "react lazy and suspense for each route",
+        "my login page weighs 3 mb",
+        "checkout code should not come along with the homepage"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Bundle size",
+      "aka": [
+        "JavaScript bundle size",
+        "JavaScript weight"
+      ],
+      "plain": [
+        "my app is too heavy to download",
+        "find what makes the script file so big",
+        "how many kilobytes of code people have to load"
+      ],
+      "definition": "How much code, mostly JavaScript, a page makes people download and run. Heavy pages are slow on cheap phones even with fast internet, because the code must also be processed. A bundle analyzer shows which packages take the space.",
+      "sentence": "The bundle size doubled with that date library, and we only use it to print one date.",
+      "method": "Measure how much code each page loads, find the heaviest packages, and suggest smaller replacements or removals before adding anything new.",
+      "prompt": "Cut the bundle size of a kindergarten's pickup app (Next.js). It sends 610 kilobytes of compressed JavaScript to parents' phones. Run @next/bundle-analyzer and list the ten heaviest packages with what we use each one for. I suspect moment, lodash and an icon set. For each, suggest a smaller package or a built-in browser feature, with the kilobytes saved. Make the three biggest cuts, run the tests, and add a CI check that fails above 300 kilobytes.",
+      "use": "code",
+      "asks": [
+        "my react site ships 2 mb of js is that much",
+        "i added moment.js and everything got heavier",
+        "which npm package is making it fat",
+        "keep an eye so nobody adds a giant library",
+        "tree map picture of what is inside my build"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Text compression",
+      "aka": [
+        "HTTP compression"
+      ],
+      "plain": [
+        "shrink the text files before sending them",
+        "make the code travel smaller over the network",
+        "zip my pages so they load faster"
+      ],
+      "definition": "Shrinking text files such as HTML, CSS, JavaScript and JSON before the server sends them; the browser unpacks them on arrival. The common methods are gzip and Brotli, which usually makes text smaller still.",
+      "sentence": "Turn on text compression and that 800-kilobyte JSON drops to around a hundred.",
+      "method": "Compress all text files with Brotli, fall back to gzip, skip images and other files that are already compressed, and verify the response headers.",
+      "prompt": "Does our nginx server compress anything? Give me curl commands that show the Content-Encoding header for the page, main.js and /api/tides. Then write the text compression config: Brotli if the module is installed, gzip otherwise, for HTML, CSS, JavaScript, JSON and SVG. Leave JPEG, WebP and woff2 alone, since they're already compressed. Explain how to reload nginx without dropping visitors.",
+      "use": "code",
+      "asks": [
+        "turn on gzip or brotli in nginx",
+        "pagespeed says enable compression how",
+        "my json api sends 5 mb of repeated words",
+        "hosting bill for bandwidth is high for plain html",
+        "does it help jpgs too or just css"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Resource hint",
+      "aka": [],
+      "plain": [
+        "tell the browser to get ready to talk to another server",
+        "start the connection early so it's faster later",
+        "a line in the page head that warms things up"
+      ],
+      "definition": "A line in the page's head that tells the browser to prepare something early. Preconnect opens a connection to another server in advance, and dns-prefetch only looks up its address. Preload and prefetch go further and fetch files.",
+      "sentence": "Add a resource hint for the payment domain, because the first connection costs us 300 milliseconds.",
+      "method": "Tell the browser in advance about the one or two outside servers the page will surely need, and remove hints nobody uses.",
+      "prompt": "A fishmonger's order page talks to four outside servers: fonts, maps, payments and reviews. Which ones deserve a resource hint, and which kind? Fonts are needed right away, payments after about a minute, maps only if someone opens \"Find us\", reviews at the very bottom. Write the link tags for the head, with a one-line reason for each server, including any that get none.",
+      "use": "code",
+      "asks": [
+        "dns prefetch or preconnect for google fonts",
+        "third party script takes ages to say hello",
+        "link rel stuff in the head what does each do",
+        "shave 200 ms off fonts coming from another domain",
+        "stripe checkout should open quicker on click"
+      ],
+      "caution": "Use them for two or three servers at most, because each early connection competes with other downloads.",
+      "source": "https://web.dev/articles/preconnect-and-dns-prefetch"
+    },
+    {
+      "title": "Preload and prefetch",
+      "aka": [
+        "Preload",
+        "Prefetch",
+        "Link prefetching"
+      ],
+      "plain": [
+        "fetch the next page before they click",
+        "get this important file first",
+        "load things early so there is no wait"
+      ],
+      "definition": "Two ways to fetch files early. Preload gets a file this page needs very soon, such as a font or main image. Prefetch quietly gets something the next page will probably need, while the browser is idle.",
+      "sentence": "Preload the headline font, and prefetch the checkout page once something is in the cart.",
+      "method": "Fetch what this page needs first with high priority, fetch what the next likely page needs while idle, and skip extras on slow connections.",
+      "prompt": "Set up preload and prefetch for a van rental site with three steps: choose a van, choose dates, pay. It's an Astro project with the pages in src/pages/. On step one, preload only the main photo and one font file. When someone selects a van, prefetch the dates page. Never prefetch payment, and fetch nothing extra if the visitor has data saving switched on. Show me how to confirm in the browser's Network tab that no file is downloaded twice.",
+      "use": "code",
+      "asks": [
+        "when they hover the link start getting that article",
+        "my font arrives late tell chrome it is urgent",
+        "next.js seems to download pages i have not opened",
+        "link rel with as image for the banner",
+        "step 2 of my form should pop open instantly"
+      ],
+      "caution": "Preloading everything helps nothing, because the files then compete with each other.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Request waterfall",
+      "aka": [
+        "Network waterfall"
+      ],
+      "plain": [
+        "each download waits for the one before it",
+        "the chart with long bars like stairs in the developer tools",
+        "ask for everything at once instead of one after another"
+      ],
+      "definition": "A chain of requests in which each starts only after the previous one ends, so the delays add up. The name also means the chart in browser tools that shows every request as a bar over time.",
+      "sentence": "Open the request waterfall and you'll see six calls lined up behind one tiny config file.",
+      "method": "Find requests that wait for each other without needing to, start the independent ones together, and show what the change saves.",
+      "prompt": "Our repair subscription dashboard fetches user (300 ms), account (400 ms), invoices (900 ms) and devices (800 ms), each after the last. Account needs the user ID; the other two need only the account ID. Draw the request waterfall as a small text chart, now and after the fix. Rewrite loadDashboard() in TypeScript so the last two run together, which should bring 2.4 seconds down to 1.6. If devices fails, the invoices still appear.",
+      "use": "code",
+      "asks": [
+        "three spinners appear in turn on my dashboard",
+        "2.4 seconds although the server is quick",
+        "staircase picture in chrome, what does it tell me",
+        "fetch the user, then his account, then his bills"
+      ]
+    },
+    {
+      "title": "Long task",
+      "aka": [
+        "Main-thread blocking"
+      ],
+      "plain": [
+        "a script that runs too long and freezes everything",
+        "the page won't scroll while it's working",
+        "break heavy work into small pieces"
+      ],
+      "definition": "A piece of script work that keeps the browser's main thread busy for more than 50 milliseconds, so taps and scrolling must wait. The cure is to split it and yield between pieces, for example with scheduler.yield().",
+      "sentence": "There's a 700-millisecond long task right after load, and that's when people say the menu is dead.",
+      "method": "Break any work longer than 50 milliseconds into small pieces, let the browser handle taps between them, and do visible work first.",
+      "prompt": "The Performance panel shows one long task of 840 milliseconds in buildTimetable() when our rail yard page opens. The function loops over 12,000 wagon movements and formats dates. Split it into short pieces that yield with scheduler.yield(), using setTimeout where that isn't available. Draw the first 100 rows before the rest. If the user picks another day halfway through, the old run must stop.",
+      "use": "code",
+      "asks": [
+        "devtools shows red triangles over 50 ms",
+        "parsing a giant csv in the browser locks the tab",
+        "animation stops whenever my calculation starts",
+        "setTimeout chunks or web worker for sorting 100k rows",
+        "typing lags while the chart redraws"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Reflow",
+      "aka": [
+        "Layout recalculation",
+        "Relayout"
+      ],
+      "plain": [
+        "the browser keeps measuring the whole page again",
+        "scrolling is jerky because sizes are worked out over and over",
+        "changing one box makes everything else get measured"
+      ],
+      "definition": "The browser working out the size and position of elements again after something changed. It gets slow when it happens many times in a row. Repaint, which redraws colors without moving anything, usually costs less.",
+      "sentence": "Reading offsetHeight inside that loop forces a reflow on every row.",
+      "method": "Read all sizes first and make all changes afterward, and animate with transform and opacity instead of width, height or position.",
+      "prompt": "stretchCards() in grid.js makes our pressure cooker catalog stutter. For each of 200 cards it reads offsetHeight, sets a new height, then moves to the next, which forces a reflow every time. Rewrite it so all reads come first and all writes after. Better still, could CSS grid give equal heights with no script at all? If so, show me that version and delete the function.",
+      "use": "code",
+      "asks": [
+        "my loop reads offsetHeight then sets style each time",
+        "layout thrashing warning in chrome",
+        "animating width is choppy but transform is smooth",
+        "resizing one column makes the big table lag",
+        "adding 500 rows one by one to the dom crawls"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Layout thrashing",
+      "aka": [
+        "Layout thrash"
+      ],
+      "plain": [
+        "the browser measures the page again and again inside a loop",
+        "reading a height and setting a height in turn makes it slow",
+        "page freezes while many boxes are resized"
+      ],
+      "definition": "A slowdown caused by code that keeps switching between changing the page and reading sizes from it. Every read after a change makes the browser redo its measurements at once, called forced synchronous layout.",
+      "sentence": "The profiler points to layout thrashing in the row resizer, with forty measurements for every drag.",
+      "method": "Group all size readings first and all changes afterward, so the browser works out the layout once instead of once per element.",
+      "prompt": "Dragging the divider in our skate park planner drops to 12 frames a second. Each mousemove runs two modules: one sets the panel's width, the other calls getBoundingClientRect() on 60 labels and moves each one right after measuring it. Show me where the layout thrashing happens, with a small timeline of reads and writes. Then write a tiny scheduler in plain JavaScript, measure(fn) and mutate(fn), that runs all reads first and all writes after, once per animation frame. How do I see the difference in Chrome's Performance panel?",
+      "use": "code",
+      "asks": [
+        "devtools is full of purple blocks",
+        "300 rows and my script takes over a second",
+        "offsetheight in a for each, is that bad",
+        "dragging the panel feels sticky on cheap laptops"
+      ],
+      "source": "https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing"
+    },
+    {
+      "title": "Image optimization",
+      "aka": [
+        "Image optimisation",
+        "Optimize images"
+      ],
+      "plain": [
+        "make my pictures smaller so the site loads faster",
+        "shrink photos without making them ugly",
+        "right file type and size for every photo"
+      ],
+      "definition": "Preparing each image so it looks good at the smallest file size, by choosing its dimensions, format and compression. It can happen at build time, or in an image service that converts files on request.",
+      "sentence": "That banner alone is 4 megabytes. Has anyone done image optimization since the relaunch?",
+      "method": "Resize images to the size shown, save them in a modern format with careful compression, and check fine details by eye before replacing anything.",
+      "prompt": "Drywall installers upload job photos straight from their phones, 6 to 9 MB each, and one job page shows 40 of them. Add image optimization at upload to our Express app with the sharp package. Keep the original in private storage. For the page, save WebP copies 400 and 1600 pixels wide, turned the right way up, without location data and never enlarged. Pencil marks on the wall must stay readable. Convert in a background job, so nobody waits. What happens with HEIC files from iPhones? Report the weight of that page before and after.",
+      "use": "code",
+      "asks": [
+        "7 megabyte jpegs straight from the camera",
+        "is webp ok for a shop",
+        "wood grain turns to mush after i compress it",
+        "600 of them, please not one by one in photoshop"
+      ]
+    },
+    {
+      "title": "Responsive image",
+      "aka": [],
+      "plain": [
+        "send a small photo to phones and a big one to laptops",
+        "let the browser pick the right picture size",
+        "same picture saved in several widths"
+      ],
+      "definition": "One picture offered in several sizes, so a phone downloads a small file and a large screen gets a sharp one. In HTML, srcset and sizes list the choices, and the picture element allows different crops or formats.",
+      "sentence": "Make the header a responsive image; phones are downloading the 3000-pixel version right now.",
+      "method": "Save each picture in several widths, tell the browser how wide it will be shown, and use a tighter crop on narrow screens.",
+      "prompt": "Turn the main photo on our frozen lake skating page into a responsive image. The source is lake.jpg, 4000 by 2250 pixels. On laptops it fills the width; on phones I want a square crop around the skaters, who stand left of center. Write a Node script with sharp that makes five widths from 480 to 2400 pixels, then the picture element with srcset, sizes, width, height and alt text. Explain the sizes value in plain words, because I always get it wrong.",
+      "use": "code",
+      "asks": [
+        "my 4000 px photos on a phone waste data",
+        "srcset and sizes confuse me",
+        "hero looks blurry on retina but heavy on mobile",
+        "crop differently for portrait phones",
+        "shopify theme image_url width what to put"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Delivery and quality"
+        }
+      ]
+    },
+    {
+      "title": "WebP and AVIF",
+      "aka": [
+        "WebP",
+        "AVIF",
+        "Next-gen image format",
+        "Modern image format"
+      ],
+      "plain": [
+        "picture files that are smaller than jpg",
+        "make my photos load faster without looking worse",
+        "which file type should I save website pictures in"
+      ],
+      "definition": "Two newer image formats that make smaller files than JPEG or PNG at similar quality. WebP opens almost everywhere; AVIF is usually smaller still but slower to create. Both allow transparency.",
+      "sentence": "Export the product shots as WebP and AVIF, but keep a JPEG for the newsletter, since some mail programs are old.",
+      "method": "Save photos in a modern, smaller format with an older format as a fallback, and compare the quality side by side at real size.",
+      "prompt": "Write a script that converts the 640 product photos in images/ to WebP and AVIF. Keep the JPEGs, skip files that are already converted, and print the total size of each format. Start at quality 80 for WebP and 60 for AVIF. Then take the ten photos with the finest detail, such as the dish rack wires and the kids' microscope lens, and build one HTML page showing the three versions side by side, so I can judge with my own eyes.",
+      "use": "code",
+      "asks": [
+        "jpg png or something newer for my shop photos",
+        "iphone refuses to open the picture i saved from a site",
+        "photoshop cannot export the new small format",
+        "pagespeed says serve images in next gen formats",
+        "transparent logo but lighter than png"
+      ],
+      "listed": [
+        "https://magichour.ai/glossary",
+        "https://developer.mozilla.org/docs/Glossary"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Digital files and vector tools"
+        },
+        {
+          "field": "image",
+          "topic": "File formats and color management"
+        },
+        {
+          "field": "tech",
+          "topic": "Files and formats"
+        }
+      ]
+    },
+    {
+      "title": "Blur-up placeholder",
+      "aka": [
+        "Low-quality image placeholder",
+        "LQIP"
+      ],
+      "plain": [
+        "show a fuzzy picture until the sharp one is ready",
+        "no empty gray box while photos load",
+        "a soft preview that turns clear"
+      ],
+      "definition": "A tiny, blurred copy of an image that fills its space at once and is replaced when the full file arrives. People see color and shape early, and nothing jumps.",
+      "sentence": "With the blur-up placeholder in, nobody at the trade fair noticed how slow the wifi was.",
+      "method": "Fill each image's space at once with a tiny blurred version, fade to the real one, and keep the box the same size throughout.",
+      "prompt": "Add a blur-up placeholder to the photos in our wool blanket shop (Next.js). At build time, make a 20px-wide copy of each one and put it in the HTML as base64. The real photo fades in over 200 ms, or at once for people who prefer reduced motion. Set width and height so nothing moves. Skip it for the first photo on the page.",
+      "use": "code",
+      "asks": [
+        "medium does this thing where it starts foggy",
+        "white holes in my feed on slow wifi",
+        "how small should the first one be, 20 pixels",
+        "can i store it right in the html"
+      ]
+    },
+    {
+      "title": "Flash of unstyled text",
+      "aka": [
+        "FOUT"
+      ],
+      "plain": [
+        "words show in a plain font first and then jump to the nice one",
+        "the headline changes shape while loading",
+        "my custom lettering arrives late"
+      ],
+      "definition": "The short moment when a page shows text in a fallback font before the web font arrives and replaces it. The opposite choice, hiding the text until then, is called a flash of invisible text, or FOIT.",
+      "sentence": "I'd rather have a flash of unstyled text than three seconds of nothing on a train.",
+      "method": "Keep text readable while fonts load, choose a fallback with nearly the same letter widths, and load the fonts seen first as early as possible.",
+      "prompt": "On our tenant association newsletter, the headline appears in Arial and jumps to our serif half a second later, which pushes the text down. Soften this flash of unstyled text. Preload the one woff2 file used at the top, keep font-display: swap, and build a Georgia fallback with size-adjust so the line breaks stay the same.",
+      "use": "code",
+      "asks": [
+        "arial for half a second, then our serif",
+        "title goes from two lines to three when the typeface pops in",
+        "is it better to hide it until it is there",
+        "google typefaces make the top of my blog wobble"
+      ]
+    },
+    {
+      "title": "Flash of unstyled content",
+      "aka": [
+        "FOUC"
+      ],
+      "plain": [
+        "the page looks naked for a moment before the design appears",
+        "plain blue links and then the real layout",
+        "ugly half second when the site opens"
+      ],
+      "definition": "A brief view of the page in the browser's default look before its CSS is applied. It often happens when styles are added by a script or loaded too late.",
+      "sentence": "Reload with the cache off and you'll catch the flash of unstyled content I was talking about.",
+      "method": "Make sure the styles needed for the first view are ready before the content is painted, without hiding the page until a script runs.",
+      "prompt": "Our server-rendered React app shows bare black text and blue links for half a second, only in production and only on the first visit. We use a CSS-in-JS package. List the likely causes of this flash of unstyled content in order, and how I can confirm each one on a throttled connection. Then fix ours by collecting the styles on the server and putting them in the head. Don't hide the body until JavaScript runs, or a failed script would leave a blank page.",
+      "use": "code",
+      "asks": [
+        "my laptop is fine but the live server flickers",
+        "colors and columns are missing until react wakes up",
+        "it blinks like a 1990s website",
+        "since our update everything starts out bare"
+      ]
+    },
+    {
+      "title": "Font loading strategy",
+      "aka": [
+        "Web font loading"
+      ],
+      "plain": [
+        "text is invisible until the font arrives",
+        "letters change shape after the page loads",
+        "make my custom lettering load without a flash"
+      ],
+      "definition": "A plan for what readers see while a web font downloads. The font-display setting chooses between hiding the text briefly and showing a standard font first. Subsetting shrinks the file by dropping unused characters.",
+      "sentence": "Our font loading strategy is simple: show the system font right away and swap when ours arrives.",
+      "method": "Show readable text at once in a similar standard font, load only the weights and characters used, and avoid a visible jump at the swap.",
+      "prompt": "Our crew reads the safety page in Polish, Vietnamese and English, and for two seconds they see no text at all. Build a better font loading strategy in fonts.css. We use two weights of one family, 380 kilobytes as TTF files. Convert them to woff2, split them by unicode-range so each reader downloads only the characters they need, set font-display: swap, and adjust the fallback font with size-adjust so the lines don't jump.",
+      "use": "code",
+      "asks": [
+        "heading disappears for a second then pops in",
+        "font display swap or optional which",
+        "times new roman flashes before my nice typeface",
+        "blank paragraphs on slow trains",
+        "my text wobbles when poppins kicks in"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Third-party script",
+      "aka": [
+        "Third-party tag"
+      ],
+      "plain": [
+        "code from another company that runs on my site",
+        "the chat bubble and the ad trackers slow everything down",
+        "somebody else's program inside my page"
+      ],
+      "definition": "A script loaded from another company's server, for example for chat, ads, analytics or video. It adds features quickly but can slow the page, fail without warning, and read what is on it.",
+      "sentence": "Every third-party script on this site needs an owner, or it goes on Friday.",
+      "method": "List every outside script with its size, purpose and owner, remove the unused ones, and load the rest late or only when someone needs them.",
+      "prompt": "Our language course site loads these third-party scripts: chat widget 480 KB, video player 900 KB, heat map 210 KB, two ad pixels 160 KB together, and an A/B test tool of 130 KB that blocks the page. Suggest keep, delay or remove for each, with what we'd lose. Then write the code for two of them: the chat loads only when someone clicks a plain chat button, and the video shows a still image until it is pressed. At most 300 KB may load before the first click.",
+      "use": "code",
+      "asks": [
+        "eleven tags and nobody remembers who asked for them",
+        "if their machine hangs, does ours hang too",
+        "start the youtube player only after a press",
+        "heat map tool costs us a second"
+      ],
+      "caution": "It can usually read everything on the page, form fields included, so keep outside code off payment and sign-in pages."
+    },
+    {
+      "title": "Network throttling",
+      "aka": [
+        "Slow connection simulation"
+      ],
+      "plain": [
+        "pretend my internet is slow to test the site",
+        "see what people with bad signal see",
+        "make my fast laptop act like a cheap phone"
+      ],
+      "definition": "Making a connection slower on purpose while testing, to see what people with weak signal go through. Browser developer tools have presets such as slow 4G, and can also slow the processor to imitate a cheap phone.",
+      "sentence": "Turn on network throttling before you tell me it's fast; our drivers have two bars at best.",
+      "method": "Test every main step on a slow connection and a slow processor, and list where people see a blank, frozen or confusing screen.",
+      "prompt": "Eamon confirms deliveries by phone at a desert gas station with bad signal. Write a Playwright test with network throttling that shows me the same view: 400 kilobits per second, 400 milliseconds of delay, and a processor slowed four times, set through a Chrome DevTools Protocol session. Log in, open today's deliveries, confirm one. Save a screenshot for every second of waiting, so I can spot each moment when the screen says nothing.",
+      "use": "code",
+      "asks": [
+        "how does my shop feel on a farm with one bar",
+        "chrome devtools slow 4g option",
+        "loading animation goes by too quick for me to see it",
+        "imitate old android on hotel wifi",
+        "test my game with laggy internet on purpose"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    }
+  ]
+}

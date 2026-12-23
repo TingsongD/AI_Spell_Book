@@ -1,0 +1,939 @@
+{
+  "topic": "Debugging and profiling",
+  "art": "bug",
+  "entries": [
+    {
+      "title": "Debugging",
+      "aka": [
+        "bug fixing"
+      ],
+      "plain": [
+        "my program does the wrong thing and I can't see why",
+        "hunt down why the code gives a wrong answer",
+        "find the mistake and repair it properly"
+      ],
+      "definition": "Finding out why a program behaves wrongly, then fixing it and proving the fix. It usually starts by making the failure happen on purpose, then narrowing down where the code stops doing what you expect.",
+      "sentence": "I spent the whole morning debugging the invoice totals, and it turned out to be one missing pair of parentheses.",
+      "method": "Reproduce the problem first, then find the exact line that causes it. Explain the cause before changing anything, and add a test that would have caught it.",
+      "prompt": "Help me with debugging. In my laundromat's Node.js app, src/cycles.js should send a text when a wash ends, but washes that start after 11 pm never trigger one. Reproduce it with a test that starts a 40-minute wash at 23:30, then follow the end time through the code. Explain the cause in two sentences before you fix it.",
+      "use": "code",
+      "asks": [
+        "my python homework prints the wrong total",
+        "the button did work yesterday and now nothing happens",
+        "chatgpt wrote this script and it crashes",
+        "how do i figure out why the loop never ends",
+        "the discount shows 90 percent instead of 9"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://github.com/ephraimduncan/awesome-developer-dictionary"
+      ]
+    },
+    {
+      "title": "Debugger",
+      "aka": [],
+      "plain": [
+        "pause my program and look inside it",
+        "see what every variable holds at this moment",
+        "a tool for watching code run slowly"
+      ],
+      "definition": "A tool that stops a running program at a chosen point so you can look at its variables, see which function called which, and continue line by line. It replaces guessing and scattered print statements.",
+      "sentence": "Stop adding print lines and attach the debugger, then you can see what the variable really holds.",
+      "method": "Show me how to pause my program at the suspicious line, which values to inspect there, and what each value should be if the code is correct.",
+      "prompt": "I've only ever used print(), so teach me the debugger on a real problem. My Python script commission.py works out an auctioneer's fee: 12 percent of the first 1,000 dollars and 8 percent of the rest. A 1,500 dollar sale gives 180 instead of 160. I use VS Code. Tell me where to pause, which variables to watch, and what I should see at each stop. Don't give me the fixed code until I've told you what I saw.",
+      "use": "code",
+      "asks": [
+        "is there something better than writing print everywhere",
+        "which button in vs code lets me peek at values",
+        "i want to see which function called this one",
+        "my teacher clicks through the program and shows the numbers on the side",
+        "find where the variable turns into null"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Breakpoint",
+      "aka": [],
+      "plain": [
+        "tell the program to stop right at this line",
+        "freeze the code just before it breaks",
+        "put a stop sign in my code"
+      ],
+      "definition": "A marker on a line of code that makes the debugger pause the program just before that line runs. A conditional breakpoint stops only when a test is true, and an exception breakpoint stops when an error is thrown.",
+      "sentence": "Put a breakpoint on the line that saves the order and check whether the total is already wrong there.",
+      "method": "Tell me which exact lines to pause on, in order, what to look at on each stop, and what a wrong value there would prove.",
+      "prompt": "Where should I set a breakpoint? My Java app assigns paramedics to night shifts, and one shift out of 900 gets two people. The loop is in ShiftPlanner.java, and its variable is called shift. Give me a conditional breakpoint that stops only when a shift already has someone assigned, and the three values to read when it does.",
+      "use": "code",
+      "asks": [
+        "the red dot next to the line number in my editor",
+        "halt only when the user id is 42",
+        "the loop runs 1000 times but i only care about round 998",
+        "how do i look at the cart right before checkout crashes",
+        "chrome dev tools stop at my javascript"
+      ],
+      "caution": "In web design, the same word means a screen width at which the layout changes.",
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Stepping",
+      "aka": [
+        "single-stepping",
+        "step over",
+        "step into",
+        "step out"
+      ],
+      "plain": [
+        "go through my code one line at a time",
+        "move forward slowly and watch each change",
+        "walk inside a function while everything is paused"
+      ],
+      "definition": "Moving a paused program forward a little at a time. Step over runs the current line, step into enters the function it calls, and step out finishes that function and returns to the caller.",
+      "sentence": "Don't step into the library code, just step over it and keep your eye on the total.",
+      "method": "Walk through this code one line at a time. After each line, list the variables that changed and their new values, and stop where something looks wrong.",
+      "prompt": "Do the stepping for me on paper. My function should drop dumpling orders under 6 packs, but [2, 4, 12, 3] comes back as [4, 12] instead of [12].\n\nfunction keepBigOrders(packs) {\n  for (let i = 0; i < packs.length; i++) {\n    if (packs[i] < 6) packs.splice(i, 1);\n  }\n  return packs;\n}\n\nStep over each line of the loop and fill in a table: i, the value checked, the list afterward. Stop at the first row where an order gets skipped and tell me why, before you suggest a fix.",
+      "use": "code",
+      "asks": [
+        "what do f10 and f11 do in visual studio",
+        "i paused the program and now what",
+        "how do i get out of this library function i landed in",
+        "follow the if statement to see which way it goes",
+        "watch the counter change during each round of the loop"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Time-travel debugging",
+      "aka": [
+        "reverse debugging"
+      ],
+      "plain": [
+        "go backward through the program to see where the value went wrong",
+        "record the run once and look at any moment of it",
+        "rewind the code like a video"
+      ],
+      "definition": "Debugging with a recording of the program's run, so you can step backward as well as forward and see when a value changed. Tools such as rr on Linux record once and replay the same run every time.",
+      "sentence": "Time-travel debugging found it in ten minutes: we started at the crash and walked back to the bad write.",
+      "method": "Start from the wrong result and work backward through a recorded run, showing each earlier point where that value changed and what changed it.",
+      "prompt": "In my C++ board game about bridges, total_load turns negative about once in 200 runs, long after the actual mistake. Show me time-travel debugging with rr on Ubuntu: how to record until the failure happens, open that recording, set a watchpoint on total_load, and use reverse-continue to land on the line that wrote it. Give the commands in order with what I should see after each. What might stop rr from working in a virtual machine?",
+      "use": "code",
+      "asks": [
+        "total is already bad when i pause and i want the culprit",
+        "dies one time a day and never while i watch",
+        "can gdb undo the line i just ran",
+        "redux devtools slider and how it does that"
+      ],
+      "caution": "Recording slows the program and creates large files, so don't leave it on for real users.",
+      "source": "https://rr-project.org/"
+    },
+    {
+      "title": "Remote debugging",
+      "aka": [],
+      "plain": [
+        "pause and inspect a program that runs on another computer",
+        "connect my editor to the code on the server",
+        "look inside the app on a phone from my laptop"
+      ],
+      "definition": "Controlling a program from a debugger on a different machine, or one running in a container or on a phone. The debugger connects over a network port or attaches to a process that is already running.",
+      "sentence": "It fails only on the actual kiosk computer, so set up remote debugging and we'll watch it there.",
+      "method": "Connect my editor to the running program over a private, encrypted connection, pause only a test copy, and close the connection when done.",
+      "prompt": "The bug shows up only on our staging server. Set up remote debugging for a Python 3.12 FastAPI app with debugpy, listening on 127.0.0.1 only and reached through an SSH tunnel. Give me the start command, the tunnel command and the VS Code launch.json, with path mapping from /srv/app to my local folder. What happens to other testers while I sit at a breakpoint?",
+      "use": "code",
+      "asks": [
+        "only breaks in docker and never locally",
+        "chrome devtools with an android plugged in",
+        "vscode waits on 5678 and then gives up",
+        "how do i hook into something i started an hour ago"
+      ],
+      "caution": "An open debug port lets anyone who reaches it run code. Never expose it to the internet."
+    },
+    {
+      "title": "Print debugging",
+      "aka": [
+        "printf debugging",
+        "console.log debugging"
+      ],
+      "plain": [
+        "sprinkle messages in the code to see what happens",
+        "show the value on screen at each step",
+        "find out how far it got before it broke"
+      ],
+      "definition": "Adding temporary output lines to see which code runs and what values it holds. It needs no special tools and works almost anywhere, but the lines must be removed afterward. Lasting messages belong in proper logging.",
+      "sentence": "Old-fashioned print debugging got me there: the list was empty before the loop even started.",
+      "method": "Add temporary output at each decision point with a clear label and the value, read the result to find the first surprise, then remove every line.",
+      "prompt": "Add print debugging to assign_taxi() in dispatch.py. The dispatcher says the nearest car isn't chosen after midnight. Print each car's id, distance and status, every comparison and the winner, and start each line with \"DBG\". Don't change any logic. When I paste the output, point to the first line that looks wrong, then delete all the DBG lines.",
+      "use": "code",
+      "asks": [
+        "is echo everywhere good enough or childish",
+        "which if branch did it take",
+        "loop seems to skip the second item",
+        "how do i peek inside my shell script"
+      ]
+    },
+    {
+      "title": "Log level",
+      "aka": [
+        "logging level",
+        "log severity"
+      ],
+      "plain": [
+        "choose how much the program writes down",
+        "only show serious messages and hide the chatter",
+        "is this note just information or a real problem"
+      ],
+      "definition": "A label on each log message that says how serious it is, commonly debug, info, warn, error and fatal. Choosing a minimum level decides which messages are written and which are left out.",
+      "sentence": "Raise the log level to warn in production, and go down to debug only while you're hunting something.",
+      "method": "Sort every log message by how serious it is, keep only failures that need a person at the top level, and make the minimum adjustable without a restart.",
+      "prompt": "Correct the log level of every message in server/. Right now a hotel receptionist mistyping a room number is an ERROR, while a failed payment is INFO. Our rules: error means someone must act, warn means it recovered but looks odd, info marks business events, debug is for developers. Before you edit, show a table with old level, new level and reason. No card numbers or guest names at any level.",
+      "use": "code",
+      "asks": [
+        "production spits out 80 gb a day and nobody can read it",
+        "pager went off for something harmless",
+        "turn on extra detail for one customer without a restart",
+        "should a failed login be yellow or red"
+      ]
+    },
+    {
+      "title": "Stack trace",
+      "aka": [
+        "backtrace",
+        "traceback",
+        "call trace"
+      ],
+      "plain": [
+        "the long list of file names and lines after an error",
+        "shows who called whom when it crashed",
+        "that wall of red text in my terminal"
+      ],
+      "definition": "A printed list of the function calls that were active when an error happened, with file names and line numbers. It shows where the program failed and the path it took to get there.",
+      "sentence": "Paste the whole stack trace, please, not a photo of the last line.",
+      "method": "Read the error path, name the first line that belongs to my own code, explain in plain words what failed there, and suggest the most likely cause.",
+      "prompt": "Explain this stack trace as if I'd never seen one: [paste your stack trace]. Which lines are my own code, and which are from libraries? What was the program doing, what went wrong, and which value was probably missing? Then give me one thing to check first. Don't rewrite anything yet.",
+      "use": "code",
+      "asks": [
+        "which of these 60 rows is my own code",
+        "python dumped half a page and which bit matters",
+        "java says caused by and then twenty more",
+        "what should i copy when i ask for help"
+      ],
+      "caution": "Python prints the newest call last; Java and JavaScript print it first."
+    },
+    {
+      "title": "Core dump",
+      "aka": [
+        "crash dump",
+        "memory dump"
+      ],
+      "plain": [
+        "a snapshot of everything the program had in mind when it died",
+        "big file left behind after a crash",
+        "look inside a dead program later"
+      ],
+      "definition": "A file holding a copy of a program's memory at one moment, usually when it crashed. A debugger can open it later to show the calls, threads and values at that instant.",
+      "sentence": "Did the ticket server leave a core dump before somebody restarted it?",
+      "method": "Open the saved memory file with matching program symbols, show every thread's calls and the values near the failure, and say which thread caused it.",
+      "prompt": "Our C++ ticket machine for trams crashed at 4:10 in the morning and left a core dump of 900 MB. I have that file, the exact binary and its separate debug symbols. Give me the gdb commands to load all three, see every thread's backtrace, and print the variables in the crashing function. How would I notice that a binary doesn't match? And how do I make sure Linux saves one next time, with ulimit or coredumpctl?",
+      "use": "code",
+      "asks": [
+        "what can i do with this huge thing named core.4121",
+        "server went down at 3 am and i was asleep",
+        "windows made a .dmp and support wants it",
+        "coredumpctl lists five entries for one service"
+      ],
+      "caution": "The file can contain passwords and customer data, so store and share it like a secret.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Errors, crashes and slowdowns"
+        }
+      ]
+    },
+    {
+      "title": "Crash report",
+      "aka": [
+        "crash log"
+      ],
+      "plain": [
+        "the message an app sends home after it dies on someone's phone",
+        "automatic note about where and why it quit",
+        "list of the failures our users hit most"
+      ],
+      "definition": "An automatic record created when a program dies, usually with the error, the calls that led to it, the device, the system and the app version. Many apps collect these from users in one place.",
+      "sentence": "Jamal's phone never sent a crash report, so we're guessing from a blurry photo of the screen.",
+      "method": "Group failures by cause, rank them by how many people are affected, and for each show the version, the device and the likely line of code.",
+      "prompt": "Turn last week's crash report summary into a plan. Our electric cargo bike app had 1,240 crashes: 61 percent on Android 14; 48 percent in BatteryService.onReading, 30 percent in MapScreen.draw, the rest scattered. Version 5.2 came out on Tuesday, and most crashes began that evening. What do these numbers suggest, what else should I pull from the reports before touching code, and which single fix would help the most riders first?",
+      "use": "chat",
+      "asks": [
+        "play console says 2 percent of sessions ended badly",
+        "sentry groups 900 events into one",
+        "customer says it just closes and i have nothing to go on",
+        "i see 0x1042 instead of my function names"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Errors, crashes and slowdowns"
+        }
+      ]
+    },
+    {
+      "title": "Source map",
+      "aka": [
+        "sourcemap"
+      ],
+      "plain": [
+        "show my real file names instead of squashed code",
+        "errors point to one giant line I never wrote",
+        "connect the shrunken website code back to what I typed"
+      ],
+      "definition": "A file that links shrunk or compiled code back to the source you wrote, so that errors and debuggers show your real file names and line numbers instead of one long unreadable line.",
+      "sentence": "Upload the source map to the error tracker, or every crash will point to line 1 of a file nobody wrote.",
+      "method": "Make errors in the shipped version point to my original files and line numbers, while keeping that original code out of public reach.",
+      "prompt": "Crash reports from our bus depot's timetable site only say main.4f2.js:1:90211. Set up a source map for the production build. We use Vite and TypeScript and deploy with GitHub Actions. I want the maps generated and sent to our error tracker but not served to the public, so choose the right build.sourcemap value and delete the .map files before deploy. Show the changes to vite.config.ts and the workflow, and how to check that one fake error shows the real file and line.",
+      "use": "code",
+      "asks": [
+        "chrome says error at main.min.js line 1 column 48213",
+        "the crash tool shows letters like a and t instead of my functions",
+        "my typescript breaks but the browser points to javascript",
+        "how to read bundled code from vite",
+        "should i upload the .map files to the live site"
+      ],
+      "caution": "A map that is public lets anyone read your original source code.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Steps to reproduce",
+      "aka": [
+        "repro steps",
+        "reproduction steps"
+      ],
+      "plain": [
+        "exactly what to click to make the problem appear again",
+        "a recipe for the bug",
+        "tell the developer how i got the error"
+      ],
+      "definition": "A numbered list of the exact actions that make a bug appear, with the starting point, the data used and the version. Anyone who follows it should see the same failure.",
+      "sentence": "Without steps to reproduce I'm only guessing, so tell me what you clicked, starting from login.",
+      "method": "Turn my description into a numbered list from a clean start, with exact input, what should happen and what happens instead, and mark anything missing.",
+      "prompt": "This bug hits me about half the time, and our developer never. In the checklist app for museum guards I logged in, opened the night round, ticked rooms 1 to 9, took a phone call and came back to an empty list. Yesterday, without a call, the list survived. Write the steps to reproduce from a closed app, and mark the step you suspect. Then suggest three quick variations to try: is it the call, the wait or the number of rooms?",
+      "use": "chat",
+      "asks": [
+        "support ticket only says it does not work",
+        "they keep answering cannot confirm",
+        "what do i write so someone fixes this",
+        "happens after i press back twice on the invoice page"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Troubleshooting method"
+        }
+      ]
+    },
+    {
+      "title": "Minimal reproducible example",
+      "aka": [
+        "MRE",
+        "minimal repro",
+        "MCVE",
+        "SSCCE",
+        "reprex"
+      ],
+      "plain": [
+        "the tiniest piece of code that still goes wrong",
+        "cut everything away until only the problem is left",
+        "small sample i can post so strangers can help"
+      ],
+      "definition": "The smallest complete piece of code that still shows the problem, with everything needed to run it. Others can try it at once, and making it often reveals the cause. An older name, SSCCE, means short, self-contained, correct example.",
+      "sentence": "Send the maintainers a minimal reproducible example instead of our whole repo, and they may even answer today.",
+      "method": "Cut away code and data step by step, keep only what is needed to trigger the problem, and check after each cut that it still happens.",
+      "prompt": "Shrink this to a minimal reproducible example I can post in public. My pandas script for a soil scientist is 400 lines long, and groupby on a date column drops every row where the date is missing. Use at most 15 lines, an invented table of five rows and no file access. Print the Python and pandas versions, then expected and actual output. Tell me if this turns out to be documented behavior.",
+      "use": "code",
+      "asks": [
+        "forum closed my question for having too much stuff in it",
+        "library author wants something they can start right away",
+        "3000 line script and only one spot misbehaves",
+        "can not share company files but need support"
+      ]
+    },
+    {
+      "title": "Intermittent bug",
+      "aka": [
+        "sporadic bug"
+      ],
+      "plain": [
+        "it breaks sometimes and i cannot say when",
+        "error that vanishes the moment i look for it",
+        "fine ninety nine times and then it fails"
+      ],
+      "definition": "A fault that shows up only now and then, often because of timing, load, leftover data or a rare input. One that disappears when you try to observe it is jokingly called a Heisenbug.",
+      "sentence": "One clean run proves nothing with an intermittent bug; I'd want three hundred before I close the ticket.",
+      "method": "Record time, input, version and load for every failure, look for what the failures share, and repeat the run many times before calling it fixed.",
+      "prompt": "Twice in eleven days the gate at a motel parking lot stayed shut for a paying guest, and both times a restart cured it. The controller is a Node.js service on a small Linux box. Help me hunt this intermittent bug. What should it log so that the third failure explains itself? Rank the likely causes: clock drift, a dropped socket, two cars at once, a full disk. How long must it run clean before I can trust a fix?",
+      "use": "code",
+      "asks": [
+        "happens maybe twice a week for one customer",
+        "as soon as i add a print everything behaves",
+        "ghost problem on the label machine every few days",
+        "never acts up while anybody is watching"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Troubleshooting method"
+        }
+      ]
+    },
+    {
+      "title": "Works on my machine",
+      "aka": [
+        "it works on my machine",
+        "environment-specific bug"
+      ],
+      "plain": [
+        "fine on my computer but broken on yours",
+        "the program behaves differently on the server",
+        "no problem here so i cannot see what you mean"
+      ],
+      "definition": "A developer's classic answer to a bug that appears only on someone else's computer. The cause is a difference between setups: versions, settings, file names, time zones or data. Shared, written-down environments help prevent it.",
+      "sentence": "Great, it works on my machine too, and the customer still can't open the file.",
+      "method": "Compare the two setups item by item: versions, environment settings, file names, time zone, permissions and data, then make them match or remove the difference.",
+      "prompt": "Works on my machine, fails on the server: \"Cannot find module './components/CrateList'\". I use a Mac, the server runs Linux, and the file is really called cratelist.tsx. Explain the cause, rename the file so that Git notices the change in capitals, and add a check that catches this before deploy. What other Mac and Linux differences should I look for in a Next.js site that sells storage crates?",
+      "use": "code",
+      "asks": [
+        "deployed to linux and a picture with a capital letter is missing",
+        "colleague has another node release",
+        "same code and two laptops disagree",
+        "green at home and red in github actions"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Troubleshooting method"
+        }
+      ]
+    },
+    {
+      "title": "Regression",
+      "aka": [
+        "regression bug"
+      ],
+      "plain": [
+        "it used to work and now it does not",
+        "the update broke something that was fine before",
+        "an old problem came back"
+      ],
+      "definition": "A failure in something that worked before, caused by a later change. The change may seem unrelated, which is why teams rerun old tests after every edit.",
+      "sentence": "This regression came in with the search rewrite, so roll it back tonight and we'll do it properly tomorrow.",
+      "method": "Compare the last version that worked with the current one, find the change that caused the break, and add a test that guards against it.",
+      "prompt": "Since release 3.8, trail shoes in half sizes show as sold out. In 3.7 they were fine, so this is a regression. List the commits between tags v3.7 and v3.8 that touch src/stock or the size field, and say which is most suspicious and why. Fix it with the smallest change you can, and add a test that fails on 3.8 and passes now.",
+      "use": "code",
+      "asks": [
+        "since version 4 the export button does nothing",
+        "repaired the header and the footer went missing",
+        "customers ask why you removed sorting but we did not",
+        "yesterday's deploy and today's complaints"
+      ],
+      "caution": "In statistics and data science the word means something else: estimating a number from other values.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Errors, crashes and slowdowns"
+        }
+      ]
+    },
+    {
+      "title": "Root cause",
+      "aka": [
+        "root cause analysis",
+        "RCA",
+        "underlying cause"
+      ],
+      "plain": [
+        "the real reason it broke and not just the symptom",
+        "it keeps coming back because we only patch it",
+        "ask why until there is nothing left to ask"
+      ],
+      "definition": "The deepest reason a failure happened, as opposed to the symptom people noticed. Fix it and the problem stays away. The search for it is called root cause analysis, and big failures often have several causes.",
+      "sentence": "Restarting the server made the symptom go away, but we still don't know the root cause.",
+      "method": "Don't patch the symptom. Keep asking why until you reach a cause we can fix, show the evidence for each step, and separate facts from guesses.",
+      "prompt": "Our rail yard's maintenance app lost every entry from March 3 to 5, and I want the root cause, not a quick patch. What we know: the server disk filled up at 2:40 a.m. on March 3; log files had grown to 60 GB; the job that cleaned old logs was removed in a February update; the disk alert went to Piotr, who left in January. Build the chain from symptom to deepest cause, mark each link as proven or assumed, and suggest one technical fix and one new habit.",
+      "use": "chat",
+      "asks": [
+        "the server crashes every monday and we just restart it",
+        "the machine stopped again after we replaced the fuse",
+        "customers keep getting the wrong size and we just send another",
+        "write a report for my boss about why the outage happened",
+        "five whys exercise for our factory team"
+      ],
+      "listed": [
+        "https://computer.org/education/bodies-of-knowledge/software-engineering/topics",
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Troubleshooting method"
+        }
+      ]
+    },
+    {
+      "title": "Symptom fix",
+      "aka": [
+        "treating the symptom",
+        "symptomatic fix"
+      ],
+      "plain": [
+        "the error is gone but the reason is still there",
+        "hides the problem instead of solving it",
+        "quick patch that makes the message disappear"
+      ],
+      "definition": "A change that makes the visible failure go away while its cause stays. It can be a fair emergency measure if everyone knows it is one. Otherwise the same fault returns somewhere else.",
+      "sentence": "The retry is a symptom fix and I'm fine with it for tonight, as long as there's a ticket for the cause.",
+      "method": "Before changing code, explain why the failure happens, say whether your change removes the cause or only hides it, and prefer the first.",
+      "prompt": "An assistant \"fixed\" our crash by adding if (!guest) return null, and now some hikers are missing from the dinner list of a mountain hut. Was that a symptom fix? Follow guest backward from DinnerList.tsx to the place where it becomes undefined, explain the cause in two or three sentences, and propose a change there. Should the null check stay as well? No edits until I agree.",
+      "use": "code",
+      "asks": [
+        "he wrapped it in try catch and said done",
+        "restart the server every night and call it repaired",
+        "same complaint popped up in another screen",
+        "added a null check and now the total is blank"
+      ]
+    },
+    {
+      "title": "Fault isolation",
+      "aka": [
+        "fault localization",
+        "divide-and-conquer debugging"
+      ],
+      "plain": [
+        "cut the problem area in half until only one piece is left",
+        "find which part of the chain is broken",
+        "check the middle first to see which side is bad"
+      ],
+      "definition": "Finding where a fault sits by ruling out parts of the system. A fast way is to check the middle, keep the half that misbehaves, and repeat; one form of this is nicknamed the wolf fence method.",
+      "sentence": "Start with fault isolation: is the number already wrong in the database, or only on the screen?",
+      "method": "Check the middle of the chain first, say which half still contains the fault, and repeat until one small part is left.",
+      "prompt": "The greenhouse is at 21 degrees Celsius, but our dashboard shows 69.8. The chain is sensor, ESP32, MQTT broker, Python worker, Postgres, API, web page. Do proper fault isolation: name the middle point to check first, the exact command or query for it, and what each outcome rules out, then keep halving. If the number itself already gives you a hint, say so at the end.",
+      "use": "code",
+      "asks": [
+        "sensor cable server or website and i do not know whom to blame",
+        "numbers are right at the start and wrong at the end",
+        "turning off thirty plugins one at a time is too slow",
+        "string of christmas lights with a dead bulb"
+      ],
+      "caution": "In system design the same words can mean keeping one failure from spreading to other parts.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Troubleshooting method"
+        }
+      ]
+    },
+    {
+      "title": "Hypothesis-driven debugging",
+      "aka": [
+        "scientific debugging"
+      ],
+      "plain": [
+        "guess the reason then do a test that could prove me wrong",
+        "stop changing random things and hoping",
+        "write down what i think and check it"
+      ],
+      "definition": "Debugging like an experiment: state a possible cause, predict what you would see if it were true, then run the check that could disprove it. Each answer narrows the search, even a no.",
+      "sentence": "Our new hire is good at hypothesis-driven debugging: one guess, one check, and only then an edit.",
+      "method": "Propose possible causes in order of likelihood, state for each what we would see if it were true, and test one at a time before editing.",
+      "prompt": "Stop fixing and start testing. Our material calculator for roof thatchers sometimes orders twice the reed it should. Use hypothesis-driven debugging: write three possible causes, what each predicts we'd see in the orders table, and the cheapest check that could rule it out. Run one check at a time and compare the result with the prediction. Change no code until one cause has survived, and keep a short log of what you ruled out.",
+      "use": "code",
+      "asks": [
+        "tried nine fixes from the internet and lost track",
+        "ai keeps editing files without knowing why",
+        "how would a detective look for this error",
+        "one attempt at a time with notes on the outcome"
+      ]
+    },
+    {
+      "title": "Rubber duck debugging",
+      "aka": [
+        "rubber ducking",
+        "rubber-duck it",
+        "explain it to the duck"
+      ],
+      "plain": [
+        "explain my code out loud to find the mistake",
+        "talk through each line as if to a toy",
+        "I often see the error while describing it"
+      ],
+      "definition": "Explaining your code line by line, out loud or in writing, to something that only listens, traditionally a toy duck. Saying what each line should do often shows you the line that does not.",
+      "sentence": "Before you ask the whole channel, rubber-duck it, and half the time you'll find the bug yourself.",
+      "method": "Let me explain my code to you piece by piece. Only ask short questions about what I say, and keep the answer to yourself until I ask.",
+      "prompt": "You're the duck. I want to do some rubber duck debugging on a function that spreads a window cleaner's 14 jobs over five weekdays, because Friday always ends up empty. I'll paste it piece by piece and explain each piece. After each one, ask me a single short question about something I assumed. Don't name the bug, even if you see it.",
+      "use": "chat",
+      "asks": [
+        "stuck for three hours and then i figured it out while asking a colleague",
+        "can i just tell chatgpt what my script is supposed to do",
+        "nobody at home understands programming but talking helps",
+        "why do developers keep a bath toy on the desk",
+        "i need someone to listen while i go through my logic"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        },
+        {
+          "field": "tech",
+          "topic": "Troubleshooting method"
+        }
+      ]
+    },
+    {
+      "title": "Instrumentation",
+      "aka": [
+        "code instrumentation"
+      ],
+      "plain": [
+        "put measuring points into my code",
+        "make the program report how long each step takes",
+        "add counters so we can see what really happens"
+      ],
+      "definition": "Extra code that records what a program does while it runs, such as timings, counts and traces. It can be added by hand or automatically by a tool, and it adds a small cost of its own.",
+      "sentence": "We shipped it without any instrumentation, so all we know is that customers say it's slow.",
+      "method": "Add timers and counters around the main steps, use clear names and units, record no personal data, and keep the added cost small.",
+      "prompt": "Before we try to make our community kitchen's order app faster, add instrumentation. It's Flask with SQLAlchemy and one Redis queue. Use OpenTelemetry: automatic tracing for requests and queries, plus three measurements of our own: time waiting in the queue, dishes per order, failed label prints. No customer names in any attribute. Estimate the overhead, and show how to view the traces on my laptop without signing up for a service.",
+      "use": "code",
+      "asks": [
+        "no idea which of the six services is the slow one",
+        "we are flying blind in production",
+        "opentelemetry for a little flask app",
+        "want a stopwatch around every database query without rewriting"
+      ]
+    },
+    {
+      "title": "Bug triage",
+      "aka": [
+        "defect triage",
+        "issue triage"
+      ],
+      "plain": [
+        "decide which problems to fix first",
+        "too many reported errors and not enough time",
+        "sort the complaints into now and later and never"
+      ],
+      "definition": "Going through reported bugs to decide how serious each one is, how soon it must be fixed, who takes it, and which to close. It happens before any fixing starts.",
+      "sentence": "We do bug triage every Monday, so anything that isn't losing data can wait until then.",
+      "method": "Sort these problems by severity and urgency. For each, give a short reason, the next step and who should take it, and mark the duplicates.",
+      "prompt": "Run a bug triage on six reports from a co-op's accounting app. Two people can fix things this week. 1) Invoice PDF is blank on older tablets. 2) Totals off by one cent when tax is 5.5 percent. 3) Typo on the login page. 4) Members see another member's balance after a slow page load. 5) Export takes four minutes. 6) Same as 2, but in credit notes. Give each a severity, a priority and one line of reasoning, and say what you'd merge, postpone or ask the reporter.",
+      "use": "chat",
+      "asks": [
+        "we have 240 open tickets and three developers",
+        "is a typo as important as a broken checkout",
+        "who should take this error report",
+        "monday meeting to go over everything testers found",
+        "half of these complaints are about the same thing"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Severity and priority",
+      "aka": [
+        "bug severity",
+        "bug priority"
+      ],
+      "plain": [
+        "how bad a bug is and how soon we should fix it",
+        "which problems come first",
+        "tiny mistake that still has to be fixed today"
+      ],
+      "definition": "Two separate ratings for a bug. Severity says how much harm it does when it happens; priority says how soon to fix it. A typo in the company name can be mild yet urgent.",
+      "sentence": "Keep severity and priority apart: this one is nasty, but the screen disappears in the next release anyway.",
+      "method": "Rate harm and urgency separately for each problem, give one reason for each rating, and sort the list by what to fix first.",
+      "prompt": "Everyone here marks every bug as critical. Write a short guide to severity and priority for our online store, which sells raincoats for dogs: three severity levels based on harm, three priority levels based on when we fix it, and who sets each one. Then test the guide on two bugs where the two ratings pull apart. One: the home page headline says \"Raincots\" the day before we're on TV. Two: the yearly tax export crashes, and nobody needs it for eight months.",
+      "use": "chat",
+      "asks": [
+        "ceo misspelled on the home page and everyone saw it",
+        "crash that only hits one person on an ancient phone",
+        "everyone marks their ticket as top",
+        "support and developers argue about the order of the list"
+      ]
+    },
+    {
+      "title": "Hotfix",
+      "aka": [
+        "emergency fix"
+      ],
+      "plain": [
+        "something is broken for customers right now so repair it fast",
+        "a small urgent repair outside the normal release",
+        "this can't wait until next week's update"
+      ],
+      "definition": "A small, urgent repair released on its own, outside the normal schedule, because the live product is badly broken. It changes as little as possible and is also added to the main code afterward.",
+      "sentence": "The payment page is down on every Android phone, so we're shipping a hotfix tonight and the rest waits for Thursday.",
+      "method": "Make the smallest safe change that stops the damage. Start from the version that is live now, avoid cleanup, and tell me how to undo it.",
+      "prompt": "Production is broken and we need a hotfix within the hour. Since v3.8.0, our umbrella store charges shipping twice when a customer edits the address. The bug is in app/services/shipping_fee.rb. Branch from the v3.8.0 tag, not from main, because main has unfinished work. Change as few lines as you can and add one RSpec test for an edited address. Then write the steps to release 3.8.1, to roll it back, and to bring the same fix into main.",
+      "use": "code",
+      "asks": [
+        "checkout is down on black friday and we need a patch now",
+        "how do i put a tiny fix live without the half finished features",
+        "the login page is dead for everyone at 2 am",
+        "a price shows as zero in the live shop",
+        "can we skip the usual two week schedule"
+      ],
+      "caution": "Put the same fix into the main branch too, or the next normal release brings the bug back.",
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://realpython.com/ref/software-engineering-glossary/"
+      ]
+    },
+    {
+      "title": "Profiler",
+      "aka": [
+        "profiling",
+        "code profiler",
+        "performance profiler"
+      ],
+      "plain": [
+        "find out which function eats all the time",
+        "measure where my program is slow instead of guessing",
+        "see what uses up the memory"
+      ],
+      "definition": "A tool that measures where a running program spends its time or memory, function by function. A CPU profiler finds slow code, a memory profiler finds heavy memory use, and a sampling profiler looks only at short intervals, which adds little delay.",
+      "sentence": "Run the profiler before you rewrite anything, because the slow part is almost never where you think.",
+      "method": "Measure first: show which functions take the most time or memory, and improve only the top one. Then measure again and compare.",
+      "prompt": "My Python script turns a week of weather readings into a forecast page, and it takes 95 seconds. Don't guess what's slow, use a profiler. Give me the exact cProfile command for make_page.py, sorted by cumulative time. I'll paste the top 15 rows. Then choose one function to improve, say what speedup is realistic, and leave the others alone.",
+      "use": "code",
+      "asks": [
+        "my python script takes 40 minutes and i do not know where",
+        "what is a flame graph telling me",
+        "my game drops to 20 frames when enemies appear",
+        "which line burns the cpu",
+        "the laptop fan goes crazy when my program starts"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/",
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Flame graph",
+      "aka": [
+        "flamegraph"
+      ],
+      "plain": [
+        "colorful stacked bars that show where the time goes",
+        "the wide bar is the slow part",
+        "picture of which function eats the processor"
+      ],
+      "definition": "A chart of profiler samples in which each bar is a function and sits on the one that called it. Width shows the share of time, so wide bars are where to look. Brendan Gregg invented it in 2011.",
+      "sentence": "On the flame graph, JSON parsing is a third of the width, and none of us expected that.",
+      "method": "Create a chart of stacked calls from a profile of a realistic run, point out the widest bars at the top, and say what each one is doing.",
+      "prompt": "Make a flame graph of a running Python worker and teach me to read it. Use py-spy on process 4821 for 30 seconds and save an SVG. The worker turns photos of stone blocks into cutting plans for a stone mason and keeps one core at 100 percent. What do width, height and color mean, and what does a wide flat top suggest? Afterward I'll send you the five widest function names.",
+      "use": "code",
+      "asks": [
+        "perf gave me an svg with hundreds of little boxes",
+        "how do i read this orange thing from py-spy",
+        "flat top like a plateau means what",
+        "present sluggish code to people who hate tables"
+      ],
+      "caution": "Left to right is not time here. In a similar-looking flame chart it is.",
+      "source": "https://www.brendangregg.com/flamegraphs.html"
+    },
+    {
+      "title": "Hot path",
+      "aka": [
+        "hot code path",
+        "hotspot"
+      ],
+      "plain": [
+        "the few lines that run a million times",
+        "part of the code worth making faster",
+        "where the program spends nearly all its time"
+      ],
+      "definition": "The part of a program that runs most often or takes most of the time, such as a loop handling every request or pixel. Small savings there count; savings elsewhere barely show.",
+      "sentence": "Keep that date parsing out of the hot path; it happens once per row, and we have nine million rows.",
+      "method": "Measure which code runs most or longest, improve only that part, keep allocations and logging out of it, and leave the rest readable.",
+      "prompt": "matchesZone() runs 40 million times a night in our Go program for sorting railcars in a rail yard. The profile says it's the hot path, with 71 percent of CPU time. It compiles the same regular expression on every call and builds a new map. Speed it up without changing results, show go test -bench before and after, and leave the other functions alone, even the ugly ones.",
+      "use": "code",
+      "asks": [
+        "shaved a second off startup but users feel nothing",
+        "inner calculation repeated for each grid cell",
+        "ten percent of the functions burn the whole cpu",
+        "should i put logging inside something that fires constantly"
+      ]
+    },
+    {
+      "title": "Bottleneck",
+      "aka": [
+        "performance bottleneck"
+      ],
+      "plain": [
+        "the one slow part that holds everything else back",
+        "speeding up the rest changes nothing because of this",
+        "where the queue builds up"
+      ],
+      "definition": "The single slowest or most limited part of a system, which sets the speed of the whole. Speeding up any other part changes almost nothing until this one is fixed.",
+      "sentence": "Adding more web servers won't help, because the database is the bottleneck.",
+      "method": "Find the one part that limits the overall speed, prove it with numbers, and suggest fixes for that part before anything else.",
+      "prompt": "Which step is the bottleneck here? A print studio's website turns uploaded photos into posters. Average seconds per order: upload 4, virus scan 3, resize 41 on a single worker, color check 6, save 2. About 30 orders an hour come in on normal days, and 110 an hour before holidays. Work out how many orders an hour each step can handle and when a queue starts to form. Then compare adding a second worker with making the resize twice as fast.",
+      "use": "chat",
+      "asks": [
+        "bought a faster computer and the export still takes as long",
+        "five cooks but one oven so orders pile up",
+        "everything waits for the one lady who signs the papers",
+        "why does adding servers not help my website",
+        "packing is quick but the label printer cannot keep up"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Errors, crashes and slowdowns"
+        }
+      ]
+    },
+    {
+      "title": "Heap snapshot",
+      "aka": [
+        "heap dump",
+        "memory snapshot"
+      ],
+      "plain": [
+        "take a picture of everything in the program's memory",
+        "my app uses more and more memory and I want to see what's inside",
+        "find objects that never get cleaned up"
+      ],
+      "definition": "A saved picture of every object in a program's memory at one moment, with sizes and what keeps each one alive. Comparing two of them shows what piles up and never gets freed.",
+      "sentence": "Take one heap snapshot after startup and another an hour later, then look at what grew.",
+      "method": "Compare the program's memory before and after repeating the same action many times. List what keeps growing and what is holding on to it.",
+      "prompt": "The Node 24 server behind our subway platform displays climbs from 180 MB to 1.4 GB in two days, then dies. Write scripts/snapshot.js that saves a heap snapshot when it receives a signal, using the built-in v8 module, and tell me when to take the three files I need. Explain how to open them in Chrome DevTools, use the comparison view, and read the retainers list. The server keeps about 400 WebSocket connections open, so name the likeliest leaks for that kind of program.",
+      "use": "code",
+      "asks": [
+        "node process dies with javascript heap out of memory",
+        "chrome tab grows to 3 gigabytes after an hour",
+        "compare what is in ram before and after opening the menu",
+        "the server must be restarted every night because it fills up",
+        "which objects are still held after i close the window"
+      ],
+      "caution": "The file can contain passwords and customer data from memory, so store and share it with care.",
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Sanitizer",
+      "aka": [
+        "runtime sanitizer"
+      ],
+      "plain": [
+        "a special build that shouts when the code misuses memory",
+        "catch threads that step on each other while testing",
+        "find hidden c and c++ mistakes by running the program"
+      ],
+      "definition": "A checking mode built into the compiler. The program runs slower but reports mistakes as they happen: AddressSanitizer catches bad memory access, ThreadSanitizer catches unsafe sharing between threads, and Go's race detector does the latter for Go.",
+      "sentence": "Run the whole suite once a night with a sanitizer on, even if it takes twice as long.",
+      "method": "Build a test version with memory and thread checks switched on, run the full test suite, and explain each report with the line that caused it.",
+      "prompt": "Add two CI jobs to our CMake project, a C++ engine that stage hands use for lighting cues. One runs the tests with the address sanitizer and undefined behavior checks, the other with the thread sanitizer, since those two can't share a build. Keep debug symbols and frame pointers so reports are readable, and let any finding fail the job. Show CMakePresets.json and the workflow, and estimate how much slower each job gets.",
+      "use": "code",
+      "asks": [
+        "fsanitize flags in cmake and what they do",
+        "go complained about two goroutines and one map",
+        "valgrind takes forever so is there a quicker option",
+        "index goes one past the end and nobody sees it"
+      ],
+      "caution": "An HTML sanitizer is something else: it strips dangerous tags from text that users send.",
+      "source": "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+    },
+    {
+      "title": "Wall-clock time and CPU time",
+      "aka": [
+        "wall-clock time",
+        "wall time",
+        "elapsed time",
+        "CPU time"
+      ],
+      "plain": [
+        "how long i waited versus how long the processor was busy",
+        "the script takes a minute but the computer is hardly working",
+        "real time and work time are not the same"
+      ],
+      "definition": "Two ways to measure how long a program takes. Wall-clock time is what a watch shows, waiting included. CPU time counts only the work processors did, added up over all cores, so it can be larger.",
+      "sentence": "CPU time is four seconds out of sixty, so buying a faster processor won't change a thing.",
+      "method": "Measure both total waiting time and processor work for each step, say whether the program is busy or waiting, and suggest fixes that match.",
+      "prompt": "time ./build_map.sh says real 3m12s, user 0m21s, sys 0m04s. The script downloads 340 photos of a hillside cemetery one by one and makes small copies. Compare wall-clock time and CPU time: what was it doing for most of those three minutes? Suggest one change that fits this pattern, estimate the new total, and name one popular speed-up that would be useless here.",
+      "use": "code",
+      "asks": [
+        "linux time command prints user and sys and what are they",
+        "eight threads finish in ten seconds yet the bill says seventy",
+        "is my download loop slow or just idle",
+        "faster chip did not help at all"
+      ]
+    },
+    {
+      "title": "Performance regression",
+      "aka": [
+        "perf regression",
+        "slowdown"
+      ],
+      "plain": [
+        "it got slower after the last update",
+        "yesterday it was quick and today it crawls",
+        "a new change made the app sluggish"
+      ],
+      "definition": "Code that still gives the right answer but has become slower or heavier after a change. You catch it by comparing new measurements with a performance baseline, meaning numbers saved before the change.",
+      "sentence": "Search has a performance regression: the same query took 80 milliseconds last week and now takes 900.",
+      "method": "Compare speed before and after the change under the same conditions. Find the change that made it slower, and add a check that fails if it happens again.",
+      "prompt": "Since Tuesday's release, opening a customer in our shoe repair app takes 2.6 seconds, and last month's baseline was 0.4. Find the change behind this performance regression. It's Django with Postgres, tag 2.14 is good, 2.15 is bad, and 37 commits lie between them. Write a small timing script for the customer page, run git bisect with it, and report the guilty commit and the reason. Then suggest a CI check that fails above 0.6 seconds without failing at random.",
+      "use": "code",
+      "asks": [
+        "search took half a second in may and now it takes four",
+        "same results as before but the wait is longer",
+        "which commit made the page load worse",
+        "set an alarm when loading time goes up after a deploy",
+        "my game stutters since i added shadows"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Bug report",
+      "aka": [
+        "defect report",
+        "issue report"
+      ],
+      "plain": [
+        "tell the developers what went wrong so they can repeat it",
+        "how to describe a problem in an app",
+        "steps and what I expected and what I got"
+      ],
+      "definition": "A written description of a problem that lets someone else make it happen again: the exact steps, what you expected, what happened instead, and the device, version and any error text.",
+      "sentence": "This bug report just says the app is broken, so please ask which phone it was and what they tapped.",
+      "method": "Turn my messy notes into a clear problem description: short title, numbered steps, expected result, actual result, device and version. Mark anything missing as a question.",
+      "prompt": "Turn this message into a proper bug report for our developer: \"Hi, Jamal here, the drywall calculator is useless again!!! I put in the stairwell and it said 0 sheets, then I went back and it was fine but the price was gone. Happened twice on my work phone. Not on my laptop.\" Use a title, steps, expected result, actual result and device. Don't invent details. Write the missing facts as three short questions I can text to Jamal.",
+      "use": "chat",
+      "asks": [
+        "i want to complain to the makers that their app crashes",
+        "what do i write when the save button does nothing",
+        "the programmer says he cannot reproduce it",
+        "which screenshots and phone model should i send",
+        "template for testers to report problems"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1144 @@
+{
+  "topic": "Tools and protocols",
+  "art": "nodes",
+  "entries": [
+    {
+      "title": "Tool calling",
+      "aka": [
+        "function calling",
+        "tool use"
+      ],
+      "plain": [
+        "let the AI look up real data instead of guessing",
+        "make the model ask my program to do something",
+        "how can a chatbot check the stock by itself"
+      ],
+      "definition": "A way for a model to act through software: it asks for a named function with filled-in inputs, your program runs it and sends back the result, and the model continues. The model itself never runs the function.",
+      "sentence": "Since we added tool calling, it asks the warehouse system for the stock instead of inventing a number.",
+      "method": "Use the matching tool whenever the answer depends on live data. Never guess its result, and tell me which tool you used and what it returned.",
+      "prompt": "Add tool calling to our support script in Python. One tool, get_stock(sku, branch), reads the live stock table. The model must use it for every question about availability and never guess a number. Handle an unknown product, an unknown branch and a timeout with a short message the model can act on. Allow three calls per question. Print the full exchange for \"Do you have size 9 work gloves at the harbor branch, and if not, where?\"",
+      "use": "code",
+      "asks": [
+        "bot should get the live weather",
+        "how does claude book a table through my api",
+        "let gpt query our warehouse",
+        "it only talks and never does anything",
+        "response holds a block with a name and inputs what now"
+      ],
+      "caution": "Check the inputs in your own code before running anything, because the model can fill them in wrongly.",
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding",
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Coding agents and permissions"
+        }
+      ]
+    },
+    {
+      "title": "Function schema",
+      "aka": [
+        "tool schema",
+        "tool definition"
+      ],
+      "plain": [
+        "the form that says what details a tool needs",
+        "tell the AI which fields are required and what type they are",
+        "stop it from leaving out the currency"
+      ],
+      "definition": "The formal description of a tool that a model may call: its name, what it does, and which inputs it takes, with types, allowed values and required fields. It is usually written as JSON Schema.",
+      "sentence": "The function schema never said the date needs a time zone, so half the bookings landed an hour early.",
+      "method": "Define every input with a type, a plain description, allowed values and whether it is required. Reject missing units and unknown fields instead of guessing them.",
+      "prompt": "Write the function schema, in JSON Schema, for a tool called book_visit in our clinic booking tool. Inputs: clinic, one of north, harbor or station; start time with time zone; visit type, new or follow-up; an optional note of at most 200 characters. No other fields. Then show one valid call and four invalid ones, each with the error message the tool should send back.",
+      "use": "code",
+      "asks": [
+        "json for my get order endpoint so claude understands it",
+        "model sends the date in the wrong style",
+        "how do i list the only sizes it may pick",
+        "how do i mark an argument optional",
+        "it invents arguments that are not there"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "Tool description",
+      "aka": [
+        "tool docstring"
+      ],
+      "plain": [
+        "explain to the AI when it should use this tool",
+        "it keeps picking the wrong function",
+        "the short text that tells the model what each tool is for"
+      ],
+      "definition": "The text that tells a model what a tool does, when to use it and when not to. The model chooses mostly by this text, so a vague one leads to wrong or missing calls.",
+      "sentence": "We rewrote one tool description, and the wrong-tool errors nearly disappeared.",
+      "method": "For every tool, write what it does, when to use it, when not to, what the input looks like and what comes back. Make similar tools easy to tell apart.",
+      "prompt": "Rewrite each tool description, because our model keeps picking the wrong one. Now they say: search, \"searches things\"; find_item, \"finds an item\"; lookup, \"looks up data\". In reality, search covers help articles, find_item needs a six-digit product number, and lookup returns past orders by email address. Say what each does, when to use another one instead, and add an example input.",
+      "use": "chat",
+      "asks": [
+        "it uses search when it should use the calculator",
+        "two functions sound alike so claude mixes them up",
+        "how long should the blurb be",
+        "when not to use it belongs where",
+        "naming my endpoints for an agent"
+      ],
+      "listed": [
+        "https://aman.ai/primers/ai/context-engineering/"
+      ]
+    },
+    {
+      "title": "Tool design",
+      "aka": [
+        "tool interface design"
+      ],
+      "plain": [
+        "decide which buttons the AI gets and what each one does",
+        "fewer and clearer actions for a chat helper",
+        "make my program easy for an AI to operate"
+      ],
+      "definition": "The work of choosing which actions a model can take and shaping each one: few tools, clear names, no overlap, sensible inputs and useful replies. Good choices prevent errors that better prompts rarely fix.",
+      "sentence": "This is a tool design problem: nobody could guess which of the four search functions to use.",
+      "method": "Suggest the smallest set of actions that covers the real tasks, give each one job and a clear name, and remove overlaps.",
+      "prompt": "Review the tool design for an agent at a tire shop. It has get_customer, get_vehicle, get_visits, get_tires, add_visit, change_visit, delete_visit and send_text. A request like \"Move my winter tire change to Thursday morning\" takes six calls today. Propose four or five tools built around what customers really ask. For each, give the name, a one-sentence purpose, the inputs and what it returns. Then replay the request and count the calls again.",
+      "use": "chat",
+      "asks": [
+        "it has thirty functions and grabs the worst one",
+        "should create and update be a single command",
+        "how do i open our garage system to a chatbot",
+        "nine calls just to move one appointment"
+      ]
+    },
+    {
+      "title": "Tool annotation",
+      "aka": [
+        "tool hint"
+      ],
+      "plain": [
+        "a label that says this action only reads or this one deletes",
+        "warn the app before the AI does something dangerous",
+        "mark which buttons are safe to press"
+      ],
+      "definition": "A label attached to a tool that describes its behavior: whether it only reads, changes or deletes things, can be repeated safely, or reaches the open internet. Apps use it to decide when to check with the user.",
+      "sentence": "Fix the tool annotation on purge_drafts: it still claims to be read-only.",
+      "method": "Label every action as read-only, changing or destructive, and say whether repeating it is safe, based on what the code really does.",
+      "prompt": "Add a tool annotation to each of the five tools in our MCP server for a rural post office: list_parcels, reprint_label, mark_collected, delete_parcel and track_abroad. Set the read-only, destructive, idempotent and open-world hints by reading the code, not the names. Show a table with the line that proves each value. Point out any tool that does two things and should be split.",
+      "use": "code",
+      "asks": [
+        "stop asking my permission for harmless lookups",
+        "how would the program know that one empties the folder",
+        "show the risky ones in red",
+        "is there a way to tell looking from erasing"
+      ],
+      "caution": "These labels are claims by the tool's maker. Don't build your security on them unless you trust the server.",
+      "source": "https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/"
+    },
+    {
+      "title": "Tool choice",
+      "aka": [
+        "tool_choice"
+      ],
+      "plain": [
+        "force the AI to use this tool every time",
+        "sometimes it chats instead of doing the lookup",
+        "stop it from using any tools for this answer"
+      ],
+      "definition": "A setting that tells a model whether it may call a tool, must call one, must call a particular one, or may not call any. The usual default lets the model decide.",
+      "sentence": "Set tool choice to required on the first turn, because it keeps answering from memory.",
+      "method": "Say for each step whether using a tool is required, optional or forbidden. When it is required, call the tool before writing any answer.",
+      "prompt": "In extract_invoice.py the model sometimes chats about the invoice instead of calling record_invoice. Set the tool choice so that this tool is forced on the first request, optional on follow-up questions and switched off for the closing summary. Look up the exact parameter in our SDK version, don't guess it. A forced call has a trap: the model will fill in fields the invoice doesn't have. So allow null, and test with an invoice that has no due date.",
+      "use": "code",
+      "asks": [
+        "any or auto or none what do these do",
+        "must always return through my json function",
+        "reply came back as text with no call",
+        "block the shopping function for one message",
+        "required parameter in the api"
+      ],
+      "listed": [
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Parallel tool calling",
+      "aka": [
+        "parallel function calling"
+      ],
+      "plain": [
+        "let the AI look up several things at the same moment",
+        "do all the searches together instead of one after another",
+        "it is slow because it waits for each answer"
+      ],
+      "definition": "Asking for several independent tool calls in a single turn, so your program can run them at once and return all the results together. It only fits calls that don't depend on each other.",
+      "sentence": "Turn on parallel tool calling for the stock check, since the five stores have nothing to do with each other.",
+      "method": "Run independent lookups together in one step, keep dependent ones in order, and say which call failed instead of dropping it silently.",
+      "prompt": "Our Node agent checks the stock of desk fans in six branches one by one, about 3 seconds each, so customers wait 18 seconds. Switch to parallel tool calling: the model should request all six lookups in one turn, and our code should run them together with a 5-second timeout. Match each result to its call ID. If one branch fails, return the other five and name the missing one. Add a test where branch 4 times out, and print the total time before and after.",
+      "use": "code",
+      "asks": [
+        "checking four branches takes forty seconds",
+        "why does it fetch the weather then the traffic then the prices",
+        "can the bot query three systems in one go",
+        "speed up my hotel comparison"
+      ]
+    },
+    {
+      "title": "Sequential tool calling",
+      "aka": [
+        "tool chaining",
+        "chained tool calls"
+      ],
+      "plain": [
+        "first find the number and then use it for the next lookup",
+        "one step feeds the following step",
+        "it must do these lookups in the right order"
+      ],
+      "definition": "Using one tool's result as the input of the next call, such as finding a customer's ID and then their orders. An error early in the chain spoils everything after it.",
+      "sentence": "You need sequential tool calling here, because the route lookup wants a depot ID that only the first call returns.",
+      "method": "Fetch each needed value before the step that uses it, pass it on exactly, and stop the chain if a step returns nothing.",
+      "prompt": "Write the tool loop in Python for \"When does the parcel of seed packets for Birgit arrive?\" It needs sequential tool calling: find_customer(name) returns an ID, list_parcels(customer_id) returns tracking numbers, track(number) returns the date. Never let the model invent an ID. If two customers are called Birgit, stop and ask which one. Allow five calls at most, and log where each input came from.",
+      "use": "code",
+      "asks": [
+        "get the booking code from the email then cancel with it",
+        "look up the town and only then the tides there",
+        "it guessed my account instead of fetching it",
+        "it all went wrong because the opening search found nobody"
+      ]
+    },
+    {
+      "title": "Tool observation",
+      "aka": [
+        "tool result",
+        "tool output"
+      ],
+      "plain": [
+        "what came back after the AI used a tool",
+        "read the error before trying again",
+        "pending does not mean it is done"
+      ],
+      "definition": "The data or error that a tool sends back, which the model reads before deciding its next step. It is evidence of what really happened, so it counts for more than what the model expected.",
+      "sentence": "The tool result said \"pending\", and the agent told the customer it was done.",
+      "method": "Base your next step only on what the tool returned. Treat errors, empty results and pending states as exactly that, and never report success without proof.",
+      "prompt": "A customer asks, \"Has my car seat shipped?\" This is the tool observation: {\"order\": 5531, \"paid\": true, \"status\": \"pending\", \"carrier\": null, \"eta\": null}. Write a reply of two sentences that claims nothing the data doesn't show. Then list two things a careless assistant would have promised here, and say what to check next and when.",
+      "use": "chat",
+      "asks": [
+        "api returned 404 and the bot said all done",
+        "claude ignores the message from my function",
+        "what do i send back after running it",
+        "result of 5000 lines clogs the chat",
+        "how should errors be worded for the model"
+      ],
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding"
+      ]
+    },
+    {
+      "title": "Tool output truncation",
+      "aka": [
+        "output truncation"
+      ],
+      "plain": [
+        "cut a very long result so the AI does not choke on it",
+        "show the first part and say how to get the rest",
+        "the lookup returned ten thousand lines"
+      ],
+      "definition": "Cutting or paging a long tool result before the model reads it, so that it doesn't fill the context. A good cut says how much there was, what is missing and how to fetch more.",
+      "sentence": "Check the tool output truncation, because the model swears we have exactly 100 customers.",
+      "method": "Return only the most relevant part of a long result, state the total and what was left out, and offer a way to fetch the next part.",
+      "prompt": "Our agent's read_log() tool returns the whole file, sometimes 9 MB. Add tool output truncation in Python: at most 200 lines, the first 50 and the last 150, with a line between them saying how many were removed. Add a start line and a search word, so the model can ask for the rest. Test files of 0, 10, 200 and 201 lines.",
+      "use": "code",
+      "asks": [
+        "the log file swamped the whole chat and it forgot my question",
+        "only send back twenty rows at once",
+        "why does one search cost two dollars",
+        "the bot thinks it saw everybody but it got half the list"
+      ]
+    },
+    {
+      "title": "Tool error message",
+      "aka": [],
+      "plain": [
+        "when the lookup fails tell the AI what to fix",
+        "a helpful failure text instead of a number like 500",
+        "explain what went wrong so it can try again properly"
+      ],
+      "definition": "The text a tool sends back when a call fails, written so the model can correct its next attempt: which input was wrong, what values are allowed, and whether trying again makes sense.",
+      "sentence": "Change the tool error message from \"invalid input\" to what a valid input looks like, please.",
+      "method": "Rewrite each failure text so it says what was wrong, what a valid value looks like, and whether to retry, ask the user or stop.",
+      "prompt": "Improve four replies that our studio booking tool sends to the model: \"Error 400\", \"Not found\", \"Conflict\", \"Timeout after 10000 ms\". For each tool error message, write two sentences at most: what went wrong with a valid example such as \"Booth B, 14:00 to 15:30\", then whether to retry, ask the person or give up. Never reveal other people's bookings.",
+      "use": "chat",
+      "asks": [
+        "the bot repeats the same bad request ten times",
+        "it hits a snag and just gives up on the customer",
+        "code 422 means nothing to it",
+        "it keeps writing the date as 3/4 and gets refused"
+      ]
+    },
+    {
+      "title": "Tool hallucination",
+      "aka": [
+        "invented tool call",
+        "hallucinated tool call"
+      ],
+      "plain": [
+        "the AI uses a function that does not exist",
+        "it made up a button and pressed it",
+        "it says it checked the calendar but has no calendar"
+      ],
+      "definition": "A model mistake: calling a tool or argument that isn't there, or reporting the use of a tool that never ran. Your code should refuse such a call and tell the model what is really available.",
+      "sentence": "That's a tool hallucination: we've never had a function called check_weather_history.",
+      "method": "Use only the tools you have been given, never claim an action that did not run, and say when the needed tool is missing.",
+      "prompt": "Our agent sometimes calls get_discount(), which doesn't exist, or adds a \"priority\" argument to create_ticket. Handle tool hallucination in the Go dispatcher: reject unknown names and arguments, run nothing, and send back the valid names, closest match first. After two invented calls in a row, end the turn and tell the user what can't be done. Count these cases per model version. Test a wrong name, an extra argument and a correct call.",
+      "use": "code",
+      "asks": [
+        "it claims it emailed my landlord and he got nothing",
+        "the log shows a command named refund_all that none of us wrote",
+        "how to stop it pretending to look things up",
+        "it slipped an extra setting into the request"
+      ]
+    },
+    {
+      "title": "Tool overload",
+      "aka": [
+        "tool bloat"
+      ],
+      "plain": [
+        "too many tools and the AI grabs the wrong one",
+        "i connected everything and now it is confused",
+        "the more apps i add the dumber it gets"
+      ],
+      "definition": "The point at which a model has so many tools, or so many similar ones, that it chooses badly and spends context reading their descriptions. Fewer, clearer or on-demand tools usually help.",
+      "sentence": "We have tool overload: four connectors, 87 functions, and it still can't find the calendar.",
+      "method": "Compare the available tools, mark which are rarely used or overlap, and keep only the ones the current task needs.",
+      "prompt": "Diagnose tool overload from these numbers. Our assistant has 64 tools, whose descriptions take 21,000 tokens per request. Last month it made 5,000 calls: 9 tools got 4,600 of them, 25 tools shared the other 400, and 30 were never used. It chose a wrong tool in 8% of calls, mostly among three that search documents. Which tools should go, merge or load only when needed? Estimate the tokens saved, and tell me how to check that nothing useful was lost.",
+      "use": "chat",
+      "asks": [
+        "ninety functions listed before i even say hello",
+        "slower and pricier since i hooked up the shop and the wiki",
+        "which ones can i unplug without hurting anything",
+        "it opened the calendar when i needed the invoices"
+      ]
+    },
+    {
+      "title": "Tool search",
+      "aka": [
+        "dynamic tool loading",
+        "tool retrieval"
+      ],
+      "plain": [
+        "the AI first finds the right function and only then loads it",
+        "do not show all two hundred actions at once",
+        "fetch a skill when it is needed and not before"
+      ],
+      "definition": "A way to give a model many tools without listing them all: it looks through a catalog by keyword or meaning and gets only the few that fit. That chosen set is sometimes called a tool loadout.",
+      "sentence": "With tool search on, the first request dropped from 40,000 tokens to about 3,000.",
+      "method": "Look through the list of available tools first, load only the ones this task needs, and tell me if none of them fits.",
+      "prompt": "Add tool search to our agent, which has 140 tools from nine MCP servers. Keep four always loaded: search_tools, read_file, ask_user, finish. search_tools(query) matches names and descriptions, returns the top five and loads their schemas for the next turn. Build a test set of 30 requests, such as \"How many rice cookers are left?\", with the right tool noted by hand. Report how often it lands in the top five, and the cost compared with loading everything.",
+      "use": "code",
+      "asks": [
+        "can my bot reach hundreds of apps without reading every manual",
+        "it should know there is more in the closet",
+        "cut the cost of that giant setup text",
+        "have it pick its equipment when the job is clear"
+      ]
+    },
+    {
+      "title": "Tool namespacing",
+      "aka": [
+        "tool name prefix"
+      ],
+      "plain": [
+        "put the app name in front so similar functions do not get mixed up",
+        "group the actions by where they come from",
+        "two apps both have a thing called search"
+      ],
+      "definition": "Giving tools a shared prefix per service, such as calendar_ or billing_, so that names from different systems don't collide and the model can see which one each call touches.",
+      "sentence": "Tool namespacing sounds boring until two servers both offer a function called search.",
+      "method": "Add a short, consistent prefix for each service to every function name, keep the rest a clear verb, and list old and new names.",
+      "prompt": "Two MCP servers both expose search, get and create: one for our seed catalog, one for customer email. Apply tool namespacing: pick a prefix for each, rename all six tools, and update the dispatcher and its tests. Then write ten sample requests, such as \"find the message about pumpkin seeds\", and show which tool each should reach.",
+      "use": "code",
+      "asks": [
+        "it looked in the wiki when i meant the mailbox",
+        "the wiki and the shop each have a create command and the robot guesses",
+        "chat_send versus mail_send naming idea",
+        "everything clashed after i added a second server"
+      ]
+    },
+    {
+      "title": "Built-in and custom tools",
+      "aka": [
+        "built-in tool",
+        "hosted tool",
+        "server-side tool",
+        "custom tool",
+        "client-side tool",
+        "user-defined tool"
+      ],
+      "plain": [
+        "tools that come with the AI and tools i write myself",
+        "does the search run at their company or on my computer",
+        "ready made actions compared with my own code"
+      ],
+      "definition": "Built-in (hosted or server-side) tools, such as web search, run at the model provider. Custom (client-side) tools run in your own code: the model only asks, and your program does the work and returns the result.",
+      "sentence": "Web search is a hosted tool, but anything that reads our orders has to be a custom tool.",
+      "method": "For each needed action, say whether a ready-made tool covers it or my own code must run it, and what data leaves my systems.",
+      "prompt": "Sort seven needs into built-in and custom tools for an assistant at a cattle auction: today's weather, the list of lots, a quick price calculation, the sales rules in a PDF, holding a bid, news about feed prices, and texting a seller. For each, say where it would run, what data leaves our office and who pays per use. Where it depends on the AI provider, tell me what to look up in the documentation. Flag the ones that need a person's approval.",
+      "use": "chat",
+      "asks": [
+        "do i have to build online lookup or is it included",
+        "who touches my stock list when the robot reads it",
+        "why can it open the news but not our price sheet",
+        "who pays every time it looks something up"
+      ],
+      "caution": "Some providers define a tool's format but leave you to run it, so check who executes it.",
+      "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works.md"
+    },
+    {
+      "title": "Ask-user tool",
+      "aka": [
+        "human input tool",
+        "question tool"
+      ],
+      "plain": [
+        "let the AI stop and ask me something in the middle",
+        "it should check with me instead of guessing",
+        "a little pop up with options while it works"
+      ],
+      "definition": "A tool that an agent calls to put a question to the person, often with a few choices, and then waits for the answer. It replaces a silent guess with a quick decision.",
+      "sentence": "Give it an ask-user tool, or it will go on deciding for itself which invoice you meant.",
+      "method": "When a choice is costly or unclear, stop and ask me one short question with clear options. Decide small things yourself and note them.",
+      "prompt": "Add an ask-user tool to our command-line agent in Python: ask_user(question, options, default). It prints the question, two to four numbered options and \"other\", then waits. The model may use it three times per task, and only when a wrong guess would cost money, delete something or reach another person. After two minutes without an answer, use the default only if it can be undone; otherwise, stop. Test a valid choice, free text, no answer and a fourth question.",
+      "use": "code",
+      "asks": [
+        "it picked blue when i wanted green and never said a word",
+        "can the script hold on for my reply and carry on after",
+        "which walter did you mean would have saved us",
+        "stop bothering me about tiny things"
+      ]
+    },
+    {
+      "title": "File search tool",
+      "aka": [
+        "document search tool"
+      ],
+      "plain": [
+        "let the AI look through my uploaded papers for the answer",
+        "find the right page in a pile of pdfs",
+        "ask about my own documents"
+      ],
+      "definition": "A tool that lets a model search files you have provided and read the best matching passages before it answers. It finds pieces, not whole documents, so a question about everything can miss parts.",
+      "sentence": "The file search tool found the warranty clause but missed the exception two pages later.",
+      "method": "Search my files before answering, quote the passage with file name and page, and say clearly when the files do not contain the answer.",
+      "prompt": "Use the file search tool on the irrigation manuals I uploaded, and nothing else. What pressure range does the drip line on our tea plantation need? Quote the exact lines with file name and page. If two manuals disagree, show both with their dates. If the answer isn't there, write \"not in the files\" and list the phrases you tried.",
+      "use": "chat",
+      "asks": [
+        "thirty manuals and i need the bit about the fuse",
+        "which contract mentions the parking fee",
+        "it replied from memory and not from what i gave it",
+        "show me where in the binder it says that"
+      ]
+    },
+    {
+      "title": "Code interpreter",
+      "aka": [
+        "code execution tool",
+        "data analysis tool"
+      ],
+      "plain": [
+        "let the AI run real calculations on my spreadsheet",
+        "do the math with a program and not in its head",
+        "upload a file and get a chart"
+      ],
+      "definition": "A closed-off workspace in which a model writes code and runs it, for example to calculate, clean a file or draw a chart. The numbers come from running code instead of the model's guesswork.",
+      "sentence": "Ask it to use the code interpreter, because adding up two thousand rows in its head is how we got last month's total.",
+      "method": "Use code for every calculation. Check the file first for missing or strange values, show the code you ran, and say which rows you left out.",
+      "prompt": "I've attached orders.csv, a year of mosquito net sales with about 2,300 rows. Use the code interpreter for all of this. First show the columns, the missing values and any odd dates. Then give me weekly totals, the refund rate for each supplier, and one line chart. Tell me how many rows you left out and why. Don't explain causes the data can't show.",
+      "use": "chat",
+      "asks": [
+        "claude analyses my csv and plots it",
+        "chatgpt runs python by itself where",
+        "count exact rows rather than estimating",
+        "clean up a messy excel by upload",
+        "compound interest exact to the cent"
+      ],
+      "caution": "The code can run perfectly and still answer the wrong question, so check its assumptions.",
+      "listed": [
+        "https://sureprompts.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Questions and metrics"
+        }
+      ]
+    },
+    {
+      "title": "Programmatic tool calling",
+      "aka": [
+        "code mode",
+        "code execution with tools"
+      ],
+      "plain": [
+        "let the AI write one script that uses the tool a hundred times",
+        "stop filling the chat with every single result",
+        "loop over many lookups and return only the answer"
+      ],
+      "definition": "Letting the model write a short program that calls many tools, loops over the results and returns only the final answer. It saves time and context, because the raw results never pass through the conversation.",
+      "sentence": "Ninety separate lookups filled the whole context, but with programmatic tool calling we get back one short list.",
+      "method": "When a job needs many similar lookups, write one script that makes them, filters and sums the results, and returns only what I asked for.",
+      "prompt": "Our agent checks lifeguard shifts by calling get_shifts(person, week) 120 times, and every reply lands in the conversation. Switch this job to programmatic tool calling: the model writes one Python script that loops over 30 people and four weeks, adds up the hours and returns only those above 48 a week. Run it in a sandbox where that function is the only way out. Log each call. Compare tokens, time and results with the old way.",
+      "use": "code",
+      "asks": [
+        "200 orders to check and each lookup lands in the chat",
+        "cloudflare blog about writing typescript for tools",
+        "agent spends 100k tokens on raw results",
+        "for loop around my crm search",
+        "filter inside the sandbox and show only the sum"
+      ],
+      "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling"
+    },
+    {
+      "title": "Structured output",
+      "aka": [
+        "structured response",
+        "schema-constrained output"
+      ],
+      "plain": [
+        "give me the answer as fields and not as a paragraph",
+        "my program needs the same format every time",
+        "turn this message into neat data"
+      ],
+      "definition": "A model's answer in a fixed data structure, such as JSON with named fields, so that software can use it directly. Some services only ask the model to follow it, while others enforce the schema as it writes.",
+      "sentence": "Ask for structured output, or somebody will have to copy the apartment numbers out of forty friendly paragraphs.",
+      "method": "Return only data in the fields I list, with the same names and types every time. Use null for anything not stated, and add no comments around it.",
+      "prompt": "Read this message to a tenant association and return structured output only, a JSON list with one object per problem: apartment, problem, since, urgency (low, normal, high), quote. \"Hi, it's Jamal from 4B, the light on the stairs has been out since Tuesday and my son tripped. Also my faucet drips, no rush.\" Use null for anything the message doesn't say.",
+      "use": "chat",
+      "asks": [
+        "always the same keys name price stock please",
+        "my app crashes since the reply is prose",
+        "fill a database row from an email",
+        "pydantic class as the shape of the reply",
+        "every product review as category and stars"
+      ],
+      "caution": "A perfect format says nothing about whether the values are right.",
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://arize.com/glossary/"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "AI-assisted coding"
+        }
+      ]
+    },
+    {
+      "title": "JSON mode",
+      "aka": [
+        "JSON output mode"
+      ],
+      "plain": [
+        "make it reply with only curly bracket data",
+        "stop it adding friendly text before the data",
+        "my program breaks on the AI's answer"
+      ],
+      "definition": "A setting that makes a model return valid JSON and nothing else. It controls the syntax only: field names, types and values can still be wrong unless you also enforce a schema.",
+      "sentence": "JSON mode fixed the crashes, but it still calls the same field \"animal\" one day and \"species\" the next.",
+      "method": "Return one valid JSON object with exactly the keys I name, and no text before or after it. Keep every key, even when its value is null.",
+      "prompt": "Our feeding log for zookeepers crashes about once a day, because the model writes \"Sure, here is your data\" before the object. Turn on JSON mode in classify.py. Name the keys in the prompt: species, food, grams, time. Raise the output limit so that long answers aren't cut in half. After parsing, still check that all four keys exist and that grams is a number, and explain in a short comment why that check is needed.",
+      "use": "code",
+      "asks": [
+        "json.loads fails because it says sure here you go",
+        "triple backticks around the braces",
+        "how do i switch on response format in openai",
+        "closing brace is missing at the end",
+        "it parses but the keys are wrong"
+      ],
+      "listed": [
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Strict mode",
+      "aka": [
+        "strict schema mode"
+      ],
+      "plain": [
+        "the AI must fill in my form exactly with no extra fields",
+        "no more missing commas or made up columns",
+        "force the reply to fit the template every time"
+      ],
+      "definition": "A setting that limits a model's output or tool inputs to what the given schema allows: the right fields, types and choices, nothing else. It controls the shape and says nothing about whether the values are true.",
+      "sentence": "Strict mode fixed the broken JSON, and now we get perfectly formatted wrong prices.",
+      "method": "Return only the fields in my schema, with the right types and allowed values, no added text, and null where the source gives nothing.",
+      "prompt": "Turn on strict mode for parse_order() in our TypeScript service. The schema is a list of items, each with name, quantity (integer), unit (box, bag or piece) and delivery_date (ISO date or null). No extra fields. Check our provider's current docs for what strict mode supports before you write code. Test it with \"two boxes of frozen dumplings and, oh, four bags of ice, whenever suits you\".",
+      "use": "code",
+      "asks": [
+        "the import crashes because one answer had a friendly note at the end",
+        "sometimes price is a word and sometimes a number",
+        "it invents a box called remarks",
+        "one result in fifty cannot be read by our software"
+      ],
+      "caution": "A refusal or an answer cut off by the length limit can still break the format, so handle both."
+    },
+    {
+      "title": "Nullable field",
+      "aka": [
+        "allow null"
+      ],
+      "plain": [
+        "let a box on the form stay empty when the info is missing",
+        "stop the AI from inventing a phone number",
+        "say nothing there instead of guessing"
+      ],
+      "definition": "A data field that may hold null, meaning no value, so a model can report that something is absent. An optional field is different: it may be left out altogether.",
+      "sentence": "Make the fax number a nullable field, or the model will happily make one up.",
+      "method": "Use null when the source does not give a value. Never guess, and never write zero, \"unknown\" or an empty text instead.",
+      "prompt": "Our Pydantic schema in register.py reads handwritten pages from a park ranger's trail register, and the model invents phone numbers. Make phone, license plate and return time each a nullable field that must still appear in the output. Name and start time can't be null. Add a reason, \"unreadable\" or \"not given\", next to every null. Test a page with no phone.",
+      "use": "code",
+      "asks": [
+        "half the business cards have no email and it makes one up",
+        "an unknown birthday turned into january first",
+        "what should it put if the receipt shows no date",
+        "zero and blank are not the same"
+      ]
+    },
+    {
+      "title": "Output parser",
+      "aka": [
+        "response parser"
+      ],
+      "plain": [
+        "pull the useful part out of the AI's reply",
+        "turn its text into data my code can use",
+        "what if it adds extra words around the answer"
+      ],
+      "definition": "Code that reads a model's text and turns it into data a program can use, such as a list, a number or an object. A good one also notices broken replies and reports them, instead of guessing.",
+      "sentence": "The output parser choked because the model put its list inside a code block this time.",
+      "method": "Extract only the values I need from the text, accept small format differences, and raise a clear error when something required is missing.",
+      "prompt": "Write an output parser in TypeScript for our review bot. Replies should contain \"VERDICT: pass\" or \"VERDICT: fail\" and a list of reasons. Accept lower case, extra sentences and code fences. Be strict where it counts: with no verdict, two verdicts or an unknown word, throw an error that includes the reply. Never fall back to \"pass\". Add ten test strings, half of them messy.",
+      "use": "code",
+      "asks": [
+        "regex keeps failing on the models reply",
+        "strip the markdown fence before loading",
+        "retry if the reply cannot be read",
+        "grab the figure after the word total",
+        "bullet lines into a python array"
+      ],
+      "listed": [
+        "https://aman.ai/primers/ai/context-engineering/"
+      ]
+    },
+    {
+      "title": "Repair prompt",
+      "aka": [
+        "re-ask",
+        "reask"
+      ],
+      "plain": [
+        "show the AI its error and ask it to fix it",
+        "send the broken answer back with what went wrong",
+        "try again but with the reason"
+      ],
+      "definition": "A follow-up message, usually sent by code, that gives the model its faulty output and the exact error so that it can correct that part. It needs a limit, or it may go around forever.",
+      "sentence": "One repair prompt fixes most bad dates, and after the second one a person looks at it.",
+      "method": "Fix only what the error message names, leave every other value as it was, and return the whole corrected result.",
+      "prompt": "This is a repair prompt. Your last answer failed two checks: {\"invoice\": \"R-208\", \"lines\": [40.00, 38.50, 30.00], \"total\": 118.50, \"currency\": \"euro\"}. First, the total must equal the sum of the lines. Second, the currency must be EUR, USD or GBP. Fix these two values only and leave the rest alone. Return the complete JSON object, with no explanation before or after it.",
+      "use": "chat",
+      "asks": [
+        "the reply missed a bracket and our program choked",
+        "how many chances should i give it to get the format right",
+        "the date it returned was march 32nd",
+        "one bad value and i do not want to start over"
+      ]
+    },
+    {
+      "title": "Model Context Protocol",
+      "aka": [
+        "MCP"
+      ],
+      "plain": [
+        "one standard plug between AI apps and my other tools",
+        "connect the assistant to my files and database without custom code",
+        "how do AI programs talk to outside services"
+      ],
+      "definition": "An open standard for connecting AI apps to outside tools and data. A service is wrapped once as a server, and any app that speaks the protocol can then use it, instead of needing custom code for each pair.",
+      "sentence": "If your booking system speaks MCP, our assistant can use it this week without a custom integration.",
+      "method": "Connect tools through a shared open standard instead of one-off code. Expose only what is needed, and ask me before any action that changes data.",
+      "prompt": "Explain the Model Context Protocol to Fergus, who looks after the software at a river lock. He has three AI apps and five sources: boat bookings, water levels, tide tables, staff shifts and repair notes. Count how many custom links he'd need without it and how many pieces with it. Say what he would have to build first, and what the protocol does not solve, such as wrong data or a careless permission. Use one everyday comparison, not three. Under 250 words.",
+      "use": "chat",
+      "asks": [
+        "usb c for ai what do they mean",
+        "claude desktop with my github",
+        "write one integration for cursor and claude and chatgpt",
+        "who invented this anthropic thing",
+        "is it only an api with another name"
+      ],
+      "caution": "The specification changes, so check the current version before you build on an example.",
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding",
+        "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Coding agents and permissions"
+        }
+      ]
+    },
+    {
+      "title": "MCP server",
+      "aka": [
+        "tool server"
+      ],
+      "plain": [
+        "a small program that gives the AI access to my app",
+        "let my assistant search our music library",
+        "make my service usable by any AI tool"
+      ],
+      "definition": "A program that offers tools, data or ready-made prompts to AI apps through the Model Context Protocol. It can run on your own computer or, as a remote server, online for many users.",
+      "sentence": "The library already has an MCP server, so your assistant can look up a book without scraping the site.",
+      "method": "Offer a few well-described actions instead of the whole system. Check every input, keep reading separate from changing, and return short, clear results.",
+      "prompt": "Build an MCP server in Python with the official SDK for a radio station's music library, a SQLite file. Two tools: search_tracks(text, max_minutes), which only reads, and add_to_playlist(track_id, show), which writes and is marked as such. Limit results to 20, use query parameters instead of pasted text in the SQL, and return helpful errors. It runs locally over standard input and output. Include the settings needed to connect it to a chat app and one test for each tool.",
+      "use": "code",
+      "asks": [
+        "expose our booking system to claude",
+        "python sdk hello world with a tool decorator",
+        "where do i put the json config for claude desktop",
+        "host one for my customers with login",
+        "is a random one from github safe"
+      ],
+      "caution": "Install one only from a source you trust. It can run code and slip instructions to your assistant.",
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://langfuse.com/docs/glossary.md"
+      ]
+    },
+    {
+      "title": "MCP client and host",
+      "aka": [
+        "MCP client",
+        "MCP host",
+        "host application"
+      ],
+      "plain": [
+        "which part is the app and which part is the connection",
+        "who asks for my permission when a tool runs",
+        "what sits between my AI program and the service"
+      ],
+      "definition": "The host is the AI app you use, such as a chat program or a code editor. Inside it, each client handles the connection to one MCP server. The host controls permissions and what the model gets to see.",
+      "sentence": "Your editor is the host, and it starts a separate MCP client for each of those four servers.",
+      "method": "Name the app, the connector inside it and the outside service separately. Say which one holds the login, which asks permission and which sees the data.",
+      "prompt": "Use my setup to teach me MCP client and host. I have one AI chat app connected to three servers: my calendar, a database of old map puzzles, and a folder on my laptop. How many hosts, clients and servers is that? Draw it as a simple text diagram. Then trace the question \"Which puzzles did I sell on days I was at the market?\" step by step, and mark who asks my permission and where each login is kept.",
+      "use": "chat",
+      "asks": [
+        "is cursor the server or something else",
+        "draw me the three roles",
+        "who starts the connection claude desktop or my script",
+        "which side keeps the conversation",
+        "building my own chat app that talks to those servers"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "MCP resources and prompts",
+      "aka": [
+        "MCP resource",
+        "MCP prompt"
+      ],
+      "plain": [
+        "give the AI documents to read and not only actions",
+        "ready-made requests that users can pick from a menu",
+        "what can a server offer besides tools"
+      ],
+      "definition": "Two things an MCP server can offer besides tools. Resources are data that an app can read, such as files or records. Prompts are ready-made request templates a person can pick. Tools are actions the model calls.",
+      "sentence": "The opening hours don't need a tool, just expose them as an MCP resource the app can load.",
+      "method": "Sort what you offer into three groups: information to read, actions to run, and ready-made requests a person can choose. Keep each group separate and clearly named.",
+      "prompt": "Our city library's MCP server has only tools, eleven of them, and the model gets confused. Sort these into tools, MCP resources and prompts, one reason each: opening hours, a catalog record by ISBN, reserve a book, cancel a reservation, a \"reading list for a ten-year-old\" template, the house rules. Then write the TypeScript for one resource and one prompt with the official SDK, including the text a librarian sees in the menu.",
+      "use": "code",
+      "asks": [
+        "slash menu entries from my server",
+        "attach a log file without a function call",
+        "uri scheme for my notes",
+        "template for a code review shipped with the server",
+        "tools list is there what are the other two lists"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "MCP sampling",
+      "aka": [],
+      "plain": [
+        "the connected tool borrows my AI to write or think for it",
+        "a server asks my app to run the model",
+        "no separate key needed because it uses mine"
+      ],
+      "definition": "A Model Context Protocol feature in which a server asks the host app's model to generate text, so the server needs no model access itself. The host stays in control and should let the user review each request.",
+      "sentence": "We dropped MCP sampling when the spec deprecated it, and the server now calls a model with its own key.",
+      "method": "List every place where a server asks the host's model for text, show what data it sends, and propose a direct model call instead.",
+      "prompt": "Find every use of MCP sampling in this repo, a TypeScript server. The July 2026 specification deprecates it, so plan the move to direct calls to a model provider. For each use, show the file, what text is sent and who approves it now. Then migrate only summarize_notes(): key from an environment variable, at most 800 output tokens, a timeout, and a clear error if the key is missing. Read the current spec and our SDK's notes first.",
+      "use": "code",
+      "asks": [
+        "why did a plug-in want sentences from my chatbot",
+        "the add-on needs summaries and has no account",
+        "who is billed when the other service makes the robot think",
+        "is this old trick still safe to build on"
+      ],
+      "caution": "Deprecated in the July 2026 version of the protocol and open to removal from July 2027. New servers should call a model provider directly.",
+      "source": "https://modelcontextprotocol.io/specification/2026-07-28/deprecated.md"
+    },
+    {
+      "title": "Elicitation",
+      "aka": [
+        "MCP elicitation"
+      ],
+      "plain": [
+        "the tool stops and asks me for a missing detail",
+        "pop up a small form in the middle of a task",
+        "ask instead of guessing which clinic I mean"
+      ],
+      "definition": "A feature of the Model Context Protocol: when a server lacks something it needs partway through a task, it asks the user through the app, often with a short form. The user can answer, decline or cancel.",
+      "sentence": "Use elicitation for the clinic location, because guessing wrong sends someone across town.",
+      "method": "When a needed detail is missing, pause and ask me for just that, with choices where possible. Say why you need it, and accept no as an answer.",
+      "prompt": "Add elicitation to the book_visit tool of our clinic's MCP server, written in TypeScript. If someone says \"book me a checkup\" without a clinic or a day, the server asks for both in one short form: a list of three clinics and a date. Handle all three endings: accepted, declined and canceled. Follow the current specification, since the 2026-07-28 version changed how servers ask for input. Test a request with nothing missing too, because it must not ask at all.",
+      "use": "code",
+      "asks": [
+        "mid run form for a missing shipping address",
+        "server wants to ask do you mean paris texas",
+        "accept decline cancel answers",
+        "login page opened from a tool",
+        "user confirms the date before the booking continues"
+      ],
+      "caution": "Never collect passwords, card numbers or access keys in such a form.",
+      "source": "https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation"
+    },
+    {
+      "title": "MCP gateway",
+      "aka": [
+        "tool gateway"
+      ],
+      "plain": [
+        "one guarded door between our AI and all the connected tools",
+        "see in one place who used what",
+        "central switch to block a risky add-on"
+      ],
+      "definition": "A single service placed between AI apps and many MCP servers. Every call passes through it, so a company can manage sign-in, permissions, logs, limits and the list of approved servers together.",
+      "sentence": "Nothing reaches payroll except through the MCP gateway, so start with its logs.",
+      "method": "Route every tool call through one checkpoint that verifies who is asking, what is allowed and what gets logged, and deny anything unlisted.",
+      "prompt": "We have 45 staff, 12 MCP servers and no idea who uses what. Is an MCP gateway worth it for us, or too much? Follow one request, \"Which storage crates go out tomorrow?\", through the gateway step by step. Then list the six settings to get right on the first day, such as approved servers, sign-in and masking of personal data. Say what stops working if the gateway goes down, and what a simpler setup would look like.",
+      "use": "chat",
+      "asks": [
+        "staff hook up whatever integrations they like",
+        "how do i record each request the robots make",
+        "one password for twelve outside programs",
+        "legal wants to cut off a vendor within a minute"
+      ]
+    },
+    {
+      "title": "MCP transport",
+      "aka": [
+        "stdio transport",
+        "Streamable HTTP",
+        "Streamable HTTP transport"
+      ],
+      "plain": [
+        "how do messages travel between the app and the server",
+        "run the tool on my laptop or somewhere online",
+        "one shared copy instead of twelve installs"
+      ],
+      "definition": "The channel that carries messages between an AI app and an MCP server. Local servers usually use standard input and output, called stdio, on the same computer. Remote ones use Streamable HTTP over a network.",
+      "sentence": "It works on your laptop because the server uses the stdio transport, but the whole depot will need HTTP.",
+      "method": "Run the tool locally when only one person needs it, and over the network when many do. In the second case, add login, encryption and logging first.",
+      "prompt": "Our MCP server for a bus depot runs over stdio on twelve laptops, and every update means twelve installs. Change the MCP transport to Streamable HTTP so that there is one shared copy, and keep stdio for local tests. List what changes in server.ts, how staff log in, and how we check where requests come from. Make sure nothing but protocol messages goes to standard output in stdio mode, since a stray print breaks it. Then write a one-page moving plan with a way back.",
+      "use": "code",
+      "asks": [
+        "print statement breaks my local server",
+        "sse is deprecated what now",
+        "local command or url in the config",
+        "put it behind https for the whole team",
+        "which one for docker"
+      ],
+      "caution": "Don't start a new server on the older HTTP+SSE transport, which is deprecated.",
+      "source": "https://modelcontextprotocol.io/specification/2026-07-28/changelog"
+    },
+    {
+      "title": "Agent2Agent protocol",
+      "aka": [
+        "A2A",
+        "A2A protocol"
+      ],
+      "plain": [
+        "let our assistant talk to another company's assistant",
+        "bots from different makers working together",
+        "how does one AI ask another AI for help"
+      ],
+      "definition": "An open standard that lets agents built by different makers find each other, hand over tasks and report progress. Each agent publishes a card saying what it can do and how to reach it.",
+      "sentence": "Their delivery agent speaks A2A, so ours can ask it for a pickup without us seeing their system.",
+      "method": "When another agent takes over part of the job, state the task, the limits, the expected result and how progress is reported. Verify who it is first.",
+      "prompt": "Walk me through the Agent2Agent protocol with one example: our map puzzle shop has an agent, and a delivery firm has its own. Our agent needs a pickup from a windy pier before the 16:00 boat. Show the delivery agent's card in short form, the task we send, two progress updates, the final result, and what happens if the van can't come. Mark which parts would use MCP instead. End with what our shop should verify before trusting a stranger's agent.",
+      "use": "chat",
+      "asks": [
+        "google standard for bots talking to bots",
+        "our travel agent bot needs the hotels bot",
+        "agent card json",
+        "difference to the anthropic one for tools",
+        "long job handed to a partner firms bot and status updates"
+      ],
+      "source": "https://www.ibm.com/think/topics/agent2agent-protocol"
+    },
+    {
+      "title": "Agent Client Protocol",
+      "aka": [
+        "ACP"
+      ],
+      "plain": [
+        "use any coding AI inside any editor",
+        "a common plug between the code window and the AI helper",
+        "one way to connect so nobody builds it twice"
+      ],
+      "definition": "An open standard that lets code editors and coding agents work together, so an agent that speaks it can run in every editor that does. It carries prompts, file edits, permission requests and progress.",
+      "sentence": "Our agent speaks the Agent Client Protocol, so you can keep the editor you already like.",
+      "method": "Keep the agent separate from the editor, send edits and permission requests through the shared protocol, and avoid code for one editor only.",
+      "prompt": "Plan support for the Agent Client Protocol in our command-line coding agent, written in Rust. Read the current spec first and name the version you used. The agent should run as a subprocess of the editor and exchange JSON-RPC messages over stdin and stdout. Show the message order for one session: start, a request, a proposed edit to two files, a permission question before running tests, and a cancel. List what we can reuse from the terminal version. No code yet.",
+      "use": "code",
+      "asks": [
+        "i like this ide but want a different bot in it",
+        "our team wrote a programming robot and customers use five other apps",
+        "like a usb port for assistants that write software",
+        "why must i leave my screen to chat with it"
+      ],
+      "caution": "ACP has also stood for Agent Communication Protocol and Agentic Commerce Protocol, so write the full name once.",
+      "source": "https://agentclientprotocol.com/"
+    },
+    {
+      "title": "Agent card",
+      "aka": [
+        "A2A agent card"
+      ],
+      "plain": [
+        "a small public page that tells other bots what this bot can do",
+        "business card for a robot",
+        "where to reach it and how to sign in"
+      ],
+      "definition": "A public JSON file, defined by the Agent2Agent protocol, that describes an agent: its name, skills, address and how to authenticate. Other agents read it before deciding whether and how to work with it.",
+      "sentence": "Their agent card promises same-day quotes, but the address in it returns an error.",
+      "method": "Describe the agent for other software: its purpose, each skill with an example, its address, the sign-in method, and what it will not do.",
+      "prompt": "Write an agent card for the quoting agent of a glazier's workshop. Skills: quote a window pane from its size in mm and the glass type; give the delivery date; say from a photo whether a pane can be repaired. It takes no payments and no emergencies. Callers sign in with OAuth. Follow the current A2A specification, name the version, validate the JSON against its schema, and list what I must fill in myself. Leave out anything internal, such as cost prices.",
+      "use": "code",
+      "asks": [
+        "how would a supplier's assistant find ours",
+        "what should we publish so a stranger's program can order",
+        "where on our website do i list its abilities",
+        "is it safe to announce this to the whole internet"
+      ],
+      "caution": "A card only makes claims. Check who published it before you send that agent any data.",
+      "source": "https://aaif.io/blog/a2a-v1-0-a-builder-s-guide-part-1-discovery-tasks-and-clients"
+    },
+    {
+      "title": "Agent-User Interaction Protocol",
+      "aka": [
+        "AG-UI"
+      ],
+      "plain": [
+        "show in the app what the AI is doing live",
+        "a common way for a bot to talk to my website screen",
+        "the page updates while the robot works"
+      ],
+      "definition": "An open protocol in which an agent sends a stream of standard events, such as run started, text, tool call and state change, so that any app can show the work live and let people steer it.",
+      "sentence": "Because the backend speaks AG-UI, swapping the agent didn't touch the front end at all.",
+      "method": "Send the agent's progress to the screen as standard events: start, text, tool use, state change, finish or error, and let the user cancel.",
+      "prompt": "Connect our Python agent to the React shop page with AG-UI. Show run started, each tool call under a friendly name (\"Checking trail shoe sizes\"), text as it arrives, the changing cart, and a clear finish or error. Use the official SDK and check the event names in its current docs. Every run must end with finished or error, even if the server crashes. Add a cancel button. Test with a recorded run of 40 events and one that breaks off in the middle.",
+      "use": "code",
+      "asks": [
+        "visitors stare at a spinner for a minute",
+        "how do i push each stage to my react site",
+        "let people press cancel in the browser",
+        "put up the search then the result then the draft"
+      ],
+      "caution": "A2UI is a different standard: it describes the interface pieces that an agent sends, not the run's events.",
+      "source": "https://docs.ag-ui.com/concepts/events"
+    },
+    {
+      "title": "Agent payment protocol",
+      "aka": [
+        "AP2",
+        "Agent Payments Protocol"
+      ],
+      "plain": [
+        "let a bot buy something for me with proof that i said yes",
+        "rules for a robot with a wallet",
+        "who is to blame when the AI orders the wrong thing"
+      ],
+      "definition": "Rules that let an agent pay on someone's behalf with proof of what that person agreed to, such as a signed record of the item and price limit. AP2, the Agent Payments Protocol, is a well-known open one.",
+      "sentence": "With AP2, the shop should be able to see exactly what the customer signed off on.",
+      "method": "Before any purchase, show the item, seller, total and limit, get my explicit approval, and keep a record of exactly what I approved.",
+      "prompt": "Explain an agent payment protocol through one purchase: I tell my assistant to buy four winter tires, size 205/55 R16, for at most $520 including fitting. Who signs what, and what do the shop, the card company and the agent each see? Then take three cases: the price is $535, the wrong size arrives, and I never approved anything. Say what comes from a published standard and what differs by provider or country. Don't buy anything.",
+      "use": "chat",
+      "asks": [
+        "my assistant should reorder printer paper under 50 dollars by itself",
+        "the bank says it was me and it never was",
+        "how would a shop know the robot may spend",
+        "can i set a ceiling that ends next month"
+      ],
+      "caution": "The standards are young, and liability differs by country and card network. Read your provider's terms before letting an agent spend.",
+      "source": "https://ap2-protocol.org/ap2/specification/"
+    },
+    {
+      "title": "Connector",
+      "aka": [
+        "integration",
+        "app connection"
+      ],
+      "plain": [
+        "link my calendar to the assistant",
+        "let it read my mail or files directly",
+        "stop copying and pasting from my other apps"
+      ],
+      "definition": "A ready-made link between an AI assistant and an outside service, such as mail, a calendar or cloud files. You sign in once and choose what it may do, and the assistant can then read or act there.",
+      "sentence": "Turn on the calendar connector and you can stop pasting your week into the chat.",
+      "method": "Read what you need straight from my connected apps, name the item each fact came from, and change nothing there unless I ask. Say so if a connection is missing.",
+      "prompt": "Use my calendar connector and nothing else. List next week's meetings that have more than five people or no description, with day, time and organizer. For each, write a short note asking for an agenda, but don't send, move or decline anything. If the connector is off or shows only part of the week, tell me instead of filling the gaps.",
+      "use": "chat",
+      "asks": [
+        "claude cannot see my google drive how do i switch it on",
+        "sign in with slack once",
+        "revoke access to my mailbox",
+        "does it read all my mails or only what i ask",
+        "admin must enable it for the company"
+      ],
+      "caution": "Give it the narrowest access that works, and switch off the ones you no longer use.",
+      "listed": [
+        "https://www.skills.lc/diegosouzapw/awesome-omni-skill/diegosouzapw-awesome-omni-skill-skills-design-ai-interaction-patterns-skill-md"
+      ]
+    },
+    {
+      "title": "Plugin",
+      "aka": [
+        "extension",
+        "add-on",
+        "plug-in"
+      ],
+      "plain": [
+        "a pack I can install to give the assistant new abilities",
+        "add extra features to my AI app",
+        "share our team's setup with one click"
+      ],
+      "definition": "A package you install to give an assistant or app new abilities. For AI tools it can bundle instructions, commands and connections to other services, so a whole way of working arrives in one step.",
+      "sentence": "Winston made a plugin of our newsletter routine, so new volunteers just install it and start.",
+      "method": "Suggest which of my repeated steps belong together in one installable package. For each part, say what it adds and what access it needs.",
+      "prompt": "Plan a plugin for a tenant association that writes a monthly newsletter with an AI assistant. It should hold our template, a check that no full names or apartment numbers slip in, a command called /newsletter, and a link to the shared photo folder. For each part, say what it is, what permission it needs and what could go wrong. Then write the text people read before installing, including how to remove it. The volunteers are not technical.",
+      "use": "chat",
+      "asks": [
+        "browser thing that summarises pages for me",
+        "what do i add to wordpress for chat",
+        "bundle our commands for new colleagues",
+        "is it safe to install one from a stranger",
+        "too many slow my editor down"
+      ],
+      "caution": "It runs with your access, so check who made it and what it asks for.",
+      "listed": [
+        "https://microsoft.github.io/Microsoft-AI-Decision-Framework/docs/glossary.html",
+        "https://www.soundverse.ai/glossary"
+      ]
+    },
+    {
+      "title": "Permission scope",
+      "aka": [
+        "access scope",
+        "OAuth scope"
+      ],
+      "plain": [
+        "exactly what a connected app may see or change",
+        "give it my calendar but not my email",
+        "the list on the screen before i click allow"
+      ],
+      "definition": "The defined set of things a connection may read or change, such as viewing one calendar without sending mail. A narrow one limits the damage if an agent makes a mistake or is tricked.",
+      "sentence": "It wanted full mailbox access, so I sent it back for a smaller permission scope.",
+      "method": "Request the smallest set of rights that the task needs, explain each one in plain words, and refuse or remove anything extra.",
+      "prompt": "Check this permission scope request before I click Allow. A volunteer sign-up app wants to read my calendar, change my calendar, read all my email, send email as me, see my contacts, and keep access while I'm away. Its job is to put 12 shifts in one calendar and remind people. For each item, say needed, not needed or ask the maker, with a reason. How can I test the app with the least access?",
+      "use": "chat",
+      "asks": [
+        "why does a weather app want my contacts",
+        "it can open everything when it only needs one folder",
+        "how do i shrink what the robot gets into",
+        "what did i agree to when i pressed yes"
+      ]
+    },
+    {
+      "title": "Read-only mode",
+      "aka": [
+        "view-only access"
+      ],
+      "plain": [
+        "you may look but do not touch anything",
+        "check my records without changing them",
+        "I am scared it will delete something"
+      ],
+      "definition": "A way of working in which an AI or a person can look at files and data but can't change, send or delete anything. It is the safe way to begin on something that matters.",
+      "sentence": "Keep it in read-only mode for the first week and see whether its suggestions are any good.",
+      "method": "Look, search and compare, but change nothing. Give me every suggested change as a draft that I can review and carry out myself.",
+      "prompt": "Stay in read-only mode for this whole session. The database belongs to a paint shop, it is live, and Dariusz is taking orders on it now. Find customers who are stored twice under different spellings. Run SELECT statements only, one at a time, each with a limit. Give me the number of likely pairs, ten examples with your reason, and the SQL that would merge them as plain text for Dariusz to review. If a query could slow the shop down, ask first.",
+      "use": "code",
+      "asks": [
+        "let the intern see the ledger with no editing",
+        "select only database user",
+        "bot may browse my calendar but no new events",
+        "explore the repo and leave every file alone",
+        "viewer role in google docs"
+      ],
+      "caution": "An instruction is not a lock. Use a login that has no right to write."
+    },
+    {
+      "title": "Side effect",
+      "aka": [
+        "write action"
+      ],
+      "plain": [
+        "the AI really changed something out there",
+        "sending or deleting or paying instead of just looking",
+        "things that stay after the chat is closed"
+      ],
+      "definition": "A lasting change that a tool makes outside the conversation, such as a sent message, a deleted file or a payment. Reading causes none, so calls that do cause one deserve a check before they run.",
+      "sentence": "Is there any side effect if I run this twice, or does it only read?",
+      "method": "Before running anything, say which steps change something outside this conversation, and run only the read-only ones until I approve the rest.",
+      "prompt": "Mark every side effect in the 11 tools in our tools/ folder: what changes, where, and whether it can be undone. Read the code, because the docs are old. Then add a dry-run option to each of those tools, so it prints what it would do and touches nothing. Write a test that fails if a dry run reaches the network or the disk.",
+      "use": "code",
+      "asks": [
+        "i was only testing and forty people got a text",
+        "does this command touch the live shop",
+        "it printed real labels during my trial",
+        "how can i rehearse the script with no consequences"
+      ]
+    },
+    {
+      "title": "Idempotent action",
+      "aka": [
+        "idempotent operation",
+        "repeat-safe action"
+      ],
+      "plain": [
+        "doing it twice by accident must change nothing",
+        "the bot tried again and sent everything three times",
+        "make retries harmless"
+      ],
+      "definition": "An action that has the same effect whether it runs once or several times. Agents often retry after a lost connection, so each request carries a unique label, an idempotency key, that lets the system spot a repeat.",
+      "sentence": "Make the refund an idempotent action before you let any agent near the retry button.",
+      "method": "Before repeating an action, check whether it already happened. Give each request its own fixed label, and reuse that label when you retry the same request.",
+      "prompt": "Our agent retries when the connection drops, and last month it sent the same newsletter three times. Make send_newsletter an idempotent action. The key is built from the issue number and the mailing list. The tool stores the key with the result. A second call with the same key returns the first result and sends nothing, and the same key with different text is an error. Test two calls at the same moment. Then explain what happens if the server dies between sending and saving.",
+      "use": "code",
+      "asks": [
+        "clicked pay twice and got charged twice",
+        "webhook arrives three times and creates three orders",
+        "is it safe to run the script again",
+        "order key so a retry makes no second parcel",
+        "elevator button pressed ten times"
+      ]
+    }
+  ]
+}

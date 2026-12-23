@@ -1,0 +1,836 @@
+{
+  "topic": "Data preparation and features",
+  "art": "data",
+  "entries": [
+    {
+      "title": "Feature",
+      "aka": [
+        "Input variable",
+        "Predictor",
+        "Independent variable"
+      ],
+      "plain": [
+        "one piece of information the model looks at",
+        "a column used to make the guess",
+        "what facts should I give it to decide"
+      ],
+      "definition": "One measurable input that a model uses to make its prediction, such as age, price or hour of the day. All the inputs for one example, listed together, are called a feature vector.",
+      "sentence": "Add day of the week as a feature, since half our umbrella sales happen on Saturdays.",
+      "method": "List the inputs the prediction should use, say how each is measured and when it is known, and drop any that would not be available in time.",
+      "prompt": "My umbrella stall is on a subway platform, and every morning I guess how many to carry up from the storeroom. Suggest ten inputs for a model that guesses for me. For every feature give the exact measurement, where I would get it, whether I know it by 7 a.m., and how useful you expect it to be. Weather above ground and train delays both matter. Mark two that sound clever but would probably add nothing.",
+      "use": "chat",
+      "asks": [
+        "predict house price what should go in",
+        "x and y in sklearn what is x",
+        "is postcode useful to the net",
+        "spreadsheet headings used to guess churn",
+        "which measurements of a flower does it need"
+      ],
+      "caution": "In software teams a feature is something the product can do. In AI it is an input the model reads.",
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_probability_and_statistics",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Feature engineering",
+      "aka": [],
+      "plain": [
+        "turn raw columns into more useful ones",
+        "make better clues for the model from what I already have",
+        "work out new numbers like days since the last visit"
+      ],
+      "definition": "Creating better inputs for a model from raw data, using what you know about the subject. From a plain timestamp you might make \"is it a holiday\" or \"days since the last visit\".",
+      "sentence": "A weekend of feature engineering beat the bigger model, because \"hours since snowfall\" says more than a date.",
+      "method": "Create new inputs from the raw data that capture what an expert would look at, use only information known in time, and test each one's benefit.",
+      "prompt": "rescue_calls.csv has timestamp, slope, temperature, new snow in cm, and lift visitors per hour. Our ski patroller says accidents cluster late in the day, after a thaw and refreeze, and on crowded slopes. Do the feature engineering in pandas: one clearly named column per hunch, then show how much each one improves recall over the baseline.",
+      "use": "code",
+      "asks": [
+        "have birthday but want age",
+        "weekend flag from a date",
+        "price per square metre for my housing model",
+        "kaggle trick to climb the ranking",
+        "ratio of returns to orders for each customer"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Feature selection",
+      "aka": [
+        "Variable selection"
+      ],
+      "plain": [
+        "throw out the columns that do not help",
+        "which of these 200 inputs really matter",
+        "make the model simpler by using fewer facts"
+      ],
+      "definition": "Choosing which inputs to keep and which to drop, so that the model is simpler, faster and less distracted by useless columns. It picks from existing inputs rather than creating new ones.",
+      "sentence": "We went from 140 columns to 12 with feature selection and lost nothing you could measure.",
+      "method": "Rank the inputs by how much they help on unseen data, remove the weak and duplicated ones, and confirm that the score holds up.",
+      "prompt": "Too many inputs: 140 columns for 2,600 hearing aid returns. Do feature selection in scikit-learn. Drop columns with a single value, then one of each pair with correlation above 0.95 (tell me which you kept), then use recursive elimination with cross-validation. Do all of it inside the folds, not before splitting. Give me the score at 140, 40, 20, 10 and 5 columns, and recommend the smallest set that stays within one standard error of the best.",
+      "use": "code",
+      "asks": [
+        "500 sensors and only 80 machines",
+        "which lab values can we stop paying for",
+        "does shoe size help predicting income",
+        "model slower with every extra field",
+        "which survey questions can i delete"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Feature extraction",
+      "aka": [],
+      "plain": [
+        "boil a photo or a sound down to a few useful numbers",
+        "pull the key measurements out of raw files",
+        "summarize each recording so a computer can compare it"
+      ],
+      "definition": "Turning raw data such as sound, images or text into a small set of informative numbers. A recording of a piano string becomes its pitch, loudness and fade time, which a model can compare easily.",
+      "sentence": "Do the feature extraction on the phone, so that we send thirty numbers instead of a ten-second clip.",
+      "method": "Convert each raw item into a small set of meaningful measurements, explain what each one captures, and keep a link back to the original.",
+      "prompt": "Piano tuner here, with 800 WAV recordings of single strings. Write extract.py with librosa for feature extraction: pitch, distance from the target note in cents, loudness at the start, time to fade by half. One row per file in strings.csv. Skip silent or clipped recordings and list them.",
+      "use": "code",
+      "asks": [
+        "mfcc from my guitar clips",
+        "turn x rays into vectors with resnet then use svm",
+        "heart signal to pulse and variability",
+        "bag of words from reviews",
+        "fingerprint reduced to its ridges"
+      ],
+      "listed": [
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence",
+        "https://www.lightly.ai/glossary/optimization-algorithms"
+      ]
+    },
+    {
+      "title": "Feature store",
+      "aka": [],
+      "plain": [
+        "one shared place for the inputs our models use",
+        "compute a customer number once and reuse it everywhere",
+        "same input values in training and in the live app"
+      ],
+      "definition": "A shared system that computes, stores and serves the input values machine learning models use. Training jobs read past values from it and live services read current ones, so both follow the same definition.",
+      "sentence": "Before we buy a feature store, can we at least agree on what \"active customer\" means?",
+      "method": "Keep one written definition for each model input, compute it in one place, and use the same code for training and for live predictions.",
+      "prompt": "Two teams at a cookware repair subscription compute \"active customer\" differently: one uses 30 days since the last order, the other 45. We run three models, two of them once a night. Do we need a feature store, or would one shared table and a naming rule do? Name the sign that we have outgrown the simple version.",
+      "use": "chat",
+      "asks": [
+        "marketing and fraud teams count active buyers differently",
+        "predictions in production disagree with what my notebook gave",
+        "five people rewrote the same average spend query",
+        "serve fresh user stats to the api in milliseconds"
+      ]
+    },
+    {
+      "title": "Data preprocessing",
+      "aka": [
+        "Preprocessing"
+      ],
+      "plain": [
+        "get the raw data ready before training",
+        "put it in the right shape for the model",
+        "all the prep work between the file and the learning"
+      ],
+      "definition": "Everything done to raw data before a model can learn from it: fixing errors, filling gaps, converting text to numbers and putting values on similar scales. The same steps must be applied later to new data.",
+      "sentence": "Put the preprocessing in one pipeline, because last time the live app forgot to lowercase the names.",
+      "method": "Put every preparation step in one reusable pipeline, learn its settings from the training data only, and apply exactly the same steps to new data.",
+      "prompt": "Build one scikit-learn Pipeline for the data preprocessing of returns.csv. Numbers (price, days_kept): fill blanks with the median, then scale. Categories (color, shop, reason): fill blanks with \"unknown\", then one-hot, and ignore values never seen before. Dates: month and weekday. Refunds doubled in a month, so before anything is altered print how each column changed between May and June. Save the fitted pipeline with joblib and test it on three deliberately broken rows.",
+      "use": "code",
+      "asks": [
+        "resize all photos to 224 and scale to 0 1",
+        "lowercase and remove html from the reviews",
+        "what do i do with the csv before fit",
+        "order of steps imputer scaler encoder",
+        "audio trimming before the speech net"
+      ],
+      "listed": [
+        "https://www.lightly.ai/glossary/optimization-algorithms",
+        "https://roboflow.com/blog/glossary"
+      ]
+    },
+    {
+      "title": "Feature scaling",
+      "aka": [
+        "Data normalization",
+        "Feature normalization"
+      ],
+      "plain": [
+        "put all the numbers on the same kind of scale",
+        "salary in thousands drowns out age in years",
+        "make columns comparable before measuring distance"
+      ],
+      "definition": "Putting numeric inputs on similar ranges so that none dominates just because its numbers are bigger. Min-max scaling squeezes values into 0 to 1; standardization (z-score normalization) gives an average of 0 and a standard deviation of 1; robust scaling uses the median.",
+      "sentence": "Without feature scaling, income in dollars shouts so loudly that the model never hears age.",
+      "method": "Put numeric inputs on comparable ranges, fit the scale on the training data only, and state which method was used and why.",
+      "prompt": "Why does my k-nearest neighbors model think two customers are alike only when they spent the same amount? Columns: age (18 to 90), visits per year (0 to 30), total spent (0 to 45,000). Show the problem with three example customers and their distances. Then add feature scaling, and compare min-max, standardization and robust scaling, since a few people spend enormous sums. Which model types in scikit-learn would not need this at all?",
+      "use": "code",
+      "asks": [
+        "knn thinks only income matters",
+        "squeeze to 0 and 1 or centre around zero",
+        "pixel values divide by 255",
+        "kmeans clusters by population and ignores the rest",
+        "z score for every column"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "High-cardinality feature",
+      "aka": [
+        "High cardinality",
+        "High-cardinality categorical variable"
+      ],
+      "plain": [
+        "a column with thousands of different names in it",
+        "too many categories to give each its own column",
+        "ids and zip codes that hardly repeat"
+      ],
+      "definition": "A categorical input with very many different values, such as zip codes, product codes or user names. Giving each value its own column makes huge, mostly empty tables, and rare values offer little to learn from.",
+      "sentence": "Supplier ID is a high-cardinality feature, so one-hot encoding is out unless you enjoy waiting.",
+      "method": "Count the distinct values in each categorical column, and suggest a compact way to use those with too many or too rare values.",
+      "prompt": "My pandas table has 60,000 hot sauce orders and a text column postal_code with 8,400 distinct values; 3,100 of them appear once. It is a high-cardinality feature for a LightGBM refund model. Write three versions: first three digits only, frequency encoding, and rare codes grouped as \"other\". Compare them with 5-fold cross-validation, learning every mapping inside the training folds only.",
+      "use": "code",
+      "asks": [
+        "one hot blew my dataset up to 8000 fields",
+        "what do i do with product codes in a prediction model",
+        "half the cities show up just a single time",
+        "my model memorized customer numbers instead of learning"
+      ]
+    },
+    {
+      "title": "One-hot encoding",
+      "aka": [
+        "Dummy variable",
+        "Dummy encoding",
+        "Indicator variable"
+      ],
+      "plain": [
+        "make a separate yes or no column for each color",
+        "turn words into ones and zeros",
+        "give every category its own checkbox"
+      ],
+      "definition": "Turning a category into one yes-or-no column per option, so \"color: red\" becomes red 1, blue 0, green 0. The model can then use words without assuming that one is bigger than another.",
+      "sentence": "Use one-hot encoding for the ferry routes, because route 3 is not three times route 1.",
+      "method": "Give each category its own yes-or-no column, group rare categories together, and decide what happens when an unseen category arrives.",
+      "prompt": "The column \"instrument\" in tickets.csv has 46 spellings typed by street musicians: guitar, Guitar, gtr, hang drum. Clean them up, group everything under 20 rows as \"other\", then apply one-hot encoding with pandas. Save the column list as JSON, so that next month's file gets the same columns in the same order, with zeros where a value is missing.",
+      "use": "code",
+      "asks": [
+        "city names in a regression how do i get them in",
+        "weekday as seven columns in pandas",
+        "5000 product ids makes a gigantic table",
+        "do i leave out the first column or not",
+        "neural net wants digits but i have cat dog fish"
+      ],
+      "caution": "For plain linear or logistic regression, drop one of the new columns, because together they carry the same information twice.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.knime.com/blog/data-science-glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Reshaping and pivot tables"
+        }
+      ]
+    },
+    {
+      "title": "Ordinal encoding",
+      "aka": [
+        "Label encoding"
+      ],
+      "plain": [
+        "turn small medium large into 1 2 3",
+        "give ranked answers numbers in the right order",
+        "from never to always as 0 to 4"
+      ],
+      "definition": "Replacing categories with whole numbers, ideally in their real order, such as small 1, medium 2, large 3. It suits ranked answers; for names without an order, the numbers suggest a ranking that is not there.",
+      "sentence": "The comfort scale has an order, so ordinal encoding is right there, but not for the color of the jacket.",
+      "method": "Replace ranked categories with numbers in their true order, write down the mapping, and leave categories without a natural order out of it.",
+      "prompt": "Ice rink survey columns: how often do you skate (never, yearly, monthly, weekly), favorite rink, how cold was it (fine, chilly, freezing), ticket type (adult, child, group). Which of them suit ordinal encoding? Give me the exact number mapping for those. For the others, say what false story the numbers would tell a model and what to use instead.",
+      "use": "chat",
+      "asks": [
+        "agree strongly agree for regression",
+        "education level school bachelor master",
+        "tree model with t shirt sizes",
+        "red 1 blue 2 is that misleading",
+        "star rating words to digits"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-01/machine-learning-engineer-associate-01-domain1.html"
+      ]
+    },
+    {
+      "title": "Target encoding",
+      "aka": [
+        "Mean encoding",
+        "Target mean encoding"
+      ],
+      "plain": [
+        "replace each city name with its average result",
+        "turn a category into the typical outcome for that group",
+        "swap names for their success rate"
+      ],
+      "definition": "Replacing each category with the average of the target for that category, for example a town with its refund rate. Good versions pull the averages of rare categories toward the overall mean and never use the row's own result.",
+      "sentence": "The target encoding used the full table, so every row had already seen its own answer.",
+      "method": "Replace each category with its average outcome, pull small groups toward the overall average, and compute it only from other rows.",
+      "prompt": "Show me target encoding by hand. Refunds by town: Arden 6 of 40 orders, Brill 5 of 50, Cove 4 of 10. Give the raw rate for each town, then the smoothed rate using a weight of 10 orders at the overall rate. My own results are 15.0%, 10.8% and 27.5%; confirm or correct them. Finish with a two-line explanation of why Cove moved the most.",
+      "use": "chat",
+      "asks": [
+        "can i feed store names to a regression as one number",
+        "validation accuracy got suspiciously perfect after i added brand means",
+        "village with just two sales shows a 100 percent return figure",
+        "represent each car maker by its typical price"
+      ],
+      "caution": "Compute the averages inside the training folds only, otherwise the answer leaks into the input.",
+      "source": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.TargetEncoder.html"
+    },
+    {
+      "title": "Binning",
+      "aka": [
+        "Bucketing",
+        "Discretization"
+      ],
+      "plain": [
+        "group ages into ranges like 20 to 29",
+        "turn exact numbers into low medium high",
+        "put values into baskets"
+      ],
+      "definition": "Turning exact numbers into ranges, such as ages into 18 to 29, 30 to 44 and so on. It makes tables and charts easier to read and softens small errors, but hides differences inside each range.",
+      "sentence": "Careful with the binning: move that edge from 65 to 67 and the whole effect disappears.",
+      "method": "Group the numbers into clear, non-overlapping ranges with sensible edges, show how many items fall into each, and check that conclusions survive different edges.",
+      "prompt": "Waiting times in minutes at a tax preparer's office: 3, 4, 4, 6, 8, 9, 11, 12, 14, 15, 15, 18, 22, 25, 31, 48, 95. Try binning them with equal widths, then with roughly equal counts. Which version hides the 95-minute disaster? Recommend ranges that a receptionist would find natural, and make clear where 15 belongs.",
+      "use": "chat",
+      "asks": [
+        "income bands for my survey report",
+        "time of day as morning noon and night",
+        "credit score as poor fair and good",
+        "how many brackets should i make in excel",
+        "pandas cut ages at 18 30 and 45"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Segments, cohorts and funnels"
+        }
+      ]
+    },
+    {
+      "title": "Missing value",
+      "aka": [
+        "Missing data",
+        "Null value",
+        "NaN"
+      ],
+      "plain": [
+        "the empty cells in my spreadsheet",
+        "some people skipped this question",
+        "no number where there should be one"
+      ],
+      "definition": "A cell with no data where some was expected. It may appear as a blank, NULL, NaN, or a trick code such as 999. Why it is empty matters, because gaps are often not random.",
+      "sentence": "A missing value here isn't zero sales; it means that the scanner was off.",
+      "method": "Count the gaps in each column, find out why they occur, keep them distinct from real zeros, and say how they are handled.",
+      "prompt": "Write a pandas function missing_report(df) that counts each missing value in all its disguises: NaN, empty text, \"n/a\", \"-\", 999, and dates like 1900-01-01. Show the share per column and per month, because our frozen lake sensor was offline in February. Only report, never fill anything in. Test it on a small table with every disguise.",
+      "use": "code",
+      "asks": [
+        "blanks break my average in python",
+        "minus 999 in the weather file",
+        "people refuse to state their income",
+        "sensor was off on sunday",
+        "what does n a in this column mean for my chart"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Cleaning data"
+        }
+      ]
+    },
+    {
+      "title": "Imputation",
+      "aka": [
+        "Missing value imputation",
+        "Filling missing values",
+        "Impute"
+      ],
+      "plain": [
+        "fill the blanks with a sensible guess",
+        "use the average where a number is absent",
+        "carry the last reading forward when one is skipped"
+      ],
+      "definition": "Filling empty cells with reasonable estimates, such as the column's middle value, a prediction from other columns, or the last known reading (forward fill). The filled cells are guesses and should be marked as such.",
+      "sentence": "Median imputation is fine for price, but please don't invent someone's blood pressure that way.",
+      "method": "Fill gaps with a stated method suited to each column, add a marker showing which values were filled, and compare results with and without them.",
+      "prompt": "lunchboxes.csv is an insulated lunch box test: one temperature reading a minute, about 8 percent missing. Compare three kinds of imputation: forward fill, straight-line interpolation, and column median. Hide 500 known readings, fill them each way, and measure the error, with gaps under 5 minutes and over 30 minutes reported separately. Add a was_filled column to the winner's output, and refuse to fill any gap longer than an hour.",
+      "use": "code",
+      "asks": [
+        "drop the rows or put the median in",
+        "temperature log has holes at night",
+        "age unknown for 20 percent of the passengers",
+        "model refuses to run because of empty fields",
+        "guess the income from job and postcode when it is not given"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Data pipelines and quality"
+        },
+        {
+          "field": "data",
+          "topic": "Cleaning data"
+        }
+      ]
+    },
+    {
+      "title": "Datetime features",
+      "aka": [
+        "Date features",
+        "Time features",
+        "Calendar features"
+      ],
+      "plain": [
+        "pull weekday and month and hour out of a date",
+        "tell the model it was a saturday night",
+        "turn a timestamp into useful columns"
+      ],
+      "definition": "Model inputs taken from a timestamp, such as weekday, hour, month or a holiday flag. Cyclical encoding turns the hour or month into sine and cosine values, so that 11 pm sits next to midnight.",
+      "sentence": "Adding two datetime features, weekday and payday week, did more than the bigger model.",
+      "method": "Convert timestamps to local time, then derive weekday, hour, month and holiday inputs, and encode the repeating ones as sine and cosine.",
+      "prompt": "Write a pandas function that turns the UTC column started_at from laundromat dryers into datetime features in America/Chicago time: weekday, is_weekend, is_holiday (from a list I pass in), and the hour as sine and cosine. Add pytest tests: 05:30 UTC on a July day must become hour 0 of the same date, and hour 23 must be as far from hour 0 as hour 1 is, within rounding.",
+      "use": "code",
+      "asks": [
+        "my model does not know about weekends",
+        "11 pm and midnight look far apart to the computer",
+        "demand spikes on public holidays and we miss it",
+        "what can i squeeze from an order_created column"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Dates and times"
+        }
+      ]
+    },
+    {
+      "title": "Data cleaning",
+      "aka": [
+        "Data cleansing",
+        "Data scrubbing",
+        "Cleaning data"
+      ],
+      "plain": [
+        "fix typos and double entries in my spreadsheet",
+        "make all the dates and phone numbers look the same",
+        "tidy up a customer list before I use it"
+      ],
+      "definition": "Finding and fixing problems in data: typing mistakes, duplicates, impossible values, blanks and mixed formats. The aim is data you can trust, with a record of every change so that nothing is altered silently.",
+      "sentence": "Two days of data cleaning, and it turns out we have 900 customers, not 1,400.",
+      "method": "Fix duplicates, typing errors, impossible values and mixed formats, keep the original untouched, and log every change with its reason.",
+      "prompt": "Do some data cleaning on this order list, but show your work. 1) Yara Haddad, 04/05/2026, 2 compost bins. 2) yara haddad, 2026-05-04, 2 compost bin. 3) Tomasz W., 31/04/2026, -1 refillable pen. 4) (blank), 06/05/2026, 3 desk fans. Give me a table with original, cleaned and reason. Do not guess what you can't know: put unclear rows in a second list with the question I should ask. Which date format did you assume?",
+      "use": "chat",
+      "asks": [
+        "ny new york and n.y. in one list",
+        "phone numbers with and without country code",
+        "same shop spelled five ways in my ledger",
+        "ages of 250 in my survey",
+        "newsletter list with duplicate contacts"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://www.coursera.org/resources/data-analysis-terms"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Data pipelines and quality"
+        },
+        {
+          "field": "gtm",
+          "topic": "Surveys and research analysis"
+        },
+        {
+          "field": "business",
+          "topic": "Financial modeling and spreadsheets"
+        },
+        {
+          "field": "data",
+          "topic": "Cleaning data"
+        }
+      ]
+    },
+    {
+      "title": "Data quality",
+      "aka": [],
+      "plain": [
+        "can I trust these numbers",
+        "how good or bad is our customer list",
+        "is the information complete and up to date"
+      ],
+      "definition": "How fit data is for its use: accurate, complete, consistent, current and free of duplicates. It is judged against a purpose, so a list that is good enough for a newsletter may be too poor for billing.",
+      "sentence": "The dashboard is fine; it's the data quality underneath that makes refunds look doubled.",
+      "method": "Rate the data for accuracy, completeness, consistency, freshness and duplicates, give one measured number for each, and say whether it suits the intended use.",
+      "prompt": "We want to base the yearly order on our first-aid kit inventory. Rate its data quality first. Facts: 5,200 rows, 11 percent have no expiry date, 240 product codes appear twice under different names, the last stock count was 14 months ago, and one warehouse writes amounts in boxes while the others count single items. Score accuracy, completeness, consistency and freshness from 1 to 5 with a reason, and name the single fix that makes the order safest.",
+      "use": "chat",
+      "asks": [
+        "warehouse stock says 40 but shelf has 12",
+        "sales figure differs between two departments",
+        "how reliable is this government spreadsheet",
+        "crm emails bounce a lot",
+        "scorecard for our master records"
+      ],
+      "listed": [
+        "https://www.lightly.ai/glossary/optimization-algorithms",
+        "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-01/machine-learning-engineer-associate-01-domain1.html"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Data pipelines and quality"
+        },
+        {
+          "field": "data",
+          "topic": "Data quality and checks"
+        }
+      ]
+    },
+    {
+      "title": "Data wrangling",
+      "aka": [
+        "Data munging"
+      ],
+      "plain": [
+        "get messy files into a shape I can use",
+        "combine five different spreadsheets into one",
+        "untangle a badly laid out table"
+      ],
+      "definition": "Reshaping and combining messy raw data until it can be analyzed: joining files, splitting columns, turning rows into columns, and fixing types. It includes cleaning but is mainly about getting the structure right.",
+      "sentence": "Most of this project was data wrangling, because every branch invented its own spreadsheet.",
+      "method": "Combine and reshape the raw files into one usable table, keep the original source of every row, and check that totals match before and after.",
+      "prompt": "Five community kitchens send me five Excel files. One has a sheet per month, one puts dates across the top, one merges cells for \"morning\" and \"evening\", and two are plain lists. Do the data wrangling with pandas: one table with kitchen, date, shift, meals, volunteers. Keep the file name and row number for every record. At the end, compare total meals per kitchen with the totals typed at the bottom of each file, and list every mismatch.",
+      "use": "code",
+      "asks": [
+        "vlookup across files from different shops",
+        "pandas merge and pivot for a beginner",
+        "excel with merged headings and notes in it",
+        "pdf tables into something analysable",
+        "80 percent of my job is reshaping"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://www.coursera.org/resources/data-analysis-terms"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Cleaning data"
+        }
+      ]
+    },
+    {
+      "title": "Data enrichment",
+      "aka": [
+        "Data appending"
+      ],
+      "plain": [
+        "add extra details to the records I already have",
+        "look up the region for every zip code",
+        "fill out my customer list with more facts"
+      ],
+      "definition": "Adding useful fields to records you already have, either from outside sources, such as weather for each date, or worked out from existing fields. The original values stay, and each addition should show its source.",
+      "sentence": "After the data enrichment step, every sale also carries the weather and a school holiday flag.",
+      "method": "Add helpful fields to each record from named sources, keep the original data unchanged, note where every addition came from, and mark failed lookups.",
+      "prompt": "Write a Node script that does data enrichment on sales.csv from an instant noodle stand at a night bus stop. For each row add: weekday, public holiday yes or no (from holidays.json), rain in mm that day (from a weather API; cache the replies and respect its rate limit), and the nearest event in events.csv within 2 km. Add a source and a fetched_at field for every new value. If a lookup fails, leave the field empty, log it and carry on; one bad reply must never stop the run. Add nothing about individual customers.",
+      "use": "code",
+      "asks": [
+        "company size for each lead from linkedin",
+        "add weather to my ice cream sales",
+        "find job title and phone for my list of leads",
+        "from postal code to average income",
+        "put age group next to every member"
+      ],
+      "caution": "Adding facts about people from outside sources can break privacy law. Check the rules before you start.",
+      "listed": [
+        "https://www.coursera.org/resources/data-analysis-terms"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Data pipelines and quality"
+        },
+        {
+          "field": "data",
+          "topic": "Cleaning data"
+        }
+      ]
+    },
+    {
+      "title": "Entity resolution",
+      "aka": [
+        "Record linkage",
+        "Identity resolution"
+      ],
+      "plain": [
+        "find out which entries are the same person spelled differently",
+        "match our customer list with theirs",
+        "are these two companies really one"
+      ],
+      "definition": "Working out which records, in one list or in several, describe the same real person, company or thing, even when spelling, addresses or IDs differ. Clear matches are joined, and doubtful ones go to a person.",
+      "sentence": "Entity resolution cut our 40,000 suppliers to 31,000, and nobody dared to delete the old list.",
+      "method": "Compare records on several fields, group those that describe the same real thing, give a confidence for each match, and leave doubtful pairs for review.",
+      "prompt": "Do entity resolution on these client records from two funeral homes:\nA1 Halvard Nygaard, 14 Mill Rd, 555-0142\nA2 Sigrid Nygaard, 14 Mill Rd, 555-0142\nB1 H. Nygard, 14 Mill Road, 555-0142\nB2 Halvard Nygaard, 220 Lake St, 555-0199\nSay which pairs match, which might, and which do not, with the reason for each. Do not merge anything. For every \"might\", tell me the one fact that a clerk should check.",
+      "use": "chat",
+      "asks": [
+        "we merged two shops and now jon smith exists four times",
+        "no shared id between the crm and the billing file",
+        "is acme ltd in this sheet the acme limited over there",
+        "same patient registered at both clinics under a maiden name"
+      ],
+      "caution": "A wrong merge mixes two people's data and is hard to undo. Keep the original records and a log of every match.",
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Data pipelines and quality"
+        },
+        {
+          "field": "data",
+          "topic": "Joins and matching"
+        }
+      ]
+    },
+    {
+      "title": "Data validation",
+      "aka": [
+        "Data quality check",
+        "Data validation rule"
+      ],
+      "plain": [
+        "stop bad rows before they get into the system",
+        "check every new file against rules automatically",
+        "warn me when a price is negative or a date is absent"
+      ],
+      "definition": "Testing data automatically against rules before using it: right columns, right types, allowed values, no unwanted duplicates. Rows that fail are blocked or set aside instead of quietly spoiling the results.",
+      "sentence": "Data validation would have caught that file at midnight, before it told everyone we had sold minus forty lunch boxes.",
+      "method": "Check incoming data against written rules for types, ranges and required fields, set failing rows aside with a reason, and report how many failed.",
+      "prompt": "Every night a supplier uploads stock.csv, and twice this month it broke our shop. Add data validation with Pandera: sku is unique and looks like three letters plus four digits, price is between 0.5 and 900, quantity is a whole number from 0 up, updated_at is from the last 36 hours, no extra columns. Bad rows go to rejected.csv with the rule they broke. If more than 5 percent fail, keep yesterday's stock and send one alert. Write a test for each rule.",
+      "use": "code",
+      "asks": [
+        "python tool that refuses a broken csv",
+        "upload rejected since date is in the wrong format",
+        "nightly import had negative ages",
+        "excel dropdown so staff cannot type nonsense",
+        "pipeline should fail loudly if a column vanished"
+      ],
+      "listed": [
+        "https://alignlist.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data quality and checks"
+        }
+      ]
+    },
+    {
+      "title": "Winsorizing",
+      "aka": [
+        "Winsorization",
+        "Capping outliers"
+      ],
+      "plain": [
+        "pull the crazy high numbers down to a sensible limit",
+        "soften the extreme values but keep every row",
+        "stop one giant number from ruining the average"
+      ],
+      "definition": "Replacing the most extreme values with a less extreme one, usually a chosen percentile such as the 5th and 95th. No rows are lost, unlike trimming, which deletes them.",
+      "sentence": "We report the average after winsorizing at one percent, with the raw figure in a footnote.",
+      "method": "Limit extreme values to the chosen lower and upper percentiles, keep every row, and report how many values changed and how the average moved.",
+      "prompt": "A piano tuner logged 20 jobs in minutes: 5, 62, 65, 68, 70, 72, 74, 75, 76, 78, 80, 81, 83, 85, 88, 90, 92, 95, 99, 640. Try winsorizing one value at each end: 5 becomes 62 and 640 becomes 99. Give the mean and median before and after, then argue the other side: should 5 and 640 be corrected as typing errors instead?",
+      "use": "chat",
+      "asks": [
+        "one typo of 9999 kilos wrecks my mean",
+        "billionaire in the income sample",
+        "i do not want to throw away rows just because they are weird",
+        "clip the top and bottom five percent in excel"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Cleaning data"
+        }
+      ]
+    },
+    {
+      "title": "Tidy data",
+      "aka": [],
+      "plain": [
+        "each row is one thing and each column is one fact",
+        "turn months across the top into a single month column",
+        "layout that charts and pivot tables like"
+      ],
+      "definition": "A table layout where every row is one observation, every column is one variable and every cell holds one value. Months spread across the top become a single \"month\" column, which makes the table longer (long format).",
+      "sentence": "Send it as tidy data, one row per player per week, and I can chart it in five minutes.",
+      "method": "Arrange the table so that each row is one observation and each column one variable, with no merged cells, subtotals or values hidden in headers.",
+      "prompt": "Turn this wide table into tidy data. Units sold of a board game about bridges, columns: Shop, Jan online, Jan store, Feb online, Feb store. North: 14, 30, 19, 28. Harbor: 6, 41, 9, 37. South: 22, 12, 25, (blank). One row per shop, month and channel; keep the blank as a blank, not a zero. Then show me one question that the new layout makes easy.",
+      "use": "chat",
+      "asks": [
+        "jan feb mar as headings and my plot fails",
+        "ggplot wants it long and not wide",
+        "two values in one cell like 120/80",
+        "pivot will not work on my school grades sheet",
+        "how should i set up my spreadsheet for the lab from day one"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_probability_and_statistics"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Reshaping and pivot tables"
+        }
+      ]
+    },
+    {
+      "title": "Data reshaping",
+      "aka": [
+        "Reshaping data",
+        "Wide-to-long",
+        "Long-to-wide"
+      ],
+      "plain": [
+        "turn month columns into rows",
+        "flip the table so each line is one measurement",
+        "swap between a short fat table and a tall thin one"
+      ],
+      "definition": "Changing a table's layout without changing its values. Wide to long, also called melt or unpivot, turns many columns into rows; long to wide, or pivot, does the opposite. Charts and models often need the long form.",
+      "sentence": "Half of this task is just data reshaping, since each school sent one column per month.",
+      "method": "Turn my table into one row per item and date, name the new columns clearly, and check that no values were lost or doubled.",
+      "prompt": "The depot wants a wall chart, but our school bus log is long: 120 rows with route, month, late_count, for 12 routes and the ten months from September to June. Write pandas code for data reshaping into a wide table: one row per route, one column per month in school-year order, not alphabetical. Raise an error if a route and month appear twice, and test that the grand total is unchanged. Then show the one melt call that goes back.",
+      "use": "code",
+      "asks": [
+        "plotting library wants one date field but jan feb mar run across the top",
+        "seaborn complains about my excel layout",
+        "twelve headers that should be just one field",
+        "put every survey question side by side for the report"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Reshaping and pivot tables"
+        }
+      ]
+    },
+    {
+      "title": "Data profiling",
+      "aka": [
+        "Data quality profile"
+      ],
+      "plain": [
+        "quick health check of a new file",
+        "what is in each column before I start",
+        "show me ranges and blanks and repeats"
+      ],
+      "definition": "A quick automatic summary of a dataset: for each column the type, range, number of blanks, number of different values and common patterns. It shows what you have before you clean, join or trust it.",
+      "sentence": "Run data profiling on the new export before you write a single join.",
+      "method": "Summarize every column with its type, range, blanks, distinct values and most common entries, and flag anything that looks inconsistent.",
+      "prompt": "Write read-only PostgreSQL that does data profiling on a table I name. For each column return data type, percent null, number of distinct values, minimum, maximum, and the three most common values. Warn me when a text column holds only numbers, when an ID is not unique, or when one value fills more than 95 percent. Try it on the table shifts, which 40 security guards fill in by hand.",
+      "use": "code",
+      "asks": [
+        "first look at a csv from a client",
+        "min and max and unique per field in one go",
+        "how many blanks does this table have",
+        "which python thing spits out a full report of my file",
+        "is the id really different on each line"
+      ],
+      "listed": [
+        "https://docs.databricks.com/aws/en/resources/glossary.md"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Data pipelines and quality"
+        },
+        {
+          "field": "data",
+          "topic": "Data quality and checks"
+        }
+      ]
+    },
+    {
+      "title": "Log transform",
+      "aka": [
+        "Logarithmic transformation",
+        "Log transformation"
+      ],
+      "plain": [
+        "squash a few giant values so the rest can be seen",
+        "most numbers are tiny and some are huge",
+        "make doubling look the same size everywhere"
+      ],
+      "definition": "Replacing values with their logarithm, so that huge numbers shrink more than small ones and equal steps mean equal ratios. It tames lopsided data such as incomes; Box-Cox and Yeo-Johnson are more flexible relatives.",
+      "sentence": "Take a log transform of the prices, otherwise three grand pianos flatten everything else on the chart.",
+      "method": "Convert strongly lopsided positive values to logarithms before modeling or charting, handle zeros openly, and translate the results back into original units.",
+      "prompt": "Tips earned by 260 street musicians are badly skewed: most get 5 to 40 dollars an hour, four get over 600. Make an R notebook that shows the histogram before and after a log transform, fits a simple regression of tips on crowd size both ways, and plots the residuals. Eleven people earned zero, so show what log(x + 1) does compared with leaving them out. Put the final coefficient into words, like \"ten more people in the crowd goes with tips about so many percent higher\".",
+      "use": "code",
+      "asks": [
+        "income plot is squished to the left",
+        "youtube views from 3 to 3 million on one axis",
+        "residuals fan out in my regression",
+        "why do people add one before taking it",
+        "city populations make my graph useless"
+      ]
+    },
+    {
+      "title": "Missing data mechanism",
+      "aka": [
+        "Missingness mechanism",
+        "MCAR, MAR and MNAR",
+        "MCAR",
+        "MNAR"
+      ],
+      "plain": [
+        "why are these answers blank",
+        "did people skip the question by accident or on purpose",
+        "find out what kind of gap it is before filling it"
+      ],
+      "definition": "The reason values are absent. Completely at random (MCAR): pure accident. At random (MAR): explained by other data you do have. Not at random (MNAR): it depends on the hidden value itself, which is the hardest case.",
+      "sentence": "Until we know the missing data mechanism, dropping those 300 rows is a gamble.",
+      "method": "Ask why each value could be missing, decide which kind of gap it is, and choose a way to handle it that fits, stating what cannot be proven.",
+      "prompt": "In a tenant association newsletter survey, 22% left the rent question blank. Three stories: a page of the form was printed badly at random; older tenants, who mostly pay less, skip it, and we know everyone's age; people with very high rent do not want to say. Which missing data mechanism is each, MCAR, MAR or MNAR? For each, say whether the average of the answered rents runs too low, too high or about right.",
+      "use": "chat",
+      "asks": [
+        "rich folks refuse to tell us their salary",
+        "sensor died on tuesday so tuesday is empty",
+        "may i just drop the incomplete surveys",
+        "will an average in the holes bias my result"
+      ],
+      "caution": "The data alone cannot prove that values are missing because of their own hidden size. Use what you know about how they were collected.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Cleaning data"
+        }
+      ]
+    }
+  ]
+}

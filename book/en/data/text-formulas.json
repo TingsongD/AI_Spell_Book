@@ -1,0 +1,629 @@
+{
+  "topic": "Text formulas",
+  "art": "letter",
+  "entries": [
+    {
+      "title": "Join text",
+      "aka": [
+        "Concatenation",
+        "CONCAT",
+        "CONCATENATE",
+        "Ampersand join",
+        "Combine text"
+      ],
+      "plain": [
+        "put first name and last name together in one box",
+        "stick several cells into one sentence",
+        "glue words from different columns with a space between"
+      ],
+      "definition": "Putting pieces of text end to end in one cell, such as a first name, a space and a last name. The & sign does it, and so do CONCAT and CONCATENATE. Spaces appear only where you add them.",
+      "sentence": "Don't retype the labels, concatenate the shelf letter and the bin number with a dash in the middle.",
+      "method": "Combine these fields into one line, put a space or separator between them, and leave no doubled spaces or stray commas when a field is empty.",
+      "prompt": "Camp starts Friday and 86 name badges are missing. Column A is first name, B nickname (often blank), C last name, D cabin number. Join text so that E2 reads: Aroha \"Roo\" Kingi, Cabin 7. Without a nickname, the quotation marks and the extra space should vanish too. I want one formula with the & sign that works in Excel and Google Sheets.",
+      "use": "chat",
+      "asks": [
+        "anna sits in b and smith in c, i need anna smith",
+        "i want room 12 and room 13 instead of just the numbers",
+        "build an email address from initials and a surname",
+        "my merged result has no gap, it says annasmith",
+        "turn street city and zip into one line"
+      ],
+      "caution": "In Google Sheets, CONCAT takes only two values. Use & or CONCATENATE for three or more.",
+      "listed": [
+        "https://support.google.com/docs/table/25273?hl=en",
+        "https://assets.datacamp.com/production/repositories/6317/datasets/2cfd3e0b6dcc39fc26f0f7823173d6e082e56031/Data%20Preparation%20in%20Excel%20-%20Course%20Glossary.pdf"
+      ]
+    },
+    {
+      "title": "TEXTJOIN",
+      "aka": [
+        "Join with a separator"
+      ],
+      "plain": [
+        "put a whole row in one cell with commas between",
+        "make a comma list and skip the blanks",
+        "many cells into one line with the same mark after each"
+      ],
+      "definition": "Joins a whole range of cells into one text, with the separator you choose between the items. It can skip empty cells, so no doubled commas appear. Excel has had it since 2019. Google Sheets also has it.",
+      "sentence": "TEXTJOIN with a semicolon turned that column of addresses into one line I could paste into the email.",
+      "method": "Merge all the filled cells of each row into one line with a comma and a space between items, and ignore the empty ones.",
+      "prompt": "Each puppet in my order book has up to six materials in B2 to G2: felt, string, glue, wool, wire, buttons, with plenty of blanks. H2 should say \"felt, string, wire\" and nothing more. Write it with TEXTJOIN for Excel 2021, and explain what TRUE does in the middle. Can the list also come out in alphabetical order?",
+      "use": "chat",
+      "asks": [
+        "thirty emails below each other, i need them in the to field",
+        "list every topping a guest picked in one place",
+        "ugly ,, shows up wherever someone didn't answer",
+        "collect all the tags for a photo",
+        "one box that shows who is absent today"
+      ],
+      "listed": [
+        "https://assets.datacamp.com/production/repositories/6317/datasets/2cfd3e0b6dcc39fc26f0f7823173d6e082e56031/Data%20Preparation%20in%20Excel%20-%20Course%20Glossary.pdf"
+      ]
+    },
+    {
+      "title": "LEFT, RIGHT and MID",
+      "aka": [
+        "LEFT function",
+        "RIGHT function",
+        "MID",
+        "Substring formula"
+      ],
+      "plain": [
+        "take the first three letters of a code",
+        "cut a few characters out of the middle",
+        "keep only the last four digits"
+      ],
+      "definition": "Three functions that copy part of a text by counting characters. LEFT starts from the front, RIGHT from the end, and MID from any position you give. They suit codes where every part has a fixed length.",
+      "sentence": "The first two letters are always the state, so a plain LEFT function will do.",
+      "method": "Cut the parts out of each code by position, put each part in its own column, and flag codes whose length differs from the rest.",
+      "prompt": "Baggage tags in column A look like KLT-20261204-B17: airport, date, belt. Split them with LEFT, RIGHT and MID into three columns, and make the middle one a real date that Excel can sort. Then warn me: some belts are B7 and one terminal has B104. Which of your three formulas breaks, on which tags, and what should I use instead?",
+      "use": "chat",
+      "asks": [
+        "area code out of a phone number",
+        "the year is hidden inside our invoice number",
+        "get the final piece of a serial when every serial is equally long",
+        "initial of each first name",
+        "country prefix from the tracking label"
+      ],
+      "caution": "Counting characters fails as soon as one code is longer or shorter. Check the lengths first."
+    },
+    {
+      "title": "FIND and SEARCH",
+      "aka": [
+        "FIND",
+        "SEARCH",
+        "Position of text",
+        "Locate a character"
+      ],
+      "plain": [
+        "at which letter does the word begin inside the cell",
+        "what number is the at sign in this address",
+        "is the comma the fifth or the ninth character"
+      ],
+      "definition": "Both return the place where one text starts inside another, counted in characters. FIND treats capital and small letters as different, and SEARCH does not. If there is no match, you get a #VALUE! error, not a zero.",
+      "sentence": "Use FIND to get the position of the space, then cut everything before it.",
+      "method": "Locate the marker in each text first, then use that position to decide where to cut, and handle rows without the marker separately.",
+      "prompt": "Cell A2 says: Wet deck, Deck 4, call deck hand. Compare FIND and SEARCH on it. What does each one return for \"Deck\", and why are the numbers different? How do I get the position of the second match with SEARCH? What happens with \"ladder\", which isn't there, and how do I show 0 in that case? Use Excel, one short formula per question, with the expected number beside it so I can check.",
+      "use": "chat",
+      "asks": [
+        "names are different lengths so i can't count to the space",
+        "where does the dash sit in each code",
+        "one command cares about upper case and its twin does not",
+        "my result says #value! when the word is not there"
+      ]
+    },
+    {
+      "title": "LEN function",
+      "aka": [
+        "LEN",
+        "Character count",
+        "Text length"
+      ],
+      "plain": [
+        "how many letters and spaces are in this cell",
+        "is my title too long for the website",
+        "two cells look the same but one is longer"
+      ],
+      "definition": "Counts every character in a cell, with spaces and punctuation included. It checks length limits and reveals hidden extras: a five-letter word that counts as six has something invisible in it.",
+      "sentence": "LEN says 11 and I can only see 10 letters, so there's a space at the end.",
+      "method": "Count the characters in each text, compare the count with the limit I give, and list the ones that are too long with a shorter version.",
+      "prompt": "Our online shop cuts product titles after 60 characters. Titles are in A2:A340, for example \"Rice cooker, 6 cup, with steam tray, keep-warm mode and measuring cup, white\". In Google Sheets, write one formula with the LEN function that says \"Too long by 16\" or stays blank, and a color rule for the long ones. Then shorten that example title to fit, with the size and color still in it.",
+      "use": "chat",
+      "asks": [
+        "ad headline must stay under 30",
+        "sms gets charged double after 160",
+        "mark every id that does not have nine digits",
+        "something invisible is hiding behind the name",
+        "which captions do i need to shorten"
+      ],
+      "listed": [
+        "https://assets.datacamp.com/production/repositories/6317/datasets/2cfd3e0b6dcc39fc26f0f7823173d6e082e56031/Data%20Preparation%20in%20Excel%20-%20Course%20Glossary.pdf"
+      ]
+    },
+    {
+      "title": "TRIM and CLEAN",
+      "aka": [
+        "TRIM",
+        "CLEAN",
+        "Remove extra spaces formula"
+      ],
+      "plain": [
+        "get rid of double spaces and spaces at the end",
+        "wash text copied from a website or another program",
+        "strip the invisible junk so two lists agree"
+      ],
+      "definition": "Two functions that tidy text before you match or count it. TRIM removes spaces at both ends and shrinks doubled spaces to one. CLEAN removes unprintable characters such as line breaks and control codes.",
+      "sentence": "Run TRIM and CLEAN on both lists first, and half of those missing matches will come back.",
+      "method": "Remove extra spaces and invisible characters from the text in a new column, keep the original, and count how many values changed.",
+      "prompt": "312 visitor names from a courthouse lobby sign-in screen went into column A, and my lookup fails on about 40 of them. I tried =TRIM(CLEAN(A2)). Two problems are left: \"Curtis\" and \"Webb\", typed on separate lines, became CurtisWebb, and some names still have a blank at the end that won't go away. Explain both. Then write one Excel formula that fixes them, and a column that says TRUE where the text changed.",
+      "use": "chat",
+      "asks": [
+        "vlookup can't match names i pasted from a pdf",
+        "gaps before some words make sorting weird",
+        "customer typed three blanks between first and last",
+        "strange little boxes show up in exported notes",
+        "same city appears twice in my pivot"
+      ],
+      "caution": "TRIM does not remove the non-breaking spaces that web pages use. Replace them with normal spaces first."
+    },
+    {
+      "title": "SUBSTITUTE and REPLACE",
+      "aka": [
+        "SUBSTITUTE",
+        "REPLACE",
+        "Swap text formula"
+      ],
+      "plain": [
+        "change one word to another in every row with a formula",
+        "hide the first digits of a number with stars",
+        "put a new character at the third place"
+      ],
+      "definition": "SUBSTITUTE swaps a piece of text wherever it appears, or only at the occurrence you pick, and capitals must match. REPLACE ignores what is there and overwrites a set number of characters at a given position.",
+      "sentence": "SUBSTITUTE the slashes with dashes, then the import should accept the codes.",
+      "method": "Swap the old wording for the new wording in every row, leave everything else untouched, and report how many rows changed and how many did not contain it.",
+      "prompt": "Three jobs, and I never know whether to use SUBSTITUTE or REPLACE. One: member number 4471-2093-88 must print as ****-****-88. Two: \"Northpier Fish\" is now \"Northpier Seafood\" inside longer notes. Three: \"Rates 2026 to 2026\" should become \"Rates 2026 to 2027\", second year only. Pick the function for each, say why in one sentence, and write the formula for A2.",
+      "use": "chat",
+      "asks": [
+        "company got renamed and it sits inside 600 sentences",
+        "take the dashes out of every phone",
+        "only the second time it appears should be different",
+        "black out most of a credit card on the printout",
+        "change dots to commas in prices"
+      ]
+    },
+    {
+      "title": "UPPER, LOWER and PROPER",
+      "aka": [
+        "UPPER",
+        "LOWER",
+        "PROPER",
+        "Change case formula"
+      ],
+      "plain": [
+        "somebody typed the whole list in capitals",
+        "make every word start with a big letter",
+        "turn it all into small letters"
+      ],
+      "definition": "Three functions that change the letter case of text. UPPER makes everything capitals, LOWER makes everything small, and PROPER starts each word with a capital. The original cell stays as it was.",
+      "sentence": "Wrap the state codes in UPPER so that nobody has to argue about \"tx\" again.",
+      "method": "Give the names consistent capital letters, keep initials, abbreviations and names with inner capitals correct, and list every one you were unsure about.",
+      "prompt": "My shearing customers are written like this: MCCALL HILL FARM, philippa o'brien, USA WOOL CO, Ravi's paddock. Show me exactly what =PROPER(A2) does to each of the four, mistakes included. Then suggest how to handle 230 rows in Excel: PROPER for most, plus a two-column list of exceptions that a second formula puts right. Write both.",
+      "use": "chat",
+      "asks": [
+        "stop my mailing labels from shouting",
+        "our signup form wants emails without any caps",
+        "names came in as hana and HANA and HaNa",
+        "license plates must look the same on every line",
+        "fix caps lock mistakes in 800 rows"
+      ],
+      "caution": "PROPER mangles names such as McDonald and acronyms such as USA. Keep a list of exceptions."
+    },
+    {
+      "title": "TEXT function",
+      "aka": [
+        "TEXT",
+        "Format a number as text",
+        "Date to text"
+      ],
+      "plain": [
+        "show a date as words inside a sentence",
+        "keep two decimals and the dollar sign when i add it to a line",
+        "make 7 look like 007"
+      ],
+      "definition": "Turns a number or date into text in the pattern you choose, such as \"mmm d\" or \"$0.00\". It is meant for sentences, labels and codes: the result is text, so sums ignore it.",
+      "sentence": "Use the TEXT function on the price, or the shelf label will say 4.5 instead of 4.50.",
+      "method": "Write the dates and amounts inside the sentence in the pattern I ask for, and keep the original numbers in their own cells for calculating.",
+      "prompt": "Reminder line for a repair subscription: =\"Hi \"&A2&\", your plan renews on \"&B2&\" for \"&C2. It comes out as \"Hi Siobhan, your plan renews on 46402 for 38.5\". It should say \"January 15, 2027\" and \"$38.50\". Correct it with the TEXT function in Excel. Then give me a short table of the date and money codes I am likely to need, and tell me what my colleague with a German Excel should watch out for.",
+      "use": "chat",
+      "asks": [
+        "my letter prints 46402 where the day should be",
+        "weekday name out of a calendar entry",
+        "percent turns into 0.1538461 after i glue it",
+        "put month and year in the file title",
+        "zeros in front of the badge number"
+      ],
+      "caution": "Keep the real number or date in its own cell. SUM skips the text version, and it sorts letter by letter."
+    },
+    {
+      "title": "VALUE function",
+      "aka": [
+        "VALUE",
+        "Text to number formula",
+        "Convert text to number"
+      ],
+      "plain": [
+        "the column of numbers adds up to zero",
+        "turn digits that act like words back into something i can add",
+        "make the program see 250 as an amount"
+      ],
+      "definition": "Turns digits stored as text into a real number that can be added and sorted. It fails if other words are in the cell. Excel's NUMBERVALUE does the same and lets you say which mark is the decimal point.",
+      "sentence": "The rent column came in as text, so wrap it in VALUE before you total it.",
+      "method": "Convert amounts that are stored as text into real numbers in a new column, remove units and currency signs first, and list anything you could not convert.",
+      "prompt": "The scale at a recycling plant exports weights as text: \"985 kg\", \"1240 kg\", \"2,015 kg\", and one cell says \"error\". SUM gives 0. Write a VALUE function for B2:B500 in Excel that drops the unit, handles the comma, and leaves \"error\" blank without hiding it from me. The total of these four should be 4240. We also get a file from Germany with \"1.240,5 kg\". What do I use for that one?",
+      "use": "chat",
+      "asks": [
+        "little green triangles in the corner of my prices",
+        "total stays empty after importing the bank file",
+        "sorted list goes 1 10 2",
+        "figures are stuck on the left side of the box",
+        "the kg behind each figure stops the math"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary"
+      ]
+    },
+    {
+      "title": "TEXTSPLIT",
+      "aka": [
+        "SPLIT function",
+        "SPLIT",
+        "Split text formula"
+      ],
+      "plain": [
+        "break a comma list into separate cells with a formula",
+        "one cell holds four facts and each needs its own column",
+        "cut the text at every slash and keep it up to date"
+      ],
+      "definition": "Breaks one text into several cells at every separator you name, across columns or down rows. Unlike the Text to Columns button, it updates when the source changes. Google Sheets' version is called SPLIT.",
+      "sentence": "The survey export changes every week, so use TEXTSPLIT instead of cutting it up by hand each time.",
+      "method": "Separate each entry at its divider into its own columns, trim the spaces, and show me the rows that have too many or too few parts.",
+      "prompt": "Bookings for a mountain hut arrive as one cell each: \"Mirela; 2 nights; bunk 14; vegetarian\". Sixty of them, in A2:A61. Give me TEXTSPLIT for Excel 365 and SPLIT for Google Sheets, one row at a time. Some guests leave out the diet. Others write two: \"vegetarian; no nuts\". What happens to the columns then? And what does it mean if I get a #SPILL! error next to a filled column?",
+      "use": "chat",
+      "asks": [
+        "text to columns has to be redone every monday",
+        "names arrive as last comma first",
+        "put each ingredient on its own line",
+        "survey tool dumps all answers in a single box",
+        "chop the folder path into pieces"
+      ],
+      "caution": "In Google Sheets, SPLIT cuts at every single character of the separator. Add FALSE as the third part to keep \"; \" together."
+    },
+    {
+      "title": "TEXTBEFORE and TEXTAFTER",
+      "aka": [
+        "TEXTBEFORE",
+        "TEXTAFTER",
+        "Text before a character"
+      ],
+      "plain": [
+        "keep what stands in front of the dash",
+        "everything behind the last slash",
+        "drop the part that follows the comma"
+      ],
+      "definition": "Two Excel functions that return the part of a text before or after a character or word you choose. A minus number counts from the end, so -1 means the last match. They need Microsoft 365 or Excel 2024.",
+      "sentence": "TEXTAFTER with a minus one gives you whatever comes behind the last slash.",
+      "method": "Keep only the part of each text that stands before the marker I name, and leave the full text when the marker is missing.",
+      "prompt": "Tile adhesive list, column A: \"Grip-Fix 20 kg - gray - outdoor\", \"Grip-Fix 5 kg - white - indoor\", \"Quick-Bond 10 kg - gray\". I want the name with its weight, and the last part (outdoor, indoor, gray). Use TEXTBEFORE and TEXTAFTER. Mind the hyphens inside the names, they are not separators. My brother-in-law has Excel 2016 and I also use Google Sheets, so add a version for each without these two functions.",
+      "use": "chat",
+      "asks": [
+        "username from an email without the company part",
+        "only the file ending like pdf or docx",
+        "brand comes first and then a hyphen",
+        "get the last word of a sentence",
+        "surname when some people have two middle names"
+      ],
+      "source": "https://support.microsoft.com/en-us/Excel/functions/textbefore-function"
+    },
+    {
+      "title": "Extract text between two markers",
+      "aka": [
+        "Text between brackets",
+        "Text between delimiters"
+      ],
+      "plain": [
+        "get only what is inside the parentheses",
+        "pull out the piece from one sign to the next",
+        "grab the word that sits after the colon and before the comma"
+      ],
+      "definition": "A formula that returns only what sits between two known characters or words, such as brackets, slashes or a colon and a comma. It works even when the pieces before and after differ in length.",
+      "sentence": "The case number is always in square brackets, so extract the text between the brackets and drop the rest.",
+      "method": "Return only the text between the two markers I give, without the markers, and leave a clear note where one of them is missing.",
+      "prompt": "\"Desk fan (DF-204) white\", \"Desk fan (quiet) (DF-310)\", \"Desk fan DF-118\". Those are three of my 400 product names in column A, and I need the code. Write a formula that extracts text between brackets, once for Excel 365 and once for Google Sheets. Go through what it returns for each of the three. For the second I want the last pair of brackets, not the first. The third should say \"no brackets\", so I can fix the name by hand.",
+      "use": "chat",
+      "asks": [
+        "product code comes in ( ) at the end of each name",
+        "need the shop name from the web address",
+        "how do i lift the reference out of a bank line",
+        "person's nickname stands in quotes",
+        "what comes after ref and stops at the semicolon"
+      ]
+    },
+    {
+      "title": "Extract numbers from text",
+      "aka": [
+        "Pull digits from a string",
+        "Number extraction formula"
+      ],
+      "plain": [
+        "get the 12 out of 12 boxes",
+        "keep the figures and throw away the words",
+        "amounts are buried in sentences and i need to add them"
+      ],
+      "definition": "A formula or pattern that takes the figures out of mixed text, such as 12 from \"12 boxes\", so you can calculate with them. When a text holds several numbers, you must say which one you want.",
+      "sentence": "The drivers type everything into one note, so extract the numbers from the text and chart the miles.",
+      "method": "Take the amount out of each note, using its unit to choose the right figure, return it as a real number, and list notes with none or several.",
+      "prompt": "Honey notes in a Google Sheet: \"hive 7 gave 34 lb\", \"41.5 lb, hive 12\", \"hive 3: nothing yet\", \"2 jars and 18lb from hive 9\". Write a number extraction formula that returns the pounds, never the hive or the jars, as real numbers. These four should total 93.5, with \"nothing yet\" left blank. Why not simply delete everything that isn't a digit?",
+      "use": "chat",
+      "asks": [
+        "drivers wrote miles as about 48 mi in the log",
+        "quantity and size are mixed in the same description",
+        "how to total notes like paid 35 cash",
+        "get the apartment from an address line",
+        "weight is written into the item name"
+      ],
+      "caution": "Keeping every digit glues separate figures together: \"2 packs of 12\" becomes 212."
+    },
+    {
+      "title": "Regex functions in a sheet",
+      "aka": [
+        "REGEXEXTRACT",
+        "REGEXMATCH",
+        "REGEXREPLACE",
+        "REGEXTEST"
+      ],
+      "plain": [
+        "look for a shape like two letters and five digits",
+        "test if a cell looks like a real email",
+        "swap anything that fits a pattern"
+      ],
+      "definition": "Spreadsheet functions that find, test or change text by pattern instead of exact words. Google Sheets has REGEXEXTRACT, REGEXMATCH and REGEXREPLACE. Excel for Microsoft 365 uses REGEXTEST instead of REGEXMATCH, and older versions have none.",
+      "sentence": "The IDs can sit anywhere in the note, so REGEXEXTRACT is the tool, not MID.",
+      "method": "Describe the shape of what I need as a pattern, pull it out of every row, and show three texts that match and three that must not.",
+      "prompt": "Customers write to our repair desk in free text, and the job number is somewhere inside: two capital letters, a dash, five digits, as in RC-48213. Messages are in B2:B900. Using regex functions in a sheet, first in Google Sheets and then in Excel 365, I need three columns: does it contain a job number, what is the first one, and the message with the job number replaced by the word JOB. Explain the pattern piece by piece, and test it on \"rc-48213\" and \"RC-482137\".",
+      "use": "chat",
+      "asks": [
+        "order ids can be anywhere in the customer's message",
+        "zip codes with or without four extra digits",
+        "which rows contain a web address",
+        "mask every phone number in our comments",
+        "remove all things inside brackets at once"
+      ],
+      "caution": "Excel and Google Sheets use different regex engines, so test a copied pattern again in the other program."
+    },
+    {
+      "title": "CHAR and CODE",
+      "aka": [
+        "CHAR",
+        "CODE",
+        "Character code formula"
+      ],
+      "plain": [
+        "put a symbol in a cell by its number",
+        "what is this strange invisible thing in my text",
+        "every letter has a number behind it"
+      ],
+      "definition": "CHAR turns a number into the character it stands for, and CODE gives the number of a text's first character. They help insert or identify symbols and invisible characters. UNICHAR and UNICODE cover all alphabets and signs.",
+      "sentence": "Ask CODE what that first character is before you waste another hour on the lookup.",
+      "method": "Identify every unusual character in the text by its number and name, tell me what it is, and suggest what to replace it with.",
+      "prompt": "Inspection sheet for a cable car, 48 rows. B holds \"ok\" or \"fail\", C a temperature in Celsius such as -4. I want D to show a check mark or a cross made by formula, and E to show -4 with a degree sign and a C. Which numbers go into CHAR or UNICHAR, in Excel and in Google Sheets? Also, one \"ok\" is never recognized. How would CODE help me see what is in front of the o, and what does the answer 63 mean?",
+      "use": "chat",
+      "asks": [
+        "degree sign after each temperature by formula",
+        "tick mark when the box says yes",
+        "column titles a to z without typing them",
+        "something odd sits before the first letter and i can't delete it",
+        "bullet points inside a sheet"
+      ]
+    },
+    {
+      "title": "Line break in a cell",
+      "aka": [
+        "CHAR(10)",
+        "Alt plus Enter",
+        "New line in a cell"
+      ],
+      "plain": [
+        "start a second line without leaving the box",
+        "an address on three lines in one square",
+        "one entry turns into several rows after export"
+      ],
+      "definition": "A hidden character that starts a new line inside one cell. You type it with Alt and Enter on Windows, or add it with CHAR(10) in a formula. In exports it can split one record into several.",
+      "sentence": "Somebody typed a line break in a cell for the address, and the shipping site read it as two customers.",
+      "method": "Put each part of the entry on its own line within the same cell, and make a second version with commas for systems that cannot handle several lines.",
+      "prompt": "Labels for a hand cream for gardeners, 120 orders in Excel: name in A, street in B, city and state in C. In D, build one cell with the three parts on three lines, using CHAR(10), and tell me which setting makes the lines appear. Then the opposite: our courier's upload page chokes on a line break in a cell. Give me a formula for E that turns every break into a comma and a space, including breaks typed on another system.",
+      "use": "chat",
+      "asks": [
+        "pressing return jumps me to the row below",
+        "the file i uploaded got cut in the middle of comments",
+        "print name above street on a sticker",
+        "stack two words so the heading is narrower",
+        "make my long note readable"
+      ]
+    },
+    {
+      "title": "EXACT function",
+      "aka": [
+        "EXACT",
+        "Case-sensitive comparison"
+      ],
+      "plain": [
+        "are these two texts the same down to the capitals",
+        "big and small letters should count as different",
+        "the equals sign says yes but they are not the same"
+      ],
+      "definition": "Compares two texts and returns TRUE only if every character matches, capitals and small letters included. An ordinary equals sign treats \"abc\" and \"ABC\" as the same. Formatting such as bold makes no difference.",
+      "sentence": "Our coupon codes use both cases, so check them with EXACT before you tell anyone theirs is invalid.",
+      "method": "Compare the two columns character by character with capitals counted, and list each pair that differs, with the exact spot where it does.",
+      "prompt": "Ink refills for our pens: rK7 is black, RK7 is blue, and there are 90 codes like that. XLOOKUP treats them as equal and sent 14 people the wrong color. Build the EXACT function into a lookup that respects capitals. Codes are in Refills!A2:A91, colors in Refills!B2:B91, the ordered code in D2. Excel 365, with a clear message when no code fits.",
+      "use": "chat",
+      "asks": [
+        "coupon SAVE and save must not both work",
+        "part ab7 is not the same screw as AB7",
+        "check whether people retyped the sentence perfectly",
+        "my lookup mixes up codes that differ only in caps"
+      ]
+    },
+    {
+      "title": "Contains test",
+      "aka": [
+        "If cell contains text",
+        "Text contains formula",
+        "Keyword flag",
+        "Partial text match"
+      ],
+      "plain": [
+        "mark the rows where a certain word appears",
+        "yes or no if the comment mentions refunds",
+        "does this sentence have the word in it"
+      ],
+      "definition": "A formula that says TRUE or FALSE for each row, depending on whether its text includes a given word or phrase anywhere. Usual recipe in Excel: look for the word's position, then check if that gives a number.",
+      "sentence": "Add a contains test for \"invoice\" so finance sees only the emails that concern them.",
+      "method": "Flag every row whose text mentions my keyword or a close variant, count them, and show a few false hits so I can tighten the rule.",
+      "prompt": "Half our customers miss the delivery window, and 1,150 of them left a comment in column D of a Google Sheet. My contains test for \"late\" says 402 rows, but it also catches chocolate, plate and related. Write one that matches the whole word only, in any mix of capitals, and also catches \"delayed\". Then count the hits with one formula.",
+      "use": "chat",
+      "asks": [
+        "show me everybody who wrote something about parking",
+        "put an x beside emails that talk about broken parts",
+        "how many reviews say too small",
+        "my if only works when the whole box is identical",
+        "pick out orders with gift in the notes"
+      ],
+      "caution": "Short keywords hide inside longer words: \"car\" is also in \"scarf\". Read a sample of the hits."
+    },
+    {
+      "title": "Rule-based categorization",
+      "aka": [
+        "Categorize by keyword",
+        "Keyword tagging",
+        "Auto-categorize rows"
+      ],
+      "plain": [
+        "every line with taxi in it goes under travel",
+        "sort bank entries into groups with a word list",
+        "let the sheet choose the budget type from the description"
+      ],
+      "definition": "Giving each row a category from a list of keywords, so that any line containing \"taxi\" becomes Travel. The rules are visible and repeatable, but they miss words nobody listed, and their order decides ties.",
+      "sentence": "Keyword tagging handles most of the bank lines, and Fatima looks at the rest on Fridays.",
+      "method": "Assign each row a category from my keyword list, use the first rule that fits, and collect the rows that match nothing or several rules.",
+      "prompt": "I run a food truck and categorize by keyword in Excel 365. The Rules tab, A2:B9: propane is Fuel, parking is Permits, city license is Permits, tortilla is Ingredients, produce is Ingredients, foil is Packaging, card fee is Bank, insurance is Insurance. Bank descriptions start in C2 of the other tab. Write one formula that returns the category of the first rule that fits, or \"Check\". What would it say for \"Parking near propane depot\"? How do I add rules later without editing the formula?",
+      "use": "chat",
+      "asks": [
+        "600 card payments and i label them by hand each month",
+        "if the line says gas station put fuel",
+        "my expense types should fill themselves in",
+        "same supplier gets a different heading depending on who typed it",
+        "lookup that matches part of a sentence"
+      ],
+      "caution": "An empty cell in the keyword list matches every row in Excel. Keep the list free of blanks."
+    },
+    {
+      "title": "Quotes inside a formula",
+      "aka": [
+        "Escape quotation marks in a formula",
+        "Double the quotes"
+      ],
+      "plain": [
+        "show the inch sign after a number",
+        "my formula breaks when the text has quote marks in it",
+        "why are there four of them in a row"
+      ],
+      "definition": "Writing a quotation mark twice so that the program shows it instead of ending the text there. Inside a formula, \"\" stands for one visible mark, and CHAR(34) does the same job more readably.",
+      "sentence": "Double the quotes around the nickname, or the formula thinks the text stops there.",
+      "method": "Check my formula for quotation marks that end the text too early, correct them, and explain how each pair is read.",
+      "prompt": "Yoga mats, length in A2 (72) and width in B2 (24). The web shop wants: 72\" x 24\". My attempt, =A2&\"\" x \"&B2&\"\", gives an error. How do quotes inside a formula work in Excel and Google Sheets? Correct mine, break it into chunks so I can see which marks are visible and which only wrap the text, then show the same thing with CHAR(34).",
+      "use": "chat",
+      "asks": [
+        "excel says there is a problem with this formula near the word hello",
+        "count entries that have an inch mark",
+        "another program wants each name wrapped in little marks",
+        "nickname should show between two marks automatically"
+      ]
+    },
+    {
+      "title": "Word count formula",
+      "aka": [
+        "Count words in a cell"
+      ],
+      "plain": [
+        "how many words did each person write",
+        "is this answer longer than 150 words",
+        "how often does the same word come up in the text"
+      ],
+      "definition": "A formula that counts the words in a cell by counting the spaces: length with spaces minus length without them, plus one. Take out one word instead, divide the difference by its length, and you get how often it appears.",
+      "sentence": "Put a word count formula next to the answers, since the judges stop reading at 200.",
+      "method": "Count the words in each text, treat empty ones as zero, and mark every text above or below the limits I give.",
+      "prompt": "Forty-two people applied for a small theater grant, and answers in column C must be 100 to 150 words. In Excel, write a word count formula that survives double spaces and shows 0 for an empty answer. A second one says \"short\", \"ok\" or \"long\". A third counts how often the applicant writes \"community\", in any mix of capitals. Would \"communities\" be counted too?",
+      "use": "chat",
+      "asks": [
+        "essay entries must not go over the limit",
+        "spreadsheet has no button like the writing program does",
+        "number of times customers say slow",
+        "empty reply should say 0 and not 1",
+        "compare the size of 40 cover letters"
+      ]
+    },
+    {
+      "title": "Bulk labeling with AI",
+      "aka": [
+        "AI row classification",
+        "Tag rows with AI",
+        "Classify a column of text"
+      ],
+      "plain": [
+        "let the assistant put each comment in one of six groups",
+        "sort a thousand answers by topic without reading them all",
+        "a robot reads every line and picks from my list"
+      ],
+      "definition": "Giving an AI a fixed list of labels with definitions and having it choose one for every row of text. A person then checks a random sample, because the counts are only as good as the labels.",
+      "sentence": "We tagged the rows with AI on Tuesday and spent Wednesday checking a hundred of them by hand.",
+      "method": "Label every row using only the categories and definitions I provide, never invent a new one, mark unclear rows as unsure, and return the row numbers.",
+      "prompt": "I want bulk labeling with AI for 900 reviews of a raincoat for dogs, sent in batches of 50 with row numbers. Use exactly one of these labels. FIT: too big, too small, slips. LEAK: water gets in. STRAP: buckle or strap breaks. REFUSES: the dog won't wear it. PRAISE: happy, no problem named. OTHER: anything else. If two fit, choose the bigger complaint. Reply as row, label, sure or unsure. Before batch one, tell me which definitions overlap, and how many rows Ravi and I should label by hand to check you.",
+      "use": "chat",
+      "asks": [
+        "900 open replies and nobody has time to go through them",
+        "the bot made up its own headings halfway",
+        "can i trust where it put the complaints",
+        "same prompt for every row in a spreadsheet",
+        "a message can be praise and a complaint, what then"
+      ],
+      "caution": "Measure agreement with human labels on a random sample before trusting the counts."
+    },
+    {
+      "title": "Dynamic label",
+      "aka": [
+        "Live label",
+        "Label that updates",
+        "Text plus value formula"
+      ],
+      "plain": [
+        "heading that changes when the numbers change",
+        "title should show the latest date by itself",
+        "a sentence in the report that writes its own figure"
+      ],
+      "definition": "A heading or sentence built by a formula, such as \"Sales to March 31\", that changes when the data does. It joins fixed words with a live date or number, so the text cannot go out of step with the table.",
+      "sentence": "Make that chart title a dynamic label, because last month it still said October.",
+      "method": "Write headings and summary sentences that take their dates and figures from the data, and make them read correctly for a rise, a fall and no change.",
+      "prompt": "The co-op board wants one page, and I keep forgetting to change the heading. Dates are in A2:A900, sales in B2:B900. This month's member count is in E1 (214), last month's in E2 (205). In Excel, write a dynamic label for the title, \"Sales to March 31, 2027\", taken from the newest date, and a sentence: \"214 members, up 9 from last month\". It must also read properly when the number falls or stays the same. Then tell me how to use the title cell as a chart title.",
+      "use": "chat",
+      "asks": [
+        "chart says february again and we are in april",
+        "make the slide say up or down automatically",
+        "tired of typing as of today every monday",
+        "my paragraph says 40 and the sheet under it says 46"
+      ],
+      "listed": [
+        "https://www.stl-training.co.uk/download/forum/40296_FAST-Standard-02c-July-2019.pdf"
+      ]
+    }
+  ]
+}

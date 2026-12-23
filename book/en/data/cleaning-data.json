@@ -1,0 +1,1195 @@
+{
+  "topic": "Cleaning data",
+  "art": "brush",
+  "entries": [
+    {
+      "title": "Dirty data",
+      "aka": [
+        "Messy data",
+        "Bad data",
+        "Rogue data"
+      ],
+      "plain": [
+        "a list full of mistakes and gaps and repeats",
+        "records you cannot trust until somebody fixes them",
+        "the same thing written five ways with blanks everywhere"
+      ],
+      "definition": "Records with errors, gaps, duplicates or mixed formats that would mislead any result built on them. The damage often stays hidden, because charts and formulas accept wrong values without complaint.",
+      "sentence": "I wouldn't trust that forecast yet, because it was built on dirty data, with a third of the prices in the wrong column.",
+      "method": "Before using the data, look for gaps, repeats, mixed formats and values that cannot be true, count each problem, and list the worst ones first.",
+      "prompt": "Don't fix anything yet. This is the sign-up list for a repair subscription. Tell me everything that makes it dirty data, line by line, and rank the problems by how much they would distort monthly income.\nid,name,joined,plan,monthly_fee\n1,Ignacio R,2026-01-09,basic,12\n2,ignacio r,09/01/26,Basic,12.00\n3,Freya L,2026-02-30,plus,19\n4,,2026-03-02,plus,1900\nFor each problem, say whether you could fix it from the list itself or whether I must ask somebody.",
+      "use": "chat",
+      "asks": [
+        "customer file has two ignacios and a february 30",
+        "my totals are nonsense and i think the input is the problem",
+        "what is wrong with this spreadsheet before i use it",
+        "inherited a contact list that is a disaster"
+      ],
+      "listed": [
+        "https://jack2000-dev.github.io/DAB/glossary/"
+      ]
+    },
+    {
+      "title": "Cleaning log",
+      "aka": [
+        "Data cleaning log",
+        "Record of edits"
+      ],
+      "plain": [
+        "a diary of everything i changed in the file",
+        "write down what was fixed and how many rows it touched",
+        "proof of what happened between the old and new version"
+      ],
+      "definition": "A written list of every change made to the original data: what was wrong, what was done, why, and how many rows it touched. It lets someone else check, repeat or undo the work.",
+      "sentence": "Put it in the cleaning log, or in June we'll be arguing about where those forty rows went.",
+      "method": "Record every change as you make it: the column, the problem, the fix, the number of rows and one example before and after.",
+      "prompt": "Clean the attached list of beehives, and keep a cleaning log while you do it. Fix spelling variants of the site names, date formats and extra spaces. Do not change any honey weights; report the odd ones instead. In the log, give each kind of change its own line with the column, the problem, the fix, the rows touched and one example before and after. Start with the row count, finish with the row count, and explain any difference. Return the clean table and the log as two CSV blocks.",
+      "use": "chat",
+      "asks": [
+        "auditor asks why 38 lines disappeared",
+        "i can't remember what i edited last month",
+        "ai tidied my table and now i don't know what it altered",
+        "how to show my boss the numbers weren't tampered with"
+      ],
+      "listed": [
+        "https://best-practice-and-impact.github.io/aqua_book_revision/definitions_and_key_concepts.html"
+      ]
+    },
+    {
+      "title": "Cleaning rule",
+      "aka": [
+        "Transformation rule",
+        "Standard cleaning step"
+      ],
+      "plain": [
+        "a written if this then that instruction for fixing data",
+        "fix the same mistake the same way every single time",
+        "turn my habits for tidying a file into steps"
+      ],
+      "definition": "A written instruction that says when a value counts as wrong and exactly what to do with it, applied the same way to every row and every new file. It replaces fixing things by eye.",
+      "sentence": "Is there a cleaning rule for blank postal codes, or did each of us do our own thing?",
+      "method": "Turn each fix into a written condition and action, apply it to every row in a fixed order, and count how many rows each one changed.",
+      "prompt": "Each week I fix our order file for e-reader cases by eye. \"blk\" becomes Black, sizes go to capital letters, any price over $200 gets a second look, and rows without an order number go in the trash. Turn each habit into a cleaning rule with a condition, an action and an exception, numbered in the order they should run. Tell me which of my habits could destroy something we need, and what to do instead.",
+      "use": "chat",
+      "asks": [
+        "each person on the team corrects the order file differently",
+        "blk always means black but only i know that",
+        "want the computer to handle the weekly file without me",
+        "how do i write down what i do by eye"
+      ]
+    },
+    {
+      "title": "Trailing spaces",
+      "aka": [
+        "Extra spaces",
+        "Extra whitespace",
+        "Stray spaces",
+        "Leading and trailing spaces"
+      ],
+      "plain": [
+        "invisible blanks after a word that stop two cells from matching",
+        "same name twice in the list but the sheet says different",
+        "hidden gaps at the start or end of text"
+      ],
+      "definition": "Blanks after the last letter of a value, which nobody can see. They make two equal-looking values count as different, so lookups fail and groups split. Blanks in front of the text do the same.",
+      "sentence": "Nothing's wrong with your lookup; column B has trailing spaces from the old register export.",
+      "method": "Remove blanks before and after every text value, reduce double spaces inside to one, and report how many cells changed.",
+      "prompt": "Why does =COUNTIF(A2:A200,\"Noor\") return 11 when I can see 14 rows for Noor? I suspect trailing spaces. Give me a formula that marks the cells that have them, a second formula for a cleaned helper column, and the safe way to put the cleaned text back in column A. Everything must work in both Excel and Google Sheets.",
+      "use": "chat",
+      "asks": [
+        "countif gives 11 and i can see 14",
+        "vlookup says not found though the names look identical",
+        "filter shows london two times",
+        "copied emails won't log in because of something at the end"
+      ],
+      "listed": [
+        "https://kbroman.org/Paper_DataOrg/manuscript.html"
+      ]
+    },
+    {
+      "title": "Non-breaking space",
+      "aka": [
+        "NBSP",
+        "CHAR 160"
+      ],
+      "plain": [
+        "a stubborn blank from a web page that trim will not remove",
+        "looks like a normal gap but the formula ignores it",
+        "spaces copied from a website that spoil my lookup"
+      ],
+      "definition": "A special blank, common on web pages, that keeps two words on the same line. It looks like a normal space but is a different character, so TRIM leaves it in place and matches fail.",
+      "sentence": "If TRIM doesn't help, it's probably a non-breaking space that came along from the website.",
+      "method": "Replace special web spaces with normal ones first, then trim, and check the text length before and after.",
+      "prompt": "TRIM does nothing to product names that I pasted from a website. \"Cast-iron pan\" has 13 characters, but =LEN(A2) says 15, and =UNICODE(RIGHT(A2,1)) returns 160. Explain what that means. Then write one formula that removes every non-breaking space and any normal extra spaces, for Excel and Google Sheets, and tell me how to do the same with find and replace.",
+      "use": "chat",
+      "asks": [
+        "trim does nothing on names i pasted from the supplier's site",
+        "len says 15 but the word has 13 letters",
+        "find and replace with the space bar finds nothing",
+        "numbers from the bank page refuse to become numbers"
+      ],
+      "caution": "On some Macs, CHAR(160) gives a different character. UNICHAR(160) is safer."
+    },
+    {
+      "title": "Non-printing characters",
+      "aka": [
+        "Hidden characters",
+        "Invisible characters"
+      ],
+      "plain": [
+        "secret marks inside text that nobody can see",
+        "two words look the same but the computer says they differ",
+        "strange little boxes or line breaks inside a cell"
+      ],
+      "definition": "Characters that take part in the text but do not show, such as line breaks, tabs, zero-width spaces and control codes. They spoil matches, sorting and character counts.",
+      "sentence": "Run it through a cleaner first, because there are non-printing characters hiding in those part numbers.",
+      "method": "Find characters that do not show on screen, name each one, remove only those that carry no meaning, and turn tabs and line breaks into single spaces.",
+      "prompt": "Customer names from two systems never match, so I need strip_hidden(text) in Python. It removes non-printing characters such as zero-width spaces, byte order marks, soft hyphens and control codes, turns tabs and line breaks into one space, and trims the ends. Keep accented letters. Do not remove the zero-width joiner, because some languages and emoji need it. Return the cleaned text plus the Unicode name of everything removed, or the code point if there is no name. Add pytest cases: empty string, name with a tab, two names that differ only by a hidden mark.",
+      "use": "code",
+      "asks": [
+        "password copied from a chat fails every time",
+        "exact says false for two identical codes",
+        "export from the old system has weird squares in it",
+        "name is 5 letters long but the count says 7"
+      ]
+    },
+    {
+      "title": "Inconsistent labels",
+      "aka": [
+        "Category variants",
+        "Label inconsistencies"
+      ],
+      "plain": [
+        "the same thing written three different ways in one column",
+        "usa and u.s. and united states counted as separate places",
+        "my chart shows two bars for one department"
+      ],
+      "definition": "One thing written several ways, such as USA, U.S. and United States. The computer treats each spelling as its own group, so counts and totals are split and look smaller than they are.",
+      "sentence": "Sort out the inconsistent labels before you map it, because half the Ohio customers are filed under OH.",
+      "method": "List every different spelling in the column with its count, group the ones that mean the same thing, and ask about any that are unclear.",
+      "prompt": "A hospital's supply orders have a department column with these values and counts: Kitchen 212, kitchen 40, Kitchn 9, Pastry 88, Pastry (kitchen) 14, Ward 3 61, Ward Three 7, W3 5. Fix the inconsistent labels: propose one spelling per department, show the new totals, and check that they still add up to 436. One value could belong to two departments. Name it, give me the total both ways, and don't decide for me.",
+      "use": "chat",
+      "asks": [
+        "pivot lists kitchen four times",
+        "staff type the city however they feel like it",
+        "how many real categories are in here",
+        "ward 3 and W3 should be a single line in the report"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data",
+        "https://kbroman.org/Paper_DataOrg/manuscript.html"
+      ]
+    },
+    {
+      "title": "Case standardization",
+      "aka": [
+        "Case normalization",
+        "Consistent case",
+        "Fix capitalization"
+      ],
+      "plain": [
+        "some names are all capitals and others all small letters",
+        "make anna and ANNA and Anna look the same",
+        "tidy up shouting text in a list"
+      ],
+      "definition": "Putting text in one style of capital and small letters, so that ANNA, Anna and anna look alike and count as one. For matching, lower case is simplest; for printing, names need more care.",
+      "sentence": "Do the case standardization before you join, because one system shouts and the other whispers.",
+      "method": "Put text in one consistent letter case for matching, but keep a properly written version for display, with initials, prefixes and names left correct.",
+      "prompt": "Fix the capitals in this list for printed name badges: NOOR AL-AMIN, lars van den berg, SIGRID MCCALLUM, \"led desk fan team\", dj from ward b, anna-karin holm. Do the case standardization by hand, not with a simple first-letter rule, and tell me which entries a formula like PROPER would have spoiled. Where two spellings are possible, list both and let me choose.",
+      "use": "chat",
+      "asks": [
+        "mailing labels print in caps lock",
+        "proper turned mccallum into something ugly",
+        "sort puts lowercase cities at the bottom",
+        "do i need upper or lower before comparing two email lists"
+      ],
+      "caution": "PROPER and similar functions break names such as McCallum and van den Berg, and abbreviations such as LED."
+    },
+    {
+      "title": "Recoding",
+      "aka": [
+        "Recode",
+        "Value mapping",
+        "Remap values"
+      ],
+      "plain": [
+        "swap old answers for a smaller set of agreed ones",
+        "turn twenty reasons into five groups",
+        "use a small table that says old value becomes new value"
+      ],
+      "definition": "Replacing existing values with new agreed ones, such as many return reasons with five groups. The safest way is a mapping table with old and new values, so that anyone can see and change the choices.",
+      "sentence": "I'm recoding the job titles into four levels, so tell me now if you'd put supervisors with managers.",
+      "method": "Build a table of old and new values, apply it by lookup, keep the original column, and mark any value that is not in the table.",
+      "prompt": "I'm recoding the return reasons for trail shoes into Size, Comfort, Fault, Delivery and Other. Old reasons and counts: too small 61, too big 44, wrong size sent 12, heel rubs 38, sole came off 9, arrived late 17, changed mind 52, gift 6. Make a mapping table with old value, new value and count, and point out the reason that fits two groups. Check that the total stays 239. Then write a lookup formula for the reason in B2 that reads the table on the Map tab and shows CHECK for a new reason.",
+      "use": "chat",
+      "asks": [
+        "too small and too big should both be called size",
+        "survey says strongly agree and i need a 5",
+        "last year's department codes don't match the new ones",
+        "replace all these without 23 find and replace runs"
+      ]
+    },
+    {
+      "title": "Other category",
+      "aka": [
+        "Other bucket",
+        "Catch-all category",
+        "Lump rare categories"
+      ],
+      "plain": [
+        "put all the tiny groups together in one line",
+        "my pie chart has fifteen slivers nobody can read",
+        "everything too small to show on its own"
+      ],
+      "definition": "One group that collects all the values too rare to show separately, so that a table or chart stays readable. A note should say what is inside and how many small groups were combined.",
+      "sentence": "Anything under ten orders goes into the Other category, with a footnote that lists what's in there.",
+      "method": "Combine the smallest groups into one line at the bottom, state the cut-off and the contents in a note, and warn me if that line gets large.",
+      "prompt": "Shorten this table for one slide. How people got to the ice rink: car 412, bus 188, on foot 95, bicycle 31, train 22, taxi 6, scooter 4, skateboard 2. Put everything under 3 percent of the total into an Other category, show counts and percentages, and keep Other last whatever its size. Write a footnote with its contents. Is Other now bigger than a group you named? If so, tell me whether you would change the cut-off, and why.",
+      "use": "chat",
+      "asks": [
+        "table for the slide is too long, half the rows are 1 percent",
+        "what do i do with skateboard 2 and scooter 4",
+        "is it ok to hide the small ones",
+        "biggest slice of my chart says miscellaneous"
+      ],
+      "caution": "If Other becomes one of the biggest groups, it is hiding something worth splitting."
+    },
+    {
+      "title": "Badly chosen categories",
+      "aka": [
+        "Overlapping categories",
+        "Vague categories"
+      ],
+      "plain": [
+        "groups where one answer fits in two places",
+        "choices on a form that leave some people out",
+        "age ranges where 25 belongs to both"
+      ],
+      "definition": "Groups that overlap, leave gaps or mix different ideas, so the same row could go in two places or in none. Any count built on them depends on who did the sorting.",
+      "sentence": "Nobody is being careless; badly chosen categories are why half the tickets end up in the wrong place.",
+      "method": "Check that every case fits exactly one group, fix overlaps and gaps, give each group a one-line definition, and test the set on a few real examples.",
+      "prompt": "Critique two questions from a ferry passenger survey. \"Why are you traveling today?\" Work, Family, Weekend trip, Medical, Visiting. \"Your age?\" 18 to 25, 25 to 40, 40 to 60, 60 and over. These look like badly chosen categories to me. Show which choices overlap, give two passengers who would fit nowhere, and rewrite both so that everyone has exactly one place. Then tell me which of last year's answers can be moved to your new groups and which cannot.",
+      "use": "chat",
+      "asks": [
+        "a 40 year old doesn't know which box to tick",
+        "two of us sorted the same comments and got different results",
+        "work and business trip are both on the list",
+        "why do so many people pick none of these"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data"
+      ]
+    },
+    {
+      "title": "Split column",
+      "aka": [
+        "Column split",
+        "Separate a column"
+      ],
+      "plain": [
+        "cut one cell into several at the comma",
+        "get the city out of a full address",
+        "turn level and bay and side into their own columns"
+      ],
+      "definition": "Dividing one column into several, usually at a comma, space or fixed position, so that each part can be sorted, filtered and counted. Rows with a missing or extra part need separate checking.",
+      "sentence": "Split the column at the slash, and we can finally count jobs per floor.",
+      "method": "Divide the combined text into separate columns at the separator, trim each part, and list every row that has too many or too few parts.",
+      "prompt": "Column A lists parking spots such as \"Level 3, Bay 14, North\". Split the column into level, bay and side, with one method for Excel 365, one for older Excel and one for Google Sheets. About 20 of the 600 cells have no bay, like \"Level 2, South\". Show me how to catch those first, so that South does not end up in the bay column.",
+      "use": "chat",
+      "asks": [
+        "everything is in column a, i need three",
+        "street and town are stuck together",
+        "the pieces land in the wrong place when one is missing",
+        "best way to pull the size out of blue-L-cotton"
+      ]
+    },
+    {
+      "title": "Combined column",
+      "aka": [
+        "Concatenated field",
+        "Merged column"
+      ],
+      "plain": [
+        "glue two or three cells together into one",
+        "make one label from site and number and date",
+        "build an id out of several fields"
+      ],
+      "definition": "One text value made by joining several fields, such as site, number and date. It is used as a readable label or as a key for matching when no single field identifies the row.",
+      "sentence": "There's no order number, so I built a combined column from store, date and register.",
+      "method": "Join the fields into one text value with a separator, fixed-length numbers and dates as YYYY-MM-DD, then check whether any result repeats.",
+      "prompt": "No single field identifies a hive inspection, so I need a combined column as a key. Site code is in A, hive number in B, inspection date in C. Write one formula for Excel and Google Sheets that joins them with hyphens, shows the hive number with three digits and the date as YYYY-MM-DD. Explain, with site 1 hive 11 and site 11 hive 1, what would go wrong with no separator. Then give me a formula that marks keys used more than once.",
+      "use": "chat",
+      "asks": [
+        "neither the hive number nor the date is unique alone",
+        "want lastname-floor-room on every badge",
+        "1 with 11 and 11 with 1 give me the same code",
+        "date turns into 46150 when i put it next to text"
+      ],
+      "caution": "Keep the original columns. Joined text is easy to read but hard to filter, sum or sort by date."
+    },
+    {
+      "title": "Multi-value cell",
+      "aka": [
+        "Several values in one cell",
+        "Compound cell"
+      ],
+      "plain": [
+        "three tags squeezed into the same box",
+        "a list with commas inside a single cell",
+        "more than one answer in one place so i cannot count them"
+      ],
+      "definition": "A single cell that holds several facts, such as three tags separated by commas. It is easy to type but cannot be counted, filtered or matched properly until each fact has its own row or column.",
+      "sentence": "The skills column is one big multi-value cell, so we can't even count who has a forklift license.",
+      "method": "Give each value its own row next to the ID it belongs to, trim and standardize the values, then count them and say how many IDs there are.",
+      "prompt": "A kindergarten teacher wrote down the languages spoken at home:\nAma: Twi, English\nPavel: Czech\nMei-Ling: Mandarin / Malay / English\nLuz: Spanish and English\nIdris: Hausa,English\nTurn every multi-value cell into separate rows, one child and one language each. Count the children per language, give the percentage of the five children, and explain in a sentence why the percentages add up to more than 100.",
+      "use": "chat",
+      "asks": [
+        "how many families speak spanish if the sheet says spanish/english",
+        "products have red, blue, green all in the color field",
+        "filter only finds rows with exactly one tag",
+        "the skills column is a mess of commas"
+      ]
+    },
+    {
+      "title": "Name parsing",
+      "aka": [
+        "Split full name",
+        "First and last name split"
+      ],
+      "plain": [
+        "separate the first name from the family name",
+        "work out what to call people in a letter",
+        "handle middle names and titles and jr at the end"
+      ],
+      "definition": "Separating a full name into parts such as title, given names, family name and suffix. It has to allow for several surnames, single names and cultures where the family name comes first.",
+      "sentence": "Name parsing went badly on the donor list: we wrote \"Dear Van\" to thirty Dutch people.",
+      "method": "Keep the full name untouched, add separate parts only where they are clear, and mark names whose order or family part is uncertain.",
+      "prompt": "Do some careful name parsing for invitation letters. Names: Tan, Mei-Ling; Ignacio de la Cruz Vega; Sigrid; Dr. Kemi Okafor Jr.; NGUYEN Thi Hoa; J. P. Anders. Make a table with the original name, title, given name, family name, suffix, how to start the letter, and how sure you are. If the order is unclear, say why, use the full name in the greeting, and don't guess anyone's gender.",
+      "use": "chat",
+      "asks": [
+        "dear nguyen, is that the surname or not",
+        "mail merge greeted someone as dear dr",
+        "three word spanish names end up in the wrong boxes",
+        "some rows are last, first and others are not"
+      ],
+      "caution": "Names follow many cultural patterns, so keep the full name and avoid forcing first and last.",
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data"
+      ]
+    },
+    {
+      "title": "Address standardization",
+      "aka": [
+        "Address normalization",
+        "Address cleanup"
+      ],
+      "plain": [
+        "write every street address in the same official way",
+        "find out that two addresses are the same house",
+        "st and street and str should all match"
+      ],
+      "definition": "Rewriting postal addresses in one official format, with street, unit, city, region and code in separate fields. Matching, sorting by area and delivery then work better, because the same home is always written the same way.",
+      "sentence": "After address standardization we found out that six \"different\" customers live in the same apartment.",
+      "method": "Rewrite each address in the postal format of its country, put each part in its own field, and mark missing parts instead of inventing them.",
+      "prompt": "Standardize these addresses for a package of reading glasses, in US Postal Service style:\n1420 N. Harbor Str apt 3B Tacoma wash 98402\n1420 North Harbor Street #3B, Tacoma, WA 98402\n88 old mill rd tacoma\nShow number, street, unit, city, state and zip in separate columns. Which lines are the same home? Don't fill in a missing zip. Explain what address standardization cannot prove, and which official lookup I should use before mailing.",
+      "use": "chat",
+      "asks": [
+        "catalog went twice to the same apartment",
+        "route planner can't find half of my customers",
+        "some rows have the zip and some don't",
+        "how should i store unit numbers"
+      ]
+    },
+    {
+      "title": "Phone number normalization",
+      "aka": [
+        "E.164 format",
+        "Phone number formatting"
+      ],
+      "plain": [
+        "store every phone number in one international style",
+        "brackets and dashes and spaces all over the contact list",
+        "add the country code to each number"
+      ],
+      "definition": "Rewriting every phone number in one format, usually E.164: a plus sign, the country code and the number, with no spaces or punctuation. The same number then matches everywhere and software can dial it.",
+      "sentence": "The texting service rejected 200 contacts, so we need phone number normalization before the next send.",
+      "method": "Convert every phone number to a plus sign, country code and digits, keep the original and any extension separately, and list numbers that cannot be valid.",
+      "prompt": "Reminder texts from a midwife's office fail because the numbers are typed in every possible way. Write normalize_phone(raw, country) in Python with the phonenumbers library. It returns the number in E.164 format, the extension if there is one, and a reason when the number cannot be used. Never guess a missing area code. Cases for the tests: \"(206) 555-0143\" with US, \"020 7946 0018\" with GB, \"+1 206.555.0143 x12\", \"555-0143\" and an empty string. Keep the original text in the output file next to the result.",
+      "use": "code",
+      "asks": [
+        "texts to patients bounce because of how the digits are written",
+        "same caller saved three times with dots and dashes",
+        "app wants plus one at the front",
+        "what do i do with extension 12"
+      ],
+      "source": "https://en.wikipedia.org/wiki/E.164"
+    },
+    {
+      "title": "Mixed units",
+      "aka": [
+        "Inconsistent units"
+      ],
+      "plain": [
+        "pounds and kilos in the same column",
+        "some rows are in inches and others in centimeters",
+        "numbers that cannot be added because they are measured differently"
+      ],
+      "definition": "Values measured in different units inside one column, such as kilograms and pounds. They must be converted to one unit before anybody compares, averages or adds them.",
+      "sentence": "The average looks crazy because of mixed units: two of the labs report in milligrams.",
+      "method": "Find out the unit of every value, convert all of them to one unit in a new column, show the factor used, and flag values with no unit.",
+      "prompt": "Four suppliers sent the weight of the same cast-iron pan, plus one of unknown origin: 2.4 kg, 5.3 lb, 2400 g, 84 oz, 2.4. Convert these mixed units to kilograms with two decimals and show the factor for each. Say how you would treat the number without a unit, and what makes your guess likely or risky. Last, tell me whether the differences could be more than rounding.",
+      "use": "chat",
+      "asks": [
+        "one supplier writes 84 oz and another 2.4 kg",
+        "shipping quote is off because half the weights are lb",
+        "average height came out as 38",
+        "do these recipe amounts go together, some cups some grams"
+      ]
+    },
+    {
+      "title": "Currency conversion",
+      "aka": [
+        "Convert to one currency"
+      ],
+      "plain": [
+        "turn euros and canadian dollars into the same money before adding",
+        "which day's rate should i use for old sales",
+        "did we really grow or did the dollar just move"
+      ],
+      "definition": "Turning amounts into one currency with a stated rate, source and date. Part of any change over time may come from the rate itself, so growth is often shown at a constant rate as well.",
+      "sentence": "Do the currency conversion at last year's rates too, so we can see how much we really sold.",
+      "method": "Convert every amount with a stated rate, source and date, keep the original amount and currency, and show the change at a constant rate as well.",
+      "prompt": "We sell walking poles in two countries. Canada: CAD 40,000 in 2025 and CAD 44,000 in 2026. Germany: EUR 30,000 in both years. Example rates to USD: 2025, 0.70 and 1.05; 2026, 0.72 and 1.15. Do the currency conversion and give total growth twice: with each year's own rates, and with the 2025 rates for both years. Explain the gap to my business partner in two sentences. For our real accounts, tell me what kind of rate and source to ask our accountant about.",
+      "use": "chat",
+      "asks": [
+        "branches in three countries and one total for the bank",
+        "revenue abroad went up 11 percent but we sold the same amount",
+        "year end report wants everything in usd",
+        "is the rate on google good enough for my accounts"
+      ],
+      "caution": "Tax offices and accounting rules often say which rate to use, so check before you file anything."
+    },
+    {
+      "title": "Cluster and merge values",
+      "aka": [
+        "Text clustering for cleaning",
+        "Cluster and edit"
+      ],
+      "plain": [
+        "let the computer group spellings that look alike",
+        "pick one correct name for each pile of similar ones",
+        "fix hundreds of typos without reading every line"
+      ],
+      "definition": "Grouping similar-looking spellings automatically, then choosing one correct form for each group. A person should approve the groups, because two similar names can belong to two different things.",
+      "sentence": "Cluster and merge the values in the supplier column, but let me look at the groups first.",
+      "method": "Group similar spellings, suggest one correct form for each group with your confidence, and leave doubtful pairs apart for a person to decide.",
+      "prompt": "Help me cluster and merge values in a supplier column. The ten spellings: Nordby Fish, Nordby Fisk, NORDBY FISH CO, Nordbyfish, Strandvik Boats, Strandvik Boat Yard, Strandvika Boats, Holm & Sons, Holm and Sons, Holm & Son. Suggest groups, the best spelling for each, and a confidence of high, medium or low. Anything that could be a different company goes on a separate list with the question I should ask. Don't merge that list. How many values are left if I accept only the high ones?",
+      "use": "chat",
+      "asks": [
+        "supplier names typed by hand for ten years",
+        "900 different job titles but really about 60",
+        "holm and sons, holm & sons, holms son",
+        "how do i find lookalikes without missing any"
+      ],
+      "source": "https://openrefine.org/docs/technical-reference/clustering-in-depth"
+    },
+    {
+      "title": "Fingerprint key",
+      "aka": [
+        "Fingerprint method",
+        "Normalized text key"
+      ],
+      "plain": [
+        "strip a name down so all its versions become identical",
+        "lowercase and no commas and words in abc order",
+        "a hidden matching code made from the text itself"
+      ],
+      "definition": "A simplified copy of a text value: lower case, no punctuation or accents, repeated words removed and the rest in alphabetical order. Variants of one name end up with the same key, so they can be grouped.",
+      "sentence": "Group them by fingerprint key first, and only then try anything fuzzy.",
+      "method": "Make a matching key from each value: lower case, no accents or punctuation, words sorted and repeats removed. Then list keys that have more than one spelling.",
+      "prompt": "Write a Python function that builds a fingerprint key: trim, lower case, remove accents and punctuation, split into words, drop repeated words, sort them, join with one space. \"Freya Lund, Violin Maker\" and \"violin maker  freya lund\" must give the same key, while \"Lund Freya\" and \"Lunde Freya\" must not. Then write group_values(df, column) in pandas that prints each key with two or more spellings, the count for each spelling, biggest group first. Include tests and use no other libraries.",
+      "use": "code",
+      "asks": [
+        "lund, freya and freya lund should count as the same person",
+        "word order differs between the two lists",
+        "simple trick to catch lookalikes without fancy ai",
+        "how does the merge button in cleaning software know what belongs together"
+      ],
+      "caution": "It cannot catch typing mistakes, and it wrongly joins names that differ only in word order.",
+      "source": "https://openrefine.org/docs/technical-reference/clustering-in-depth"
+    },
+    {
+      "title": "Duplicate rows",
+      "aka": [
+        "Duplicate records",
+        "Repeated rows",
+        "Duplicates"
+      ],
+      "plain": [
+        "the same sale shows up twice in my list",
+        "lines that got copied in more than once",
+        "my total is too high because something was counted again"
+      ],
+      "definition": "The same record appearing more than once, often because an export was pasted twice or a join multiplied it. The extra copies inflate counts and totals.",
+      "sentence": "Sales didn't jump on Tuesday; there are duplicate rows from two uploads.",
+      "method": "Find records that appear more than once, show the copies side by side with how much they add to the total, and do not delete anything yet.",
+      "prompt": "A laundromat's sheet adds up to $86,310, but the card company paid out $81,200. I think someone pasted a day twice. Columns: A date, B time, C receipt number, D amount, rows 2 to 1241. Write a formula for E that marks the second and later copies of duplicate rows, and one that adds up their amounts, so that I can see whether they explain the $5,110 gap.",
+      "use": "chat",
+      "asks": [
+        "pasted tuesday's export two times i think",
+        "sheet says 86 thousand but the bank says 81",
+        "are these two washes at 9:14 real or a glitch",
+        "mark every line that already appeared above"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data",
+        "https://www.gov.uk/government/news/meet-the-data-quality-dimensions"
+      ]
+    },
+    {
+      "title": "Remove duplicates",
+      "aka": [
+        "Dedupe",
+        "Deduplicate",
+        "Drop duplicates"
+      ],
+      "plain": [
+        "keep one copy of each and throw out the rest",
+        "clean a mailing list so nobody gets it twice",
+        "the button that deletes repeated lines in excel"
+      ],
+      "definition": "Keeping one copy of each repeated record and deleting the others, after deciding which columns make two rows the same. Which copy survives depends on the tool and the sort order.",
+      "sentence": "Remove duplicates on the email column only, since people spell their own names differently every time.",
+      "method": "Decide which columns make two rows the same, keep a backup, sort so that the right copy stays, then remove the others and report the count.",
+      "prompt": "I'm about to use Remove Duplicates in Excel on 3,400 newsletter sign-ups for our tram museum. Columns: name, email, phone, sign-up date, how they found us. Many people signed up more than once. Which columns should I check in the dialog, and how do I sort first so that the newest row stays? Tell me what information disappears with the older rows and how to save it.",
+      "use": "chat",
+      "asks": [
+        "which boxes do i check in the pop up window",
+        "want the newest entry to stay, not the oldest",
+        "people signed up three times for the newsletter",
+        "scared of losing real orders if i press this"
+      ],
+      "caution": "Two identical sales can both be real; check for an order ID before deleting.",
+      "listed": [
+        "https://assets.datacamp.com/production/repositories/6317/datasets/2cfd3e0b6dcc39fc26f0f7823173d6e082e56031/Data%20Preparation%20in%20Excel%20-%20Course%20Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Near-duplicate records",
+      "aka": [
+        "Fuzzy duplicates",
+        "Possible duplicates",
+        "Likely duplicates"
+      ],
+      "plain": [
+        "two entries that are probably the same person but not quite",
+        "same phone but a slightly different name",
+        "almost matching lines that a normal check misses"
+      ],
+      "definition": "Records that probably describe the same person or item but differ a little in spelling or detail. An exact comparison misses them, so you compare several fields and judge how much evidence there is.",
+      "sentence": "The tool found forty near-duplicate records, and I'd check each by phone number before merging.",
+      "method": "Compare records on several fields, sort the pairs into same, unsure and different with the evidence for each, and merge nothing without approval.",
+      "prompt": "Check a storm shelter's contact list for near-duplicate records:\n1. Anders Holm, 12 Quay Rd, born 1961, 206-555-0118\n2. Andreas Holm, 12 Quay Road, born 1994, 206-555-0118\n3. A. Holm, 12 Quay Rd, no birth year, 206-555-0177\n4. Marta Reyes, 4 Pine Ct, born 1972, 206-555-0160\n5. Martha Reyes, 4 Pine Court, born 1972, 206-555-0106\nCompare every likely pair and label it same, unsure or different, with the evidence on both sides. Remember that a wrong merge means somebody isn't called in a storm.",
+      "use": "chat",
+      "asks": [
+        "anders holm and andreas holm at one address",
+        "client listed under her maiden name and her new one",
+        "excel found zero repeats but i can see some",
+        "how sure can i be that these are one family"
+      ]
+    },
+    {
+      "title": "Survivorship rule",
+      "aka": [
+        "Merge rule for duplicates",
+        "Which record wins"
+      ],
+      "plain": [
+        "two entries for one customer and i must choose what to keep",
+        "newest phone number or the most complete one",
+        "decide field by field when copies disagree"
+      ],
+      "definition": "The rule that says which values to keep when duplicate records disagree, such as the newest, the most complete or the one from the most trusted system. It is often set separately for each field.",
+      "sentence": "Our survivorship rule is newest address wins, but the oldest join date stays.",
+      "method": "For each field, choose which copy to trust when duplicates disagree, write the reason, and keep the rejected values in case the merge must be undone.",
+      "prompt": "Two records belong to the same customer of a repair service.\nA, updated 2024-11-02: phone 206-555-0131, email old@example.com, joined 2019-05-10, marketing yes, visits 7.\nB, updated 2026-03-18: phone blank, email new@example.com, joined 2026-03-18, marketing no, visits 2.\nSuggest a survivorship rule for each field with a one-line reason, then show the merged record. Take special care with marketing permission and with visits, where simply keeping the newest value would be wrong or risky.",
+      "use": "chat",
+      "asks": [
+        "old record says yes to marketing and the new one says no",
+        "crm wants a master before it merges",
+        "address changed but the phone is only in the 2024 entry",
+        "joining two client lists after buying the shop next door"
+      ],
+      "source": "https://docs.oracle.com/en/cloud/saas/customer-data-management/fagcd/how-you-enable-and-manage-survivorship-rules.html"
+    },
+    {
+      "title": "Missing value code",
+      "aka": [
+        "Sentinel value",
+        "Placeholder for missing",
+        "999 for missing"
+      ],
+      "plain": [
+        "a fake number that really means nobody answered",
+        "minus 99 in the temperature column",
+        "why my average is ridiculous when a sensor fails"
+      ],
+      "definition": "A made-up number or text that stands for no answer, such as -99, 999 or 1900-01-01. Software treats it as real, so it ruins averages and ranges unless you turn it into a blank first.",
+      "sentence": "Nobody on that list is 999 years old; it's the missing value code from the paper forms.",
+      "method": "Look for made-up numbers that stand for no answer, replace them with real blanks, and recalculate the results without them.",
+      "prompt": "The weather station at a small island school writes -99 when its sensor fails. This week in Celsius: 14, 15, -99, 13, 16, -99, 14. Show the average with and without the missing value code, and how many readings each uses. Give me a formula for B2:B8 that skips -99 in Excel and Google Sheets. How can I check a whole year of readings for other placeholder values that nobody told me about?",
+      "use": "chat",
+      "asks": [
+        "birthday 1900-01-01 for hundreds of customers",
+        "age 999 in the survey file",
+        "average comes out at minus 18 in july",
+        "how do i tell excel to skip those pretend values"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data",
+        "https://kbroman.org/Paper_DataOrg/manuscript.html"
+      ]
+    },
+    {
+      "title": "Blank versus zero",
+      "aka": [
+        "Null versus zero",
+        "Zero or missing",
+        "Empty versus zero"
+      ],
+      "plain": [
+        "is it nothing sold or did nobody write it down",
+        "an empty cell compared with a real count of none",
+        "does my average include the days we forgot"
+      ],
+      "definition": "A blank means nothing was recorded; a zero means someone measured and found none. Treating one as the other changes averages, counts and charts, so the two must be kept apart.",
+      "sentence": "On this form, blank versus zero is the whole question: did nobody complain, or did nobody ask?",
+      "method": "Keep empty cells and real zeros apart, ask what each gap means, and show how the average changes under each reading.",
+      "prompt": "A desert gas station counts the bags of ice it sells: Mon 12, Tue empty, Wed 0, Thu 9, Fri empty, Sat 21. Explain blank versus zero with these six days: give the average per day if the empty days are left out, and again if they count as zero. Write three questions for Tariq, who fills in the sheet, to find out what the empty cells mean. Then suggest a simple rule to print at the top of it.",
+      "use": "chat",
+      "asks": [
+        "tuesday has no number, was the store shut",
+        "chart drops to the floor on days without data",
+        "should i type 0 or leave it alone",
+        "got 7 as the average, my colleague got 10.5"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data"
+      ]
+    },
+    {
+      "title": "Fill down",
+      "aka": [
+        "Fill blanks from above",
+        "Fill down blanks"
+      ],
+      "plain": [
+        "copy the heading into the empty cells below it",
+        "the group name is only written on the first row",
+        "repeat the label until the next one starts"
+      ],
+      "definition": "Copying each value into the empty cells beneath it until the next value appears, so that every row says which group it belongs to. Reports often leave those cells empty to look tidy.",
+      "sentence": "Fill down the store names first, or your filter will only catch the top row of each block.",
+      "method": "Copy each group label into the empty cells below it until the next label appears, then turn the result into fixed values.",
+      "prompt": "In my timetable, the tram line is written only at the first of its stops: A2 says Line 4, A3 to A17 are empty, A18 says Line 9, and so on for 400 rows. Show me how to fill down the line names in Excel with Go To Special, and with a helper formula that also works in Google Sheets. How do I check that no line got the wrong stops?",
+      "use": "chat",
+      "asks": [
+        "line 4 is typed once and then there are 15 empty cells",
+        "filter by region only shows a single row",
+        "pivot table says blank for most of the rows",
+        "power query button for filling empty spots under a name"
+      ],
+      "caution": "Fill only blanks that mean \"same as above\", not unknown values. Excel's own Fill Down command (Ctrl+D) would overwrite the labels below.",
+      "source": "https://learn.microsoft.com/en-us/power-query/fill-values-column"
+    },
+    {
+      "title": "Complete-case analysis",
+      "aka": [
+        "Listwise deletion",
+        "Drop rows with blanks"
+      ],
+      "plain": [
+        "use only the people who answered every question",
+        "throw out any line that has a gap",
+        "what happens to my results if i skip unfinished forms"
+      ],
+      "definition": "Using only the rows with no gaps in the columns you need. It is simple and often the default in software, but it shrinks the data and can bias the result if people with gaps are different.",
+      "sentence": "The software did a complete-case analysis without telling us, so we lost all the night-shift workers.",
+      "method": "Count how many rows are lost when only complete ones are used, compare the lost rows with the kept ones, and say how that could change the result.",
+      "prompt": "A walking club whose members are mostly over sixty got 300 survey replies. 290 gave their age, 295 their walks per week, but only 180 their income, and 171 answered all three. I planned a complete-case analysis of who walks more. Tell me what share of replies I would throw away, who is probably missing, and three checks to run first. Suggest one alternative that keeps more people. Then write the sentence that must appear in my report if I go ahead anyway.",
+      "use": "chat",
+      "asks": [
+        "300 replies but only 171 are fully filled in",
+        "program quietly ignored a third of my survey",
+        "people who skipped income are probably different",
+        "is it fair to leave out those who left a question empty"
+      ],
+      "source": "https://www.theanalysisfactor.com/when-listwise-deletion-works/"
+    },
+    {
+      "title": "Missing data pattern",
+      "aka": [
+        "Missingness",
+        "Missingness pattern"
+      ],
+      "plain": [
+        "where are the gaps and do they mean something",
+        "blanks that all come from one shift or one month",
+        "find out why some readings are not there"
+      ],
+      "definition": "Which columns, dates or groups have gaps, and whether the gaps follow a rule. Gaps spread at random do less harm than gaps tied to one place, shift or type of person.",
+      "sentence": "Look at the missing data pattern: every gap is on a Sunday, so it's the schedule and not the sensor.",
+      "method": "Count the gaps by column, date and group, look for clusters, suggest likely causes, and say which conclusions the gaps put at risk.",
+      "prompt": "Fuel readings are often blank at our two bus depots. Share of blank rows, North: January 2%, February 3%, March 41%. South: 2%, 2%, 3%. By shift in March at North: day 6%, evening 78%. Describe the missing data pattern in plain words, give three possible causes and the quickest way to test each one. If I average only the readings I have, in which direction could March be wrong, and why?",
+      "use": "chat",
+      "asks": [
+        "evening crew never writes the mileage",
+        "41 percent empty in march at only one depot",
+        "are these holes random or is a machine broken",
+        "can i ignore the empties or is that cheating"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data"
+      ]
+    },
+    {
+      "title": "Outlier treatment",
+      "aka": [
+        "Outlier handling"
+      ],
+      "plain": [
+        "what to do with a number far bigger than the rest",
+        "keep it or fix it or leave it out and say so",
+        "one crazy day spoils the average"
+      ],
+      "definition": "The decision, stated openly, about extreme values: correct those that are errors, keep those that are real, or cap them at a limit. The choice can change the result, so it belongs in the report.",
+      "sentence": "Write the outlier treatment into the plan before we see the results, so nobody can say we picked the nice ones.",
+      "method": "For each extreme value, decide whether it is an error, a real case or too influential, explain why, and show the result with and without it.",
+      "prompt": "Daily sales of a fishmonger in dollars: 420, 455, 390, 2600, 470, 435, 43. The 2600 was December 23. Nobody can explain the 43. Suggest an outlier treatment for each unusual day: correct it, keep it or leave it out, and what I should check first. Then give the average and the median with all seven days, and again under your choice. Which one would you use to plan staff for a normal week in February?",
+      "use": "chat",
+      "asks": [
+        "december 23 sold six times more than normal",
+        "is it cheating to delete the weird one",
+        "my reviewer asks why two points were dropped",
+        "one house price of 9 million in a street of 300 thousand"
+      ],
+      "caution": "Deleting real extremes to tidy a result is misleading; report the result with and without them.",
+      "listed": [
+        "https://developers.google.com/machine-learning/guides/good-data-analysis",
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data"
+      ]
+    },
+    {
+      "title": "Impossible value",
+      "aka": [
+        "Out-of-range value",
+        "Invalid value"
+      ],
+      "plain": [
+        "a number that simply cannot be true",
+        "age 200 or a birthday next year",
+        "more people came than there are seats"
+      ],
+      "definition": "An entry that cannot be true, such as an age of 200, a negative count or a sale dated next year. Unlike a rare but real extreme, it is always an error to correct or blank out.",
+      "sentence": "A negative number of passengers is an impossible value, so I sent that row back to the depot.",
+      "method": "Set a lowest and highest possible value for every field, list the entries outside it, and keep these apart from values that are only unusual.",
+      "prompt": "Our kindergarten trip sheet has columns for age, birth date, number of siblings coming, deposit paid in dollars and pick-up time. Give me a rule that catches an impossible value in each column, and the conditional formatting formula for it in Excel, starting at row 2. The children are 3 to 6 years old and the deposit is 15 dollars. For each column, add one value that is odd but could still be true, so that I don't delete it by mistake.",
+      "use": "chat",
+      "asks": [
+        "child on the trip list is 45 years old",
+        "delivery happened before the order",
+        "discount of 130 percent",
+        "how do i make the sheet turn red when someone types nonsense"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data"
+      ]
+    },
+    {
+      "title": "Data entry error",
+      "aka": [
+        "Keying error",
+        "Typing mistake"
+      ],
+      "plain": [
+        "someone typed the wrong figure into the sheet",
+        "swapped two digits when copying from paper",
+        "my list and the paper do not agree"
+      ],
+      "definition": "A mistake made while a person types or copies a value, such as swapped digits, a skipped line or a wrong key. A swap of two neighboring digits always makes a difference that divides by 9.",
+      "sentence": "It's only a data entry error, 91 instead of 19, but it moved the whole forecast.",
+      "method": "Compare typed values with the original document, look for swapped digits, repeated keys and skipped lines, and show each suspected mistake with its likely correction.",
+      "prompt": "I typed six invoices into a sheet: 185.00, 520.00, 96.50, 1,240.00, 78.00, 333.50. The total is 2,453.00, but the paper invoices add up to 2,183.00. What kind of data entry error could explain a difference of exactly 270? Point to the most likely line, show what the right amount would be, and explain the trick with dividing by 9 so that I can use it next time.",
+      "use": "chat",
+      "asks": [
+        "books are off by exactly 270 dollars",
+        "wrote 520 where the bill says 250",
+        "how do i find one wrong amount among hundreds",
+        "new helper copies numbers from forms and i worry"
+      ],
+      "source": "https://www.accountingcoach.com/blog/what-is-a-transposition-error"
+    },
+    {
+      "title": "Slipped decimal",
+      "aka": [
+        "Decimal point error",
+        "Misplaced decimal point"
+      ],
+      "plain": [
+        "a value ten times too big because the dot is in the wrong place",
+        "12.4 kilos where everything else is about 1.2",
+        "somebody added an extra zero"
+      ],
+      "definition": "A value that is ten, a hundred or a thousand times too large or too small because the point is in the wrong place or a zero was added or lost. It stands out when compared with similar values.",
+      "sentence": "That isn't a record harvest, it's a slipped decimal: 84 tons should be 8.4.",
+      "method": "Compare each value with what is typical for its group, flag those near ten, a hundred or a thousand times off, and suggest a correction without applying it.",
+      "prompt": "Weights of small cheese wheels in kilograms, typed in from paper: 1.20, 1.15, 12.4, 1.30, 0.118, 1.22, 1.9. Which ones look like a slipped decimal, and which one is only a bit heavy? Suggest the corrected value for each, but leave my numbers as they are. Then write a formula for column C that shows CHECK when B is more than five times above or below the median of B2:B200.",
+      "use": "chat",
+      "asks": [
+        "price says 1999 but it should be 19.99",
+        "one wheel weighs as much as ten",
+        "electricity use jumped a hundredfold for a day",
+        "amounts from the scanner lost their dot"
+      ]
+    },
+    {
+      "title": "Test and internal records",
+      "aka": [
+        "Test data in production",
+        "Test orders",
+        "Dummy records"
+      ],
+      "plain": [
+        "fake orders the staff made to try out the system",
+        "practice entries mixed in with real customers",
+        "take our own purchases out of the count"
+      ],
+      "definition": "Practice orders, trial accounts and staff activity stored next to real records. They must be marked and left out before you count customers, sales or visits.",
+      "sentence": "Take out the test and internal records, because nine of our \"top ten customers\" work upstairs.",
+      "method": "Identify practice, trial and staff entries by clear rules, mark them instead of deleting them, and show the totals with and without them.",
+      "prompt": "Write a PostgreSQL view called real_orders that leaves out test and internal records from orders (id, name, email, coupon, total, created_at). Rules: the email ends in @ourshop.example, the coupon is STAFF100, the total is exactly 0.01, or the name is exactly \"test\" in any letter case. Keep refunds, a customer called Testa, and every order with no coupon. Delete nothing. Add a second query that counts how many orders each rule matches and how many match more than one, and a few sample rows to try both on.",
+      "use": "code",
+      "asks": [
+        "somebody named asdf bought 400 items",
+        "developers used the live store to check checkout",
+        "visits include people from our own office",
+        "is that spike just our team clicking around"
+      ]
+    },
+    {
+      "title": "Junk header rows",
+      "aka": [
+        "Title rows above the data",
+        "Banner rows"
+      ],
+      "plain": [
+        "lines on top of the file that are not part of the table",
+        "report name and print date before the real column names",
+        "skip the first few lines when loading"
+      ],
+      "definition": "Titles, print dates, notes and blank lines that sit above the real column names. Software expects the names on the first line, so these rows must be skipped or removed before the table is read.",
+      "sentence": "The bank adds four junk header rows, so tell the import to start at line five.",
+      "method": "Find the line that holds the real column names, skip everything above it, and stop with a clear message if no such line is found.",
+      "prompt": "Every morning our ferry terminal's kiosk saves a CSV like this:\nDaily Boarding Report\nPrinted 2026-11-03 05:12\n(empty line)\ndate,boat,cars,foot_passengers\n2026-11-02,Vesla,41,212\nThe number of junk header rows changes from day to day. Write load_report(path) in Python with pandas that finds the line starting with \"date,boat\" and reads from there. Raise a clear error if it is missing. Test files with zero, three and six lines above the header.",
+      "use": "code",
+      "asks": [
+        "headings are called unnamed 1 and unnamed 2 after import",
+        "the export starts with our company address",
+        "number of lines at the top changes every day",
+        "python reads the title as the column"
+      ]
+    },
+    {
+      "title": "Multi-row header",
+      "aka": [
+        "Two-row header",
+        "Stacked headers",
+        "Multi-level header"
+      ],
+      "plain": [
+        "column titles spread over two lines",
+        "the year on top and pairs or returns underneath",
+        "squash the headings into a single row"
+      ],
+      "definition": "Column names spread over two or more rows, such as a year above and a measure below. Most tools read only one row as the header, so the parts must be combined into one name per column.",
+      "sentence": "Flatten the multi-row header, or every quarter will just be called \"Actual\".",
+      "method": "Combine stacked column titles into one unique name per column, repeat the upper title over all the columns it covers, and leave the data rows unchanged.",
+      "prompt": "Fix the multi-row header in this trail shoe report and give me the result as CSV:\n,2025,,2026,\nSize,Pairs,Returns,Pairs,Returns\n8,140,12,155,9\n9,210,18,198,21\nFirst keep the same five columns, but with a single header row and names like pairs_2025. Then give me a second version with four columns, size, year, pairs and returns, so that I can make a pivot table from it.",
+      "use": "chat",
+      "asks": [
+        "filter only sees the second line of titles",
+        "pivot complains that a field name isn't valid",
+        "report has 2025 merged across two columns",
+        "how do i rename pairs, returns, pairs, returns"
+      ]
+    },
+    {
+      "title": "Embedded subtotals",
+      "aka": [
+        "Subtotal rows in the data",
+        "Totals mixed with detail"
+      ],
+      "plain": [
+        "sum lines hiding between the normal rows",
+        "my grand total is three times too big",
+        "take out the total rows before adding things up"
+      ],
+      "definition": "Total lines that sit among the detail rows, as in many printed reports. If you sum the column, everything is counted twice or more, so those lines must be removed or marked first.",
+      "sentence": "Your number is double mine because you added up the embedded subtotals as well.",
+      "method": "Find rows that are sums of other rows, check them against the detail, take them out of the calculation, and compare the new total with the printed one.",
+      "prompt": "SUM gives 1,065 for this parking garage list, but the report says 355 cars. Level 1: 120, Level 2: 95, North: 215, Level 3: 80, Level 4: 60, South: 140, All: 355. Find the embedded subtotals, prove which rows each one adds up, and explain why the result is exactly three times too high. Then tell me how to spot such rows in a longer list where they are not labeled as totals.",
+      "use": "chat",
+      "asks": [
+        "garage has 355 cars but excel says 1065",
+        "report from accounting has a bold line after each group",
+        "average is off because it includes the sum of everything",
+        "delete every row that says total in it"
+      ]
+    },
+    {
+      "title": "Formatting as data",
+      "aka": [
+        "Color-coded data",
+        "Cell color as data"
+      ],
+      "plain": [
+        "yellow rows mean something but only i know what",
+        "strikethrough for canceled and green for paid",
+        "the meaning is in the color and the filter cannot see it"
+      ],
+      "definition": "Information stored only as color, bold or strikethrough, such as yellow for unpaid. Formulas cannot easily read it, exports lose it, and people forget the meaning, so it belongs in a column of its own.",
+      "sentence": "Please stop using formatting as data; add a status column and let the color follow from it.",
+      "method": "Move every meaning carried by color, bold or strikethrough into its own column with fixed choices, then create the colors automatically from that column.",
+      "prompt": "A violin maker's repair list has 260 rows and uses formatting as data: yellow means waiting for parts, green means paid, bold means a concert date is near, strikethrough means canceled. A row can be green and bold at once. Suggest the columns that should replace this, with the allowed values for each. Explain how to fill them quickly in Excel using filter by color, what to do about bold and strikethrough, and how to bring the colors back with conditional formatting.",
+      "use": "chat",
+      "asks": [
+        "count how many cells are red",
+        "colors vanished when i exported to csv",
+        "my coworker is color blind and can't read the list",
+        "what does orange mean in this tracker"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data",
+        "https://kbroman.org/Paper_DataOrg/manuscript.html"
+      ]
+    },
+    {
+      "title": "Mixed-type column",
+      "aka": [
+        "Text in a number column",
+        "Mixed data types"
+      ],
+      "plain": [
+        "numbers and words together in the same column",
+        "some cells say 12 and others say about 15",
+        "notes typed where only a figure should be"
+      ],
+      "definition": "One column that holds numbers, words and symbols together, such as 12, n/a and about 15. Calculations skip the text or fail on it, so numbers and notes need separate columns.",
+      "sentence": "It's a mixed-type column, so the sum only covers the rows where nobody added a comment.",
+      "method": "Put the number in one column and any words in a notes column, use a blank for no value, and list every entry you had to interpret.",
+      "prompt": "Seven people counted insulated lunch boxes, and this is what they typed under \"in stock\": 12, about 15, n/a, 8-10, 14 (two broken), -, 20+. Turn this mixed-type column into three: count as a plain number, exact or estimated, and note. Explain the rule you used for the range and for the broken ones. Give me a lowest and a highest possible total, and say who should count again.",
+      "use": "chat",
+      "asks": [
+        "stock says 14 (two broken) so it won't add",
+        "n/a and dashes stop my average",
+        "people write 8-10 when they aren't sure",
+        "sorting puts words after all the numbers"
+      ]
+    },
+    {
+      "title": "Truncated field",
+      "aka": [
+        "Cut-off text",
+        "Truncated text"
+      ],
+      "plain": [
+        "long comments that stop in the middle of a word",
+        "the end of the text went missing after export",
+        "every description is exactly the same length"
+      ],
+      "definition": "Text chopped off at a fixed length while being saved, exported or imported. The end of long values is lost without warning, and two different values can become identical.",
+      "sentence": "The complaint column is a truncated field, so we never see how any of the long ones end.",
+      "method": "Check the longest value in each text column, look for many values with exactly that length, and show examples that end in the middle of a word.",
+      "prompt": "Write check_cutoff.py, which reads a CSV and warns about any truncated field. For each text column, report the longest length, how many values have exactly that length, and three examples of how they end. Warn when more than five values share the longest length, or when it is 50, 100, 255 or 256. Skip columns where every value has the same length, because those are codes. Use only Python's standard library, and test it with one clean file and one cut at 50 characters.",
+      "use": "code",
+      "asks": [
+        "customer notes end mid sentence after moving to the new system",
+        "address loses its last few letters",
+        "why do so many comments have 255 characters",
+        "part names look the same because the rest is gone"
+      ]
+    },
+    {
+      "title": "Clean column names",
+      "aka": [
+        "Standard headers",
+        "Column naming convention"
+      ],
+      "plain": [
+        "short and simple headings without spaces or symbols",
+        "rename my columns so code can use them",
+        "two columns with the same title confuse the import"
+      ],
+      "definition": "Short, unique headings in one style, usually lower case with underscores and no symbols, such as order_date. Formulas, code and other people can then use them without mistakes.",
+      "sentence": "Give me clean column names before you send it, because \"Total $ (new) FINAL\" breaks my script.",
+      "method": "Rename every heading to a short, unique, lower case name with underscores, keep the unit in the name, and return a list of old and new names.",
+      "prompt": "Turn these headings into clean column names: \"Customer Name \", \"Date (dd/mm)\", \"Total $\", \"Total $\", \"% off?\", \"2026\", \"E-mail/Phone\". Use lower case and underscores, start with a letter, and keep units. Return a table with the old name, the new name and a note. Point out the headings that hide a bigger problem than their spelling.",
+      "use": "chat",
+      "asks": [
+        "heading has a line break and a dollar sign in it",
+        "sql complains about total $",
+        "what should i call these fields",
+        "formula breaks because there's a space after customer name"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data",
+        "https://kbroman.org/Paper_DataOrg/manuscript.html"
+      ]
+    },
+    {
+      "title": "Exclusion rule",
+      "aka": [
+        "Exclusion criteria",
+        "Filter-out rule"
+      ],
+      "plain": [
+        "say which rows were left out and why",
+        "reason for not counting some of the bookings",
+        "how we got from 2480 records down to 2074"
+      ],
+      "definition": "A stated reason for leaving certain rows out of an analysis, such as test orders or canceled bookings, with the number removed by each reason. It is best set before anyone sees the results.",
+      "sentence": "We need one exclusion rule for no-shows, because sales counts them and we don't.",
+      "method": "List each reason for leaving rows out, apply them in a fixed order, show how many rows each one removes, and give the final count.",
+      "prompt": "I'm studying why our bookings drop every January. Starting from 2,480 bookings, I removed in this order: 130 test bookings, 212 canceled ones, 64 duplicates. Write each as an exclusion rule with a reason, and make a table with the rows removed and the rows left after each step. Challenge me: could one of these rules hide the very thing I want to explain? Finish with a two-sentence note for the report.",
+      "use": "chat",
+      "asks": [
+        "reader asks what happened to 400 of the bookings",
+        "do canceled ones count or not",
+        "want to skip kids under 12 in the study, how do i say that properly",
+        "numbers in my table don't match the full file"
+      ]
+    },
+    {
+      "title": "Parse",
+      "aka": [
+        "Data parsing",
+        "Parse the string"
+      ],
+      "plain": [
+        "read messy text and pull out the useful pieces",
+        "turn a chat message into fields like amount and date",
+        "break a line of text into parts the computer understands"
+      ],
+      "definition": "To read text and break it into its separate, meaningful parts, such as quantity, item and date. The parts can then go into their own fields with the right type.",
+      "sentence": "Can you parse these delivery notes, so I get the address and the time slot in separate columns?",
+      "method": "Read each line of text, pull out the parts I name into separate fields, leave a field blank when the text does not say, and quote anything unclear.",
+      "prompt": "Parse these three messages into a table with quantity, product, wood, pick-up or delivery, date, and note. They were all sent on Monday, August 10, 2026.\n\"2 x picnic table, oak, deliver 14 Aug, already paid\"\n\"1 picnic tbl pine, will pick up sat\"\n\"need 4 oak ones by 20/8, call Chidi first\"\nWrite dates as YYYY-MM-DD. If a message does not say something, leave the cell empty and tell me what to ask that customer.",
+      "use": "chat",
+      "asks": [
+        "customers text their orders and i type them into the sheet",
+        "get the weight out of 500g jar x12",
+        "error log has everything in one sentence",
+        "bank description has the shop name and date mixed up"
+      ],
+      "listed": [
+        "https://healthdatalab.usc.edu/data-terms-glossary/"
+      ]
+    },
+    {
+      "title": "Data harmonization",
+      "aka": [
+        "Harmonization"
+      ],
+      "plain": [
+        "make data from different places comparable",
+        "three schools count absence in three ways",
+        "agree on one set of units and names before joining"
+      ],
+      "definition": "Bringing data from different sources to the same units, categories, dates and definitions so that they can be combined or compared fairly. The hard part is meaning, not format: two sources may count different things.",
+      "sentence": "Data harmonization took longer than the study, because each clinic had its own idea of \"follow-up\".",
+      "method": "Compare how each source defines and measures the same thing, choose one common definition, convert what can be converted, and list what cannot.",
+      "prompt": "Three island schools record attendance in different ways. School A counts the children present each half day. School B writes one percentage per day. School C lists the names of absent children per week. Plan the data harmonization: choose one common measure that all three can supply, show how to convert each school's records with a small made-up example, and state what each school loses. Which comparison between the schools would still be unfair, even afterward?",
+      "use": "chat",
+      "asks": [
+        "two hospitals define a visit differently",
+        "merging surveys from five countries that asked it another way",
+        "partner reports in weeks and we report in months",
+        "can i put their figures and ours in the same chart"
+      ]
+    },
+    {
+      "title": "Text-sorted numbers",
+      "aka": [
+        "Numbers sort wrongly",
+        "1, 10, 2 order"
+      ],
+      "plain": [
+        "10 comes before 2 when i sort",
+        "the list goes one then ten then eleven then two",
+        "files in the wrong order because of how they are numbered"
+      ],
+      "definition": "Numbers sorted like words, character by character, which gives 1, 10, 2 instead of 1, 2, 10. It happens when they are stored as text or are part of a label such as Bay 10.",
+      "sentence": "Week 10 comes after week 1 because these are text-sorted numbers, so pad them to two digits.",
+      "method": "Sort by the real number inside each label, or add zeros in front so that all have the same length, and check the first and last items.",
+      "prompt": "My bus bays sort as Bay 1, Bay 10, Bay 11, Bay 2. I know these are text-sorted numbers, but I want to keep the word Bay. The labels are in A2:A40. Give me a helper formula that pulls out the number to sort by, and another that rewrites the label as Bay 01, both for Excel and Google Sheets. Which of the two would you choose for signs that already hang on the wall?",
+      "use": "chat",
+      "asks": [
+        "bay 10 shows up right after bay 1",
+        "chapter 12 opens before chapter 3",
+        "photos named img1 to img200 are jumbled",
+        "how do i get rooms in counting order"
+      ]
+    },
+    {
+      "title": "Select-all-that-apply data",
+      "aka": [
+        "Multiple-response data",
+        "Check-all question data"
+      ],
+      "plain": [
+        "survey question where people can pick more than one answer",
+        "percentages that add up to 240",
+        "one yes or no column for each choice"
+      ],
+      "definition": "Survey answers where each person may choose several options. It works best with one yes-no column per option, and percentages are based on people, so together they can pass 100.",
+      "sentence": "It's select-all-that-apply data, so use bars, not a pie.",
+      "method": "Make one yes-no column for each option, base the percentages on the number of people who saw the question, and say that the total can pass 100.",
+      "prompt": "We asked 40 owners of an insulated lunch box what they carry in it, and they could check more than one answer: soup 22, rice 18, fruit 31, sandwiches 25. My manager says I made a mistake because the percentages add up to 240. Write a friendly three-sentence reply that explains select-all-that-apply data. Give me the four percentages, a chart type that fits, and a title for it that makes the rule clear.",
+      "use": "chat",
+      "asks": [
+        "boss says my chart is wrong because it goes past 100",
+        "form exports soup",
+        "rice",
+        "fruit in a single box",
+        "can i use a pie for this question",
+        "how many chose both rice and fruit"
+      ],
+      "caution": "Percentages will add to more than 100, because each person can choose several."
+    },
+    {
+      "title": "Reverse-scored item",
+      "aka": [
+        "Reverse coding",
+        "Reverse-coded item",
+        "Flip the scale"
+      ],
+      "plain": [
+        "a survey question worded the opposite way",
+        "turn a 5 into a 1 before taking the average",
+        "some statements are negative and mess up the score"
+      ],
+      "definition": "A survey statement worded the opposite way from the others, so that agreeing means less of what is measured. Its scores must be flipped before averaging: on a 1 to 5 scale, new score is 6 minus old.",
+      "sentence": "Question 3 is a reverse-scored item, so a 5 there is bad news.",
+      "method": "Find the statements worded in the opposite direction, flip their scores with lowest plus highest minus the score, and only then calculate the average.",
+      "prompt": "Half my science class is behind, so I asked four questions, each scored 1 (disagree) to 5 (agree). B: I can explain last week's experiment. C: I often get lost during lab work. D: I know what to study. E: I copy the results from others. Which are reverse-scored items? Write one formula for row 2 that gives the average of the four after flipping them, in Excel and Google Sheets. A blank answer must not turn into a 6. Show the result for B 4, C 2, D 5, E blank.",
+      "use": "chat",
+      "asks": [
+        "agreeing with i often get lost is bad, not good",
+        "happy people score low on two of my questions",
+        "how do i swap 1 to 5 in google sheets",
+        "combined score makes no sense, half the items go the other direction"
+      ],
+      "source": "https://psychology.hanover.edu/classes/ResearchMethods/jamovi/reliability/reverseScoring.html"
+    }
+  ]
+}

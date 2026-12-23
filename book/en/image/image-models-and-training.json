@@ -1,0 +1,379 @@
+{
+  "topic": "Image models and training",
+  "art": "nodes",
+  "entries": [
+    {
+      "title": "Native image generation",
+      "aka": [
+        "Natively multimodal image model",
+        "Omni model image generation",
+        "Built-in image generation"
+      ],
+      "plain": [
+        "the chat assistant draws the picture by itself",
+        "it remembers what we said and changes the image",
+        "no separate drawing tool, just keep talking"
+      ],
+      "definition": "Picture making done by the chat model itself, not by a separate image tool that only gets a short prompt. The model can use the whole conversation, your uploaded photos and its general knowledge.",
+      "sentence": "With native image generation I don't rewrite the prompt, I just say the van should be further left.",
+      "method": "Use everything we have already agreed on in this conversation and in my attached pictures, change only what I ask for next, and keep the rest the same.",
+      "prompt": "You have native image generation, so let's do this whole job in one conversation. I need a drawn, no-text safety card for a camping stove, for people who don't share a language. First list the five steps you would show and wait for my corrections. Then draw step one only. After I approve the style, draw the other four with the same hand, stove, colors and line thickness. Tell me if a step cannot be understood without words.",
+      "use": "chat",
+      "asks": [
+        "chatgpt made a picture and then fixed only the hat when i asked",
+        "can the bot i talk to also draw",
+        "i want to send a photo and discuss changes in conversation",
+        "which assistant makes images without opening another app"
+      ],
+      "caution": "Long conversations blur details. Repeat the fixed points or upload the best version again after many edits."
+    },
+    {
+      "title": "Checkpoint model",
+      "aka": [
+        "Checkpoint",
+        "Checkpoint file"
+      ],
+      "plain": [
+        "the big main file that makes the pictures",
+        "which image engine should I download first",
+        "swap the main model to get a different general look"
+      ],
+      "definition": "The large saved file that holds a complete image model and sets what it can draw and how it tends to look. Many shared checkpoints are fine-tuned versions of a base model, trained further on one style or subject.",
+      "sentence": "Which checkpoint are you on? The one you had last week was trained almost only on anime.",
+      "method": "Name the base model, its version and its native image size first, then choose settings, add-ons and prompt style that were made for that same model.",
+      "prompt": "I run image models on my own computer and want one checkpoint model for plain, honest product photos: bird feeders, dish racks, storage crates. I now use a fine-tuned anime checkpoint, and everything comes out shiny with huge eyes on the birds. Explain what a general base model would do differently, which five things to read on a model's page before I download it, and how to test two candidates fairly with the same four prompts. Do not name a favorite unless you can say how recent your information is.",
+      "use": "chat",
+      "asks": [
+        "i installed stable diffusion and it wants a 6 gb file",
+        "my drawings always look anime no matter what i type",
+        "which download is best for realistic photos",
+        "where do i put the big download from civitai"
+      ],
+      "caution": "Add-ons such as LoRAs usually work only with the model family they were trained on.",
+      "listed": [
+        "https://runware.ai/docs/learn/glossary",
+        "https://education.civitai.com/generative-ai-glossary/"
+      ]
+    },
+    {
+      "title": "Graphics memory",
+      "aka": [
+        "VRAM",
+        "GPU memory"
+      ],
+      "plain": [
+        "why does my computer say out of memory when I make big pictures",
+        "how strong must my graphics card be",
+        "space on the card for the image model"
+      ],
+      "definition": "The memory built into a graphics card, separate from the computer's normal memory. An image model and the picture it is working on must fit there, so it limits model size, image size and batch size.",
+      "sentence": "Eight gigs of VRAM is enough for this model if you make one image at a time and upscale it afterwards.",
+      "method": "State the graphics card and its memory in gigabytes, and suggest model size, image size, batch size and memory-saving options that fit within it.",
+      "prompt": "My laptop's graphics card has 8 GB of VRAM. I make 1024 by 1024 pictures for a board game about bridges. One at a time works, but a batch of four stops with an out-of-memory error. List the fixes from easiest to hardest, with what each one costs in speed or quality. Say which numbers are estimates and what to look up about my exact model.",
+      "use": "chat",
+      "asks": [
+        "which gpu should i buy to run flux at home",
+        "cuda error halfway through a large render",
+        "my laptop with 6 gb crashes when i upscale",
+        "is 12 gb enough for making pictures locally",
+        "program closes when i choose a bigger size"
+      ],
+      "listed": [
+        "https://education.civitai.com/generative-ai-glossary/"
+      ]
+    },
+    {
+      "title": "Model file format",
+      "aka": [
+        "Model weight format",
+        "Checkpoint file format"
+      ],
+      "plain": [
+        "is this downloaded model file safe to open",
+        "what do the letters at the end of the model file mean",
+        "can a picture model contain a virus"
+      ],
+      "definition": "The type of file that stores an image model's learned numbers. Safetensors files hold only data. Older ckpt files can also carry hidden program code that runs when they are opened, so their source matters.",
+      "sentence": "Check the model file format before you download: safetensors is fine, but a ckpt file from a stranger can run anything on your machine.",
+      "method": "Prefer weight files that hold only data, never load a file from an unknown source in an unsafe mode, and check its published hash before first use.",
+      "prompt": "Write a Python 3.11 command-line script, convert_weights.py, that changes the model file format of a folder of image models from .ckpt to safetensors. Load each file with torch.load and weights_only=True, and unwrap a nested state_dict; if loading fails, skip the file, log the reason and never fall back to unsafe loading. Save next to the original, reload the new file and compare names, shapes and values. Print a table of converted, skipped and failed files, and exit with code 1 if anything failed. Add pytest tests with tiny fake tensors.",
+      "use": "code",
+      "asks": [
+        "antivirus warned me about something i got from civitai",
+        "difference between the two downloads for the same model",
+        "is it dangerous to load a stranger's model on my pc",
+        "which version do i pick to avoid malware"
+      ],
+      "listed": [
+        "https://education.civitai.com/generative-ai-glossary/"
+      ]
+    },
+    {
+      "title": "LoRA weight",
+      "aka": [
+        "LoRA strength",
+        "LoRA scale"
+      ],
+      "plain": [
+        "how strongly should my trained style show",
+        "the added style takes over the whole picture",
+        "turn the small extra model up or down"
+      ],
+      "definition": "The number that sets how strongly a LoRA, a small add-on trained on one style or subject, changes the main model's result. Zero means no effect, 1 is its full trained strength, and higher values often distort the picture.",
+      "sentence": "Drop the LoRA weight to about 0.7, because at 1.2 even the clouds have cross-hatching.",
+      "method": "Test the add-on at several strengths with the same prompt and seed, then use the lowest strength that still shows the learned subject or style clearly.",
+      "prompt": "Write a Python script with the diffusers library that helps me choose a LoRA weight. Inputs: a base model path, one LoRA file, a text file of prompts and a list of weights, default 0, 0.4, 0.6, 0.8, 1.0 and 1.2. For every prompt, use the same seed at all weights. Save one contact sheet per prompt with the weight printed under each picture, plus a CSV of all settings. Load the model only once, stop with a clear message if the LoRA does not fit it, and add a test for the CSV.",
+      "use": "code",
+      "asks": [
+        "my character looks burned and distorted since i added the download",
+        "set it to 0.6 or 1.0",
+        "the add on barely changes anything",
+        "every face turned into my subject even in the background"
+      ],
+      "caution": "When you combine several LoRAs, lower each one. Their effects add up."
+    },
+    {
+      "title": "Trigger word",
+      "aka": [
+        "Activation word",
+        "Trigger token",
+        "Activation token",
+        "Instance token"
+      ],
+      "plain": [
+        "secret word that makes my trained character appear",
+        "which word do I type so the add-on works",
+        "made-up name that calls up my product"
+      ],
+      "definition": "A special word, often invented, that a trained model or LoRA has learned to link with one subject or style. Putting it in the prompt switches that subject or style on.",
+      "sentence": "You forgot the trigger word, that's why you got a nice dog, but not our dog.",
+      "method": "Put the exact trained word near the start of the prompt, next to the ordinary name of the thing, and describe only what is new in this picture.",
+      "prompt": "I trained a LoRA on 25 photos of our own door lock with the trigger word \"lock\". Now every lock in every picture turns into ours, even old padlocks. Explain what went wrong. Then suggest five better trigger words that mean nothing to the model, and rewrite these three captions to match: lock on a red door, lock held in a hand, lock in its box.",
+      "use": "chat",
+      "asks": [
+        "i trained it on my dog but it draws a random dog",
+        "what do i write so the downloaded style kicks in",
+        "page says type ohwx man in the text",
+        "my custom mug does not show up unless i use a strange name"
+      ],
+      "caution": "Do not use an ordinary word, or its normal meaning gets overwritten.",
+      "source": "https://huggingface.co/docs/diffusers/training/dreambooth",
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Image generation and control"
+        }
+      ]
+    },
+    {
+      "title": "Textual inversion",
+      "aka": [
+        "Embedding file",
+        "Learned embedding",
+        "Concept embedding"
+      ],
+      "plain": [
+        "teach the model a new word for my product",
+        "tiny file that adds one made-up word to prompts",
+        "make a secret word mean my pattern"
+      ],
+      "definition": "A light way to teach an image model one new thing: from a few pictures it learns a new prompt word for a style or object, saved as a tiny file. The model itself does not change.",
+      "sentence": "The textual inversion is only a few kilobytes, so I'll email it to you, and you type the made-up word in your prompt.",
+      "method": "Use one invented word that has no other meaning for the learned style or object, place it early in the prompt, and describe everything else in normal words.",
+      "prompt": "I drew a pattern of tiny oyster shells for raincoats for dogs, and I want an image model to use it on demand. I have 12 photos of the printed cloth. Would textual inversion be enough, or is a LoRA the better choice for a detailed pattern? Compare them on file size, training effort, accuracy and flexibility in a small table, then pick one for my case. After that, suggest an unusual trigger word and write two test prompts that show whether the word really carries the pattern.",
+      "use": "chat",
+      "asks": [
+        "small 20 kb download that adds a look to stable diffusion",
+        "can i teach it my logo pattern without training a huge file",
+        "people put a file name like easynegative in their text",
+        "made up word so it knows my grandmother's quilt"
+      ],
+      "caution": "It can only point to things the model can already draw. Fine logos and exact faces usually need stronger training.",
+      "listed": [
+        "https://runware.ai/docs/learn/glossary",
+        "https://runware.ai/docs/learn/glossary.md"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Image generation and control"
+        }
+      ]
+    },
+    {
+      "title": "Refiner model",
+      "aka": [
+        "Refiner",
+        "Second-stage model",
+        "Second-pass refinement"
+      ],
+      "plain": [
+        "second model that cleans up small details at the end",
+        "first one draws and another one polishes",
+        "is the extra finishing step worth the time"
+      ],
+      "definition": "A second image model that takes over for the last steps, or for a light extra pass, to sharpen skin, fabric and fine texture. The first model has already fixed the composition by then.",
+      "sentence": "The base gets the pose right by step twenty, then the refiner only has to deal with skin and rope fibers.",
+      "method": "Settle composition and lighting in the first pass, then run a light second pass that improves texture and small detail without moving any shape.",
+      "prompt": "Pictures of rope, wet wood and faces for an oyster farmer's website, made with a base model at 30 steps. A friend says I should give the last fifth of the steps to a refiner. Plan a fair test: which prompts to use, what stays fixed, three possible hand-over points, and what to compare at full size. Also tell me how to notice when the refiner makes faces worse.",
+      "use": "chat",
+      "asks": [
+        "sdxl asks for two downloads and i only have one",
+        "skin and hair look unfinished in the last stage",
+        "do i need the second file or can i skip it",
+        "final pass makes faces crisp but takes twice as long"
+      ],
+      "caution": "Many newer models are built to work without a refiner. Check the model's own notes before you add one.",
+      "listed": [
+        "https://runware.ai/docs/learn/glossary",
+        "https://education.civitai.com/generative-ai-glossary/"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Image generation and control"
+        }
+      ]
+    },
+    {
+      "title": "Distilled image model",
+      "aka": [
+        "Turbo model",
+        "Lightning model",
+        "Few-step model",
+        "Distilled diffusion model"
+      ],
+      "plain": [
+        "fast version of an image model that finishes in a few steps",
+        "why does this one need only four steps",
+        "quick drafts almost while I type"
+      ],
+      "definition": "A faster model trained to copy a slower one, so that it needs about one to eight steps instead of dozens. A latent consistency model is one kind. The price is often less variety and finer control.",
+      "sentence": "Sketch with the turbo model until the layout works, then send the winner to the full model.",
+      "method": "Use a fast, few-step model for drafts, keep its recommended step count and guidance value, and remake only the chosen image with the full model.",
+      "prompt": "Compare a full image model with its distilled, few-step model in one Python script built on the diffusers library. Read both model ids from a YAML file, along with steps and guidance for each. Use the same six prompts and the same seeds, for example \"wooden bird feeder on a balcony in rain\". Save every image, measure seconds per image after one warm-up run, and build a labeled side-by-side contact sheet with Pillow. Keep loading, timing and layout in separate functions, and add a --dry-run option that only prints the plan.",
+      "use": "code",
+      "asks": [
+        "my slow computer needs five minutes per picture",
+        "schnell or sdxl turbo what do those names mean",
+        "want pictures to appear live as i write",
+        "is the quick one worse than the big one"
+      ],
+      "caution": "Do not raise steps and guidance to the old values. Few-step models often look burnt or noisy with them.",
+      "listed": [
+        "https://runware.ai/docs/learn/glossary"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "How image generators work"
+        }
+      ]
+    },
+    {
+      "title": "Training image dataset",
+      "aka": [
+        "Image training set",
+        "Training images"
+      ],
+      "plain": [
+        "which photos should I use to teach the model my product",
+        "collect pictures and descriptions for training",
+        "how many images do I need to train it"
+      ],
+      "definition": "The pictures, usually with captions, that an image model learns from. Whatever repeats in them, such as one background or one angle, is learned too, so choice and variety matter more than a high number.",
+      "sentence": "Half your training images were shot on the same blue mat, so now every canoe comes with a blue mat.",
+      "method": "Collect sharp, varied examples of the same subject, remove duplicates, caption what may change, and confirm that you hold the rights and consent for every picture.",
+      "prompt": "Plan a training image dataset for a small fine-tune of our folding canoe. We have 64 photos: 40 from one afternoon on the same lake, 15 of the canoe folded in a bag, 9 blurry ones with customers' faces. Tell me how many to keep, which to drop and why, and what we still need to photograph (angles, distances, light, places). Then write sample captions for three pictures and a naming rule for the files. Point out any consent or rights problem you see.",
+      "use": "chat",
+      "asks": [
+        "should i shoot my handbag from every angle before teaching the ai",
+        "twenty selfies enough to make it know my face",
+        "it always puts my sofa in front of the same wall",
+        "how do i sort and describe pictures for teaching my style"
+      ],
+      "caution": "Do not scrape other people's pictures. Use your own, or images licensed for training.",
+      "listed": [
+        "https://education.civitai.com/generative-ai-glossary/",
+        "https://zsky.ai/ai-glossary-complete"
+      ]
+    },
+    {
+      "title": "Regularization images",
+      "aka": [
+        "Class images",
+        "Prior preservation images"
+      ],
+      "plain": [
+        "extra ordinary pictures so it does not forget what other dogs look like",
+        "after training every person looks like my friend",
+        "general examples mixed in with my own photos"
+      ],
+      "definition": "Ordinary pictures of the general category, such as many different dogs, added while a model is trained on one special dog. They remind it what the category looks like, so not everything turns into your subject.",
+      "sentence": "All the cats look like Biscuit now, so add a couple hundred class images and train it again.",
+      "method": "Add varied, ordinary pictures of the same general category to the training set, with plain captions that never contain the special word for the subject.",
+      "prompt": "I'm fine-tuning an image model on 18 photos of one shaggy gray dog that a groomer uses as a mascot. After training, every dog comes out shaggy and gray. Plan a set of regularization images for me: how many to start with, which breeds, poses and places to include, whether to generate them with the base model or use real licensed photos, and how to caption both groups. Finish with three test prompts that would prove the problem is gone. Tell me which numbers are rules of thumb.",
+      "use": "chat",
+      "asks": [
+        "i trained on my husband and now all men have his face",
+        "it lost the idea of a normal cat",
+        "do i need a folder of random people pics too",
+        "tutorial says add 200 generic photos of women"
+      ],
+      "caution": "Some training methods do not need them. Try a run without them first and compare.",
+      "source": "https://huggingface.co/docs/diffusers/training/dreambooth"
+    },
+    {
+      "title": "Blind preference test",
+      "aka": [
+        "Blind side-by-side test",
+        "Blind A/B comparison",
+        "Human preference test"
+      ],
+      "plain": [
+        "let people pick the nicer picture without telling them which tool made it",
+        "fair way to compare two image makers",
+        "hide the names and ask which one they like"
+      ],
+      "definition": "A comparison in which people choose the better of two images made from the same prompt without knowing which model made which. Public arenas collect many such votes and turn them into a ranking.",
+      "sentence": "Everybody swore the expensive model was better, and then the blind preference test came out almost even.",
+      "method": "Show two results for the same request side by side, hide where each came from, shuffle left and right, and allow a tie as an answer.",
+      "prompt": "Help me set up a blind preference test. We sell dish racks and storage crates and want to choose between two image models for catalog pictures. We have 20 real prompts, nine colleagues and one afternoon. Design the test: how many pairs each person sees, how to hide names and mix the sides, the exact question to ask, and a separate check for wrong product details, because people often vote for the prettier picture. Then show how to read a result of 97 votes to 83, and say how sure we could be.",
+      "use": "chat",
+      "asks": [
+        "ask fifty customers which poster is better without saying who made it",
+        "is midjourney really prettier or do i just expect it",
+        "website where two pictures battle and you vote",
+        "my team always picks the famous tool"
+      ],
+      "caution": "A win means people liked it more, not that it is more accurate."
+    },
+    {
+      "title": "Safety filter",
+      "aka": [
+        "Content filter",
+        "NSFW filter",
+        "Moderation block"
+      ],
+      "plain": [
+        "the picture tool refused my request",
+        "why was my image blocked or blurred",
+        "stop children from making violent pictures with this app"
+      ],
+      "definition": "A check that refuses, changes or blurs certain prompts or images, for example nudity, violence or real people. It looks at the words, the finished picture or both, and it makes mistakes in both directions.",
+      "sentence": "The safety filter blocked \"shoot the swim team at noon,\" so write \"photograph\" and tell it this is a poster.",
+      "method": "List what must always be blocked, what is allowed, what a person has to review, and the plain message a user sees when a request is refused.",
+      "prompt": "A tiny island school wants a picture maker for pupils aged 8 to 12, used in class with a teacher present. Draft the rules for its safety filter. Cover four cases: always block, allow, allow with a gentler style, and send to the teacher. Use examples pupils would really type, such as \"a shark eating a boat\", \"my teacher as a zombie\" and \"a naked mole-rat\". Write the short, kind message a child sees after a block, and name two mistakes this filter will probably make.",
+      "use": "chat",
+      "asks": [
+        "it says my request violates the rules but it is only a beach photo",
+        "my medical drawing keeps getting refused",
+        "picture came out blurry with a warning",
+        "how can a school app keep kids away from gore"
+      ],
+      "listed": [
+        "https://zsky.ai/ai-glossary-complete"
+      ]
+    }
+  ]
+}

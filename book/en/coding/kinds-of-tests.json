@@ -1,0 +1,799 @@
+{
+  "topic": "Kinds of tests",
+  "art": "check",
+  "entries": [
+    {
+      "title": "Automated testing",
+      "aka": [
+        "test automation"
+      ],
+      "plain": [
+        "let the computer check my app by itself after every change",
+        "stop clicking through everything by hand before a release",
+        "scripts that try the program and say pass or fail"
+      ],
+      "definition": "Checking software with scripts that run it and compare the result with what was expected, instead of a person clicking through. The checks can repeat after every change, so mistakes show up within minutes.",
+      "sentence": "Without automated testing we spent two days clicking through the app before each release.",
+      "method": "Add checks that run with one command, cover the most used paths first, and say clearly what still needs a human look.",
+      "prompt": "A driving school's booking site (Django, PostgreSQL) has no tests, and its two instructors click through everything by hand before each update. Start us on automated testing. Read the app, list the five actions that would hurt most if they broke, and write pytest checks for the first two only. Add a GitHub Actions workflow that runs them on every push. Finish with a short list of things a person should still check by eye.",
+      "use": "code",
+      "asks": [
+        "i test the shop by hand for two days each month",
+        "how do i start checking my website with a robot",
+        "what is selenium or playwright used for",
+        "github should refuse code that breaks things",
+        "is a human tester still needed"
+      ],
+      "caution": "A passing run only proves what the scripts check. Someone should still use the product by hand now and then.",
+      "listed": [
+        "https://www.scrum.org/resources/blog/gross-definitions-144-agile-terms-you-simply-have-know",
+        "https://zetcode.com/terms-testing/istqb-glossary/"
+      ]
+    },
+    {
+      "title": "Test case",
+      "aka": [],
+      "plain": [
+        "one thing to try with what should happen written down",
+        "a list of checks for a feature before it goes live",
+        "write what i type in and what i hope to see"
+      ],
+      "definition": "One situation to check: the starting state, the input or steps, and the result that should follow. A collection of them that runs together is called a test suite.",
+      "sentence": "Add a test case for a customer with no last name; we've had three of those since spring.",
+      "method": "Write separate checks for normal, edge and wrong input, each with a starting state, exact steps and one clear expected result.",
+      "prompt": "For our online store's shipping fee, write one test case per rule in a table I can hand to a tester. Rules: free from $60, $5.95 below that, folding canoes always $89, nothing over 20 pounds to a PO box. Columns: number, cart at the start, steps, expected fee, why it matters. Include a total of exactly $60.00, one of $59.99, and a canoe together with tent pegs. If two rules collide, don't guess: list the question for me.",
+      "use": "chat",
+      "asks": [
+        "boss wants proof that the discount box was looked at",
+        "how do testers note what to click",
+        "wrong password three times and then locked account",
+        "what do i have to cover for a refund form"
+      ]
+    },
+    {
+      "title": "Test framework",
+      "aka": [
+        "testing framework",
+        "testing library"
+      ],
+      "plain": [
+        "the tool that finds my checks and runs them all",
+        "the package I install to write pass or fail checks",
+        "pytest or jest and what they actually do"
+      ],
+      "definition": "A library that gives you a standard way to write, group and check tests, such as pytest for Python or Jest for JavaScript. The part that finds the tests, runs them and reports results is the test runner.",
+      "sentence": "Use the test framework the project already has; we don't need Jest and Vitest side by side.",
+      "method": "Use the testing tools already installed in this project, follow the style of the existing tests, and show the command that runs them.",
+      "prompt": "Which test framework fits a small TypeScript library that converts noise meter readings? It has no browser code and is built with Vite. Compare two options in a short table: setup steps, speed and how failures look. Then pick one, install it, add the npm script, and write a single passing test for toDecibels() so I can see that it works.",
+      "use": "code",
+      "asks": [
+        "vitest or mocha for my new project",
+        "describe and it and expect what are these words",
+        "how do i start checking my python functions",
+        "junit for my university course",
+        "no tests found message"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Unit test",
+      "aka": [
+        "unit testing"
+      ],
+      "plain": [
+        "check one small function on its own",
+        "a quick check that needs no database or network",
+        "prove this single calculation gives the right answer"
+      ],
+      "definition": "A test of one small piece of code, such as a function or class, kept apart from databases, networks and files. It runs in milliseconds, and when it fails you know roughly which lines to look at.",
+      "sentence": "Write a unit test for the late fee calculation, and keep the database out of it.",
+      "method": "Test this function on its own with normal, edge and invalid inputs, without any database, network, clock or file access.",
+      "prompt": "Write unit tests in pytest for shipping_fee(weight_kg, is_member) in fees.py. Up to 2 kg costs $6, every started kilogram above that adds $1.50, members pay half, and zero or negative weight raises ValueError. Cover exactly 2 kg, just over 2 kg, a member order and both bad weights. If the code disagrees with these rules, leave the test failing and tell me.",
+      "use": "code",
+      "asks": [
+        "my discount calculation should be proven correct for 0 and 10 and 100",
+        "what is the smallest thing i can check in code",
+        "run hundreds of checks in two seconds",
+        "assignment says each method needs its own check",
+        "chatgpt should write checks for this one function"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Integration test",
+      "aka": [
+        "integration testing"
+      ],
+      "plain": [
+        "check that my code and the real database work together",
+        "each part works alone but breaks when they are joined",
+        "try several pieces at once and not one by one"
+      ],
+      "definition": "A test that runs two or more real parts together, such as your code and an actual database, to find mistakes in how they connect. It is slower than a unit test but catches wrong queries and mismatched formats.",
+      "sentence": "The unit tests passed because they faked the database; an integration test would have caught that missing column.",
+      "method": "Test the real parts working together, with a throwaway database and the real queries, and clean up after each run.",
+      "prompt": "Animal records at a zoo go through save_feeding() in records.py into PostgreSQL. Add an integration test that uses a real database in a container, not a mock. Save a feeding with a note that contains an apostrophe and an emoji, read it back through get_feedings(), and compare every field, including the time zone. Then save two feedings for the same animal and minute, and check that the second one is refused.",
+      "use": "code",
+      "asks": [
+        "every module passes alone but signup still fails",
+        "does my code save the user in real postgres",
+        "use docker to start a database for checks",
+        "mail sender and order code do not understand each other",
+        "testcontainers what is it for"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "End-to-end test",
+      "aka": [
+        "E2E test",
+        "E2E testing",
+        "end-to-end testing"
+      ],
+      "plain": [
+        "a robot clicks through the whole website like a customer",
+        "check the full journey from opening the page to the receipt",
+        "try the finished app with everything connected"
+      ],
+      "definition": "A test that drives the whole system the way a user would, from the first screen to the final result, with the real front end, server and database running. It gives strong proof but is slow and breaks easily.",
+      "sentence": "We keep one end-to-end test for checkout, because if that breaks we stop making money.",
+      "method": "Test the most important user journey through the real screens, from start to finish, and check what the user sees at the end.",
+      "prompt": "Using Playwright, write one end-to-end test for our bicycle helmet store. Open the home page, search for \"kids\", choose the first helmet in size S, add it to the cart, check out as a guest with the payment provider's test card, and confirm that the thank-you page shows the right total. Find buttons by their visible text, not by CSS classes. Save a screenshot and trace on failure. One solid journey is enough; don't write ten.",
+      "use": "code",
+      "asks": [
+        "cypress script that buys a product",
+        "open the browser and sign up and pay and get the mail",
+        "does our checkout still work after tonights release",
+        "record my clicks and replay them each night",
+        "tests with a real browser are slow and break often"
+      ],
+      "caution": "Keep these few and focused. A large pile of them becomes slow and unreliable.",
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Component test",
+      "aka": [
+        "component testing"
+      ],
+      "plain": [
+        "check one part of the page by itself with everything around it faked",
+        "try the date picker without loading the whole app",
+        "bigger than one function but smaller than the full system"
+      ],
+      "definition": "A test of one whole part, such as a user interface widget or a single service, while its neighbors are replaced with stand-ins. It sits between a unit test and a test of the full system.",
+      "sentence": "You don't need the whole app for this; a component test on the size picker will show the bug.",
+      "method": "Test this one part in isolation, replace everything around it with simple stand-ins, and check only what a user or caller can see.",
+      "prompt": "Our React SizePicker for trail shoes should gray out sold-out sizes and call onSelect only for available ones. Write a component test with Vitest and React Testing Library. Pass the stock in as props, with no server and no page around it. Try a click and the keyboard, and check that a sold-out size is announced as disabled to screen readers.",
+      "use": "code",
+      "asks": [
+        "render my react button and click it without the site",
+        "storybook and testing library",
+        "check the login form with a pretend server",
+        "try the shopping cart box alone",
+        "one microservice with all others replaced"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "API test",
+      "aka": [
+        "API testing"
+      ],
+      "plain": [
+        "check the server directly without opening any screen",
+        "send a request and look at the status and the answer",
+        "make sure the endpoint refuses bad data"
+      ],
+      "definition": "A test that sends requests straight to a service's interface and checks the replies: status, data, errors and permissions. It skips the screens, so it is faster and steadier than clicking through a browser.",
+      "sentence": "The button is fine; run an API test and you'll see the server returns 200 even when nothing was saved.",
+      "method": "Call the service directly, and check the status, the reply body, the error messages and what happens without permission.",
+      "prompt": "Farm vets log visits through POST /api/visits on our Express server. Write API tests with supertest for these cases: a valid visit returns 201 and the new id; a missing animal tag returns 400 and names the field; a request with no token returns 401; a vet who tries to edit another clinic's visit gets 403. After each refusal, check that nothing was stored.",
+      "use": "code",
+      "asks": [
+        "postman collection that runs each night",
+        "should return 401 without a token",
+        "check the json has a price field",
+        "our backend has no pages how do i test it",
+        "send garbage to post orders and expect 400"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Acceptance test",
+      "aka": [
+        "acceptance testing",
+        "user acceptance testing",
+        "UAT"
+      ],
+      "plain": [
+        "the client checks that we built what they asked for",
+        "the last check before the customer signs off",
+        "prove each thing we promised is really there"
+      ],
+      "definition": "A check that finished software meets what the customer or user agreed to, usually before they sign off. It is judged against written criteria in the user's words, not against how the code works inside.",
+      "sentence": "Send the client the acceptance test list on Monday, so they can sign off before the launch.",
+      "method": "Turn each agreed requirement into a check that a non-technical person can run and answer with pass or fail.",
+      "prompt": "Next week a pharmacist will do user acceptance testing on the refill reminder tool we built for her. We agreed on four things: she can add a customer in under a minute, reminders go out three days before the refill date, a customer can stop them by replying STOP, and she sees who didn't answer. Write one check per point: the steps in plain words, the expected result, and a pass or fail box with room for notes. No technical terms. Fit it on one printed page.",
+      "use": "chat",
+      "asks": [
+        "customer refuses to pay until the software does what the contract says",
+        "checklist for handing over the new website",
+        "business department must say yes before go live",
+        "how do we agree when a feature is done",
+        "hospital staff try the new system before we switch"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://softwaretestpilot.com/istqb/glossary"
+      ],
+      "also": [
+        {
+          "field": "productivity",
+          "topic": "Project tracking and delivery"
+        }
+      ]
+    },
+    {
+      "title": "Usability test",
+      "aka": [
+        "usability testing",
+        "user testing"
+      ],
+      "plain": [
+        "watch real people try to use my website and see where they get stuck",
+        "find out if customers can finish the task without help",
+        "five people try the app while I stay quiet"
+      ],
+      "definition": "Watching real people try to complete tasks with a product while you stay quiet, to see where they hesitate, go wrong or give up. It tests the design, not the person.",
+      "sentence": "Everyone in the office loved the new menu, and then the first usability test showed that nobody could find it.",
+      "method": "Plan a session that shows where a first-time user gets stuck: realistic tasks, a clear end point for each, and no hints about the way.",
+      "prompt": "Help me plan a usability test for a website that sells noise meters, mostly to people over sixty. I have five volunteers, forty minutes each, and one laptop. Write four tasks as small real-life stories that never use the words on our buttons, a short welcome that says we're testing the site and not them, and what I should say when someone asks \"Is this right?\" Add a simple note sheet for hesitation, wrong turns and quotes.",
+      "use": "chat",
+      "asks": [
+        "my mother cannot find the pay button",
+        "visitors leave the booking page and i do not know why",
+        "what questions do i ask while someone uses my prototype",
+        "think out loud while clicking",
+        "how many participants do i need for a design check"
+      ],
+      "caution": "Don't explain or help while they try. Your silence is what shows the problem.",
+      "listed": [
+        "https://medium.com/@johanna.m.kimura/the-ultimately-dictionary-of-product-marketing-terms-8bb4900ed17d",
+        "https://www.scrum.org/resources/blog/gross-definitions-144-agile-terms-you-simply-have-know"
+      ],
+      "also": [
+        {
+          "field": "gtm",
+          "topic": "Market research methods"
+        }
+      ]
+    },
+    {
+      "title": "Smoke test",
+      "aka": [
+        "smoke testing",
+        "build verification test"
+      ],
+      "plain": [
+        "a two minute check that the thing even starts",
+        "make sure nothing is badly broken before we test the details",
+        "does the site open and can I log in"
+      ],
+      "definition": "A quick, shallow check that the main functions work at all, run right after a build, a release or a model change. If it fails, there is no point in testing anything deeper.",
+      "sentence": "Run the smoke test right after the deploy; if login fails, roll back and don't wait for the full suite.",
+      "method": "Write a very short check that the main functions respond at all, make it finish in minutes, and stop at the first failure.",
+      "prompt": "After each release, I want a smoke test for our solar panel monitoring site that takes less than a minute. Write a bash script with curl: the home page returns 200, /health says the database is connected, logging in with the test account works, and the newest reading is under ten minutes old. Stop at the first failure, print which step broke, and exit with a nonzero code so the pipeline can roll back.",
+      "use": "code",
+      "asks": [
+        "deployed at 5 pm and the home page was blank",
+        "plug it in and see if anything burns",
+        "short list to run after each release",
+        "is the new build worth giving to testers",
+        "quick look before the long nightly checks"
+      ],
+      "caution": "Passing means \"not obviously broken\", not \"ready\". The detailed tests still have to run.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://softwaretestpilot.com/istqb/glossary"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Evaluation"
+        }
+      ]
+    },
+    {
+      "title": "Sanity check",
+      "aka": [
+        "sanity test"
+      ],
+      "plain": [
+        "a fast look to see if this makes any sense",
+        "does this number even sound right",
+        "one minute check before going deeper"
+      ],
+      "definition": "A fast, rough test of whether a result or change is plausible at all, done before spending time on careful checking. It catches absurd answers and obvious breakage, not subtle mistakes.",
+      "sentence": "Quick sanity check: does the app still open and let you log in after that upgrade?",
+      "method": "Before giving the final answer, estimate the result roughly a second way, compare the two, and tell me if anything looks impossible.",
+      "prompt": "Do a sanity check on this before I send it. A fish market needs 2,300 kg of ice a day: 460 crates, 5 kg of ice per crate. At $0.12 per kg that's $276 a day, about $100,000 a year. Redo the math roughly, name the least believable input, and suggest one number I could confirm with a phone call. No full analysis.",
+      "use": "chat",
+      "asks": [
+        "spreadsheet says we sold 900 tents in one hour",
+        "chatbot gave me a distance between two towns and it seems off",
+        "before i email the budget to my manager",
+        "conversion rate came out at 340 percent"
+      ],
+      "caution": "Passing one shows only that nothing is absurd. Careful checks still have to follow.",
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Everyday data analysis"
+        },
+        {
+          "field": "data",
+          "topic": "Data quality and checks"
+        },
+        {
+          "field": "research",
+          "topic": "Fact-checking"
+        }
+      ]
+    },
+    {
+      "title": "Regression test",
+      "aka": [
+        "regression testing"
+      ],
+      "plain": [
+        "make sure an old bug doesn't come back",
+        "check that my new change didn't break what already worked",
+        "add a check for the mistake we just fixed"
+      ],
+      "definition": "A test that guards something that used to work, often written after a bug is fixed so the bug cannot return unnoticed. Running the whole set again after a change is called regression testing.",
+      "sentence": "Before you close the ticket, add a regression test that fails on the old code and passes on yours.",
+      "method": "For each bug you fix, add a test that fails before the fix and passes after it, then run all existing tests again.",
+      "prompt": "Customers in Newfoundland see delivery windows half an hour late, because format_window() in delivery.py rounds the time zone offset to whole hours. First write a regression test that fails for that reason. Then make the smallest fix and show me the test passing. Add one case for India, which also has a half-hour offset, and leave the rest of the file alone.",
+      "use": "code",
+      "asks": [
+        "we repaired the login twice and now it is broken again",
+        "update of the cart damaged the invoices",
+        "what must be checked again after a small edit",
+        "write something that fails if this ever happens again",
+        "customer angry because an old fault returned"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://computer.org/education/bodies-of-knowledge/software-engineering/topics"
+      ]
+    },
+    {
+      "title": "Manual testing",
+      "aka": [],
+      "plain": [
+        "a person clicks through the app instead of a script",
+        "try the new version by hand before customers get it",
+        "checking with my own eyes and fingers"
+      ],
+      "definition": "A person uses the software and judges the result, instead of a script doing it. It is slower and hard to repeat exactly, but a human notices confusing wording, ugly layouts and things nobody thought to automate.",
+      "sentence": "We still do manual testing on the checkout for every release, with a real card and a slow phone.",
+      "method": "Plan a hand check of the main tasks in my product, with the device, steps and what to look for, and leave repeatable parts to scripts.",
+      "prompt": "Nobody here writes code tests, so tonight's manual testing has to count. Olu and Delphine have two hours each, one old Android phone and one tablet. The app lets beach lifeguards log rescues without internet and sync later. Make a timed plan that covers the riskiest things first: losing signal halfway through a report, wet fingers, bright sun. Give each step a box for passed, failed or strange.",
+      "use": "chat",
+      "asks": [
+        "no programmer on the team and we launch tomorrow",
+        "does the button feel laggy on an old phone",
+        "things only somebody real would spot on a page",
+        "how many devices should our intern go through"
+      ]
+    },
+    {
+      "title": "Exploratory testing",
+      "aka": [
+        "exploratory test"
+      ],
+      "plain": [
+        "poke around the app with a goal but no fixed script",
+        "follow my curiosity to find odd problems",
+        "a tester learns the product while looking for trouble"
+      ],
+      "definition": "Testing without a fixed script, where what you learn from one step decides the next. It works best with a clear goal, a time limit and notes, and it finds problems that nobody thought to write a test for.",
+      "sentence": "Give me an hour of exploratory testing on the new calendar before we write any scripts for it.",
+      "method": "Suggest a time-boxed testing session with one goal, things to try, and questions to follow when something looks odd.",
+      "prompt": "I have 45 minutes for exploratory testing of a camp sign-up form I've never seen. Parents add several children, choose weeks, list allergies and pay a deposit. Give me one mission sentence, eight risky things to try in a sensible order, and a follow-up question for each if the result looks strange. Add a note format I can fill in while I click.",
+      "use": "chat",
+      "asks": [
+        "tester asks what to do without written steps",
+        "one hour hunting around the checkout like a pirate",
+        "click everything in odd order",
+        "how do i write down what i found while playing with it",
+        "new intern gets to know the product and reports oddities"
+      ],
+      "caution": "It isn't random clicking, which is called ad hoc testing. Have a goal and take notes, or you can't repeat the bug.",
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary",
+        "https://computer.org/education/bodies-of-knowledge/software-engineering/topics"
+      ]
+    },
+    {
+      "title": "Bug bash",
+      "aka": [],
+      "plain": [
+        "get the whole company to try to break the app for an hour",
+        "a group session where everybody hunts for problems",
+        "find mistakes together before we launch"
+      ],
+      "definition": "A short, scheduled event where the whole team, including people outside engineering, uses the product at the same time and tries to break it. Many different eyes and devices find problems that a few testers miss.",
+      "sentence": "Block two hours on Thursday for a bug bash, and make sure support and sales join too.",
+      "method": "Plan a group session to break the product: give each person a different area, one place to report, and someone to sort the results.",
+      "prompt": "Fourteen people will join our bug bash on Tuesday, 2 to 3:30 pm, before we launch a bus repair log for mechanics. Six are engineers, the rest work in support, sales and accounting. Write the invitation, a five-minute opening script, and seven missions for pairs, each with a different phone, role or weird situation, such as greasy gloves or no signal. Add a bug report form with four fields. Then tell me how to sort sixty reports by the end of the day.",
+      "use": "chat",
+      "asks": [
+        "pizza and prizes for the most faults found",
+        "sales people and support should break it with us on friday",
+        "how do i organize a testing party",
+        "two hours before launch all hands on the new version",
+        "one sheet where all of us write what we found"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Contract test",
+      "aka": [
+        "contract testing"
+      ],
+      "plain": [
+        "check that two services still agree on the data they exchange",
+        "warn me before the other team changes a field I need",
+        "make sure the app and the server expect the same format"
+      ],
+      "definition": "A test that checks an agreement between two systems, such as which fields a reply must contain. Each side is tested against it separately. In the consumer-driven kind, the side that uses the data writes down what it needs.",
+      "sentence": "The mobile app stopped breaking after we added a contract test for the order endpoint.",
+      "method": "Write down the exact fields and formats each side relies on, and test both sides against that same agreement.",
+      "prompt": "Two teams keep surprising each other. The inspections app calls GET /bridges/{id} on the records service and needs id, name, last_inspected as an ISO date, and rating from 1 to 5. Last month the service renamed rating to score. Set up a consumer-driven contract test with Pact in TypeScript: the app side writes the expectation, the service side checks it in CI. Extra fields should be fine; a missing or renamed one must fail the build with a message that names it.",
+      "use": "code",
+      "asks": [
+        "backend renamed a field and the mobile team found out from customers",
+        "pact files what are they",
+        "our supplier changed the json without telling",
+        "can i deploy my service without starting all others",
+        "consumer says what it needs and provider proves it"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Characterization test",
+      "aka": [
+        "golden master test",
+        "approval test"
+      ],
+      "plain": [
+        "record what the old code does today before I change it",
+        "a safety net for code nobody understands",
+        "I need to change this file but there are no checks for it"
+      ],
+      "definition": "A test that records what existing code does right now, right or wrong, so you can change its structure safely. You run the old code, save its output, and compare after each step.",
+      "sentence": "Nobody knows the rules in that invoice module, so let's write characterization tests before we move a single line.",
+      "method": "Before changing this code, capture its current output for a wide range of inputs, including odd results, and keep those outputs unchanged.",
+      "prompt": "price_quote() in legacy/quotes.php is 400 lines long, has no tests, and prices went up twice this year with patches on top. I need to split it up. Write characterization tests first: pick 30 input combinations that reach as many branches as you can, run the current code, and save the results as expected values. If something looks like a bug, still record it, but list it for me. Don't change quotes.php yet.",
+      "use": "code",
+      "asks": [
+        "ten year old payroll script and i am scared to touch it",
+        "no documentation and the author left",
+        "capture whatever it prints now and compare later",
+        "refactor a monster function safely",
+        "first step before cleaning up legacy code"
+      ],
+      "caution": "It proves that behavior stayed the same, not that it was right.",
+      "listed": [
+        "https://realpython.com/ref/software-engineering-glossary/"
+      ]
+    },
+    {
+      "title": "Snapshot test",
+      "aka": [
+        "snapshot testing",
+        "golden file test"
+      ],
+      "plain": [
+        "save the output once and warn me when it changes",
+        "compare today's page with the saved copy",
+        "tell me if the generated file looks different from before"
+      ],
+      "definition": "A test that saves the output of a component, page or function as a file and compares every later run with that copy. Any difference fails until you fix the code or approve the new version.",
+      "sentence": "The snapshot test failed because you changed the button text, so check the difference and update it if that was intended.",
+      "method": "Save a small, readable copy of the output, compare each run with it, and show me the difference before replacing it.",
+      "prompt": "A Python script of ours prints weekly meal plans for shift workers as Markdown, and small formatting changes keep slipping in. Add a snapshot test with syrupy for a day shift plan and one with a nut allergy. Strip today's date and random ids from the output first, or it will fail every morning. Show me the command that updates the saved copies.",
+      "use": "code",
+      "asks": [
+        "jest says 1 obsolete and asks to press u",
+        "html of my card changed and i did not mean it",
+        "are these big stored files useful in review",
+        "check that the pdf invoice still looks alike",
+        "everyone just updates them without looking"
+      ],
+      "caution": "Don't approve changes without reading them. A copy that is updated blindly protects nothing.",
+      "listed": [
+        "https://realpython.com/ref/software-engineering-glossary/"
+      ]
+    },
+    {
+      "title": "Visual regression test",
+      "aka": [
+        "screenshot test",
+        "visual regression testing"
+      ],
+      "plain": [
+        "compare pictures of the page before and after a change",
+        "catch a button that moved by accident",
+        "notice when the design breaks though the code still works"
+      ],
+      "definition": "An automatic comparison of new screenshots with approved ones, so that a changed color, shifted button or missing icon shows up as a marked difference. A person then accepts the new picture or fixes the page.",
+      "sentence": "Every other check was green, and only the visual regression test noticed that the price had disappeared on tablets.",
+      "method": "Take pictures of the main screens at several widths, compare them with the approved ones, and ignore parts that change every time, such as dates.",
+      "prompt": "Add a visual regression test in Playwright for three pages of our toddler rain boots store: home, product and cart, at 390 and 1280 pixels wide. Freeze animations, mask the customer reviews and today's date, and wait for fonts to load. Take the approved pictures only in the Linux CI container, since my Mac draws text differently. Allow tiny differences with maxDiffPixelRatio and explain the value you pick. Finish with the command for accepting new pictures on purpose.",
+      "use": "code",
+      "asks": [
+        "someone edited the css and the menu covered our logo for a week",
+        "how do i see which screens look different since monday",
+        "tohavescreenshot fails on my mac but not on linux",
+        "dark mode turned white text on white"
+      ],
+      "caution": "Look at each new picture before accepting it, or mistakes become the approved version."
+    },
+    {
+      "title": "Load test",
+      "aka": [
+        "load testing"
+      ],
+      "plain": [
+        "can the site handle the crowd we expect on sale day",
+        "pretend a few hundred people use the app at once",
+        "measure how slow it gets on a busy evening"
+      ],
+      "definition": "A test that sends the amount of traffic you expect, for example a normal busy hour, and measures speed and errors. It is one kind of performance test; pushing past the expected amount is a stress test.",
+      "sentence": "Ticket sales open Friday at noon, so run a load test at twice last year's peak before then.",
+      "method": "Simulate the expected number of users with realistic pauses, and report typical and slowest response times, error rate and the first limit reached.",
+      "prompt": "Write a k6 load test for a ukulele festival's ticket page. We expect 600 people in the first ten minutes: 80 percent browse, 15 percent add a ticket, 5 percent pay in the test payment mode. Ramp up over two minutes, hold for ten, and pause two to eight seconds between clicks. Fail the run if more than 1 percent of requests error or the 95th percentile goes over 800 ms. Point it at staging, never at the live site.",
+      "use": "code",
+      "asks": [
+        "concert tickets go on sale monday at noon will we survive",
+        "k6 or jmeter script",
+        "500 pupils log in at eight in the morning",
+        "how many requests per second can my api take",
+        "check speed before the tv commercial airs"
+      ],
+      "caution": "Run it only on systems you own or have written permission to test. Otherwise it is an attack.",
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Stress test",
+      "aka": [
+        "stress testing"
+      ],
+      "plain": [
+        "keep adding users until the server falls over",
+        "find the breaking point before customers do",
+        "what happens when far more traffic arrives than we planned"
+      ],
+      "definition": "A test that pushes a system beyond its planned limit to see where it breaks, how it fails and whether it recovers. A sudden jump in traffic instead of a slow climb is called a spike test.",
+      "sentence": "The stress test showed we fall over at 900 orders a minute, and worse, we don't come back on our own.",
+      "method": "Raise the load step by step past the expected limit, note what fails first, then drop it and check that the system recovers.",
+      "prompt": "Plan and script a stress test for our door lock service, in Locust, on the staging copy only. Normal traffic is 50 unlock requests a second. Climb by 50 every three minutes until something breaks, then drop back to 50 for ten minutes. Which part gives up first, and does it recover without a restart? Most of all, check that no door ever reports \"unlocked\" for a request that failed. Give me the script and an empty results table.",
+      "use": "code",
+      "asks": [
+        "at what number of visitors does the shop die",
+        "does it come back alone after being flooded",
+        "double the traffic every five minutes",
+        "suddenly we are on the front page of reddit",
+        "push the machine to its limit in the lab"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary"
+      ]
+    },
+    {
+      "title": "Soak test",
+      "aka": [
+        "soak testing",
+        "endurance test"
+      ],
+      "plain": [
+        "leave it running all weekend and see if it slows down",
+        "find problems that only show after many hours",
+        "check whether memory keeps growing over days"
+      ],
+      "definition": "A test that keeps a system under steady, normal load for many hours or days. It reveals slow problems that short tests miss, such as memory leaks, growing log files and connections that are never closed.",
+      "sentence": "It passed every short test and then died on day three, so now each release gets a weekend soak test.",
+      "method": "Run the system at normal load for many hours, record memory, open connections and disk use at regular times, and flag anything that keeps climbing.",
+      "prompt": "The control app in a harbor crane cab runs for weeks without a restart, and it has frozen twice, both times after about five days. Design a 72-hour soak test for the Linux test unit. Replay one normal shift in a loop, and log memory, open files, threads and free disk space every minute. Write the logging script, plus a small Python script that draws a trend line for each number and warns me when one only ever goes up.",
+      "use": "code",
+      "asks": [
+        "kiosk crashes on the third day",
+        "server fine on monday and slow by thursday",
+        "run normal traffic for 72 hours",
+        "disk fills up with logs after a week",
+        "connections are never given back and run out overnight"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Black-box and white-box testing",
+      "aka": [
+        "black-box testing",
+        "white-box testing",
+        "clear-box testing"
+      ],
+      "plain": [
+        "test only from the outside or also look at the code",
+        "checks written by someone who hasn't seen how it works inside",
+        "the difference between trying the buttons and following each branch"
+      ],
+      "definition": "Black-box testing checks what a program does from the outside, using only its inputs and outputs. White-box testing uses knowledge of the code to reach particular branches. Mixing both, with partial knowledge, is called gray-box testing.",
+      "sentence": "Start with black-box testing from the requirements, then do white-box testing on the branches we missed.",
+      "method": "First write tests from the stated requirements without reading the code, then read the code and add tests for paths those missed.",
+      "prompt": "Round one of black-box and white-box testing: don't open tariff.go yet. Write Go tests for ParkingFee(minutes) from these rules only: first 15 minutes free, then $2 per started half hour, never more than $18 a day. Round two: read the file and add cases for branches your tests never reach. Tell me what each round caught, especially anything the rules never mention.",
+      "use": "code",
+      "asks": [
+        "isqtb exam question about testing styles",
+        "should the tester be allowed to read the source",
+        "pentester gets no information at all or everything",
+        "outsider tries the login without knowing the code",
+        "coverage of each if needs to see inside"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Alpha and beta testing",
+      "aka": [
+        "alpha test",
+        "beta test",
+        "alpha release",
+        "beta release",
+        "beta program"
+      ],
+      "plain": [
+        "let a few outsiders try the unfinished product before launch",
+        "early version for insiders first and then for volunteers",
+        "invite customers to test before it is ready for everyone"
+      ],
+      "definition": "Two rounds of early trial. In the alpha, insiders or a few trusted people try a rough version. In the beta, outside users try a nearly finished one in real life, sometimes offered as early access, so problems surface before the full launch.",
+      "sentence": "Alpha is just us and two friendly customers; beta testing opens to the waiting list in March.",
+      "method": "Plan who tries the early version first and who tries it next, what we want to learn from each group, and what ends each round.",
+      "prompt": "We're about to test a booking app for laundromats, and I need a plan for alpha and beta testing. Eight people work here, two laundromat owners have agreed to go first, and 140 are on the waiting list. For each round, tell me who joins, how long it lasts, the three questions it must answer, how feedback reaches us, and the condition for moving on. Then write the beta invitation: honest that things may break, clear about what we ask, under 120 words.",
+      "use": "chat",
+      "asks": [
+        "windows insider and early access what is the difference",
+        "is my game ready to show to strangers",
+        "first the family then 100 volunteers",
+        "label my website as not finished yet",
+        "free access for people who report faults"
+      ],
+      "listed": [
+        "https://medium.com/@johanna.m.kimura/the-ultimately-dictionary-of-product-marketing-terms-8bb4900ed17d",
+        "https://softwaretestpilot.com/istqb/glossary"
+      ],
+      "also": [
+        {
+          "field": "gtm",
+          "topic": "Product marketing and launch"
+        },
+        {
+          "field": "tech",
+          "topic": "Systems, apps and updates"
+        }
+      ]
+    },
+    {
+      "title": "Dogfooding",
+      "aka": [
+        "eating your own dog food",
+        "drinking your own champagne"
+      ],
+      "plain": [
+        "we use our own app every day before selling it",
+        "make the team live with what they built",
+        "find problems by being our own first customer"
+      ],
+      "definition": "Using your own product for real work inside the company before, or while, customers do. The team feels the daily annoyances directly and fixes them sooner. The phrase comes from \"eating your own dog food\".",
+      "sentence": "We're dogfooding the new scheduler from Monday, so all shift swaps go through it, no spreadsheets.",
+      "method": "Plan how we would use this product ourselves for real daily work, and record each annoyance, workaround and moment we avoid it.",
+      "prompt": "Our nine-person company sells a delivery planning app but still plans its own deliveries in a spreadsheet. Set up four weeks of dogfooding. I need a start date rule, who has to use it for which real task, a two-line note people can send when something annoys them, and a weekly 15-minute review. List the ways we are unlike real customers, such as knowing where everything is hidden, and say how to cover that gap with three outside testers.",
+      "use": "chat",
+      "asks": [
+        "microsoft employees run windows before us",
+        "our own staff order lunch with our lunch program",
+        "nobody in the office uses what we sell",
+        "developers should feel the pain of our slow screen",
+        "run the new chat internally for a month first"
+      ],
+      "caution": "The team is not a typical user, so add outside testers as well.",
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        },
+        {
+          "field": "gtm",
+          "topic": "Product marketing and launch"
+        }
+      ]
+    },
+    {
+      "title": "Test pyramid",
+      "aka": [
+        "testing pyramid",
+        "test automation pyramid"
+      ],
+      "plain": [
+        "lots of small fast checks and only a few big slow ones",
+        "how many tests of each kind should I have",
+        "our checks take an hour because they all use the browser"
+      ],
+      "definition": "A picture of a healthy mix of tests: many fast unit tests at the bottom, fewer integration tests in the middle, and a few end-to-end tests at the top. Slow, fragile tests stay rare.",
+      "sentence": "Our test pyramid is upside down: 200 browser tests and hardly anything underneath.",
+      "method": "Sort my tests by speed and size, move checks to the smallest level that can catch the problem, and keep only a few full-journey tests.",
+      "prompt": "Our test run takes 52 minutes: 180 Cypress tests, 12 integration tests and 40 unit tests. Turn this upside-down test pyramid around. Sort the cypress/ folder into three lists: keep as a full journey, move down to an integration test, replace with a unit test. One reason each. Convert the first five, and delete a browser test only once its replacement has failed on purpose.",
+      "use": "code",
+      "asks": [
+        "we have 400 browser scripts and 20 small checks is that wrong",
+        "triangle drawing in a testing course",
+        "ice cream cone problem",
+        "where should i spend my testing time",
+        "build takes too long because each check starts chrome"
+      ],
+      "caution": "The shape is a guide, not a law. Apps that mostly connect other services may need more integration tests.",
+      "listed": [
+        "https://realpython.com/ref/software-engineering-glossary/"
+      ]
+    },
+    {
+      "title": "Testing trophy",
+      "aka": [],
+      "plain": [
+        "where to spend my testing effort for a web app",
+        "mostly check the pieces working together instead of each alone",
+        "how many of each type of check to write"
+      ],
+      "definition": "A guide by Kent C. Dodds for dividing testing effort, drawn as a trophy: static checks at the base, some unit tests, a wide middle of integration tests, and a few end-to-end tests on top.",
+      "sentence": "Our app is mostly forms and API calls, so the testing trophy fits us better than the pyramid.",
+      "method": "Put most effort into checks that use several real parts together, keep single-function checks for tricky logic, and leave a few for the whole journey.",
+      "prompt": "We have 410 unit tests, no integration tests, and users find a broken form every week. It's a React and Express app where people book visits from piano tuners. With the testing trophy as a guide, what would you add, stop writing and delete over the next month, with two developers at four hours a week each? Be concrete about the booking form. Where would the test pyramid advise something else, and which fits an app like ours?",
+      "use": "chat",
+      "asks": [
+        "hundreds of tiny specs pass and the site is still broken",
+        "small react team with two days for quality",
+        "pyramid or some other shape",
+        "are typescript and linting part of it"
+      ],
+      "caution": "The shape is advice for typical web apps, not a measured rule for every project.",
+      "source": "https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications"
+    }
+  ]
+}

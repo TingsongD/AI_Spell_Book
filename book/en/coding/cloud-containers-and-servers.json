@@ -1,0 +1,1474 @@
+{
+  "topic": "Cloud, containers and servers",
+  "art": "server",
+  "entries": [
+    {
+      "title": "Container",
+      "aka": [
+        "Software container",
+        "Docker container",
+        "Linux container"
+      ],
+      "plain": [
+        "pack my app so it runs the same on every computer",
+        "it works on my machine but not on the server",
+        "a sealed box with the program and everything it needs"
+      ],
+      "definition": "An app running in its own sealed space, together with everything it needs, apart from other programs on the same machine. It shares the computer's operating system core, so it starts faster and weighs less than a virtual machine.",
+      "sentence": "Run it in a container, and Tariq's laptop and the server will finally behave the same.",
+      "method": "Package the app with everything it needs so it runs the same everywhere. Keep data outside, run as a normal user and pass settings in.",
+      "prompt": "Put our Flask app for bike couriers in a container. It needs Python 3.12, a PDF library with system packages, and a folder where delivery photos are saved. Write a Dockerfile and a compose.yaml with PostgreSQL beside it. The photos must survive when the container is replaced, so explain volumes in two sentences. Run as a non-root user and add a health check. I've never used Docker, so say what each line does.",
+      "use": "code",
+      "asks": [
+        "docker what is it good for",
+        "ship my python app with its libraries to a friend",
+        "like shipping crates but for programs",
+        "node 14 and node 20 projects on the same server"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://www.nngroup.com/articles/ui-elements-glossary"
+      ]
+    },
+    {
+      "title": "Container image",
+      "aka": [
+        "Docker image",
+        "OCI image"
+      ],
+      "plain": [
+        "the frozen recipe my program box starts from",
+        "why is my package two gigabytes",
+        "save a ready-made snapshot of the app to start many copies"
+      ],
+      "definition": "The read-only package a container starts from, holding the app and its libraries. It is built in layers that can be reused, and it is found by a tag, such as 2.4, or by an exact fingerprint called a digest.",
+      "sentence": "Don't deploy the latest tag, pin the container image by digest so we know exactly what's running.",
+      "method": "Keep the package small and repeatable: start from a slim base, copy only what is needed, order the steps for caching and pin exact versions.",
+      "prompt": "Our container image weighs 1.9 GB, and each build takes 11 minutes even when a single line of code changed. [paste your Dockerfile] Use a multi-stage build, copy the lock file before the code so that installed packages stay cached, and choose a slimmer base, pinned by digest. Then list anything that could break because a system library is gone.",
+      "use": "code",
+      "asks": [
+        "what exactly does docker pull download",
+        "make my python docker smaller than one gigabyte",
+        "each row in my dockerfile adds a layer why",
+        "should I begin from alpine or ubuntu",
+        "upload the packaged app to docker hub"
+      ],
+      "listed": [
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Dockerfile",
+      "aka": [
+        "Containerfile"
+      ],
+      "plain": [
+        "the text file with steps for packing my app into a container",
+        "a recipe that installs everything my program needs",
+        "how do I turn this folder into something Docker can start"
+      ],
+      "definition": "A text file listing the steps that build a container image: what to start from, what to copy and install, what to run. Multi-stage builds keep compilers out of the result, and .dockerignore keeps stray files out.",
+      "sentence": "Whoever wrote this Dockerfile copied the source before installing packages, so every commit rebuilds the world.",
+      "method": "Order the build steps from rarely changed to often changed, build in one stage and ship from a smaller one, run as a normal user, and leave secrets out.",
+      "prompt": "A scan found our package registry token inside a published image, copied in by this Dockerfile for a Java service built with Gradle: [paste your Dockerfile]. First tell me what to do about the leaked token. Then rewrite the file: hand the token over as a BuildKit secret, build in one stage, copy only the jar into a slim Java runtime, and run as a non-root user. Add a .dockerignore for .git, .env and build folders. Finish with two commands that prove no secret is left in any layer.",
+      "use": "code",
+      "asks": [
+        "error not found when i type the command from the tutorial",
+        "my colleague wants one command to get the project going",
+        "the finished package weighs almost two gigabytes",
+        "every tiny change reinstalls all the npm modules",
+        "our passwords ended up baked into the shipped thing"
+      ],
+      "caution": "Deleting a secret in a later step does not remove it: it stays in the earlier layer."
+    },
+    {
+      "title": "Base image",
+      "aka": [
+        "Parent image"
+      ],
+      "plain": [
+        "the ready-made starting point my container is built on",
+        "what goes in the first line that says from",
+        "pick a small and safe foundation for my app package"
+      ],
+      "definition": "The existing image that yours starts from, named in the Dockerfile's FROM line. It brings the operating system files and often a language runtime. Slim, Alpine and distroless ones carry less, so there is less to patch.",
+      "sentence": "Can we agree on one base image for all nine services, so a security fix is one update instead of nine?",
+      "method": "Start from a small, maintained official image that fits the language, pin its exact version, and set a regular schedule for updating it.",
+      "prompt": "Pick a base image for a Python 3.12 service that uses pandas, psycopg and lxml. Compare full Debian, slim, Alpine and distroless on download size, ready-made packages for those three libraries, debugging on a bad night, and speed of security fixes. Recommend one for a team of three, and show the FROM line pinned by digest.",
+      "use": "chat",
+      "asks": [
+        "scanner found 140 security holes and none are in my own code",
+        "ubuntu or something tinier for python",
+        "everything broke overnight though we changed nothing",
+        "there is no shell inside so how do i look around",
+        "which linux flavor should our service ship with"
+      ],
+      "caution": "Alpine uses a different C library (musl), so some prebuilt packages must be compiled or fail."
+    },
+    {
+      "title": "Container registry",
+      "aka": [
+        "Image registry",
+        "Docker registry"
+      ],
+      "plain": [
+        "the online shelf where packaged apps are kept until a server fetches them",
+        "where do I upload the thing I just built",
+        "private place to share Docker files with my team"
+      ],
+      "definition": "A service that stores container images and hands them out. Build systems push images to it, servers pull them from it, and names, tags and digests say which version is which.",
+      "sentence": "The new servers can't pull anything, because nobody gave them access to the private container registry.",
+      "method": "Push each build to a private image store under a unique version, scan it for known flaws, and clear out old builds that nothing runs.",
+      "prompt": "Our container registry holds 2,300 images, and we have no idea which matter. Write a Python cleanup script that keeps the newest 20 per service, everything tagged as a release, and any digest now running in the cluster. By default it only prints what it would delete and how many gigabytes that frees. Real deletion needs a --confirm flag and a saved list of the digests.",
+      "use": "code",
+      "asks": [
+        "it answers requested access to the resource is denied",
+        "we pay forty dollars a month for ancient leftovers",
+        "which address do i log in to before sending my work",
+        "which copy is running right now and can i get the previous one",
+        "the download limit blocked our release this morning"
+      ],
+      "caution": "A tag can be moved to a different image later. Only the digest always names the same one."
+    },
+    {
+      "title": "Container volume",
+      "aka": [
+        "Volume",
+        "Docker volume"
+      ],
+      "plain": [
+        "keep my database files when the container is thrown away",
+        "a storage spot that stays after I delete and recreate the app",
+        "where should uploaded pictures live so an update does not wipe them"
+      ],
+      "definition": "Storage attached to a container that outlives it, so a database survives when its container is replaced. A named volume is managed by the container engine; a bind mount simply shows a folder from the host machine.",
+      "sentence": "The photos were never on a volume, so last night's update quietly threw them all away.",
+      "method": "Keep all data that must survive in storage outside the container, show which paths are covered, and include a command that backs it up.",
+      "prompt": "Each time we redeploy, the Postgres container behind our library app starts empty. Before touching anything, give me the pg_dump command for a backup and a way to test it. Then fix compose.yaml so the data lives in a named volume, and check that it survives a rebuild. Warn me about any docker compose command that would delete the volume.",
+      "use": "code",
+      "asks": [
+        "everything customers saved disappeared after we redeployed",
+        "how do i move the postgres data to another computer",
+        "permission denied when postgres tries to write",
+        "my disk filled up with things docker left behind",
+        "edit code on my laptop and see it change inside"
+      ],
+      "caution": "A volume is not a backup: one wrong command or a dead disk takes it away."
+    },
+    {
+      "title": "Compose file",
+      "aka": [
+        "Docker Compose",
+        "Docker Compose file",
+        "compose.yaml"
+      ],
+      "plain": [
+        "start my app, its database and its cache with one command",
+        "one file that describes several containers and how they connect",
+        "let a new developer run the whole project locally"
+      ],
+      "definition": "A YAML file that describes several containers, with their networks, storage and settings, so that one command starts or stops them all together. It suits local development and small setups on one machine.",
+      "sentence": "Clone the repo, run docker compose up, and you'll have the whole thing in about two minutes.",
+      "method": "Describe every service the project needs in one file, with health checks, startup order, saved data and settings read from an environment file.",
+      "prompt": "Write a Compose file for a Django app with Postgres 16, Redis and one background worker. The web and worker containers wait until the database is healthy, not merely started. Only the web port is open to my laptop, data survives a restart, and settings come from .env with a safe .env.example beside it. Skip the old version line at the top.",
+      "use": "code",
+      "asks": [
+        "too many terminal windows open just to get the backend going",
+        "the web part gives up because mysql is still waking",
+        "how do my two boxes reach each other by name",
+        "port 5432 is already taken on my mac",
+        "i would like the entire stack on a cheap server"
+      ]
+    },
+    {
+      "title": "Virtual machine",
+      "aka": [
+        "VM"
+      ],
+      "plain": [
+        "a computer inside my computer",
+        "run windows and linux on the same machine",
+        "rent a whole pretend server"
+      ],
+      "definition": "A complete computer simulated in software, with its own operating system, running on a real machine beside others. A program called a hypervisor divides the hardware. It is heavier than a container but better separated.",
+      "sentence": "The old stock program only runs on an ancient Windows, so keep it in a virtual machine with no internet.",
+      "method": "Run the software in its own simulated computer with a separate operating system, set its memory and disk limits, and take a snapshot before risky changes.",
+      "prompt": "A locksmith's key-cutting program needs Windows 7, and the old PC is dying. Explain how to move it into a virtual machine on a new desktop, for someone who can follow steps but has never done this. Cover copying the old disk, connecting the USB key cutter, cutting off the internet for safety, and snapshots. Say which step fails most often, what to check about the license, and how to tell within an hour whether the plan is hopeless.",
+      "use": "chat",
+      "asks": [
+        "virtualbox to try ubuntu on my windows laptop",
+        "mac user needs a windows only program",
+        "open a suspicious file inside a fake pc",
+        "difference between docker and vmware"
+      ],
+      "listed": [
+        "https://clutch.co/resources/app-development-glossary-64-essential-terms",
+        "https://glossary.cncf.io/"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Systems, apps and updates"
+        }
+      ]
+    },
+    {
+      "title": "Container orchestration",
+      "aka": [
+        "Container orchestrator"
+      ],
+      "plain": [
+        "something that restarts my crashed programs by itself",
+        "manage dozens of app boxes on several servers",
+        "add more copies when it gets busy and remove them later"
+      ],
+      "definition": "Software that runs many containers across several machines for you. It decides where each goes, starts more when traffic grows, replaces crashed ones and rolls out updates. Kubernetes is the best-known example.",
+      "sentence": "Three containers on one server don't need container orchestration, but forty on six servers do.",
+      "method": "Judge whether automatic placing, scaling and restarting of my running packages is worth its extra work, and propose the simplest setup that meets the need.",
+      "prompt": "Do we need container orchestration yet? We run seven containers on two servers for a shop that sells soup kits. Traffic triples in January, something crashes about once a month, and Emeka restarts it by hand. Compare staying with Docker Compose, a managed container service, and running Kubernetes ourselves: what each fixes, what new work it brings, how many people must understand it. Feel free to say no, and tell me which sign would mean it's time.",
+      "use": "chat",
+      "asks": [
+        "swarm nomad or something similar",
+        "we have 60 docker boxes and a spreadsheet",
+        "who decides which machine gets the next one",
+        "restart failed ones at 3am without me"
+      ],
+      "listed": [
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Kubernetes",
+      "aka": [
+        "K8s"
+      ],
+      "plain": [
+        "tell the system I want three copies and let it keep them alive",
+        "run our apps across a group of servers",
+        "the thing with all the yaml files"
+      ],
+      "definition": "An open-source system that runs containers across many machines. You describe the result you want in files, such as three copies of this app, and it keeps working to make reality match.",
+      "sentence": "Kubernetes noticed the crashed copy and started another before Aroha had even opened the laptop.",
+      "method": "Write the deployment files with resource limits, health checks, at least two copies and no secrets inside, and explain each part in a short comment.",
+      "prompt": "My app on Kubernetes keeps crashing and I don't know where to look. kubectl get pods shows results-api-7d9f in CrashLoopBackOff with 14 restarts. It serves live times at a marathon finish line, and the race is on Sunday. Give me one read-only command at a time, say what each possible answer would mean, then wait for my output.",
+      "use": "chat",
+      "asks": [
+        "what happens when I run kubectl apply",
+        "is it overkill for a small shop with one website",
+        "try a cluster on my laptop with minikube",
+        "google made this thing for data centers and I need it for an interview",
+        "helm charts and nodes confuse me"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Pod",
+      "aka": [
+        "Kubernetes pod"
+      ],
+      "plain": [
+        "the smallest unit in a kubernetes cluster",
+        "two helper programs that must always sit side by side",
+        "why did my copy get a new address after it crashed"
+      ],
+      "definition": "The smallest thing Kubernetes runs: one container, or a few that must live together and share a network address and storage. It is temporary; when one dies, a new one with a different address takes its place.",
+      "sentence": "The program that ships the logs sits in the same pod as the app, so they share files and die together.",
+      "method": "Group only programs that must run on the same machine and share files. Set health checks and limits, and never depend on one copy's address.",
+      "prompt": "Describe one day in the life of a pod, so that I finally get what it is. It runs the scoreboard of a boxing trainer's gym, with a small helper container that syncs photos. Morning: it gets scheduled. Noon: it uses too much memory. Evening: the machine under it shuts down. At each moment, what does Kubernetes do, and what do people notice? Under 250 words.",
+      "use": "chat",
+      "asks": [
+        "status says crashloopbackoff and I don't know what died",
+        "run a log collector right next to my app",
+        "kubectl shows pending for ten minutes",
+        "ip address changes after every restart in my cluster"
+      ],
+      "listed": [
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Control plane",
+      "aka": [],
+      "plain": [
+        "the brain that tells all the servers what to do",
+        "the part that decides where things run but does not serve visitors",
+        "who gives the orders in a cluster"
+      ],
+      "definition": "The part of a system that makes decisions, such as where containers run or which route traffic takes. The data plane carries out the work itself, and can often keep going while the control plane is down.",
+      "sentence": "Only the control plane was out, so customers noticed nothing, but we couldn't ship the fix for an hour.",
+      "method": "Separate the parts that make decisions from the parts that serve users, and check that serving continues when the deciding part is unavailable.",
+      "prompt": "For 50 minutes yesterday our managed Kubernetes control plane was unreachable. The site stayed up, but two deploys hung and autoscaling did nothing. Explain to our founder, who isn't technical, what keeps working in such an outage and what stops, and what would have hurt us if it had lasted all day.",
+      "use": "chat",
+      "asks": [
+        "kubectl times out but our shop is still online",
+        "provider charges by the hour just for managing kubernetes",
+        "what are etcd and the scheduler for",
+        "will sales go on while the api server is away",
+        "upgrade warning says master nodes first"
+      ]
+    },
+    {
+      "title": "Kubernetes Deployment",
+      "aka": [
+        "K8s Deployment"
+      ],
+      "plain": [
+        "keep three copies of my app running at all times",
+        "the setting that brings a deleted copy straight back",
+        "how the cluster swaps old app copies for new ones"
+      ],
+      "definition": "A Kubernetes object that keeps a chosen number of identical pods running and replaces them gradually when you change the version. It works through ReplicaSets, which do the counting and are kept so you can roll back.",
+      "sentence": "Our Kubernetes Deployment still asks for three copies, so deleting one pod changes nothing.",
+      "method": "Run the stateless parts as a managed set of identical copies, state how many must stay up, and keep earlier versions ready for a quick undo.",
+      "prompt": "I delete a pod and it comes straight back. Explain what the Kubernetes Deployment and its ReplicaSet are doing. Then show me the commands to save the current definition to a file, scale it to zero for the night, bring it back, and remove it for good, and say which of these could lose data.",
+      "use": "code",
+      "asks": [
+        "i remove it and it returns like a zombie",
+        "return to yesterday's build with kubectl",
+        "one server died and nobody started the api again",
+        "how many replicas should we have for a small shop",
+        "i edited the tag but nothing happened after apply"
+      ]
+    },
+    {
+      "title": "Kubernetes Service",
+      "aka": [
+        "K8s Service"
+      ],
+      "plain": [
+        "one steady address for app copies that keep changing",
+        "how do other programs in the cluster find my app",
+        "spread calls over all healthy copies"
+      ],
+      "definition": "A Kubernetes object that gives a changing group of pods one stable name and address, and spreads connections among those that are ready. The default type, ClusterIP, can be reached only from inside the cluster.",
+      "sentence": "Can we put a Kubernetes Service in front of those pods and stop calling them by IP?",
+      "method": "Reach each group of copies through one stable internal name, match it to them by label, and send traffic only to copies that report ready.",
+      "prompt": "The Kubernetes Service named quotes refuses every connection, yet all three of its pods are Running. Give me the kubectl commands to check, in order: pods Ready, labels matching the selector, addresses in the endpoints list, target port equal to the port the app listens on. After each command, show what a bad answer looks like.",
+      "use": "code",
+      "asks": [
+        "backend loses the billing part because its ip is different every hour",
+        "connection refused though everything shows running",
+        "what do cluster ip and node port mean",
+        "how should the frontend call the api inside",
+        "endpoints list is empty for payments"
+      ]
+    },
+    {
+      "title": "Kubernetes Ingress",
+      "aka": [
+        "K8s Ingress",
+        "Ingress resource"
+      ],
+      "plain": [
+        "send web addresses to the right app inside the cluster",
+        "one front door for several websites on the same servers",
+        "put my cluster app on a real domain with https"
+      ],
+      "definition": "A set of rules that maps outside host names and paths to services inside a Kubernetes cluster, often adding HTTPS. The rules do nothing alone: an Ingress controller must be installed to carry them out.",
+      "sentence": "Our Ingress resource still sends /admin to the old service, which explains the blank page.",
+      "method": "Route outside host names and paths to the right internal services from one place, end HTTPS there, and expose nothing that is not listed.",
+      "prompt": "Write a Kubernetes Ingress for hotsauce.example: /api goes to the service api on port 8080, everything else to web on port 80, with HTTPS from the secret hotsauce-tls. Set pathType on every rule. List separately anything that depends on which controller we run, such as the upload size limit. Then show the same routes as a Gateway API HTTPRoute, since we may move to that.",
+      "use": "code",
+      "asks": [
+        "shop.example should open the store and slash api the backend",
+        "404 from nginx though the pod is fine",
+        "paying for a separate load balancer per site adds up",
+        "certificate is missing on our new subdomain",
+        "upload over one megabyte gets rejected at the edge"
+      ],
+      "caution": "The Ingress API is frozen: new features go to its successor, the Gateway API. Consider that for a new cluster.",
+      "source": "https://kubernetes.io/docs/concepts/services-networking/ingress/"
+    },
+    {
+      "title": "Kubernetes manifest",
+      "aka": [
+        "K8s manifest",
+        "Kubernetes YAML"
+      ],
+      "plain": [
+        "the settings file I hand to the cluster to say what should exist",
+        "describe my app in yaml and apply it",
+        "the text with apiVersion and kind at the top"
+      ],
+      "definition": "A file, usually YAML, that declares the objects you want in a Kubernetes cluster, such as three copies of an app. You apply it, and the cluster works toward what it says.",
+      "sentence": "Every Kubernetes manifest goes through review now, including the two-line ones.",
+      "method": "Check my configuration for missing limits, floating versions, root access and plain-text secrets, and preview the change against the live cluster before applying it.",
+      "prompt": "Review this Kubernetes manifest before it goes live. Flag a latest tag, missing requests and limits, a container running as root, secrets in plain text, and labels that don't match the selector. For each, quote the line and give the corrected YAML. Then list the commands for a server-side dry run and a diff against the cluster, in the order I should run them. [paste the YAML]",
+      "use": "code",
+      "asks": [
+        "kubectl apply complains about line 14",
+        "copied an example from a blog and now unsure what half of it does",
+        "put our server setup in git",
+        "wrong indentation cost me an hour",
+        "look this over before it goes to the live system"
+      ]
+    },
+    {
+      "title": "Helm chart",
+      "aka": [],
+      "plain": [
+        "install a whole app into my cluster with one command",
+        "the same cluster files reused for test and live with different values",
+        "a package of kubernetes yaml with blanks to fill in"
+      ],
+      "definition": "A package of Kubernetes files written as templates, with default settings in a values file. You install it with the Helm tool, change the values per environment, and upgrade or roll back the whole set as one release.",
+      "sentence": "Is there an official Helm chart, or did Fergus write this one himself?",
+      "method": "Turn the repeated cluster files into one reusable package, with a small set of documented settings per environment and a preview before each upgrade.",
+      "prompt": "We keep three nearly identical folders of Kubernetes YAML for dev, staging and production. Merge them into one Helm chart with a values file for each. Make a setting only where the folders really differ, and list those differences first. Prove nothing changed by rendering the chart with helm template and comparing it with each old folder. Finish with the upgrade command, its dry run, and the rollback.",
+      "use": "code",
+      "asks": [
+        "three folders that are almost identical and drift apart",
+        "get a monitoring dashboard on k8s without typing everything",
+        "undo the change i made to grafana last night",
+        "clients want to run our product on their own servers",
+        "what should each customer be able to configure"
+      ],
+      "caution": "Read what a downloaded chart creates before installing it; some ask for wide access to the cluster."
+    },
+    {
+      "title": "Desired state",
+      "aka": [
+        "Declared state",
+        "Declarative state"
+      ],
+      "plain": [
+        "write down how things should be and let the system make it so",
+        "say what I want instead of listing each step",
+        "a setup that repairs itself back to the plan"
+      ],
+      "definition": "A description of how a system should look, such as five copies on version 2.3. Software keeps comparing it with reality and fixing the difference, over and over, in what is called a reconciliation loop.",
+      "sentence": "You're scripting steps; just declare the desired state and let the controller work out the steps.",
+      "method": "Describe the end result in one file, compare it with what exists now, show the differences, and change only what differs, so running it twice is safe.",
+      "prompt": "Write a small Go program that manages 48 temperature sensors in our greenhouses. The desired state is a YAML file with each sensor's firmware version and reading interval. Every 60 seconds, compare it with what the sensor API reports and correct the differences. Start in plan mode, which only prints them, and stop if more than five sensors would change at once.",
+      "use": "code",
+      "asks": [
+        "somebody changed a setting by hand and it reverted a minute later",
+        "have forty gadgets on the same firmware",
+        "script fails when i launch it twice",
+        "does our spreadsheet match what is actually out there",
+        "stop writing if exists checks everywhere"
+      ]
+    },
+    {
+      "title": "Resource requests and limits",
+      "aka": [
+        "Requests and limits",
+        "CPU and memory limits"
+      ],
+      "plain": [
+        "how much memory and processor each container gets",
+        "reserve enough for my app but stop it from eating the whole server",
+        "the minimum and the maximum for one app copy"
+      ],
+      "definition": "Two settings per container. The request is what the scheduler reserves for it; the limit is the most it may use. Going over the CPU limit slows the container down, and going over the memory limit can get it killed.",
+      "sentence": "Nobody ever set requests and limits here, so one bad import can starve the whole node.",
+      "method": "Set reserved and maximum resources for each container from measured use, with some headroom, and explain what happens when a maximum is reached.",
+      "prompt": "Each of our 12 API pods requests 2 CPU and 4 GiB of memory. Over 30 days, one pod typically used 0.2 CPU and 350 MiB, with peaks of 0.7 CPU and 520 MiB. Suggest requests and limits for CPU and memory, show how much we'd stop reserving across all 12, and say how to try it on one pod first.",
+      "use": "chat",
+      "asks": [
+        "my pod got oomkilled again tonight",
+        "cluster says insufficient cpu while the graphs look empty",
+        "what numbers do i put under resources",
+        "one greedy job slows everybody else on the node",
+        "everything is sluggish though the machine is half asleep"
+      ],
+      "caution": "Memory limits that are too tight cause restarts, not slowness. Leave room above the highest measured peak.",
+      "source": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+    },
+    {
+      "title": "CrashLoopBackOff",
+      "aka": [
+        "Crash loop"
+      ],
+      "plain": [
+        "my container starts and dies again and again",
+        "the cluster keeps restarting the app and waits longer each time",
+        "status shows restarts climbing and it never comes up"
+      ],
+      "definition": "A Kubernetes status for a pod whose container keeps failing soon after it starts. Kubernetes restarts it with growing pauses, up to five minutes by default. It is a symptom: the cause is in the logs or events.",
+      "sentence": "Three pods went into CrashLoopBackOff right after the config change, so I'd start there.",
+      "method": "Find out why the program stops by reading the previous run's logs, the exit code and the recent events before changing any setting.",
+      "prompt": "Our pod is in CrashLoopBackOff: 9 restarts, last exit code 137, reason OOMKilled, and the memory limit is 256Mi. The app is a Java service that ran fine until we added a report export yesterday. What does that combination tell you? Give me the commands for the previous container's logs and events, the likeliest cause, a safe stopgap for today, and how to tell a real memory leak from a limit that is simply too low.",
+      "use": "code",
+      "asks": [
+        "kubectl shows 9 attempts in the last hour",
+        "works in docker on my laptop yet falls over on the server",
+        "exit code 137 what is that",
+        "nothing is printed because it quits too fast",
+        "new release will not boot after i added an env variable"
+      ],
+      "source": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/pod-lifecycle.md"
+    },
+    {
+      "title": "Liveness and readiness probes",
+      "aka": [
+        "Liveness probe",
+        "Readiness probe",
+        "Kubernetes probes"
+      ],
+      "plain": [
+        "how the cluster knows my app is stuck and needs a restart",
+        "do not send visitors to a copy that is still loading",
+        "tell apart not ready yet and really dead"
+      ],
+      "definition": "Checks that Kubernetes runs on a container. If the liveness probe fails, the container is restarted; if the readiness probe fails, it only stops receiving traffic. A startup probe holds both back until a slow app has started.",
+      "sentence": "Who set the liveness probe to one second? The app needs longer than that just to wake up.",
+      "method": "Give the app one cheap check that says it is alive and a separate one that says it can serve, and never let a failed dependency trigger restarts.",
+      "prompt": "Yesterday our database paused for 40 seconds, every liveness probe failed because it runs a query, and Kubernetes restarted all eight pods at once. Redesign the probes for this FastAPI service, which needs 25 seconds to load its price tables. Write /livez and /readyz, the YAML for startup, liveness and readiness with periods and thresholds, and a timeline of what would happen now in the same 40 seconds.",
+      "use": "code",
+      "asks": [
+        "users get errors for twenty seconds after each release",
+        "spring boot needs a minute and gets killed before that",
+        "everything went down together when postgres had a hiccup",
+        "which url should healthz point to",
+        "process hangs but kubernetes thinks it is fine"
+      ]
+    },
+    {
+      "title": "Cloud computing",
+      "aka": [
+        "Cloud",
+        "Cloud services"
+      ],
+      "plain": [
+        "rent computers over the internet instead of buying them",
+        "where is my data if it is not in our office",
+        "pay only for the server time we use"
+      ],
+      "definition": "Renting computers, storage and other services over the internet and paying for what you use, instead of buying and running your own machines. The equipment is real; it just stands in someone else's building.",
+      "sentence": "We moved to the cloud to save money, and then somebody left a test server running all winter.",
+      "method": "Compare renting with owning for this workload, count running costs, data transfer and staff time, and name the limits and alerts that prevent a surprise bill.",
+      "prompt": "Explain cloud computing to the owner of a cattle auction who has one old server under the stairs. It freezes on auction days. In plain words: what would move, where it would physically be, what they'd pay for each month, and what still works if the internet fails in the middle of a sale. Give one honest reason to stay as they are.",
+      "use": "chat",
+      "asks": [
+        "aws azure google what do they sell",
+        "replace the server under the desk of our dental office",
+        "photos on icloud are where physically",
+        "start up without buying hardware"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://developers.cloudflare.com/glossary/index.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        }
+      ]
+    },
+    {
+      "title": "Platform as a service",
+      "aka": [
+        "PaaS",
+        "App platform"
+      ],
+      "plain": [
+        "I give my code and someone else runs the servers",
+        "a hosting service that handles updates for me",
+        "should I rent raw machines or let them manage it"
+      ],
+      "definition": "A cloud service where you hand over your code and the provider runs it, including servers, updates and scaling. With infrastructure as a service (IaaS), you rent the bare servers and look after everything on them yourself.",
+      "sentence": "Stay on the platform as a service until the bill hurts more than hiring someone to run servers.",
+      "method": "Choose a hosting level that fits the team: say what the provider handles, what stays with us, what it costs when we grow and how we could leave.",
+      "prompt": "Is my friend right? We're two people with one Django app, one PostgreSQL database and 900 customers who order refillable pens. We pay $85 a month for a platform as a service, and my friend says a raw server would cost $20. List the jobs the platform does without our noticing, guess the monthly hours if we did them ourselves, value our time at $40 an hour, and show the point where switching would pay. Mark your estimates.",
+      "use": "chat",
+      "asks": [
+        "heroku railway render for my side project",
+        "git push and it's online",
+        "I don't want to patch linux",
+        "django app hosting without being a sysadmin"
+      ],
+      "listed": [
+        "https://clutch.co/resources/app-development-glossary-64-essential-terms",
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Software as a service",
+      "aka": [
+        "SaaS"
+      ],
+      "plain": [
+        "a program I rent by the month and use in the browser",
+        "software with nothing to install",
+        "turn my tool into something many businesses subscribe to"
+      ],
+      "definition": "Finished software that a provider runs and updates and customers use over the internet, usually for a monthly or yearly fee. Customers manage their own data and users, not servers or versions.",
+      "sentence": "How many SaaS subscriptions are we still paying for that nobody opens?",
+      "method": "Plan the product as a hosted subscription: separate each customer's data, let them sign up and cancel by themselves, and cover backups, billing and support.",
+      "prompt": "I built a lot-numbering tool for one auctioneer, and four others now want it. Outline the smallest honest SaaS version for five to fifty auction houses at $49 a month. Cover how to keep their data apart, sign-up, billing, backups, support and leaving with their data. I'm one developer with ten hours a week, so mark what to buy, what to build, and what to refuse for the first six months.",
+      "use": "chat",
+      "asks": [
+        "stop mailing excel macros to clients and get paid regularly",
+        "what does it take to sell my little scheduler online",
+        "the vendor takes care of it and we just log on",
+        "does our bookkeeping belong on somebody else's machines",
+        "one codebase for two hundred companies"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Email, browsers and cloud"
+        }
+      ]
+    },
+    {
+      "title": "Backend as a service",
+      "aka": [
+        "BaaS"
+      ],
+      "plain": [
+        "a ready-made server side so I only build the screens",
+        "login, database and file uploads without writing a server",
+        "let a phone app save data with no backend team"
+      ],
+      "definition": "A hosted service that gives an app a ready-made database, sign-in, file storage and often live updates through client libraries. The app talks to it directly, so access rules must be right from day one.",
+      "sentence": "With a BaaS we had logins working before lunch, then spent two days on the access rules.",
+      "method": "Use the hosted platform's built-in database, sign-in and storage, write its access rules first, and keep calls to it in one place in the code.",
+      "prompt": "I'm a camp counselor who knows some React, and I want a check-in board for next summer: staff sign in, mark children present, and add a photo of the sign-out sheet. Build it on a backend as a service with Postgres. Write the access rules before any screen, so staff see only their own cabin, and give me five requests that must be refused. Remind me what about children's data I should check with a professional.",
+      "use": "code",
+      "asks": [
+        "i know react but not servers",
+        "prototype needs accounts and a photo album by saturday",
+        "the bill jumped once we reached ten thousand users",
+        "can the whole world read my customers' notes",
+        "how hard is it to leave this provider next year"
+      ],
+      "caution": "An open rule left over from testing exposes everyone's data. Test as a stranger before launch."
+    },
+    {
+      "title": "Serverless function",
+      "aka": [
+        "Cloud function",
+        "Function as a service",
+        "FaaS"
+      ],
+      "plain": [
+        "a bit of code that wakes up only when needed",
+        "run this script when a photo is uploaded",
+        "pay nothing while nobody uses it"
+      ],
+      "definition": "A small piece of code that the cloud runs only when something happens, such as a web request or an uploaded file. You pay per run and manage no server, but each run is short and remembers nothing.",
+      "sentence": "The form gets ten messages a day, so a serverless function will do, we don't need a server for that.",
+      "method": "Write small code that runs on an event, finishes fast, keeps nothing between runs, is safe to run twice and reads its settings from outside.",
+      "prompt": "When an insurance adjuster uploads a photo to our S3 bucket, a serverless function should save a copy 1200 pixels wide, read the date from the photo's metadata and add a row to the claims table. Write it for AWS Lambda in Python 3.13 with Pillow. The same event can arrive twice, so don't create duplicates. Write copies to a second bucket, or the function will trigger itself forever. Include the smallest IAM policy that works, and tests with sample events.",
+      "use": "code",
+      "asks": [
+        "resize pictures automatically with aws lambda",
+        "contact form on my site without renting a machine",
+        "send birthday emails once a day for almost no money",
+        "execute a few lines when a new row is added"
+      ],
+      "listed": [
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Edge computing",
+      "aka": [
+        "Edge processing"
+      ],
+      "plain": [
+        "process it right there on the device and not far away",
+        "the connection is too slow to send everything to the server",
+        "run code close to the visitor so it feels faster"
+      ],
+      "definition": "Handling data close to where it appears or is used, on the device itself or on a server nearby, instead of sending it all to a distant data center. It saves time and traffic and can keep working offline.",
+      "sentence": "Each turbine does its own edge computing and sends only a summary, because the satellite link is slow.",
+      "method": "Decide what must be processed near the user or device and what can wait for the center, and keep the near part working when the connection drops.",
+      "prompt": "Forty noise meters stand along a rail yard, each with a small Linux board and a weak mobile connection. Raw sound would be about 3 GB per meter per day. Design the edge computing: what each board works out itself, what it sends and how often, what it keeps for a week in case somebody asks, and what it does during a six-hour outage. People live nearby, so explain how we avoid recording conversations. Show one message as JSON and estimate the daily traffic.",
+      "use": "chat",
+      "asks": [
+        "security camera should spot people without uploading video",
+        "self driving car can't wait for a data center",
+        "cloudflare workers what is the point",
+        "factory sensors with poor internet"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Cold start",
+      "aka": [
+        "Cold-start latency",
+        "Startup delay",
+        "Model cold start"
+      ],
+      "plain": [
+        "the first visitor waits ten seconds and the rest are fast",
+        "the model takes ages to wake up after a quiet night",
+        "keep one copy running so nobody waits"
+      ],
+      "definition": "The extra wait when a cloud function or AI model has been idle and must be loaded before it can answer. Once it is warm, the next requests are fast, until it goes idle again.",
+      "sentence": "The first request of the morning takes nine seconds, that's the cold start, and after that it's quick.",
+      "method": "Cut the delay of the first request after idle time: load less at startup, open connections once, and keep one copy ready if the wait still hurts.",
+      "prompt": "Measure first, then fix. Our Node 22 function on Lambda answers in 90 ms when warm, but a cold start takes 4.2 seconds, so the first tap of each match in our referee app feels broken. Find what runs before the handler in index.mjs: big imports, clients we never use, a settings file fetched while loading. Improve that and bundle with esbuild. Only then tell me whether paying to keep one copy warm is still worth it.",
+      "use": "code",
+      "asks": [
+        "lambda first call takes 8 seconds",
+        "huggingface space says waking up",
+        "my hobby app on render sleeps",
+        "keep it warm trick with a ping every five minutes"
+      ],
+      "caution": "In recommendation systems the same words mean having no data yet about a new user or item.",
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Latency, cost and capacity"
+        }
+      ]
+    },
+    {
+      "title": "Managed service",
+      "aka": [
+        "Fully managed service"
+      ],
+      "plain": [
+        "let someone else run the database for us",
+        "a service that does its own updates and backups",
+        "pay more so nobody is woken at night"
+      ],
+      "definition": "Software, such as a database, that a provider installs, updates, backs up and repairs for you while you just use it. It usually costs more than renting a bare server, but saves nights and weekends.",
+      "sentence": "Take the managed service for the database, because none of us knows how to restore PostgreSQL at 2 a.m.",
+      "method": "For each piece of software, compare running it ourselves with paying a provider: hours, skills, price, limits and how hard it is to leave.",
+      "prompt": "Walter has run our PostgreSQL server for nine years and retires in March. Nobody else knows it. Write one page for the board: hire, train someone, or move to a managed service. The database is 140 GB, backups run nightly, and a day without it would cost us about $6,000. Spell out what a provider would take over and what stays with us, such as slow queries and who has access. Add two questions we must ask Walter before the last day.",
+      "use": "chat",
+      "asks": [
+        "rds or install postgres myself",
+        "we have no database admin",
+        "who applies the security patches at 2am",
+        "hosted redis price compared with own server"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ]
+    },
+    {
+      "title": "Hybrid and multi-cloud",
+      "aka": [
+        "Hybrid cloud",
+        "Multi-cloud"
+      ],
+      "plain": [
+        "keep some systems in our own building and some with a cloud company",
+        "use two cloud companies at the same time",
+        "do not depend on a single provider for everything"
+      ],
+      "definition": "Hybrid cloud joins your own servers with a public cloud, for example private records at home and the website outside. Multi-cloud means using several public cloud providers. Both give choice at the price of more work.",
+      "sentence": "They call it multi-cloud, but really it's one main provider and a file bucket somewhere else.",
+      "method": "Say for each system where it should run and why, count the cost of moving data between places, and prefer one provider unless a stated need demands more.",
+      "prompt": "A consultant says our county courthouse needs multi-cloud \"for safety.\" We're three engineers with one provider, 99.95% uptime last year, and one old records server that by local rule must stay in the building. Argue for and against: staying as we are, a hybrid setup with that server, and a second cloud. Give the yearly work each adds in rough hours, your assumptions, and which failures each one really covers.",
+      "use": "chat",
+      "asks": [
+        "the regulator wants patient files on site but the website can live anywhere",
+        "our bank asks what happens if amazon goes dark",
+        "we bought a firm that runs on azure and we are on google",
+        "is spreading across vendors worth the headache",
+        "sync the factory server with something online"
+      ]
+    },
+    {
+      "title": "Region and availability zone",
+      "aka": [
+        "Cloud region",
+        "Availability zone",
+        "AZ"
+      ],
+      "plain": [
+        "which city should my servers be in",
+        "one building burns down and the site still works",
+        "put copies in separate data centers near each other"
+      ],
+      "definition": "A region is a geographic area where a cloud provider has data centers, such as Frankfurt. Inside it are availability zones, separate sites with their own power and network, so one can fail while the others keep working.",
+      "sentence": "Both servers sit in the same availability zone, so one power failure still takes the whole site down.",
+      "method": "Choose a location close to most users that meets legal needs, and spread copies across separate data centers inside it so that one failure is survivable.",
+      "prompt": "Most students of our language course live in Vietnam and Thailand, and our servers stand in Ireland. Help me choose a region and availability zone setup. Compare moving to Asia with staying and adding a CDN: loading time, cost, work, and rules on student data. Then sketch as text how two app servers and one database would sit across zones, and what a student notices when one zone goes dark. How can I measure the delay today, in under an hour, before deciding?",
+      "use": "chat",
+      "asks": [
+        "us east 1 down again",
+        "canadian customer data must stay in canada",
+        "frankfurt or ireland for german shoppers",
+        "what does the letter a b c after the location mean"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ]
+    },
+    {
+      "title": "Multi-region deployment",
+      "aka": [
+        "Multi-region",
+        "Multi-region architecture"
+      ],
+      "plain": [
+        "run copies of our app in america and asia together",
+        "stay online even if a whole country loses power",
+        "make it quick for users on every continent"
+      ],
+      "definition": "Running an app in several parts of the world at once, so users reach a nearby copy and a disaster in one area does not stop the service. The hard part is keeping the data in step.",
+      "sentence": "A multi-region deployment sounds safe, but tell me which copy wins when the same booking changes in two places.",
+      "method": "Run the service in more than one part of the world, decide how data is copied and who wins a conflict, and practice losing one location.",
+      "prompt": "A customer in Australia wants our warehouse stock system to survive the loss of a whole region. We run only in Virginia, with one PostgreSQL database and 2 million updates a day. Before I promise a multi-region deployment, compare three levels: backups copied to Sydney, a standby there that can take over, and both sides taking writes. For each, give the likely downtime and lost data, the extra cost compared with today, and what our code must handle. Which one should I offer?",
+      "use": "chat",
+      "asks": [
+        "tokyo users complain about lag while new york is fine",
+        "netflix survives a whole aws outage how",
+        "keep database copies in europe and the us the same",
+        "earthquake hits our only data center what then"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Spot instance",
+      "aka": [
+        "Spot VM",
+        "Preemptible instance",
+        "Preemptible VM"
+      ],
+      "plain": [
+        "rent leftover servers very cheaply but they can vanish",
+        "machines the cloud company may take back at short notice",
+        "cut the bill for jobs that can be interrupted"
+      ],
+      "definition": "A cloud virtual machine sold at a large discount because it uses spare capacity. The provider can take it back with little warning, often two minutes or less, so it suits work that can stop and resume.",
+      "sentence": "Run the nightly tests on spot instances, and keep the checkout on machines that nobody can take away.",
+      "method": "Split the job into small pieces that save progress outside the machine, so work can stop at any moment and continue on another.",
+      "prompt": "Convert our nightly video job to run on spot instances. It shrinks about 400 auction clips, roughly 3 minutes each, and today one interruption loses everything. Write a Python worker that takes one clip at a time from a job list, marks it done only after the upload succeeds, and on the shutdown notice stops taking new clips and returns its current one. Test it by killing the worker halfway through a clip.",
+      "use": "code",
+      "asks": [
+        "rendering 400 videos tonight on a tiny budget",
+        "training run died halfway and started from zero",
+        "half off but no promise it stays up",
+        "can i put the shop's database on the cheapest option",
+        "save progress often in case it gets killed"
+      ],
+      "source": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+    },
+    {
+      "title": "Right-sizing",
+      "aka": [
+        "Rightsizing"
+      ],
+      "plain": [
+        "stop paying for a huge server that is mostly asleep",
+        "match the machine to what my app really needs",
+        "find out if our database box is too big or too small"
+      ],
+      "definition": "Choosing the size of servers, databases and containers from measured use instead of guesses. Most often it means shrinking overprovisioned machines with idle capacity, but sometimes a small one has to grow.",
+      "sentence": "Before we talk about discounts, let's do some right-sizing, because half these machines are asleep.",
+      "method": "Compare what each machine has with its average and peak use over several weeks, and suggest a size that covers the peak with some headroom.",
+      "prompt": "Suggest right-sizing for three virtual machines, using 30 days of data. Web: 16 cores, peak CPU 22%, 64 GB memory, peak 9 GB, $560 a month. Reports: 4 cores, peak 97% every Monday, 16 GB, peak 15 GB, $140. Old wiki: 8 cores, peak 3%, 32 GB, peak 4 GB, $280. Rank by savings and risk, and describe how to go back within ten minutes.",
+      "use": "chat",
+      "asks": [
+        "processor sits at six percent all month",
+        "bill keeps climbing but visitors do not",
+        "finance asks why we rent sixteen cores",
+        "is it risky to drop to a smaller plan before the holidays",
+        "which of our 30 vms can go down a tier"
+      ],
+      "caution": "Averages hide busy hours. Look at the peaks, including month-end and seasonal ones."
+    },
+    {
+      "title": "Cloud cost management",
+      "aka": [
+        "FinOps",
+        "Cloud cost optimization"
+      ],
+      "plain": [
+        "find out why our server bill keeps going up",
+        "keep an eye on what each team spends on hosting",
+        "spend less on aws without breaking anything"
+      ],
+      "definition": "Tracking, explaining and reducing what a company pays for cloud services. It gives each cost an owner through labels, sets budgets and alerts, and removes waste. Done as a shared habit of engineers and finance, it is called FinOps.",
+      "sentence": "FinOps sounds grand, but for us it's Ingrid, a spreadsheet and thirty minutes every Tuesday.",
+      "method": "Break the bill down by service and owner, explain what changed, and rank the savings by money, effort and risk before touching anything.",
+      "prompt": "Our cloud bill went from $3,100 to $5,400 in two months. This month: servers $2,530, database $1,150, logs $960, storage $460, data transfer $300. Two months ago servers were $1,100 and logs $90; the rest hasn't moved. Do the cloud cost management for this month with me: where did the increase come from, which three questions would you ask the team, and what could we switch off this week with the least risk?",
+      "use": "chat",
+      "asks": [
+        "invoice was 3100 in june and 5400 in august",
+        "who left those test machines on",
+        "warn me before we overspend",
+        "investors want to know the expense per customer",
+        "should we commit for one year to get the discount"
+      ]
+    },
+    {
+      "title": "Egress cost",
+      "aka": [
+        "Egress fee",
+        "Data transfer fee"
+      ],
+      "plain": [
+        "the charge for data going out of the cloud to visitors",
+        "why do downloads cost me money but uploads are free",
+        "fees for moving our files away from a provider"
+      ],
+      "definition": "The fee a cloud provider charges for data leaving its network, or moving between its regions and zones. Data coming in is usually free, so a popular download or a move elsewhere can surprise you.",
+      "sentence": "Storage is the cheap part; it's the egress cost that will bite when people start downloading.",
+      "method": "Estimate how much data leaves the system each month and where to, price it, and cut it with caching, compression and keeping talkative parts close together.",
+      "prompt": "A radio host offers field recordings on our site: 400 MB per file and 15,000 downloads a month, served straight from cloud storage at $0.09 per GB. Work out the monthly egress cost. Then compare a content delivery network with a 90% cache hit rate, a smaller file format, and a storage provider with no transfer fee. Show each formula, use 1 GB = 1,000 MB, and mark the prices I must check.",
+      "use": "chat",
+      "asks": [
+        "a podcast went viral and hosting sent a shocking invoice",
+        "backup copies to another company are eating the budget",
+        "two servers in different cities talk all day and we get billed",
+        "is a cdn cheaper for big files",
+        "how much to take ten terabytes with us when we switch"
+      ]
+    },
+    {
+      "title": "Object storage",
+      "aka": [
+        "Blob storage"
+      ],
+      "plain": [
+        "a place in the cloud for millions of photos and files",
+        "save uploads somewhere other than the web server's disk",
+        "keep each file under a name and fetch it by link"
+      ],
+      "definition": "Cloud storage that keeps each file as an object with a key, some metadata and a web address, inside a container called a bucket. It grows almost without limit, but objects are usually replaced whole, not edited in place.",
+      "sentence": "Move the scans to object storage before the second web server goes live, or half the pictures will be missing.",
+      "method": "Store uploaded files in private cloud storage under unique keys, keep only the key in the database, and hand out short-lived links for viewing.",
+      "prompt": "Move 85,000 roof photos from our Rails server's disk to object storage. Use keys like customer/year/photo-id, not the original file names, and keep the bucket private. Write a script that can be stopped and restarted, copies each file, compares checksums, and only then updates the database row. New uploads go to the bucket first. Leave the old disk untouched for 30 days, and end with a report of anything that failed.",
+      "use": "code",
+      "asks": [
+        "the hard drive on our little server is full of customer pictures",
+        "where do people put pdf invoices for an online shop",
+        "s3 bucket what does it do",
+        "second copy of the app cannot see the images",
+        "strangers can list all our documents by guessing the address"
+      ]
+    },
+    {
+      "title": "Cold storage",
+      "aka": [
+        "Archive storage"
+      ],
+      "plain": [
+        "a cheap place for files we hardly ever open",
+        "move old videos somewhere that costs less",
+        "keep ten years of records without paying much"
+      ],
+      "definition": "Cheap storage for files you almost never open, such as old records and backups. Keeping them costs little, but getting one back has a fee and can take minutes or hours. Rules can move files there as they age.",
+      "sentence": "Put the 2019 race videos in cold storage, but warn the referees that getting one back takes half a day.",
+      "method": "Sort files by how often they are opened, move the rarely used ones to a cheaper, slower level automatically, and note the cost and time to get them back.",
+      "prompt": "Our theater has 14 TB of show recordings, and people open only the last two seasons. Plan the move to cold storage. Write the age-based rule in words and as an S3 lifecycle configuration. Explain how a stage hand gets an old show back and how long that takes. Show the monthly sum with prices I can replace.",
+      "use": "chat",
+      "asks": [
+        "law says we must keep invoices seven years",
+        "getting a file back takes hours is that normal",
+        "hospital scans that nobody looks at anymore",
+        "storing old wedding videos costs me too much on amazon"
+      ],
+      "caution": "Check retrieval fees and minimum storage periods first. Taking data out early can cost more than it saved.",
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Storage and backup"
+        }
+      ]
+    },
+    {
+      "title": "Presigned URL",
+      "aka": [
+        "Signed URL",
+        "Pre-signed URL",
+        "Temporary upload link"
+      ],
+      "plain": [
+        "a link to a private file that stops working after an hour",
+        "let a customer upload straight to our storage",
+        "share one document without opening the whole folder"
+      ],
+      "definition": "A link with a built-in signature that lets someone download or upload one private file for a limited time, without an account. The files go straight to and from storage, so your server does not have to carry them.",
+      "sentence": "Email the insurer a presigned URL that dies in an hour, don't make the bucket public.",
+      "method": "Give time-limited links to single private files, check permission before making each one, fix the allowed type and size, and keep the links out of logs.",
+      "prompt": "Couriers send proof-of-delivery photos through our API, and it chokes on the big ones. Switch to a presigned URL. The phone asks POST /deliveries/:id/photo-url, our Go service checks that this courier owns the delivery, then returns a PUT link that lasts five minutes and allows one JPEG under one name. Afterward the phone confirms, and the server checks size and type before marking the delivery done. Also handle photos that were uploaded but never confirmed.",
+      "use": "code",
+      "asks": [
+        "s3 access denied in the browser for my file",
+        "email a customer their invoice pdf safely",
+        "upload big video from the phone without passing my backend",
+        "download address that expires tonight"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns"
+      ]
+    },
+    {
+      "title": "Virtual private cloud",
+      "aka": [
+        "VPC",
+        "VNet",
+        "Cloud virtual network"
+      ],
+      "plain": [
+        "our own fenced-off area inside the cloud",
+        "the database should not be reachable from the internet",
+        "separate the public part from the private part"
+      ],
+      "definition": "Your own closed-off network inside a cloud provider. You decide which parts can be reached from the internet, called public subnets, and which stay private, where databases usually live.",
+      "sentence": "The database sits in a private subnet of the VPC, so you can only reach it through the app.",
+      "method": "Place public-facing parts and private parts in separate network areas, open only the connections that are needed, and list each opening with its reason.",
+      "prompt": "Write Terraform for a small virtual private cloud on AWS: two availability zones with a public and a private subnet in each, a load balancer in the public ones, app servers and PostgreSQL in the private ones. The database accepts connections only from the app's security group. The servers must reach an avalanche report API for our ski patrol app, so handle outgoing traffic, and warn me about the monthly cost of a NAT gateway and cheaper options. No secrets in the files.",
+      "use": "code",
+      "asks": [
+        "only our web app should talk to postgres and not strangers",
+        "bots keep scanning our public ip",
+        "how do my lambda and my database see each other on aws",
+        "connect the office network with our amazon account privately"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md"
+      ]
+    },
+    {
+      "title": "Shared responsibility model",
+      "aka": [
+        "Shared responsibility"
+      ],
+      "plain": [
+        "which safety jobs are ours and which are theirs",
+        "the cloud company got blamed but it was our setting",
+        "who fixes what when we rent servers"
+      ],
+      "definition": "The split of security work between a cloud provider and its customer. The provider protects the buildings, hardware and base services; you protect your data, settings, accounts and code. The line moves with the type of service.",
+      "sentence": "Under the shared responsibility model, that public bucket is our mistake, not the provider's.",
+      "method": "For each service we rent, list which security tasks the provider does and which are ours, name an owner for ours, and flag tasks nobody does.",
+      "prompt": "\"The cloud provider takes care of security,\" our office manager Mirela told an insurance adjuster last week. Write Mirela a friendly correction based on the shared responsibility model. We rent two Linux servers, a managed database and a file bucket. Add a table: the provider's job, our job, who does it here today. Leave the last column empty for me.",
+      "use": "chat",
+      "asks": [
+        "leaked bucket who is liable aws or us",
+        "does amazon patch my operating system",
+        "auditor asks what the host handles",
+        "do they back up my database automatically"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ]
+    },
+    {
+      "title": "Lift and shift",
+      "aka": [
+        "Rehosting",
+        "Rehost"
+      ],
+      "plain": [
+        "move the old system to the cloud exactly as it is",
+        "copy our server over without changing the program",
+        "get out of the old server room fast"
+      ],
+      "definition": "Moving an app to the cloud as it is, without rewriting it. It is quick, but old problems come along and the running costs may be high. Replatforming, by contrast, swaps a few parts during the move.",
+      "sentence": "The lease on the server room ends in June, so we lift and shift now and improve things later.",
+      "method": "Move the system as it is, change nothing that is not needed for the move, compare results before and after, and list improvements for later.",
+      "prompt": "Our server room closes in ten weeks because the landlord sold the building. Plan a lift and shift of five machines: a file server, a Windows accounting server, two Linux web servers and a MySQL database of 300 GB. Go week by week: what we copy, how we test it beside the old one, and the night we switch. List what people will want to improve on the way, and give me a polite no for each. Does any of the five need changes before it can move?",
+      "use": "chat",
+      "asks": [
+        "data center lease ends in june",
+        "get our old windows server into azure this month",
+        "move first improve later",
+        "cloud bill went up after we copied everything over"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ]
+    },
+    {
+      "title": "Self-hosting",
+      "aka": [
+        "Self-hosted"
+      ],
+      "plain": [
+        "run the program on my own computer instead of paying a company",
+        "keep our files on a machine we control",
+        "put an open source app on a server I look after"
+      ],
+      "definition": "Running software on servers you control, at home, in an office or on a rented machine, instead of using the maker's hosted version. You gain control over data and cost, and you take on updates, backups and security.",
+      "sentence": "I self-host the wiki, which means I'm also the person who gets called when it's down.",
+      "method": "Weigh the monthly fee against the hours for setup, updates, backups and repairs, and plan who looks after the server when I am away.",
+      "prompt": "Should our 60-member hiking club start self-hosting its photo gallery? We pay $18 a month now. The alternative is an open source gallery on a donated desktop in Winston's basement, on a normal home connection. Compare one year of money and hours, what happens in a power cut or if the disk dies, and the security work involved. If we go ahead anyway, give the five things to set up before inviting anyone.",
+      "use": "chat",
+      "asks": [
+        "tired of monthly fees for a photo gallery",
+        "can the old desktop in my hallway do this",
+        "who fixes it when i am on vacation",
+        "want the family calendar away from big tech",
+        "is it safe to open my router so friends can reach it"
+      ],
+      "caution": "Do not open a home server to the internet without updates, strong sign-in and tested backups."
+    },
+    {
+      "title": "On-premises",
+      "aka": [
+        "On-prem"
+      ],
+      "plain": [
+        "servers that stand in our own building",
+        "run the system in the company's own data room",
+        "software installed at the customer's site and not in the cloud"
+      ],
+      "definition": "Running systems on hardware in your own building or data center, which you buy, power, repair and secure yourself. The opposite is renting from a public cloud. The term also covers software installed at a customer's site.",
+      "sentence": "Half our customers are still on-prem, so every release also has to work without an internet connection.",
+      "method": "Plan for hardware the organization owns: installation without internet access, updates by hand, local backups, monitoring, and spare parts with someone responsible.",
+      "prompt": "A rail yard operator wants our dispatch app on-premises, on two servers in its own building with no internet access. Until now we've only run it ourselves in the cloud. List what changes for installing, updating, license checks, error reports, backups and support calls. For each, give the simplest workable answer for a team of five, and finish with six questions to ask their IT department before we quote a price.",
+      "use": "chat",
+      "asks": [
+        "government client refuses anything outside their walls",
+        "we have racks in the basement and pay for the air conditioning",
+        "is owning machines cheaper than aws over five years",
+        "get our product going with no internet connection",
+        "who swaps the broken disk on a sunday"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        }
+      ]
+    },
+    {
+      "title": "Virtual private server",
+      "aka": [
+        "VPS"
+      ],
+      "plain": [
+        "rent a small linux machine on the internet for a few dollars",
+        "my own slice of a server with full control",
+        "hosting where I install whatever I like"
+      ],
+      "definition": "A virtual machine rented by the month, with your own operating system and full administrator rights, on hardware shared with other customers. It is cheap and flexible, but updates, security and backups are your job.",
+      "sentence": "The whole business runs on one VPS and a nightly backup, and honestly that's fine for now.",
+      "method": "Set up the rented server with key-only sign-in, a firewall, automatic security updates, a normal user for the app, and backups stored elsewhere.",
+      "prompt": "I just rented a $6 VPS with Ubuntu 24.04 for a small Flask site about bird feeders, and its domain already points there. Give me the first hour as commands: a sudo user, SSH keys, password login off, firewall for ports 22, 80 and 443, automatic updates, Caddy for HTTPS, and a nightly backup copied off the machine. Tell me to test a second SSH session before closing the first, and at which steps I could lock myself out.",
+      "use": "code",
+      "asks": [
+        "current web host will not let me run node",
+        "where can i get root access without a big bill",
+        "what should i lock down first after buying one",
+        "discord bot has to stay awake all night",
+        "outgrew the website builder but kubernetes is overkill"
+      ]
+    },
+    {
+      "title": "Bare metal",
+      "aka": [
+        "Bare metal server",
+        "Dedicated server"
+      ],
+      "plain": [
+        "a whole physical computer that is only ours",
+        "rent a real machine with no virtual layer in between",
+        "get the full speed of the hardware for a heavy database"
+      ],
+      "definition": "A physical server used by one customer, with the operating system running directly on the hardware instead of in a virtual machine. You get steady, full performance, but resizing or replacing it takes longer than with a virtual one.",
+      "sentence": "The database moved to bare metal last fall, and the slow Mondays simply stopped.",
+      "method": "Use a whole physical server for the steady heavy load, plan for the day its hardware fails, and keep the parts that grow and shrink elsewhere.",
+      "prompt": "Our Postgres server holds 2 TB, runs at 70% CPU day and night, and costs $2,900 a month as a managed cloud database. A rented bare metal machine with more cores and local disks is $390, and we'd want two. Compare 12 months, including the hours for backups, failover and updates at $80 an hour. Which costs do people usually forget here? Say what would make you advise against the move.",
+      "use": "chat",
+      "asks": [
+        "our cloud invoice for one busy postgres box is insane",
+        "somebody else's workload slows us down every evening",
+        "game host wants every drop of cpu",
+        "how fast is it running again if the motherboard dies",
+        "license is counted per processor socket"
+      ],
+      "caution": "The hardware price is only part of it. Backups, monitoring and failover become your work."
+    },
+    {
+      "title": "Bastion host",
+      "aka": [
+        "Jump server",
+        "Jump box",
+        "Jump host"
+      ],
+      "plain": [
+        "one guarded door for getting into our private servers",
+        "log in to a middle machine first and then to the database",
+        "let staff reach hidden machines without opening each one to the internet"
+      ],
+      "definition": "A hardened server that is the only way in to machines on a private network. Administrators connect to it first and continue from there, so there is one door to watch, log and patch.",
+      "sentence": "You can't reach the database from home; go through the jump box and ask Soraya to add your key.",
+      "method": "Close direct outside access to private machines, let staff in through one hardened entry server with personal keys, and log every session there.",
+      "prompt": "Set up SSH so our team reaches eight private servers only through a bastion host. Write the client config with ProxyJump, so that ssh db1 just works, and the sshd settings for the bastion: keys only, no root, no agent forwarding, idle sessions closed after 15 minutes. List the firewall rules for both sides. Give a rollout order in which nobody is locked out, with one emergency way in.",
+      "use": "code",
+      "asks": [
+        "port 22 is open on all eleven boxes and bots hammer it",
+        "contractor needs the production db for two days only",
+        "who connected on saturday night",
+        "hop through another computer with ssh in a single command",
+        "auditors want recordings of administrator sessions"
+      ]
+    },
+    {
+      "title": "SSH",
+      "aka": [
+        "Secure Shell"
+      ],
+      "plain": [
+        "type commands on a server that is far away",
+        "connect to my rented machine safely from home",
+        "control a computer without sitting in front of it"
+      ],
+      "definition": "An encrypted way to open a command line on a distant computer and run commands as if you sat in front of it. People usually sign in with a pair of keys instead of a password.",
+      "sentence": "Use SSH to get into the post office's print server and check whether the disk is full.",
+      "method": "Connect to remote machines only with keys, turn off password and root sign-in, keep the private key on my own device and test access before closing the old way.",
+      "prompt": "Help me set up SSH keys from a Mac to a rented Ubuntu 24.04 server, step by step, waiting after each. For now I sign in with a password. Goal: a key with a passphrase, no password logins and no direct root login. My biggest fear is locking myself out, so have me keep a second window open and test before each risky change.",
+      "use": "chat",
+      "asks": [
+        "how do I log in to my raspberry pi without a monitor",
+        "putty on windows asks for a host name",
+        "permission denied publickey when I try to enter my vps",
+        "copy a folder to the machine I rent"
+      ],
+      "caution": "Share only the file that ends in .pub. Anyone who gets the private key can sign in as you.",
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "Infrastructure as code",
+      "aka": [
+        "IaC"
+      ],
+      "plain": [
+        "write down the servers in a file and let a tool create them",
+        "rebuild our whole setup from scratch in an hour",
+        "stop clicking through the cloud menus by hand"
+      ],
+      "definition": "Describing servers, networks and databases in text files that a tool reads to create them. The files live in version control, so a setup can be reviewed, repeated exactly and rebuilt after a disaster.",
+      "sentence": "If it isn't in the infrastructure as code repo, it doesn't exist, so please don't click it together in the console.",
+      "method": "Define servers, networks and settings in versioned files, show the planned changes before applying them, and avoid manual edits in the provider's web pages.",
+      "prompt": "Somebody clicked our whole cloud setup together by hand: a server, a managed database, a DNS zone, a bucket of meal plans for shift workers and five firewall rules. Bring it into infrastructure as code with OpenTofu, without recreating anything. Use import blocks, one resource at a time, starting with the bucket. After each, the plan must show zero changes before we go on. Keep the state in remote storage with locking, and protect the database against being destroyed by mistake.",
+      "use": "code",
+      "asks": [
+        "create the same network for test and live without clicking",
+        "terraform for a beginner with one website",
+        "clicking around the aws console gives me a headache",
+        "new office needs an identical set of machines by friday"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Configuration drift",
+      "aka": [
+        "Infrastructure drift",
+        "Config drift"
+      ],
+      "plain": [
+        "the servers no longer match the written setup",
+        "someone changed a setting by hand and forgot to say",
+        "two machines that should be twins behave differently"
+      ],
+      "definition": "The slow growth of differences between how systems are supposed to be set up and how they really are, usually because someone made a quick change by hand and told nobody.",
+      "sentence": "Server two has a longer timeout than server one, pure configuration drift from the night Eamon fixed it by hand.",
+      "method": "Compare the real settings with the written definition, list each difference with its likely cause, and say for each whether to keep or undo it.",
+      "prompt": "Twelve Ubuntu servers at wind farms are set up with Ansible, and people fix things on them by hand. Write a nightly check for configuration drift: run the playbook in check mode with diff, collect what would change, and send one short message with server, file, expected and real value. Skip differences we list in a file with a reason and an end date. Repair nothing automatically, because a turbine may depend on that manual fix.",
+      "use": "code",
+      "asks": [
+        "terraform plan shows stuff I didn't change",
+        "who opened that port last tuesday",
+        "staging works because somebody tweaked it in march",
+        "server settings slowly become different"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        }
+      ]
+    },
+    {
+      "title": "Configuration management",
+      "aka": [
+        "Server configuration management"
+      ],
+      "plain": [
+        "set up all our servers the same way with a script",
+        "keep twenty machines on the same settings and packages",
+        "stop fixing each server by hand"
+      ],
+      "definition": "Using a tool to bring servers to a written setup, with packages, files, users and services, and to keep them there. The setup lives in version control and can be applied to one machine or hundreds.",
+      "sentence": "If Fergus changed that file by hand, configuration management will change it back tonight.",
+      "method": "Describe packages, files, users and services as code that can be applied repeatedly, preview the changes, and apply them to one machine before the rest.",
+      "prompt": "We set up 14 Debian servers by hand over five years. Start our configuration management with Ansible: one playbook that installs chrony, creates the deploy user with its SSH key and sets automatic security updates. Running it twice must change nothing. Give me the commands to preview the differences, try it on web-07 alone, then continue two servers at a time.",
+      "use": "code",
+      "asks": [
+        "box number seven behaves differently and nobody knows why",
+        "ansible or puppet for a small team",
+        "need to change the time server on every computer tonight",
+        "the guy who installed everything has left",
+        "new laptop for a colleague should be ready in ten minutes"
+      ],
+      "caution": "In manufacturing and large projects, the same term means tracking the approved versions of product parts and documents."
+    },
+    {
+      "title": "Immutable infrastructure",
+      "aka": [
+        "Immutable servers"
+      ],
+      "plain": [
+        "never repair a running server just swap it for a new one",
+        "no more mystery changes on old machines",
+        "build a fresh copy for every update"
+      ],
+      "definition": "Never changing a server after it starts. To update anything, you build a new image, start new machines from it and delete the old ones, so all copies stay identical and going back is easy.",
+      "sentence": "We went with immutable infrastructure, so nobody patches a live server; you build a new image and swap it in.",
+      "method": "Do not modify running machines. Build a new image for each change, start fresh copies, move traffic and remove the old ones. Keep data elsewhere.",
+      "prompt": "Our eight web servers have been patched by hand since 2021, and no two are alike. Prepare the change to immutable infrastructure: Packer builds the image, an autoscaling group replaces the machines. First search the setup scripts for things that will get in the way, such as uploads saved on local disk, cron jobs on one particular server, or logs nobody ships. Suggest the smallest way out for each. Then write the Packer template and describe how a security patch reaches all eight on a normal Tuesday.",
+      "use": "code",
+      "asks": [
+        "packer images and replace",
+        "don't log in and patch the box",
+        "server has been up 900 days nobody dares touch it",
+        "throw out and recreate on each release"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Pets versus cattle",
+      "aka": [
+        "Cattle, not pets",
+        "Pets vs. cattle"
+      ],
+      "plain": [
+        "stop giving servers names and nursing them",
+        "if one machine breaks just throw it away and start another",
+        "nobody should be afraid to delete a server"
+      ],
+      "definition": "A saying about servers. A pet has a name and is nursed back to health when it breaks; cattle have numbers and are replaced. It tells teams to build machines that nobody minds losing.",
+      "sentence": "Cattle, not pets: if deleting that server scares you, we've built it wrong.",
+      "method": "Set up machines so that any one can be deleted and replaced automatically without loss. Find the special ones that cannot, and plan how to change that.",
+      "prompt": "Cattle, not pets: that's the rule I want, and our server \"Big Bertha\" breaks it. It has run for six years, holds the only copy of three nightly jobs, sends the invoices for our ladder business, and everybody is afraid to restart it. Start with questions I can answer by running read-only commands on it. Then give me an order for moving each duty out, and a plan for the day we switch it off on purpose and see what we forgot.",
+      "use": "chat",
+      "asks": [
+        "our server is called gandalf and everyone loves it",
+        "treat machines like numbered farm animals",
+        "funny farm comparison my coworker made about servers",
+        "only bob can revive that box"
+      ],
+      "listed": [
+        "https://dev.to/bocan/the-devops-creed-eec"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        },
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        }
+      ]
+    },
+    {
+      "title": "Provisioning",
+      "aka": [
+        "Resource provisioning",
+        "Infrastructure provisioning"
+      ],
+      "plain": [
+        "get a new server or database ready for use",
+        "create everything a new customer needs with one command",
+        "have test machines appear when we need them"
+      ],
+      "definition": "Creating computing resources, such as servers, databases, networks and accounts, and getting them ready to use. Done by script, it takes minutes and gives the same result each time. Adding user accounts is a related sense.",
+      "sentence": "Who is allowed to start provisioning in the production account, just us or the contractors too?",
+      "method": "Create the needed servers, databases and access by script, show a plan with the expected cost first, and make removal a separate, confirmed step.",
+      "prompt": "Provisioning for a new customer of our shift-planning tool takes Mei-Ling two days of clicking. Write a Terraform module that creates a database, a private bucket and a DNS name per customer, from just a name and a size. Always show the plan before applying, protect the database against accidental destroy, and make offboarding a separate step that takes a backup first.",
+      "use": "code",
+      "asks": [
+        "each new client waits two days until someone sets them up",
+        "click click click in the aws console every time",
+        "developer wants a temporary copy of the system until friday",
+        "forgot to add the dns record again",
+        "how long from ordering a database until we can connect"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        }
+      ]
+    },
+    {
+      "title": "Policy as code",
+      "aka": [],
+      "plain": [
+        "stop anyone from creating a public folder by mistake",
+        "let the computer enforce our server rules",
+        "check the rules automatically before a change goes through"
+      ],
+      "definition": "Writing company rules for systems, such as \"no public storage\" or \"every server has an owner\", as code that runs automatically. A change that breaks a rule is stopped before it is applied, not found in a yearly check.",
+      "sentence": "Nobody has to remember the tagging rule any more, because policy as code rejects the pull request.",
+      "method": "Turn our written rules into automatic checks that run before changes are applied, with a clear message for each failure and a recorded way to ask for an exception.",
+      "prompt": "Translate our house rules into policy as code with Open Policy Agent, checked by Conftest against the Terraform plan in CI. The rules: storage is never public, databases can't be reached from the internet, each resource has an owner tag. Write the Rego, a passing and a failing test per rule, and messages that tell a beginner what to fix.",
+      "use": "code",
+      "asks": [
+        "block untagged aws resources in terraform",
+        "open policy agent rego",
+        "auditor wants proof that no database is public",
+        "reject a pull request that opens port 22 to the world"
+      ],
+      "listed": [
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Process manager",
+      "aka": [
+        "Process supervisor",
+        "Service manager"
+      ],
+      "plain": [
+        "my app stops when I close the terminal",
+        "start the program again automatically after a crash",
+        "make it run when the server reboots"
+      ],
+      "definition": "A program that starts other programs, keeps them running, restarts them after a crash and collects their output. On most Linux servers this is systemd, which is also the init system that starts everything at boot.",
+      "sentence": "Don't run it in a terminal window, give it to a process manager so it comes back after a reboot.",
+      "method": "Run the app as a background service that starts at boot, restarts after a crash with a pause between tries, runs as its own user and logs properly.",
+      "prompt": "The playlist server of a wedding DJ dies whenever I close my terminal, because I start it with node server.js. Put it under a process manager. Use systemd on Debian 12: a unit file with its own user, an environment file, restart on failure after five seconds, and logs in journald. Tell me where the file goes and which commands install it, start it and show its logs. How do I prove that it survives both a crash and a reboot?",
+      "use": "code",
+      "asks": [
+        "pm2 or systemd for my node bot",
+        "discord bot dies when I log out",
+        "supervisor config for python worker",
+        "keep my script alive after reboot"
+      ],
+      "listed": [
+        "https://www.enterpriseintegrationpatterns.com/toc.html"
+      ]
+    }
+  ]
+}

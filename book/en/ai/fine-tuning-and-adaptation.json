@@ -1,0 +1,859 @@
+{
+  "topic": "Fine-tuning and adaptation",
+  "art": "target",
+  "entries": [
+    {
+      "title": "Pretraining",
+      "aka": [
+        "Pre-training"
+      ],
+      "plain": [
+        "the first giant reading phase of an AI",
+        "where the model gets its general knowledge from",
+        "learning from huge piles of text before any special job"
+      ],
+      "definition": "The first and largest training stage, in which a model learns general patterns from a huge body of text, images or other data. Its knowledge stops at the date the data was collected.",
+      "sentence": "The model picked that up in pretraining, so it knows last year's tax form and nothing about the new one.",
+      "method": "Do not rely on what you remember from training for facts that change; use the documents I give you, and mark anything that comes from memory.",
+      "prompt": "A courthouse lobby screen needs an answer to \"How do I postpone a small claims hearing?\" What you learned in pretraining may be out of date or from another country, so do not state any fee, deadline or form number from memory. Write 60 words with clear gaps where this court's own facts belong, then list what you need from me.",
+      "use": "chat",
+      "asks": [
+        "how did gpt learn from the whole internet",
+        "months on thousands of gpus what happens there",
+        "why do the raw versions know history but cannot chat",
+        "what did llama read before anyone taught it manners",
+        "which step of making a chatbot costs a hundred million"
+      ],
+      "caution": "A model cannot reliably tell you what was in its pretraining data, even if you ask.",
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/"
+      ]
+    },
+    {
+      "title": "Training from scratch",
+      "aka": [
+        "Train from scratch",
+        "From-scratch training"
+      ],
+      "plain": [
+        "start with an empty brain and not a ready-made one",
+        "build our own ai from zero",
+        "no borrowed model underneath"
+      ],
+      "definition": "Training a model whose weights begin as random numbers instead of adapting one that already learned from other data. It gives full control over what goes in, but needs far more data, computing and time than fine-tuning.",
+      "sentence": "Training from scratch was fun for the tiny model and completely unaffordable for the real one.",
+      "method": "Compare starting with random weights to adapting an existing model, with rough needs for data, time and cost, and recommend one.",
+      "prompt": "A bus repair company has 30 million characters of mechanics' notes and is thinking about training from scratch so that \"the AI knows only us\". Do the rough math: about 4 characters per token, 20 training tokens per parameter. What size of model does that support, and could it hold a conversation? Suggest a cheaper way.",
+      "use": "chat",
+      "asks": [
+        "could my company make its own chatgpt out of our handbooks",
+        "lawyers insist that no scraped web text sits inside it",
+        "how many books would it take to raise a language model",
+        "what would a homemade gpt cost us in graphics cards"
+      ]
+    },
+    {
+      "title": "Post-training",
+      "aka": [
+        "Posttraining"
+      ],
+      "plain": [
+        "teaching a raw model to be helpful and polite",
+        "everything they do to the AI after the big first training",
+        "turning a text predictor into an assistant"
+      ],
+      "definition": "All the training that follows the first broad stage: learning to follow instructions, learning from people's preferences, and practicing tasks with rewards. It turns a raw text predictor into an assistant with a certain manner and limits.",
+      "sentence": "Same base model, different post-training: that's why one of them argues with you and the other just agrees.",
+      "method": "Compare two versions of a model on the same tasks, and separate what it knows from how it was taught to behave.",
+      "prompt": "Explain post-training to the volunteers at a community kitchen who use an AI helper to write menus. They keep asking why it apologizes so much, refuses some questions and always answers in lists. Use the picture of a very well-read new cook who has never worked in a team. Cover instruction, preference and reward training in one short paragraph each, and finish with two habits they can switch off simply by asking.",
+      "use": "chat",
+      "asks": [
+        "how do labs turn a rambling raw version into claude",
+        "what comes after the internet reading stage",
+        "where does the chatbot get its polite manners",
+        "why does the base version not answer my question",
+        "last steps before a new gpt is ready for the public"
+      ],
+      "listed": [
+        "https://web.stanford.edu/~jurafsky/slp3/ed3book"
+      ]
+    },
+    {
+      "title": "Continued pretraining",
+      "aka": [
+        "Continual pretraining",
+        "Domain-adaptive pretraining",
+        "CPT"
+      ],
+      "plain": [
+        "let the model read a mountain of our documents first",
+        "more plain reading in a new field or language",
+        "soak it in medical text before teaching tasks"
+      ],
+      "definition": "Carrying on with next-token training of an existing model, using plain text from a new domain or language. It builds background knowledge and vocabulary; teaching the model to follow instructions usually comes afterward.",
+      "sentence": "A month of continued pretraining on Swahili news helped more than all our translated examples.",
+      "method": "Train further on plain text from my field with a low learning rate, mix in some general text, and measure both new knowledge and old skills.",
+      "prompt": "Write a Hugging Face training script for continued pretraining of a 3B base model on 40 million tokens of insurance adjusters' reports. Mix in 10% general text to limit forgetting. Pack documents into 2,048-token blocks with separators, use a low learning rate with warmup, and save every 2 million tokens. At each save, report perplexity on held-out reports and on held-out general text, and stop when the general figure has risen by more than 5%. Assume that names are already removed.",
+      "use": "code",
+      "asks": [
+        "it barely speaks my mother tongue, can i fix that",
+        "we own twenty years of court rulings, use them how",
+        "question and answer pairs are few but raw files are plenty",
+        "it does not get our industry slang"
+      ]
+    },
+    {
+      "title": "Transfer learning",
+      "aka": [],
+      "plain": [
+        "start from a model that already knows something similar",
+        "reuse what it learned on one job for another job",
+        "teach a new task with only a few examples"
+      ],
+      "definition": "Reusing what a model learned on one task as the starting point for another, instead of training from nothing. It saves data and time, especially when the two tasks are alike.",
+      "sentence": "With only 400 photos, transfer learning is the only way this gets off the ground.",
+      "method": "Start from a model already trained on similar data, retrain only the last part first, and compare the result with training from scratch.",
+      "prompt": "Use transfer learning in PyTorch to sort photos of sewing machine parts into nine types, 80 pictures each. Load a ResNet-50 pretrained on ImageNet, train only a new last layer for five epochs, then unfreeze the last block at a ten times smaller learning rate. Pictures of the same part must never land in both training and test sets.",
+      "use": "code",
+      "asks": [
+        "only 200 skin photos and a net that knows cats and dogs",
+        "piano player learns the organ quicker same for computers",
+        "keep the first layers and replace the last",
+        "speech tool for english adjusted to a rare dialect",
+        "deadline friday and no time to learn from nothing"
+      ],
+      "caution": "If the new images look nothing like the old ones, such as X-rays or sonar, the head start can be small.",
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Fine-tuning",
+      "aka": [
+        "Finetuning",
+        "Fine tuning"
+      ],
+      "plain": [
+        "train an AI further on my own examples",
+        "teach the model our company's way of writing",
+        "adjust a ready-made model for one special job"
+      ],
+      "definition": "Training an existing model a little further on examples from one task, so that it picks up a format, tone or skill. It is good at changing behavior and poor at storing facts that keep changing.",
+      "sentence": "Before we pay for fine-tuning, let's see how far ten good examples in the prompt get us.",
+      "method": "Try better instructions and examples first, train further only on errors that keep coming back, and judge the result on examples it never saw.",
+      "prompt": "Help me decide whether fine-tuning is worth it. A company with a repair subscription wants an assistant that sorts 3,000 messages a month into 14 job types and answers with opening hours and prices. Its prompt now gets 88% of the types right; most mistakes mix up \"door lock\" and \"door frame\". Prices change every quarter. For each of the two tasks, compare a better prompt, looking things up in a document, and fine-tuning. Recommend one path and the cheapest test that could prove you wrong.",
+      "use": "chat",
+      "asks": [
+        "upload 1000 of our support replies so it answers like us",
+        "make llama talk like a pirate every single time",
+        "what does it cost to customise mistral for a clinic",
+        "better wording no longer helps what is the next step",
+        "radiology reports in our hospital phrasing"
+      ],
+      "caution": "Do not use it to teach prices or opening hours. Let the model look those up.",
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf",
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Full fine-tuning",
+      "aka": [
+        "Full-parameter fine-tuning",
+        "Full finetuning"
+      ],
+      "plain": [
+        "retrain every single number in the model",
+        "change the whole brain and not just a small add-on",
+        "the expensive way to customize an AI"
+      ],
+      "definition": "Continuing to train all of a model's weights on new data, rather than a small added part. It can change behavior the most, but it needs much more memory and data and can damage older skills.",
+      "sentence": "Full fine-tuning on that card won't fit; the optimizer alone needs more memory than the model does.",
+      "method": "Update all of the model's weights only if a small add-on falls short, use a low learning rate, and re-test the old skills afterward.",
+      "prompt": "We run speech software for harbor pilots, with 900 hours of radio talk that we may legally use. A small add-on trained on it reduced errors on ship names from 21% to 13%, then stopped improving. Would full fine-tuning of the 1.5-billion-weight model be sensible now? Estimate the graphics memory needed in half precision with the Adam optimizer, showing the sum, name the three biggest risks, and suggest one cheaper experiment to try first.",
+      "use": "chat",
+      "asks": [
+        "out of memory when i train a 7b on one graphics card",
+        "should all layers be updated or only a few",
+        "budget to rework an entire 70b",
+        "small patch was not enough so do i train everything",
+        "which method changes behaviour the most and what does it cost"
+      ],
+      "listed": [
+        "https://huggingface.co/docs/peft/main/en/methods/overview"
+      ]
+    },
+    {
+      "title": "Supervised fine-tuning",
+      "aka": [
+        "SFT"
+      ],
+      "plain": [
+        "show the AI questions together with the perfect answers",
+        "learn by copying good examples",
+        "train on pairs of input and correct output"
+      ],
+      "definition": "Training a model further on examples that each contain an input and the desired answer, so that it learns to imitate the answers. The quality and consistency of those answers decide the result.",
+      "sentence": "The SFT set is only 600 rows, but a night nurse checked every one of them.",
+      "method": "Prepare consistent pairs of input and ideal answer, remove contradictions and duplicates, and keep a separate set that is never used for training.",
+      "prompt": "Write prepare_sft.py for supervised fine-tuning. Input: tickets.csv with the columns question, reply, agent and rating from a door lock helpline. Keep replies rated 4 or 5, strip names, phone numbers and door codes, drop near-duplicate questions, and write chat-format JSONL with a system line, the user question and the reply. Split 90 to 10 by customer, so that nobody appears in both files. Print how many rows each step removed, plus ten random rows for me to read.",
+      "use": "code",
+      "asks": [
+        "jsonl file with prompt and completion how do i make one",
+        "2000 chats with the ideal reply next to each",
+        "which comes first imitation or rating",
+        "teach the helpdesk bot from our best agents answers",
+        "how many question and reply rows do i need"
+      ],
+      "caution": "The model copies the bad habits in your examples just as faithfully as the good ones.",
+      "listed": [
+        "https://huggingface.co/docs/trl/index",
+        "https://uppmax.github.io/LLM-workshop/glossary"
+      ]
+    },
+    {
+      "title": "Instruction tuning",
+      "aka": [
+        "Instruction-tuning",
+        "Instruction fine-tuning"
+      ],
+      "plain": [
+        "teach a raw model to do what it is told",
+        "training on thousands of requests and answers",
+        "make it answer the question and not just continue the text"
+      ],
+      "definition": "Training a model on many different requests with good responses, so that it learns to follow instructions in general, even for tasks that were not in the examples. Without it, a raw model tends to continue your text.",
+      "sentence": "You downloaded the base version; pick the one with instruction tuning or it will answer your question with more questions.",
+      "method": "Cover many kinds of requests, wordings and lengths in the training examples, and test on types of instruction that were left out.",
+      "prompt": "Draft 12 varied examples for instruction tuning of a small model that will live in a library app for a tiny island school. Mix short and long requests, polite and grumpy ones, two with spelling mistakes, one that asks for something the app cannot do, and one with two instructions at once. Write each as a request with an ideal response under 50 words, in language a ten-year-old can read. Then tell me which kinds of request are still missing.",
+      "use": "chat",
+      "asks": [
+        "raw llama continues my question with more questions",
+        "why does one download end in instruct or it",
+        "base version writes a quiz instead of answering",
+        "dataset with 52k tasks to make a small model obey",
+        "make my own model listen when i say translate this"
+      ],
+      "listed": [
+        "https://web.stanford.edu/~jurafsky/slp3/ed3book"
+      ]
+    },
+    {
+      "title": "Layer freezing",
+      "aka": [
+        "Frozen layers",
+        "Freezing layers",
+        "Frozen weights"
+      ],
+      "plain": [
+        "lock most of the network and only train the last part",
+        "keep what it already knows untouched",
+        "do not let the early layers change"
+      ],
+      "definition": "Keeping the weights of some layers fixed while others are trained. The early layers of a pretrained model hold general skills, so leaving them alone saves memory and time and lowers the risk of overfitting on small datasets.",
+      "sentence": "With layer freezing the first epoch takes four minutes, so we can try ideas before lunch.",
+      "method": "Keep the general early layers fixed, train only the last ones on my data, then unlock more layers if the results stop improving.",
+      "prompt": "An upholsterer gets emails about office chairs: 1,500 are labeled repair, quote or complaint. With Hugging Face transformers, train a classifier on a pretrained 12-layer text encoder three times: nothing frozen, embeddings and the lowest 8 layers frozen, everything frozen except the classifier. For each kind of layer freezing, print trainable parameters, minutes per epoch and validation F1. Add a test that compares weights before and after one step and fails if any frozen parameter moved.",
+      "use": "code",
+      "asks": [
+        "only 900 photos and it overfits right away",
+        "swap out just the final classifier of resnet",
+        "my graphics card runs out of memory on the whole thing",
+        "warm up the new head before the rest"
+      ]
+    },
+    {
+      "title": "Preference tuning",
+      "aka": [
+        "Preference optimization",
+        "Preference learning"
+      ],
+      "plain": [
+        "show two answers and say which one is better",
+        "train the AI on what people like more",
+        "teach taste instead of right and wrong"
+      ],
+      "definition": "Training a model on people's judgments of which answer is better, instead of on one perfect answer. It suits qualities that are easier to recognize than to write down, such as tone, honesty or length.",
+      "sentence": "Everyone could spot the better reply but nobody could write the rule, so we went with preference tuning.",
+      "method": "Collect pairs of answers to the same request, have reviewers choose with a written reason, and check that the reviewers agree with each other.",
+      "prompt": "Write a short guide for five reviewers who compare answers for preference tuning. The assistant helps callers of a local radio show phrase a question before they go on air. Better means: keeps the caller's meaning, under 20 seconds when read aloud, no added opinion. Give one good and one bad example of each, and say what to do when both answers are poor.",
+      "use": "chat",
+      "asks": [
+        "testers pick the left reply or the right reply for our bot",
+        "good taste in jokes cannot be written down as a rule",
+        "make the replies feel nicer without writing perfect ones",
+        "which data do i collect if nobody can say what ideal is",
+        "columns called chosen and rejected what for"
+      ],
+      "caution": "Reviewers often prefer longer and more flattering answers. Check for this before you train."
+    },
+    {
+      "title": "Reinforcement learning from human feedback",
+      "aka": [
+        "RLHF"
+      ],
+      "plain": [
+        "people rate the answers and the AI learns to get better ratings",
+        "train with thumbs from real humans",
+        "reward the model when testers like its reply"
+      ],
+      "definition": "A training method in which people compare answers, a second model learns to predict their choices, and the main model is then trained to score highly with it. It helped turn raw text predictors into useful assistants.",
+      "sentence": "RLHF made it friendlier, and also a bit too eager to agree with whoever is typing.",
+      "method": "Judge the answer by whether it is correct and useful rather than pleasant, and tell me plainly where I am wrong.",
+      "prompt": "You were probably trained with reinforcement learning from human feedback, which can push a model toward telling people what they want to hear. Keep that in mind while you review my plan. I am a sheep shearer with $11,000 in savings, and I want to put all of it into a mobile shearing trailer because three neighbors said they \"would use it\". List the three weakest assumptions first, then what I should find out before spending anything. Only after that, mention what is good about it.",
+      "use": "chat",
+      "asks": [
+        "what was the trick that made chatgpt so good in 2022",
+        "thousands of raters score replies and then what",
+        "why does the bot flatter us so much",
+        "how do clicks from testers change the network",
+        "explain the three step diagram from the openai paper"
+      ],
+      "caution": "It teaches what people prefer, which is not always what is true.",
+      "listed": [
+        "https://arxiv.org/pdf/2310.19852v3",
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ]
+    },
+    {
+      "title": "Reinforcement learning from AI feedback",
+      "aka": [
+        "RLAIF"
+      ],
+      "plain": [
+        "let one AI grade another AI's answers",
+        "train without paying thousands of human raters",
+        "a robot judge gives the thumbs up"
+      ],
+      "definition": "A variant of training on human preferences in which another AI model, guided by written principles, compares the answers. It is cheaper and faster, but it passes on the judge's blind spots.",
+      "sentence": "We switched to RLAIF for tone, but people still check a sample of the judge's choices every week.",
+      "method": "Write the judging principles down, let a model compare the answers against them, and have people check a random sample of its verdicts.",
+      "prompt": "Draft the judge instructions for a small RLAIF experiment. The judged assistant answers questions about tile adhesive: drying time, surfaces, amounts. Write six numbered principles, most important first, with \"admits when the label must be checked\" near the top. Tell the judge to quote the sentence that decided the matter, to ignore length and politeness, and to answer A, B or tie. Then invent two tricky answer pairs that would expose a judge who only likes confident language.",
+      "use": "chat",
+      "asks": [
+        "no money for raters so let claude pick the kinder reply",
+        "written principles guide which answer is better",
+        "label a million pairs in one weekend",
+        "is a model trained by another model any good",
+        "how did anthropic use a list of values in training"
+      ],
+      "listed": [
+        "https://arxiv.org/pdf/2310.19852v3"
+      ]
+    },
+    {
+      "title": "Reward model",
+      "aka": [
+        "Preference model"
+      ],
+      "plain": [
+        "a second AI that gives points to answers",
+        "automatic judge trained on human choices",
+        "score machine that says how good a reply is"
+      ],
+      "definition": "A model trained on human choices to give any answer a score, standing in for a person during training. The trained model will exploit its mistakes, for instance by writing longer if length happens to score well.",
+      "sentence": "The reward model gives extra points for bullet lists, which explains why everything now comes out as bullet lists.",
+      "method": "Compare the scores with fresh human judgments, and look for shortcuts such as length, flattery or formatting that raise the score without better answers.",
+      "prompt": "Test our reward model for cheap tricks. score(prompt, answer) in reward.py returns a number. In pytest, take the 200 answers in samples.jsonl and make changed copies: padded with empty sentences, opened with \"Great question!\", and with one fact made wrong. Fail the suite if padding or praise raises the average score, or if the wrong fact does not lower it.",
+      "use": "code",
+      "asks": [
+        "net learned to write long answers to cheat the points",
+        "what gives 0.7 to this reply during training",
+        "stand in for the human tester",
+        "bot found a loophole in the scoring",
+        "which part of the pipeline guesses what a rater would say"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2404.14082v3",
+        "https://arxiv.org/pdf/2310.19852v3"
+      ]
+    },
+    {
+      "title": "Direct preference optimization",
+      "aka": [
+        "DPO"
+      ],
+      "plain": [
+        "train on chosen and rejected answers without a separate judge",
+        "a simpler way to teach what people prefer",
+        "use pairs of good and bad replies directly"
+      ],
+      "definition": "A way to train a model straight on pairs of preferred and rejected answers, with no separate scoring model. It is simpler and more stable than the full human feedback process, though limited to the pairs you collected.",
+      "sentence": "Skip the reward model for now; with 5,000 clean pairs, DPO will get us most of the way.",
+      "method": "Train on pairs of preferred and rejected answers to the same request, keep a frozen copy for comparison, and watch for answers getting longer.",
+      "prompt": "Set up a direct preference optimization run with the TRL library. The base is our own model, already tuned on instructions, in ./sft-model. pairs.jsonl has prompt, chosen and rejected. Train a LoRA adapter on one 24 GB card, beta 0.1, and save every 200 steps. Before training, print the average length of chosen and rejected answers, and stop with a warning if they differ by more than 30%. At the end, write 20 before-and-after answers to a file so that Hedda can compare them blind.",
+      "use": "code",
+      "asks": [
+        "the method with ppo is a pain is there anything easier",
+        "i have a table with a better and a worse reply for each question",
+        "stanford paper from 2023 that skips one step",
+        "make my small model politer with 5000 pairs",
+        "fewer moving parts to align my llama"
+      ],
+      "caution": "Both answers in a pair must answer the same prompt, or it learns the wrong lesson.",
+      "listed": [
+        "https://huggingface.co/docs/trl/index",
+        "https://uppmax.github.io/LLM-workshop/glossary"
+      ]
+    },
+    {
+      "title": "Kahneman-Tversky optimization",
+      "aka": [
+        "KTO"
+      ],
+      "plain": [
+        "train from simple thumbs up and thumbs down clicks",
+        "use likes and dislikes that do not come in pairs",
+        "learn preferences without comparing two answers"
+      ],
+      "definition": "A way to train on people's likes when each answer has only a thumbs-up or thumbs-down and no rival to compare. It is named after two psychologists who showed that losses weigh more than equal gains.",
+      "sentence": "All we have is thumbs from the app, no pairs, so KTO fits better than DPO.",
+      "method": "Collect single answers marked good or bad, balance the two kinds, and filter out votes that were about the topic rather than the answer.",
+      "prompt": "The library app's helper has 7,400 thumbs-up and 900 thumbs-down votes, one answer per vote, never two answers to compare. Explain why Kahneman-Tversky optimization suits this better than methods that need pairs. Next, warn me about our votes: people may press thumbs-down because the book was lent out, not because the answer was bad. Suggest how to filter those out, how to handle eight likes for every dislike, and how to tell with 100 test questions whether the training helped.",
+      "use": "chat",
+      "asks": [
+        "my app only has a like button and no comparisons",
+        "80000 thumbs in the log can i train on them",
+        "happy or unhappy clicks but never two replies side by side",
+        "named after the psychologists who studied losses",
+        "support chats rated good or bad one at a time"
+      ],
+      "source": "https://huggingface.co/docs/trl/main/en/kto_trainer"
+    },
+    {
+      "title": "Reinforcement fine-tuning",
+      "aka": [
+        "RFT",
+        "Reinforcement finetuning"
+      ],
+      "plain": [
+        "score the model's tries and let it chase a higher mark",
+        "train it with a grader and no perfect answers",
+        "reward good attempts on my own task"
+      ],
+      "definition": "Fine-tuning in which the model tries a task many times and a grader scores each try; higher-scoring behavior is reinforced. The grader can be a program, another model or a rubric, a list of weighted criteria.",
+      "sentence": "Reinforcement fine-tuning worked once the grader stopped giving full marks for long answers.",
+      "method": "Write a grader that scores each answer from 0 to 1 against clear criteria, and look for ways to score high without doing the job.",
+      "prompt": "Write a rubric grader for reinforcement fine-tuning of a hotel reception assistant. Weights: correct room price 0.4, answers the guest's actual question 0.3, polite 0.2, under 80 words 0.1. Define for each what earns full, half and no credit. Then act as a cheating model: show three replies that score 0.6 or more and still fail the guest, and repair the rubric.",
+      "use": "chat",
+      "asks": [
+        "we recognize good replies but cannot write 5000 ideal ones",
+        "coach it on freight pricing puzzles without an answer key",
+        "how do i design points it cannot game",
+        "we can judge a sales pitch in seconds, use that to improve the bot"
+      ]
+    },
+    {
+      "title": "Parameter-efficient fine-tuning",
+      "aka": [
+        "PEFT",
+        "Parameter-efficient finetuning"
+      ],
+      "plain": [
+        "customize a big model on a small computer",
+        "train only a tiny part and freeze the rest",
+        "cheap way to teach an AI one new job"
+      ],
+      "definition": "A family of methods that adapt a large model by training only a tiny share of its numbers, often under one percent, while the rest stays frozen. The result is a small file that loads on top of the original.",
+      "sentence": "With parameter-efficient fine-tuning, every client gets a 90 MB file instead of a 15 GB copy.",
+      "method": "Keep the original model frozen, train only a small added part for each task, and report how many weights are actually being trained.",
+      "prompt": "A company runs one support assistant for 40 small shops, each with its own tone and product words. Hosting 40 full copies of an 8-billion-weight model costs too much. Explain how parameter-efficient fine-tuning would change storage, training and updates, with rough sums I can check. My boss, Folake, reads only the first five lines, so put the decision there.",
+      "use": "chat",
+      "asks": [
+        "my laptop has 8 gb of video memory and i want to tune llama",
+        "says 0.1 percent of parameters trainable is that right",
+        "tune without renting a cluster",
+        "which umbrella word covers lora and its cousins",
+        "school project with a big language model and no budget"
+      ],
+      "listed": [
+        "https://www.lightly.ai/glossary/optimization-algorithms",
+        "https://huggingface.co/docs/trl/index"
+      ]
+    },
+    {
+      "title": "LoRA",
+      "aka": [
+        "Low-rank adaptation",
+        "LoRA model",
+        "LoRA adapter"
+      ],
+      "plain": [
+        "small add-on file that teaches an image model my style",
+        "little patch that makes a big AI draw one character",
+        "light training that leaves the main model untouched"
+      ],
+      "definition": "A small set of extra weights trained on top of a frozen model to add one style, subject or skill. You can switch it on, off or down without touching the model, for pictures as well as text.",
+      "sentence": "Turn the LoRA down to 0.6; at full strength every single picture gets her blue ink outline.",
+      "method": "Train a small add-on for one style or subject only, test it at several strengths, and compare it with the unchanged model using the same seeds.",
+      "prompt": "I have 34 of my own ink drawings of sheep, barns and shearers, and want to train an image LoRA so that my style carries over to new subjects. Give me a plan: which drawings to leave out, how to caption them so that it learns the line style and not \"sheep\", a rare trigger word, and starting values for rank, steps and strength. End with six test prompts, half with nothing rural in them, that would reveal whether it learned the style or just the farm.",
+      "use": "chat",
+      "asks": [
+        "144 mb file from civitai what do i do with it",
+        "put my own face in flux with 20 photos",
+        "same anime outfit in every picture",
+        "load two looks at once at 0.7 strength",
+        "train my watercolor look at home overnight"
+      ],
+      "caution": "Use pictures you own or have permission to use, and never train on a private person's photos without consent.",
+      "listed": [
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence",
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Image models and training"
+        }
+      ]
+    },
+    {
+      "title": "Quantized LoRA",
+      "aka": [
+        "QLoRA"
+      ],
+      "plain": [
+        "fine-tune a big model on one normal graphics card",
+        "shrink the base to four bits and train a small add-on",
+        "cheap home training for large models"
+      ],
+      "definition": "A way to fine-tune large models with little memory: the base model is stored in 4-bit form and stays fixed, while small low-rank adapters on top are trained at higher precision.",
+      "sentence": "QLoRA let us tune the 32B model on the single card under Ines's desk.",
+      "method": "Load the base model in 4-bit form, train only small adapters on top, and report memory use and quality against the untouched model.",
+      "prompt": "Write a QLoRA script with transformers, peft and bitsandbytes for an 8B chat model on one 24 GB card. Load in 4-bit NF4 with double quantization and bfloat16 compute, prepare the model for k-bit training, then add LoRA with rank 16 and alpha 32 on all linear layers. Data: 4,000 chats about camping stoves in JSONL, 5% held out. Print the trainable parameters and the peak memory. In a comment, compare the base weights at 4 bits, about 4 GB, with 16 bits, about 16 GB.",
+      "use": "code",
+      "asks": [
+        "only 24 gb of vram, can i customize an 8b chatbot",
+        "cuda error the second my run starts",
+        "do i lose quality by squeezing the weights",
+        "customize a llama on my gaming pc"
+      ],
+      "caution": "Before you merge the adapter, load the base in 16-bit or higher, then test the merged model again.",
+      "source": "https://huggingface.co/docs/peft/main/en/developer_guides/lora"
+    },
+    {
+      "title": "LoRA rank and alpha",
+      "aka": [
+        "LoRA rank",
+        "LoRA alpha",
+        "Adapter rank",
+        "Network rank and alpha",
+        "Network alpha",
+        "Network dim"
+      ],
+      "plain": [
+        "how big the add-on is and how loud it speaks",
+        "the size and strength settings when training a style file",
+        "two numbers that decide how much a small add-on can learn"
+      ],
+      "definition": "Two settings of a low-rank adapter. Rank is its size: more rank can learn more, but costs memory and overfits sooner. Alpha scales its effect, usually by alpha divided by rank, so changing rank alone also changes the strength.",
+      "sentence": "Somebody doubled the LoRA rank, left alpha alone, and wondered why the style went pale.",
+      "method": "Check the size and strength settings of my adapter, compute the resulting scale, and suggest one change at a time with its expected effect.",
+      "prompt": "Explain LoRA rank and alpha with numbers. One layer is 4,096 by 4,096. Compute the added parameters at rank 8 and at rank 64, as rank x (4,096 + 4,096), and compare them with the full layer. With alpha fixed at 16, what is the scale alpha / rank in both cases? Then advise me: 25 drawings, one art style, and at rank 64 the output copies my drawings.",
+      "use": "chat",
+      "asks": [
+        "dim 128 or 16 for my drawing style",
+        "i raised one setting and the effect vanished",
+        "why is my file 300 mb when others are 20",
+        "it took over every picture, turn it down"
+      ],
+      "caution": "Some trainers divide alpha by the square root of rank. Check the documentation before copying settings.",
+      "source": "https://huggingface.co/docs/peft/main/en/developer_guides/lora"
+    },
+    {
+      "title": "Adapter",
+      "aka": [
+        "Adapter layer",
+        "Adapter module"
+      ],
+      "plain": [
+        "small plug-in piece added inside a big model",
+        "swap little parts for each customer",
+        "add a skill without changing the original"
+      ],
+      "definition": "A small trainable module placed inside a frozen model to teach it one task. Because the original stays untouched, you can keep many of these and swap them per customer, or merge one into the weights for good.",
+      "sentence": "Load the welding adapter for the workshop and the plain one for reception; the base model stays in memory.",
+      "method": "Keep one shared base model and a separate small module per task, load the right one for each request, and version the two together.",
+      "prompt": "Our FastAPI service loads one base language model and must answer for three clients, each with its own adapter in ./adapters/<client>. Using the PEFT library, load all three at startup, choose one per request from the X-Client header, and return 404 for unknown clients. Two requests at the same time must never use each other's adapter. Write a test that fires 50 mixed requests in parallel and checks that every reply carries the right client's marker phrase.",
+      "use": "code",
+      "asks": [
+        "one base network and a different small part for each client",
+        "switch the language part on demand without reloading everything",
+        "put a little extra layer between the frozen ones",
+        "keep forty skills in small files next to one model",
+        "add medical knowledge and be able to take it off later"
+      ],
+      "caution": "An adapter only fits the exact base model it was trained on.",
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf",
+        "https://huggingface.co/docs/peft/main/en/methods/overview"
+      ]
+    },
+    {
+      "title": "Soft prompt tuning",
+      "aka": [
+        "Prompt tuning",
+        "Soft prompt"
+      ],
+      "plain": [
+        "let the computer find the best hidden instruction by itself",
+        "trained invisible words in front of the question",
+        "learned numbers instead of a written prompt"
+      ],
+      "definition": "Learning a short string of number vectors that is placed before the input, while the model itself stays frozen. It works like a prompt nobody can read. Prefix tuning is a cousin that adds learned vectors inside every layer.",
+      "sentence": "Soft prompt tuning got us 20 trained vectors that beat our best written prompt, though nobody can read them.",
+      "method": "Learn a short trainable prefix for one narrow task, keep the model frozen, and compare it with the best prompt written by hand.",
+      "prompt": "Compare three ways to sort plumber call-outs into urgent, soon and can wait: my handwritten prompt in prompt.txt, soft prompt tuning with 20 virtual tokens through the PEFT library, and a rank-8 LoRA. Same 3-billion-weight model, same 1,800 training rows, same 300 test rows. Start the virtual tokens from the text of my prompt instead of random values. Print accuracy, urgent cases missed, training minutes and file size for each in one table.",
+      "use": "code",
+      "asks": [
+        "computer finds the best opening by itself and i cannot read it",
+        "twenty learned vectors before each question",
+        "wording by hand hits a limit can training do it",
+        "tune only the beginning and keep the network frozen",
+        "machine written instruction made of numbers"
+      ],
+      "caution": "This is training, not better wording. It needs access to the model's weights and does not work in a chat window.",
+      "listed": [
+        "https://huggingface.co/docs/peft/main/en/methods/overview"
+      ]
+    },
+    {
+      "title": "Distillation",
+      "aka": [
+        "Knowledge distillation",
+        "Model distillation"
+      ],
+      "plain": [
+        "a big AI teaches a small one",
+        "make a cheap fast copy that acts like the expensive model",
+        "student learns from the teacher's answers"
+      ],
+      "definition": "Training a small model to imitate a larger one, using the larger model's answers or probabilities as the lesson. The student runs faster and cheaper, but it can lose accuracy on rare cases.",
+      "sentence": "After distillation it runs on the noise meter itself, and only trips over the rare sounds.",
+      "method": "Have the larger model answer many realistic inputs, train the small one on those answers, and test rare cases separately from common ones.",
+      "prompt": "Our own large model labels noise meter recordings as traffic, music, building work or alarm, and we want a model small enough to run on the meter. Plan the distillation. We have 60,000 unlabeled clips and 2,000 checked by a person. Say how to use the large model's probabilities and not just its top answer, how many clips per class, and which rare sounds to over-sample. Then define the test that decides whether the small model may ship, with alarms counted separately.",
+      "use": "chat",
+      "asks": [
+        "run on a phone but clever like the big one",
+        "bill is too high so copy its behaviour into a 3b",
+        "how were the small deepseek versions made",
+        "use answers from opus to teach a tiny classifier",
+        "lighter bert that is nearly as good"
+      ],
+      "caution": "Check the license first. Many providers forbid training a competing model on their output.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ]
+    },
+    {
+      "title": "Teacher and student models",
+      "aka": [
+        "Teacher model",
+        "Student model",
+        "Teacher-student training",
+        "Teacher-student model"
+      ],
+      "plain": [
+        "the big model shows the small one how it is done",
+        "a little model that copies a large one",
+        "cheap apprentice trained by an expensive expert"
+      ],
+      "definition": "The two roles in distillation. The teacher is a larger, stronger model that produces answers or probabilities; the student is a smaller one trained to imitate them, so it runs faster and cheaper.",
+      "sentence": "The student model is ten times cheaper, and it has picked up the teacher's habit of apologizing.",
+      "method": "Use the stronger model's outputs as training data for a smaller one, filter out the wrong ones first, and compare both on unseen cases.",
+      "prompt": "Check my plan for teacher and student models. A large model, $0.012 per reply, answers 20,000 questions about folding canoes once. We train a small one on those replies for $300; it then costs $0.0004 per reply. We send 30,000 replies a month. Compute the one-time cost, the monthly cost of each model, and when the plan pays for itself. Then list what the student will do worse, and how to filter bad lessons.",
+      "use": "chat",
+      "asks": [
+        "gpt style quality is too pricey for our support chat",
+        "put something tiny on the phone that acts like the giant",
+        "let the smart one mark up my data",
+        "who learns from whom in distillation"
+      ],
+      "caution": "Read the teacher's terms of use. Some providers forbid training competing models on their outputs."
+    },
+    {
+      "title": "Reasoning distillation",
+      "aka": [
+        "Chain-of-thought distillation",
+        "CoT distillation"
+      ],
+      "plain": [
+        "teach a small model to think step by step like a big one",
+        "learn from the working and not just the answers",
+        "copy the way a stronger model solves problems"
+      ],
+      "definition": "Training a smaller model on the written step-by-step solutions of a stronger one, so that it picks up the method and not only the final answers. Usually only solutions that end in a correct result are kept.",
+      "sentence": "After reasoning distillation, the 4B model checks its units before answering.",
+      "method": "Collect step-by-step solutions from the stronger model, keep only those with verified answers, and train the smaller model on a varied, concise set.",
+      "prompt": "Plan the data for reasoning distillation. The teacher writes 4 solutions each for 5,000 freight and packing problems, and about 62% end in the right number. How many are left after checking? Give filter rules for lucky answers, near copies and rambling, a cap per problem, and a test that shows whether the student learned to reason or only to sound like it.",
+      "use": "chat",
+      "asks": [
+        "my little local llm guesses at math homework",
+        "use the solutions of a smarter ai as lessons",
+        "which worked examples should i throw away",
+        "it learned to ramble for pages"
+      ]
+    },
+    {
+      "title": "Model merging",
+      "aka": [
+        "Weight merging",
+        "Checkpoint merge",
+        "Merged model"
+      ],
+      "plain": [
+        "mix two trained models into one without more training",
+        "blend one model's style with another model's skill",
+        "combine two image models half and half"
+      ],
+      "definition": "Combining the weights of several models that share the same origin into one, by averaging or a similar formula, with no extra training. An average of several runs is called a model soup; SLERP is a popular blending formula.",
+      "sentence": "That checkpoint is a model merge, 70% the ink style and 30% the photo model, which is why hands look odd.",
+      "method": "Combine only models that come from the same base, try several mixing ratios, and test the result on what each parent did well.",
+      "prompt": "Write a mergekit config for model merging with SLERP at 0.3, 0.5 and 0.7. The parents share the same 7-billion-weight base: ./repair-manuals knows sewing machine faults, ./friendly-tone writes well to customers. Then write a script that runs both parents and all three blends on the 60 questions in eval.jsonl and prints one table, with fault questions and tone questions scored separately.",
+      "use": "code",
+      "asks": [
+        "mix a coder and a roleplay model without a gpu",
+        "set 0.5 and 0.5 in the stable diffusion webui",
+        "average three trained versions of the same llama",
+        "why do so many huggingface names look like a cocktail",
+        "combine anime and realism in one image file"
+      ],
+      "caution": "Models from different bases or with different shapes cannot simply be averaged. Check the license of every parent.",
+      "listed": [
+        "https://huggingface.co/docs/peft/main/en/methods/overview"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Image models and training"
+        }
+      ]
+    },
+    {
+      "title": "Continual learning",
+      "aka": [
+        "Lifelong learning",
+        "Lifelong machine learning"
+      ],
+      "plain": [
+        "keep teaching it new things without it forgetting the old ones",
+        "an ai that learns on the job year after year",
+        "add new skills one after another"
+      ],
+      "definition": "Learning a series of tasks or data over time while keeping earlier abilities. The main obstacle is forgetting; common remedies are replaying old examples, protecting important weights, or adding separate parts for new tasks.",
+      "sentence": "What people call continual learning is, in our case, one adapter per season and a lot of testing.",
+      "method": "Add the new material in steps, mix in examples of earlier tasks, and after every step retest everything the model could do before.",
+      "prompt": "Our repair assistant must learn about new electric cargo bikes every quarter without losing the old ones. Compare three routes to continual learning: replaying old examples, one adapter per quarter, or leaving the model alone and looking facts up in a manual. Which tests should we run after quarter three? Recommend one route for a team of two.",
+      "use": "chat",
+      "asks": [
+        "each season we launch new recipes and it muddles last summer's",
+        "after the update it speaks french but lost its german",
+        "can it remember monday's lesson on friday",
+        "train on fresh stuff without redoing everything"
+      ]
+    },
+    {
+      "title": "Catastrophic forgetting",
+      "aka": [
+        "Catastrophic interference"
+      ],
+      "plain": [
+        "it learned the new job and lost the old one",
+        "the AI got worse at things it used to do well",
+        "new lessons overwrite the earlier ones"
+      ],
+      "definition": "The loss of earlier skills when a model is trained on something new, because the same weights get overwritten. Mixing in old examples, training less, or freezing most of the model reduces it.",
+      "sentence": "It writes perfect customs forms now and can't add two numbers, which is textbook catastrophic forgetting.",
+      "method": "Test the old skills before and after every training round, mix some earlier examples into the new data, and stop as soon as old scores fall.",
+      "prompt": "Since we trained our assistant on customs declarations, users say it got worse at ordinary email. Measure the catastrophic forgetting: write regress.py, which runs the old and the new model on four test sets in ./evals (email, arithmetic, summaries, customs) and prints the change per set. Then add an option to train.py that mixes 15% of the earlier rows into each batch.",
+      "use": "code",
+      "asks": [
+        "after my legal training it cannot do maths any more",
+        "learned french and lost its spanish",
+        "robot forgot how to open doors after we taught it stairs",
+        "mix some old samples in so it does not get worse",
+        "my tuned bot is great at recipes and dumb at everything else"
+      ],
+      "listed": [
+        "https://machinelearning.wtf/"
+      ]
+    },
+    {
+      "title": "Model editing",
+      "aka": [
+        "Knowledge editing",
+        "Fact editing"
+      ],
+      "plain": [
+        "change one fact inside the ai without training it all again",
+        "fix a single wrong thing it believes",
+        "small surgery on its memory"
+      ],
+      "definition": "Changing a specific fact or behavior directly in a model's weights, without retraining it on everything. A good edit also holds for rephrased questions and leaves unrelated knowledge alone.",
+      "sentence": "Model editing fixed the address, but the bot still gave directions to the old building.",
+      "method": "Change only the one fact I name, then test rephrased questions, facts that follow from it, and unrelated facts that must stay the same.",
+      "prompt": "We used model editing to teach a small model that the mountain hut's warden is now Shirin and no longer Zoltan. Write the test set: five rephrasings, five questions whose answers follow from the change (\"Whom do I call about a lost key?\"), and ten nearby facts that must not move, such as the altitude. Add a pass mark for each group.",
+      "use": "chat",
+      "asks": [
+        "it keeps naming our old director",
+        "the capital moved, make it know that",
+        "correct a mistaken birthday without touching anything else",
+        "does it also update the things that follow from it"
+      ],
+      "caution": "Many edits in a row can damage a model. For facts that change often, let it look them up instead."
+    },
+    {
+      "title": "Machine unlearning",
+      "aka": [
+        "Unlearning",
+        "Data unlearning"
+      ],
+      "plain": [
+        "make the ai forget something it was trained on",
+        "take one person's data back out of the model",
+        "remove a book from its memory"
+      ],
+      "definition": "Making a trained model behave as if certain data had never been in its training set. The exact way is to retrain without that data; faster methods only approximate this, and proving that they worked is difficult.",
+      "sentence": "Legal asked for unlearning, and we had to explain that hiding an answer isn't the same as removing it.",
+      "method": "Compare removing the data and retraining with faster approximate methods, and test whether the data can still be drawn out afterward.",
+      "prompt": "A former customer in the EU asked us to delete their data. We removed their 120 emails from the database, but a chatbot was fine-tuned on them. Compare machine unlearning with retraining without the emails and with an output filter: effort, risk and what each really removes. List tests for leftovers. Mark which statements a privacy lawyer must confirm.",
+      "use": "chat",
+      "asks": [
+        "customer wants their emails gone and we already trained on them",
+        "it can recite a copyrighted chapter",
+        "how do i prove something is really erased",
+        "cheaper way than starting all over"
+      ],
+      "caution": "An output filter only hides the data. Do not promise full removal unless you retrained without it."
+    },
+    {
+      "title": "Overtrained and undertrained models",
+      "aka": [
+        "Overtrained model",
+        "Undertrained model",
+        "Overcooked model",
+        "Overbaked model",
+        "Undercooked model"
+      ],
+      "plain": [
+        "cooked too long so it copies its examples or too short to learn them",
+        "stuck in one pose and one style",
+        "the style hardly shows up at all"
+      ],
+      "definition": "Two ways a fine-tune goes wrong. An overtrained model repeats its examples and ignores other instructions; an undertrained one barely shows the new style or skill. Comparing saved versions helps you find the right stopping point.",
+      "sentence": "Ask this overcooked model for a dog and you still get the artist's cat.",
+      "method": "Compare several saved versions with the same test prompts, name the signs of too much or too little training, and pick the best stopping point.",
+      "prompt": "Help me pick between overtrained and undertrained models. I trained an image LoRA on 30 drawings by our tattoo artist. Step 500: lines look generic. Step 1,000: the thick outlines appear, prompts are followed. Step 2,000: strong style, but every bird faces left. Step 4,000: copies two of the drawings and ignores \"no roses\". Which version do I ship, which steps should I save next time, and what is wrong with my 30 pictures?",
+      "use": "chat",
+      "asks": [
+        "every face it draws is the same guy from my photos",
+        "my trigger word does next to nothing",
+        "which of the saved steps should i keep",
+        "colors got harsh and it ignores what i type"
+      ]
+    }
+  ]
+}

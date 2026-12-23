@@ -1,0 +1,503 @@
+{
+  "topic": "Visual styling and theming",
+  "art": "palette",
+  "entries": [
+    {
+      "title": "Design token",
+      "aka": [
+        "design variable",
+        "style token"
+      ],
+      "plain": [
+        "a shared name for our colors and sizes so design and code match",
+        "one list of brand values for web and phone",
+        "rename the blue once and it changes everywhere"
+      ],
+      "definition": "A named design value, such as a color, spacing step or font size, stored once and shared by design files, websites and apps. Primitive tokens hold raw values; semantic ones, like button-background, say where to use them.",
+      "sentence": "Don't type the hex code, use the design token, or the phone app will drift away from the website again.",
+      "method": "Replace raw colors, sizes and spacing with named values. Keep raw values in one layer and names that describe their purpose in a second.",
+      "prompt": "Set up design tokens for a physiotherapy clinic's website, iPhone app and Android app. The source of truth is one JSON file with two layers: raw values such as teal-600 and space-4, and purpose names such as action-background that point to them. Every design token must be exported to CSS variables, Swift and Kotlin; use Style Dictionary. Start with color, spacing and type only. Then prove it works by changing the action color in one place and showing me the three output files that change.",
+      "use": "code",
+      "asks": [
+        "change the brand green in one place instead of 300 files",
+        "figma variables exported to css and android",
+        "developers type hex values by hand and they are all slightly off",
+        "json file with our font sizes and paddings",
+        "why do we have 47 shades of gray in the code"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://designsystems.surf/glossary"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Design systems"
+        }
+      ]
+    },
+    {
+      "title": "Semantic token",
+      "aka": [
+        "alias token",
+        "purpose token",
+        "role token"
+      ],
+      "plain": [
+        "name colors by their job and not by their look",
+        "call it danger background instead of red five",
+        "one name that means different colors in light and night mode"
+      ],
+      "definition": "A design token named for its purpose, such as \"background-danger\" or \"text-muted\", instead of its value. It points to a raw color or size, so a new theme can change the value without touching any screen.",
+      "sentence": "Use the semantic token for borders here, because gray-300 vanishes in dark mode.",
+      "method": "Name colors and sizes by the job they do, point each name to a raw value, and never use raw values inside components.",
+      "prompt": "Our co-op's accounting app uses raw values like blue-600 and gray-200 all over the place, and adding a dark theme has become impossible. Introduce semantic tokens as CSS variables: page, surface, text, muted text, border, action, danger and success, each with a light and a dark value. Then replace the raw colors in /components one folder at a time. If the same gray does two jobs, split it into two names. Show me the token list before you replace anything.",
+      "use": "code",
+      "asks": [
+        "blue500 used for links and also for warnings now i cannot change one alone",
+        "what should i call the variable for the warning box colour",
+        "swap to dark mode without touching every component",
+        "text primary and surface instead of gray900",
+        "new teammate never knows which gray to pick"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Design systems"
+        }
+      ]
+    },
+    {
+      "title": "Theme",
+      "aka": [
+        "UI theme"
+      ],
+      "plain": [
+        "one set of colors and fonts that changes the whole look",
+        "same app but a different look for each customer",
+        "switch the style of everything at once"
+      ],
+      "definition": "A complete set of colors, type, corners and spacing values that gives an interface its look. Swapping the set changes the look without changing the components, so one product can serve several brands.",
+      "sentence": "Give each hotel its own theme, but nobody gets to change the spacing.",
+      "method": "Keep the look separate from the structure: put all colors, type and corner values in one swappable set, and hard-code none of them in components.",
+      "prompt": "One booking app, three customers: a ferry line, an ice rink and a small-town library. Each wants its own look from the same React code. Write a theme file per customer with colors, heading font, corner radius and logo, chosen by domain name. Components may only read theme values, so add a lint rule that rejects raw hex codes. Refuse any theme whose text contrast falls below 4.5 to 1. Show all three side by side on one preview page, and avoid a flash of the wrong colors on load.",
+      "use": "code",
+      "asks": [
+        "each restaurant on our platform wants its own brand look",
+        "halloween version of my website for a week",
+        "shopify store looks plain how do i restyle all pages together",
+        "colours and corners in one file so a client can be reskinned",
+        "wordpress looks what are they called"
+      ],
+      "listed": [
+        "https://designsystems.surf/glossary",
+        "https://www.sap.com/design-system/fiori-design-web/sap-design-system-academy/sap-design-system-basics/sap-design-system-glossary"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Design systems"
+        }
+      ]
+    },
+    {
+      "title": "Theme switcher",
+      "aka": [
+        "theme toggle",
+        "dark mode toggle"
+      ],
+      "plain": [
+        "a button to change between light and dark",
+        "let people choose the look and remember it",
+        "sun and moon icon in the corner"
+      ],
+      "definition": "A control that lets people choose how an app looks, usually light, dark, or the same as their device. It should remember the choice and apply it before the page appears, so nothing flashes.",
+      "sentence": "Put the theme switcher in the profile menu and make \"same as my device\" the default.",
+      "method": "Offer light, dark and device setting, remember the choice, and apply it before the first paint so the page never flashes the wrong colors.",
+      "prompt": "Add a theme switcher to our Next.js app, which crane operators open in a harbor crane cab by day and by night. Three choices: light, dark, same as device, with device as the default. Save the choice in localStorage and set it with a small inline script before the page paints, so a night shift never gets a white flash. It must work with the keyboard, and a screen reader should say which option is on.",
+      "use": "code",
+      "asks": [
+        "visitors complain my site is always black let them pick",
+        "remember in localStorage that they like the bright version",
+        "follow the laptop setting unless they click otherwise",
+        "page flashes white before going dark",
+        "where in the header do i put the day night button"
+      ]
+    },
+    {
+      "title": "Dark mode",
+      "aka": [
+        "dark theme",
+        "night mode"
+      ],
+      "plain": [
+        "white text on a black background for the evening",
+        "make the app easier on my eyes at night",
+        "follow the phone's light or black setting"
+      ],
+      "definition": "A version of an interface with light text on a dark background. It can follow the device's setting, which CSS reads with prefers-color-scheme, or a switch in the app. Good ones use dark grays and softer colors, not simple inversion.",
+      "sentence": "Dark mode looks fine until you open a product photo with a white background.",
+      "method": "Design a light-on-dark version with dark gray surfaces, softened accent colors and checked contrast. Follow the device setting and let people override it.",
+      "prompt": "Radio hosts use our playlist tool in an unlit booth, and the white screen blinds them. Add dark mode to this Svelte app with three choices: Light, Dark, Same as device. Save the choice and apply it before the first paint, so nothing flashes white. Make raised panels slightly lighter than the page, soften the red \"on air\" sign, and check the contrast of all text. List every place where a color was hard-coded.",
+      "use": "code",
+      "asks": [
+        "my eyes hurt reading in bed at 2am",
+        "pure black looks harsh what gray should the background be",
+        "logo disappears when the phone goes black",
+        "does it save battery on oled",
+        "invert the colours of my website after sunset"
+      ],
+      "caution": "Do not just invert the colors; photos, shadows and brand colors need their own values.",
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://www.nngroup.com/articles/visual-design-cheat-sheet/"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Digital and interface graphics"
+        },
+        {
+          "field": "tech",
+          "topic": "Systems, apps and updates"
+        }
+      ]
+    },
+    {
+      "title": "Spacing scale",
+      "aka": [
+        "spacing system"
+      ],
+      "plain": [
+        "a fixed list of gaps to use everywhere",
+        "stop guessing how many pixels between things",
+        "everything looks slightly uneven and I don't know why"
+      ],
+      "definition": "A short fixed list of sizes, such as 4, 8, 16, 24 and 32 pixels, used for every gap and padding. It makes screens look orderly and ends guessing. When every step is a multiple of 8, it is called an 8-point grid.",
+      "sentence": "Thirteen pixels isn't on our spacing scale, so pick 12 or 16.",
+      "method": "Use only a short, fixed set of sizes for all gaps and padding, with smaller gaps inside groups and larger ones between them.",
+      "prompt": "Count every margin, padding and gap value in the CSS of our dog raincoat shop. I expect a zoo: 7, 10, 13, 15, 18, 22. Propose a spacing scale of at most eight steps based on 4 px, and map each stray value to the nearest one. Apply it, then show me the product page before and after.",
+      "use": "code",
+      "asks": [
+        "some margins are 13 some 17 some 22 and it looks sloppy",
+        "what padding should i use inside cards",
+        "4 or 8 px grid what is that",
+        "designer says use multiples of eight",
+        "ai made page feels cramped in one place and empty in another"
+      ],
+      "listed": [
+        "https://typography.guru/term/",
+        "https://designsystems.surf/glossary"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Design systems"
+        }
+      ]
+    },
+    {
+      "title": "Web font",
+      "aka": [
+        "webfont",
+        "custom font"
+      ],
+      "plain": [
+        "use my own lettering on the site",
+        "a typeface the page downloads by itself",
+        "text jumps when the nice letters finally load"
+      ],
+      "definition": "A font file that the page downloads, usually through the CSS rule @font-face, so visitors see the right typeface even if it isn't on their device. Each file adds loading time, and text can shift when it arrives.",
+      "sentence": "That heading is a web font in five weights, and we use two of them.",
+      "method": "Host the font files on the site itself, load only the weights and characters used, and show readable fallback text while they load.",
+      "prompt": "Our language course site loads one web font in six weights from another company's server, and on trains the text stays invisible for three seconds. Fix it. Host the files ourselves as woff2, keep only regular and bold, include Latin, Polish and Vietnamese characters, and show a fallback right away with font-display: swap. Adjust the fallback's size so the lines don't jump. Report the font weight in kilobytes before and after.",
+      "use": "code",
+      "asks": [
+        "bought a fancy typeface for my logo can i put it on my homepage",
+        "google fonts slows down my shop",
+        "woff2 what is it and where do i put it",
+        "heading looks like times new roman on my friends phone",
+        "host poppins on my own server"
+      ],
+      "caution": "Check that the font's license allows use on websites, since a desktop license often doesn't.",
+      "also": [
+        {
+          "field": "design",
+          "topic": "Typefaces"
+        }
+      ]
+    },
+    {
+      "title": "Font stack",
+      "aka": [
+        "font fallback",
+        "fallback fonts",
+        "font-family list"
+      ],
+      "plain": [
+        "which lettering to show if the first one is missing",
+        "a list of backup typefaces",
+        "why does my text look different on her computer"
+      ],
+      "definition": "An ordered list of fonts in CSS. The browser takes the first one it has, and looks further down the list for missing characters. It usually ends with a general family such as sans-serif or monospace.",
+      "sentence": "Add a decent font stack, because on Windows the page falls straight back to Times.",
+      "method": "List fonts from preferred to generic, choose backups with similar width and height, and cover every language the text uses.",
+      "prompt": "Write a CSS font stack for a rural post office kiosk that has no internet, so nothing can be downloaded. It runs on old Windows machines and a few Android tablets. I need one stack for body text and one for tracking numbers, where 0 and O must look different. Cover Arabic too. For each stack, say which font each system will really show.",
+      "use": "code",
+      "asks": [
+        "arial helvetica sans serif why do people write several",
+        "japanese characters show as little squares",
+        "email newsletter looks ugly in outlook because the letters change",
+        "what do i write after inter in the css",
+        "emoji show up black and white on windows"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Typesetting"
+        }
+      ]
+    },
+    {
+      "title": "Color ramp",
+      "aka": [
+        "color scale",
+        "tint and shade scale",
+        "tonal scale",
+        "tonal palette"
+      ],
+      "plain": [
+        "ten steps of the same blue from pale to nearly black",
+        "I need lighter and darker versions of our brand color",
+        "a row of matching shades for buttons and backgrounds"
+      ],
+      "definition": "One color in ordered steps from very light to very dark, often numbered 50 to 950. Light steps serve as backgrounds, middle ones as fills, dark ones as text, so an interface doesn't need random extra shades.",
+      "sentence": "Take text from the 800 end of the color ramp and backgrounds from the 50 end, and the contrast sorts itself out.",
+      "method": "Build even steps of each main color from very light to very dark, and note which steps are readable as text on which backgrounds.",
+      "prompt": "Make a color ramp from our wall paint brand's green, #2F6B4F, with eleven steps from 50 to 950. Work in OKLCH so the steps look evenly spaced to the eye, let the color get a little less intense at both ends, and keep the original as one exact step. Output CSS variables. Then print a table showing which steps reach a contrast of 4.5 to 1 as text on white, on step 50 and on step 900.",
+      "use": "code",
+      "asks": [
+        "i only have one hex code and need a hover and a pale background",
+        "tailwind 50 to 950 for my own green",
+        "generate nine tones from our logo red",
+        "the pale ones look muddy and the dark ones look the same",
+        "which step has enough contrast for white letters"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Design systems"
+        }
+      ]
+    },
+    {
+      "title": "Accent color",
+      "aka": [
+        "highlight color"
+      ],
+      "plain": [
+        "one bright color for the things people should press",
+        "make the main button stand out from all the gray",
+        "a splash of orange in a quiet design"
+      ],
+      "definition": "One strong color kept for the things that should catch the eye first, such as the main button, a selected tab or a link. It works only because the rest of the screen stays calm.",
+      "sentence": "If everything is orange, orange is no longer an accent color, so take it off the headings.",
+      "method": "Keep one strong color for main actions and selected items only, and leave everything else in neutral tones.",
+      "prompt": "Where is the accent color wasted on our judo school's booking screens in /app/bookings? It's a strong red, meant for the one main action per screen, yet it's also on icons, headings, borders and the footer. List the places by file, then turn everything except main buttons, the active tab and links into neutral grays. Suggest how to keep it apart from error red.",
+      "use": "code",
+      "asks": [
+        "my page is all black white and beige and nobody sees the buy button",
+        "ten colours fighting each other which one stays",
+        "one pop of yellow on a grayscale site",
+        "what colour for links and selected things",
+        "slide deck needs a single colour that draws the eye"
+      ]
+    },
+    {
+      "title": "CSS gradient",
+      "aka": [
+        "gradient"
+      ],
+      "plain": [
+        "a background that fades from one color to another",
+        "blend blue into orange across the header",
+        "soft shading behind the title without an image"
+      ],
+      "definition": "A smooth blend between two or more colors, drawn by the browser instead of loaded as an image. It can run in a line, spread from a point or turn around a center: linear, radial or conic.",
+      "sentence": "Lay a dark CSS gradient over the bottom of the photo, so the white title stays readable.",
+      "method": "Add a soft blend between two related colors, keep text readable over every part of it, and avoid muddy gray middles and visible bands.",
+      "prompt": "Paint a dawn sky behind the departures header of a ferry terminal site with one CSS gradient and no image: deep blue at the top, dusty rose in the middle, pale gold at the horizon, about 70% of the way down. Blend in oklch so the middle doesn't turn gray. White text must stay readable, so tell me the contrast at the palest point.",
+      "use": "code",
+      "asks": [
+        "instagram like purple to orange behind my homepage title",
+        "css for sunset sky as backdrop",
+        "ugly stripes appear in my color blend",
+        "fade a photo to black at the bottom so text is readable",
+        "button goes from light green to dark green top to bottom"
+      ],
+      "listed": [
+        "https://web.dev/learnCSS"
+      ]
+    },
+    {
+      "title": "Mesh gradient",
+      "aka": [
+        "aurora gradient",
+        "gradient mesh background"
+      ],
+      "plain": [
+        "soft clouds of color melting into each other",
+        "a blurry background with pink here and blue there",
+        "like northern lights behind the headline"
+      ],
+      "definition": "A background where several soft spots of color melt into each other in all directions, instead of fading along one line. On websites it is often built from overlapping blurred circles or radial gradients.",
+      "sentence": "Try a slow mesh gradient behind the headline, but keep it pale enough that the text wins.",
+      "method": "Blend three or four soft color spots into one another without visible edges, and keep the area behind text calm enough to read.",
+      "prompt": "Abstract background for the cover of a tenant association newsletter: a mesh gradient with four soft color spots, dusty peach in the upper left, pale teal on the right, warm gray at the bottom and a small touch of mustard near the center. The colors melt into each other with no lines, shapes or objects. Fine paper grain over everything. The upper third stays the lightest, because dark text goes there. Portrait, 3:4.",
+      "use": "image",
+      "asks": [
+        "stripe homepage has that flowing colourful backdrop how",
+        "dreamy pastel blobs for my app landing page",
+        "figma plugin for blurry multicolored wallpaper",
+        "lava lamp look with purple and teal",
+        "spotify playlist cover with smudged colors"
+      ]
+    },
+    {
+      "title": "Gradient text",
+      "aka": [
+        "text gradient",
+        "gradient text effect"
+      ],
+      "plain": [
+        "letters that change color from left to right",
+        "my headline fades from purple to orange",
+        "put the color blend inside the words"
+      ],
+      "definition": "Letters filled with a color blend instead of one flat color. In CSS, a gradient background is clipped to the shape of the letters. It suits a few big words, not paragraphs.",
+      "sentence": "Keep the gradient text for the big number, please, not for the whole page.",
+      "method": "Use a color blend on one short, large headline only, and check that every part of it is readable against the background.",
+      "prompt": "Give the headline \"Every key, back in tune\" on our piano tuner's page gradient text, from deep plum on the left to burnt orange on the right. Plain CSS with background-clip, and solid plum as a fallback. The headline breaks into two lines on phones, and the blend should run across each line separately. Every letter needs enough contrast on our cream background.",
+      "use": "code",
+      "asks": [
+        "rainbow title like all the ai startups have",
+        "fill the word sale with gold to pink",
+        "background clip text not working in safari",
+        "shiny metallic lettering for my game logo in css",
+        "can screen readers and copy paste still handle my colorful heading"
+      ]
+    },
+    {
+      "title": "Box shadow",
+      "aka": [
+        "drop shadow",
+        "CSS box-shadow"
+      ],
+      "plain": [
+        "a soft dark edge under a card",
+        "make the box look lifted off the page",
+        "blurry gray around the button"
+      ],
+      "definition": "A shadow drawn around the box of an element, set by its offset, blur, spread and color. It suggests height and separates a card from the page. In CSS, the drop-shadow filter follows the visible shape instead of the box.",
+      "sentence": "That box shadow is so dark that the card looks like it's sitting in soot.",
+      "method": "Use soft, low-contrast shadows that all fall in the same direction, and make them larger only for things that sit higher.",
+      "prompt": "The cards on our bridge inspection site have a heavy black box shadow, and it looks like 2009. Replace it with three levels as CSS variables: resting card, raised card on hover, dialog. Build each from two layers, one tight and one wide, tinted with our dark blue instead of pure black, light coming from above. In dark mode use a lighter surface and a thin border, since shadows hardly show there.",
+      "use": "code",
+      "asks": [
+        "white panel on white page and you cannot see where it ends",
+        "cards look flat give them depth",
+        "css line with four numbers and rgba what do they mean",
+        "glow around the input when selected",
+        "my shade looks dirty and heavy like 2010"
+      ]
+    },
+    {
+      "title": "Elevation",
+      "aka": [
+        "elevation level"
+      ],
+      "plain": [
+        "make a card look like it floats above the page",
+        "which shadow should the pop-up have",
+        "show what is on top and what is behind"
+      ],
+      "definition": "How high a surface seems to sit above the page, shown with shadows, lighter tones or borders. A small fixed set of levels, or shadow scale, tells people that a dialog is above a menu and a menu above a card.",
+      "sentence": "Everything has the same big shadow, so elevation tells me nothing about what's on top.",
+      "method": "Use a few fixed height levels, each with its own shadow or surface tone. Raise only what truly sits above something else.",
+      "prompt": "Define elevation levels for our storage crate planner: page, card, sticky bar, menu, dialog. Each gets a shadow made of two soft layers with the same light direction, plus a lighter surface color for dark backgrounds, where shadows hardly show. Dragging a crate lifts it from card to menu height, and dropping it sets it back. Save the levels as CSS variables, replace our 22 random box-shadow values, and list the elements that never needed a shadow.",
+      "use": "code",
+      "asks": [
+        "dropdown opens underneath the sticky header",
+        "dialog should feel closer to me than the list",
+        "material dp 1 to 24 what is that",
+        "too many different shadows on one screen",
+        "how do i show height in dark mode where shadows vanish"
+      ],
+      "listed": [
+        "https://creativeedgesigns.com/resources/glossary.html",
+        "https://designsystems.surf/glossary"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Design systems"
+        }
+      ]
+    },
+    {
+      "title": "Border radius",
+      "aka": [
+        "rounded corners",
+        "corner radius"
+      ],
+      "plain": [
+        "make the corners soft instead of sharp",
+        "how round should the buttons be",
+        "a pill shape instead of a rectangle"
+      ],
+      "definition": "How rounded the corners of a box are, set in pixels or percent. Small values look strict, large ones friendly, and very large ones make a pill or circle. Most designs use a small set of steps for everything.",
+      "sentence": "The outer card and the photo inside have the same border radius, that's why the corner looks fat.",
+      "method": "Pick a small set of corner sizes and use them everywhere, and give inner corners a smaller value than the box around them.",
+      "prompt": "Audit every border radius in this codebase, a shop for dog raincoats. I count 3, 4, 5, 6, 8, 10 and 12 pixels, and nothing matches. Reduce them to four steps named small, medium, large and full, and say which components get which. Where a rounded box sits inside another, the inner corner is the outer value minus the gap. Show a before-and-after table first.",
+      "use": "code",
+      "asks": [
+        "boxes look like windows 95 make them friendlier",
+        "css to turn a square photo into a circle",
+        "inner card corners look wrong inside the outer card",
+        "curved edges like on iphone icons",
+        "4px or 12px for my bank app cards"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Shapes, textures and patterns"
+        }
+      ]
+    },
+    {
+      "title": "Image sprite",
+      "aka": [
+        "CSS sprite",
+        "SVG sprite",
+        "icon sprite"
+      ],
+      "plain": [
+        "put all my little icons in one file",
+        "load forty small pictures in one go",
+        "show only one part of a big picture"
+      ],
+      "definition": "Many small images, usually icons, stored together in one file, with the page showing only the part it needs. It once saved many slow requests. Today it is mostly an SVG file whose symbols are reused by name.",
+      "sentence": "Put the new icon in the SVG sprite instead of adding a fortieth file.",
+      "method": "Combine the small icons into one file, refer to each by a clear name, and let them take the text color around them.",
+      "prompt": "Our mobile clinic site loads 38 separate icon files. Combine them into one SVG sprite with a script in the build: read /icons, clean each file, wrap it in a symbol with the file name as its id, and strip fixed colors so icons take the text color. Add an Icon component in Vue with a name and an optional label for screen readers. The build should fail if a page uses a name that doesn't exist.",
+      "use": "code",
+      "asks": [
+        "fifty flag icons make fifty requests on my page",
+        "game character walking frames in a single png",
+        "background position to pick one logo out of a sheet",
+        "svg symbol and use tag for my icon set",
+        "old site has one weird picture with all the buttons on it"
+      ]
+    }
+  ]
+}

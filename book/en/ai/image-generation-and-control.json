@@ -1,0 +1,207 @@
+{
+  "topic": "Image generation and control",
+  "art": "frame",
+  "entries": [
+    {
+      "title": "Prompt parameter",
+      "aka": [
+        "parameter flag",
+        "command suffix"
+      ],
+      "plain": [
+        "those codes with two dashes at the end of a picture request",
+        "set the picture shape and strength without describing it in words",
+        "extra settings typed after the description"
+      ],
+      "definition": "A setting typed after the description in some image tools, such as \"--ar 3:2\" for the shape or a stylize value for how freely the tool interprets you. It controls the tool and isn't part of the picture.",
+      "sentence": "Take \"wide format, not too artistic\" out of the sentence and use a prompt parameter for each instead.",
+      "method": "Keep the description about the picture only, and put shape, quality and style strength into separate settings at the very end.",
+      "prompt": "Split this messy image request into a clean description and prompt parameters: \"a ski patroller drinking tea in a mountain hut, make it wide like 3:2, please don't get too artistic, no text anywhere, and I want the same result if I run it again\". My tool accepts --ar, --stylize from 0 to 1000, --no and --seed. Give me one line to paste, then explain each setting in a short sentence. Suggest a second version with one setting changed, so I can see its effect.",
+      "use": "chat",
+      "asks": [
+        "where do i write 16 by 9 in midjourney",
+        "what does the stuff like stylize 250 after a prompt mean",
+        "my picture is always square how do i make it tall",
+        "which code at the end makes the results wilder"
+      ],
+      "caution": "These settings differ between tools and versions. A tool that doesn't know one may ignore it or draw it as text."
+    },
+    {
+      "title": "Prompt wildcard",
+      "aka": [
+        "dynamic prompt"
+      ],
+      "plain": [
+        "a blank that gets a random word every time",
+        "make fifty different pictures from one sentence",
+        "swap the color and place by itself on each run"
+      ],
+      "definition": "A placeholder in a prompt, such as __weather__ or {red|blue|green}, that is filled with a random choice from a list on each run. One prompt then gives many different pictures with the same basic setup.",
+      "sentence": "Put a prompt wildcard where the background goes, and leave the chair exactly as it is.",
+      "method": "Keep the subject and framing fixed, and turn only the details that may vary into placeholders, each with its own list of choices that all fit.",
+      "prompt": "Write one image prompt with three prompt wildcards for a set of 60 pictures of the same wool blanket. The blanket never changes: gray, two moss-green stripes, short fringe. What may vary: __place__, __light__ and __helper__ (a person's hands doing something with it). Give me a list of ten choices for each, all believable in a mountain hut or on a night train. Point out any two choices that would clash, such as noon sun with a night train, and show three filled-in examples.",
+      "use": "chat",
+      "asks": [
+        "i want one hundred characters with different hair without typing each",
+        "pull a random animal from my text file for every render",
+        "curly brackets with options inside my prompt",
+        "generate variations overnight with new weather in each one"
+      ],
+      "caution": "Write down the choice and seed used for each picture, or you can't make a good one again."
+    },
+    {
+      "title": "Reference image",
+      "aka": [
+        "image reference",
+        "ref image"
+      ],
+      "plain": [
+        "make it look like this photo I am uploading",
+        "use my picture for the colors only",
+        "show an example instead of describing it"
+      ],
+      "definition": "A picture you give an image tool or a designer so the result borrows something from it: the subject, the style, the colors or the layout. It works best when you say which of these to copy and which to ignore.",
+      "sentence": "Send the reference image with a note that we want its light and nothing else, not the chair and not the pose.",
+      "method": "Use the supplied picture only for the part I name, such as its colors, light or subject, and take everything else from the text.",
+      "prompt": "Use the attached photo of my wool blanket as the reference image for the object: keep its exact stripes, fringe and moss-green color. Ignore the photo's background and flash. New scene: the blanket folded over the rail of an iron bed, early morning, soft light from a window on the right, frost on the glass, bare wooden floor. Eye level, focus on the fringe.",
+      "use": "image",
+      "asks": [
+        "i cannot explain the look so here is a screenshot",
+        "tattoo artist asked me to bring an example",
+        "upload my old logo and get the new poster in those shades",
+        "attach a picture of the sofa so it draws that same sofa"
+      ],
+      "caution": "Use pictures you own or may copy, and ask people before uploading their faces.",
+      "listed": [
+        "https://aivideobootcamp.com/blog/ai-image-video-glossary-2026/"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "AI-assisted design"
+        }
+      ]
+    },
+    {
+      "title": "DreamBooth",
+      "aka": [],
+      "plain": [
+        "teach the picture AI what my own dog or product looks like",
+        "train it on five photos of one thing",
+        "put the same object in new scenes every time"
+      ],
+      "definition": "A method that trains an existing image model on a few photos of one subject, often three to five, and ties it to a rare code word. You can then ask for that exact subject in new scenes, called subject-driven or personalized generation.",
+      "sentence": "We ran DreamBooth on five photos of the violin, and now the carved head comes out right in every scene.",
+      "method": "Train on a few varied photos of one subject, link it to one unusual code word, and keep the general class intact so other things still look normal.",
+      "prompt": "Write a DreamBooth training run with the diffusers library, using LoRA and a base model that fits a 12 GB card. Subject: one handmade violin with a carved fish head, five photos I took myself. Use the prompt \"a zxq violin\", prior preservation with 200 ordinary violin images, and a checkpoint every 100 steps. At each checkpoint generate the same four tests: on a night bus, in snow, held by its maker, and a plain violin without the code word. Tell me how to spot overfitting in that grid and which checkpoint to keep.",
+      "use": "code",
+      "asks": [
+        "i want my cat in space and it has to really be my cat",
+        "train on ten selfies to get headshots",
+        "make our water bottle appear on beaches and mountains",
+        "how many snapshots do i need so it learns my grandmas teapot"
+      ],
+      "caution": "Train only on things you own or people who agreed; never make lifelike images of someone without consent.",
+      "source": "https://huggingface.co/docs/diffusers/training/dreambooth"
+    },
+    {
+      "title": "Multi-reference composition",
+      "aka": [
+        "image fusion",
+        "multi-image blending"
+      ],
+      "plain": [
+        "put this person and that chair and that room into one picture",
+        "combine three photos so it looks like one",
+        "use my product from one image in the scene from another"
+      ],
+      "definition": "Making one new image from several reference pictures, for example a person from one, a product from another and a place from a third. Light, scale and shadows must be matched so that it doesn't look cut and pasted.",
+      "sentence": "It's a multi-reference composition, so tell it exactly what to take from each photo.",
+      "method": "Take only the named part from each reference image. Match scale, light direction and shadows, so that everything looks photographed together in one place.",
+      "prompt": "Multi-reference composition from three pictures. Image 1: the office chair; keep its shape, cracked green leather and brass screws exactly. Image 2: the empty courthouse lobby; use its stone floor and tall windows. Image 3: use only the soft, low winter light. Place the chair alone in the middle of the lobby, facing slightly left, true to size beside the doors, with one long shadow falling to the right. Eye level, 35mm photo look, 4:3. No people.",
+      "use": "image",
+      "asks": [
+        "put grandpa and the baby in the same shot they never met",
+        "dress this model in that jacket on this street",
+        "mix my logo a mug and a kitchen photo into an ad",
+        "upload four pictures and get a single scene back"
+      ],
+      "caution": "Say what to ignore in each reference too, or stray objects and backgrounds will leak in."
+    },
+    {
+      "title": "Upscaler",
+      "aka": [
+        "image upscaler",
+        "image upscaling",
+        "super-resolution"
+      ],
+      "plain": [
+        "make a small blurry picture big enough to print",
+        "add sharpness when the photo is too tiny",
+        "enlarge without ugly square pixels"
+      ],
+      "definition": "A tool that enlarges an image and fills in the missing detail, so it looks sharp at the bigger size. The new detail is a believable guess, not recovered truth, so faces, text and patterns can change.",
+      "sentence": "Run it through the upscaler before the banner goes to print, then compare the label text with the original.",
+      "method": "Enlarge the picture while keeping shapes, faces, text and colors exactly as they are, and add only fine natural texture, with no new objects.",
+      "prompt": "Upscaler pass on the attached 900-pixel photo of a sewing machine, four times larger, for a printed shop sign. Keep the gold lettering letter for letter, the scratches, the worn paint, and the thin straight thread. Add only natural fine grain in the metal. Don't smooth it into plastic, don't clean the dust, don't change color or crop. High resemblance to the source.",
+      "use": "image",
+      "asks": [
+        "photo from an old phone looks blocky on a banner",
+        "how do i print a tiny jpeg as a poster",
+        "512 pixel picture to 4k without mush",
+        "restore details in a scanned wedding picture",
+        "logo from a website is too little for the van"
+      ],
+      "caution": "Do not use enlarged photos as evidence; the added detail is invented.",
+      "listed": [
+        "https://lovino.ai/blog/ai-image-generation-glossary"
+      ]
+    },
+    {
+      "title": "Attribute binding",
+      "aka": [
+        "attribute-object binding"
+      ],
+      "plain": [
+        "the hat came out red and the coat blue but I asked for the opposite",
+        "each thing keeps its own color",
+        "stop mixing up which object is which size"
+      ],
+      "definition": "Giving each object its own color, size, material or number. When a model gets it wrong, called a binding error, details jump to the wrong thing: ask for a red cup and a blue plate, get a blue cup.",
+      "sentence": "Attribute binding breaks down after about four objects, so we describe each one in its own sentence.",
+      "method": "Give every object its own short sentence with its color, material, size and position, and never list several descriptions for several things in one sentence.",
+      "prompt": "Top-down photo of a repair workshop table, strict attribute binding, five objects from left to right. A small brass bell. A large pair of yellow leather work gloves. One matte black bike light with a cracked lens. A blue refillable pen, uncapped. A round white saucer holding three steel screws. Only the gloves are yellow and only the pen is blue. Plain oak table, soft daylight from the top edge, clear gaps between the objects, square format.",
+      "use": "image",
+      "asks": [
+        "asked for a blue cup on a green table and got a green cup",
+        "it gave the dog the glasses and not the man",
+        "two girls and their hair keeps swapping",
+        "i said three yellow tulips and one white rose and it scrambled them"
+      ]
+    },
+    {
+      "title": "Aesthetic score",
+      "aka": [
+        "aesthetic rating"
+      ],
+      "plain": [
+        "a number for how nice a picture looks",
+        "let the computer pick the prettiest of a thousand images",
+        "sort my photos from ugly to beautiful by itself"
+      ],
+      "definition": "A rating of how attractive an image looks, predicted by a model trained on people's votes, an aesthetic predictor. It is used to filter training pictures or sort large batches, and it copies the taste of whoever voted.",
+      "sentence": "Everything with an aesthetic score under five got thrown out, including the only honest photo of the shelter.",
+      "method": "Rank the images by visual appeal to make a first cut, then check the top and bottom groups by eye for relevance, errors and sameness.",
+      "prompt": "Freya generated 1,800 catalog images of tent pegs and can't look at them all. Write rank.py: calculate an aesthetic score for each with an open predictor built on CLIP features, save the scores to CSV, and copy the best 100 to /shortlist. Because such models love sunsets and blurred backgrounds, also add 30 random images from the rest, and skip near-duplicates by perceptual hash. Finish with an HTML page showing both groups side by side, scores hidden, so she can judge whether the score fits her taste.",
+      "use": "code",
+      "asks": [
+        "which of my 2000 vacation shots should i put in the album",
+        "rate listing photos automatically before they go on airbnb",
+        "throw out the boring ones before training",
+        "can software tell a good picture from a bad one",
+        "score out of ten for each render"
+      ],
+      "caution": "It measures average taste, not truth, usefulness or fit with your brand."
+    }
+  ]
+}

@@ -1,0 +1,1017 @@
+{
+  "topic": "Data types and files",
+  "art": "data",
+  "entries": [
+    {
+      "title": "Column data type",
+      "aka": [
+        "Data type",
+        "Field type",
+        "Column type"
+      ],
+      "plain": [
+        "tell the computer if a column is words or numbers or dates",
+        "what kind of value each column is allowed to hold",
+        "decide whether something can be added up or only read"
+      ],
+      "definition": "The kind of value a column holds, such as text, whole number, decimal, date or true-false. It decides what the software can do with that column: add it, sort it by time, or only match it.",
+      "sentence": "Check the column data type first, because the tool thinks these phone numbers are something you can average.",
+      "method": "Check what kind of value each column holds, set it to text, whole number, decimal, date or true-false, and list any values that do not fit.",
+      "prompt": "I run three laundromats and want to load this export into a database. Suggest a column data type for each field, with a reason of a few words:\nsite_code, wash_date, loads, revenue, card_paid, machine_serial\n007, 2026-03-14, 41, 318.50, Y, 0019284\n012, 14/03/2026, 38, n/a, N, 0021177\nPoint out every value that will not fit the type you chose, and say what you would do with it before loading.",
+      "use": "chat",
+      "asks": [
+        "sorting by day puts april before january",
+        "total row shows 0 but the cells have prices in them",
+        "should order ids be words or digits when i load them",
+        "how do i set up each heading before importing my csv",
+        "database rejected my file at line 40"
+      ],
+      "caution": "Codes made of digits, such as zip codes and phone numbers, belong in text columns, not number columns.",
+      "listed": [
+        "https://assets.datacamp.com/production/repositories/6317/datasets/2cfd3e0b6dcc39fc26f0f7823173d6e082e56031/Data%20Preparation%20in%20Excel%20-%20Course%20Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Field and record",
+      "aka": [
+        "Field",
+        "Record"
+      ],
+      "plain": [
+        "one kind of fact compared with everything known about one thing",
+        "the headings across the top and the entries going down",
+        "how to set up a list so each line is one person or item"
+      ],
+      "definition": "A field is one kind of fact, such as birth date, and is usually a column. A record is the full set of facts about one person, order or event, and is usually a row.",
+      "sentence": "Every record needs its own ID field, or we'll never know which of the two Hiroshis paid.",
+      "method": "Arrange my notes as a table where each row is one complete case and each column is one kind of fact, and list the facts that are missing.",
+      "prompt": "Turn these farm visit notes into a table with one record per animal and one field per fact.\nMon May 4, Hollis farm: cow 118, lame left hind; cow 240, eye infection, recheck in a week. Tue May 5, Brandt farm: goat named Pip, hoof trim, $45.\nSuggest the field names first. Leave unknown facts blank, and list them under the table.",
+      "use": "chat",
+      "asks": [
+        "turning messy notebook pages into a proper sheet",
+        "what goes across and what goes down when i make a client list",
+        "my contacts file has two people squeezed on the same line",
+        "what do programmers call each little box on a form"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/DAX/dax-glossary",
+        "https://support.microsoft.com/en-US/Excel/excel-glossary"
+      ]
+    },
+    {
+      "title": "Raw data",
+      "aka": [
+        "Source data",
+        "Unprocessed data",
+        "Original data"
+      ],
+      "plain": [
+        "the numbers exactly as they came out of the machine",
+        "the file before anybody fixed or changed anything",
+        "untouched copy to go back to if the cleanup goes wrong"
+      ],
+      "definition": "Data exactly as it was collected or exported, before any cleaning, filtering or calculation. Keeping it unchanged lets you check, repeat or undo everything done later.",
+      "sentence": "Before you send me the averages, can I see the raw data from the counters, with the weird nights still in it?",
+      "method": "Keep the original file unchanged, do all cleaning on a copy, and report how many rows went in, were removed and came out.",
+      "prompt": "Set up a small Python project for trail counter files from a park ranger. Raw data goes in data/raw, and no script may ever write there; cleaned files go in data/clean. Write clean.py with pandas: read every CSV in data/raw, drop rows with a blank timestamp, convert counts to whole numbers, save one cleaned file, and print rows in, rows dropped and rows out. Add a pytest test that compares checksums before and after a run and fails if any original file changed.",
+      "use": "code",
+      "asks": [
+        "i saved over the first download and now i can't undo it",
+        "where should i keep the survey answers nobody has edited yet",
+        "boss wants proof we didn't alter the sensor readings",
+        "how do i organize folders so scripts never overwrite the export"
+      ],
+      "caution": "Raw does not mean correct. It can still hold typing errors, test entries and gaps.",
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary",
+        "https://healthdatalab.usc.edu/data-terms-glossary/"
+      ]
+    },
+    {
+      "title": "Row-level data",
+      "aka": [
+        "Record-level data",
+        "Unit-level data",
+        "Microdata",
+        "Detail data",
+        "Unit record data",
+        "Individual-level data"
+      ],
+      "plain": [
+        "every single sale or person on its own line",
+        "the full list instead of just the monthly totals",
+        "the most detailed version before anything is added up"
+      ],
+      "definition": "Data with one row for each person, order or event, before anything is added up. You can group it any way you like later, which you cannot do with ready-made totals.",
+      "sentence": "A chart won't help me here; send me the row-level data and I'll cut it by driver myself.",
+      "method": "Work from the most detailed version, with one line per person, order or event, and group it only after checking that nothing is missing.",
+      "prompt": "My mattress supplier sends me one sales total per store per month. I want to see which sizes get returned and how long after delivery. Write a polite email, under 120 words, asking for row-level data for January to June 2026 as a CSV: one line per item sold, only the columns I need, and a customer number instead of names and addresses.",
+      "use": "chat",
+      "asks": [
+        "supplier only sends me a monthly sum and i need each purchase",
+        "can't tell which customers came back from this summary",
+        "i want to regroup the figures my own way by weekday",
+        "asking the clinic for one line per visit, not averages"
+      ],
+      "caution": "Detailed rows can identify people even without names, so ask for only the columns you need and store them safely.",
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Kinds of sources"
+        }
+      ]
+    },
+    {
+      "title": "Aggregated data",
+      "aka": [
+        "Rolled-up data",
+        "Pre-aggregated data",
+        "Summarized data"
+      ],
+      "plain": [
+        "numbers that have already been added up into groups",
+        "totals or averages with the single entries gone",
+        "a summary that cannot be split any further"
+      ],
+      "definition": "Data that has already been turned into totals, counts or averages per group, such as sales per store per month. It is small and easy to read, but it cannot be split into finer groups than the ones supplied.",
+      "sentence": "We only have aggregated data for 2024, so I can tell you about months, not about individual riders.",
+      "method": "Check how the figures were already grouped, answer only what those groups allow, and say which finer detail each remaining question would need.",
+      "prompt": "All I have is aggregated data for our park, visitors per gate per month. North gate: June 4,210, July 6,880. Lake gate: June 3,150, July 7,420. For each question, say whether these numbers can answer it. If yes, answer and show the sum. If no, name the exact breakdown I should ask for.\n1. Which gate grew more from June to July?\n2. Are Saturdays busier than Tuesdays?\n3. How many different people came in July?\n4. What was the average number of visitors per day in July?",
+      "use": "chat",
+      "asks": [
+        "they gave me totals per city but i need it by street",
+        "can i work out weekend figures from a month number",
+        "report only has averages, how do i find the middle one",
+        "why can't i filter this down to one shopper"
+      ]
+    },
+    {
+      "title": "Flat file",
+      "aka": [
+        "Flat export"
+      ],
+      "plain": [
+        "one simple table saved as text with nothing fancy",
+        "a file without formulas or colors or extra tabs",
+        "the basic format almost any program can open"
+      ],
+      "definition": "One plain table saved as text, usually with a separator between values, as in a CSV. It holds no formulas, formatting, extra sheets or links to other tables, so nearly any program can read it.",
+      "sentence": "Their system is from the nineties, so just drop a flat file on the server every night.",
+      "method": "Turn the data into one plain table: a single header row, one item per line, repeated labels written out, and no formulas, merged cells or meaning hidden in colors.",
+      "prompt": "Our bus depot keeps its repair log in a workbook with a title in row 1, merged cells for each bus, and red cells that mean urgent. The insurer wants a flat file. List the steps to turn the log into one CSV table without losing the bus number or the urgent mark, then give me five quick checks before I send it.",
+      "use": "chat",
+      "asks": [
+        "insurer's system won't accept my spreadsheet with merged headings",
+        "strip out all the styling so another app can read it",
+        "do i lose the sums when i save as csv",
+        "the software vendor wants a single plain list, how do i export that"
+      ],
+      "listed": [
+        "https://kbroman.org/Paper_DataOrg/manuscript.html"
+      ]
+    },
+    {
+      "title": "XLSX",
+      "aka": [
+        "Excel workbook file",
+        "Office Open XML workbook"
+      ],
+      "plain": [
+        "the usual spreadsheet file with several tabs in it",
+        "a file that remembers formulas and colors when you save it",
+        "the kind of file excel makes by default"
+      ],
+      "definition": "The standard Excel file format, which Google Sheets and other programs can also open. Unlike a CSV, it keeps several sheets, formulas, number formats and colors together in one file.",
+      "sentence": "Send me the XLSX, not the CSV, because I need to see the formulas behind the price tab.",
+      "method": "Save the result as a workbook that keeps separate sheets, live formulas and number formats, and check that it reopens without errors.",
+      "prompt": "Using Python and openpyxl, write build_prices.py that turns locks.csv (sku, name, cost, stock) into an XLSX with two sheets. Settings has the markup, 1.45, in B1. Prices has a bold, frozen header row, the four columns from the CSV, and in column E a live formula that multiplies cost by Settings!B1, shown in dollars with two decimals. Keep sku as text so that 00417 survives. Add a pytest test that reopens the file and checks the formula in E2 and the sku in A2.",
+      "use": "code",
+      "asks": [
+        "my tabs vanished after i saved as csv",
+        "which format should i send so the calculations still work",
+        "need python to spit out something the accountant can open",
+        "difference between xls and the newer one with the extra letter"
+      ],
+      "caution": "XLS is the older format, limited to 65,536 rows. XLSM is the version that can contain macros, so open only ones you trust.",
+      "listed": [
+        "https://www.coursera.org/collections/excel-terms"
+      ]
+    },
+    {
+      "title": "TSV",
+      "aka": [
+        "Tab-separated values",
+        "Tab-delimited file"
+      ],
+      "plain": [
+        "a text table with a tab between the values",
+        "like a csv but safe when the text has commas",
+        "a list you can paste straight into spreadsheet columns"
+      ],
+      "definition": "A plain text table with one row per line and a tab between the values. It is handy when the text itself contains commas, and it pastes neatly into spreadsheet columns.",
+      "sentence": "Give it to me as TSV, since half the product names have commas in them.",
+      "method": "Return the table as plain text with one tab between values and one row per line, with no tabs or line breaks inside a value.",
+      "prompt": "Make a price list for a market stall that sells pickled vegetables: eight made-up jars with name, size in grams, price in EUR and a one-line description that contains a comma. Return it as TSV in a code block, header line first, so that I can paste it into Google Sheets and have every value land in its own column.",
+      "use": "chat",
+      "asks": [
+        "product descriptions keep splitting into extra columns at every comma",
+        "make the bot's list paste nicely into google sheets",
+        "downloaded a file that opens in notepad with big gaps between words",
+        "addresses with commas break my import"
+      ],
+      "listed": [
+        "https://kbroman.org/Paper_DataOrg/manuscript.html"
+      ]
+    },
+    {
+      "title": "Fixed-width file",
+      "aka": [
+        "Fixed-length file",
+        "Positional file"
+      ],
+      "plain": [
+        "a text file where every value starts at the same place on the line",
+        "columns lined up by counting characters instead of commas",
+        "old bank or government file padded with spaces"
+      ],
+      "definition": "A text file where each value sits at set character positions on the line, padded with spaces or zeros, instead of between separators. You need the layout, a list of start and end positions, to read it.",
+      "sentence": "The payroll export is a fixed-width file, so ask them for the layout before you try to open it.",
+      "method": "Cut each line at the character positions in my layout, trim the padding, keep codes as text, and report any line with the wrong length.",
+      "prompt": "Parse harbor_log.txt, a fixed-width file with no header. Counting from 1, positions 1 to 8 hold the date as YYYYMMDD, 9 to 28 the ship name padded with spaces, 29 to 32 the draft in centimeters, and 33 to 35 the pilot number, which can start with zeros. Write parse_log.py with pandas read_fwf: trim the names, keep the pilot number as text, convert the draft to meters and save harbor_log.csv. Stop with a clear message if any line is not 35 characters long. Test it with three sample lines.",
+      "use": "code",
+      "asks": [
+        "the download is one long block of digits with no commas",
+        "layout document says characters 9 to 28 are the last name",
+        "old mainframe export won't open in columns",
+        "how do i cut each line at certain positions in python"
+      ],
+      "caution": "Layout documents usually count from 1, while many programming tools count from 0, so test on one known line."
+    },
+    {
+      "title": "Quoted field",
+      "aka": [
+        "Quoted value",
+        "Quoted text in a CSV"
+      ],
+      "plain": [
+        "put quote marks around text so a comma inside it stays put",
+        "stop one value from being cut into two columns",
+        "how a csv file handles commas inside the text"
+      ],
+      "definition": "A value in a text file wrapped in quotation marks, so that a comma or line break inside it is read as part of the value. The mark itself is called the text qualifier, and a quote inside the value is doubled.",
+      "sentence": "The address needs to be a quoted field, otherwise the comma before the apartment number pushes everything over by one.",
+      "method": "Wrap every value that contains a separator, quotation mark or line break in quotation marks, double any quotation mark inside it, and check that all rows have the same number of columns.",
+      "prompt": "Why does this CSV give me four columns instead of three?\nsku,name,price\nMT-20,Mattress, double,349.00\nMT-31,Mattress \"Cloud\", single,279.00\nRewrite the lines with a quoted field wherever one is needed, and treat the quotation marks around Cloud correctly. Then give me the rule in two sentences, and a way to find the other broken lines among my 600 rows without reading them all.",
+      "use": "chat",
+      "asks": [
+        "everything after the word double moved one cell to the right",
+        "some rows in my import have more columns than others",
+        "a comment with a line break became two records",
+        "why are there two speech marks in a row in this file"
+      ]
+    },
+    {
+      "title": "Byte order mark",
+      "aka": [
+        "BOM",
+        "UTF-8 BOM"
+      ],
+      "plain": [
+        "hidden start of a file that tells excel how to read accents",
+        "why names with accents turn into strange symbols",
+        "invisible characters stuck to the first heading"
+      ],
+      "definition": "A few hidden bytes at the very start of a text file that tell a program how the characters are encoded. Excel often needs them to show accents in a CSV, while some other tools misread them as part of the first heading.",
+      "sentence": "Save it with a byte order mark this time, because the Polish names came out as garbage in Excel.",
+      "method": "Save the text file as UTF-8, add the hidden encoding marker if Excel will open it directly, and check that accented letters and the first heading read correctly.",
+      "prompt": "Our CSV of funeral notices looks right in a text editor, but Excel shows Muñoz as MuÃ±oz. The Python line is: open(\"notices.csv\", \"w\", encoding=\"utf-8\", newline=\"\"). Change it so that the file starts with a byte order mark, explain in plain words why that helps, and add a test with three accented names. What will a program that does not expect the mark show in the first heading?",
+      "use": "code",
+      "asks": [
+        "the spanish n with a squiggle turns into two weird letters",
+        "first column name won't match although it looks the same",
+        "client in seoul sees garbage instead of korean text",
+        "notepad shows it fine but the spreadsheet doesn't"
+      ],
+      "caution": "If a script says the first column does not exist, look for this hidden marker in front of its name.",
+      "source": "https://en.wikipedia.org/wiki/Byte_order_mark"
+    },
+    {
+      "title": "Data dump",
+      "aka": [
+        "Raw export",
+        "Full export"
+      ],
+      "plain": [
+        "a huge pile of files from a system with no explanation",
+        "everything the program could spit out all at once",
+        "big unsorted download that nobody picked through"
+      ],
+      "definition": "Everything a system can export, handed over without selection, cleaning or explanation. It is useful as a backup or a starting point, but someone still has to work out what is in it.",
+      "sentence": "I asked for last month's returns and got a data dump of the whole warehouse system.",
+      "method": "Go through everything in the export, sort it into useful, ignorable and unclear, and write one question for each unclear part before analyzing anything.",
+      "prompt": "The supplier of our village hall's booking system is closing, and all we got was a data dump: 46 CSV files and no notes. Here are the file names, row counts and headings: [paste the list]. Sort the files into three groups: probably needed to find out who books which room and when, probably system tables we can ignore, and unclear. For each unclear file, write one precise question for the supplier. Their support desk shuts on Friday, so put the questions in order of importance.",
+      "use": "chat",
+      "asks": [
+        "old software vendor sent 46 files and i don't know which matter",
+        "got a zip of all the tables, where do i begin",
+        "coworker answered my question with a 90 mb spreadsheet",
+        "how do i triage hundreds of columns nobody described"
+      ],
+      "listed": [
+        "https://healthdatalab.usc.edu/data-terms-glossary/"
+      ]
+    },
+    {
+      "title": "Open data",
+      "aka": [
+        "Open dataset",
+        "Openly licensed data",
+        "Open data portal"
+      ],
+      "plain": [
+        "free numbers that anyone may download and use",
+        "statistics the government puts online for the public",
+        "information you are allowed to reuse without asking"
+      ],
+      "definition": "Data published for anyone to use, change and share for free, normally with a license that says so and notes on how it was made. Governments, city offices and researchers are common publishers.",
+      "sentence": "Before we pay for a survey, check whether the city already publishes this as open data.",
+      "method": "Look for free, openly licensed datasets that fit the question, and give the publisher, link, license, years covered and last update for each.",
+      "prompt": "Search for open data on winter road accidents in Canada, for an article about winter tires. Give me at most five datasets, each with the publisher, web address, years covered, smallest area shown, and whether the license lets me publish my own chart. If you cannot confirm a license, write \"not confirmed\" instead of filling the gap from memory.",
+      "use": "chat",
+      "asks": [
+        "where can i get accident counts for my city without paying",
+        "can i put the census figures in my book legally",
+        "looking for a real dataset to practice on",
+        "does the weather office let people republish its records"
+      ],
+      "caution": "Being visible online does not make data free to reuse. Check the license before you publish anything based on it.",
+      "source": "https://opendefinition.org/od/2.0/en/",
+      "also": [
+        {
+          "field": "research",
+          "topic": "Kinds of sources"
+        }
+      ]
+    },
+    {
+      "title": "Data source",
+      "aka": [
+        "Origin of the data"
+      ],
+      "plain": [
+        "where the numbers came from in the first place",
+        "which program or person or survey gave you the figures",
+        "the place you would go to check a figure"
+      ],
+      "definition": "The system, survey, file or person that the numbers originally came from. Knowing it tells you what was counted, what could be missing and where to go to check.",
+      "sentence": "Put the data source under each chart, because the board will ask where the foot traffic number comes from.",
+      "method": "Say where each figure comes from, what that origin counts and leaves out, and add a short note with its name and date next to the figure.",
+      "prompt": "How many blazers did our second-hand uniform shop sell last year? The cash register says 412, the stock sheet says 398, and Lupita's notebook says 430. For each data source, tell me what it probably counts and what it could miss, such as returns, swaps or unpaid holds. Then recommend one number for our yearly report, with the note to print under it.",
+      "use": "chat",
+      "asks": [
+        "two reports show different member counts, who is right",
+        "what should the little line under my chart say",
+        "auditor asked how we got the 412",
+        "the register says one thing and the stock sheet another"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary",
+        "https://www.coursera.org/resources/data-analysis-terms"
+      ]
+    },
+    {
+      "title": "Data collection method",
+      "aka": [
+        "Data capture method",
+        "Collection process"
+      ],
+      "plain": [
+        "how the information was gathered and from whom",
+        "the way answers were collected and who got left out",
+        "survey or counter or paper form behind the numbers"
+      ],
+      "definition": "The way the records were gathered, such as a form, a sensor, an interview or a system log. It decides who or what is missing and which conclusions the data can support.",
+      "sentence": "Look at the data collection method before you celebrate: we only asked people who were already in the store.",
+      "method": "Describe who or what the way of gathering could miss, how that could tilt the result, and which conclusions are still safe.",
+      "prompt": "A company that makes soup kits printed a code on the lid and asked buyers to rate the taste. 212 of about 9,000 buyers did, with an average of 4.7 out of 5. Judge this data collection method for the marketing team: who is likely to scan the code, who is missing, and which way does that push the average? Write one claim they could honestly print on the box, and one they could not. Then suggest two other ways to collect ratings for under $500, with the weak spot of each.",
+      "use": "chat",
+      "asks": [
+        "only 200 out of 9000 people filled in our card",
+        "is a phone poll at noon going to miss workers",
+        "sensor versus someone with a clicker at the door",
+        "can i trust ratings that people chose to leave"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data",
+        "https://healthdatalab.usc.edu/data-terms-glossary/"
+      ]
+    },
+    {
+      "title": "Table in a PDF",
+      "aka": [
+        "PDF table extraction",
+        "Extract a table from a PDF",
+        "PDF to spreadsheet"
+      ],
+      "plain": [
+        "get the rows and columns out of a document into excel",
+        "copy a price list from a printed report without retyping it",
+        "turn a page of figures into something i can sort"
+      ],
+      "definition": "Rows and columns shown on a PDF page, which are only placed text and not real cells. Someone or something has to rebuild them as a true table before you can sort or add them.",
+      "sentence": "The rates only exist as a table in a PDF, so somebody has to pull them out before we can compare.",
+      "method": "Rebuild the printed table as real rows and columns, keep values exactly as shown, mark unreadable cells, and compare row counts and totals with the page.",
+      "prompt": "Pages 4 to 6 of the attached freight price list hold one long table in a PDF, with the heading row repeated on each page. Extract it as a single CSV: zone, weight_from_kg, weight_to_kg, price_eur. Keep decimals as printed, drop the repeated headings, and write CHECK in any cell you cannot read with certainty. After the CSV, give the number of rows per page and repeat the first and last row of each page, so that I can compare them with the paper copy.",
+      "use": "chat",
+      "asks": [
+        "copying from acrobat puts everything in column a",
+        "the statement is 6 pages and i need it as a csv",
+        "city budget only comes as a document i can't edit",
+        "numbers paste as one long line of text"
+      ],
+      "caution": "Check row counts and totals against the page; columns often shift or merge.",
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data"
+      ]
+    },
+    {
+      "title": "Table from an image",
+      "aka": [
+        "Screenshot to spreadsheet",
+        "Photo to table",
+        "Data from picture"
+      ],
+      "plain": [
+        "read the numbers off a photo and put them in cells",
+        "turn a snapshot of a paper form into a list",
+        "type out a handwritten sheet without doing it myself"
+      ],
+      "definition": "Turning a photographed or scanned table into cells you can edit, by having software read the characters. It saves typing, but look-alike characters and shifted columns need checking.",
+      "sentence": "Making a table from an image takes ten seconds; checking that the sevens aren't ones takes ten minutes.",
+      "method": "Read the pictured table into editable cells, mark every character that could be read two ways, and compare any printed totals with your own sums.",
+      "prompt": "I need a table from an image. The attached photo shows a cheese maker's handwritten log for one aging room: date, morning temperature in C, evening temperature in C, initials. Return rows I can paste into Excel. Put a question mark after any digit that could be read two ways, and leave smudged cells empty. The last line of the page gives the average morning temperature as the cheese maker worked it out. Calculate it from your rows and tell me whether the two agree.",
+      "use": "chat",
+      "asks": [
+        "took a pic of the whiteboard schedule and want it in excel",
+        "grandpa's ledger is on paper, can the bot type it up",
+        "scan of the sign-in sheet needs to become a csv",
+        "is that a 1 or a 7 in this picture"
+      ],
+      "caution": "Compare totals and look-alike characters, such as 1 and 7 or 0 and O, with the image.",
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data"
+      ]
+    },
+    {
+      "title": "Web table import",
+      "aka": [
+        "IMPORTHTML",
+        "Import a table from a web page",
+        "Web query"
+      ],
+      "plain": [
+        "pull a list from a website into my sheet automatically",
+        "get a page's rows without copying and pasting",
+        "a sheet that updates when the website does"
+      ],
+      "definition": "Loading a table from a web page straight into a spreadsheet, usually as a link that can be reloaded. Google Sheets has the IMPORTHTML function for this; Excel has From Web on the Data tab.",
+      "sentence": "Set that up as a web table import, so nobody has to copy the league standings by hand.",
+      "method": "Pull the table from the web page into the sheet as a link that can reload, and show how to pick the right table and spot a failed load.",
+      "prompt": "I want our bowling league's standings in Google Sheets without copying them each week. They are in the second table on the league's page. Give me the IMPORTHTML formula with a placeholder address, explain each part, and tell me what to do if the page builds its table with JavaScript. Then describe the same web table import in Excel, click by click.",
+      "use": "chat",
+      "asks": [
+        "league standings should show up in google sheets by themselves",
+        "copying the timetable from the site every monday is boring",
+        "formula says could not fetch url",
+        "how do i know which list on the site is number 2"
+      ],
+      "caution": "Read the site's terms first, and expect the link to break when the page layout changes.",
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary"
+      ]
+    },
+    {
+      "title": "Cross-file import",
+      "aka": [
+        "IMPORTRANGE",
+        "Pull data from another spreadsheet"
+      ],
+      "plain": [
+        "show cells from one workbook inside a different one",
+        "keep my copy up to date when the main sheet changes",
+        "link two google sheets files together"
+      ],
+      "definition": "A function or link that brings a range from one spreadsheet file into another and keeps it up to date. In Google Sheets the function is IMPORTRANGE; Excel uses workbook links or Power Query.",
+      "sentence": "Don't copy the price list into your file; use a cross-file import so we all see the same prices.",
+      "method": "Bring in only the rows and columns I need from the other file as a live link, and note who can see that data and what breaks if the file moves.",
+      "prompt": "Write the Google Sheets formula for this. A file called Stock master has a tab named Items with headings in row 1: A sku, B name, C depot, D quantity. In my own file I want only the sku and quantity where depot is North, kept up to date. Put IMPORTRANGE inside QUERY, with a placeholder for the file address. Explain what the Allow access button does, and whether people who can edit my file could get at the rest of the stock data.",
+      "use": "chat",
+      "asks": [
+        "warehouse has its own sheet and i want their stock counts in mine",
+        "it says you need to connect these sheets",
+        "only bring over the rows for my branch",
+        "stop emailing the master list around every friday"
+      ],
+      "caution": "Once access is allowed, anyone who can edit your file may be able to pull other cells from the source file too.",
+      "source": "https://support.google.com/docs/answer/3093340?hl=en"
+    },
+    {
+      "title": "Data connection",
+      "aka": [
+        "Linked data source",
+        "External data connection"
+      ],
+      "plain": [
+        "hook my spreadsheet up to the company database",
+        "stop pasting the same export in every week",
+        "a saved link that fetches new records for me"
+      ],
+      "definition": "A saved link from a spreadsheet or dashboard to a database, file or app. It stores where the data is and how to sign in, so new records can be loaded without copying and pasting.",
+      "sentence": "The workbook has a data connection to the sales database, so just press refresh and wait a minute.",
+      "method": "Set up a saved, read-only link to the place where the records live, load only the columns needed, and say how it signs in and updates.",
+      "prompt": "Each Monday I export about 3,000 orders from our electric cargo bike shop's PostgreSQL database and paste them into Excel. I'd like a data connection instead. Write a message to Bogdan, who looks after the database, asking for what I need: read-only access, a view with only the columns order_date, model, store and amount, and the server details. Add a list of questions Bogdan will probably ask me, with sensible answers, and a warning about where the password must not be saved.",
+      "use": "chat",
+      "asks": [
+        "every monday i download 3000 orders and paste them over the old ones",
+        "can excel read straight from our sql server",
+        "what do i ask the it guy for so my report fills itself",
+        "dashboard needs to reach the crm"
+      ],
+      "listed": [
+        "https://www.coursera.org/resources/power-bi-terms",
+        "https://openbook.ums.edu.my/essentialsofdatavisualizationwithtableau/back-matter/glossary/"
+      ]
+    },
+    {
+      "title": "Data refresh",
+      "aka": [
+        "Refresh data",
+        "Refresh all"
+      ],
+      "plain": [
+        "load the newest records into my report",
+        "why the chart still shows last week",
+        "press a button so linked numbers catch up"
+      ],
+      "definition": "Reloading linked data so that tables, pivot tables and charts show the latest records. It can be done by hand, when the file opens, or on a schedule, and each layer may need its own reload.",
+      "sentence": "Do a data refresh before the call, because the numbers on screen are still Friday's.",
+      "method": "Reload the linked data first, then everything built on it, and show the date and time of the last successful update next to the result.",
+      "prompt": "My Excel chart still shows last week, although the source file has new rows. The chain is: a query loads sales.csv into a table, a pivot table reads that table, and the chart reads the pivot. Explain why a single data refresh may not reach the chart, which setting makes the query finish before the pivot reloads, and how to run everything when the file opens. Give the clicks as a numbered list, then a quick test to prove it worked.",
+      "use": "chat",
+      "asks": [
+        "added rows but the pivot didn't change",
+        "how do i make it reload each morning before the meeting",
+        "figures on the dashboard are two days behind",
+        "opened the file and it says last updated in march"
+      ]
+    },
+    {
+      "title": "Live connection and extract",
+      "aka": [
+        "Live versus extract",
+        "Direct query and import mode"
+      ],
+      "plain": [
+        "read the database every time or work from a saved copy",
+        "choose between up to the minute numbers and a fast report",
+        "does the dashboard ask the server each time i click"
+      ],
+      "definition": "A live connection asks the source for data every time someone opens or filters the report, so it is current but can be slow. An extract is a saved copy that is fast but only as fresh as its last reload.",
+      "sentence": "Live versus extract is an easy choice for finance: yesterday's numbers are fine, so take the saved copy.",
+      "method": "Compare reading the source on every click with working from a saved copy, weighing freshness, speed and load on the system, then recommend one per report.",
+      "prompt": "Our ferry company wants a screen for staff that shows boats due in the next two hours, and a yearly report on 14 million ticket scans. Choose between a live connection and an extract for each one. Base your reasons on how old the numbers may be, how fast it must feel, and how much extra work the ticket database can take on a busy Saturday. If you pick an extract, say how often to reload it. I'm not technical, so explain any setting you name.",
+      "use": "chat",
+      "asks": [
+        "tableau asks me which of two options to pick",
+        "report takes a minute for every filter",
+        "ops team wants to see arrivals right now, finance is fine with yesterday",
+        "will my charts slow down the shop's system"
+      ]
+    },
+    {
+      "title": "Spreadsheet query editor",
+      "aka": [
+        "Power Query",
+        "Get and transform",
+        "Query editor"
+      ],
+      "plain": [
+        "tool in excel that cleans a file the same way each time",
+        "clean up the monthly file with clicks instead of formulas",
+        "build a cleaning routine that runs again on new files"
+      ],
+      "definition": "A tool inside a spreadsheet program that imports data and reshapes it through steps it records. In Excel it is called Power Query. When a new file arrives, you reload and the same steps run again.",
+      "sentence": "Stop fixing it by hand each month and build it once in the query editor.",
+      "method": "Build the cleanup as a repeatable set of import steps, so that a new file with the same layout needs only a reload.",
+      "prompt": "Walk me through Power Query in Excel for one job. A courier emails a CSV each month with two title lines on top, headings on line 3, dates written like 14.03.2026, and an empty column at the end. I want to replace the old file with the new one and press Refresh. Write the M code with a file path I can change, then explain every step in one plain sentence. Say what will happen if the courier adds a column.",
+      "use": "chat",
+      "asks": [
+        "courier's csv has two junk lines on top and i delete them by hand",
+        "same tidy up every month, there must be a way to automate it",
+        "what is the from table button under the data tab",
+        "m code for turning 14.03.2026 into a real date"
+      ],
+      "listed": [
+        "https://www.coursera.org/collections/excel-terms",
+        "https://www.coursera.org/resources/power-bi-terms"
+      ]
+    },
+    {
+      "title": "Recorded transformation steps",
+      "aka": [
+        "Applied steps",
+        "Query steps",
+        "Cleaning recipe"
+      ],
+      "plain": [
+        "the saved list of everything the tool did to my data",
+        "go back and change one earlier cleaning action",
+        "replay the same fixes on next month's file"
+      ],
+      "definition": "A saved, ordered list of the actions a data tool carried out, such as removing a column or filtering rows. You can read it, edit or reorder it, and run it again on new data.",
+      "sentence": "Open the applied steps and you'll see that somebody filtered out the refunds.",
+      "method": "Go through the saved cleaning actions in order, explain what each does to the rows, and flag any that would break or mislead with new data.",
+      "prompt": "Review these recorded transformation steps from Power Query before I reuse them for April:\n1 Source, 2 Promoted Headers, 3 Changed Type, 4 Filtered Rows (month is March), 5 Removed Duplicates (customer_name), 6 Renamed Columns, 7 Grouped Rows (sum of amount per customer).\nWhich steps will fail or return nothing with a new file, and which one gives a wrong total for any file? Suggest a better order, and a clear name for each step so that Desmond can follow it.",
+      "use": "chat",
+      "asks": [
+        "my import worked in march and shows nothing in april",
+        "what did the previous person do to these figures before i got them",
+        "can i delete the filter in the middle without starting over",
+        "power query panel on the right with a gear next to each line"
+      ]
+    },
+    {
+      "title": "Query folding",
+      "aka": [
+        "Query pushdown",
+        "Pushdown"
+      ],
+      "plain": [
+        "let the database do the filtering before sending anything",
+        "make a slow import fetch fewer rows",
+        "do the heavy work on the server and not my laptop"
+      ],
+      "definition": "Sending filters, column choices and grouping back to the source database as one query, so that it does the work and only the small result travels. Some steps stop this, and the ones after them then usually run on your computer.",
+      "sentence": "Query folding breaks at the index column, so move your date filter above it.",
+      "method": "Put filters, column choices and grouping early, so that the source system does them, and check which step forces the rest to run locally.",
+      "prompt": "My Power Query on a SQL Server table of 9 million water meter readings takes 20 minutes. The steps are: Source, Navigation, Added Index, Filtered Rows (year 2026), Removed Other Columns, Grouped Rows (sum per site). Where does query folding most likely stop? Give me a faster order, and show how to check each step with View Native Query.",
+      "use": "chat",
+      "asks": [
+        "refresh takes 20 minutes because it pulls nine million rows",
+        "filter to this year before downloading, not after",
+        "view native query is grayed out, what does that mean",
+        "my computer fan screams when power query runs"
+      ],
+      "caution": "Flat files such as CSVs cannot do this work themselves, so filtering there never saves reading the file.",
+      "source": "https://learn.microsoft.com/en-us/power-query/step-folding-indicators"
+    },
+    {
+      "title": "Combine files from a folder",
+      "aka": [
+        "Folder import",
+        "Merge monthly files",
+        "Append files in a folder"
+      ],
+      "plain": [
+        "stack a pile of same looking files into one table",
+        "join twelve monthly exports without copy and paste",
+        "load everything in one directory at once"
+      ],
+      "definition": "Loading every file with the same layout from one folder and stacking the rows into a single table. New files are picked up at the next reload, and a column with the file name shows where each row came from.",
+      "sentence": "Save the store reports in one place and we'll combine the files from the folder in one go.",
+      "method": "Stack all files that share the same layout into one table, add the file name to each row, and list any file whose headings differ.",
+      "prompt": "Combine files from a folder with pandas. routes/ holds 24 monthly CSVs that should all have the columns date, van, stops, km and driver. Write combine.py: stack them, add a source_file column, print the rows per file and the total, and stop with a message naming any file whose headings differ. Test it on three tiny files, one with \"stop\" instead of \"stops\".",
+      "use": "code",
+      "asks": [
+        "24 csvs from the courier and i want a single list",
+        "each store sends its own sheet with identical headings",
+        "new month should be included just by saving it there",
+        "how do i know which file a line came from after joining"
+      ]
+    },
+    {
+      "title": "Automatic type guessing",
+      "aka": [
+        "Type detection",
+        "Type inference",
+        "Auto-detect data types"
+      ],
+      "plain": [
+        "the import decides by itself what each column is",
+        "program looks at the first few lines and assumes the rest match",
+        "why my id numbers got a .0 at the end"
+      ],
+      "definition": "An import tool deciding what kind of value each column holds by looking at some of the rows, often only the first ones. It saves time, but it can be wrong when later rows look different.",
+      "sentence": "Turn off the automatic type guessing, because the first odd product code only shows up on row 900.",
+      "method": "Do not let the import decide what each column is; set text, number, date or true-false yourself and report every value that does not fit.",
+      "prompt": "Fix this pandas line: df = pd.read_csv(\"members.csv\"). Because of automatic type guessing, member_no (such as 104882, sometimes blank) comes back as 104882.0, and zip (such as 07030) loses its first zero. Load member_no, zip and name as text, joined as a date in YYYY-MM-DD form, and fee as a decimal. If a fee is not a number, the script must stop and show the row, not turn it into a blank. Add tests with four sample rows that cover these cases.",
+      "use": "code",
+      "asks": [
+        "member numbers come back as 104882.0 in pandas",
+        "some cells turned into error after row 900",
+        "excel read the first rows and made the whole thing dates",
+        "can i turn that off and pick the formats myself"
+      ]
+    },
+    {
+      "title": "Unwanted auto-conversion",
+      "aka": [
+        "Auto-formatting error",
+        "Text turned into dates",
+        "Automatic date conversion"
+      ],
+      "plain": [
+        "excel keeps changing what i type into a date",
+        "my size labels became days of the month",
+        "stop the sheet from rewriting my text by itself"
+      ],
+      "definition": "A spreadsheet silently changing text into a date or number as it is typed or imported, so 1-2 becomes January 2 and 1E5 becomes 100000. The original text is not kept.",
+      "sentence": "Check the size column for unwanted auto-conversion, because I can see a \"4-Mar\" between the mediums.",
+      "method": "Bring codes, ranges and labels in as text, look for entries that were silently turned into dates or numbers, and list the ones that need restoring.",
+      "prompt": "Excel rewrote part of my catalog of old-map puzzles. Age ranges typed as 3-4 and 10-12 now show 4-Mar and 12-Oct, and about 60 of 900 rows are affected. My computer uses US dates. Explain this unwanted auto-conversion, tell me whether the original text is still in the file, and give me a formula for column B that rebuilds the range from the date in A2 but leaves normal text alone. Last, how do I import the next CSV so that this cannot happen?",
+      "use": "chat",
+      "asks": [
+        "typed 3-4 and got march 4th",
+        "part code 1E5 shows as 100000",
+        "team score 10-2 turned into october",
+        "scientists had to rename things because of a spreadsheet, is that true"
+      ],
+      "caution": "This has put errors into published research: gene names such as MARCH1 and SEPT2 kept turning into dates, so official names were changed.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7494048"
+    },
+    {
+      "title": "Number stored as text",
+      "aka": [
+        "Numbers as text",
+        "Text-formatted number",
+        "Text number"
+      ],
+      "plain": [
+        "digits that the sheet treats like words",
+        "my total is zero even though the cells have amounts",
+        "numbers stuck to the left side of the cell"
+      ],
+      "definition": "Digits that a spreadsheet treats as words, often after an import or a paste. They look normal, but SUM skips them, sorting goes wrong and lookups do not match them with real numbers.",
+      "sentence": "Your total is short because row 14 is a number stored as text.",
+      "method": "Find digits that are being treated as words, turn them into real numbers without changing codes that should stay text, and compare the total before and after.",
+      "prompt": "=SUM(D2:D40) returns 0, although column D is full of amounts such as 1,250.00. They line up on the left, and some cells have a small green triangle. I think each one is a number stored as text. Give me a formula that tests a single cell, two ways to convert the column in Excel, and one in Google Sheets. Some credits are written 85.00- with the minus at the end, so cover those too.",
+      "use": "chat",
+      "asks": [
+        "little green triangle in the corner of every price",
+        "sum ignores half of my column",
+        "vlookup can't find 1045 but i can see it right there",
+        "pasted from the bank site and nothing adds up"
+      ]
+    },
+    {
+      "title": "Leading zeros",
+      "aka": [
+        "Dropped leading zeros",
+        "Missing leading zeros"
+      ],
+      "plain": [
+        "the 0 at the front of my codes keeps disappearing",
+        "zip codes with only four digits after opening the file",
+        "keep the first zero when i save the list"
+      ],
+      "definition": "Zeros at the front of zip codes, phone numbers, account numbers and product codes. They vanish when a program reads the value as a number, because 0042 and 42 are the same amount.",
+      "sentence": "The bank rejected the file because the leading zeros fell off the branch codes.",
+      "method": "Keep codes as text so that zeros at the front survive, and restore missing ones only where the correct length is known.",
+      "prompt": "My US mailing list lost its leading zeros: Boston addresses that should say 02134 now say 2134. The zip code is in column F from row 2. Write one formula for Excel and Google Sheets that restores five digits as text and stays blank when the cell is blank. Then explain how to reopen the saved CSV without losing the zeros again.",
+      "use": "chat",
+      "asks": [
+        "new jersey addresses print wrong on the labels",
+        "phone numbers lost their first digit after saving",
+        "employee code 00417 turned into 417",
+        "csv looks right in notepad, not after excel opens it"
+      ],
+      "caution": "Changing the cell format only changes how a value looks; the zero is not really there unless the value is text."
+    },
+    {
+      "title": "Percent scale mismatch",
+      "aka": [
+        "Percent off by 100",
+        "Mixed percent scales"
+      ],
+      "plain": [
+        "some rows say 0.25 and others say 25 for the same thing",
+        "a rate that comes out a hundred times too big",
+        "percentages written two different ways in one list"
+      ],
+      "definition": "Some percentages stored as fractions from 0 to 1 and others as numbers from 0 to 100, so 25 percent appears as both 0.25 and 25. Mixing them makes results wrong by a factor of 100.",
+      "sentence": "There's a percent scale mismatch in here: store 6 did not grow by two thousand percent.",
+      "method": "Check whether percentages are stored from 0 to 1 or from 0 to 100, put them all on one scale, and flag values that could be either.",
+      "prompt": "Six branches of a chain that sells reading glasses sent in their return rates: 0.04, 3.8, 5, 0.6, 0.051 and 7.2. Some typed a share between 0 and 1, others a number between 0 and 100. Returns usually run from 2 to 8 percent. Find the percent scale mismatch, put every value on the 0 to 100 scale, and give your reason for each branch. One value cannot be settled from the numbers alone: tell me which, and what to ask that branch before I calculate an average.",
+      "use": "chat",
+      "asks": [
+        "chart shows 4000% returns for one store",
+        "do i type 5 or .05 in this box",
+        "average rate looks silly after joining two files",
+        "excel turned my 12 into 1200%"
+      ]
+    },
+    {
+      "title": "Unit of measure column",
+      "aka": [
+        "Units column",
+        "UOM column"
+      ],
+      "plain": [
+        "a place to write kilos or pounds next to each number",
+        "say what the figures are measured in",
+        "stop mixing inches and centimeters in one list"
+      ],
+      "definition": "A column that says what each number is measured in, such as kilograms, inches or thousands of dollars. It lets people convert values correctly and stops them from adding things that do not match.",
+      "sentence": "Add a unit of measure column, because half the crew writes gallons and the other half liters.",
+      "method": "Add a field that names the unit for every measured value, allow only a short list of units, and convert to one standard unit in a separate column.",
+      "prompt": "Design a field sheet for a soil scientist working on a salt flat. Each row is one reading: site, date, depth, salt level and water content. Some of the crew measure depth in inches, others in centimeters. Give me the columns, with a unit of measure column for each reading that needs one, and the few units allowed in it. Show three sample rows. Add a depth_cm column with an Excel formula that converts inches at 2.54 cm, keeps centimeters as they are, and shows CHECK for anything else.",
+      "use": "chat",
+      "asks": [
+        "is 40 the weight in lb or kg on this shipping sheet",
+        "crew writes depth however they like",
+        "revenue looks tiny because it's in thousands",
+        "lab sent results without saying mg or g"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data",
+        "https://www.stl-training.co.uk/download/forum/40296_FAST-Standard-02c-July-2019.pdf"
+      ]
+    },
+    {
+      "title": "Currency column",
+      "aka": [
+        "Currency field",
+        "Currency code column"
+      ],
+      "plain": [
+        "write next to each amount if it is dollars or euros",
+        "keep yen and pesos from being added together",
+        "which money each price is in"
+      ],
+      "definition": "A separate column that names the currency of each amount, best written as a three-letter ISO 4217 code such as USD, CAD or JPY. It keeps amounts in different currencies from being added together.",
+      "sentence": "Nobody adds up that sheet until it has a currency column, because the Toronto invoices are in Canadian dollars.",
+      "method": "Store the three-letter currency code beside every amount, total each currency separately, and convert only with a stated rate and date.",
+      "prompt": "Add a currency column to this expense list before anybody totals it: hotel 240 (Montreal), train 89 (Lyon), lunch 31.50 (Chicago), taxi 1,900 (Tokyo), airport coffee 6 (no place noted). Use ISO codes. Mark every code that you only inferred from the city, and ask me about the ones you can't settle. Don't convert anything. Then show one subtotal per currency.",
+      "use": "chat",
+      "asks": [
+        "travel expenses from four countries in one sheet",
+        "total mixes canadian and us bucks",
+        "what three letters do i use for swiss francs",
+        "shop sells abroad and the export only shows a number"
+      ]
+    },
+    {
+      "title": "Flag column",
+      "aka": [
+        "Indicator column",
+        "Yes-no column",
+        "Boolean column",
+        "1/0 flag"
+      ],
+      "plain": [
+        "a column with 1 for yes and 0 for no",
+        "mark each row that meets a condition so i can count them",
+        "tick mark field you can add up and average"
+      ],
+      "definition": "A column that holds 1 or 0, or TRUE or FALSE, to show whether something is true for that row. Adding up the ones counts the cases, and averaging them gives the share.",
+      "sentence": "Put in a flag column for weekend shifts, then the average tells you the share straight away.",
+      "method": "Add a column with 1 where the condition is true and 0 where it is not, leave unknown cases blank, and use it to count and find the share.",
+      "prompt": "In my delivery sheet, column A is the order number, B the promised date and C the delivery date, blank while the parcel is on the road. Rows 2 to 900. Write a formula for a flag column in D called late: 1 if it came after the promised date, 0 if it was on time, blank if not delivered. Then give me the formulas for the number of late orders and for their share of delivered orders. What would go wrong if the blanks were zeros?",
+      "use": "chat",
+      "asks": [
+        "how many deliveries came after the promised day",
+        "need something to filter only repeat buyers",
+        "what percent of members have a locker, there's no easy way to count",
+        "formula that puts one if it's overdue and zero otherwise"
+      ],
+      "listed": [
+        "https://www.stl-training.co.uk/download/forum/40296_FAST-Standard-02c-July-2019.pdf"
+      ]
+    },
+    {
+      "title": "Free-text field",
+      "aka": [
+        "Open text field",
+        "Free text column"
+      ],
+      "plain": [
+        "a box on the form where people type whatever they like",
+        "comments in their own words that are hard to count",
+        "answers that are sentences and not choices"
+      ],
+      "definition": "A column where people can type anything, such as a comment or reason. It captures details nobody planned for, but it is hard to count until the answers are grouped into themes or codes.",
+      "sentence": "Keep one free-text field at the end, because the surprises never fit the checkboxes.",
+      "method": "Group the written answers into a few clear themes, count each, keep the exact words beside them, and show the ones that fit nowhere.",
+      "prompt": "These answers come from the free-text field \"Anything we should fix?\" on a hospital visitor form: \"signs in corridor B confusing\", \"couldnt find corridor b\", \"vending machine eats coins\", \"NURSE WAS LOVELY\", \"signs!!\", \"parking 14 dollars for 2 hrs??\", \"none\", \"lost twice, ended up in radiology\". Group them into themes with a count, and keep the exact words next to each theme. Give praise and \"none\" their own groups. Then suggest three checkbox options for the next form, plus one open box.",
+      "use": "chat",
+      "asks": [
+        "300 remarks from visitors and my manager wants numbers",
+        "everybody spells the reason differently",
+        "should i use a dropdown or let them write",
+        "what are people complaining about most in these notes"
+      ],
+      "listed": [
+        "https://healthdatalab.usc.edu/data-terms-glossary/"
+      ]
+    },
+    {
+      "title": "Code list",
+      "aka": [
+        "Value labels",
+        "List of codes"
+      ],
+      "plain": [
+        "what the numbers in the status column stand for",
+        "a key that says 1 means paid and 2 means refunded",
+        "explain the short codes the old system uses"
+      ],
+      "definition": "A list that says what each stored code means, such as 1 for paid and 2 for refunded. Without it, a column of short codes cannot be read or grouped correctly.",
+      "sentence": "Do you have the code list for this? Forty percent of the rows are a \"7\" and I can't tell if that's good.",
+      "method": "Make a table of every code found in the data with its meaning and count, and mark any code whose meaning is not known instead of guessing.",
+      "prompt": "Our parcel table has a column called status_cd with the values 1, 2, 3, 7 and 9. Cedric's old email says 1 is at depot, 2 is out for delivery and 3 is delivered; the other two were added later. Turn this into a code list with four columns: code, meaning, still in use (yes, no or unknown) and who could confirm it. Do not invent a meaning for 7 or 9. Suggest three things in the data that could give a clue, such as which status comes before them.",
+      "use": "chat",
+      "asks": [
+        "status is 1 2 3 7 or 9 and nobody remembers why",
+        "survey download has numbers where the answers should be",
+        "new coworker asks what M, S and X mean in our table",
+        "how to write down the meaning of each letter"
+      ]
+    },
+    {
+      "title": "Nested data",
+      "aka": [
+        "Nested JSON",
+        "Lists inside cells"
+      ],
+      "plain": [
+        "a record that has a whole list tucked inside it",
+        "one order with several items folded into it",
+        "flatten a file that has boxes inside boxes"
+      ],
+      "definition": "Records that contain lists or smaller records, as when one order holds several items. A spreadsheet has only rows and columns, so this kind of data must be flattened first, often into two linked tables.",
+      "sentence": "The web shop sends nested data, so one order turns into three lines once you open it up.",
+      "method": "Flatten records that contain lists into plain linked tables, repeat the parent ID on every child row, and check that parent totals are not counted twice.",
+      "prompt": "Flatten this nested data into two CSV files with Python's standard library. orders.json is a list of records like:\n{\"order\": 5512, \"customer\": {\"name\": \"Hana\", \"city\": \"Tacoma\"}, \"shipping\": 6.50, \"items\": [{\"sku\": \"KIT-2\", \"qty\": 1}, {\"sku\": \"KIT-5\", \"qty\": 3}]}\norders.csv: order, customer_name, customer_city, shipping. items.csv: order, sku, qty. Handle an order with no items and a customer without a city. Write tests for both, plus one that shows the shipping total stays the same after flattening.",
+      "use": "code",
+      "asks": [
+        "api gave me curly brackets inside square brackets",
+        "excel shows the word list or record and not the values",
+        "each customer has three phone numbers in a single entry",
+        "how many tables do i need for orders with many products"
+      ]
+    },
+    {
+      "title": "Data API pull",
+      "aka": [
+        "API export",
+        "Pull data by API"
+      ],
+      "plain": [
+        "have a script fetch the records from an app for me",
+        "get data out of an online service without the download button",
+        "request a page of results at a time until done"
+      ],
+      "definition": "Requesting data straight from an app's programming interface with a script or tool, instead of downloading a file by hand. Results usually come in pages, so you must keep asking until the last one.",
+      "sentence": "The dashboard export stops at a thousand rows, so do an API export and page through the rest.",
+      "method": "Fetch the records page by page until none are left, slow down when the service asks, keep the original replies, and compare the count with the total it reports.",
+      "prompt": "Write pull_bookings.py, a data API pull from https://api.example.com/v1/bookings. Each reply has 100 records, a total_count, and a next_cursor that is null on the last page. Read the key from the BOOKINGS_API_KEY environment variable and never print it. Retry a 429 or 5xx reply up to five times, waiting longer each time. Save the records to bookings.csv and exit with an error if the row count does not equal total_count. Use requests, and fake the server in the tests.",
+      "use": "code",
+      "asks": [
+        "booking site only lets me export 100 lines by hand",
+        "script stopped at the first page and i thought that was all",
+        "how do i download everything from our store software nightly",
+        "got error 429 after a few requests"
+      ],
+      "caution": "Stopping at the first page is the classic mistake; the file looks fine but most records are missing."
+    },
+    {
+      "title": "Data preparation",
+      "aka": [
+        "Data prep",
+        "Preparing the data"
+      ],
+      "plain": [
+        "get my files ready before i start looking for answers",
+        "all the tidying and joining that comes before the charts",
+        "turn three messy lists into one clean table"
+      ],
+      "definition": "The work of collecting, checking, cleaning, joining and shaping data so that it is ready to analyze. It turns several rough files into one trustworthy table built for the question.",
+      "sentence": "Budget a week for data preparation, because the two systems spell every street name differently.",
+      "method": "List the steps from raw files to one clean table that fits the question, in order, with a check after each step.",
+      "prompt": "Plan the data preparation for one question: do people who buy an electric cargo bike come back for service within a year? I have sales.csv (2,100 rows, one per bike), service.xlsx (one tab per month, bike serial number typed by hand, March missing) and a paper list of bikes that were stolen, kept by Kofi. Describe the final table first: one line per bike, with the columns I need. Then give the steps in order, the check after each, and how to treat bikes sold less than a year ago.",
+      "use": "chat",
+      "asks": [
+        "sales in one file and service visits in another, where do i begin",
+        "analyst says 80 percent of the time goes into this part",
+        "notes on paper plus an excel with a tab per month",
+        "is my sheet good enough to give to the ai yet"
+      ],
+      "listed": [
+        "https://assets.datacamp.com/production/repositories/6317/datasets/2cfd3e0b6dcc39fc26f0f7823173d6e082e56031/Data%20Preparation%20in%20Excel%20-%20Course%20Glossary.pdf"
+      ]
+    }
+  ]
+}
