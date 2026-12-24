@@ -1,0 +1,747 @@
+{
+  "topic": "Packages and dependencies",
+  "art": "box",
+  "entries": [
+    {
+      "title": "Dependency",
+      "aka": [
+        "third-party dependency",
+        "external library"
+      ],
+      "plain": [
+        "code written by others that my app needs to run",
+        "the list of libraries my project uses",
+        "it won't start because something isn't installed"
+      ],
+      "definition": "Outside code that a project needs in order to work, such as a library, a framework or another package. The ones you list yourself are direct; the ones they bring along are transitive.",
+      "sentence": "Do we really want another dependency for something we could write in ten lines?",
+      "method": "Avoid adding outside packages. If one is truly needed, say why, how well it is maintained, its size and license, and what we'd write without it.",
+      "prompt": "Before you add any dependency to this project, convince me. It's a SvelteKit app for choir rehearsals with nine packages, and I'm the only developer. I need a date picker, sheet music PDFs shown on a phone, and shuffled seating lists. For each, compare a package with the browser's built-in features and with writing it ourselves: size, last release, license, and what it brings along. I expect at least one \"don't install anything\".",
+      "use": "code",
+      "asks": [
+        "modulenotfounderror no module named requests",
+        "should i write it myself or use a library",
+        "package json what is listed there",
+        "what happens if the author of that code stops",
+        "my little tool needs 300 megabytes of other code"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Transitive dependency",
+      "aka": [
+        "indirect dependency"
+      ],
+      "plain": [
+        "a library I never installed but is there anyway",
+        "my package brings its own packages with it",
+        "the security warning names something I don't recognize"
+      ],
+      "definition": "A package you did not ask for, which gets installed because one of your dependencies needs it. Much of a project's installed code often arrives this way, and so do many security warnings.",
+      "sentence": "We never installed that parser, it's a transitive dependency of the PDF library.",
+      "method": "List the packages I never chose myself but that get installed anyway. Show which of mine brings in each one, through which chain, and how to update or replace it.",
+      "prompt": "npm audit complains about a package called braces, which I have never installed, so it must be a transitive dependency. The project is an Express API for land surveyors. Use npm ls to find out who brings it in and through which chain. Then compare three ways out: update the parent, add an override, or replace the parent. Make the smallest change that removes the bad version, and run the tests.",
+      "use": "code",
+      "asks": [
+        "i added 5 things and node modules has 900",
+        "log4j is inside our product and nobody chose it",
+        "left pad broke half the internet",
+        "override a version deep down",
+        "who brought this package in"
+      ],
+      "listed": [
+        "https://nesbitt.io/2026/01/13/package-manager-glossary"
+      ]
+    },
+    {
+      "title": "Development dependency",
+      "aka": [
+        "dev dependency"
+      ],
+      "plain": [
+        "tools I need while coding but not in the finished app",
+        "the testing library shouldn't go to customers",
+        "packages only for my own computer"
+      ],
+      "definition": "A package needed only to build, test or check the code, not to run the finished program. Listing these separately keeps them out of the version you ship.",
+      "sentence": "Move the test runner to the dev dependencies, because the live server has no use for it.",
+      "method": "Separate the packages needed to run the app from those needed only to build or test it, and install only the first group in production.",
+      "prompt": "Sort our package.json. Everything sits under dependencies, so the Docker image for our ferry crew roster weighs 1.1 GB. For each package, decide whether it runs in production or is a development dependency, such as test tools, type definitions and linters. Go by the imports in the code, not by the names. Then change the Dockerfile to a two-stage build that installs production packages only, start the container, call /health, and report the new size.",
+      "use": "code",
+      "asks": [
+        "npm install save dev when",
+        "pytest and black should not be on the server",
+        "docker image too big because of eslint",
+        "typescript only while building",
+        "split requirements into two files"
+      ],
+      "listed": [
+        "https://nesbitt.io/2026/01/13/package-manager-glossary"
+      ]
+    },
+    {
+      "title": "Peer dependency",
+      "aka": [],
+      "plain": [
+        "the plugin expects me to already have the main library",
+        "the installer says two packages can't agree on a version",
+        "two copies of React cause weird errors"
+      ],
+      "definition": "A package that a plugin or library needs but expects your project to provide, in a matching version. That way both use one shared copy instead of each bringing its own.",
+      "sentence": "The calendar plugin lists React 18 as a peer dependency, so it complains because we're on 19.",
+      "method": "Check which main library versions each plugin expects, find the clash, and suggest versions that fit together instead of forcing the install.",
+      "prompt": "npm install stops with ERESOLVE: our date grid wants React 17 or 18 as a peer dependency, and our standing desk configurator is on React 19. People online say to add --legacy-peer-deps. What does that flag really do, and what could go wrong? Look for a newer grid version first, then a maintained alternative, then going back to React 18. Compare effort and risk, and choose one. Don't run anything yet.",
+      "use": "code",
+      "asks": [
+        "eresolve unable to resolve tree",
+        "legacy flag to force the install",
+        "invalid hook call in react",
+        "my eslint plugin wants eslint 9",
+        "i publish a react widget do i bundle react"
+      ],
+      "listed": [
+        "https://nesbitt.io/2026/01/13/package-manager-glossary"
+      ]
+    },
+    {
+      "title": "Dependency graph",
+      "aka": [
+        "dependency tree"
+      ],
+      "plain": [
+        "a map of which package needs which",
+        "see everything that gets installed and why",
+        "find libraries that appear twice in my project"
+      ],
+      "definition": "A map of every package a project uses and which packages need which others. It explains why something is installed, where versions clash and what an update will touch.",
+      "sentence": "Look at the dependency graph: three different date libraries, and we only chose one of them.",
+      "method": "Map which parts need which others, directly and indirectly. Point out duplicates, loops and the one piece that most others rely on.",
+      "prompt": "What's strange about the dependency graph of this Gradle project? It's the Android app for ski patrollers, and the download grew from 18 to 47 MB in a year. Run ./gradlew app:dependencies for the release configuration. List packages that appear in two versions, big ones brought in by small features, and anything only the tests should need. Which three cuts would save the most?",
+      "use": "code",
+      "asks": [
+        "npm ls and pipdeptree",
+        "why is lodash here",
+        "circular import between two packages",
+        "draw what depends on what for our licenses review",
+        "diamond where two want different releases"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Dependency hell",
+      "aka": [
+        "Dependency conflict"
+      ],
+      "plain": [
+        "two packages each demand a different version of a third",
+        "fixing one install error only brings up another",
+        "the packages in my project fight with each other"
+      ],
+      "definition": "The mess when a project's packages need versions that cannot exist together, so nothing installs or runs. The classic case is a diamond: two packages share a third but ask for different versions, and the resolver, the tool that picks versions, gives up.",
+      "sentence": "We lost all of Monday to dependency hell, just because the PDF package wanted an older image package.",
+      "method": "Find which packages disagree and over what, then propose the smallest set of version changes that satisfies all of them. Don't silence the conflict with forced installs.",
+      "prompt": "Help me out of dependency hell in a Python 3.12 project, a quoting tool for a solar panel installer. pip says our roof map package needs numpy below 2, while the shading package needs numpy 2.1 or newer. Draw the conflict as a small tree, check on PyPI whether any released version of either package accepts the other's range, and list my options from least to most risky. Change nothing until I pick one. No forced installs and no deleted version limits.",
+      "use": "code",
+      "asks": [
+        "npm keeps yelling eresolve every time i add a chart tool",
+        "pip refuses because numpy is too new for something else",
+        "spent all afternoon on this and my app still will not start",
+        "upgraded the date picker and the login screen broke"
+      ]
+    },
+    {
+      "title": "Dependency locking",
+      "aka": [
+        "lockfile",
+        "lock file",
+        "version locking"
+      ],
+      "plain": [
+        "make sure everyone gets the same library versions",
+        "it installed a newer package and broke overnight",
+        "write down the exact versions we tested"
+      ],
+      "definition": "Recording the exact version of every installed package, including indirect ones, in a lockfile. Everyone who installs from that file, and the server too, gets the same versions until someone updates it on purpose.",
+      "sentence": "Someone deleted the lockfile to fix a conflict, and now half the packages have jumped a version.",
+      "method": "Fix the exact version of every package, save that record with the code, and install strictly from it on the server.",
+      "prompt": "Yesterday's deploy broke although nobody changed any code: a small package had released a new version overnight. Set up dependency locking for our Python service that sends frost warnings to roof thatchers. Use uv, commit uv.lock, and make the Dockerfile and CI install with --locked, so they fail if the file is out of date. Write five lines for the README: how to add a package, how to update one, and what to do when two branches both change the lockfile.",
+      "use": "code",
+      "asks": [
+        "works for me but new colleague gets different versions",
+        "should i commit package lock json",
+        "npm ci or npm install",
+        "poetry lock conflict in git",
+        "pip freeze into requirements"
+      ],
+      "listed": [
+        "https://nesbitt.io/2026/01/13/package-manager-glossary"
+      ]
+    },
+    {
+      "title": "Version pinning",
+      "aka": [
+        "Dependency pinning",
+        "Pinned version",
+        "Pinned dependency"
+      ],
+      "plain": [
+        "keep a package at one exact number so nothing changes behind my back",
+        "write 4.2.1 instead of anything from 4 up",
+        "stay on the release that works"
+      ],
+      "definition": "Fixing a dependency to one exact version, such as 4.2.1, instead of a range like ^4.2. Every install then gets the same code, but fixes no longer arrive by themselves, so someone must raise the number on purpose.",
+      "sentence": "Does anybody remember why the barcode reader is on a pinned version from two years ago?",
+      "method": "Set each dependency to the exact version tested now, note why any old one is held back, and suggest how often to review them.",
+      "prompt": "Use version pinning for one package only. Our print shop's order script is Python, and its PDF package works at 3.4.1; 3.5 cuts the last line off every page. Set it to exactly 3.4.1 in requirements.txt, with a comment that says why and links the bug report. Leave the other version ranges as they are. Tell Dependabot to skip only this package, and add a test that fails if another version is installed. When I try a newer one in three months, what should I check first?",
+      "use": "code",
+      "asks": [
+        "script ran fine yesterday and today it crashes though i touched nothing",
+        "how do i freeze requirements.txt",
+        "a library author shipped something bad overnight and we picked it up",
+        "should i remove the little caret in front of the numbers"
+      ],
+      "caution": "A pin also holds back security fixes, so review pinned packages on a schedule."
+    },
+    {
+      "title": "Vendoring",
+      "aka": [
+        "vendored dependency",
+        "vendored code"
+      ],
+      "plain": [
+        "copy the library's code right into my project",
+        "keep working even if the download site disappears",
+        "put someone else's code in my own repo"
+      ],
+      "definition": "Copying third-party code into your own repository, often in a folder named vendor, instead of downloading it at install time. Builds then work offline, but you must bring in updates and security fixes yourself.",
+      "sentence": "We're vendoring that parser, because the author took it offline twice last year.",
+      "method": "Keep a copy of the outside code in my project, record its origin, version and license, and don't edit the copy directly.",
+      "prompt": "The cash register program in our clock repair shop never touches the internet, so I want vendoring for all three Go modules it uses. Run go mod vendor, commit the result, and make the build fail if vendor/ and go.mod disagree. Then write down a routine for security fixes: who checks for them, how often, and with which commands.",
+      "use": "code",
+      "asks": [
+        "go mod has a folder for this",
+        "build machine has no internet",
+        "author deleted his library from npm",
+        "we changed two lines in a library and want to keep it",
+        "commit node modules yes or no"
+      ],
+      "listed": [
+        "https://nesbitt.io/2026/01/13/package-manager-glossary"
+      ]
+    },
+    {
+      "title": "Package",
+      "aka": [
+        "software package"
+      ],
+      "plain": [
+        "ready-made code I can install with one command",
+        "a bundle with a name and a version number",
+        "wrap my script so others can install it"
+      ],
+      "definition": "A bundle of code with a name, a version number and a list of what it needs, ready to be installed by a tool. Registries such as npm and PyPI host them for download.",
+      "sentence": "Turn that script into a package, so the other teams can install it instead of copying the file.",
+      "method": "Wrap my code so others can install it with one command: name, version, license, short description, what it needs, and one usage example.",
+      "prompt": "Turn my single file, gradebook.py, into a Python package that other school principals can install. It has one useful function, weighted_average(), and a small command line. Use pyproject.toml and a src layout, start at version 0.1.0 under the MIT license, and add one test and a README with a ten-line example. Build it, install it into a fresh environment, and run the example to prove that it works. Suggest three names that say what it does. Don't upload anything.",
+      "use": "code",
+      "asks": [
+        "how do i publish my python code on pypi",
+        "what is inside node modules folder",
+        "name already taken on npm",
+        "give my helper script to the whole team properly",
+        "make a deb for ubuntu"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Package manager",
+      "aka": [
+        "dependency manager"
+      ],
+      "plain": [
+        "the tool that downloads libraries for me",
+        "install and update programs with one command",
+        "what is npm or pip anyway"
+      ],
+      "definition": "A tool that installs, updates and removes packages, along with everything they need, and keeps track of versions. Examples are npm for JavaScript, pip for Python and apt for Debian and Ubuntu Linux.",
+      "sentence": "Never mix two package managers in one project, or you end up with two lockfiles that disagree.",
+      "method": "Use the install tool this project already uses, don't switch or mix tools, and show the exact command before changing anything.",
+      "prompt": "What is a package manager, and why does every tutorial use a different one? I train boxers for a living, and I'm making a round timer in JavaScript on a Mac. One guide says npm, another pnpm, a third Homebrew. Explain it with one comparison from a boxing gym, then give me the three commands I need this week.",
+      "use": "chat",
+      "asks": [
+        "npm or yarn or pnpm",
+        "apt get and brew",
+        "pip command not found",
+        "how do i get rid of all the libraries i do not use",
+        "winget or chocolatey to set up a new laptop"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Systems, apps and updates"
+        }
+      ]
+    },
+    {
+      "title": "Clean install",
+      "aka": [
+        "Frozen lockfile install"
+      ],
+      "plain": [
+        "wipe the downloaded packages and fetch them again",
+        "get exactly the same files the build server gets",
+        "start over with nothing left from before"
+      ],
+      "definition": "Removing all installed packages and installing again exactly what the lockfile lists, with no version changes allowed. Developers and build servers then run identical code, and the command fails if manifest and lockfile disagree.",
+      "sentence": "Do a clean install first, and if it still crashes we'll look at your code.",
+      "method": "Install exactly what the lockfile lists into an empty folder, never rewrite the lockfile, and stop with a clear message if it doesn't match the manifest.",
+      "prompt": "The build passes for Bronwyn and fails for everyone else. I suspect a package left over in one node_modules folder. Change our GitHub Actions job and the README setup steps so both do a clean install with npm ci on Node 24. Then give me one command that lists packages on disk that the lockfile doesn't know. Don't regenerate package-lock.json.",
+      "use": "code",
+      "asks": [
+        "it runs for my coworker but not on my laptop",
+        "delete node_modules and try again, does that really help",
+        "github actions fails while everything is green here",
+        "what does npm ci do that the normal one doesn't"
+      ],
+      "source": "https://docs.npmjs.com/cli/v11/commands/npm-ci"
+    },
+    {
+      "title": "Package registry",
+      "aka": [
+        "Package repository",
+        "Package index"
+      ],
+      "plain": [
+        "the big online place where npm or pip gets code from",
+        "where do i put my own library so others can install it",
+        "a shelf for code that only our company may use"
+      ],
+      "definition": "A server where packages are published and from which tools download them, such as npm's for JavaScript or PyPI for Python. A private registry does the same for internal packages that outsiders must not see.",
+      "sentence": "Which package registry did this come from, the public one or ours?",
+      "method": "Set up publishing and installing from the right server for each package name, keep access tokens out of the code, and make internal names impossible to fetch from the public one.",
+      "prompt": "Three of our apps copy the same date and currency helpers by hand. Set up a private package registry on GitHub Packages for the scope @millbrook, publish the helpers there as one internal package, and install it in all three. Write an .npmrc that sends only this scope to the private registry and everything else to the public one, with the token read from an environment variable. Publish on version tags. Done means: a fresh clone installs with nothing but the token set.",
+      "use": "code",
+      "asks": [
+        "tired of copying the same helper file into four apps",
+        "how does pip know which website to look at",
+        "can i share a module with my team without making it public",
+        "404 when i try to add our in-house logger"
+      ]
+    },
+    {
+      "title": "Package manifest",
+      "aka": [
+        "Manifest file"
+      ],
+      "plain": [
+        "the file that says what my project is called and what it needs",
+        "that json file at the top of every node project",
+        "the list the installer reads first"
+      ],
+      "definition": "The file at the root of a project that states its name, version, dependencies and often its scripts, such as package.json or pyproject.toml. The package manager reads it to know what to install; the lockfile records what it chose.",
+      "sentence": "The manifest file still says MIT license, and legal noticed before we did.",
+      "method": "Keep the project's name, version, license, supported runtime and direct dependencies accurate in one file, with development tools listed separately and nothing listed that the project no longer uses.",
+      "prompt": "Read this package manifest the way a customs officer reads a declaration. It belongs to a small React app where a tailor books fittings. For every line, say what it does in plain words. Then flag developer tools listed as normal dependencies, scripts nobody calls, missing fields, and anything that would let me publish it by accident. Finish with the corrected file. [paste package.json]",
+      "use": "code",
+      "asks": [
+        "opened a strange text document full of curly brackets and version numbers",
+        "am i allowed to edit it by hand",
+        "someone cloned my repo and npm install did nothing",
+        "where do i write that this app wants node 24"
+      ]
+    },
+    {
+      "title": "Semantic versioning",
+      "aka": [
+        "SemVer"
+      ],
+      "plain": [
+        "what do the three numbers in a version mean",
+        "is it safe to go from 2.3 to 3.0",
+        "choose the next number for my release"
+      ],
+      "definition": "A numbering rule for releases, written major.minor.patch. Raise the major number for changes that break existing use, the minor for new features that don't, and the patch for bug fixes only.",
+      "sentence": "We follow semantic versioning, so removing that option means 5.0.0, not 4.9.0.",
+      "method": "Decide the next release number by what changed: breaking changes raise the first number, new features the second, fixes the third. Give the reason.",
+      "prompt": "Our library is at 2.7.3 and follows semantic versioning. Ready to ship: a crash fix when a compost bin has no sensor; a new optional parameter called unit; readTemp() now returns Celsius instead of Fahrenheit; a faster sort with the same results. What should the next version be, and which single change decides that? Label each one as major, minor or patch. Then show how I could release the harmless ones today and keep the rest for later.",
+      "use": "chat",
+      "asks": [
+        "1.9 to 1.10 which is newer",
+        "i fixed a typo is that 1.0.1",
+        "when do i release 2.0",
+        "renamed a function so how do i number it",
+        "version 0 point something means what"
+      ],
+      "caution": "Below 1.0.0 anything may change, and authors sometimes break things by mistake, so test every update.",
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://realpython.com/ref/software-engineering-glossary/"
+      ]
+    },
+    {
+      "title": "Version range",
+      "aka": [
+        "version constraint",
+        "version specifier",
+        "semver range"
+      ],
+      "plain": [
+        "what does the little hat before the number mean",
+        "allow small updates but not big ones",
+        "which versions of a library will my project accept"
+      ],
+      "definition": "A rule for which versions of a package a project accepts. In npm, the caret in ^1.4.2 allows newer versions below 2.0.0, while the tilde in ~1.4.2 allows only newer 1.4 releases.",
+      "sentence": "Tighten the version range on the database driver, because the last minor release changed how it handles time zones.",
+      "method": "Choose how widely each package may update. Accept fixes automatically, hold back risky ones, and explain each rule in plain words.",
+      "prompt": "Tell me exactly which versions each npm version range accepts: ^4.17.1, ~4.17.1, ^0.3.2, >=2 <3, 1.x, *, and plain 5.0.0. Use a table with the lowest and highest accepted version. Explain why ^0.3.2 behaves differently from ^4.17.1, because that one confuses me most. The project handles live bids for an auctioneer: which two would you tighten, and to what?",
+      "use": "chat",
+      "asks": [
+        "tilde or caret in package json",
+        "requests>=2.28,<3 what does it say",
+        "pin exactly or allow newer",
+        "star as the number is that risky",
+        "build pulled 5.0 although i wanted 4"
+      ],
+      "source": "https://docs.npmjs.com/cli/v6/using-npm/semver"
+    },
+    {
+      "title": "Release candidate",
+      "aka": [
+        "RC"
+      ],
+      "plain": [
+        "almost finished version that testers try before the real one",
+        "what we would ship tomorrow if nobody finds a serious bug"
+      ],
+      "definition": "A version believed ready to ship, handed out for a last check. If no serious bug appears, it becomes the final release. Alpha and beta versions come earlier; all of them are called pre-release versions.",
+      "sentence": "RC two has been quiet for five days, so let's tag it and go home.",
+      "method": "Freeze features, allow only fixes for serious bugs, number each candidate build, and promote the exact code that passed testing.",
+      "prompt": "Set up release candidates for our npm package, a booth planner used by county fairs, in GitHub Actions. A tag like v3.0.0-rc.1 runs the full tests and publishes under the npm tag \"next\", so nobody gets it by default. When I approve, the same code goes out as 3.0.0 under \"latest\", with only the version number changed. Any fix means a new rc number. Show me the workflow file and the exact commands for one full round, from rc.1 to final.",
+      "use": "code",
+      "asks": [
+        "is it ok to use 5.0.0-rc.2 on my live site",
+        "we want volunteers to try the new app a week early",
+        "beta is over, what is the step before launch",
+        "how do i let a few customers have it without everyone getting it"
+      ],
+      "caution": "Every fix makes a new candidate; don't slip a last-minute change into the final version untested."
+    },
+    {
+      "title": "Long-term support",
+      "aka": [
+        "LTS",
+        "LTS release"
+      ],
+      "plain": [
+        "the edition that keeps getting fixes for years",
+        "which node should i choose for something that must run a long time",
+        "the calm version instead of the newest one"
+      ],
+      "definition": "A version whose makers promise fixes, mostly for security and serious bugs, over a long fixed period, often several years. New features go to other releases; this one suits systems that should change as little as possible.",
+      "sentence": "Put the ticket machines on the LTS release and leave them alone until spring after next.",
+      "method": "Choose versions with a published long support period for anything that runs unattended, and note when that support ends and what the next step up is.",
+      "prompt": "An elevator technician's control room will run our Node.js service for about six years, with one maintenance visit a year. No single long-term support version lasts that long, so plan the moves. Look up Node's official release schedule, link it, and build a table: year, LTS version in use, date its support ends, what to upgrade at that visit. Where a date isn't published yet, say so instead of guessing.",
+      "use": "chat",
+      "asks": [
+        "ubuntu download page offers two and i don't know the difference",
+        "picking java for a machine nobody will touch until 2030",
+        "my host wants an even number, why",
+        "do i need the latest features or something that won't surprise me"
+      ],
+      "caution": "Long means a stated period, not forever; look up the end date before you choose.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Systems, apps and updates"
+        }
+      ]
+    },
+    {
+      "title": "End of life",
+      "aka": [
+        "EOL",
+        "End of support"
+      ],
+      "plain": [
+        "the day the makers stop fixing this version",
+        "is it safe to run software that nobody updates anymore"
+      ],
+      "definition": "The date after which a version gets no more fixes, not even for security holes. The software keeps running, which hides the risk: any weakness found after that day stays open.",
+      "sentence": "That database reached end of life in the spring, and the auditor will ask about it on the first morning.",
+      "method": "List every runtime, framework and system with its last day of fixes, sort by nearest date, and plan each move before that day. Give a source for each date.",
+      "prompt": "Check these for end of life: Python 3.9, Django 4.2, PostgreSQL 14, Ubuntu 22.04, Redis 7.2, Node 20. Look up every date in the maker's own documentation, link it, and write \"not found\" rather than guess. Sort by date, nearest or already past first. For each one, name the version to move to and the first thing likely to break. We are two developers, so tell me what to do this month and what can wait.",
+      "use": "chat",
+      "asks": [
+        "still on python 3.8, is that bad",
+        "auditor flagged our old ubuntu box",
+        "php host sent a scary letter about upgrading by march",
+        "vendor says our database is too ancient for a patch"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Systems, apps and updates"
+        }
+      ]
+    },
+    {
+      "title": "Breaking change",
+      "aka": [
+        "Backward-incompatible change"
+      ],
+      "plain": [
+        "an update that forces everyone who uses my code to edit theirs",
+        "renamed a function and other people's programs stopped working"
+      ],
+      "definition": "A change to a library, API or file format that makes existing callers fail or behave differently until they update their own code. Renaming a field, removing an option or changing a default can all be one.",
+      "sentence": "Renaming that field is a breaking change for the locksmiths' app, so it waits for version five.",
+      "method": "Flag anything that would make existing callers fail: removed or renamed names, new required inputs, changed defaults or types. Prefer adding beside the old form over replacing it.",
+      "prompt": "Review this pull request for one thing only: breaking changes to our public orders API. The cash register of a second-hand uniform shop still calls it and can't be updated until next summer. Look for removed or renamed fields, new required inputs, and changed types, defaults, error codes or sort order. For each, give the line, what the register would do, and a way to add the new thing without touching the old. If there are none, say \"none found\".",
+      "use": "code",
+      "asks": [
+        "customers' apps crashed right after we shipped",
+        "want to drop an old api setting, who will scream",
+        "do i bump to 3.0 or 2.5",
+        "the plugin author changed the settings and my site went blank"
+      ]
+    },
+    {
+      "title": "Dependency update",
+      "aka": [
+        "Dependency upgrade"
+      ],
+      "plain": [
+        "bring old packages up to date without breaking the app",
+        "raise the numbers in small safe steps"
+      ],
+      "definition": "Moving a project's packages to newer versions to get fixes, security patches and features. Small frequent steps are easier to test than one big jump, and bots can propose each new version automatically.",
+      "sentence": "Friday's dependency update took ten minutes; the one we skipped for two years took a week.",
+      "method": "Update one package or one small group at a time, read its changelog for breaking changes, run the tests after each step, and keep every step easy to undo.",
+      "prompt": "We are 31 packages behind in a Vue app that crane operators use to log lifts. Plan the dependency updates: patch and minor versions together in one pull request, then each major version alone. For every major one, quote the changelog lines that affect our code and name the files. Do only the first group now, run tests and build, then report.",
+      "use": "code",
+      "asks": [
+        "github says 14 vulnerabilities, where do i start",
+        "haven't touched this project in two years",
+        "renovate opens thirty pull requests every monday",
+        "is it better to jump straight to react 19 or go slowly"
+      ]
+    },
+    {
+      "title": "Dependency audit",
+      "aka": [
+        "dependency scanning",
+        "software composition analysis",
+        "SCA"
+      ],
+      "plain": [
+        "check if any library I use has known security holes",
+        "the install says 14 vulnerabilities and I'm scared",
+        "find old or abandoned packages in my project"
+      ],
+      "definition": "Checking every installed package against lists of known security holes, and often for risky licenses or abandoned projects. A finding means the package has a problem, not always that your code is open to attack.",
+      "sentence": "The dependency audit found one serious hole, and we do call that function, so it gets fixed today.",
+      "method": "Check my outside packages for known problems. For each, say whether my code actually uses the risky part, and put the real dangers first.",
+      "prompt": "npm audit reports 23 vulnerabilities in our shower grab rail store: 4 low, 12 moderate, 6 high, 1 critical. Nobody knows what to do with that. Turn this dependency audit into a plan. For every high and critical item, find out whether it runs in production or only in tests, whether our code reaches the risky function, and whether a safe version exists. Don't run npm audit fix --force. Sort the results into fix today, fix this month, and accept with a written reason, with a link to the advisory for each.",
+      "use": "code",
+      "asks": [
+        "npm says 3 critical what do i do",
+        "is one of the 300 packages in my shop known to be hacked",
+        "client asks for proof that our libraries are safe",
+        "pip check for cve",
+        "library with last commit in 2017 still ok"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Dependency bloat",
+      "aka": [],
+      "plain": [
+        "too many packages for such a small app",
+        "my project pulls in half the internet to format a date",
+        "throw out the ones we stopped using"
+      ],
+      "definition": "Carrying more packages, or heavier ones, than the job needs: unused leftovers, two that do the same thing, a giant one used for a single function. It slows installs, enlarges downloads and adds risk.",
+      "sentence": "Most of our dependency bloat came from trying six chart packages and deleting none of them.",
+      "method": "Find packages that are unused, duplicated or used for one small thing, show the size of each, and propose removing, replacing or keeping it, with the risk.",
+      "prompt": "Our seed packet shop sells 19 products and ships a 2.4 MB JavaScript bundle. Hunt down the dependency bloat. Measure each package's share of the minified bundle, check package.json for things no file imports, and spot pairs that do the same job, such as two date libraries. Propose cuts that bring us under 600 KB, biggest saving first. Remove only the unused ones now, one commit each, with tests passing every time.",
+      "use": "code",
+      "asks": [
+        "node_modules is 900 mb for a contact page",
+        "site takes nine seconds to load on a phone",
+        "we have both moment and dayjs, which one goes",
+        "npm install is slower than making lunch"
+      ]
+    },
+    {
+      "title": "Typosquatting",
+      "aka": [],
+      "plain": [
+        "a fake package named almost like the real one",
+        "one wrong letter in the install command and i get malware",
+        "lookalike names set up to catch my mistakes"
+      ],
+      "definition": "Publishing a harmful package, or registering a web address, whose name is one slip away from a trusted one, so that typing mistakes bring in victims. The code often steals passwords or keys during installation.",
+      "sentence": "Read the name twice, because typosquatting only needs you to be tired once.",
+      "method": "Before adding any package, check that its exact name, publisher, age, downloads and source repository match the well-known project. Stop and warn me if anything looks off.",
+      "prompt": "Write a CI check in Python that guards our repo against typosquatting. When a pull request adds a package to package.json, compare its name with the popular npm names in trusted.txt. Fail if it is not on the list but one edit away from a listed name, or two edits for names over seven letters. Two swapped letters count as one edit. Also fail if it was first published less than 30 days ago. Explain each failure in one line. Test a swapped letter, a missing hyphen and an honest new name.",
+      "use": "code",
+      "asks": [
+        "i typed reqeusts by accident, am i infected",
+        "is this the genuine library or a copy",
+        "chatgpt suggested something with only 12 downloads",
+        "how do i protect juniors from grabbing the wrong thing"
+      ],
+      "caution": "AI assistants sometimes invent package names, and attackers register those too, so verify every suggested install.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Scams and phishing"
+        }
+      ]
+    },
+    {
+      "title": "Supply chain attack",
+      "aka": [
+        "software supply chain attack"
+      ],
+      "plain": [
+        "hackers hide bad code in a library I install",
+        "they didn't break in to us but to a tool we use",
+        "a fake package with almost the right name"
+      ],
+      "definition": "An attack that reaches you through something you trust and install, such as a library, an update or a build tool. One form, dependency confusion, tricks the installer into taking a public package instead of your private one.",
+      "sentence": "After that supply chain attack, we stopped installing packages that were less than a week old.",
+      "method": "Check what outside code can run during install and build, who controls it, and how we would notice tampering. List the cheapest protections first.",
+      "prompt": "Review this repo as a defender: how could a supply chain attack reach us? We sell travel cribs, run Node, and deploy with GitHub Actions. Look for private package names that a stranger could register publicly, scripts that run on install, actions pinned to a tag instead of a commit hash, and tokens with more rights than they need. Rank the findings by likelihood and harm, give the fix and its effort for each, and change nothing until I've read them.",
+      "use": "code",
+      "asks": [
+        "npm package started to steal crypto wallets",
+        "solarwinds what happened there",
+        "is it safe to update right after a release",
+        "i mistyped the pip name and now my laptop acts strange",
+        "maintainer account was taken over and we got malware"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Malware and attacks"
+        }
+      ]
+    },
+    {
+      "title": "Software bill of materials",
+      "aka": [
+        "SBOM"
+      ],
+      "plain": [
+        "an ingredients list for our app",
+        "a customer asks what components are inside our software",
+        "find out quickly if we use the broken library"
+      ],
+      "definition": "A complete list of the components inside a piece of software, with versions, suppliers and licenses, like the ingredients on a food label. When a flaw is announced, you can check quickly whether you ship it.",
+      "sentence": "The hospital won't sign until we send a software bill of materials for the device.",
+      "method": "List every component in my product with its version, supplier and license, in a standard format, and update the list with each release.",
+      "prompt": "A customs warehouse is our biggest client, and they now want a software bill of materials with every release. Our product is a Java 21 service in a Docker image, built with Maven. Generate the SBOM as CycloneDX JSON in CI, cover both the Java libraries and the packages in the base image, and attach it to the release. Then write half a page for their purchasing officer, who isn't technical: what it is, what it proves, and what it doesn't.",
+      "use": "code",
+      "asks": [
+        "government tender wants a cyclonedx or spdx file",
+        "which of our 40 products contain log4j",
+        "hospital buyer asks for every part of our device software",
+        "generate a parts inventory from my docker image",
+        "eu cyber resilience act what do i have to list"
+      ],
+      "listed": [
+        "https://realpython.com/ref/software-engineering-glossary/"
+      ]
+    },
+    {
+      "title": "Virtual environment",
+      "aka": [
+        "venv",
+        "virtualenv",
+        "isolated environment"
+      ],
+      "plain": [
+        "keep each Python project's libraries apart",
+        "installing for one project broke another one",
+        "a private box of packages for this folder"
+      ],
+      "definition": "A separate folder of packages for one project, usually in Python, kept apart from the system and from other projects. Two projects can then use different versions of the same library without clashing.",
+      "sentence": "Activate the virtual environment first, otherwise you're installing it for the whole computer.",
+      "method": "Keep this project's packages in their own folder, apart from the rest of my computer, and list them in a file others can install from.",
+      "prompt": "I'm a weather forecaster who inherited two Python scripts. One needs pandas 1.5, the other pandas 2.2, and fixing one keeps breaking the other. Show me how to give each its own virtual environment on Windows 11 with PowerShell: create, activate, install, save the package list, and leave. How can I tell which one is active? Skip conda and Docker.",
+      "use": "code",
+      "asks": [
+        "pip install broke my ubuntu python",
+        "one script needs pandas 1 and another pandas 2",
+        "what does activate do in the terminal",
+        "externally managed environment error",
+        "vs code uses the wrong interpreter for my homework"
+      ],
+      "listed": [
+        "https://docs.python.org/3.12/glossary.html"
+      ]
+    },
+    {
+      "title": "Version manager",
+      "aka": [
+        "Runtime version manager"
+      ],
+      "plain": [
+        "have two node editions on one laptop and switch between them",
+        "let each project pick its own python"
+      ],
+      "definition": "A tool such as nvm, pyenv or mise that installs several versions of a language side by side and switches between them per project. A small file in the project, such as .nvmrc, says which one to use.",
+      "sentence": "You'll want a version manager before you touch the old billing repo; it only runs on Ruby 2.7.",
+      "method": "Add a file that fixes the language version for this project, make local setup and the build server read that same file, and fail early when the wrong version runs.",
+      "prompt": "I'm on a Mac with one Node install and two projects: an old one for a bookbinder that needs Node 16, and a new one on 24. Set me up with a version manager. Compare nvm, fnm and mise in three lines, pick one, and give the exact commands. Add the file each project needs, so the switch happens by itself when I enter the folder, and show how to check that it worked.",
+      "use": "code",
+      "asks": [
+        "old client site needs ruby 2.7 and my new one needs 3.4",
+        "brew upgraded node and everything broke",
+        "is nvm worth it for a beginner",
+        "how do teammates end up on identical java"
+      ]
+    },
+    {
+      "title": "Zero-dependency",
+      "aka": [
+        "Dependency-free",
+        "No external dependencies"
+      ],
+      "plain": [
+        "build it without installing anything",
+        "use only what comes with the language",
+        "one file i can copy and run anywhere"
+      ],
+      "definition": "Code that uses only what the language and platform already provide, with no installed packages. There is less to update, audit and break, but you write and maintain things a package would have given you.",
+      "sentence": "I'd like the setup script to stay zero-dependency, since half our sites are offline.",
+      "method": "Use only the standard library and built-in platform features, install nothing, and tell me where that choice costs extra code or misses an edge case.",
+      "prompt": "Write a zero-dependency Node 24 script, one file, that reads meals.csv from a community kitchen and prints meals served per weekday. Built-in modules only. Handle quoted commas, an empty file and a missing column with clear messages. Put tests in a second file using node:test. At the end, tell me where a real CSV package would do better.",
+      "use": "code",
+      "asks": [
+        "the server has no internet, how do i get my tool on it",
+        "do i need lodash for one tiny thing",
+        "want a html page that still opens in ten years",
+        "it dept won't let me download libraries"
+      ]
+    }
+  ]
+}

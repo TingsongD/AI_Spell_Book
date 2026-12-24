@@ -1,0 +1,1216 @@
+{
+  "topic": "CSS and layout",
+  "art": "layout",
+  "entries": [
+    {
+      "title": "CSS",
+      "aka": [
+        "Cascading Style Sheets"
+      ],
+      "plain": [
+        "the code that makes a web page look nice",
+        "change colors and fonts on my site",
+        "move things around on the page without changing the words"
+      ],
+      "definition": "The language that sets how a web page looks: colors, fonts, spacing, layout and simple animation. HTML says what is on the page, and these rules say how it appears on each screen.",
+      "sentence": "The HTML is fine, it just has no CSS yet, so it looks like a page from 1995.",
+      "method": "Change only how the page looks, not its content or behavior. Keep the rules short, grouped and commented, and reuse existing colors and sizes.",
+      "prompt": "Style this plain page for our choir with CSS only; I can't change the HTML, because it comes from another system. I'd like readable serif headings, a comfortable line length, one accent color, and a rehearsal timetable that is easy to read on a phone. It should also print cleanly on one A4 sheet. Group the rules by section with a short comment above each, since Fergus will maintain it and he's new to this. [paste the HTML]",
+      "use": "code",
+      "asks": [
+        "my page is black text on white how do I style it",
+        "learn html done what comes next",
+        "round corners and shadows on my boxes",
+        "background picture for my first homepage"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "CSS selector",
+      "aka": [
+        "selector"
+      ],
+      "plain": [
+        "choose which parts of the page a style rule changes",
+        "make only the links in the menu blue",
+        "target every second row of a table"
+      ],
+      "definition": "The first part of a CSS rule, a pattern that picks which elements get the style: by tag, class, id, position or state. For example, nav a means every link inside the navigation.",
+      "sentence": "That CSS selector is too wide, so it turned every link in the footer red as well.",
+      "method": "Target elements with short, clear class names instead of long chains that break when the page structure changes.",
+      "prompt": "Which CSS selector do I need? In a night bus timetable I want to style every second row, the row that has data-now, links that go to another website, empty cells, and any row that contains a \"canceled\" badge. Give one line for each and tell me how to read it aloud in plain English. Then quiz me with three new ones.",
+      "use": "code",
+      "asks": [
+        "what do the dot and the hash in front of a name mean",
+        "style only the first paragraph of each article",
+        "links in the footer should be gray but others not",
+        "every other line in my price list should be shaded"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://web.dev/learnCSS"
+      ]
+    },
+    {
+      "title": "Pseudo-class and pseudo-element",
+      "aka": [
+        "pseudo-class",
+        "pseudo-element"
+      ],
+      "plain": [
+        "change the look when the mouse is over it",
+        "add a small mark before a word without touching the HTML",
+        "what do the one or two colons mean in my style file"
+      ],
+      "definition": "Two kinds of CSS add-on. A pseudo-class, such as :hover or :focus-visible, styles an element in a certain state. A pseudo-element, such as ::before, styles one part of it or adds a generated piece.",
+      "sentence": "Use the :focus-visible pseudo-class for the ring, and draw the little arrow with a ::before pseudo-element.",
+      "method": "Style every state a person can meet: hover, keyboard focus, pressed and disabled. Use generated pieces only for decoration, never for real content.",
+      "prompt": "Explain pseudo-class and pseudo-element by improving my list of sheet music files. Each row is a plain li with a link. Using only CSS, add a thin line under the link on hover, a clear ring for keyboard users but not for mouse clicks, a paperclip mark before links that end in .pdf, and a small \"new\" tag after the first item. Label every rule as state or generated part. Would a screen reader read any of it aloud, and is that a problem?",
+      "use": "code",
+      "asks": [
+        "darken the button on touch without javascript",
+        "how do I make visited links purple",
+        "bigger first letter with css alone",
+        "insert speech marks around each testimonial automatically",
+        "what is ::before good for"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Cascade",
+      "aka": [
+        "CSS cascade"
+      ],
+      "plain": [
+        "why does my style get ignored",
+        "which rule wins when two say different things",
+        "the order in which style rules beat each other"
+      ],
+      "definition": "The steps CSS follows to decide which rule wins when several set the same property: origin and importance, then layer, then specificity, then order in the file. Cascade layers let you set part of that order yourself.",
+      "sentence": "Work with the cascade: put the reset first, the theme next, and page tweaks last.",
+      "method": "Order styles from general to specific so later rules win naturally, and avoid force flags. Explain which rule wins and why when two conflict.",
+      "prompt": "Our clinic booking page loads a framework's CSS, our theme and some page styles, and the winner seems random: there are 63 uses of !important. Reorganize it with cascade layers in this order: reset, framework, theme, components, pages. The page must look the same afterward, so compare screenshots of four main pages. Remove every !important that is no longer needed and give a reason for each one you keep. Start by explaining the cascade in five lines, using a conflict from our own files.",
+      "use": "code",
+      "asks": [
+        "devtools shows my color crossed out",
+        "does the order of my stylesheet files matter",
+        "bootstrap beats my own file",
+        "where do these margins come from that I never wrote"
+      ],
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Cascade"
+    },
+    {
+      "title": "Specificity",
+      "aka": [
+        "CSS specificity"
+      ],
+      "plain": [
+        "my new style does nothing because an older one is stronger",
+        "how much weight a style rule has",
+        "stop having to write important everywhere"
+      ],
+      "definition": "The weight CSS gives a selector when rules conflict: an id beats any number of classes, and a class beats a tag name. When people keep writing stronger selectors to win, it is called a specificity war.",
+      "sentence": "You're losing on specificity, because theirs has an id in it and yours is one class.",
+      "method": "Keep selector weight low and even: single classes, no ids, no long chains. When a style will not apply, show which rule beats it and why.",
+      "prompt": "The button on our ukulele lessons page should be green but stays gray. Three rules match it: \"#main .content a\", \"a.btn\" and \".btn-primary\". Work out the specificity of each, show the scores, and say who wins. Then give me a quick fix and a clean fix, and what each could break elsewhere.",
+      "use": "code",
+      "asks": [
+        "button color won't apply although I wrote it last",
+        "wordpress theme overrides all my edits",
+        "does an id beat a class",
+        "editor shows three numbers like 0 1 0 when I point at a line"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://web.dev/learnCSS"
+      ]
+    },
+    {
+      "title": "!important",
+      "aka": [
+        "important declaration"
+      ],
+      "plain": [
+        "force one style rule to win over all the others",
+        "the word added after a color rule when nothing else works",
+        "a style that refuses to be changed by later code"
+      ],
+      "definition": "A flag at the end of a CSS declaration, as in color: red !important, that makes it beat normal declarations even when their selectors are stronger. Used often, it leaves later changes with nothing to win by.",
+      "sentence": "Someone put !important on every heading color, and now the holiday theme does nothing.",
+      "method": "Remove forced overrides and fix the reason the rule was losing. Keep one only to beat outside code that cannot be edited, with a comment saying why.",
+      "prompt": "Why does my change do nothing? base.css has .timetable td { color: #222 !important }. In page.css, which loads later, I wrote .late { color: #b00020 !important } for late trams, and those cells stay dark gray. Both rules carry !important, so what decides between them? Give me a version where late departures turn red without the flag in either file. Then tell me one case where you would still use it.",
+      "use": "code",
+      "asks": [
+        "my button stays blue no matter what i paste",
+        "bootstrap keeps repainting my links",
+        "a plugin controls the look and i am not allowed to edit it",
+        "dark mode does not touch the headings",
+        "is it bad that this exclamation mark is everywhere"
+      ],
+      "caution": "Between cascade layers the flag works in reverse: an important rule in an earlier layer beats one in a later layer.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/important"
+    },
+    {
+      "title": "Scoped styles",
+      "aka": [
+        "component-scoped CSS",
+        "style encapsulation"
+      ],
+      "plain": [
+        "rules for one part should not leak into others",
+        "my button rule changed every button on the site",
+        "keep this widget's look to itself"
+      ],
+      "definition": "CSS that applies only to one component or one part of a page, so its rules cannot change anything else. CSS Modules, framework features and the @scope rule are common ways to get this.",
+      "sentence": "With scoped styles, two people can both call something \"title\" and nothing breaks.",
+      "method": "Limit each part's styles to that part. Keep only colors, fonts and resets global, and point out any rule that could leak.",
+      "prompt": "Two teams edit our library website and keep breaking each other's pages, because both wrote a global \".card\" rule. Move to scoped styles with CSS Modules in this Vite and React app. Convert the book card, the event card and the search page first; fonts, colors and the reset stay global. Class names built from strings, like \"card-\" + type, will quietly stop working, so find and fix those too. Leave Nadia a short note on where new styles should go.",
+      "use": "code",
+      "asks": [
+        "h2 in the widget altered all titles on the site",
+        "plugin messes with my theme fonts",
+        "weird names like title_x7f in my react project",
+        "two developers both used the class box"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Box model",
+      "aka": [
+        "CSS box model"
+      ],
+      "plain": [
+        "why is my box wider than the number I typed",
+        "how inside space and edges add up",
+        "every item on the page is a rectangle with layers"
+      ],
+      "definition": "The way CSS sizes every element as layers: content, then padding, border and margin. By default, width covers only the content; with box-sizing: border-box it also includes padding and border, which is easier to predict.",
+      "sentence": "Blame the box model: 300 pixels wide plus 20 of padding on each side makes 340.",
+      "method": "Make widths include padding and borders everywhere, then check that nothing grows wider than its container or causes sideways scrolling.",
+      "prompt": "Three columns should fit in 900 px, yet my last one drops to the next line. Each has width 300px, padding 16px and a 1px border. Use the box model to show the sum for one column as a small text drawing. Fix it with one rule that's safe for the whole site. Then ask me to predict the real width of another box, and correct me if I'm wrong.",
+      "use": "code",
+      "asks": [
+        "width 300 but it measures 342",
+        "box-sizing border-box at the top of every stylesheet why",
+        "two halves of 50 percent don't fit in one row",
+        "orange and green zones in devtools"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Margin and padding",
+      "aka": [
+        "margin",
+        "padding"
+      ],
+      "plain": [
+        "push two boxes apart or give the words room inside",
+        "the text touches the edge of the button",
+        "space outside the frame versus space inside it"
+      ],
+      "definition": "Two kinds of empty space around content. Padding is inside the border, between the edge and the content, and shows the background color. Margin is outside the border and pushes neighbors away.",
+      "sentence": "If the background should stretch, use padding; if the neighbor should move away, that's margin.",
+      "method": "Give content room inside its box with padding, and separate boxes with margin or gap. Take every value from one small set of sizes.",
+      "prompt": "Look at the quote card for our glass repair shop: the text sticks to the border, and the cards are glued together. Fix only the margin and padding. I want 24 px of room inside on desktop, 16 px on phones, 16 px between cards, and nothing extra after the last one. Say whether each change sits inside or outside the border. [paste the CSS]",
+      "use": "code",
+      "asks": [
+        "button looks cramped around its label",
+        "background color doesn't reach the outer area",
+        "two paragraphs sit too close to each other",
+        "image sticks to the frame of the card"
+      ],
+      "listed": [
+        "https://uxdesigninstitute.com/blog/ui-glossary/"
+      ]
+    },
+    {
+      "title": "Margin collapse",
+      "aka": [
+        "Collapsing margins"
+      ],
+      "plain": [
+        "the space between two boxes is smaller than I added up",
+        "top and bottom spacing merge instead of adding",
+        "my first heading pushes the whole box down"
+      ],
+      "definition": "A CSS rule by which the vertical margins of neighboring blocks merge into one, as large as the bigger of the two, instead of adding up. It can also happen between a parent and its first or last child.",
+      "sentence": "Is that margin collapse, or did somebody really ask for such a small space above the heading?",
+      "method": "Set the space between blocks in one place only, with gap or with margins on one side, so that the distance on screen matches the numbers in the code.",
+      "prompt": "There should be 48 pixels between these two sections, and I measure 32. The first has margin-bottom: 32px, the second margin-top: 16px, both plain block divs. Explain the margin collapse here with a small text drawing. Then fix it two ways, once with gap in a flex column and once with bottom margins only, and tell me which you'd keep.",
+      "use": "code",
+      "asks": [
+        "20 plus 30 should be 50 but i measure 30",
+        "why is there a gap above my colored panel",
+        "paragraph distance ignores one of my numbers",
+        "lowering the title took my entire banner with it"
+      ],
+      "caution": "Margins never collapse inside flex or grid containers, so changing an old layout to flex can suddenly make the spaces bigger.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Margin_collapsing"
+    },
+    {
+      "title": "Logical properties",
+      "aka": [
+        "CSS logical properties"
+      ],
+      "plain": [
+        "spacing that flips by itself for Arabic and Hebrew",
+        "use start and end instead of left and right",
+        "one stylesheet for both reading directions"
+      ],
+      "definition": "CSS properties named by reading direction instead of by side, such as margin-inline-start instead of margin-left. In Arabic or Hebrew, the layout mirrors itself without a second stylesheet.",
+      "sentence": "We switched to logical properties, and the Arabic version was right on the first try, except for two arrows.",
+      "method": "Write spacing, borders and alignment in terms of start and end, not left and right, so the layout works in both reading directions.",
+      "prompt": "Shirin is translating our second-hand uniform shop into Persian, which reads right to left, and our CSS is full of left and right. Convert src/styles to logical properties: margins, padding, borders, positions, text-align and rounded corners. Keep physical values where direction doesn't matter, such as shadows, with a comment saying so. Set dir=\"rtl\" on the test page, then list what still looks wrong and can't be fixed this way, such as arrow icons and phone numbers inside Persian text.",
+      "use": "code",
+      "asks": [
+        "arabic version of my shop is mirrored wrong",
+        "icons stay on the wrong edge in israel",
+        "do I need a second css file for right to left readers",
+        "margin-inline-start what is that"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "CSS math functions",
+      "aka": [],
+      "plain": [
+        "let the style sheet work out a size for me",
+        "full width minus 40 pixels",
+        "big text that grows but never past a limit",
+        "pick the smaller of two sizes"
+      ],
+      "definition": "Functions that compute a value inside CSS: calc() mixes units, min() and max() take the smallest or largest of several values, and clamp() keeps a value between a lower and an upper bound.",
+      "sentence": "Two CSS math functions replaced the four media queries we had for the title size.",
+      "method": "Compute flexible sizes in the stylesheet itself, with a lower and an upper bound, instead of writing a separate fixed value for every screen width.",
+      "prompt": "Replace three media queries in my tea grower's shop with CSS math functions. The sidebar takes the smaller of 320px or 30vw. The page title grows with the screen but stays between 1.75rem and 3.5rem. The map fills the window height minus the 72px header. Use min(), clamp() and calc(), one each, and list the computed sizes at 360 by 740 and at 1600 by 900. The title must still grow when a reader zooms to 200 percent.",
+      "use": "code",
+      "asks": [
+        "i want the panel to be the window height without the header",
+        "50% and 200px at once, whichever is less",
+        "headline is huge on my tv and tiny on my phone",
+        "can i subtract 40 from a percentage"
+      ],
+      "caution": "Mix rem into clamp() text sizes: text sized only in vw does not grow when people zoom in."
+    },
+    {
+      "title": "Rem and em units",
+      "aka": [
+        "rem",
+        "em"
+      ],
+      "plain": [
+        "sizes that follow the reader's own text setting",
+        "spacing that grows together with the letters",
+        "measure in text size instead of fixed pixels"
+      ],
+      "definition": "CSS units based on font size. One rem is the root element's size, usually 16 pixels. One em is the element's own size, or its parent's when setting font-size, so nested values multiply.",
+      "sentence": "I finally understood rem and em units when a list inside a list came out twice as big.",
+      "method": "Size text and spacing relative to the font so the layout scales with the reader's settings, and keep pixels only for hairline borders.",
+      "prompt": "Convert pressure-cooker-manual.css from px to rem and em units, with the root left at the browser's own 16px. Use rem for font sizes, margins and max widths, and em for padding inside buttons and tags. Leave 1px borders alone. Then show what changes for a reader who sets their browser to 20px text: before and after sizes for body text, an h2 and one button.",
+      "use": "code",
+      "asks": [
+        "my grandma set her browser to large print and my page ignored it",
+        "padding looks tiny next to big type",
+        "blind user says my site stays small whatever he picks",
+        "my sub sub menu shrinks at every level",
+        "should i stop writing px everywhere"
+      ],
+      "caution": "Setting the root to 62.5 percent makes the arithmetic easy but breaks outside widgets that expect 16 pixels."
+    },
+    {
+      "title": "CSS variable",
+      "aka": [
+        "CSS custom property"
+      ],
+      "plain": [
+        "change my main color in one place for the whole site",
+        "give a size a name and reuse it",
+        "values the page can switch while running"
+      ],
+      "definition": "A named value in CSS, such as --brand: #1d5c4a, that you reuse with var(). Change it once and everything using it updates, even while the page is open, which preprocessor variables cannot do.",
+      "sentence": "Put the brand green in a CSS variable, so the holiday version is a one-line change.",
+      "method": "Give repeated colors, sizes and spacing values a name by purpose, define them once, and use the names everywhere instead of raw values.",
+      "prompt": "There are 41 slightly different greens in the stylesheet of our instant noodle shop. Group the near-identical ones, show me a swatch page with how often each is used, and let me choose before you merge anything. Then replace them with CSS variables named by job, like --color-action or --color-text-muted, not by shade. Finish by showing how the red \"extra spicy\" section can override one value locally without new button styles.",
+      "use": "code",
+      "asks": [
+        "brand green appears 90 times in my stylesheet",
+        "dark mode by swapping a handful of colors",
+        "what do two dashes before a word mean in css",
+        "read the theme color from javascript"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "CSS preprocessor",
+      "aka": [],
+      "plain": [
+        "write styles with extra features and turn them into normal ones",
+        "what are the scss files in my project",
+        "a tool that adds loops and functions to style sheets"
+      ],
+      "definition": "A tool, such as Sass or Less, with its own extended version of CSS that adds variables, functions, loops and splitting into files. It compiles to normal CSS before the browser sees it.",
+      "sentence": "We still use a CSS preprocessor for the loops, but the colors moved to native variables years ago.",
+      "method": "Check which preprocessor features this project really uses, replace the ones plain CSS now covers, and keep the output the same.",
+      "prompt": "Do we still need a CSS preprocessor? Our print shop's site has 38 .scss files, and the build warns about @import on every run. List which Sass features we use and how often: nesting, variables, mixins, loops, color functions. Mark what plain CSS now does by itself and what would be painful to lose, then recommend keep, shrink or remove. If you say keep, convert the @import lines to @use and confirm that the compiled CSS is identical.",
+      "use": "code",
+      "asks": [
+        ".scss won't load in the browser",
+        "do I still need sass in a new project",
+        "compile styles in my wordpress theme",
+        "nested rules and mixins what is this"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "CSS-in-JS",
+      "aka": [],
+      "plain": [
+        "write the styles inside the component file",
+        "change the look from a value in the code",
+        "the design lives next to the React part it belongs to"
+      ],
+      "definition": "Writing styles in JavaScript beside the component they belong to, so they are scoped and can depend on its data. Some libraries, such as styled-components, create the CSS in the browser, which costs speed; others extract it at build time.",
+      "sentence": "Our CSS-in-JS library builds styles in the browser, and on cheap phones you can feel it.",
+      "method": "Keep each component's styles beside its code, driven by a few named variants. Prefer tools that produce plain CSS files at build time.",
+      "prompt": "Opening the agent list in our call center dashboard takes 900 ms on the old office laptops, and I blame our CSS-in-JS library, styled-components, used in 120 files. Measure first how much of that time is really style work. If it's worth moving, propose an option that builds the CSS ahead of time, keeps styles next to components and supports our two themes. Convert only the agent list, measure again, and write down the pattern for values that change often, so Ismail can do the rest.",
+      "use": "code",
+      "asks": [
+        "styled components or emotion",
+        "color depends on a prop in react",
+        "backticks full of css in my tsx",
+        "server components broke my styling library",
+        "delete component and its look goes too"
+      ],
+      "caution": "Many runtime libraries do not work inside React server components, so check that before you choose one.",
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Utility-first CSS",
+      "aka": [
+        "utility classes",
+        "atomic CSS"
+      ],
+      "plain": [
+        "many tiny class names straight in the HTML",
+        "style things without inventing names or opening a style file",
+        "classes like p-4 and text-center everywhere"
+      ],
+      "definition": "Styling by combining many small classes that each do one thing, such as padding or text color, directly in the markup. Tailwind CSS is the best-known example. It avoids naming, but the markup gets longer.",
+      "sentence": "We moved to utility-first CSS and stopped arguing about class names, though the HTML got noisy.",
+      "method": "Style with small single-purpose classes from the project's scale. When the same group repeats, extract a component instead of copying it.",
+      "prompt": "Rebuild this tattoo studio price card with utility-first CSS in Tailwind. One column on phones, photo on the left from 640 px up. Use only values from our config, nothing like w-[37px]; if none fits, tell me which token is missing. The same classes for the small tags appear five times, so pull those into a component.",
+      "use": "code",
+      "asks": [
+        "tailwind makes my html ugly is that normal",
+        "mt-4 flex rounded what are all these",
+        "no more thinking of names for each box",
+        "same twelve words repeated on every button"
+      ],
+      "listed": [
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ]
+    },
+    {
+      "title": "BEM",
+      "aka": [
+        "Block Element Modifier"
+      ],
+      "plain": [
+        "a naming rule for classes with double underscores",
+        "how should I name my style classes so others understand",
+        "tell which part belongs to which section from its name"
+      ],
+      "definition": "A naming rule for CSS classes: block, element, modifier, as in card, card__title and card--sold. The name shows what belongs together, and rules stay flat instead of nested.",
+      "sentence": "In BEM that would be ticket__price--late, so you know at a glance it's part of the ticket.",
+      "method": "Name classes as block, element and modifier, keep every rule one class deep, and never nest one element's name inside another's.",
+      "prompt": "Rename the classes in this harbor schedule page using BEM. Today they are called .left2, .title-new, .redbox and .inner. Find the real blocks first, probably a ship card, a tide bar and a filter panel, and list them for me before changing anything. A late ship becomes ship-card--delayed. Update the HTML, the CSS and any JavaScript that looks up the old names.",
+      "use": "code",
+      "asks": [
+        "my class called title clashes with someone else's",
+        "large stylesheet where nobody knows what belongs where",
+        "first css job and they have a strict pattern for class words",
+        "what does card__title mean with two lines in between"
+      ],
+      "listed": [
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ]
+    },
+    {
+      "title": "CSS reset",
+      "aka": [
+        "reset stylesheet"
+      ],
+      "plain": [
+        "remove the spacing and bullets a browser adds by itself",
+        "make every browser start from the same blank look",
+        "why is there white space around my page already"
+      ],
+      "definition": "A short set of rules loaded first that clears the default styles browsers apply, such as margins, list markers and heading sizes. Normalize files are a milder version that evens out differences but keeps useful defaults.",
+      "sentence": "Did you drop the CSS reset? Every heading on the staging site has its old margins back.",
+      "method": "Begin with a small baseline that clears default margins and makes sizing and form fonts consistent, and leave visible focus outlines in place.",
+      "prompt": "Write a CSS reset of under 40 lines for a new site that rents folding canoes. It covers box-sizing, zero margins, images that never outgrow their parent, form fields that inherit the page font, and people who ask for reduced motion. Add one comment per rule saying which browser default it removes. Skip tricks that only old browsers needed, and don't touch focus rings.",
+      "use": "code",
+      "asks": [
+        "safari and chrome draw my form differently",
+        "i wrote zero css and there is still an 8px edge",
+        "buttons do not use my font",
+        "strip out the factory settings before i begin designing"
+      ],
+      "caution": "Removing list bullets makes VoiceOver in Safari stop announcing lists; add role=\"list\" where the list matters."
+    },
+    {
+      "title": "Inline style",
+      "aka": [
+        "Inline CSS",
+        "style attribute"
+      ],
+      "plain": [
+        "color typed straight into the tag itself",
+        "look rules written inside one single element",
+        "formatting that only touches this one paragraph"
+      ],
+      "definition": "CSS written in an element's own style attribute, as in style=\"color: red\". It affects only that element and beats normal stylesheet rules, which makes it quick to add and tiresome to change later.",
+      "sentence": "Email is the one place where I still write every inline style by hand.",
+      "method": "Move one-off formatting from the markup into named classes, and leave it on the element only for values calculated while the page runs.",
+      "prompt": "Convert this drywall quote email so that every rule is an inline style, because some mail apps strip the style block. Use tables for the two columns, a 600px maximum width, system fonts, and a bgcolor attribute wherever there is a background color. Keep one phone media query in the head as an extra. The finished file must stay under 100 KB, or some inboxes cut it off. [paste the email HTML]",
+      "use": "code",
+      "asks": [
+        "my newsletter loses its design in outlook",
+        "the shop system lets me paste html only, where does design go",
+        "this sentence should be purple, no extra file please",
+        "my external file has no effect on this div"
+      ],
+      "caution": "A strict Content Security Policy can block style attributes, so test on the live server, not only on your laptop."
+    },
+    {
+      "title": "Print stylesheet",
+      "aka": [
+        "Print styles",
+        "print CSS"
+      ],
+      "plain": [
+        "make the page look right on paper",
+        "hide the menu and ads when someone prints",
+        "stop a table from splitting badly between sheets"
+      ],
+      "definition": "CSS that applies only when a page is printed or saved as a PDF, usually inside @media print. It hides navigation, sets dark text on white and controls where one sheet ends and the next begins.",
+      "sentence": "Can we get a print stylesheet for the packing list? The drivers are taping three half-empty pages together.",
+      "method": "Add styles for paper that hide navigation and buttons, use dark text on white, repeat table headers and keep rows from splitting across pages.",
+      "prompt": "Dressers at our theater tape the costume list to the dressing room mirror, but from the browser it prints as tiny gray type on five sheets. Write a print stylesheet for /costumes. Letter paper, landscape, 14pt black text, one actor per sheet with the name at the top, and an empty box after each item to tick with a pen. Leave out the menu, photos and background. The colored \"ready\" and \"repair\" tags must become words, because we print in black and white. How do I preview it in Chrome without wasting paper?",
+      "use": "code",
+      "asks": [
+        "recipe comes out of my printer with the chat bubble on it",
+        "the invoice gets cut in half on a4",
+        "customers waste ink on our black background",
+        "want a clean handout from the same web address"
+      ]
+    },
+    {
+      "title": "Flexbox",
+      "aka": [
+        "flexible box layout",
+        "CSS flexbox"
+      ],
+      "plain": [
+        "line things up in a row with even space",
+        "center something in the middle of its parent",
+        "push the last button to the right side"
+      ],
+      "definition": "A CSS layout for arranging items along one line, a row or a column. They can grow, shrink, wrap and line up. The main axis follows that line, and the cross axis runs across it.",
+      "sentence": "Use flexbox for the toolbar, with an auto margin to push the log out button to the far side.",
+      "method": "Arrange the items in one row or column, let them grow, shrink and wrap with the space available, and align them without fixed widths.",
+      "prompt": "Using flexbox, lay out the toolbar for a scrapyard's weighing station: logo on the left, truck number in the middle that shortens with an ellipsis, three buttons on the right that never shrink. Below 480 px the buttons wrap to a second row and share its width. My long number refuses to shrink, so show me the one property that fixes it.",
+      "use": "code",
+      "asks": [
+        "vertical centering drives me crazy",
+        "logo left and links right in my navbar",
+        "items should wrap onto the next line when it's narrow",
+        "three boxes should be equally tall"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "CSS Grid",
+      "aka": [
+        "grid layout"
+      ],
+      "plain": [
+        "place boxes in rows and columns at the same time",
+        "a page layout like a table but for anything",
+        "divide the screen into named areas"
+      ],
+      "definition": "A CSS layout for rows and columns together. You define the tracks, often in fr units that share the free space, and place items in cells or named areas. Flexbox handles one direction; this handles two.",
+      "sentence": "CSS Grid makes the whole dashboard one small block of code, and you can move panels by renaming areas.",
+      "method": "Define the rows and columns first, share free space by proportion, place each part by name, and rearrange the areas for small screens.",
+      "prompt": "Quarry managers watch five panels on one screen: blasts today, truck queue, dust level, weather, messages. Lay them out with CSS Grid and named areas. Wide screens get three columns, with the truck queue tall in the middle; tablets get two; phones get one, with dust level first, because it's the safety number. Keep the HTML in the phone order. Use fr units, no pixel widths for columns, and write grid-template-areas so I can see the layout in the code itself.",
+      "use": "code",
+      "asks": [
+        "photo gallery with three across and equal heights",
+        "header and sidebar and footer in one layout",
+        "one dashboard tile should span two",
+        "calendar with seven days per week in css"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Stack layout",
+      "aka": [
+        "Vertical stack",
+        "Horizontal stack"
+      ],
+      "plain": [
+        "things piled one under another with the same space between",
+        "a neat column of items evenly apart",
+        "buttons side by side with equal gaps"
+      ],
+      "definition": "A layout that places items one after another in one direction, down or across, with even spacing. The parent sets the gap, so the items need no margins of their own.",
+      "sentence": "Wrap those fields in a vertical stack and delete the seven margin classes.",
+      "method": "Arrange the items in one direction with a single gap set by the parent, and remove outside margins from the children.",
+      "prompt": "Build a stack layout component in React and TypeScript with three props: direction (row or column), gap (0, 4, 8, 16, 24 or 32) and align. Use flexbox underneath and allow no margins on children. Then rebuild this sign-in card with it: logo, heading, two fields, button, help link. Show the card's JSX before and after.",
+      "use": "code",
+      "asks": [
+        "my form fields are 12px from each other here and 20px there",
+        "every component brings a spacer and nothing lines up",
+        "is there one place to control distance in a list of blocks",
+        "three icons in my card need identical breathing room"
+      ]
+    },
+    {
+      "title": "Gap",
+      "aka": [
+        "grid gap",
+        "gutter"
+      ],
+      "plain": [
+        "even space between cards but none at the edges",
+        "spacing between items without touching each one",
+        "the empty strip between two columns"
+      ],
+      "definition": "The CSS property that sets the space between items in a flex or grid layout. It adds nothing at the outer edges, so you no longer have to cancel a margin on the last item.",
+      "sentence": "Delete those last-child rules and set a gap on the parent instead.",
+      "method": "Set the space between items once on their container, using a value from the spacing scale, and remove margins that did the same job.",
+      "prompt": "Switch our gallery of map puzzles from margins to gap. The cards have margin-right 20px, an :nth-child(4n) rule that cancels it, and a negative margin on the wrapper that makes phones scroll sideways. Replace all of that with one line on the grid: 12 px on phones, 24 px from 900 px up. List the rules you deleted.",
+      "use": "code",
+      "asks": [
+        "last card has extra margin on the right",
+        "photos in my gallery stick together",
+        "want 16 pixels among my buttons and none outside",
+        "vertical distance should differ from the horizontal one"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://uxdesigninstitute.com/blog/ui-glossary/"
+      ]
+    },
+    {
+      "title": "Absolute positioning",
+      "aka": [
+        "position absolute"
+      ],
+      "plain": [
+        "put a small tag in the corner of a picture",
+        "place something on top of other things at an exact spot",
+        "my label flew to the top of the page"
+      ],
+      "definition": "The CSS setting position: absolute, which takes an element out of the normal flow and places it by its distance from the edges of the nearest positioned ancestor, often a parent set to position: relative.",
+      "sentence": "The badge uses absolute positioning, but its parent isn't positioned, so now it lives in the page header.",
+      "method": "Use exact placement only for small extras that sit over other content, anchor them to their own container, and check that they never cover text.",
+      "prompt": "Each mattress card in my shop needs a \"20% off\" tag in its top right corner, 12px from both edges, overlapping the photo. Use absolute positioning for the tag and nothing else. The card has no position set, so show me which line makes it the reference box. And what happens when the tag says \"Free returns until March\" on a card 160px wide?",
+      "use": "code",
+      "asks": [
+        "sale sticker over the photo, upper right",
+        "close x should sit in the box and it lands in the header",
+        "how do i overlap text on an image",
+        "the remaining items moved up as if my badge was gone"
+      ],
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position"
+    },
+    {
+      "title": "Sticky and fixed positioning",
+      "aka": [
+        "sticky positioning",
+        "position sticky",
+        "fixed positioning",
+        "position fixed"
+      ],
+      "plain": [
+        "keep a bar on screen while the rest scrolls",
+        "a heading that stops at the top when I reach it",
+        "a help button that never leaves the corner"
+      ],
+      "definition": "Two CSS settings that hold an element in view. Sticky scrolls normally until it reaches a set edge, then stays there within its container. Fixed stays at the same spot on the screen the whole time.",
+      "sentence": "For the call button I'd use position fixed; position sticky would let it scroll away with its section.",
+      "method": "Keep the element visible while the page scrolls, leave room so it never covers content or keyboard focus, and check it on a small phone screen.",
+      "prompt": "The legend beside our rail yard map has position: sticky and top: 64px, yet it scrolls away. Somewhere above it a wrapper has overflow: hidden. Explain why that breaks it and fix it without switching to fixed. Then list the other usual causes, such as a missing top value or a parent no taller than the legend. End with a two-row table on sticky and fixed positioning: what each one holds on to, and when to choose it.",
+      "use": "code",
+      "asks": [
+        "my filter row slides away when i go down the results",
+        "chat icon always bottom right",
+        "table titles vanish after ten rows",
+        "menu follows people down the article",
+        "overflow hidden broke my pinned toolbar"
+      ],
+      "caution": "A transform or filter on any ancestor makes a fixed element move with that ancestor instead of the screen.",
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position"
+    },
+    {
+      "title": "Z-index",
+      "aka": [
+        "CSS z-index"
+      ],
+      "plain": [
+        "my menu is hidden behind the picture",
+        "bring this box to the front",
+        "decide what covers what on the page"
+      ],
+      "definition": "A number that decides which overlapping element sits on top. It only competes inside the same stacking context, a separate group created by things like position, opacity or transform, so a huge number can still lose.",
+      "sentence": "Setting z-index to 9999 won't help, because the header sits in a different stacking context.",
+      "method": "Use a short named list of layers, such as menu, dialog and message, instead of random large numbers, and explain any group that traps an element.",
+      "prompt": "The dropdown on our fish market order page opens behind the photo below it, and raising its z-index to 99999 changed nothing. Find the ancestor whose stacking context traps it, and name the property responsible. Fix that cause, not the number. Then replace the 17 different values in the project with five named layers, from base to toast. [paste the HTML and CSS]",
+      "use": "code",
+      "asks": [
+        "dropdown goes under the video",
+        "I typed 9999 and it's still not on top",
+        "sticky header is covered by the map",
+        "popup appears below the navbar"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://clutch.co/resources/app-development-glossary-64-essential-terms"
+      ]
+    },
+    {
+      "title": "Overflow",
+      "aka": [
+        "CSS overflow"
+      ],
+      "plain": [
+        "the text spills out of its box",
+        "cut off or scroll what does not fit",
+        "why does my page slide sideways on a phone"
+      ],
+      "definition": "What happens when content is bigger than its box. CSS lets it spill out, be cut off, or scroll. Hiding it can cut off menus, shadows and text that users need, so fix the cause first.",
+      "sentence": "Something wide is causing overflow on mobile, probably that table with eleven columns.",
+      "method": "Find what is wider or taller than its container, then decide for each case: wrap it, shrink it, scroll it or shorten it. Do not just hide it.",
+      "prompt": "On a phone our customs form slides sideways by about 30 px, and I can't see why. Track down the overflow: give me a console snippet that outlines every element wider than the screen. I suspect long container numbers without spaces, and the fee table. Break the numbers, and let the table scroll in its own box with a visible hint. Putting overflow-x: hidden on the body is not an answer; tell me why.",
+      "use": "code",
+      "asks": [
+        "long url breaks out of the card",
+        "horizontal scrollbar on mobile who causes it",
+        "three dots when the name is too long",
+        "table wider than the phone",
+        "hidden chops off my dropdown"
+      ],
+      "listed": [
+        "https://web.dev/learnCSS"
+      ]
+    },
+    {
+      "title": "Horizontal overflow",
+      "aka": [
+        "Horizontal scroll bug",
+        "Sideways scroll"
+      ],
+      "plain": [
+        "the page slides left and right on my phone",
+        "a white strip on the right side",
+        "something is wider than the screen"
+      ],
+      "definition": "A layout fault in which one element sticks out past the edge of the window, so the whole page can be moved from side to side. Common causes are fixed widths, long unbroken text and wide tables.",
+      "sentence": "There's horizontal overflow on the quote page again, and this time it's a tracking number with no spaces.",
+      "method": "Find the element that is wider than the window and fix its size or wrapping, instead of hiding the overflow on the body.",
+      "prompt": "Write a Playwright test that catches horizontal overflow before our customers do. Open all 26 pages of our bamboo toothbrush shop at 320, 375 and 768 pixels wide, and compare document.documentElement.scrollWidth with clientWidth. When a page fails, print the element that sticks out furthest and by how many pixels. First make one bad page, with a photo fixed at 900px and an order number of 60 characters without a space, so I can see the test fail.",
+      "use": "code",
+      "asks": [
+        "i can drag my website sideways and it looks broken",
+        "an endless link pushes everything out",
+        "extra scrollbar along the bottom and i cannot find the culprit",
+        "mobile version wobbles when i swipe",
+        "100vw makes it too big"
+      ],
+      "caution": "Avoid width: 100vw for full-width bands; on desktops with a visible scroll bar it is wider than the page."
+    },
+    {
+      "title": "Text truncation",
+      "aka": [
+        "Ellipsis truncation",
+        "text-overflow ellipsis"
+      ],
+      "plain": [
+        "cut a long name short and end it with three dots",
+        "show only the first two lines of a description",
+        "long titles push the price out of place"
+      ],
+      "definition": "Cutting off text that does not fit and ending it with an ellipsis, usually on one line with text-overflow: ellipsis. Line clamping does the same after a set number of lines.",
+      "sentence": "Text truncation is fine for subtitles, but please never do it to an amount of money.",
+      "method": "Shorten overlong text with an ellipsis, keep the full version reachable by touch and keyboard, and never cut prices, sizes or codes.",
+      "prompt": "Bird feeder names in our product list run up to 90 characters and push the price off the row. Use text truncation: one line in the table, two lines on cards with line clamp. The full name must stay reachable by keyboard and touch, so a title attribute alone won't do. The name sits in a flex row, so check that it is allowed to shrink. Price and weight are never cut.",
+      "use": "code",
+      "asks": [
+        "file names are 80 characters and wreck my table",
+        "rows in my inventory must never wrap",
+        "add a read more after a couple of sentences",
+        "customer called herself something endless and the card exploded"
+      ],
+      "caution": "If only the endings differ, as in long file names, cut the middle instead, or two items will look the same."
+    },
+    {
+      "title": "Balanced text wrapping",
+      "aka": [
+        "text-wrap balance"
+      ],
+      "plain": [
+        "headline leaves one lonely word on the last line",
+        "make both lines of a title about the same length",
+        "break a heading nicely by itself"
+      ],
+      "definition": "A CSS setting, text-wrap: balance, that breaks a short text into lines of similar width, so a heading does not end with one leftover word. Browsers apply it only to blocks of a few lines.",
+      "sentence": "Turn on balanced text wrapping for the card titles and those one-word second lines are gone.",
+      "method": "Even out the line lengths of headings and captions automatically, with no manual line breaks, and leave long paragraphs to normal wrapping.",
+      "prompt": "The headline \"Shower grab rails that fit without drilling a single hole\" leaves \"hole\" alone on the last line on phones. Add balanced text wrapping to h1 through h3 and to card titles, and use text-wrap: pretty for paragraphs. Delete the manual br tags we added for this. Confirm that older browsers simply ignore both rules.",
+      "use": "code",
+      "asks": [
+        "my slogan drops a single orphan underneath and it feels silly",
+        "i keep adding br tags for every phone",
+        "subtitle has nine up top and two below",
+        "how do i split a caption evenly"
+      ],
+      "source": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-wrap-style"
+    },
+    {
+      "title": "Aspect ratio",
+      "aka": [
+        "aspect-ratio property"
+      ],
+      "plain": [
+        "keep the picture the same shape at any size",
+        "make every photo card square",
+        "reserve the space before the image loads"
+      ],
+      "definition": "The fixed relation between a box's width and height, such as 16:9 or 1:1. Setting it in CSS keeps the shape at any size and reserves space, so the page does not jump while images load.",
+      "sentence": "Set an aspect ratio on the thumbnails, because Dariusz uploads every photo in a different shape.",
+      "method": "Give images and video boxes a fixed shape before they load, crop without stretching, and keep the important part visible.",
+      "prompt": "Every photo in our cattle auction list has a different shape, so the rows jump around while loading. Give each thumbnail an aspect ratio of 4:3 with CSS, crop with object-fit instead of stretching, and let the seller choose which point stays in view. Embedded videos stay 16:9. How can I measure in my own browser whether the page jumps less than before?",
+      "use": "code",
+      "asks": [
+        "youtube embed has black bars on my page",
+        "faces look squashed in the thumbnails",
+        "page jumps when pictures arrive",
+        "make every product shot a square without cutting by hand"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Object fit",
+      "aka": [],
+      "plain": [
+        "my photos look squashed inside their boxes",
+        "fill the frame and crop the edges",
+        "show the whole logo with empty space around it"
+      ],
+      "definition": "The CSS property object-fit, which decides how an image or video fills its box without being stretched: cover crops what does not fit, and contain shows everything and leaves blank bands.",
+      "sentence": "What's the object fit on these logos? Cover keeps chopping the ends off the long ones.",
+      "method": "Fill fixed-size image boxes without stretching: crop photos, show logos and products whole, and keep the main subject visible in the crop.",
+      "prompt": "Twelve sellers send us photos in every shape, and our 4:3 boxes squash them. With CSS only: portraits of people use object fit cover with the focus on the upper third, products use contain on a light gray background, and a missing image shows a plain placeholder of the same size. Give me three classes and a small test page.",
+      "use": "code",
+      "asks": [
+        "faces appear fat on the team page",
+        "sellers upload tall and wide pictures and the grid is messy",
+        "cut off the sides but keep the head",
+        "background clip has black bars and i hate them"
+      ]
+    },
+    {
+      "title": "Viewport",
+      "aka": [
+        "browser viewport"
+      ],
+      "plain": [
+        "the part of the page I can see without scrolling",
+        "the window area inside the browser",
+        "my site looks tiny on a phone like a shrunken desktop"
+      ],
+      "definition": "The visible area of a web page inside the browser window. It changes with the device, the window size and zoom. On phones, a viewport meta tag tells the browser to use the real screen width.",
+      "sentence": "Someone forgot the viewport tag, so the phone shows the desktop page shrunk to fit.",
+      "method": "Set the page to use the device's real width, allow zooming, and test at several window sizes and at high zoom.",
+      "prompt": "On my phone, our salt flat tour site looks like a tiny desktop page, and I have to pinch to read it. Check whether the viewport meta tag is missing or wrong, and show me the correct line. Someone also added user-scalable=no last year; explain who that hurts and remove it. Then list five window sizes to test in the browser's dev tools, plus 200% zoom, and what to look for at each.",
+      "use": "code",
+      "asks": [
+        "how much of my homepage shows on a laptop at first",
+        "website looks zoomed out on android",
+        "what does the meta line with device width do",
+        "code thinks the display is 980 wide on my iphone"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Viewport unit",
+      "aka": [
+        "vh and vw",
+        "dvh",
+        "svh"
+      ],
+      "plain": [
+        "make a section exactly as tall as the screen",
+        "size something by a percent of the window",
+        "the bottom button hides behind the phone's address bar"
+      ],
+      "definition": "A CSS length based on the visible window: 1vw is one percent of its width and 1vh one percent of its height. Because phone toolbars slide away, svh and dvh measure the smallest or the current height.",
+      "sentence": "That viewport unit ignores the phone's address bar, so swap 100vh for 100dvh.",
+      "method": "Size full-screen sections by the window's current visible height, not the maximum one, and keep buttons reachable when phone toolbars show.",
+      "prompt": "The Return button on our umbrella rental page is cut off at the bottom of mobile browsers until you scroll, and we use height: 100vh. Pick the right viewport unit for the main screen and for the photo at the top. Explain vh, svh, lvh and dvh in one line each, add a fallback for older browsers, and keep the button clear of the home bar with safe-area insets. Where would a changing height make things jump while scrolling?",
+      "use": "code",
+      "asks": [
+        "100vh is too much on iphone safari",
+        "hero photo should fill the entire display",
+        "footer cut off when the browser bar appears",
+        "letters that are 5 percent of the monitor"
+      ],
+      "source": "https://web.dev/blog/viewport-units"
+    },
+    {
+      "title": "Device pixel ratio",
+      "aka": [
+        "DPR",
+        "devicePixelRatio"
+      ],
+      "plain": [
+        "pictures look blurry on a newer phone but fine on my old monitor",
+        "how many real dots make up one web pixel",
+        "the 2x and 3x next to image files"
+      ],
+      "definition": "How many physical screen pixels a device uses, along each side, to draw one CSS pixel. At a ratio of 2, a box 100 pixels wide needs an image 200 pixels wide to look sharp.",
+      "sentence": "Half our visitors have screens with a device pixel ratio of 3, and we only ever test on my old monitor.",
+      "method": "Draw images and canvases with enough real pixels for sharp screens, cap the extra resolution, and keep the size on the page unchanged.",
+      "prompt": "The signature pad our taxi dispatchers use looks blurry on newer phones: a 300 by 150 canvas in plain JavaScript. Read the device pixel ratio, size the canvas's backing store to match and scale the drawing context, while the CSS size stays 300 by 150. Cap the ratio at 3 to save memory. Redraw when the window moves to another monitor or the user zooms, since both can change the number. Tell me how to test this on an ordinary laptop.",
+      "use": "code",
+      "asks": [
+        "my chart is fuzzy on a macbook",
+        "do i export the icon at 48 or 96",
+        "retina display turns my doodle app soft",
+        "logo is crisp at work and smudged on my iphone"
+      ]
+    },
+    {
+      "title": "Responsive layout",
+      "aka": [
+        "responsive design",
+        "responsive web design",
+        "RWD"
+      ],
+      "plain": [
+        "my site should look right on phones and big screens",
+        "columns that stack when there is no room",
+        "one page for every screen size"
+      ],
+      "definition": "One design that adapts to the screen and the space available: columns stack, images shrink, menus change and text stays readable. It replaces separate phone and desktop versions of the same page.",
+      "sentence": "It needs a responsive layout, because two thirds of our bookings come from a phone.",
+      "method": "Make one layout work from the narrowest phone to a wide desktop: let columns stack, keep text readable, and avoid sideways scrolling and tiny tap targets.",
+      "prompt": "Make a responsive layout for catalog.html, our list of storage crates. Today it's four fixed columns, 1200 px wide. I want as many columns as fit at 260 px minimum each, with filters beside the list on wide screens and behind a button on narrow ones. Let the content decide where the layout changes, not a list of device names. Check it at 320, 375, 768, 1024 and 1600 px, and send me a table of what you saw at each size, including anything that still looks off.",
+      "use": "code",
+      "asks": [
+        "my shop is unusable on a phone",
+        "tablet shows only half the sidebar",
+        "do I need a separate mobile website",
+        "three photos side by side should go under each other when narrow"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://www.zilliondesigns.com/blog/?p=33862"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Digital and interface graphics"
+        }
+      ]
+    },
+    {
+      "title": "Mobile-first",
+      "aka": [
+        "mobile-first design"
+      ],
+      "plain": [
+        "plan the phone version before the computer version",
+        "start with the smallest screen and add more for bigger ones",
+        "decide what matters most when there is little room"
+      ],
+      "definition": "Designing and coding the small-screen version first, then adding layout and extras for larger screens. The limited space forces you to decide what matters, and phones get the lightest code.",
+      "sentence": "Let's go mobile-first on this one: if it works one-handed on a night bus, the desktop will be easy.",
+      "method": "Start with the smallest screen: put the main task first, one column, thumb-friendly controls. Then add to it as more space becomes available.",
+      "prompt": "Redo our library loan page mobile-first. Someone standing in line wants one thing: to renew a book before it's late. So on a phone, show due books at the top, each with a big Renew button, and push history and settings below. Write the base CSS for 360 px without any media query, then add only what 700 px and 1100 px need. No max-width queries that undo earlier rules.",
+      "use": "code",
+      "asks": [
+        "most of my visitors use phones where do I start designing",
+        "min-width or max-width order",
+        "squeeze the desktop page later or first",
+        "what goes on top for a tiny display"
+      ],
+      "caution": "It does not mean mobile-only; larger screens still need their own thought.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        },
+        {
+          "field": "design",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Responsive breakpoint",
+      "aka": [
+        "Layout breakpoint",
+        "CSS breakpoint"
+      ],
+      "plain": [
+        "the width where the page switches from phone to desktop look",
+        "at what size should two columns become one",
+        "the point where the menu turns into a small icon"
+      ],
+      "definition": "A screen or container width at which the layout changes, for example from one column to two. It is set in a media or container query and works best where the content starts to look cramped.",
+      "sentence": "Which responsive breakpoint does the menu use? Mine switches 40 pixels earlier than yours.",
+      "method": "Change the layout at the width where the content stops fitting, not at the size of a popular device, and define each such width once.",
+      "prompt": "Our referee league table switches from cards to a full table at 768px, only because that's the framework's default. Between 768 and 880 the last column is crushed. Pick the responsive breakpoint from the content: find the narrowest width at which all seven columns fit without wrapping, define it in one place, and use it in both the CSS and the matchMedia call. Check the page 10px below and 10px above it.",
+      "use": "code",
+      "asks": [
+        "ipad shows the mobile thing and it is silly",
+        "my table gets crushed just above 768",
+        "which pixel numbers should i pick for tablets",
+        "fine at 400 and 1200 but awful at 850"
+      ]
+    },
+    {
+      "title": "Media query",
+      "aka": [
+        "CSS media query"
+      ],
+      "plain": [
+        "use different styles when the screen is small",
+        "change the look for printing",
+        "check if the visitor prefers less movement"
+      ],
+      "definition": "A CSS rule that applies only when a condition is true, such as a minimum screen width, a printer, a touch screen, or a user setting like reduced motion or dark colors.",
+      "sentence": "Wrap that animation in a media query, so people who turned motion off don't get it.",
+      "method": "Apply different styles only when a condition needs it: width, print, touch, or the user's motion and color settings. Keep the number of conditions small.",
+      "prompt": "Write print styles for our repair subscription invoices, all inside one media query. Hide the menu and chat button, switch to black on white, show the web address after each link, stop table rows from splitting across pages, and repeat the table headings. Margins must suit both A4 and US Letter. Freya prints about 40 of these every Friday, so waste no ink.",
+      "use": "code",
+      "asks": [
+        "print my recipe without the navbar",
+        "hide the sidebar below 600 pixels",
+        "go dark when their system is dark",
+        "landscape phones need other rules"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Container query",
+      "aka": [
+        "CSS container query"
+      ],
+      "plain": [
+        "a card should change when its own space is small",
+        "the same box looks different in the side column and the main area",
+        "react to the parent's width and not the screen"
+      ],
+      "definition": "A CSS rule that reacts to the size of an element's container instead of the whole window. The same card can be wide in the main column and compact in a sidebar, on the same screen.",
+      "sentence": "A container query fixes this, because the card is squeezed in the sidebar even on a huge monitor.",
+      "method": "Let each reusable part adapt to the space it is given, not to the screen size, so that it works in any column.",
+      "prompt": "Our work gloves card appears in a wide grid, a narrow sidebar and a pop-up, and media queries can't tell those apart. Give it a container query: under 240 px only photo and price, from 240 px add name and stock, from 420 px put the photo beside the text. Build a test page with a draggable wrapper, so I can watch it switch.",
+      "use": "code",
+      "asks": [
+        "product tile looks bad in the sidebar but good in main",
+        "my widget lands in unknown places on customer sites",
+        "how can a piece know how wide its slot is",
+        "newsletter box is squeezed in the footer"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://web.dev/learnCSS"
+      ]
+    },
+    {
+      "title": "Fluid typography",
+      "aka": [
+        "fluid type",
+        "responsive type"
+      ],
+      "plain": [
+        "text that grows smoothly with the screen",
+        "headings too big on phones and too small on monitors",
+        "font size between a smallest and a largest value"
+      ],
+      "definition": "Text that scales smoothly between a smallest and a largest size as the window grows, instead of jumping at set widths. In CSS it is usually written with clamp().",
+      "sentence": "With fluid typography the headline shrinks gently, so we dropped three breakpoints.",
+      "method": "Let text size grow smoothly with the screen between a readable minimum and a sensible maximum, and keep it working when the user zooms.",
+      "prompt": "Set up fluid typography for a translator's portfolio. Body text goes from 17 px on a 360 px screen to 20 px at 1280 px; the main heading from 32 to 64 px over the same range, with three steps in between. Write each as a clamp() that mixes rem and vw, store them as CSS variables, and show the arithmetic for one so I can check it. Make a demo page with a very long German word in the heading to catch overflow.",
+      "use": "code",
+      "asks": [
+        "hero title breaks on small phones",
+        "letters jump when I drag the window",
+        "one line of css rather than five sizes for h1",
+        "clamp what do the three numbers mean"
+      ],
+      "caution": "Mix rem with vw, because text sized in vw alone does not respond properly when people zoom.",
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Digital and interface graphics"
+        }
+      ]
+    },
+    {
+      "title": "Max-width container",
+      "aka": [
+        "Content wrapper",
+        "Page container"
+      ],
+      "plain": [
+        "stop lines of text from running across a huge monitor",
+        "keep everything in a centered column",
+        "even space left and right on big screens"
+      ],
+      "definition": "A centered wrapper around page content that lets it shrink on small screens but stops it from growing past a set width, so lines stay readable on large ones.",
+      "sentence": "The banner can go edge to edge, but the article stays inside the max-width container.",
+      "method": "Limit how wide the main content can get, center it, and keep a little space at the sides on small screens.",
+      "prompt": "On a 27-inch screen our desk fan repair guide runs the full width, about 240 characters a line. Put it in a max-width container: 1200px for the page, 65ch for body text, centered with margin-inline: auto, and at least 16px of space at the sides on phones. Photos may still break out to the full width. HTML and CSS only.",
+      "use": "code",
+      "asks": [
+        "my blog is unreadable on an ultrawide display",
+        "words are glued to the glass on mobile",
+        "how wide should the main area be",
+        "on 27 inches each sentence goes on forever"
+      ]
+    },
+    {
+      "title": "Sticky footer",
+      "aka": [
+        "Footer pinned to bottom"
+      ],
+      "plain": [
+        "the bottom strip floats in the middle when a page is short",
+        "keep the last section at the very end of the window",
+        "white gap under the copyright line"
+      ],
+      "definition": "A footer that sits at the bottom of the window when a page has little content and moves down naturally below longer content. It never covers anything.",
+      "sentence": "Our error page needs the sticky footer too; right now the address sits halfway up a laptop screen.",
+      "method": "Keep the footer at the bottom of the window on short pages and after the content on long ones, without floating over anything.",
+      "prompt": "The Thank you page has four lines of text, then the footer, then a big blank area. Give our shared Astro layout a sticky footer: a flex column on the body, min-height: 100dvh with 100vh as the fallback, and margin-top: auto on the footer. On long pages it follows the content. It must not float over it.",
+      "use": "code",
+      "asks": [
+        "my confirmation is so tiny that the contact info hangs halfway",
+        "our 404 screen looks unfinished and half empty",
+        "push the legal links lower when there is hardly any text",
+        "empty search results leave the bar up high"
+      ],
+      "caution": "Not the same as a fixed footer, which stays on screen all the time and can hide content on phones."
+    },
+    {
+      "title": "Card grid",
+      "aka": [
+        "Responsive card grid",
+        "Auto-responsive grid"
+      ],
+      "plain": [
+        "boxes in rows that rearrange by themselves on smaller screens",
+        "as many tiles across as fit",
+        "three across on a laptop and one on a phone"
+      ],
+      "definition": "Cards of equal width laid out in rows and columns that rewrap as the screen changes. In CSS Grid, repeat() with auto-fit or auto-fill and minmax() does this without media queries.",
+      "sentence": "Could the partners page be a card grid? Right now it's one endless column of logos.",
+      "method": "Lay the items out in equal columns, as many per row as fit above a sensible minimum width, dropping to one column on phones.",
+      "prompt": "Make a card grid for the 23 street musicians in our summer program: photo, name, instrument, next date. Cards are at least 240px wide, as many per row as fit, built with CSS Grid and no media queries. When a filter leaves only two people, their cards keep the normal width, so choose between auto-fill and auto-fit and tell me why. On a 320px phone it is one column with no sideways scrolling.",
+      "use": "code",
+      "asks": [
+        "show my products like a shop shelf",
+        "blocks should reflow, no separate rules for each device please",
+        "two search results stretch hugely wide",
+        "portfolio with little squares of projects"
+      ]
+    },
+    {
+      "title": "Equal-height columns",
+      "aka": [
+        "Equal-height cards"
+      ],
+      "plain": [
+        "boxes next to each other should all end at the same line",
+        "the buttons sit at different levels",
+        "one short box looks odd beside two long ones"
+      ],
+      "definition": "Side-by-side boxes that all stretch to match the tallest in their row, whatever each one contains. Flexbox and CSS Grid do this by default, with no fixed heights.",
+      "sentence": "Since we got equal-height columns, nobody has complained that the middle plan looks cheaper than the rest.",
+      "method": "Stretch neighboring boxes to the same height, line up their buttons along the bottom, and set no fixed heights, so longer text still fits.",
+      "prompt": "Three price boxes on our print studio's page have 4, 7 and 5 features, so their edges and Order buttons sit at different heights. Make them equal-height columns with CSS Grid, push each button to the bottom of its box, and align the feature lists with subgrid. No fixed heights: the German version runs about a third longer.",
+      "use": "code",
+      "asks": [
+        "my three price panels have ragged bottoms",
+        "order link is higher in the middle one",
+        "make the smaller panels as big as their neighbors",
+        "the descriptions vary and everything seems crooked"
+      ]
+    },
+    {
+      "title": "Holy grail layout",
+      "aka": [],
+      "plain": [
+        "top bar and bottom bar with two side columns around the middle",
+        "the center stretches while both sides keep their width",
+        "classic news site arrangement"
+      ],
+      "definition": "A classic page layout with a header, a footer, and between them a flexible center column with a fixed sidebar on each side. Once hard to build in CSS, it now takes a few lines of Grid.",
+      "sentence": "It's the old holy grail layout, so give the grid named areas and we'll be done before lunch.",
+      "method": "Arrange the page as header, left column, flexible center, right column and footer, and collapse it to one column on small screens with the main content first.",
+      "prompt": "Lay out a control page for a river lock. Header with the lock's name and the time, boat list on the left (220px), camera picture in the flexible middle, water levels on the right (260px), footer with the duty phone number. Use the holy grail layout in CSS Grid with named areas. It fills the window, and each side scrolls on its own. Under 900px it becomes one column, camera first, and the HTML follows that same order for keyboard users.",
+      "use": "code",
+      "asks": [
+        "menu left, article, ads right, how do people make that",
+        "dashboard with a panel at each edge",
+        "how did old portals arrange everything",
+        "i need five areas on one screen"
+      ]
+    }
+  ]
+}

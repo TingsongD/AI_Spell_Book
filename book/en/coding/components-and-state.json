@@ -1,0 +1,1150 @@
+{
+  "topic": "Components and state",
+  "art": "state",
+  "entries": [
+    {
+      "title": "Component",
+      "aka": [
+        "UI component"
+      ],
+      "plain": [
+        "one reusable piece of a page like a card or button",
+        "build it once and use it in many places",
+        "break my big screen into small parts"
+      ],
+      "definition": "A reusable piece of an interface, such as a button, card or form, with its own markup, behavior and often its own style. You build it once and use it wherever it is needed, giving it different data.",
+      "sentence": "Make the price tag its own component, because we now show it in four different places.",
+      "method": "Split the screen into small reusable parts, each with one job and a clear list of inputs. Reuse existing parts before making new ones.",
+      "prompt": "BookingPage.tsx is 740 lines long and I'm scared to touch it. It's the main screen of a van rental site in React and TypeScript. Split it so each component has one job: the date range, the van list, a single van card, the extras, the price summary. Show me the list of components with their inputs first and wait for my okay. The page must look and behave exactly as before, and each piece gets its own file under components/booking/.",
+      "use": "code",
+      "asks": [
+        "react tutorial says make a file for the navbar",
+        "my shop repeats the same product tile markup 12 times",
+        "page file is 900 lines of html",
+        "vue or svelte building bricks"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Props",
+      "aka": [
+        "component props",
+        "component properties"
+      ],
+      "plain": [
+        "values I pass into a piece of my page",
+        "give the same card a different title and picture",
+        "settings a parent hands to its child"
+      ],
+      "definition": "The inputs a parent component passes to a child, such as a title, a price or a function to call on click. The child reads them but must not change them; it reports changes back to the parent.",
+      "sentence": "Don't fetch the name inside the card, just pass it in as props and let the page worry about loading.",
+      "method": "Give each component a small, typed set of inputs with clear names and sensible defaults. Never change an input inside the component.",
+      "prompt": "Clean up the props of our InvoiceRow component in React and TypeScript. It takes 14 of them, including isBig, isBigger, hideTax and hideTax2, but a piano tuner's bill only ever needs three looks: normal, discounted and canceled. Replace the booleans with one variant, make impossible combinations fail to compile, and update the six places that use it.",
+      "use": "code",
+      "asks": [
+        "how do I tell the button which label to show in react",
+        "child can't change the thing it was given",
+        "undefined because the parent forgot to hand over the name",
+        "destructuring in the function brackets"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Slot",
+      "aka": [
+        "Component slot",
+        "Content slot"
+      ],
+      "plain": [
+        "a gap in my component where i can drop in anything",
+        "let each page fill the middle of the same card"
+      ],
+      "definition": "A placeholder in a component that the parent fills with its own content, so one frame can hold many things. Vue and web components have named ones, such as header or footer; React mostly uses the children prop.",
+      "sentence": "Give the card a slot for the footer, so nobody has to add a ninth button setting.",
+      "method": "Keep the frame in the component and leave marked gaps for content from outside, with a sensible default when a gap is left empty.",
+      "prompt": "Build a Vue 3 component called PanelFrame with three slots: header, default and actions. A funeral director's office will use it for a task list, a contact card and a photo, so the frame must know nothing about what's inside. If the actions slot is empty, its row and border disappear. Show all three uses on one demo page and test the empty case.",
+      "use": "code",
+      "asks": [
+        "same box but one time with a photo inside and another time a form",
+        "my modal has 17 options for its footer and i need number 18",
+        "how does vue put my html between the tags",
+        "what are those empty tags people nest stuff between"
+      ],
+      "source": "https://vuejs.org/glossary/"
+    },
+    {
+      "title": "Component lifecycle",
+      "aka": [
+        "Mounting and unmounting"
+      ],
+      "plain": [
+        "what happens from the moment a widget appears until it goes away",
+        "run code when the screen opens and clean up when it closes"
+      ],
+      "definition": "The stages a component goes through: it mounts (is added to the page), updates when its inputs or state change, and unmounts (is removed). Work started at one stage usually has to be stopped at another.",
+      "sentence": "We forgot the last part of the component lifecycle, so the timer lives on after the screen is gone.",
+      "method": "Start timers, listeners and connections when the component appears, and stop every one of them when it disappears. Check that opening and closing it repeatedly leaves nothing running.",
+      "prompt": "Write VideoLesson.vue for a guitar course, Vue 3, and put each job at the right point of the component lifecycle. On mount: load the video and jump to the saved second. On update: when only the lesson number changes, save the old position, then switch. On unmount: stop playback, save again, and remove the keyboard shortcuts. Add a short comment beside each hook saying why it sits there. Test: open, change lesson, leave. Two positions are saved and no listener is left.",
+      "use": "code",
+      "asks": [
+        "app gets slower every time i visit the chat tab",
+        "where do i start my timer and where do i kill it",
+        "what do i use now that componentdidmount is gone",
+        "music goes on after i left that screen"
+      ],
+      "source": "https://vuejs.org/glossary/"
+    },
+    {
+      "title": "Re-render",
+      "aka": [],
+      "plain": [
+        "the component runs again and draws its new result",
+        "why does my whole page refresh when i type one letter"
+      ],
+      "definition": "When a component runs again because its state, its inputs or its parent changed, producing an updated interface. The framework then changes only the parts of the page that differ, so most of these are cheap.",
+      "sentence": "One keystroke causes a re-render of all 400 rows, and you can feel it on a phone.",
+      "method": "Find which state change makes which parts run again, measure before changing anything, and move state closer to where it is used before adding caching.",
+      "prompt": "Show me why things re-render on this React page. A referee types notes in a box, and every key redraws the team list, the clock and the map. Add temporary logging with each component's name, explain the chain from keystroke to redraw in plain steps, and say which redraws are harmless. Then fix only the expensive one, by moving state. No memo yet.",
+      "use": "code",
+      "asks": [
+        "typing feels laggy in the search box",
+        "console.log prints the same line eight times",
+        "devtools flashes everything blue when i move the mouse",
+        "is it bad that react calls my function so often"
+      ],
+      "caution": "Many of them are harmless; measure with the profiler before optimizing."
+    },
+    {
+      "title": "Infinite render loop",
+      "aka": [
+        "Infinite re-render",
+        "Too many re-renders"
+      ],
+      "plain": [
+        "my page freezes because it keeps updating itself forever",
+        "an effect changes a value and that starts the effect again"
+      ],
+      "definition": "A bug where drawing a component changes its state, which draws it again, without end. Usual causes are setting state while rendering, or an effect that changes something it also depends on. The page hangs or the framework stops with an error.",
+      "sentence": "The infinite render loop came from an options object we created fresh on every pass.",
+      "method": "Find the update that triggers itself, explain the cycle step by step, and break it at the cause instead of adding a counter or silencing warnings.",
+      "prompt": "React says \"Too many re-renders\" as soon as I open the tide page for the boat shed. Trace the infinite render loop as a numbered cycle: what renders, what sets state, what that changes. Point at the single line that closes the circle and fix it there. Keep the hook lint rules on. How do I recognize this next time? [paste the component]",
+      "use": "code",
+      "asks": [
+        "chrome tab dies as soon as i open settings",
+        "network panel shows the same request 3000 times",
+        "laptop fan goes crazy on this one screen",
+        "maximum update depth exceeded, what did i do"
+      ]
+    },
+    {
+      "title": "Component memoization",
+      "aka": [
+        "Memoized component"
+      ],
+      "plain": [
+        "don't draw this card again if nothing about it changed",
+        "skip the work when the inputs are the same as before"
+      ],
+      "definition": "Skipping a component's re-render when its inputs equal the last ones, by reusing the earlier result. React does this with React.memo, and the React Compiler can add it automatically. It pays off mainly for slow components.",
+      "sentence": "Component memoization did nothing here, because we hand it a brand-new array every time.",
+      "method": "Only where measuring shows slow drawing, reuse the last result when inputs are unchanged, and make sure those inputs keep the same identity between draws.",
+      "prompt": "Our chart of 12,000 water readings takes 180 ms to draw, and it redraws whenever the irrigation engineer opens the side menu. Apply component memoization to FlowChart only. Check each prop it receives, find the ones that are new objects or functions on every render, and fix those at the source. Measure with the React Profiler before and after and report both numbers. If the React Compiler is already on in this project, stop and tell me first.",
+      "use": "code",
+      "asks": [
+        "chart takes forever and it reloads whenever i open the side menu",
+        "tried a speed trick from a blog and it made no difference",
+        "will the new compiler do this for me anyway",
+        "which parts deserve the extra trouble"
+      ]
+    },
+    {
+      "title": "Virtual DOM",
+      "aka": [
+        "VDOM"
+      ],
+      "plain": [
+        "how React changes only the parts of the page that differ",
+        "a copy of the page kept in memory and compared",
+        "why does one update not redraw everything"
+      ],
+      "definition": "A lightweight copy of the page kept in memory by libraries such as React. After a change, the library compares the new copy with the old one, called reconciliation or diffing, and updates only the real page parts that differ.",
+      "sentence": "The virtual DOM saves you from updating the page by hand, but it can't guess which row is which without keys.",
+      "method": "When a list changes, give every item a stable identity so that only the changed parts of the page update. Avoid re-rendering parts that did not change.",
+      "prompt": "Teach me the virtual DOM with a bug I really have. In our React list of pickled vegetables, I type a note next to \"radish\", delete the row above it, and my note jumps to another jar. The list uses the array index as its key. Walk through what React compares before and after the delete, row by row, and why it keeps the wrong input. Then fix the code and give me one rule for choosing keys. [paste the list component]",
+      "use": "code",
+      "asks": [
+        "is react faster than changing the dom by hand",
+        "reconciliation and diffing interview question",
+        "svelte doesn't have one why",
+        "key warning in lists has to do with what"
+      ],
+      "caution": "It is a convenience, not magic speed; some very fast frameworks do without it.",
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "List key",
+      "aka": [
+        "Key prop"
+      ],
+      "plain": [
+        "give every row its own id so they don't get mixed up",
+        "warning that each child in a list needs something unique"
+      ],
+      "definition": "A stable, unique ID on each item of a rendered list, so the framework can tell which item is which after adding, removing or sorting. Array positions fail here, because they change when the order does.",
+      "sentence": "Use the order number as the key prop, since positions change every time somebody sorts.",
+      "method": "Give every item in a rendered list a stable ID from the data itself, never its position or a random value, and check that sorting and deleting keep each row's state.",
+      "prompt": "When a volunteer sorts our co-op's delivery list by street, the ticks stay on the old lines and end up beside the wrong customers. Check every .map() in src/deliveries for its list key. Use the order's own id, not the index. Where an order has no id yet, create one when it's added, not while rendering. Then prove it with a test: tick the third order, sort, and the tick moves along. Why would Math.random() be even worse?",
+      "use": "code",
+      "asks": [
+        "i delete one line and the text jumps to its neighbor",
+        "react shouts about children in red",
+        "can i just use the index, i or math.random",
+        "reordered my playlist and the stars belong to other songs now"
+      ]
+    },
+    {
+      "title": "Conditional rendering",
+      "aka": [],
+      "plain": [
+        "show the edit button only if the person is the owner",
+        "display a message when the list is empty"
+      ],
+      "definition": "Showing different interface depending on state, such as a spinner while loading, a note when there is nothing to list, or a button only some people get. The parts not shown are usually not in the page at all.",
+      "sentence": "There's a lonely zero under the total, probably from sloppy conditional rendering.",
+      "method": "Cover every state of the screen on purpose: loading, empty, error, partial and full. Show exactly one at a time and never a blank area.",
+      "prompt": "Untangle OrderHeader.jsx: the conditional rendering is five ternaries deep, and nobody dares to touch it. The rules: a canceled order shows only the date and the reason. An unpaid one gets a Pay button, a paid one a receipt link. Staff also see Refund. An order still loading shows a gray bar, not an empty box. Return early for the odd cases, give each condition a name a person can read, and write one test per rule. Which rules must the server check too?",
+      "use": "code",
+      "asks": [
+        "blank white area while data is coming in",
+        "hide the admin menu from normal visitors",
+        "a stray 0 appears under my cart",
+        "ternaries inside ternaries, there must be a cleaner way"
+      ],
+      "caution": "Hiding a button is not security; the server must refuse the action too."
+    },
+    {
+      "title": "Controlled and uncontrolled components",
+      "aka": [
+        "Controlled and uncontrolled inputs",
+        "Controlled component",
+        "Uncontrolled component",
+        "Controlled input",
+        "Uncontrolled input"
+      ],
+      "plain": [
+        "who remembers what is typed, my code or the box itself",
+        "my field ignores typing because its value is fixed"
+      ],
+      "definition": "A controlled form element shows the value held in your component's state, so every keystroke passes through your code. An uncontrolled one keeps its own value, and you read it when needed, usually on submit.",
+      "sentence": "Is the search box a controlled input, or do we only read it when someone presses Enter?",
+      "method": "Let code hold a field's value only when the screen must react while typing; otherwise let the browser hold it and read everything on submit. Never switch between the two.",
+      "prompt": "My invoice form for window cleaners has 14 fields, all controlled, and typing lags on cheap phones. Decide field by field which must stay controlled components and which can be uncontrolled, with a reason in a few words. The total updates live from hours and rate; the rest is only needed on save, so read it with FormData. Default values, error messages and the reset button keep working, and React's warning about changing an uncontrolled input never appears.",
+      "use": "code",
+      "asks": [
+        "every letter takes half a second to show up in my long form",
+        "warning says it is changing from one kind to another",
+        "is formdata enough or do i need usestate for each line",
+        "value or defaultvalue, which do i write"
+      ],
+      "source": "https://react.dev/reference/react-dom/components/input.md"
+    },
+    {
+      "title": "Compound components",
+      "aka": [
+        "Compound component pattern"
+      ],
+      "plain": [
+        "pieces like tabs and panels that know about each other",
+        "build a menu from small parts instead of one tag with twenty settings"
+      ],
+      "definition": "A set of components that work as one and share hidden state, such as Tabs, Tab and TabPanel. The developer arranges the parts freely, and the parent keeps them in step without extra wiring.",
+      "sentence": "With compound components, design can move the tab list to the bottom and nothing breaks.",
+      "method": "Offer the widget as a parent with small child parts that share state behind the scenes, so whoever uses it can reorder, leave out or wrap parts.",
+      "prompt": "Rewrite our Accordion in React and TypeScript as compound components. Today it takes an items array and 16 props. I want to write Accordion, Accordion.Item, Accordion.Trigger and Accordion.Panel, and put anything inside. Share state through context. Triggers are real buttons inside headings, with aria-expanded and aria-controls. A part used outside Accordion throws a helpful error. Show our page of meal plans for shift workers before and after.",
+      "use": "code",
+      "asks": [
+        "designer wants an icon between two items and my accordion can't do that",
+        "how do radix and friends let me nest things so freely",
+        "my props list is longer than the code",
+        "put the list under the panel without rewriting it"
+      ]
+    },
+    {
+      "title": "Headless component",
+      "aka": [
+        "headless UI",
+        "renderless component",
+        "unstyled component"
+      ],
+      "plain": [
+        "a menu that works but has no looks so I can design it",
+        "ready-made behavior without any colors or shapes",
+        "the logic and keyboard support only"
+      ],
+      "definition": "A component that supplies behavior, keyboard control and accessibility but no visual styling. You write the look yourself, so it suits teams with their own design who do not want to rebuild tricky parts such as menus and dialogs.",
+      "sentence": "Use a headless component for the date menu, then our designer can style it without fighting someone else's CSS.",
+      "method": "Keep behavior separate from looks: handle state, keyboard and screen reader support in one layer, and leave every class name and color to me.",
+      "prompt": "I need a headless component in React for choosing a tile color: a listbox with no styles of its own. It should own the open state, arrow keys, typing a letter to jump, Escape, focus return and the right ARIA roles. I control the look through render props, so expose the active option and the props each element needs. Prove it with two demos that share the logic: a plain text list, and a tile setter's catalog with color swatches.",
+      "use": "code",
+      "asks": [
+        "radix or react aria",
+        "I want dropdown logic but our own brand look",
+        "bootstrap styling is impossible to override",
+        "accessible combobox without someone's css"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Higher-order component",
+      "aka": [
+        "HOC"
+      ],
+      "plain": [
+        "wrap a component in a function that gives it an extra power",
+        "add a login check to many screens without copying it"
+      ],
+      "definition": "A function that takes a component and returns a new one with something added, such as data, a permission check or logging. It was common in React before hooks, which now cover most of the same needs.",
+      "sentence": "That withAuth wrapper is a higher-order component from 2018, and it still does its job.",
+      "method": "Where many components need the same extra behavior, wrap them with one function that adds it and passes all other inputs through. Prefer a hook when it is simpler.",
+      "prompt": "We have 22 screens wrapped in withUser, withTracking and withTheme, sometimes all three. Explain what each higher-order component adds to BillingScreen.jsx, and in which order. Then convert withUser and withTheme to hooks in that one file as a trial. Leave withTracking alone if it's better as a wrapper, and say why. Same behavior, same tests, plus a short checklist for the other 21 screens.",
+      "use": "code",
+      "asks": [
+        "old codebase has withrouter and withuser everywhere, what are those",
+        "export default connect(something)(page), please translate",
+        "three wrappers deep and props go missing",
+        "should i replace this with hooks"
+      ]
+    },
+    {
+      "title": "Container and presentational components",
+      "aka": [
+        "Smart and dumb components"
+      ],
+      "plain": [
+        "one part gets the data and another only shows it",
+        "keep the fetching out of the pretty pieces"
+      ],
+      "definition": "Container components load data and handle logic; presentational ones only receive data and display it, which makes them easy to reuse and test. Dan Abramov made the split popular in React and later said hooks make it less necessary.",
+      "sentence": "Split it into container and presentational components, then I can work on the card with sample data.",
+      "method": "Keep data loading and decisions in one component and pass plain values to another that only displays them, so the display can be shown and tested with sample data.",
+      "prompt": "PlotMap.vue loads a rice farmer's field data, converts units, handles errors and draws the table, all in 380 lines. Split it into container and presentational components. The display part gets plain props, emits events and never calls the API. Then write sample data for five cases: normal, one plot, no plots, very long names, a missing harvest figure. I want to see all five without a server running.",
+      "use": "code",
+      "asks": [
+        "designer can't preview the card without a running backend",
+        "my vue file loads, converts and draws all in one place",
+        "how do i test the look with fake numbers",
+        "want to reuse this table with another source"
+      ]
+    },
+    {
+      "title": "Component variant",
+      "aka": [
+        "Variant",
+        "Variant prop"
+      ],
+      "plain": [
+        "the same button in a main version and a quiet version",
+        "one card with a small look and a large look"
+      ],
+      "definition": "A named version of one component, such as a primary, secondary or ghost button. The behavior stays the same while color, size or emphasis changes, and code and design files should use the same names.",
+      "sentence": "The refund page doesn't need a new button, just the danger variant.",
+      "method": "Offer a short fixed set of named versions for each component, say when to use each, and never restyle single instances by hand.",
+      "prompt": "Our paper planner app has buttons in 17 different looks. Search the code, list them, and reduce them to at most four component variants, named by purpose and not by color. For each: when to use it, how many per screen, and its hover, focus, disabled and loading states, with text contrast of at least 4.5:1. Give me a table that maps the 17 old looks to the four, then the React component with a typed variant prop.",
+      "use": "code",
+      "asks": [
+        "we ended up with 17 kinds of buttons",
+        "need a red one for delete that still matches",
+        "how do i set this up in figma so i can swap looks",
+        "filled, outlined, text only, what do people call them"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Design systems"
+        }
+      ]
+    },
+    {
+      "title": "Error boundary",
+      "aka": [],
+      "plain": [
+        "one broken widget should not blank the whole page",
+        "show a friendly message when part of the screen crashes",
+        "catch a crash in React before users see white"
+      ],
+      "definition": "A component that catches errors thrown while the components inside it render, and shows a backup message instead. Without one, a single crash can leave the whole page blank.",
+      "sentence": "Wrap the map in an error boundary, so a bad coordinate doesn't take down the whole dispatch screen.",
+      "method": "Contain failures: if one section of the screen crashes, show a short message with a retry there, log the error, and keep everything else usable.",
+      "prompt": "Last Tuesday one missing photo crashed our whole weather dashboard, and the forecaster stared at a white page during a storm. Put an error boundary around each of the four panels in this React 19 app: radar, wind, alerts, photos. A failed panel says what happened in plain words and offers Try again, while the others keep working. Send the error to our logger with the panel's name, and add a test that makes the photos panel throw.",
+      "use": "code",
+      "asks": [
+        "whole react app turned blank after one typo",
+        "chart crashed and took the menu with it",
+        "sorry something broke screen with a retry button",
+        "comments section fails but the article must stay"
+      ],
+      "caution": "In React it does not catch errors in click handlers or in code that runs later, such as timers; handle those separately.",
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Suspense boundary",
+      "aka": [
+        "Suspense"
+      ],
+      "plain": [
+        "show a placeholder for one section until its data arrives",
+        "let the rest of the page appear while the slow part loads",
+        "a waiting message around part of my app"
+      ],
+      "definition": "A wrapper that shows a fallback, such as a skeleton or spinner, while the components inside it wait for data or code. Where you place it decides which parts of the page appear together.",
+      "sentence": "Give the reviews their own Suspense boundary, so the price shows up right away.",
+      "method": "Let the fast parts of the screen appear first and give each slow part its own placeholder, sized like the final content so nothing jumps.",
+      "prompt": "On our folding canoe page, the stock count takes three seconds and holds up everything else. Move it behind its own Suspense boundary in this Next.js App Router project. Photo, name and price show at once; stock and delivery date arrive later, together. The placeholder is the same size as the real text. If the request fails, show a message, not an endless spinner.",
+      "use": "code",
+      "asks": [
+        "react lazy needs a wrapper with fallback",
+        "reviews load slowly but product should show",
+        "next js loading file",
+        "skeleton only for the comments area"
+      ],
+      "caution": "In React, data fetched inside an effect does not trigger it; use a framework or library that supports it.",
+      "source": "https://react.dev/reference/react/Suspense"
+    },
+    {
+      "title": "Portal",
+      "aka": [
+        "Teleport",
+        "React portal"
+      ],
+      "plain": [
+        "my popup is cut off by the box it sits in",
+        "draw the dialog somewhere else in the page but control it from here"
+      ],
+      "definition": "A way to render a component's output in a different place in the page, often at the end of the body, while it still belongs to its parent in code. It keeps overlays from being clipped or covered.",
+      "sentence": "The menu vanishes behind the map, so render it through a portal.",
+      "method": "Draw overlays at the top level of the page so no parent clips or covers them, keep them controlled by the component that opened them, and manage keyboard focus.",
+      "prompt": "The size menu in our table of dog raincoats gets cut off, because the table wrapper has overflow: hidden. Render it in a React portal attached to document.body. Place it under its button, flip it upward near the bottom edge, and keep it in place on scroll. Focus moves into the menu, Escape closes it and returns focus to the button, and a click outside closes it. React events still bubble from the menu to the row, so stop them from selecting it.",
+      "use": "code",
+      "asks": [
+        "dropdown disappears under the table edge",
+        "z-index 99999 and it's still behind the map",
+        "tooltip gets clipped inside the scrolling area",
+        "click in the overlay also selects the row underneath, why"
+      ]
+    },
+    {
+      "title": "JSX",
+      "aka": [
+        "TSX"
+      ],
+      "plain": [
+        "the code that looks like HTML inside JavaScript",
+        "angle brackets mixed into my React file",
+        "write the page layout right in the program"
+      ],
+      "definition": "A syntax for writing HTML-like tags inside JavaScript, used by React and similar libraries. A build step turns the tags into normal function calls. In TypeScript files the same syntax is called TSX.",
+      "sentence": "It's only JSX, so the class attribute becomes className and every tag has to be closed.",
+      "method": "Return the markup as tags inside the component file. Close every tag, keep logic above the return, and use curly braces only for values.",
+      "prompt": "Convert this HTML price list from a butcher's old website into JSX. Put the cuts of meat in an array of objects and map over it with a stable key. Change attributes to their React names, turn inline styles into Tailwind classes, and keep the table headings readable for screen readers. Point out anything in the old HTML that was invalid. [paste the HTML]",
+      "use": "code",
+      "asks": [
+        "classname instead of class why",
+        "curly braces within my tags in react",
+        "adjacent elements must be wrapped error",
+        "is this html or javascript I'm confused"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Event handler",
+      "aka": [
+        "Event listener",
+        "Event callback"
+      ],
+      "plain": [
+        "code that runs when somebody clicks or types",
+        "do something when the button is pressed"
+      ],
+      "definition": "A function that runs when something happens, such as a click, a key press or a finished download. Plain JavaScript attaches it with addEventListener; frameworks use props or attributes such as onClick.",
+      "sentence": "Taps near the edge do nothing, because the event handler sits on the icon instead of the button.",
+      "method": "Attach each action to a real button, link or field, keep the function short, make it work by keyboard as well as mouse, and remove listeners that are no longer needed.",
+      "prompt": "The \"Add table\" control in src/orders is a div with a click event handler, so nobody can reach it with a keyboard. Fix it, then look for the same mistake in the rest of the folder: divs or spans with onClick. Turn each into a button or a link, whichever is right, and keep the looks. Name handlers after what they do. List any you weren't sure about.",
+      "use": "code",
+      "asks": [
+        "tapping the icon does nothing but next to it works",
+        "my code fires at page load instead of waiting for me",
+        "how do i react to the enter key",
+        "page reloads when i submit and i lose everything"
+      ]
+    },
+    {
+      "title": "Progressive enhancement",
+      "aka": [],
+      "plain": [
+        "the page should still work when scripts fail to load",
+        "start simple and add fancy parts only if the browser can",
+        "make the form usable on very old phones"
+      ],
+      "definition": "Building a basic version that works for everyone first, usually plain HTML, then adding richer behavior where the browser and connection allow it. If a script fails, people can still finish their task.",
+      "sentence": "With progressive enhancement, the order form still goes through even when the JavaScript never loads.",
+      "method": "Make the core task work with plain HTML first, then add scripts and effects on top. Nothing important may depend on them.",
+      "prompt": "Hikers book beds at a mountain hut from old phones on one bar of signal. Rebuild our booking form with progressive enhancement. Layer one: plain HTML that posts to /book and works with JavaScript off. Layer two: CSS for a comfortable phone layout. Layer three: a script under 5 KB that checks free beds without a reload and saves a half-filled form on the phone. Each layer must work if the next never arrives. Show me how to test that by switching things off.",
+      "use": "code",
+      "asks": [
+        "government form must work for everybody even without js",
+        "train tunnel kills my scripts but text should show",
+        "old kindle opens our menu",
+        "add animation as a bonus and not a requirement"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Component library",
+      "aka": [
+        "UI component library",
+        "UI library",
+        "UI kit"
+      ],
+      "plain": [
+        "ready-made buttons and menus I can drop into my app",
+        "stop building every form control from zero",
+        "a shared box of interface parts"
+      ],
+      "definition": "A ready-made set of interface parts, such as buttons, menus and dialogs, that designers and developers reuse so products look and behave the same. A design system is wider: it adds rules, principles and guidance.",
+      "sentence": "Check the component library before you draw a new dropdown, because we already have three.",
+      "method": "Use the project's existing interface parts before making anything new. If none fits, say which one came closest and what is missing.",
+      "prompt": "Which component library should we pick? We're two developers and no designer, building an admin panel in Vue 3 for a recycling plant: big tables, date filters, charts, and forms used with gloves on a wall tablet. We need keyboard support, Arabic layout and a license that allows commercial use. Compare three candidates on those points and on how active each project looks, and mark anything you could not verify. Then build the truck arrival form with your first choice, so I can judge how it feels.",
+      "use": "code",
+      "asks": [
+        "shadcn mui or chakra which for my admin",
+        "our five apps each have different looking inputs",
+        "npm install and get a date picker and tabs",
+        "figma kit with matching react code"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://designsystems.surf/glossary"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Design systems"
+        }
+      ]
+    },
+    {
+      "title": "Component playground",
+      "aka": [
+        "Component workshop",
+        "Component explorer"
+      ],
+      "plain": [
+        "a page that shows every button and card by itself in all its states",
+        "look at the error version without clicking through the app"
+      ],
+      "definition": "A tool, such as Storybook, that shows each component on its own outside the app, in every state. Each saved example, called a story, lets people check, test and document it separately.",
+      "sentence": "In the component playground everything looks fine except the card with the very long name.",
+      "method": "Make a separate page that shows each component alone in every state: normal, hover, focus, disabled, loading, error, empty and very long text.",
+      "prompt": "Set up a component playground with Storybook for our 11 shared components, starting with PriceTag. Stories: normal price, sale price, sold out, $12,499.00, and a right-to-left language. Use made-up cookware data, never live calls. Turn on the accessibility checks and run them in CI. Done means a designer opens one address and sees all five stories without starting the app.",
+      "use": "code",
+      "asks": [
+        "to see the sold out label i have to order everything first",
+        "designer wants to browse what already exists",
+        "where do we keep examples so nobody builds a third date picker",
+        "do i need storybook for ten parts"
+      ]
+    },
+    {
+      "title": "State",
+      "aka": [
+        "UI state",
+        "application state"
+      ],
+      "plain": [
+        "what the screen remembers right now",
+        "the data that decides what is showing",
+        "keep track of what the user picked or opened"
+      ],
+      "definition": "The data a program remembers at this moment and that decides what the interface shows: what is typed, selected, open, loading or failed. When it changes, the screen changes with it.",
+      "sentence": "The button looks broken because we never reset the loading state after the error.",
+      "method": "List every situation this screen can be in, such as empty, loading, ready and failed, and show something useful for each.",
+      "prompt": "The state in our parking app is a mess: isLoading, isError, isEmpty and data are four separate variables, and sometimes the spinner and the error show together. Rewrite useSpots.ts so the screen is in exactly one situation at a time, using a TypeScript union: idle, loading, empty, ready with spots, or failed with a message. The compiler should complain if the map screen forgets one. Include a test that goes from loading to failed and back after a retry.",
+      "use": "code",
+      "asks": [
+        "checkbox forgets it was ticked after I switch tabs",
+        "what is usestate for as a beginner",
+        "where does the open or closed flag live",
+        "redux or zustand do I need it"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Local state",
+      "aka": [
+        "Component state"
+      ],
+      "plain": [
+        "something only this one box needs to remember",
+        "keep track of whether this menu is open"
+      ],
+      "definition": "Data that one component owns and nobody else needs, such as whether a panel is unfolded or what is half typed. It disappears when the component does, which is usually what you want.",
+      "sentence": "Whether the filter panel is open is local state, so leave it out of the store.",
+      "method": "Keep short-lived details, such as open or closed, hovered or half typed, inside the component that uses them. Share them only when a second component truly needs them.",
+      "prompt": "Go through our global store, src/store.ts. It has 31 fields, and I suspect many of them should be local state, for example isMenuOpen, hoveredRow and draftComment. For each field, list which components read and write it. Move the ones with a single owner into that component, one commit each. Tell me which ones looked local but weren't.",
+      "use": "code",
+      "asks": [
+        "should the accordion's expanded flag go in redux",
+        "two cards open at once because they read the same flag",
+        "where does a half written comment belong",
+        "usestate or the store for a hover color"
+      ]
+    },
+    {
+      "title": "Global state",
+      "aka": [
+        "App-wide state"
+      ],
+      "plain": [
+        "information the whole app needs to know, like who is logged in",
+        "the header and the checkout must show the same number"
+      ],
+      "definition": "Data that many distant parts of an app read and change, such as the signed-in user, the currency or the cart. One shared place avoids copies that disagree, but everything that uses it becomes tied together.",
+      "sentence": "Somebody put the scroll position in global state, and now the footer redraws whenever you move your thumb.",
+      "method": "Put only what distant parts of the app truly share in one place, give each value a single way to change, and keep everything else near where it is used.",
+      "prompt": "Decide what belongs in global state for a food co-op's bookkeeping app, built with React and Zustand. Candidates: signed-in accountant, fiscal year, currency, list of open invoices, table sort order, unsaved note, dark mode, pop-up messages. Sort each into global, server data, URL or local, with one line of reasoning. Then write a store for the global ones only, with typed actions and a selector for each, so that changing the currency doesn't redraw the sidebar.",
+      "use": "code",
+      "asks": [
+        "changed the language on one screen and the others stayed english",
+        "badge says 3 items but the bag has 4",
+        "what deserves to go into zustand",
+        "passing the user through nine layers is silly"
+      ]
+    },
+    {
+      "title": "Server state",
+      "aka": [],
+      "plain": [
+        "data that really lives in the database while my screen has only a copy",
+        "the list i see is old because someone else changed it"
+      ],
+      "definition": "Data the server owns, such as orders or messages, of which the browser holds only a snapshot. Other people can change it at any time, so it needs loading, refreshing and error handling that ordinary interface data does not.",
+      "sentence": "Orders are server state, so stop pouring them into the store and wondering why they're old.",
+      "method": "Treat anything loaded from the server as a copy that can be out of date: decide when to refresh it, show its age if that matters, and handle failure.",
+      "prompt": "Our job board for elevator technicians copies jobs from the API into Redux once, at login. Two dispatchers edit those jobs all day, so people drive to canceled visits. Treat jobs as server state: load them through TanStack Query, refresh on window focus, every 60 seconds and after each edit. Theme and open panels stay in Redux. If a refresh fails, show the last copy with its time. Delete the reducers that become useless.",
+      "use": "code",
+      "asks": [
+        "two dispatchers edit the same job and one of them never notices",
+        "why do i need react query if i have redux",
+        "my table shows an order that was canceled an hour ago",
+        "loading, retrying, refetching, i write this code again and again"
+      ]
+    },
+    {
+      "title": "URL state",
+      "aka": [
+        "Search params state"
+      ],
+      "plain": [
+        "keep my filters in the address so i can send the link",
+        "the page forgets my search when i press reload"
+      ],
+      "definition": "View settings kept in the page address, such as filters, sort order, tab or page number. A refresh, a bookmark or a shared link then brings back the same view, and the browser's back button works as people expect.",
+      "sentence": "Keep the week in URL state, then a link from Aroha opens on the same week for everybody.",
+      "method": "Keep filters, sorting, tabs and page numbers in the page address, with clean defaults left out, and restore the same view from it on load.",
+      "prompt": "On our picnic table rental page, every reload loses the filters. Move them to URL state: size, price range, wheelchair access, sort, page. Defaults don't appear in the address, bad values fall back quietly, and changing a filter resets page to 1. Typing a price must not add one history entry per key. React Router 7, TypeScript. Test by opening /tables?size=8&sort=price directly.",
+      "use": "code",
+      "asks": [
+        "coworker opens what i sent and sees something else",
+        "back button jumps out of the shop instead of undoing the size choice",
+        "want to save the cheapest-first view as a favorite",
+        "what is that ?color=blue part for"
+      ],
+      "caution": "Never put private data there; addresses end up in history, logs and shared links."
+    },
+    {
+      "title": "Derived state",
+      "aka": [
+        "computed state",
+        "computed value"
+      ],
+      "plain": [
+        "work out the total instead of saving it separately",
+        "a number the app can calculate from what it already knows",
+        "stop two values from getting out of sync"
+      ],
+      "definition": "A value calculated from other state whenever it is needed, such as a total or a filtered list, instead of being stored on its own. With only one source, the values cannot drift apart.",
+      "sentence": "The cart total should be derived state, so delete the setTotal calls and just add up the items.",
+      "method": "Store only what cannot be calculated. Compute totals, counts and filtered lists from the original data, and remove copies that must be kept in sync.",
+      "prompt": "Last week a glazier sent out a window quote with the old total on it. In src/quotes/ the width, height, glass type and quantity are typed in, but area, subtotal, tax and total are saved with useState too and updated by effects. Turn those four into derived state and delete the effects. Use useMemo only if you can show the calculation is slow. List what stays as real state, and why.",
+      "use": "code",
+      "asks": [
+        "cart sum should follow the items automatically",
+        "is it wrong to keep the filtered names in usestate",
+        "age from birthday inside my app",
+        "unread counter shows 4 but the inbox has 6"
+      ]
+    },
+    {
+      "title": "Persisted state",
+      "aka": [
+        "State persistence"
+      ],
+      "plain": [
+        "remember my settings after i close the tab",
+        "keep what i chose even if the page reloads"
+      ],
+      "definition": "App data saved in the browser or on the device, for example in localStorage, so it survives a restart. It needs a plan for old formats, because yesterday's saved data meets today's code.",
+      "sentence": "After the update, the app crashed for anyone whose persisted state still had the old field names.",
+      "method": "Save only what the person would miss, with a version number. When loading, check it, convert old formats, and fall back to defaults if it is broken.",
+      "prompt": "Keep a half-finished design for a hand-bound notebook (cover color, binding, name on the front) after the browser closes. Zustand with its persist option, saved to localStorage. Persisted state is those three fields only, nothing about the account. Give it a version, and convert version 1, where color was called \"cover\". Blocked or corrupt storage must not crash the page. Add a visible \"Start over\" button that clears it.",
+      "use": "code",
+      "asks": [
+        "filled out a long quiz, hit refresh, all blank",
+        "dark mode goes back to white every morning",
+        "put the basket in localstorage or not",
+        "new release, and old customers see a white screen until they clear everything"
+      ]
+    },
+    {
+      "title": "State management",
+      "aka": [],
+      "plain": [
+        "where should all the data of my app live and who may change it",
+        "pick a tidy way to share values between screens"
+      ],
+      "definition": "How an app stores, updates and shares the data behind its screens. Choices run from values kept inside components to one central store, and a good one makes every change easy to trace.",
+      "sentence": "Before you add a library, tell me what state management problem you actually have.",
+      "method": "Sort the app's data by who needs it and who owns it, choose the simplest place for each kind, and define one clear way to change each value.",
+      "prompt": "Recommend state management for a React app that Kofi and I are starting: a repair log for folding canoes, 9 screens, two developers, and it must work offline in a boat shed. Don't begin with a library. First list the kinds of data we'll have and who changes each. Then compare three setups, from built-in hooks to a full store, by amount of code, offline support and how a newcomer would debug them. Pick one.",
+      "use": "chat",
+      "asks": [
+        "redux, zustand, pinia, context, help me choose",
+        "three screens show three different totals",
+        "new teammate can't find where the price gets changed",
+        "do small projects need any library for this"
+      ]
+    },
+    {
+      "title": "Reducer",
+      "aka": [
+        "Reducer function"
+      ],
+      "plain": [
+        "one function that takes what happened and gives back the new data",
+        "all the ways this value can change in one place"
+      ],
+      "definition": "A function that takes the current state and an action, such as \"item added\", and returns the new state without altering the old one. The same inputs always give the same result, which makes it easy to test.",
+      "sentence": "All the undo logic lives in one reducer, which is forty lines long and has no surprises.",
+      "method": "Put all changes to this state in one function that takes the current state and a named action and returns a new copy, with no requests or timers inside.",
+      "prompt": "Write a typed reducer for a handball score app that a referee runs on a phone. Actions: start, pause, goal (home or away), undo last goal, timeout, end half. An illegal move, such as a goal while paused, returns the state unchanged. No dates or timers inside; the time arrives with the action. TypeScript, exhaustive switch. Write the tests as small stories: start, home goal, undo, pause.",
+      "use": "code",
+      "asks": [
+        "11 setstate calls in one click and they trip over each other",
+        "how do i build undo for my game score",
+        "what does switch action.type mean in this tutorial",
+        "is there a calmer way than ten separate setters"
+      ]
+    },
+    {
+      "title": "Lifting state up",
+      "aka": [
+        "state lifting"
+      ],
+      "plain": [
+        "two parts of the page need to share the same value",
+        "move the data to the parent so both children see it",
+        "the filter and the list do not agree"
+      ],
+      "definition": "Moving shared data out of a component and into the closest parent of all the components that need it. The parent passes the value down, plus a function to change it, so everyone sees the same thing.",
+      "sentence": "Both panels need the chosen date, so try lifting state up to the page instead of keeping two copies.",
+      "method": "When two parts need the same value, keep it once in their closest shared parent and pass down the value and a way to change it.",
+      "prompt": "Two components disagree. On our tailor's order page, MeasurementForm keeps the chest size in its own state and FabricEstimate keeps another copy, so the estimate is always one step behind. Fix it by lifting state up to OrderPage, and no higher. No store, no context. Draw the data flow before and after as a small text diagram, so I can explain the pattern to Tuyet, who is new to React.",
+      "use": "code",
+      "asks": [
+        "two sibling inputs celsius and fahrenheit must match",
+        "search box in one component and results in another",
+        "callback from child to parent in react",
+        "where should the selected tab be kept"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "State colocation",
+      "aka": [],
+      "plain": [
+        "move the data next to the only part that uses it",
+        "don't keep everything at the top of the app"
+      ],
+      "definition": "Keeping state as close as possible to the components that use it, instead of high up or in a global store. Fewer parts redraw on each change, and removing a feature removes its data too.",
+      "sentence": "Half of the slowness went away with state colocation, and we didn't add a library.",
+      "method": "Move each piece of state down to the lowest component that needs it, and delete whatever is left unused at the top. Behavior must stay the same.",
+      "prompt": "Practice state colocation on App.jsx. It holds 23 useState calls, including the search text of a settings page most people never open. For each one, find the lowest component that reads or sets it and move it there, two or three per commit. Only values that two separate screens need may stay at the top. Finish with a count of redraws while typing in that search box, before and after.",
+      "use": "code",
+      "asks": [
+        "root file is a wall of usestate lines",
+        "typing in settings makes the entire site stutter",
+        "deleted a feature and its leftovers are still in the root",
+        "how far down can i push this variable"
+      ]
+    },
+    {
+      "title": "Prop drilling",
+      "aka": [
+        "tramp data"
+      ],
+      "plain": [
+        "passing a value through five layers that never use it",
+        "every component in between has to carry the same thing",
+        "changing one input means editing eight files"
+      ],
+      "definition": "Passing a value down through many layers of components that do not use it, just so a deep child can have it. A layer or two is fine; more makes every change touch many files.",
+      "sentence": "The currency goes through seven files, that's prop drilling, and five of them couldn't care less.",
+      "method": "Stop carrying values through parts that do not use them. Restructure first, and use a shared context only if that is not enough.",
+      "prompt": "Help me get rid of the prop drilling in src/workshop/. The mechanic's name and the bay number travel from App through Layout, Board, Column and Card to a tiny SignOff button, and only the button uses them. Before reaching for context, show me whether passing SignOff in as children would solve it. Then do the simpler version.",
+      "use": "code",
+      "asks": [
+        "user object goes from app to page to section to row to button",
+        "middle files mention theme for no reason",
+        "how do I avoid handing the same thing down ten times",
+        "adding a color means touching the whole chain"
+      ],
+      "listed": [
+        "https://luzkan.github.io/smells"
+      ]
+    },
+    {
+      "title": "Context provider",
+      "aka": [
+        "React context",
+        "context"
+      ],
+      "plain": [
+        "share one setting with the whole app without passing it along",
+        "let any part of the page read who is logged in",
+        "wrap the app so everything inside knows the language"
+      ],
+      "definition": "A wrapper component that makes a value, such as the signed-in user or the theme, available to everything inside it without passing it by hand. Any component below can read it directly.",
+      "sentence": "Put the language in a context provider, because almost every component needs it and it rarely changes.",
+      "method": "Share values that many parts need and that rarely change, such as user, language or theme, through one wrapper. Keep fast-changing values local.",
+      "prompt": "Crews at our stone quarry switch between metric and imperial, and about 30 components in this React app show a weight or a length. Write a context provider for units, with a useUnits() function that returns the current unit, a setter and a formatter. It remembers the choice on the device and throws a clear error when used outside the provider. Convert LoadCard as the example and leave the rest to me.",
+      "use": "code",
+      "asks": [
+        "dark mode available in all my react files",
+        "usecontext returns undefined in my header",
+        "logged in name in header and footer",
+        "shopping basket reachable from anywhere without redux"
+      ],
+      "caution": "Every component that reads it re-renders when the value changes, so do not put fast-changing data in it.",
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Unidirectional data flow",
+      "aka": [
+        "One-way data flow"
+      ],
+      "plain": [
+        "values go down to the children and clicks come back up",
+        "only the owner may change the data"
+      ],
+      "definition": "A design where data travels one way: parents pass values down, children report events up, and only the component that owns the state updates it. When something on screen is wrong, there is a single path to follow back.",
+      "sentence": "Follow the one-way data flow backward and you'll find who set that price.",
+      "method": "Let each value have one owner that passes it down. Children never change it directly; they report what happened, and the owner decides.",
+      "prompt": "Our seating editor for events in a high school gym is a mess: a row component changes the chairs array it was given, and three other views go wrong. Refactor it to unidirectional data flow. The hall owns the chairs; rows and chairs receive values and call onMove or onRemove. Put a short comment at the top: who owns what, what goes down, what comes up. Freeze the data in tests so any direct change fails.",
+      "use": "code",
+      "asks": [
+        "fixed one line item and the summary went haywire",
+        "can the child just change the price itself",
+        "i can't find who overwrote this number",
+        "why won't react let me write to props"
+      ]
+    },
+    {
+      "title": "Two-way binding",
+      "aka": [
+        "Two-way data binding"
+      ],
+      "plain": [
+        "type in the box and the variable changes, and the other way around",
+        "keep the field and the data the same without extra code"
+      ],
+      "definition": "A link between an input and a piece of state that works both ways: typing updates the state, and setting the state updates the input. Vue's v-model and Angular's ngModel are examples.",
+      "sentence": "Two-way binding saves lines on a small form, but in the big one we lost track of who changed what.",
+      "method": "Connect each field to its value in both directions with the framework's own shorthand, and keep formatting and checks outside the link so typing never fights the code.",
+      "prompt": "Make a small Svelte 5 page that teaches me two-way binding: a slider and a number box for rope length, 1 to 200 feet, both bound to the same value, plus a line showing the price at $0.60 a foot. Moving one moves the other. Then show the same page without binding, so I can see what the shorthand does for me. Comment only the lines that matter.",
+      "use": "code",
+      "asks": [
+        "slider and number should always match",
+        "what does v-model do exactly",
+        "reset the variable and the text stays there",
+        "react makes me write onchange for everything, vue doesn't"
+      ]
+    },
+    {
+      "title": "Reactivity",
+      "aka": [],
+      "plain": [
+        "change one number and everything on screen that uses it updates itself",
+        "like a spreadsheet where the total changes on its own"
+      ],
+      "definition": "A system where the interface, and any values calculated from the data, follow when that data changes. Frameworks such as Vue, Svelte and Solid track which parts depend on what; data watched this way is called reactive state.",
+      "sentence": "We lost reactivity the moment we destructured that object, so the label never changes.",
+      "method": "Make dependent values and screen parts update from the source data automatically. Calculate them rather than copying them, and point out where a change would go unnoticed.",
+      "prompt": "My Vue 3 label shows \"Stock: 12\" forever, although the value changes in the console. Explain how Vue's reactivity tracks a value, find where I broke it (I suspect pulling a field out of a reactive object), and give the smallest fix. Then show three other common ways to lose it, each as a two-line example with its repair. [paste the component]",
+      "use": "code",
+      "asks": [
+        "badge is stuck at 3 while console.log prints 9",
+        "do i have to tell vue to repaint",
+        "pushed into an array and nothing moved",
+        "ref, reactive, computed, i mix them up"
+      ],
+      "source": "https://vuejs.org/glossary/"
+    },
+    {
+      "title": "Signal",
+      "aka": [
+        "Reactive signal"
+      ],
+      "plain": [
+        "a value that tells only the places using it to update",
+        "change the counter without drawing the whole page again"
+      ],
+      "definition": "A reactive value that remembers which places read it and updates only those when it changes. This is called fine-grained reactivity: whole components need not run again. Solid, Angular, Preact and others have it.",
+      "sentence": "Once the price became a signal, only the number changed and the rest of the card stayed put.",
+      "method": "Store fast-changing values as small reactive units that update only the places that read them, and derive other values from them instead of copying.",
+      "prompt": "Our Angular screen for a bottling line shows 300 machine counters, updated four times a second, and the old tablets run hot. Convert CounterBoard to signals: one signal per counter, a computed one for the shift total, no manual subscriptions. Prove it with a tally of redraws per cell in a test: change one counter, and only that cell and the total redraw. Leave the WebSocket code as it is.",
+      "use": "code",
+      "asks": [
+        "300 prices ticking four times a second and the tablet gets hot",
+        "angular says i can drop zone.js, how",
+        "heard solid never reruns the function, what is the trick",
+        "one cell flickers and drags its neighbors along"
+      ]
+    },
+    {
+      "title": "Hook",
+      "aka": [
+        "React hook"
+      ],
+      "plain": [
+        "a use something function in my React code",
+        "give a component memory or a timer",
+        "pull shared logic out of two screens into one function"
+      ],
+      "definition": "A function that gives a component features such as memory, timers or data loading; in React its name starts with \"use\". Ones you write yourself are called custom hooks. Vue's version is called a composable.",
+      "sentence": "We copied that timer logic into three screens, so let's pull it out into one hook.",
+      "method": "Move logic that several components repeat into one named function with clear inputs and outputs, and leave the display code where it is.",
+      "prompt": "Three screens in our board game app each have their own copy of the turn timer, and only one handles pausing correctly. Extract a custom hook, useTurnTimer(seconds), that returns timeLeft, isPaused, pause, resume and restart. It must stay correct when the phone sleeps, so measure against the clock instead of counting ticks. Test it with fake timers: a normal finish, a pause in the middle, and a restart after zero.",
+      "use": "code",
+      "asks": [
+        "rules say only call it at the top level why",
+        "rewrite my old class into a function",
+        "share window size code between pages",
+        "invalid call error in react after I put it inside an if"
+      ],
+      "caution": "Not the same as a webhook or a Git hook. In React, call hooks only at the top level of a component or another hook.",
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Client-side data cache",
+      "aka": [],
+      "plain": [
+        "remember what we already loaded so going back is instant",
+        "stop asking the server for the same list on every screen"
+      ],
+      "definition": "A layer inside a browser app that stores fetched data, shares it between screens, removes duplicate requests and refreshes old entries. TanStack Query, SWR and Apollo Client provide one, separate from the browser's own file cache.",
+      "sentence": "With a client-side data cache, going back to the list is instant, and it still refreshes behind the scenes.",
+      "method": "Store loaded data by what was asked for, reuse it across screens, set how long it counts as fresh, and refresh it after every change.",
+      "prompt": "Five components on our dish rack page each fetch /api/product/88, so the network tab shows five identical requests. Put a client-side data cache in front, using TanStack Query: one request, shared by all five. Product text stays fresh for ten minutes, stock for fifteen seconds. After an order, refresh the stock only, and keep the old number visible meanwhile. Write the naming rule for cache keys in a comment.",
+      "use": "code",
+      "asks": [
+        "profile request goes out again with each click",
+        "flicker of gray boxes each time i return to the overview",
+        "how long can i trust a price before checking again",
+        "saved an edit and the other tab still has the previous name"
+      ]
+    },
+    {
+      "title": "Effect hook",
+      "aka": [
+        "useEffect"
+      ],
+      "plain": [
+        "run something after the page shows up",
+        "start listening when a part appears and stop when it goes away",
+        "my timer keeps running after I leave the screen"
+      ],
+      "definition": "A hook, useEffect in React, that runs after a component shows and keeps it in step with something outside, such as a timer, a socket or the page title. The cleanup function it returns undoes that work.",
+      "sentence": "That effect hook opens a new connection on every render, because someone left out the dependency list.",
+      "method": "Use after-render code only to sync with something outside the interface. Always undo it on exit, and list everything it depends on.",
+      "prompt": "Hunt down the leak in NoiseMeter.tsx. After a few visits to that page, our React app logs every reading from outside the print shop five or six times. I suspect an effect hook that subscribes to the sensor and never lets go. Add the cleanup function, correct the dependency array, and explain in three sentences what happened on each visit. Then list any other useEffect calls we could delete because the value can be calculated during render.",
+      "use": "code",
+      "asks": [
+        "fetch runs twice while I'm developing",
+        "what does the empty array as second argument do",
+        "chat connection opens again on every render",
+        "browser tab title should follow the page"
+      ],
+      "caution": "In development, React Strict Mode runs effects twice on purpose; fix the cleanup instead of switching it off.",
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Dependency array",
+      "aka": [
+        "Hook dependencies",
+        "Deps array"
+      ],
+      "plain": [
+        "the list in square brackets at the end of useEffect",
+        "tell the effect which values should make it run again"
+      ],
+      "definition": "The list of values at the end of a React hook such as useEffect or useMemo. The hook runs again when one of them changes; an effect with an empty list runs when the component mounts, one without a list after every render.",
+      "sentence": "The linter wants userId in the dependency array, and for once the linter is right.",
+      "method": "List every value the effect reads, keep the lint rule on, and when that causes too many runs, restructure the code instead of leaving something out.",
+      "prompt": "ESLint complains about a dependency array in six places in this repo, and each time someone silenced it with a comment. Take them one by one. Say what a user would see go wrong because of the missing value, then fix it: add the value, move a function inside the effect, or drop the effect if it isn't needed. Remove the silencing comments. Start with useShiftReminder.ts.",
+      "use": "code",
+      "asks": [
+        "eslint exhaustive-deps keeps nagging me",
+        "it fetches only the first user even after i pick another",
+        "what's the difference between [] and leaving it off",
+        "adding the function there causes a storm of requests"
+      ]
+    },
+    {
+      "title": "Stale closure",
+      "aka": [],
+      "plain": [
+        "my timer keeps showing the old number",
+        "the function remembers the value from before and never sees the new one"
+      ],
+      "definition": "A bug where a function keeps using outdated values, because it captured them when it was created and was never created again. In React it often hides in intervals, subscriptions and effects with a missing dependency.",
+      "sentence": "It always saves the first draft, because the interval holds a stale closure over the text.",
+      "method": "Look for functions created once but run later, such as timers and listeners, and make sure they read the current value each time they run.",
+      "prompt": "Explain this bug as if the function were a letter written yesterday, then fix it. A visitor counter for a courthouse door shows 1 forever: setInterval calls setCount(count + 1) inside an effect with an empty list. Show why that is a stale closure and which count it remembers. Give two repairs, the updater form and a correct dependency list, and pick one.",
+      "use": "code",
+      "asks": [
+        "counter is stuck at 1 with setinterval",
+        "saves the first draft no matter what i write later",
+        "handler logs an empty array though the screen lists ten",
+        "why does putting it in a ref suddenly work"
+      ]
+    },
+    {
+      "title": "Out-of-order response",
+      "aka": [
+        "Fetch race condition"
+      ],
+      "plain": [
+        "results for my old search replace the new ones",
+        "the slow answer arrives last and wins"
+      ],
+      "definition": "A bug where an earlier, slower request finishes after a later one and overwrites the newer data on screen. The usual cures are canceling the first request or ignoring any reply that no longer matches the current question.",
+      "sentence": "On hotel wifi you type \"pan\" and get results for \"pa\", so I suspect an out-of-order response.",
+      "method": "When a new request replaces an old one, cancel the old one or ignore its answer, so the screen always matches the latest question, even on slow connections.",
+      "prompt": "Fix out-of-order responses in our customer search: React, fetch, no library. When people type fast, older results can land last. Cancel the previous request with AbortController, swallow the abort error, and keep the last good list visible while loading. Prove it with a test: the reply for \"bo\" takes 900 ms, the one for \"bogdan\" 100 ms, and the screen must end on \"bogdan\".",
+      "use": "code",
+      "asks": [
+        "looked up chair and it lists chai tea",
+        "clicked the blue house but the red one opened",
+        "only happens on the train",
+        "how do i throw away a call i stopped caring about"
+      ]
+    },
+    {
+      "title": "Element ref",
+      "aka": [
+        "Ref",
+        "Template ref"
+      ],
+      "plain": [
+        "get hold of the actual box on the page so i can focus it",
+        "remember a value without drawing again"
+      ],
+      "definition": "A handle to a real page element, used to focus, scroll to or measure it. React's version can also hold any value between renders without causing a new one; Vue calls it a template ref.",
+      "sentence": "Grab the input with a ref and focus it when the panel opens.",
+      "method": "Use a direct handle to a page element only for focus, scrolling, measuring, media or outside libraries. For anything the screen shows, use state.",
+      "prompt": "When the \"Add expense\" panel opens, put the cursor in the amount box, and when it closes, return focus to the button that opened it. Use an element ref for each, React 19, no querySelector. If saving fails, scroll to the first field with an error and focus it. Don't read or write refs while rendering. Test it using only the keyboard.",
+      "use": "code",
+      "asks": [
+        "cursor should jump into the amount line when the panel pops up",
+        "scroll down to the first mistake",
+        "how wide is this div right now",
+        "using document.getelementbyid in react feels wrong"
+      ],
+      "source": "https://vuejs.org/glossary/"
+    },
+    {
+      "title": "Debounce",
+      "aka": [],
+      "plain": [
+        "wait until I stop typing before searching",
+        "do it once after the last key press",
+        "stop sending a request for every letter"
+      ],
+      "definition": "Waiting until events stop for a short time, then running once. A search box can wait for a pause in typing instead of sending a request for every letter. Throttling is different: it runs at a steady pace during the activity.",
+      "sentence": "Debounce the search by 300 milliseconds, but show the typed letters right away.",
+      "method": "Wait for a short pause in the activity before running the expensive step, and use only the latest value. Keep the visible input instant.",
+      "prompt": "Save the tile-setting quote automatically, but debounce it: wait 800 ms after the last keystroke, then send one request with the newest text. If the user closes the tab during the wait, save immediately. If an older request finishes after a newer one, ignore it. Plain TypeScript, with fake-timer tests for fast typing and a long pause.",
+      "use": "code",
+      "asks": [
+        "autocomplete fires 9 requests for one city name",
+        "save draft when the writer rests",
+        "elevator door waits for the last person",
+        "lodash helper for window resize end"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Throttle",
+      "aka": [],
+      "plain": [
+        "run at most once every so often while I keep scrolling",
+        "slow down a function that fires hundreds of times",
+        "steady updates during a drag and not a flood"
+      ],
+      "definition": "Letting a function run at most once per time interval, however often it is triggered. During scrolling or dragging you get steady, spaced updates, while debouncing would wait until the movement stops.",
+      "sentence": "Throttle the position updates to one every few seconds, or we'll burn through everyone's data plan.",
+      "method": "Limit how often the heavy step runs while the activity continues, at a steady interval, and always process the final value at the end.",
+      "prompt": "Our map of street musicians sends the performer's location on every GPS event, sometimes 20 a second, and phones get hot. Throttle it to one update every five seconds while they move, and always send the final position when they stop. Plain JavaScript, no new packages, and a comment on why debouncing would be wrong here.",
+      "use": "code",
+      "asks": [
+        "scroll handler makes my page stutter",
+        "game fire button max five shots per second",
+        "send mouse position to friends but not each pixel",
+        "lodash leading trailing options"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns"
+      ]
+    }
+  ]
+}

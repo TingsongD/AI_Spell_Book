@@ -1,0 +1,1307 @@
+{
+  "topic": "Sign-in and access control",
+  "art": "lock",
+  "entries": [
+    {
+      "title": "Authentication",
+      "aka": [
+        "AuthN",
+        "Sign-in",
+        "Login"
+      ],
+      "plain": [
+        "make people prove who they are",
+        "a page where users enter their email and password",
+        "only members should get past the front door"
+      ],
+      "definition": "Checking who somebody is, for example with a password, a code or a fingerprint. It answers the question \"who are you?\" and comes before authorization, which answers \"what may you do?\"",
+      "sentence": "Authentication works fine, we know it's Sunil; the bug is that Sunil can see everybody's invoices.",
+      "method": "Confirm who is asking before showing anything private, use a proven library or service instead of writing your own, and protect every entry point.",
+      "prompt": "Compare ways to add authentication to a booking site for sheep shearers: email and password, a link sent by email, passkeys, or signing in with an existing account. They work where the signal is poor, share a tablet and forget passwords between seasons. We have one developer. Choose one way, defend it, and tell me which part we should never build ourselves.",
+      "use": "chat",
+      "asks": [
+        "sign up and log in page for my club",
+        "google button or own passwords",
+        "auth0 clerk firebase which one",
+        "let my customers register and come back to see their orders",
+        "face id for my program"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://learn.microsoft.com/lb-lu/entra/identity-platform/developer-glossary"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Accounts and passwords"
+        }
+      ]
+    },
+    {
+      "title": "Multi-factor authentication",
+      "aka": [
+        "MFA",
+        "Two-factor authentication",
+        "2FA",
+        "Two-step verification"
+      ],
+      "plain": [
+        "ask for a code from the phone as well as the password",
+        "a second lock on the account",
+        "a stolen password alone should not be enough"
+      ],
+      "definition": "Asking for two or more different kinds of proof at sign-in: something you know, something you have or something you are. A stolen password alone then no longer opens the account.",
+      "sentence": "Turn on MFA for the payroll login first, that's the account people would actually steal.",
+      "method": "Require a second, different kind of proof for sensitive accounts, prefer an app or hardware key over text messages, and plan for people who lose their device.",
+      "prompt": "Add two-factor authentication to our accounting app: Django 5, existing password login, time-based codes from any authenticator app. Show a QR code and the typed key, and ask for one working code before switching it on. Admins must have it, others may. Limit wrong codes, refuse a code that was already used, store the secret encrypted, and test with a fixed clock.",
+      "use": "code",
+      "asks": [
+        "hacker had my password but could not get in",
+        "google authenticator or sms",
+        "bank app asks to confirm on my phone",
+        "yubikey for our admins",
+        "staff complain about typing six digits"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Accounts and passwords"
+        }
+      ]
+    },
+    {
+      "title": "One-time password",
+      "aka": [
+        "OTP",
+        "One-time code",
+        "One-time passcode"
+      ],
+      "plain": [
+        "a short number sent to my phone that works only once",
+        "six digits that expire in a few minutes",
+        "the code you type after your password"
+      ],
+      "definition": "A short code that works for one sign-in or a few minutes, then stops. It may arrive by text or email, or an app may calculate it from a shared secret and the clock (TOTP).",
+      "sentence": "Half our support calls are people entering a one-time password that has already expired.",
+      "method": "Send a short code that works once, expire it within minutes, store only its hash, limit wrong guesses and resends, and never write it to the logs.",
+      "prompt": "Add email sign-in codes to our parking app's API (Node, Express, Postgres). Generate a six-digit one-time password with crypto.randomInt, store only its keyed hash, expire it after 10 minutes and delete it on first use. Allow five wrong tries per code and one resend per minute. Write tests for an expired code, a reused code, the sixth guess, and two correct requests arriving at the same moment.",
+      "use": "code",
+      "asks": [
+        "my bank pings my cell whenever i log on",
+        "how do i confirm a customer really owns that cell",
+        "my authenticator thing shows a different figure every thirty seconds",
+        "add an extra step when somebody registers by sms",
+        "users complain the message turns up too late"
+      ],
+      "caution": "Codes can be phished: a fake page asks for one and uses it at once. Passkeys resist that trick.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Accounts and passwords"
+        }
+      ]
+    },
+    {
+      "title": "Recovery codes",
+      "aka": [
+        "Backup codes"
+      ],
+      "plain": [
+        "I lost my phone and cannot get my login code",
+        "a printed list of spare keys for my account",
+        "one-time numbers to keep in a drawer"
+      ],
+      "definition": "A set of single-use codes given when you turn on two-step sign-in. If your phone is lost or broken, one of them gets you in, so keep them printed or stored somewhere other than the phone.",
+      "sentence": "Print the recovery codes and put them in the safe, because Colette's phone went off the pier once already.",
+      "method": "Give each user a set of single-use spare codes, show them once, store only hashes, mark each one as used and let people make a new set.",
+      "prompt": "Tree climbers drop phones from thirty feet up, so our work app gives them ten recovery codes, shown once. Write the screen text: a headline, two sentences on why to save them and where, a warning before closing, and the notice when only two are left. Calm tone, no jargon, at most 15 words per sentence.",
+      "use": "chat",
+      "asks": [
+        "new phone and my authenticator is empty",
+        "ten codes github told me to print",
+        "where do i keep these safe",
+        "locked out of my account forever",
+        "can i use the same one twice"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Accounts and passwords"
+        }
+      ]
+    },
+    {
+      "title": "Passkey",
+      "aka": [
+        "Discoverable credential"
+      ],
+      "plain": [
+        "log in with my fingerprint and no password at all",
+        "use the phone unlock to get into a website",
+        "a login that fake websites cannot steal"
+      ],
+      "definition": "A sign-in without a password: your device holds a private key and uses it after you unlock it by finger, face or PIN. The site keeps only the public half, and fake sites cannot trick you into giving it away.",
+      "sentence": "Let's offer a passkey right after the first normal sign-in, when people are already on their own phone.",
+      "method": "Offer sign-in by device unlock instead of a password, let people register more than one device, and keep another safe way in for lost ones.",
+      "prompt": "Add passkeys to our Next.js shop for folding canoes, next to the email login we already have. Use the SimpleWebAuthn library. I need registration from the account page, sign-in with browser autofill, a list where people can name and remove their devices, and an email link as the fallback. Check challenge, origin and relying party ID on the server. Walk me through the two database tables first and wait for my OK before you write code.",
+      "use": "code",
+      "asks": [
+        "iphone asks to save something instead of a password",
+        "sign in with face id on websites",
+        "does it move with me to a new android",
+        "phishing proof login for our staff",
+        "let visitors enter my shop with a thumb and nothing to type"
+      ],
+      "source": "https://passkeys.dev/docs/reference/terms/",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Accounts and passwords"
+        }
+      ]
+    },
+    {
+      "title": "Magic link",
+      "aka": [
+        "Email login link",
+        "Email sign-in link"
+      ],
+      "plain": [
+        "log in by clicking a button in my inbox with no password",
+        "send me an email that lets me straight in",
+        "a web address that signs you in one time"
+      ],
+      "definition": "A web address holding a secret, short-lived token, sent by email, that signs the person in when they open it. It is one kind of passwordless sign-in: whoever controls the inbox gets in.",
+      "sentence": "Our members visit twice a year, so a magic link suits them better than yet another password.",
+      "method": "Email a sign-in address holding a random token that works once and soon expires, and ask for one button press on arrival before using it up.",
+      "prompt": "Volunteers at our skate park open the shift planner about once a month and never remember a password. Build magic link sign-in in Django: a form that takes an email, a random 32-byte token stored hashed, 15 minutes of life, one use. The link opens a page with a Continue button, and only that button spends the token. Show the same message whether or not the address is known to us.",
+      "use": "code",
+      "asks": [
+        "customers forget their passphrase and give up",
+        "our members are elderly and hate typing credentials",
+        "scrap the form with two boxes",
+        "how do newsletters recognize a reader who has no account",
+        "joining should feel as easy as reading a letter"
+      ],
+      "caution": "Mail scanners often open links by themselves, so never use up the token just because the page loaded.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Accounts and passwords"
+        }
+      ]
+    },
+    {
+      "title": "Biometric authentication",
+      "aka": [
+        "Biometric login",
+        "Face or fingerprint unlock"
+      ],
+      "plain": [
+        "open the app with my thumb or by looking at it",
+        "use my body instead of a password",
+        "let the phone check it is really me"
+      ],
+      "definition": "Checking who someone is by a body trait such as a fingerprint, face or iris. On most phones the match happens on the device, and the app only learns that it succeeded.",
+      "sentence": "Biometric login kept failing for our welders, whose fingertips are covered in tiny burns.",
+      "method": "Offer the device's own face or fingerprint check as a shortcut, keep a passcode as the fallback, and never send or store the body data.",
+      "prompt": "In our SwiftUI app for solar panel installers, lock the customer list behind biometric authentication. Use LAContext with the deviceOwnerAuthentication policy, so the passcode still works when the face check fails. Ask again after five minutes in the background, add the usage text to Info.plist, and blur the list in the app switcher.",
+      "use": "code",
+      "asks": [
+        "my bank knows me when i glance at the screen",
+        "could a thief hold up my picture and get into my cell",
+        "staff wear gloves and the sensor refuses",
+        "is my selfie stored on the company server",
+        "add touch id support to our ios build"
+      ],
+      "caution": "A leaked password can be changed, a fingerprint cannot. Prefer systems that keep the stored pattern on the device.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Phones and tablets"
+        }
+      ]
+    },
+    {
+      "title": "Social login",
+      "aka": [
+        "Social sign-in",
+        "Third-party login"
+      ],
+      "plain": [
+        "sign in with the account I already have on another site",
+        "that button that lets you join with your email provider",
+        "no new password because a big company vouches for you"
+      ],
+      "definition": "Signing in to one service with an account from another, such as an email provider or social network. The other company checks the person and passes back an ID and some profile details.",
+      "sentence": "Most new users pick social login, and a few write in to ask what we can see.",
+      "method": "Let people sign in with an existing outside account, request only their ID, name and email, and join it to a current profile only after proof of ownership.",
+      "prompt": "A customer registered at our trail shoe shop with a password, came back later through social login with the same address, and now has two accounts and two order histories. We run Next.js with Auth.js and Postgres. Design the linking rule: when may we merge automatically, when must the person enter the old password first, and how do we treat an unverified email from the provider? Then write the migration for a table of linked identities.",
+      "use": "code",
+      "asks": [
+        "people quit when my form demands a fresh registration",
+        "add the google option to my signup page",
+        "why does apple hide the shopper's real address",
+        "a buyer returned and all their past orders were gone",
+        "what if facebook bans a customer of ours"
+      ],
+      "caution": "Never merge accounts on a matching email alone; an unverified address could hand over somebody else's account.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Accounts and passwords"
+        }
+      ]
+    },
+    {
+      "title": "Password policy",
+      "aka": [
+        "Password requirements",
+        "Password rules"
+      ],
+      "plain": [
+        "how long must a password be and what may it contain",
+        "stop people choosing 123456",
+        "the list of demands under the new password box"
+      ],
+      "definition": "The rules deciding which passwords a system accepts: minimum length, blocked common or leaked ones, and when a change is forced. Current US NIST guidance favors length and leak checks over required symbols.",
+      "sentence": "Who wrote a password policy that rejects a whole sentence but accepts Password1?",
+      "method": "Accept long passwords with any characters, reject common and leaked ones with a clear reason, and drop forced symbols and scheduled changes.",
+      "prompt": "Our school district's password policy says at least 8 characters, one symbol, one capital, and a change every 60 days. Teachers write the current one on a sticky note. Rewrite it for 340 staff who also use a second sign-in factor, following the current US guideline, NIST SP 800-63B revision 4. Say which of the four old rules you keep, change or drop, and cite the section for each. Finish with a three-sentence email explaining the change to a skeptical principal.",
+      "use": "chat",
+      "asks": [
+        "my staff keep picking the name of their dog",
+        "should employees swap their login phrase every ninety days",
+        "signup insists on an uppercase and a number and visitors rage",
+        "is qwerty okay for our members",
+        "how strict should a small shop be"
+      ],
+      "caution": "Check for leaks without sending the full password anywhere; a short piece of its hash is enough.",
+      "source": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Accounts and passwords"
+        }
+      ]
+    },
+    {
+      "title": "Password reset flow",
+      "aka": [
+        "Forgot password",
+        "Password reset",
+        "Password recovery"
+      ],
+      "plain": [
+        "I can't remember my login and need a new one",
+        "email me a link so I can get back in",
+        "let locked out customers fix it without calling us"
+      ],
+      "definition": "The steps that let someone who forgot a password choose a new one, usually through a link sent by email. Attackers love this way in, so the link must be random, short-lived and usable only once.",
+      "sentence": "Our password reset flow tells you whether an email is registered, so anyone can check who our customers are.",
+      "method": "Let people set a new password through a random, short-lived, single-use link. Show the same message whether or not the account exists, and end old sessions.",
+      "prompt": "Rebuild the password reset flow in our Laravel store for rice cookers. Same answer and same timing whether or not the email exists. A random token, stored only as a hash, good for 30 minutes and one use. All other sessions end afterwards, and the owner gets a notice that the password changed. At most three requests an hour per address. Then try to break your own version, and show me the tests for an expired, a reused and an edited link.",
+      "use": "code",
+      "asks": [
+        "link in the mail expired",
+        "reply should not reveal if the address exists",
+        "how long should the token live",
+        "forgot my pin at my library account",
+        "somebody else requested a new one for me"
+      ],
+      "listed": [
+        "https://cheatsheetseries.owasp.org/IndexASVS.html"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Accounts and passwords"
+        }
+      ]
+    },
+    {
+      "title": "Email verification",
+      "aka": [
+        "Email confirmation",
+        "Email address verification"
+      ],
+      "plain": [
+        "click the link in your inbox to prove the address is yours",
+        "make sure sign-ups did not type a fake or wrong email",
+        "confirm that somebody can really receive our messages"
+      ],
+      "definition": "Proving that a person controls the address they typed, usually by having them open a link or enter a code sent there. Until then the address is only a claim.",
+      "sentence": "You can look around before email verification, but you can't invite anyone until it's done.",
+      "method": "Treat a typed address as unproven, send it an expiring link, and hold back messages, sharing and account recovery until the person confirms.",
+      "prompt": "Someone mistyped their address when booking a van, and our site mailed a stranger the driver's license details. In our Laravel app, list every place that trusts an address before email verification. Then put receipts and shared bookings behind the verified middleware, limit the resend button to three an hour, and let people correct a typo without starting over.",
+      "use": "code",
+      "asks": [
+        "half our newsletter bounces because of typos",
+        "a stranger registered using my gmail",
+        "bots create hundreds of profiles on my forum",
+        "should newcomers wait before posting",
+        "the invoice went to some other guy with a similar name"
+      ],
+      "caution": "It proves control of an inbox, not who the person is."
+    },
+    {
+      "title": "Step-up authentication",
+      "aka": [
+        "Reauthentication",
+        "Sudo mode"
+      ],
+      "plain": [
+        "ask for the password again before something risky",
+        "check it is still you before money leaves",
+        "a second check only for the dangerous buttons"
+      ],
+      "definition": "Asking a signed-in person for new or stronger proof just before a sensitive action, such as changing a payout account. Ordinary pages stay easy, while a stolen session cannot do the worst things.",
+      "sentence": "Could we add step-up authentication to the customer export before the audit?",
+      "method": "Require a recent, stronger proof of identity before payments, exports, deletions and security changes, and keep everything else free of extra prompts.",
+      "prompt": "Which of these actions in our van rental admin deserve step-up authentication: viewing bookings, changing a price, refunding over $200, adding an admin, exporting 12,000 customer records, turning off two-factor sign-in, editing the homepage? For each yes, say how recent the proof must be and which method is good enough. Then write Express middleware requireRecentAuth(maxAgeSeconds) that answers 401 with a machine-readable reason, so the front end can ask and retry the original request.",
+      "use": "code",
+      "asks": [
+        "my kid bought gems on an unlocked tablet",
+        "left the laptop open and a coworker edited my details",
+        "want extra protection on the delete everything screen",
+        "bank wants another confirmation for big transfers",
+        "where should admins have to type their code"
+      ]
+    },
+    {
+      "title": "Session",
+      "aka": [
+        "User session",
+        "Login session"
+      ],
+      "plain": [
+        "stay signed in while I move between pages",
+        "why does the site forget me after an hour",
+        "log people out when they walk away"
+      ],
+      "definition": "The period in which a site remembers that you are signed in, from login to logout or timeout. The server usually recognizes you by a random session ID kept in a cookie, so that cookie must stay secret.",
+      "sentence": "Every session ended when we restarted the server, because we kept them in memory.",
+      "method": "Decide how long people stay signed in, end it after idle time and at logout on the server too, and renew the ID at sign-in.",
+      "prompt": "Ticket sellers at a ferry terminal share two computers and forget to sign out. Plan our session rules: how long one may last, how much idle time is allowed, what happens when time runs out in the middle of a sale, and how the next seller takes over in under five seconds with 80 people in line. Start with a small table of settings, then write the Express and Redis code that applies them, secure cookie flags included.",
+      "use": "code",
+      "asks": [
+        "phpsessid what is it",
+        "bank logs me out after five minutes",
+        "still logged in on the hotel computer",
+        "redis for logged in users",
+        "sign out from all devices button"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://developers.cloudflare.com/glossary/index.md"
+      ]
+    },
+    {
+      "title": "Session timeout",
+      "aka": [
+        "Session expiration",
+        "Session expiry"
+      ],
+      "plain": [
+        "log people out when they walk away from the computer",
+        "how long before the site signs me off by itself",
+        "stop an open screen being used by the next person"
+      ],
+      "definition": "The rule that ends a signed-in visit, either after a stretch with no activity (idle timeout) or after a fixed total time however busy the person is (absolute timeout).",
+      "sentence": "Is the session timeout counted from the last click or from sign-in?",
+      "method": "End signed-in visits on the server after a period without activity and after a fixed maximum, warn people beforehand, and save unfinished work.",
+      "prompt": "Opticians using our eye-test app share one tablet per exam room. Set a session timeout of 10 idle minutes and 9 hours in total, enforced on the server (Rails, Redis session store). Warn one minute before, autosave the open test, and return the person to the same record afterward. Tell me which background requests would wrongly count as activity.",
+      "use": "code",
+      "asks": [
+        "the shared tablet at our front desk stays unlocked all night",
+        "lost a half written report because the page kicked me off",
+        "how many minutes should a bank allow",
+        "staff hate entering their pin again after lunch",
+        "an old laptop still had access last month"
+      ],
+      "caution": "Very short limits cost people their work and push them toward weak passwords. Match the limit to the risk.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Accounts and passwords"
+        }
+      ]
+    },
+    {
+      "title": "Remember me",
+      "aka": [
+        "Persistent login",
+        "Keep me signed in",
+        "Stay signed in"
+      ],
+      "plain": [
+        "the little checkbox so I do not have to log in tomorrow",
+        "let my own computer know me after I shut the browser",
+        "let returning visitors straight back in"
+      ],
+      "definition": "An option that keeps someone signed in after the browser closes, usually through a long-lived random token in a cookie. The server stores a hash of the token and can cancel it.",
+      "sentence": "Nobody should see a Remember me box on the shared terminal in the workshop.",
+      "method": "Keep people signed in across browser restarts only if they choose it, using a revocable random token that changes on each use, never a stored password.",
+      "prompt": "Our Flask app implements Remember me by putting the user ID and the password hash in a cookie for a year. Replace that. Use a random selector plus validator, store only the validator's hash, rotate it on every use, expire it after 30 days, and set HttpOnly, Secure and SameSite=Lax. If an already used validator comes back, end all of that user's sessions. Include a safe way to retire the old cookies.",
+      "use": "code",
+      "asks": [
+        "customers moan about entering credentials each morning",
+        "tick box under the signin form",
+        "my tablet forgets who i am whenever it restarts",
+        "is that safe on a hotel pc",
+        "allow thirty days without saving anybody's passphrase"
+      ],
+      "caution": "A remembered visit is weaker proof than a new sign-in. Ask for the password again before payments or security changes."
+    },
+    {
+      "title": "Basic authentication",
+      "aka": [
+        "Basic auth",
+        "HTTP Basic auth",
+        "HTTP Basic authentication"
+      ],
+      "plain": [
+        "the plain browser box that pops up asking for a name and password",
+        "send the username and password along with each call",
+        "the simplest lock for a private web page"
+      ],
+      "definition": "A sign-in method built into HTTP, where the browser or program sends a username and password with every request. They are only encoded in Base64, not encrypted, so it is safe only over HTTPS.",
+      "sentence": "For the internal printer page, Basic auth over HTTPS is plenty.",
+      "method": "Protect this endpoint with a username and password sent over HTTPS only, compare them in constant time, and keep the credentials out of the code.",
+      "prompt": "Put Basic authentication in front of our staging site in Nginx, for everything except /healthz and the payment webhook. Read the password file from outside the web root, redirect plain HTTP to HTTPS first, and send a header that keeps search engines out. Give me the config, the htpasswd command using bcrypt, and one curl line each for a protected page and the two open paths.",
+      "use": "code",
+      "asks": [
+        "hide my unfinished site until the client has seen it",
+        "what does the dash u flag in curl do",
+        "partner system wants our login details in a header",
+        "keep google away from the test version",
+        "popup keeps returning even though i typed it right"
+      ],
+      "caution": "There is no real log-out: the browser keeps resending the details until it is closed."
+    },
+    {
+      "title": "API key",
+      "aka": [
+        "API token",
+        "API secret key"
+      ],
+      "plain": [
+        "the long secret code I paste to connect two services",
+        "the app asks for a code before it will talk to the model",
+        "how does the service know who to bill"
+      ],
+      "definition": "A long secret string that a program sends with each request, so that a service knows which account is calling and can bill or limit it. Whoever holds it can use it, so treat it like a password.",
+      "sentence": "Don't put the API key in the front-end code, anyone can open the browser tools and copy it.",
+      "method": "Load the service's secret string from the environment, never write it in code or logs, send calls through my server and set a spending limit.",
+      "prompt": "My web page calls an AI model straight from the browser, so the API key is visible to anyone. Fix it for a board game about bridges: a plain HTML page plus one small FastAPI server. The server reads the key from an environment variable, offers one route that returns a hint for the current game, allows 20 hints per player per day and refuses prompts over 500 characters. Explain why hiding the key inside the JavaScript wouldn't help.",
+      "use": "code",
+      "asks": [
+        "where do i find my openai sk thing",
+        "401 error because my sk code is wrong",
+        "can i put it in my frontend javascript",
+        "google maps charged me 2000 dollars because it was stolen",
+        "one for each app or shared"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md",
+        "https://docs.databricks.com/aws/en/resources/glossary.md"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Tools and protocols"
+        }
+      ]
+    },
+    {
+      "title": "Bearer token",
+      "aka": [],
+      "plain": [
+        "a secret string that lets in whoever has it like a movie ticket",
+        "the long text my program must send with every API call",
+        "a pass that nobody checks against your name"
+      ],
+      "definition": "An access token that works for anyone who holds it, with no further proof of identity. Programs usually send it in the HTTP Authorization header, so it must stay private and travel over HTTPS.",
+      "sentence": "Treat a bearer token like cash: whoever picks it up off the floor can spend it.",
+      "method": "Send the credential in the Authorization header over HTTPS, give it a short life and few rights, and mask it in logs and error messages.",
+      "prompt": "Search this Go service for places where a bearer token can leak: access logs, error reports, query strings, panic dumps, and the curl examples in docs/. Show file and line for each. Then write one redact function that keeps the first four characters, use it in the request logger, and add a test that fails if a full Authorization header ever reaches the log output.",
+      "use": "code",
+      "asks": [
+        "server answers 401 although i pasted my key",
+        "somebody copied it from our server logs and got in",
+        "which box in postman does the credential go in",
+        "colleague shared a curl command with everything visible",
+        "how do i reach this service from a script after logging on"
+      ]
+    },
+    {
+      "title": "Access and refresh tokens",
+      "aka": [
+        "Access token",
+        "Refresh token"
+      ],
+      "plain": [
+        "a short pass for each visit and a long one to renew it",
+        "why do I get thrown out every fifteen minutes",
+        "renew the login quietly in the background"
+      ],
+      "definition": "Two passes an app gets at sign-in. The access token goes with each call and expires soon, often within the hour. The refresh token lives longer, stays hidden, and serves only to get a new access token without asking the user to sign in again.",
+      "sentence": "The access token lasts ten minutes, so if a phone is stolen we cancel the refresh token and that's the end of it.",
+      "method": "Use a short-lived pass for calls and a longer-lived one only to renew it. Replace the renewing one at each use, and cancel everything if an old one returns.",
+      "prompt": "Users of our React Native app get thrown out mid-task. When the access token expires, five requests fail at once and each one tries to use the refresh token, which works only once. Write a TypeScript API client that refreshes a single time while the other calls wait, then repeats them all. Keep the refresh token in the phone's secure storage, not AsyncStorage. Test five parallel 401 answers and a failed refresh.",
+      "use": "code",
+      "asks": [
+        "calendar sync stops working each night until i log in once more",
+        "401 after one hour every time",
+        "where do i store the long lived one",
+        "mobile users should not type a password for months",
+        "revoke when the phone is stolen"
+      ],
+      "source": "https://auth0.com/docs/secure/tokens/refresh-tokens/refresh-token-rotation"
+    },
+    {
+      "title": "JSON Web Token",
+      "aka": [
+        "JWT"
+      ],
+      "plain": [
+        "a long string with two dots that proves who I am",
+        "a pass that carries my name and role inside it",
+        "check a login without asking the database"
+      ],
+      "definition": "A compact signed pass that carries facts, called claims, such as the user's ID, role and expiry time. A server can check the signature without a database, but anyone who holds the pass can read what is inside.",
+      "sentence": "Don't put the home address in the JWT: it's signed, not secret, and anyone can decode it.",
+      "method": "Keep signed passes short-lived and free of private data. On every request verify the signature with a fixed algorithm, the issuer, the audience and the expiry.",
+      "prompt": "Tell me each way this check in our auction API could be fooled:\n\nconst user = jwt.decode(req.headers.authorization.slice(7))\nif (user.role === \"auctioneer\") openBidding()\n\nThen write proper Express middleware with the jose library. Verify the JSON Web Token against our provider's JWKS address, allow only RS256, and check issuer, audience and expiry. Test one with alg none, an expired one and one meant for another app.",
+      "use": "code",
+      "asks": [
+        "eyj at the start of a long text",
+        "anyone can decode it and read my email is that ok",
+        "which algorithm should sign the login string in my node backend",
+        "how do i log somebody out if the server keeps nothing",
+        "bearer in the authorization header"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://learn.microsoft.com/lb-lu/entra/identity-platform/developer-glossary"
+      ]
+    },
+    {
+      "title": "Mutual TLS",
+      "aka": [
+        "mTLS",
+        "Two-way TLS",
+        "Client certificate authentication"
+      ],
+      "plain": [
+        "both computers show an ID card before they talk",
+        "only our own machines may connect to this service",
+        "the server checks the caller's papers too"
+      ],
+      "definition": "A secure connection in which both sides show a certificate. Ordinary HTTPS proves only who the server is; here the client, often a device or another server, must also prove itself before any data flows.",
+      "sentence": "The crane controllers use mutual TLS, so a laptop plugged into the same network still can't send them commands.",
+      "method": "Make both sides of the connection prove their identity with certificates from my own authority, refuse everyone else, and plan renewal before any certificate expires.",
+      "prompt": "Thirty noise meters on a windy pier send readings to our server, and I want mutual TLS so that only they can. Write an openssl script that creates a private authority and one certificate per meter, the nginx config that demands a client certificate and passes its name to the app, and curl tests with a valid certificate, with none, and with a stranger's. Then tell me what will hurt a year from now, when all thirty expire at once, and how to avoid it.",
+      "use": "code",
+      "asks": [
+        "factory machines prove themselves to our server and it proves itself to them",
+        "curl with cert and key options",
+        "bank api asks us for our own certificate",
+        "payment terminal must identify itself",
+        "no required ssl certificate was sent"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md",
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Service account",
+      "aka": [
+        "Machine account"
+      ],
+      "plain": [
+        "a login for the robot that runs at night",
+        "an account that belongs to a program and not a person",
+        "the export broke when the employee who set it up left"
+      ],
+      "definition": "An account used by a program instead of a person, for example by a nightly backup job. It should have only the rights that job needs, a named human owner and no way to sign in like a person.",
+      "sentence": "The export ran under Ngozi's own login and died the day that login was closed, so give it a service account.",
+      "method": "Give each automated job its own account with only the rights it needs and a named owner. Prefer short-lived credentials over stored keys.",
+      "prompt": "Audit every service account in our Google Cloud project. Write a Bash script with gcloud that lists each one with its roles, its keys and their age. Flag three things: Owner or Editor roles, keys older than 90 days, and accounts with no description, since nobody will remember what they are for. Print a Markdown table and change nothing.",
+      "use": "code",
+      "asks": [
+        "github action pushes as my private user",
+        "google cloud json key file",
+        "who is svc backup in our active directory",
+        "bot needs access to the shared drive",
+        "former colleague was linked to the invoice import"
+      ],
+      "source": "https://owasp.org/projects/non-human-identities-top-10",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        }
+      ]
+    },
+    {
+      "title": "Authorization",
+      "aka": [
+        "AuthZ",
+        "Permission check",
+        "Access control"
+      ],
+      "plain": [
+        "who is allowed to do what",
+        "staff can sign in but should not see salaries",
+        "check if this person may delete the record first"
+      ],
+      "definition": "Deciding what a known user or program may see or do. Signing in proves who you are; this step checks whether you may open this record or press this button, and it must happen on the server every time.",
+      "sentence": "Login is done, but there's no authorization yet, so any butcher can edit any other butcher's prices.",
+      "method": "For each action, check on the server whether this person may do it to this exact record. Keep the rules in one place and refuse by default.",
+      "prompt": "Put all authorization rules of our wet market app in one file. It's Express with TypeScript, and the checks are scattered through 26 routes as if (user.isAdmin). The real rules: a stallholder edits only their own stall, a market manager edits any stall in their market, an inspector reads everything and writes only inspection notes. Create can(user, action, resource), replace the old checks a few at a time, and write the tests as a table that a person who doesn't program can read.",
+      "use": "code",
+      "asks": [
+        "403 forbidden for my own page",
+        "customer changes id in the link and sees another order",
+        "interns may read but not approve",
+        "button hidden but url still works",
+        "can this person edit that post"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/lb-lu/entra/identity-platform/developer-glossary",
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary"
+      ]
+    },
+    {
+      "title": "Role-based access control",
+      "aka": [
+        "RBAC",
+        "Role-based permissions"
+      ],
+      "plain": [
+        "managers see everything and cashiers see only the register",
+        "give rights to a job title and not to each person",
+        "what should each kind of user be able to do"
+      ],
+      "definition": "Giving permissions to roles, such as cashier or manager, and then giving roles to people. When someone changes jobs, you swap one role instead of editing dozens of separate rights.",
+      "sentence": "With role-based access control, the new hire gets the cashier role on Monday and we're done.",
+      "method": "Group permissions into a few roles that match real jobs, assign people to roles, and check the permission in the code, not the role's name.",
+      "prompt": "Design RBAC for a community theater. People: a director, two stage managers, ticket volunteers, a costume lead, a treasurer and 40 actors, some of them children. Things: scripts, the rehearsal calendar, ticket sales, the budget, parents' phone numbers. Make a grid with as few roles as you can and explain who sees the phone numbers. Then test the grid on two awkward cases: a volunteer who helps with costumes for one night, and a treasurer who also acts.",
+      "use": "chat",
+      "asks": [
+        "admin and editor and viewer in my cms",
+        "nurse doctor and receptionist rights",
+        "new hire gets the same as the others in sales",
+        "is admin column true or false enough",
+        "aws or kubernetes binding yaml"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://learn.microsoft.com/lb-lu/entra/identity-platform/developer-glossary"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        }
+      ]
+    },
+    {
+      "title": "Attribute-based access control",
+      "aka": [
+        "ABAC",
+        "Attribute-based authorization"
+      ],
+      "plain": [
+        "allow it only during the shift and only for that district",
+        "rules that depend on time and place and who owns it",
+        "job titles alone are too simple for our access rules"
+      ],
+      "definition": "Deciding access from facts about the person, the item and the situation, such as department, file label or time, instead of from a role alone. A related style, ReBAC, decides by relationships such as owner or team member.",
+      "sentence": "Nurses may open charts only on their own ward and only while on duty, so we need attribute-based access control.",
+      "method": "Write access rules as conditions on the person, the item and the situation, list the facts each rule needs, and show examples that pass and fail.",
+      "prompt": "A harbor pilot may open a ship's documents only when assigned to that ship, from 24 hours before arrival until it leaves, and never for navy vessels without clearance. Roles can't express that, so model it as attribute-based access control. List the attributes of pilot, document and moment, where each value comes from and how fresh it must be. Write the policy as readable pseudocode, then in TypeScript, with unit tests for the minute before and after each time limit.",
+      "use": "code",
+      "asks": [
+        "doctor may open files only of own patients",
+        "contractors just on weekdays from the office",
+        "opa rego or cedar",
+        "documents marked secret and people with clearance",
+        "too many roles we have 400"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://docs.databricks.com/aws/en/resources/glossary.md"
+      ]
+    },
+    {
+      "title": "Access control list",
+      "aka": [
+        "ACL"
+      ],
+      "plain": [
+        "a list on each file that says who may open it",
+        "share this folder with three people and nobody else",
+        "who can read or edit this one document"
+      ],
+      "definition": "A list attached to one item, such as a file or folder, that says who may read, change or delete it. Each line names a person or group and what they may do with that item.",
+      "sentence": "Check the ACL on that bucket, because someone gave everyone read access in March.",
+      "method": "Give each shared item its own list of people and groups with the actions they may take. Show that list to the owner and record changes.",
+      "prompt": "Court stenographers share each transcript with a few named people. Add an access control list per transcript in PostgreSQL: which user or group, which right (read, comment, edit) and an end date. I need the table with its constraints, one function that answers \"may this user do this now?\", and a query that lists everything one person can open, for the day they leave.",
+      "use": "code",
+      "asks": [
+        "linux file should be readable by one extra colleague only",
+        "s3 bucket permission entries",
+        "windows folder security tab",
+        "cisco permit and deny lines",
+        "google doc shared with anna as commenter"
+      ],
+      "listed": [
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf",
+        "https://docs.databricks.com/aws/en/resources/glossary.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        }
+      ]
+    },
+    {
+      "title": "Resource ownership check",
+      "aka": [
+        "Ownership check",
+        "Object-level authorization"
+      ],
+      "plain": [
+        "make sure customers can only open their own orders",
+        "stop someone changing the number in the web address to see another file",
+        "is this record really theirs"
+      ],
+      "definition": "A test, run on the server for every request, that the item asked for belongs to the person asking or is shared with them. Being signed in is not enough.",
+      "sentence": "This pull request adds a download route but no ownership check, so I'm sending it back.",
+      "method": "On the server, look up every record through the current user or their team, and answer as if it does not exist when it is not theirs.",
+      "prompt": "Our repair platform for upholsterers checks that people are signed in, but not whose quote they open. Go through every Rails controller action that loads a record by ID and look for a missing ownership check, PDF downloads and photos included. Show file, line, and whether the query starts from current_user or their workshop. Fix the gaps by scoping the lookup, return 404 for the rest, and keep a quote visible to a second workshop it was shared with. Write one request spec per action with two workshops.",
+      "use": "code",
+      "asks": [
+        "my neighbor's invoice popped up when i edited the url",
+        "one tenant can read documents of a different landlord",
+        "hiding the edit button did not hold him back",
+        "security tester says our links can be guessed",
+        "protect pdf downloads from nosy users"
+      ],
+      "caution": "Long random IDs make guessing harder, but they do not replace the check.",
+      "source": "https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/"
+    },
+    {
+      "title": "Row-level security",
+      "aka": [
+        "RLS"
+      ],
+      "plain": [
+        "each customer sees only their own lines in the same table",
+        "the database itself should hide other people's records",
+        "one forgotten filter must not leak everything"
+      ],
+      "definition": "A database rule that filters rows by who is asking, so each user or customer company sees only its own data. Even if the app forgets a filter, the database still hides the rest.",
+      "sentence": "We turned on row-level security after a missing WHERE clause showed one shop another shop's orders.",
+      "method": "Make the database itself limit which rows each user can read and change, test it with two different users, and make sure no connection skips the rule.",
+      "prompt": "Turn on row-level security in our Supabase project, one table at a time: shops, orders, order_items, staff. A staff member belongs to one shop and sees only its rows; owners may also change prices. Write the policies for select, insert, update and delete, with USING and WITH CHECK where each is needed, plus an index on the column they filter by. Then give me an SQL test that signs in as Beatriz from shop 1 and tries to read, insert and move a row into shop 2.",
+      "use": "code",
+      "asks": [
+        "supabase says table is public enable something",
+        "postgres policy using auth uid",
+        "tenant a saw invoices of tenant b",
+        "salesperson should get only own region from the shared report",
+        "forgot where company id in one query"
+      ],
+      "caution": "Table owners and service keys usually bypass these rules. Never put such a key in the browser.",
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Dashboards and reports"
+        }
+      ]
+    },
+    {
+      "title": "Least privilege",
+      "aka": [
+        "Principle of least privilege",
+        "PoLP",
+        "Minimal permissions"
+      ],
+      "plain": [
+        "give the helper only the keys it really needs",
+        "read access is enough so do not hand out more",
+        "keep the damage small if this account is stolen"
+      ],
+      "definition": "Giving each person, program or AI agent only the access its task needs, and only for as long as needed. If it makes a mistake or gets hijacked, the damage stays small.",
+      "sentence": "Least privilege for the agent: it may read the orders table, and that's all until we trust it with more.",
+      "method": "Grant only the access this task needs, start from nothing and add rights one at a time, and remove each when the work is done.",
+      "prompt": "An AI agent will help with the email of a mattress shop. Its setup page asks for: read mail, send mail, delete mail, contacts, calendar, full drive access and payments. Its real job is to draft replies about delivery dates, which it finds in one spreadsheet. Apply least privilege. For each permission say yes, no or later, and what could go wrong if a message in the inbox tricked the agent. End with a test I can run before I let it send anything.",
+      "use": "chat",
+      "asks": [
+        "intern got the root password",
+        "app connects as superuser to postgres",
+        "why does this flashlight program want my contacts",
+        "ai agent should read mail but not send",
+        "temporary admin for two hours"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        },
+        {
+          "field": "ai",
+          "topic": "AI security and red teaming"
+        },
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    },
+    {
+      "title": "Break-glass access",
+      "aka": [
+        "Emergency access",
+        "Break-glass account"
+      ],
+      "plain": [
+        "a sealed spare key for real emergencies",
+        "the login system is down and we still need to get in",
+        "let someone in at night but record everything they do"
+      ],
+      "definition": "A controlled emergency way into a system for when normal sign-in fails or nobody with the right permission can be reached. Like the glass over a fire alarm, it is sealed, watched and checked after each use.",
+      "sentence": "The sign-in service was down for two hours, and nobody had ever tested our break-glass access.",
+      "method": "Set up a rarely used emergency way in that works when normal sign-in is down, alerts others when used, expires quickly and is reviewed afterwards.",
+      "prompt": "Write a one-page procedure for break-glass access at a ferry company. Normal sign-in depends on an outside provider. If it fails, two duty managers must still reach the timetable system at 5 a.m. Cover where the credentials are kept, why it takes two people, what gets logged and who is told at once, how access ends, and the review next morning. Add a ten-minute test for each quarter. Where you don't know our details, choose a sensible default and mark it as a guess.",
+      "use": "chat",
+      "asks": [
+        "glass box with a hammer",
+        "all admins locked out of azure",
+        "envelope in the safe with the master login",
+        "doctor must open a file outside the ward in a crisis",
+        "two people needed to use the root account"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        }
+      ]
+    },
+    {
+      "title": "User impersonation",
+      "aka": [
+        "Log in as user",
+        "Customer impersonation"
+      ],
+      "plain": [
+        "let support see exactly what the customer sees",
+        "open a client's account without knowing their password",
+        "help someone by viewing the app through their eyes"
+      ],
+      "definition": "A support feature that lets a staff member use the app as a chosen customer without their password. Done well, it needs a reason, ends by itself and records every step under the staff member's name.",
+      "sentence": "With Log in as user switched on, Birgit found the broken invoice in about a minute.",
+      "method": "Let approved staff view the app as a chosen user, read-only by default, with a visible banner, a time limit and a log naming the real person.",
+      "prompt": "Support at our repair subscription company asks customers for their passwords, and that has to end. Build user impersonation in Django for the roles support and admin. Require a ticket number, stop after 20 minutes, block payments, password changes and data exports, and never allow it on admin accounts. Show a red bar with the agent's name and an Exit button, and log both user IDs on every request. Flag any privacy question I should take to a lawyer.",
+      "use": "code",
+      "asks": [
+        "he says the button is missing but it shows fine for me",
+        "helpdesk asks buyers for their credentials over the phone",
+        "could my agent look at a shopper's cart remotely",
+        "debug a problem that only one subscriber has",
+        "who from our team peeked inside that profile"
+      ],
+      "caution": "In security reports the same word means an attack: somebody pretending to be another user."
+    },
+    {
+      "title": "Identity and access management",
+      "aka": [
+        "IAM"
+      ],
+      "plain": [
+        "who can touch what in our company systems",
+        "give each person and program only the doors they need",
+        "manage everybody's logins and rights together"
+      ],
+      "definition": "The tools and rules that define who or what can sign in and what each may do. Cloud platforms run it with policies and roles, which bundle permissions and are given to people or programs, in AWS usually for a short time.",
+      "sentence": "Ask for an IAM role that can read the bucket instead of borrowing Emeka's keys.",
+      "method": "Give every person and program its own identity with the fewest permissions that work, prefer temporary credentials, and list any access nobody has used lately.",
+      "prompt": "The server that shrinks our product photos has an IAM policy allowing every storage action on every bucket. The job only reads from photos-raw and writes to photos-web. Write the narrow policy in AWS JSON and explain each line. Then give me a safe switch: check that our access logs record file reads, list the actions used in the last 90 days, try the new policy on a test copy of the server, and keep the old version ready to restore.",
+      "use": "code",
+      "asks": [
+        "the intern is able to delete our servers",
+        "a former employee still reaches the storage",
+        "denied error when my script uploads a file",
+        "everyone shares one root account",
+        "auditors want to see staff and their privileges"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        }
+      ]
+    },
+    {
+      "title": "Identity provider",
+      "aka": [
+        "IdP"
+      ],
+      "plain": [
+        "one service that checks logins for all our apps",
+        "who tells the app that this person is really our employee",
+        "use the company account to get into other tools"
+      ],
+      "definition": "The service that signs people in and tells other apps who they are. The apps that trust it are called service providers or relying parties, and they never see the password.",
+      "sentence": "Marguerite's account was closed in the identity provider, so every connected tool locked it out as well.",
+      "method": "Let one trusted service handle sign-in for all apps, have the apps verify its signed answers, and plan for the hours when it is unreachable.",
+      "prompt": "Should a 35-person auction house run its own identity provider or pay for one? We use nine online tools, two web apps we built and an electronic door system. Our only admin, Chidi, works part time. Compare the two on yearly cost, hours per month, an outage on auction day, and how hard it is to leave later. Mark your estimates, then recommend one.",
+      "use": "chat",
+      "asks": [
+        "okta or entra or keycloak for 200 people",
+        "customer wants to connect their azure directory to our product",
+        "saml metadata file what do i do with it",
+        "one switch to lock out a fired worker from every tool",
+        "who issues the badge that all programs accept"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://learn.microsoft.com/lb-lu/entra/identity-platform/developer-glossary"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        }
+      ]
+    },
+    {
+      "title": "Single sign-on",
+      "aka": [
+        "SSO"
+      ],
+      "plain": [
+        "log in once and open all our tools",
+        "staff hate typing six different passwords every morning",
+        "use the work account for everything"
+      ],
+      "definition": "Signing in once and then opening many apps without typing a password again. Behind the scenes the apps trust one central service, using a standard such as SAML or OpenID Connect.",
+      "sentence": "The school will only buy if we support SSO, so teachers can use the account they already have.",
+      "method": "Let people use one work account for all connected apps, match them by a stable ID instead of email, and handle sign-out and removed users.",
+      "prompt": "Our first big customer, a chain of 60 butcher shops, wants single sign-on through SAML. We have a Node app with email and password login. Before any code, explain what they'll send us and what they need from us. Then list the decisions: does a first login create the account, what if that email already exists, do old passwords keep working, who becomes admin. Recommend an answer for each, and point out the one that could let someone from one company into another's data.",
+      "use": "chat",
+      "asks": [
+        "big client will only buy if staff use their microsoft login",
+        "teachers have eight usernames for school portals",
+        "saml or something for our intranet",
+        "sign out here and everywhere",
+        "open jira and slack without another prompt"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Accounts and passwords"
+        }
+      ]
+    },
+    {
+      "title": "OAuth 2.0",
+      "aka": [
+        "OAuth",
+        "OAuth2"
+      ],
+      "plain": [
+        "let this app read my calendar without giving it my password",
+        "the screen that asks allow or deny",
+        "connect my account to another service and cut it off later"
+      ],
+      "definition": "A standard that lets you give one app limited access to your account in another without sharing your password. You approve on a consent screen, and the app receives a token for only what you allowed.",
+      "sentence": "We connect to their calendar with OAuth, so they can cut us off without changing a password.",
+      "method": "Ask for access through the official consent screen, request the smallest set of permissions, keep the tokens on the server and let people disconnect at any time.",
+      "prompt": "Implement the OAuth 2.0 authorization code flow with PKCE in Go, so that our AI assistant can read, never write, a user's calendar. Use the standard library, golang.org/x/oauth2 and one SQLite driver, nothing else. Routes: /connect, /callback and /disconnect, which also revokes the token. Check the state value, encrypt refresh tokens in SQLite, ask for the narrowest scope, and show a friendly page when the user presses Deny. Use a fake provider in the tests, so that nothing calls the internet.",
+      "use": "code",
+      "asks": [
+        "some quiz wants to see my google contacts",
+        "redirect uri mismatch error",
+        "client id and client secret where from",
+        "post to my instagram from my own tool",
+        "scopes what should i request from github"
+      ],
+      "caution": "It grants access; it does not prove who someone is. For sign-in, use OpenID Connect on top.",
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://learn.microsoft.com/lb-lu/entra/identity-platform/developer-glossary"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Tools and protocols"
+        }
+      ]
+    },
+    {
+      "title": "OpenID Connect",
+      "aka": [
+        "OIDC"
+      ],
+      "plain": [
+        "the button that says continue with my other account",
+        "get the person's name and email after they sign in elsewhere",
+        "a signed note that tells my app who just logged in"
+      ],
+      "definition": "A sign-in standard built on top of OAuth 2.0. Besides access, the app gets an ID token, a signed note saying who the person is. It is what usually sits behind the \"Sign in with\" buttons.",
+      "sentence": "Use OpenID Connect for the login button, because plain OAuth tells us what we may access, not who's there.",
+      "method": "Sign people in through a trusted provider, check the signed identity note for issuer, audience, expiry and nonce, and store the stable subject ID, not the email.",
+      "prompt": "Connect our Spring Boot app for shoe repairers to the franchise's login with OpenID Connect. They gave us an issuer URL, a client ID and a secret. Use Spring Security's own support, no hand-written token parsing. On first sign-in create a local account from sub, name and email, and match by sub from then on, because emails change. Refuse people without a \"workshop\" claim politely. Show application.yml with the secret read from the environment.",
+      "use": "code",
+      "asks": [
+        "add sign in with google to my website",
+        "nonce and id token verification",
+        "userinfo endpoint returns what",
+        "is oauth alone enough to know who it is",
+        "openid scope with email profile"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://learn.microsoft.com/lb-lu/entra/identity-platform/developer-glossary"
+      ]
+    },
+    {
+      "title": "Client ID and client secret",
+      "aka": [
+        "Client credentials",
+        "OAuth client credentials"
+      ],
+      "plain": [
+        "the two long codes you get after registering your app with a provider",
+        "the public name and private password of a program",
+        "how my website proves which app it is"
+      ],
+      "definition": "Two values a sign-in or API provider issues when you register an app. The ID is public and says which app is asking; the secret works like its password and must stay on your server.",
+      "sentence": "Our client credentials live in the secret store, and only the token service may read them.",
+      "method": "Keep the app's private value on the server in a secret store, treat the public identifier as safe to show, and plan how to rotate the private one.",
+      "prompt": "A scan found our client ID and client secret side by side in the JavaScript bundle of a paint store's order page. Walk me through the repair in a safe order: new secret, token exchange moved to a small Node server route, old secret revoked, provider logs checked for misuse. Write the route and say which value may stay in the browser.",
+      "use": "code",
+      "asks": [
+        "google console gave me a pair of strings and which may i share",
+        "pasted the wrong string in the mobile build",
+        "invalid_client error when connecting a calendar",
+        "the contractor who left still knows our integration details",
+        "what belongs in the env file"
+      ],
+      "caution": "Browser and mobile apps cannot hide a secret, so they rely on PKCE instead."
+    },
+    {
+      "title": "PKCE",
+      "aka": [
+        "Proof Key for Code Exchange"
+      ],
+      "plain": [
+        "protect app sign-in when someone steals the code on the way back",
+        "a one-time secret my mobile app makes before opening the login page",
+        "log in safely from a program that cannot hide a password"
+      ],
+      "definition": "An addition to the OAuth code flow. The app creates a random secret, sends only its hash at the start, and reveals the secret when swapping the code for tokens, so a stolen code is useless.",
+      "sentence": "Our desktop client can't keep a secret, so we switched it to PKCE last week.",
+      "method": "Create a fresh random verifier for every sign-in, send its SHA-256 challenge first, and include the verifier only when exchanging the code for tokens.",
+      "prompt": "Write the PKCE part of sign-in for our Kotlin Android app in one small file: a 64-character code verifier from SecureRandom, the S256 challenge in unpadded Base64url, and the token request. No plain method, no client secret. Check the challenge function against the example values in RFC 7636, Appendix B.",
+      "use": "code",
+      "asks": [
+        "my phone tool needs google access but we have no server",
+        "error says code_challenge is missing",
+        "what are verifier and s256 in the docs",
+        "malware on the handset could catch the callback",
+        "how should a react front end fetch its credential"
+      ],
+      "caution": "It protects the code exchange, not the tokens afterward. Those still need safe storage.",
+      "source": "https://datatracker.ietf.org/doc/html/rfc7636"
+    },
+    {
+      "title": "Redirect URI",
+      "aka": [
+        "Redirect URL",
+        "Callback URL"
+      ],
+      "plain": [
+        "the page people land on after logging in with another company",
+        "where the login service sends the visitor back to",
+        "the return address I must register for sign-in"
+      ],
+      "definition": "The address where a sign-in service sends the browser back, with a code, once the person has agreed. It must match one registered in advance, or an attacker could receive the code.",
+      "sentence": "The login breaks on the new domain because nobody registered its redirect URI.",
+      "method": "Register the exact return address for each environment, compare it character by character, and refuse wildcards, open forwards and plain HTTP outside local testing.",
+      "prompt": "Sign-in works on localhost:3000 but our live site fails with redirect_uri_mismatch. It is a Next.js app behind a load balancer that handles HTTPS. Explain the four most likely causes, starting with the app building its redirect URI with http because it never sees the original protocol. For each, give one thing to look at and the fix.",
+      "use": "code",
+      "asks": [
+        "google shows error 400 mismatch on my shop",
+        "works on localhost but breaks on the real domain",
+        "what do i type in the authorized links box",
+        "users see a blank screen after they approve",
+        "staging and live need different settings"
+      ],
+      "caution": "Callback URL can also mean a webhook address, which is something else."
+    },
+    {
+      "title": "OAuth scope",
+      "aka": [
+        "Token scope"
+      ],
+      "plain": [
+        "the list of things an app asks to do with my account",
+        "let an app read my calendar but not change it",
+        "how much can this connected tool really touch"
+      ],
+      "definition": "A named limit on what an app's token may do, such as read contacts but not send mail. The app requests scopes, and the person sees them on a consent screen before agreeing.",
+      "sentence": "Strip the request down to one OAuth scope; that long consent screen scares people off.",
+      "method": "Request only the narrowest permissions the feature needs, ask for extra ones at the moment they are used, and handle a person saying no.",
+      "prompt": "Our app for irrigation engineers asks for four OAuth scopes on day one: read calendar, edit calendar, read contacts and full drive access. It shows site visits, adds a visit when the user taps Save, and attaches one PDF report. Which scopes does each feature truly need, which can wait until first use, and which should go? Answer in a table, then rewrite the sentence that explains the request to the user.",
+      "use": "chat",
+      "asks": [
+        "why does a flashlight program want my whole inbox",
+        "insufficient permission error when posting to the api",
+        "google demands a review of our product before launch",
+        "plugin should view events and never delete any",
+        "i linked a quiz and it grabbed all my friends"
+      ],
+      "caution": "A scope limits the app, not the person: the server must still check what this user may do."
+    },
+    {
+      "title": "LDAP",
+      "aka": [
+        "Lightweight Directory Access Protocol"
+      ],
+      "plain": [
+        "check staff logins against the company address book",
+        "how programs look up employees and their groups",
+        "connect our tool to the office user list"
+      ],
+      "definition": "An open protocol for searching and updating a directory, a tree of people, groups and devices that many company systems share. Apps use it to find a user, check the password and read group memberships.",
+      "sentence": "Does the new wiki speak LDAP, or do we have to create four hundred accounts by hand?",
+      "method": "Look users up in the company directory over an encrypted connection, escape everything typed into the search, and map directory groups to roles in the app.",
+      "prompt": "Add LDAP sign-in to our Spring Boot inventory app. Connect over LDAPS, find the user with a read-only service account, then bind as that user to check the password. Refuse empty passwords before the bind, because some servers treat them as an anonymous success. Escape the typed name in the search filter. Map the group workshop-leads to the role MANAGER. Test with an in-memory directory: right password, wrong, empty, and a name containing an asterisk.",
+      "use": "code",
+      "asks": [
+        "it department says use the existing active directory",
+        "workers should get in with their windows password",
+        "what do cn and dc mean in this config line",
+        "intranet wiki must know which team somebody is on",
+        "bind failed with error 49"
+      ],
+      "caution": "LDAP is the protocol. Active Directory is one product that speaks it.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        }
+      ]
+    },
+    {
+      "title": "User provisioning",
+      "aka": [
+        "Account provisioning",
+        "Automated provisioning"
+      ],
+      "plain": [
+        "new staff should have all their accounts on day one",
+        "switch off every login when someone quits",
+        "copy staff changes into all our tools automatically"
+      ],
+      "definition": "Creating, updating and removing people's accounts in all the tools they use, ideally automatically from the staff list. Removing access when someone leaves is called deprovisioning, and SCIM is the common standard for it all.",
+      "sentence": "With automatic user provisioning, Esperanza had all seven accounts before the first team meeting.",
+      "method": "Create, change and disable accounts automatically from one staff list, act within minutes when someone leaves, and report any account that matches no person.",
+      "prompt": "The new hire starts Monday, and it takes Uma a whole morning to create accounts in the cash register system, the shift schedule, email, the accounting app and the door lock. Worse, four people who left still have access. Plan user provisioning for our 45 staff without buying a big system: first today's cleanup, then a checklist for joining, changing jobs and leaving, then what to automate. Add the questions I should ask each supplier about SCIM.",
+      "use": "chat",
+      "asks": [
+        "scim between okta and our tool",
+        "ex employee still opens our crm after six months",
+        "hr adds a person and slack mail and badge should follow",
+        "fifty new students each september need logins",
+        "pay for licenses of people who left"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        }
+      ]
+    },
+    {
+      "title": "Invitation flow",
+      "aka": [
+        "Invite flow",
+        "Team invite"
+      ],
+      "plain": [
+        "add a coworker to our shared account by email",
+        "send someone a link so they can join my team",
+        "how new people get into a group space online"
+      ],
+      "definition": "The steps by which a member brings others into a workspace: send an invite, let the person sign in or register, then add them with a set role. Invites should expire and be cancelable.",
+      "sentence": "Our invitation flow falls apart when the new person already has an account under a private address.",
+      "method": "Let members invite others by email with a chosen role, expire and allow canceling each invite, and check the role again when it is accepted.",
+      "prompt": "Design the invitation flow for a scheduling tool used by a cable car company. An owner invites staff by email as Driver, Cashier or Owner. Cover these cases: the person already has an account, signs in with a different address, opens the invite after 7 days, was invited twice with two roles, or the inviter has since been removed. Give the screens, the table columns and who may accept what. No code yet.",
+      "use": "chat",
+      "asks": [
+        "my assistant never got the message to come on board",
+        "strangers got into our club with a forwarded letter",
+        "owner typed the wrong address and wants it back",
+        "twelve coaches start monday and typing each one is slow",
+        "the intern made a separate profile and sees an empty screen"
+      ]
+    },
+    {
+      "title": "Guest access",
+      "aka": [
+        "Guest mode"
+      ],
+      "plain": [
+        "let people try the app before they sign up",
+        "buy something without making an account",
+        "use the site as a visitor and keep my cart"
+      ],
+      "definition": "Letting people use part of an app without an account, often through a temporary anonymous session that holds a cart or draft. If they register later, that work can move to the new account.",
+      "sentence": "If we allow guest access, who cleans up all the carts people leave behind?",
+      "method": "Let visitors use the main feature without an account, keep their work in a temporary session, and carry it over when they register.",
+      "prompt": "Our shop for kids' microscopes loses buyers at the register page, so add guest access to the Nuxt and Postgres checkout. Give each guest a random ID in an HttpOnly cookie and delete unused carts after 14 days. When a guest registers, merge the two carts in one transaction: add up quantities, cap them at stock, never drop a line. Test it when both carts hold the same item and only three are left.",
+      "use": "code",
+      "asks": [
+        "shoppers leave when i force registration at checkout",
+        "save a drawing for somebody who never logged on",
+        "offer a demo and skip the contact form",
+        "everything i picked vanished after creating my profile",
+        "browse a forum quietly with no name"
+      ],
+      "caution": "In team tools a guest is something else: an invited outsider with limited rights."
+    }
+  ]
+}

@@ -1,0 +1,1335 @@
+{
+  "topic": "Reliability and incidents",
+  "art": "pulse",
+  "entries": [
+    {
+      "title": "Site reliability engineering",
+      "aka": [
+        "SRE"
+      ],
+      "plain": [
+        "programmers whose job is to stop a live website falling over",
+        "run servers the way engineers write software",
+        "how big tech teams keep their services up"
+      ],
+      "definition": "Running live systems with software engineering methods: set targets for how reliable they must be, measure them, automate repetitive work and learn from every failure. The people who do this job are called SREs.",
+      "sentence": "We borrowed one idea from site reliability engineering: if you fix the same thing by hand three times, you write code for it.",
+      "method": "Set a reliability target for the service, measure it, automate the repeated manual fixes, and turn each failure into one lasting improvement.",
+      "prompt": "Our campsite booking tool goes down about twice a month, usually on Friday afternoons, and our two developers fix it by restarting things. We can't hire for site reliability engineering, but I want to borrow its habits. Suggest a first 90 days: what to measure, one reliability target, which manual chore to automate first, and how to learn from each failure. Assume four hours a week in total, and say what you would leave for later.",
+      "use": "chat",
+      "asks": [
+        "google book about running production",
+        "devops or this what is the difference",
+        "job ad for keeping servers alive with python",
+        "should developers carry the pager",
+        "who sets how reliable the shop must be"
+      ],
+      "listed": [
+        "https://glossary.cncf.io/",
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ]
+    },
+    {
+      "title": "Availability",
+      "aka": [
+        "Uptime",
+        "Nines of availability",
+        "Three nines",
+        "Five nines"
+      ],
+      "plain": [
+        "how much of the time my site actually works",
+        "what does 99.9 percent up really mean in minutes",
+        "how long a service may be down each month"
+      ],
+      "definition": "The share of time a system can be used, usually given as a percentage and counted in nines. Three nines (99.9%) allows about 43 minutes down in 30 days; five nines allows about 26 seconds.",
+      "sentence": "They promise three nines of availability, which still leaves room for a bad half hour on a Saturday.",
+      "method": "State the availability target as a percentage, translate it into allowed downtime per month, and design no more redundancy than that target needs.",
+      "prompt": "Compare 99%, 99.9% and 99.99% availability for a van rental site: allowed downtime per day, per 30 days and per year, and what each means for a customer standing in the lot at 7 a.m. We have one server, one database and two part-time developers. Which level is realistic today?",
+      "use": "chat",
+      "asks": [
+        "hosting company promises 99.95 what do i get",
+        "three hours offline last month in percent",
+        "is four nines realistic for a small shop",
+        "status page number for the last 90 days",
+        "do planned repairs count as down"
+      ],
+      "caution": "A yearly percentage can hide one long outage. Ask how long a single failure may last too.",
+      "listed": [
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary",
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        }
+      ]
+    },
+    {
+      "title": "Service level objective",
+      "aka": [
+        "SLO"
+      ],
+      "plain": [
+        "the target we set ourselves for how well the service should work",
+        "a number that says good enough for our users",
+        "how reliable do we promise to be internally"
+      ],
+      "definition": "An internal target for a measured part of service quality over a set period, such as 99.5% of searches answered within one second over 28 days. It tells a team when to fix reliability and when to build features.",
+      "sentence": "If the SLO says 99.5 and we're at 99.9, we can afford to ship the risky change this week.",
+      "method": "Write a reliability target as a measure, a threshold, a percentage and a time window, and say what happens when it is missed.",
+      "prompt": "Help me write two service level objectives for a choir rehearsal app. Singers open sheet music and play practice tracks, mostly on Tuesday and Thursday evenings, and a track that won't start ruins a rehearsal. Last month 98.7% of tracks started within two seconds. For each objective, give the exact measure, the target, the window and why singers would care. Don't propose 100%. Then say what the team should stop doing if we miss one.",
+      "use": "chat",
+      "asks": [
+        "how good is good enough for our search",
+        "pick a goal like 99 out of 100 pages under a second",
+        "is it the same as the contract with customers",
+        "team argues about speed or features",
+        "chase 100 percent or not"
+      ],
+      "caution": "An SLO is a goal you set yourself; an SLA is a contract with penalties.",
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ]
+    },
+    {
+      "title": "Service level indicator",
+      "aka": [
+        "SLI"
+      ],
+      "plain": [
+        "the actual measurement that shows if users are getting good service",
+        "which number tells me the site is healthy",
+        "good requests divided by all requests"
+      ],
+      "definition": "A measurement of the service people actually receive, usually good events divided by all events, such as the share of payments that succeed. The target you set for it is the service level objective.",
+      "sentence": "Processor load is a poor SLI, because nobody renting a van cares how busy our server is.",
+      "method": "Measure service quality as good events divided by all events, taken as close to the user as possible, and define exactly what counts as good.",
+      "prompt": "Add a service level indicator to our FastAPI ticket service for ferry crossings: the share of POST /tickets calls answered without a 5xx in under 800 ms. Leave out health checks and requests rejected for bad input. Count in one middleware with prometheus_client, write the PromQL for a 28-day ratio, and test with fake good, slow and failed requests.",
+      "use": "code",
+      "asks": [
+        "which measurement matches what customers feel",
+        "cpu is fine but people complain so what do i count",
+        "share of pages loaded under 300 ms",
+        "number for our reliability goal",
+        "failed payments divided by attempts"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ]
+    },
+    {
+      "title": "Error budget",
+      "aka": [
+        "Error budget policy"
+      ],
+      "plain": [
+        "how much failure we can allow before we stop releasing",
+        "the spare downtime left this month",
+        "when to slow down and fix instead of adding features"
+      ],
+      "definition": "The amount of failure a reliability target permits: a 99.9% target leaves 0.1% to spend on risk. The burn rate says how fast it is being used up, and alerts can fire when it burns too quickly.",
+      "sentence": "We've spent the whole error budget by the tenth, so this month is for fixing, not launching.",
+      "method": "Work out how much failure the target allows, track how much is already used, and pause risky releases when it runs out.",
+      "prompt": "Last month our parcel tracking API had a 99.5% success target and handled 2.4 million requests. 9,100 failed, 7,000 of them during one bad release on the 14th. Work out our error budget, how much we used, and how much the release alone cost. Then draft a half-page policy for five developers: what we do at 50% used, at 90% and at zero, and who may grant an exception. Show the arithmetic.",
+      "use": "chat",
+      "asks": [
+        "we had two outages so may we still ship on friday",
+        "product wants features and operations wants calm",
+        "43 minutes a month and we used 40",
+        "our reserve of allowed failures is melting too quickly this week",
+        "freeze releases until next month"
+      ],
+      "listed": [
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know",
+        "https://openobserve.ai/glossary.md"
+      ]
+    },
+    {
+      "title": "Toil",
+      "aka": [],
+      "plain": [
+        "boring server chores someone does by hand every week",
+        "repeated manual work a script could do",
+        "the same fix again and again that teaches us nothing"
+      ],
+      "definition": "Manual, repetitive operations work that could be automated and leaves nothing better afterward, such as restarting a stuck job every night. It grows with the number of users, so teams measure it and cut it.",
+      "sentence": "Clearing that queue by hand every morning is pure toil, and it eats Desmond's best hour.",
+      "method": "List the repeated manual tasks with how often and how long each takes, then automate the one that costs the most time.",
+      "prompt": "Here is one week of manual work by our operations person: 22 password resets (3 minutes each), 5 restarts of the label printer service (10 minutes each), 7 copies of the nightly report (6 minutes each), and planning a server move (4 hours). Which of these are toil and which are real engineering? Add up the hours and rank what to automate first.",
+      "use": "chat",
+      "asks": [
+        "every monday i restart the same service",
+        "half my week goes to resetting passwords by hand",
+        "ticket after ticket for more disk space",
+        "what should our ops team automate first",
+        "copy the certificates by hand each quarter"
+      ],
+      "source": "https://sre.google/sre-book/eliminating-toil/",
+      "also": [
+        {
+          "field": "productivity",
+          "topic": "Assistants and automation"
+        }
+      ]
+    },
+    {
+      "title": "Latency",
+      "aka": [
+        "Response time",
+        "Delay",
+        "Response latency",
+        "End-to-end latency"
+      ],
+      "plain": [
+        "how long I wait after I press the button",
+        "the lag before an answer arrives",
+        "make replies come back quicker"
+      ],
+      "definition": "The time between a request and its result. Because averages hide slow cases, teams also report percentiles such as p95, the time 95% of requests stay within. AI chat adds a second measure: time to first token.",
+      "sentence": "The average looks fine, but p95 latency is four seconds, so one patient in twenty is staring at a spinner.",
+      "method": "Measure how long each step takes from request to result, report the median and the 95th percentile, and shorten the slowest step first.",
+      "prompt": "GET /routes/nearby in our Express and PostgreSQL app has a median latency of 180 ms but a p95 of 3.1 seconds. Tugboat captains use it on weak harbor signal. Add timing around the database query, the tide service call and the JSON step, log one line per request, and tell me from the code which step most likely causes the slow tail. Change nothing else until we have an hour of real numbers.",
+      "use": "code",
+      "asks": [
+        "voice assistant takes three seconds before it speaks",
+        "why is the first click slow and the next quick",
+        "trading program needs microseconds",
+        "my guitar sounds late through the computer",
+        "api answers in 900 ms can i halve it"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://developers.google.com/machine-learning/glossary/generative"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Latency, cost and capacity"
+        },
+        {
+          "field": "tech",
+          "topic": "Home wifi and internet"
+        }
+      ]
+    },
+    {
+      "title": "Throughput",
+      "aka": [
+        "System throughput",
+        "Aggregate throughput"
+      ],
+      "plain": [
+        "how many jobs get finished every minute",
+        "how much traffic the system can handle at once",
+        "get more work done per hour"
+      ],
+      "definition": "How much work a system completes in a given time, such as orders per minute or, for an AI server, tokens per second across all users. Raising it often makes each single request wait longer.",
+      "sentence": "Batching doubled our throughput, but now every single scan takes half a second longer.",
+      "method": "Measure completed work per unit of time under a steady load, together with waiting time and failure rate, and find what limits it.",
+      "prompt": "Our Python worker turns scanned tax forms into text at 40 pages a minute. In April we get 9,000 pages between 8 and 11 a.m. Read worker.py, work out the throughput we need with a safety margin, and find the bottleneck. Propose the smallest change that gets us there, plus a load test that reports pages per minute and failures.",
+      "use": "code",
+      "asks": [
+        "conveyor packs 400 parcels an hour can we double it",
+        "tokens per second on my gpu",
+        "import of 2 million rows takes all day",
+        "batching makes each wait longer but more gets done",
+        "how many payments per second can we take"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Latency, cost and capacity"
+        },
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "Fault tolerance",
+      "aka": [
+        "Fault-tolerant design"
+      ],
+      "plain": [
+        "the system keeps working even when something in it breaks",
+        "survive a dead disk without anyone noticing",
+        "one broken part should not ruin the rest"
+      ],
+      "definition": "The ability of a system to keep working correctly when some of its parts fail, thanks to spare parts, saved progress and quick detection. Resilience is the wider word: it also covers recovering quickly afterward.",
+      "sentence": "The wind farm has no signal half the day, so fault tolerance is not a nice extra here.",
+      "method": "List what can fail, decide how the system keeps working through each failure, and make sure no finished work is lost or repeated.",
+      "prompt": "Sensors on 30 wind turbines send readings every 10 seconds to a Go collector that writes to PostgreSQL. The link drops for up to six hours, and the collector itself sometimes restarts. Add fault tolerance: store readings on local disk when the database can't be reached, send them later in order, and never write one twice. Show the new code in collector/, explain what still gets lost in the worst case, and test by killing the process halfway through a batch.",
+      "use": "code",
+      "asks": [
+        "plane flies on with one engine",
+        "raid with two broken drives",
+        "one microservice down and the shop still sells",
+        "spacecraft computer votes among three",
+        "node goes missing in the middle of a job"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ]
+    },
+    {
+      "title": "High availability",
+      "aka": [
+        "HA"
+      ],
+      "plain": [
+        "keep a second machine ready so the site never goes dark",
+        "no downtime even if one server dies",
+        "run copies so a crash is not noticed"
+      ],
+      "definition": "A design that keeps a service up when a component breaks, by running spare copies in separate places. This spare capacity is called redundancy; N+1 means one more unit than you need to carry the load.",
+      "sentence": "High availability for a ticket gate means two of everything, including the network cable.",
+      "method": "Run at least two copies of every essential part in separate locations, balance work between them, and prove that losing one does not stop service.",
+      "prompt": "Rewrite this Terraform setup for high availability. Today a single virtual machine runs our stadium ticket checker and its PostgreSQL database, and gates open at 17:30 whether we are ready or not. I want two app servers in different zones behind a load balancer, a managed database with a standby, and no public access to the database. Keep it as cheap as you can, list what each change adds to the monthly bill in rough terms, and name what could still take us down. [paste main.tf]",
+      "use": "code",
+      "asks": [
+        "clinic system may never be off",
+        "two routers and two power supplies",
+        "aws multi az worth the money",
+        "active active or active passive",
+        "keep the shop open while we patch"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        }
+      ]
+    },
+    {
+      "title": "Single point of failure",
+      "aka": [
+        "SPOF"
+      ],
+      "plain": [
+        "the one thing that stops everything if it breaks",
+        "what if the only person who knows this leaves",
+        "the weak spot with no spare"
+      ],
+      "definition": "One part, person or supplier whose failure stops the whole system, because nothing else can take over. The cure is a spare, a second source, or a way to manage without it for a while.",
+      "sentence": "Walter is the only one with the alarm code, so Walter is our single point of failure.",
+      "method": "Find every part, person or supplier with no replacement, say what stops if it fails, and suggest the cheapest backup for the worst one.",
+      "prompt": "We sell soup kits by subscription. One farm grows the lentils, Ines alone knows the billing system, all orders go through one laptop, and two couriers deliver. Find each single point of failure. For every one, tell me what stops, how soon customers would notice, and the cheapest spare we could arrange this month. Rank them by damage.",
+      "use": "chat",
+      "asks": [
+        "only anna has the password to the hosting account",
+        "all our orders come through one supplier",
+        "one router for the entire office",
+        "if aws us east falls do we fall",
+        "whole business runs on one laptop"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ],
+      "also": [
+        {
+          "field": "business",
+          "topic": "Risk and insurance"
+        },
+        {
+          "field": "tech",
+          "topic": "Device and user administration"
+        }
+      ]
+    },
+    {
+      "title": "Failover",
+      "aka": [
+        "Database failover",
+        "Model failover"
+      ],
+      "plain": [
+        "switch to the spare when the main one dies",
+        "what takes over if our server goes down",
+        "use a second ai provider when the first is not answering"
+      ],
+      "definition": "Switching work to a backup when the main system fails. A hot standby is running and current, a warm one needs a short start, a cold one must be set up. Going back afterward is failback.",
+      "sentence": "The failover took forty seconds, and most people on the ferry site never noticed.",
+      "method": "Switch to the backup automatically after repeated failed checks, make sure only one copy accepts writes, and describe how to switch back.",
+      "prompt": "Add model failover to our TypeScript summarizer in src/llm.ts. Night staff at a clinic use it for shift notes. If the main provider times out or returns a 5xx twice in a row, send the request to the second provider, and return to the first after five healthy minutes. Don't fail over on a 400, because that means our input is wrong. Log which model answered. Test each path with fake clients, no real calls.",
+      "use": "code",
+      "asks": [
+        "openai is down and our chatbot is dead",
+        "standby took 12 minutes to wake up",
+        "second internet line for the shop by lte",
+        "two servers share one address and the second jumps in",
+        "practice switching to the backup data center"
+      ],
+      "caution": "Test the switch before you need it. An untried backup often fails too.",
+      "listed": [
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary",
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Deployment and monitoring"
+        }
+      ]
+    },
+    {
+      "title": "Active-active and active-passive",
+      "aka": [
+        "Active-active",
+        "Active-passive",
+        "Active-standby"
+      ],
+      "plain": [
+        "two servers both working or one working and one waiting",
+        "should the spare machine do real work all the time",
+        "run in two places at once so one can fail"
+      ],
+      "definition": "Two ways to run spare copies of a system. In active-active, all copies serve traffic at once. In active-passive, one serves while another waits, ready to take over. The first uses hardware better; the second avoids conflicting writes.",
+      "sentence": "We run the website active-active, but the database stays active-passive because two writers scare me.",
+      "method": "Decide for each part whether spare copies serve traffic or wait, and check that the remaining copies can carry the full load when one fails.",
+      "prompt": "Our tutoring service runs in one data center, and we can afford a second. Compare active-active and active-passive for three parts: the web servers, the Postgres database, and the lesson video files. We peak at 1,200 students on weekday evenings, can accept five minutes down, and must not lose a payment. Pick one for each part and explain what happens in the first five minutes after a failure.",
+      "use": "chat",
+      "asks": [
+        "we pay for a second data center that does nothing",
+        "how long until the backup box kicks in",
+        "customers in europe and america both write to the same records",
+        "boss wants no outage when one location floods",
+        "what if both halves think they are in charge"
+      ],
+      "caution": "Two sites at 70% load each cannot replace one another: the survivor would need 140%."
+    },
+    {
+      "title": "Health check",
+      "aka": [
+        "Health endpoint",
+        "Health probe"
+      ],
+      "plain": [
+        "a small test that asks a server if it is okay",
+        "a page that says I am alive and ready",
+        "how the system knows which machine to stop using"
+      ],
+      "definition": "A quick automatic test, often a small web address, that tells whether a service is able to work. Load balancers and orchestrators call it every few seconds and stop sending traffic to copies that fail.",
+      "sentence": "The health check returned OK the whole time the database was down, because all it did was print OK.",
+      "method": "Add a fast check that tests only what the service truly needs, returns a clear pass or fail, and shows no private details.",
+      "prompt": "Write two health check routes for our Spring Boot clinic booking tool. /health/live only proves the process is running. /health/ready also runs a one-second database query and confirms the migrations are done. If the text message provider is down, stay ready but report it as degraded, since patients can still book. Show no versions, hosts or error text to the public. Add the matching Kubernetes probes and a test with the database switched off.",
+      "use": "code",
+      "asks": [
+        "healthz path in my api",
+        "kubernetes kills my pod while it is still starting",
+        "readiness and liveness what is the difference",
+        "load balancer marks my target unhealthy",
+        "container is running but the program inside hangs"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md",
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary"
+      ]
+    },
+    {
+      "title": "Self-healing",
+      "aka": [
+        "Self-healing system",
+        "Auto-healing"
+      ],
+      "plain": [
+        "the program notices it is broken and restarts itself",
+        "fix the problem without waking anybody up",
+        "detect a stuck machine and replace it"
+      ],
+      "definition": "A system that detects its own failures and repairs them, usually by restarting or replacing the broken part. A watchdog does the noticing: it expects a regular signal and acts when the signal stops.",
+      "sentence": "The pumps are self-healing now: if the controller goes silent for a minute, the watchdog reboots it.",
+      "method": "Detect when a part is stuck, restart or replace it automatically, limit the number of attempts, and alert a person if that does not help.",
+      "prompt": "A Raspberry Pi in a flooded basement reads a water sensor and switches a pump, and twice this winter the script froze. Make it self-healing. Use a systemd service with a watchdog, have the Python loop send its heartbeat only after a successful sensor read, and restart after 30 seconds of silence. Stop after five restarts in ten minutes and text the caretaker. If the script is dead, the pump must default to on. Give me both files and a safe way to test the freeze.",
+      "use": "code",
+      "asks": [
+        "my discord bot dies at night and should come back alone",
+        "kubernetes replaces crashed pods how",
+        "watchdog timer on arduino",
+        "server hangs at night and i want it to recover alone",
+        "autoscaling group swaps bad machines"
+      ],
+      "caution": "Restarts can hide a real bug. Log each one and look into any pattern.",
+      "listed": [
+        "https://glossary.cncf.io/",
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ]
+    },
+    {
+      "title": "Timeout",
+      "aka": [
+        "Request timeout"
+      ],
+      "plain": [
+        "how long to wait before giving up",
+        "stop hanging forever when the other side does not answer",
+        "the page just spins and never ends"
+      ],
+      "definition": "The longest a program will wait for an answer before it gives up and does something else. Without one, a single slow service can freeze everything that waits for it. A deadline sets the same limit as a clock time.",
+      "sentence": "There was no timeout on the courier call, so one dead server at their end locked up our checkout.",
+      "method": "Give every outside call a limit based on how long it normally takes, and say what the user sees when time runs out.",
+      "prompt": "Search this Django project for outbound calls with no timeout: requests, SMTP, Redis, PostgreSQL. List file and line. Then set limits in one settings block, with separate connect and read values where the library allows it. A page has 5 seconds in total, so the calls inside it share that. When a limit is hit, show a plain message and keep the customer's form filled in.",
+      "use": "code",
+      "asks": [
+        "504 gateway error after 60 seconds",
+        "requests get in python hangs for hours",
+        "how many seconds should i allow for a card payment",
+        "my cron job is stuck since yesterday",
+        "curl max time option"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Errors, crashes and slowdowns"
+        }
+      ]
+    },
+    {
+      "title": "Retry with backoff",
+      "aka": [
+        "Exponential backoff",
+        "Retry with jitter"
+      ],
+      "plain": [
+        "try again but wait longer each time",
+        "what to do when a call fails for a second",
+        "stop hammering a server that is already struggling"
+      ],
+      "definition": "Repeating a failed call a few times with growing waits, for example 1, 2, then 4 seconds. Adding a small random delay, called jitter, stops thousands of clients from all trying again at the same moment.",
+      "sentence": "Use retry with backoff on the 429s, but never on a declined card.",
+      "method": "Repeat only temporary failures, double the wait each time, add a random delay, stop after a few attempts, and report the final error.",
+      "prompt": "Our Node script sends 6,000 product descriptions to an AI API every night and dies on the first 429. Write a small helper, callWithRetry, that does retry with backoff: up to five attempts, starting at one second and doubling, with random jitter, capped at 30 seconds. Obey the Retry-After header when it is present. Retry 429, 500, 502, 503 and network errors only. Use fake timers in the tests so they finish instantly.",
+      "use": "code",
+      "asks": [
+        "openai api says 429 how should i react",
+        "python script should not quit when the weather site hiccups",
+        "all clients come back at the same second and kill the server",
+        "when should i give up",
+        "upload fails on the train now and then"
+      ],
+      "caution": "Only repeat actions that are safe to run twice, or you may charge someone two times.",
+      "listed": [
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Latency, cost and capacity"
+        }
+      ]
+    },
+    {
+      "title": "Retry storm",
+      "aka": [
+        "Retry amplification"
+      ],
+      "plain": [
+        "everyone keeps trying again and that makes the outage worse",
+        "my own apps hammer the server while it is struggling",
+        "a small hiccup turns into a flood of repeated calls"
+      ],
+      "definition": "A flood that builds when many clients repeat failed calls at once, so a service that is already struggling gets even more work. Longer and randomized waits prevent it, and so does a retry budget, which caps the share of calls that may be retries.",
+      "sentence": "The outage lasted four minutes; the retry storm after it lasted forty.",
+      "method": "Retry at only one layer, wait longer and at random between attempts, cap retries as a share of all calls, and stop when the service says it is overloaded.",
+      "prompt": "Our app, gateway and order service each make up to three attempts when a call fails. Explain how one tap can become 27 database calls and how that feeds a retry storm. Then redesign it: which layer should retry, for which errors, with what waits, and a retry budget of 10%. Show the worst case before and after for 500 taps a second.",
+      "use": "chat",
+      "asks": [
+        "traffic tripled the second our api got slow",
+        "it comes up for a moment then falls over",
+        "phones all reconnect at exactly the same second",
+        "how many attempts are reasonable",
+        "one click ended up as 27 database queries"
+      ],
+      "source": "https://sre.google/sre-book/addressing-cascading-failures/"
+    },
+    {
+      "title": "Transient error",
+      "aka": [
+        "Transient fault",
+        "Temporary error"
+      ],
+      "plain": [
+        "a failure that goes away if you try again",
+        "a short network hiccup and not a real bug",
+        "which errors are worth a second attempt"
+      ],
+      "definition": "A short-lived failure, such as a dropped connection, a busy server or a database deadlock, that may succeed if the same request is sent again. A permanent error, such as bad input, fails every time.",
+      "sentence": "Treat a 503 as a transient error, but don't retry a 400, because the request itself is wrong.",
+      "method": "Sort failures into temporary and permanent, retry only the temporary ones a few times with growing waits, and report the permanent ones at once.",
+      "prompt": "Write a TypeScript function isTransient(error) for our courier app's API client. Decide for each: timeout, connection reset, 408, 429, 500, 502, 503, 504, 400, 401, 404, 409, and a failed DNS lookup. Put the reason beside each in a comment. A POST that creates a delivery may be retried only with an idempotency key. Unit test every case.",
+      "use": "code",
+      "asks": [
+        "upload breaks once a day and then works fine",
+        "connection reset by peer but only sometimes",
+        "site says come back later then opens on the next click",
+        "should my script give up or have another go",
+        "how do i tell a wrong password from a wifi drop"
+      ],
+      "caution": "A timeout does not prove the work failed. It may have finished, so retry only what is safe to repeat.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Errors, crashes and slowdowns"
+        }
+      ]
+    },
+    {
+      "title": "Circuit breaker",
+      "aka": [
+        "Circuit breaker pattern",
+        "Automatic cutoff"
+      ],
+      "plain": [
+        "stop calling a service that keeps failing",
+        "cut the connection for a while and test it later",
+        "an automatic off switch when something goes wrong too often"
+      ],
+      "definition": "A guard that stops calls to something that keeps failing, so callers fail fast instead of piling up. After a pause it goes half-open: it lets one test call through and closes again if that works.",
+      "sentence": "The circuit breaker opened after ten failures, so shoppers saw cached prices instead of a frozen page.",
+      "method": "Stop calling a dependency after repeated failures, return a fallback at once, then let a single test call decide whether to resume.",
+      "prompt": "Wrap the weather provider in our Kotlin roof repair planner with a circuit breaker, using Resilience4j. Open it when half of the last 20 calls fail, wait 60 seconds, then allow three trial calls in the half-open state. While it is open, show the last stored forecast with its age, so a roof thatcher can judge whether to trust it. Log every change of state, and write tests for open, half-open and closed.",
+      "use": "code",
+      "asks": [
+        "leave a dead supplier alone for a minute and then probe with one call",
+        "our site hangs because the shipping api is dead",
+        "open and closed and half open",
+        "fuse box in the house but for software",
+        "stop my trading bot after five losses"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns",
+        "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Reliability and safety"
+        }
+      ]
+    },
+    {
+      "title": "Bulkhead",
+      "aka": [
+        "Bulkhead pattern",
+        "Bulkhead isolation"
+      ],
+      "plain": [
+        "keep one slow feature from using up everything",
+        "give each part its own share of connections",
+        "walls inside the system so one leak does not sink it"
+      ],
+      "definition": "Splitting resources such as threads, connections or servers into separate pools, so one overloaded part cannot use them all. The name comes from the walls inside a ship that keep one leak from flooding the whole hull.",
+      "sentence": "Put a bulkhead around reports, or one tax preparer exporting ten years will block every login.",
+      "method": "Give each feature or customer group its own limited pool of resources, so that heavy use of one cannot starve the others.",
+      "prompt": "One pool of 50 database connections serves our whole ASP.NET Core app, so when somebody exports a year of ice rink bookings, nobody can log in. Apply the bulkhead pattern: 8 connections for exports, 30 for bookings, the rest for login and payments. When exports are full, show a queue message. Prove it with a load test of 20 exports at once.",
+      "use": "code",
+      "asks": [
+        "reports eat all database connections and login dies",
+        "image resizing hogs all threads and nobody can log in",
+        "give vip customers their own servers",
+        "separate thread pools per supplier",
+        "one noisy tenant slows the rest"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns"
+      ]
+    },
+    {
+      "title": "Backpressure",
+      "aka": [
+        "Flow control"
+      ],
+      "plain": [
+        "tell the sender to slow down when I am full",
+        "data comes in faster than we can process it",
+        "stop the queue from growing until memory runs out"
+      ],
+      "definition": "A way for a busy receiver to make the sender slow down, wait or stop, instead of accepting more than it can process. Without it, queues grow until memory runs out or delays become useless.",
+      "sentence": "The scanner sends 300 labels a second and the printer manages 20, so we need backpressure, not a bigger buffer.",
+      "method": "Put a fixed limit on waiting work, and say what happens when it is full: the sender waits, slows down or is refused.",
+      "prompt": "Memory climbs to 6 GB when our Node service copies a 12 GB CSV of map coordinates into PostgreSQL. The file reads much faster than the rows insert. Fix the backpressure with stream.pipeline and batches of 1,000 rows, keep memory under 300 MB, and add a test with a deliberately slow writer that proves reading pauses.",
+      "use": "code",
+      "asks": [
+        "consumer cannot keep up and ram explodes",
+        "node streams drain event",
+        "reactive streams request n",
+        "sensor sends 1000 a second but i write 200",
+        "kitchen shouts stop taking orders"
+      ],
+      "listed": [
+        "https://dagster.io/glossary"
+      ]
+    },
+    {
+      "title": "Load shedding",
+      "aka": [],
+      "plain": [
+        "turn some visitors away so the rest still get served",
+        "refuse the less urgent work when the server is too busy",
+        "better a quick no than everybody waiting forever"
+      ],
+      "definition": "Deliberately rejecting part of the incoming requests during an overload, quickly and by priority, so that the remaining ones still finish in time. Without it, a server can spend its effort on answers nobody is waiting for anymore.",
+      "sentence": "Load shedding kicked in at noon, so recommendations disappeared but every payment went through.",
+      "method": "When the system nears its limit, reject the least important requests early with a clear try-later answer, and protect the critical ones.",
+      "prompt": "Our Go API handles about 400 requests a second before it slows for everyone. On the day the frozen dumplings go on sale we expect 1,100. Write load shedding middleware that tracks requests in progress, drops the lowest class first, and answers 503 with Retry-After. Order of importance: payment, cart, product pages, search suggestions. Add a metric for drops per class, plus a k6 script that shows payments staying under 500 ms.",
+      "use": "code",
+      "asks": [
+        "ticket sale starts at ten and we will drown",
+        "keep payments alive even if search has to go",
+        "everything timed out for all 900 people instead of just a few",
+        "autoscaling is too slow for a spike like this",
+        "polite sorry page for the overflow"
+      ],
+      "source": "https://sre.google/sre-book/addressing-cascading-failures/"
+    },
+    {
+      "title": "Graceful degradation",
+      "aka": [
+        "Degraded mode"
+      ],
+      "plain": [
+        "keep the main thing working when extras break",
+        "show less instead of an error page",
+        "what still works if one piece is down"
+      ],
+      "definition": "Keeping the essential job working when an optional part fails or the system is overloaded, by offering a simpler version. A map without live traffic is better than no map, as long as people are told.",
+      "sentence": "If the AI summary fails, show the full note: that's graceful degradation, and the nurse can still work.",
+      "method": "Decide which functions are essential, give every optional one a simpler fallback, and tell the user clearly what is missing.",
+      "prompt": "On our first-aid kit shop, any failing service breaks the whole product page. Go through ProductPage.tsx and its six data calls: price, stock, photos, reviews, delivery estimate and \"goes well with\". Add graceful degradation. Price and stock are essential, so without them disable the buy button and say why. Hide or simplify the other four when they fail or take over a second. Add one test per missing service.",
+      "use": "code",
+      "asks": [
+        "recommendations are down so hide the box and still sell",
+        "maps offline then show a plain address",
+        "when overloaded turn off the fancy stuff",
+        "ai answer fails so show normal search",
+        "video drops to lower quality when wifi is bad"
+      ],
+      "caution": "Never let a fallback look like live data. Mark old prices, stock or answers as old.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Reliability and safety"
+        }
+      ]
+    },
+    {
+      "title": "Graceful shutdown",
+      "aka": [
+        "Graceful termination",
+        "Clean shutdown"
+      ],
+      "plain": [
+        "let the server finish what it is doing before it stops",
+        "close the app without cutting off customers halfway",
+        "stop taking new work and complete the old"
+      ],
+      "definition": "Stopping a program in order: it stops accepting new work, finishes or hands back what it has, closes connections and exits. A load balancer helps by sending it no new requests meanwhile, called connection draining.",
+      "sentence": "Without a graceful shutdown, every deploy cuts off a handful of people in the middle of paying.",
+      "method": "On a stop signal, refuse new work, let current work finish within a time limit, hand back unfinished jobs, close connections, then exit.",
+      "prompt": "Our Express service in Kubernetes drops about 20 requests at every release. Add a graceful shutdown: on SIGTERM fail the readiness check, wait 5 seconds, stop accepting connections, let running requests finish for up to 20 seconds, close the Postgres pool, exit 0. Set the pod's grace period to match. Test it by sending SIGTERM during a slow request.",
+      "use": "code",
+      "asks": [
+        "each release kicks out people who are paying at that second",
+        "half written files after a restart",
+        "docker stop takes ten seconds then just kills it",
+        "jobs get done twice whenever we redeploy",
+        "what should my program do on ctrl c"
+      ]
+    },
+    {
+      "title": "Cascading failure",
+      "aka": [
+        "Cascade failure",
+        "Cascading outage"
+      ],
+      "plain": [
+        "one part breaks and takes the others down with it",
+        "a small fault that spreads through the whole system",
+        "the next server drowns because it got the first one's work"
+      ],
+      "definition": "A failure that spreads: when one part slows or stops, its load or its waiting callers overwhelm the next part, and so on. Timeouts, circuit breakers, spare capacity and dropping extra load keep it contained.",
+      "sentence": "It was a cascading failure: the cache restarted, the database took all the reads, and then the logins went.",
+      "method": "For each dependency, ask what happens when it is slow or gone, and add a timeout, a limit or a fallback so the trouble stops there.",
+      "prompt": "Trace how a cascading failure could run through this system. An elevator service company has four servers at 60% load behind one load balancer. All of them call a parts lookup with a 30-second timeout, a shared pool of 50 database connections, and one Redis cache. Start with one server dying, then separately with the parts lookup going slow. Show the numbers at each step, then rank the three cheapest changes that would stop it.",
+      "use": "chat",
+      "asks": [
+        "image service got sluggish and somehow checkout died too",
+        "three boxes went dark one after the other",
+        "why did a cache restart kill our database",
+        "how do we stop trouble in one corner from reaching everything",
+        "recovery failed because all users came back together"
+      ],
+      "source": "https://sre.google/sre-book/addressing-cascading-failures/"
+    },
+    {
+      "title": "Blast radius",
+      "aka": [],
+      "plain": [
+        "how many people get hurt if this change goes wrong",
+        "keep a mistake small",
+        "what else breaks when this part breaks"
+      ],
+      "definition": "How much is affected when something breaks: which users, data and systems. A failure domain is a group of parts that go down together. For an AI agent, it is everything its permissions would let it damage.",
+      "sentence": "What's the blast radius if this script is wrong: one shop, or every shop we host?",
+      "method": "Before the change, list who and what could be harmed if it fails, then shrink that with smaller steps, tighter permissions or a quick undo.",
+      "prompt": "I'm about to let an AI agent tidy a shared drive: 40,000 files used by a map maker, two editors and an accountant. It has my login, so it can delete, move and share anything. Describe the blast radius if it misreads one instruction. Then redesign the setup so the worst mistake touches one folder and can be undone within a day.",
+      "use": "chat",
+      "asks": [
+        "roll out to one percent first why",
+        "admin key can delete everything that scares me",
+        "one wrong config took all regions offline",
+        "separate accounts for test and live",
+        "ai agent with write access to all folders"
+      ],
+      "listed": [
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know",
+        "https://repello.ai/blog/ai-security-glossary"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Reliability and safety"
+        }
+      ]
+    },
+    {
+      "title": "Noisy neighbor",
+      "aka": [
+        "Noisy neighbor problem"
+      ],
+      "plain": [
+        "one customer uses so much that the others get slow",
+        "someone else on the same machine is eating all the power",
+        "share the system fairly between clients"
+      ],
+      "definition": "One tenant or program on shared hardware or software that takes so much processor, disk, network or database time that others on the same system slow down. Limits per customer or separate resources keep it in check.",
+      "sentence": "The noisy neighbor turned out to be our own nightly report.",
+      "method": "Measure use per customer, set fair limits for each, move heavy work to separate capacity, and alert when one of them takes far more than its share.",
+      "prompt": "One of our 340 customers, a call center, runs exports every Monday at 9 and slows the whole site for twenty minutes. We share one Postgres database, and every table has a tenant_id. Help me prove it is a noisy neighbor: what the app must log to add up database time per tenant and hour, and the SQL for that. Then give three fixes in order of effort: a limit per tenant, a separate worker for exports, a read replica, each with its trade-off.",
+      "use": "code",
+      "asks": [
+        "a single client's giant report makes everybody else complain",
+        "our cloud box is slower at night for no reason of ours",
+        "small shops suffer from a chain with 300 stores",
+        "cap how many calls each account may make",
+        "should i move the biggest account to its own box"
+      ],
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/noisy-neighbor/noisy-neighbor"
+    },
+    {
+      "title": "Chaos engineering",
+      "aka": [
+        "Chaos testing"
+      ],
+      "plain": [
+        "break things on purpose to see if we survive",
+        "switch off a server during work hours as an experiment",
+        "test what happens when the network goes bad"
+      ],
+      "definition": "Deliberately causing small, controlled failures to check that a system copes the way you expect. The technique of creating them, such as killing a process or slowing the network, is called fault injection.",
+      "sentence": "Chaos engineering sounds wild, but our first experiment was just unplugging one label printer.",
+      "method": "Predict what should happen when one part fails, cause that failure in a limited and reversible way, and compare the result with the prediction.",
+      "prompt": "Plan our first chaos engineering experiment for the staging cluster (Kubernetes, 4 services, Redis, PostgreSQL). Hypothesis: if Redis disappears, people can still book a judo class, only slower. Write a script that blocks Redis traffic for five minutes with a network policy, watches the booking success rate, and undoes itself at once if it drops below 95%. Include the check to run before we start, who must know, and a results template. Never touch production.",
+      "use": "code",
+      "asks": [
+        "netflix monkey that kills servers",
+        "game day exercise at work",
+        "unplug a cable and watch",
+        "are we sure the backup kicks in",
+        "add 2 seconds delay on purpose"
+      ],
+      "caution": "Start outside production, limit the scope, and have a stop button ready before you begin.",
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Game day",
+      "aka": [
+        "Failure drill",
+        "Disaster drill"
+      ],
+      "plain": [
+        "practice an emergency before a real one happens",
+        "rehearse what we do when the system dies",
+        "a fire drill for the tech team"
+      ],
+      "definition": "A planned session where a team rehearses a failure, with real tools or a staged breakdown, to test people and instructions as well as machines. A version done only by talking it through is a tabletop exercise.",
+      "sentence": "We ran a game day on Thursday and found out nobody could log in to the backup account.",
+      "method": "Write a realistic failure scenario with a timeline of clues, roles, a safe way to stop, and questions to discuss afterward.",
+      "prompt": "Write a 60-minute game day for a team of five that runs an elevator monitoring service. Two are new, and none has handled a real emergency. Scenario: at 16:40 on a Friday, alerts from 200 buildings stop arriving, and an elevator technician calls to say an entrapment alarm never reached them. Run it as a tabletop exercise: give me the facilitator script, a new clue every eight minutes, one false lead, and six questions for the review.",
+      "use": "chat",
+      "asks": [
+        "simulate that our cloud region is gone on thursday",
+        "new people have never seen a crisis so train them",
+        "tabletop exercise for hackers in our network",
+        "does the phone list still work at night",
+        "volunteers play attacker and defender for an afternoon"
+      ],
+      "listed": [
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    },
+    {
+      "title": "Incident",
+      "aka": [
+        "Production incident",
+        "Service disruption"
+      ],
+      "plain": [
+        "something broke and users are affected right now",
+        "the site is down and we need people on it",
+        "an unplanned problem that needs a response"
+      ],
+      "definition": "An unplanned disruption, or a serious drop in quality, that needs a response now. An outage, when the service stops completely, is the clearest kind; downtime is how long it lasts. Slow pages or wrong data can count too.",
+      "sentence": "Is this an incident or just a bug? If people can't pay, it's an incident.",
+      "method": "State what is broken, who is affected, since when, what changed just before, and who is in charge of fixing it.",
+      "prompt": "Turn these chat notes into an incident record. 09:12 Rocco: van site slow. 09:20 two customers see a blank payment page. 09:24 Salma: deploy went out at 09:05. 09:31 payments failing about 60%. 09:40 rolled back. 09:46 payments normal. Give a title, start and end, impact, timeline and what is still unknown. Mark what you infer, and don't guess at the root cause.",
+      "use": "chat",
+      "asks": [
+        "checkout returns errors for all shoppers since 10 am",
+        "is this just a bug or something bigger",
+        "when do we officially declare it",
+        "customers flood the hotline because nothing loads",
+        "what do we call it when emails stop going out for an hour"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "IT support practice"
+        }
+      ]
+    },
+    {
+      "title": "Severity level",
+      "aka": [
+        "Sev level",
+        "Sev1"
+      ],
+      "plain": [
+        "how bad is this problem on a scale",
+        "do we wake someone up for this or wait till morning",
+        "sort breakdowns from tiny to terrible"
+      ],
+      "definition": "A rating of how much harm an incident causes, often from sev1 (critical, everyone responds now) to sev4 (minor, fix in working hours). Agreeing on the levels beforehand stops arguments in the middle of a crisis.",
+      "sentence": "What severity level is this? Bookings still work, but nobody is getting a confirmation.",
+      "method": "Define three or four levels by effect on users, with an example, a response time and who gets called for each.",
+      "prompt": "Define four severity levels for an app that physiotherapists use to share home exercises with 3,000 patients. Office hours only, no emergency care. For each level, give one example from this app and a response time. Then rate these: videos won't play for anyone; one patient sees another patient's plan; the logo is missing; reminders arrive two hours late.",
+      "use": "chat",
+      "asks": [
+        "p1 or p2 for this ticket",
+        "logo looks wrong versus nobody can pay",
+        "table with levels for our support team",
+        "the boss shouts that everything is urgent",
+        "how fast must we react to a small glitch"
+      ],
+      "caution": "Severity says how bad it is; priority says how soon you act. They can differ.",
+      "listed": [
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ]
+    },
+    {
+      "title": "Incident response",
+      "aka": [
+        "Incident management"
+      ],
+      "plain": [
+        "who does what when the site goes down",
+        "get organized during an emergency instead of panicking",
+        "the steps from first alarm to all clear"
+      ],
+      "definition": "The organized handling of a disruption: judge how bad it is (triage), limit the damage, keep people informed, and restore service. One person, the incident commander or lead, coordinates while others do the fixing.",
+      "sentence": "Good incident response starts with one sentence: I'm in charge, Amara is on the fix, Paulo writes the updates.",
+      "method": "Name one coordinator, one fixer and one person for updates, then work in order: judge the impact, limit it, restore service, record what happened.",
+      "prompt": "Draft a one-page incident response plan for a six-person company that runs parking barriers at three hospitals. When the system fails, barriers must open, not close. Cover who takes charge, including at night, how we judge how bad it is, the first five actions, when to phone the hospital, and what a stakeholder update looks like. Write two sample updates: one at 10 minutes, when we know nothing, and one when it is fixed. Plain words, readable on a phone.",
+      "use": "chat",
+      "asks": [
+        "ten people typing in the chat and nobody leads",
+        "commander role in an outage",
+        "who talks to customers while engineers dig",
+        "hackers are in our mail what are the first moves",
+        "template for the emergency channel"
+      ],
+      "listed": [
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ]
+    },
+    {
+      "title": "On-call",
+      "aka": [
+        "On-call rotation",
+        "On-call duty"
+      ],
+      "plain": [
+        "whose turn is it to answer alarms at night",
+        "a schedule for who gets woken up",
+        "being reachable outside work hours to fix things"
+      ],
+      "definition": "Being the person who must respond when something breaks outside working hours, usually in weekly turns. An escalation policy says who is alerted next if they do not answer; follow-the-sun teams pass duty between time zones to avoid nights.",
+      "sentence": "I'm on-call until Monday, so the laptop comes with me to the ice rink.",
+      "method": "Plan a fair schedule for after-hours duty with a backup person, a time limit for answering, clear reasons to wake someone, and rest afterward.",
+      "prompt": "Make an eight-week on-call schedule for Greta, Desmond, Birgit and Walter. Desmond can't do Wednesdays, Birgit is new and needs a partner for her first two turns, and nobody gets two weekends in a row. Show it as a table, then add a short escalation policy: who is alerted first, after how many minutes the next person is called, and who comes last.",
+      "use": "chat",
+      "asks": [
+        "pagerduty or opsgenie shifts for five developers",
+        "do i get paid for carrying the phone on weekends",
+        "second person if the first does not pick up",
+        "laptop with me at the wedding because it is my week",
+        "fair calendar for holidays and nights"
+      ],
+      "listed": [
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "IT support practice"
+        },
+        {
+          "field": "productivity",
+          "topic": "Delegation and teamwork"
+        }
+      ]
+    },
+    {
+      "title": "Mitigation",
+      "aka": [
+        "Stop the bleeding",
+        "Mitigate first, then diagnose",
+        "First mitigate, then fix"
+      ],
+      "plain": [
+        "make it stop hurting now and find the cause later",
+        "quick relief before the real repair",
+        "undo the change first and ask questions after"
+      ],
+      "definition": "Reducing the harm of an ongoing problem before you know its cause: undo the release, switch off a feature, send traffic elsewhere. The lasting repair comes later. People also say stop the bleeding.",
+      "sentence": "Mitigation first: turn the new checkout off, then we can argue about why it broke.",
+      "method": "Suggest the fastest safe action that reduces harm to users now, keep the evidence for later, and leave the root cause until service is stable.",
+      "prompt": "It's 18:05 and our app is charging some customers twice. We released a payment change at 16:50, we have a feature flag for it, and support has 14 complaints so far. I don't know the cause yet. Stop the bleeding first: list the mitigation options we have right now, with how fast each works, what it might break and how to undo it. Recommend one. Then tell me which logs to save before we touch anything.",
+      "use": "chat",
+      "asks": [
+        "roll back or debug first while shoppers wait",
+        "add servers for now although we do not know why",
+        "close the valve before hunting the leak",
+        "turn off the new banner because it slows everything",
+        "my colleague wants to read logs while the shop is dead"
+      ],
+      "listed": [
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know",
+        "https://sre.google/prodverbs"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        },
+        {
+          "field": "tech",
+          "topic": "Errors, crashes and slowdowns"
+        }
+      ]
+    },
+    {
+      "title": "Runbook",
+      "aka": [
+        "Playbook"
+      ],
+      "plain": [
+        "step by step instructions for when an alarm goes off",
+        "a guide so anyone can fix it at night",
+        "written steps for a routine server job"
+      ],
+      "definition": "Step-by-step instructions for one operational task or alert, clear enough for a tired person who did not build the system. It gives exact commands, what you should see after each, and when to call for help.",
+      "sentence": "Follow the runbook, and if step four doesn't look like the picture, stop and call me.",
+      "method": "Write numbered steps with the exact command, the expected result, a way to undo it, and the point at which to call someone.",
+      "prompt": "Convert this explanation into a runbook that somebody new could follow at 3 a.m. \"When the disk on the photo server fills up it's nearly always old thumbnails, so I log in, check /var/cache/thumbs, delete anything older than 30 days, restart nginx if it's cranky, then see if uploads work. If it's not thumbnails it's the logs, but be careful with those.\" Add exact commands, what a good result looks like after each step, one check before deleting, and when to stop and call. Mark every gap I need to fill.",
+      "use": "chat",
+      "asks": [
+        "what do i type when the disk is full at 3 am",
+        "only peter knows how to restart the billing thing",
+        "emergency binder for the server room",
+        "checklist for renewing the certificate",
+        "new night shift person needs commands to copy"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "IT support practice"
+        },
+        {
+          "field": "productivity",
+          "topic": "Checklists and procedures"
+        }
+      ]
+    },
+    {
+      "title": "Status page",
+      "aka": [
+        "Service status page"
+      ],
+      "plain": [
+        "a public page that says if the service is working",
+        "where customers look before they email us",
+        "post updates while things are broken"
+      ],
+      "definition": "A web page showing whether each part of a service is working, with updates during problems and a history of past ones. It should run apart from the main system, so it stays up when the rest is down.",
+      "sentence": "Post it on the status page before the tenth person emails to ask if it's just them.",
+      "method": "Write each update in plain words: what is not working, who is affected, what still works, and when the next update comes.",
+      "prompt": "Four status page updates, please, for a parking app whose payment step failed from 07:40 to 09:15 on a weekday: investigating, identified, watching the fix, resolved. Drivers will ask if they'll be fined. They won't be, for sessions between those times. Under 45 words each, with times, no jargon and no blame on suppliers.",
+      "use": "chat",
+      "asks": [
+        "is it only me or is slack down",
+        "stop getting 300 tickets asking what is going on",
+        "green and yellow and red dots per service",
+        "tell visitors we know about it and are working",
+        "statuspage or a homemade one on another host"
+      ],
+      "listed": [
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "IT support practice"
+        }
+      ]
+    },
+    {
+      "title": "Postmortem",
+      "aka": [
+        "Incident review",
+        "Post-incident review",
+        "Blameless postmortem",
+        "Learning review"
+      ],
+      "plain": [
+        "write up what went wrong so it does not happen again",
+        "look back at an outage without blaming anyone",
+        "lessons and to do items after a failure"
+      ],
+      "definition": "A written review after an incident: what happened, what it cost, why it happened, and which changes will prevent a repeat. Blameless means it asks how the system let a mistake through, not who made it.",
+      "sentence": "The postmortem has nine action items and no owners, so I bet we'll be back here in March.",
+      "method": "Describe the timeline, impact, causes, what went well and a few owned follow-up actions, without naming anyone as the culprit.",
+      "prompt": "Draft a blameless postmortem. Facts: on May 6 the clinic booking tool offered double slots for five hours. 212 appointments clashed. A script was run against the live database instead of the test copy, because both windows look identical. Our alert went to a mailbox nobody reads. Reception noticed first. We restored from the 02:00 backup and called everyone. Give me impact, timeline, contributing causes, what helped, and at most four actions, each with an owner role and a date. Never write \"human error\".",
+      "use": "chat",
+      "asks": [
+        "timeline of last nights outage and what we learned",
+        "boss wants to fire the guy who typed the command",
+        "five whys meeting after the failure",
+        "template for a report about the crash",
+        "same breakdown for the third time because nobody followed up"
+      ],
+      "listed": [
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "IT support practice"
+        }
+      ]
+    },
+    {
+      "title": "Mean time to recovery",
+      "aka": [
+        "MTTR",
+        "Time to restore service"
+      ],
+      "plain": [
+        "how long we usually take to get back up",
+        "average hours from breaking to working again",
+        "are we getting faster at fixing outages"
+      ],
+      "definition": "The average time from a failure until service is back. Three related averages: MTTD, time to notice a problem; MTTA, time until someone responds; and MTBF, running time between failures.",
+      "sentence": "Our MTTR dropped from two hours to twenty minutes once anyone could press the rollback button.",
+      "method": "Record when each failure started, was noticed and was fixed, then report the average, the median and the slowest stage.",
+      "prompt": "Work out our mean time to recovery from these six outages, in minutes from start to noticed to fixed: 5 then 35; 90 then 110; 2 then 14; 60 then 75; 4 then 420; 8 then 30. The second number counts from the start too. Give the average, the median and the average time to notice. Say why the average misleads here, whether noticing or fixing costs us more, and what I should tell a board that only wants one number.",
+      "use": "chat",
+      "asks": [
+        "we were offline four times how long on average",
+        "dora numbers for our team",
+        "notice it faster or fix it faster",
+        "elevator is stuck and the technician needs six hours usually",
+        "chart that shows repair time per quarter"
+      ],
+      "caution": "The R can mean recover, repair, respond or resolve. Say which one you measure.",
+      "listed": [
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "IT support practice"
+        }
+      ]
+    },
+    {
+      "title": "Disaster recovery",
+      "aka": [
+        "DR",
+        "Disaster recovery plan"
+      ],
+      "plain": [
+        "how we rebuild everything if the data center burns down",
+        "a plan for the very worst day",
+        "get our systems back after a total loss"
+      ],
+      "definition": "The plan and tools for restoring systems and data after a major loss such as a fire, a deleted account or ransomware. Business continuity is wider: how the whole organization keeps working in the meantime.",
+      "sentence": "Our disaster recovery plan was a document stored on the server that just drowned.",
+      "method": "Name the worst realistic losses, what must return first, how it will be rebuilt and from where, who decides, and how the plan is rehearsed.",
+      "prompt": "Write a first disaster recovery plan for an eight-person tax office. Everything lives on one server in a basement that has flooded before: client files, the accounting program and email. A copy goes to a USB drive in the same building. The worst week to lose it would be the one before the tax deadline. Tell me what is wrong today, what must be back within one day and within one week, a low-cost setup, and a yearly rehearsal. Flag anything a lawyer or insurer should confirm about client records.",
+      "use": "chat",
+      "asks": [
+        "ransomware locked all our computers what now",
+        "flood in the server room",
+        "second region in another country",
+        "insurance asks for a written plan after a fire",
+        "somebody closed our aws account"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Storage and backup"
+        }
+      ]
+    },
+    {
+      "title": "RTO and RPO",
+      "aka": [
+        "Recovery time objective",
+        "Recovery point objective"
+      ],
+      "plain": [
+        "how long can we be down and how much work can we lose",
+        "pick limits before choosing backups",
+        "how old may the last saved copy be"
+      ],
+      "definition": "Two limits for recovery. Recovery time objective is the longest acceptable time until service is back. Recovery point objective is the most recent work you can afford to lose, measured in time, such as the last 15 minutes.",
+      "sentence": "Our RTO and RPO are four hours and one day, so stop promising the client that nothing will ever be lost.",
+      "method": "For each system, set the longest acceptable downtime and the most data that may be lost, then check whether the current backups can meet both.",
+      "prompt": "Set RTO and RPO for three systems at a stadium: ticket scanning at the gates, the online shop for scarves, and the staff holiday calendar. Matches are twice a month with 18,000 people. Today all three get one backup at 03:00 and take about six hours to restore. Put your suggested limits in a table with a reason for each, show which ones the current setup misses, and give the least expensive change for the worst gap.",
+      "use": "chat",
+      "asks": [
+        "losing one hour of orders is ok but a day is not",
+        "bank says back within 15 minutes",
+        "nightly copies mean up to 24 hours gone",
+        "management must choose two numbers",
+        "how often should we copy the data"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Storage and backup"
+        }
+      ]
+    },
+    {
+      "title": "Backup",
+      "aka": [
+        "Data backup",
+        "Database backup"
+      ],
+      "plain": [
+        "keep a second copy in case the first is lost",
+        "how do I not lose my files",
+        "save the database somewhere safe every night"
+      ],
+      "definition": "A separate copy of data kept for recovery. An incremental one saves only what changed since the last. The 3-2-1 rule advises three copies, on two kinds of storage, with one kept somewhere else.",
+      "sentence": "A copy on the same disk isn't a backup; it's the same bad day twice.",
+      "method": "Copy the data automatically to a separate place, keep several older versions, encrypt it, and raise an alert when a copy fails or looks too small.",
+      "prompt": "Write a nightly backup script in Bash for the PostgreSQL database behind a compost bin rental service, about 4 GB. Use pg_dump in custom format, encrypt with age, upload to an S3 bucket in another region, and keep 7 daily, 4 weekly and 6 monthly copies. Exit with an error if the file is less than half the size of yesterday's. Give me the systemd timer, the exact restore command, and a note on where the encryption key must not be stored.",
+      "use": "code",
+      "asks": [
+        "phone fell into the lake and the baby pictures are gone",
+        "pg dump every night to s3",
+        "time machine or an external drive",
+        "how many copies and where",
+        "is dropbox enough for my thesis"
+      ],
+      "caution": "Syncing is not a backup: a deletion or ransomware gets copied too.",
+      "listed": [
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf",
+        "https://www.postgresql.org/docs/19/glossary.html"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Storage and backup"
+        },
+        {
+          "field": "productivity",
+          "topic": "Files, money and paperwork"
+        }
+      ]
+    },
+    {
+      "title": "Backup restoration test",
+      "aka": [
+        "Restore test",
+        "Restore drill"
+      ],
+      "plain": [
+        "check that our saved copy can actually be used",
+        "try bringing the data back before we need it",
+        "prove the copies are not empty or broken"
+      ],
+      "definition": "Actually restoring a backup into a separate place and checking that the data is complete and usable. It catches empty files, missing keys and slow restores before a real loss does.",
+      "sentence": "We've made backups for three years and never done a restore test, so nobody knows if they work.",
+      "method": "Restore the latest copy into an isolated place, compare counts and a few known records with the original, time it, and report pass or fail.",
+      "prompt": "Every Sunday I want an automatic backup restoration test in GitHub Actions. Download the newest dump of our choir rehearsal app from S3, restore it into a throwaway PostgreSQL 16 container, and check: at least 95% of last week's row counts, the newest rehearsal is under 48 hours old, and every song points to a choir that exists. Record how long the restore took. Fail loudly with the reason, and destroy the container afterward, because it holds real names.",
+      "use": "code",
+      "asks": [
+        "we had tapes for years and none could be read",
+        "restore took 19 hours nobody expected that",
+        "encryption key for the archive is missing",
+        "try last nights dump on a spare machine",
+        "gitlab lost data because copies had failed"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Storage and backup"
+        }
+      ]
+    }
+  ]
+}

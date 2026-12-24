@@ -1,0 +1,148 @@
+{
+  "topic": "Chart design",
+  "art": "bars",
+  "entries": [
+    {
+      "title": "Bin width",
+      "aka": [
+        "Bin size",
+        "Histogram bins"
+      ],
+      "plain": [
+        "how wide should each bar's range be",
+        "my bar graph changes shape when I group the numbers differently",
+        "group by fives or by tens"
+      ],
+      "definition": "The size of the range that each bar of a histogram covers, such as 5 minutes. Wide ranges smooth away real groups and gaps, narrow ones turn chance into spikes, so the choice can change the story.",
+      "sentence": "Halve the bin width before you tell the board there's only one kind of customer.",
+      "method": "Draw the distribution with at least three range sizes, start the ranges at round numbers, state the size you chose, and say if the shape depends on it.",
+      "prompt": "A security guard's rounds took these minutes: 31, 33, 34, 35, 35, 36, 38, 41, 44, 52, 53, 54, 55, 55, 57, 58. Count them into bins three times, with a bin width of 30, 10 and 2 minutes, all starting at 30, and draw each as rows of text blocks. Which version hides that there may be two different routes, and which only shows noise? Recommend one, and write the caption that states the choice.",
+      "use": "chat",
+      "asks": [
+        "excel makes 7 blocks but i want 20",
+        "distribution looks flat then suddenly has two humps",
+        "is there a formula for how many columns to draw",
+        "ages in groups of 5 or 10 years",
+        "matplotlib default of ten is it ok"
+      ],
+      "caution": "The default in most chart software is only a guess. Try others before you trust the shape.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Charts and chart choice"
+        }
+      ]
+    },
+    {
+      "title": "Error bars and confidence bands",
+      "aka": [
+        "Error bars",
+        "Confidence band",
+        "Uncertainty band",
+        "Shaded confidence interval"
+      ],
+      "plain": [
+        "little lines on a chart showing how unsure each point is",
+        "shaded area around a line on a graph",
+        "show the possible range and not only the average"
+      ],
+      "definition": "Marks that show how uncertain or spread out the plotted values are. Error bars are short lines on single points or bars; a confidence band is a shaded area that follows a line across the whole chart.",
+      "sentence": "Add error bars before the board sees this, because two of these branches are really tied.",
+      "method": "Show the uncertainty around each value with error bars or a shaded band, and say in the caption exactly what the range means.",
+      "prompt": "Redraw our call center chart in Python with matplotlib. waits.csv has the columns month, mean_wait, low and high, where low and high are the ends of a 95 percent confidence interval. Draw mean_wait as a solid dark line with a light shaded confidence band behind it. Plot the three pilot sites from sites.csv as separate points with error bars. Start the axis at zero, label the lines directly instead of using a legend, and state in the caption what the band means.",
+      "use": "code",
+      "asks": [
+        "whiskers overlap does it mean no difference",
+        "put plus minus on my science fair columns",
+        "grey ribbon behind the forecast in seaborn",
+        "sd or se or 95 percent what do i draw",
+        "journal reviewer asks for variation on the plot"
+      ],
+      "caution": "Always name what is shown: standard deviation, standard error and confidence interval look the same but mean different things.",
+      "listed": [
+        "https://learn.g2.com/types-of-data-visualizations"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Data visualization craft"
+        },
+        {
+          "field": "data",
+          "topic": "Charts and chart choice"
+        },
+        {
+          "field": "learning",
+          "topic": "Science learning"
+        }
+      ]
+    },
+    {
+      "title": "Trend line",
+      "aka": [
+        "Trendline",
+        "Line of best fit",
+        "Regression line"
+      ],
+      "plain": [
+        "a line through the dots showing the general direction",
+        "is this going up or down overall",
+        "smooth out the bumps to see where it is heading"
+      ],
+      "definition": "A line fitted through the points of a chart to show their overall direction. The usual straight version is placed so that the squared vertical gaps between it and the points are as small as possible.",
+      "sentence": "Put a trend line through the weekly sales so the board stops arguing about one bad week.",
+      "method": "Add a fitted line that shows the overall direction, state its slope in everyday units, and say how closely the points follow it.",
+      "prompt": "Weekly umbrella sales for our shop, oldest first: 14, 18, 17, 22, 21, 27, 25, 30. Fit a straight trend line and give me the slope as \"about so many more umbrellas each week\". Report R-squared and explain it in one sentence. The board wants a single page, so suggest the chart title, the axis labels and one honest note about why eight weeks in the rainy season cannot tell us what summer will look like.",
+      "use": "chat",
+      "asks": [
+        "add a straight line in excel through my sales",
+        "r squared and equation on the graph",
+        "is my weight dropping despite daily jumps",
+        "google sheets show slope of temperature data",
+        "extend it six months ahead"
+      ],
+      "caution": "Do not stretch it far past the data, and do not read it as proof of what caused the change.",
+      "listed": [
+        "https://media3.bournemouth.ac.uk/spss/focus_pages/main_glossary.htm"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Charts and dashboards"
+        },
+        {
+          "field": "data",
+          "topic": "Charts and chart choice"
+        },
+        {
+          "field": "learning",
+          "topic": "Science learning"
+        }
+      ]
+    },
+    {
+      "title": "Categorical color palette",
+      "aka": [
+        "Qualitative palette"
+      ],
+      "plain": [
+        "pick different colors for groups that have no order",
+        "which colors should each product get in my chart",
+        "my graph has twelve colors and I can't tell them apart"
+      ],
+      "definition": "A set of clearly different hues for groups with no natural order, such as cities or products. No color should look like more or better than another, and beyond about seven, readers lose track.",
+      "sentence": "Tram stops aren't a ranking, so use a qualitative palette, not light blue to dark blue.",
+      "method": "Give each unordered group its own clearly different color, keep that color in every chart, label groups directly, and merge the small ones into a gray \"Other\".",
+      "prompt": "Our monthly charts in Python (matplotlib) color the same product differently every time, and there are eleven products. Create palette.py with a categorical color palette: six fixed colors for office chair, yoga mat, door lock, ladder, tent pegs and swimming goggles, and one gray for everything else. The colors must stay apart for red-green color blindness and on a gray printout. Make plot_sales in charts.py use it, label lines at their ends in place of a legend, and add a test that a product keeps its color when others are missing.",
+      "use": "code",
+      "asks": [
+        "python graph with shades a colour blind boss can read",
+        "colour blind friendly for 6 political parties",
+        "map of neighbourhoods each its own shade",
+        "legend impossible to read with 15 lines",
+        "which hues for apples pears and bananas"
+      ],
+      "caution": "Hues of equal brightness merge on a gray printout. Vary lightness a little and label the groups."
+    }
+  ]
+}

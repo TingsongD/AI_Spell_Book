@@ -1,0 +1,636 @@
+{
+  "topic": "Prompt patterns",
+  "art": "grid",
+  "entries": [
+    {
+      "title": "Abductive reasoning prompt",
+      "aka": [
+        "abductive prompting",
+        "inference to the best explanation"
+      ],
+      "plain": [
+        "work out the most likely reason from a few clues",
+        "what probably happened here given what we see",
+        "best guess at the cause when proof is missing"
+      ],
+      "definition": "Asking a model to reason backward from observations to the explanation that fits them best, and to say what stays unexplained. The result is a well-supported guess that still has to be checked.",
+      "sentence": "Give it the three odd facts and an abductive reasoning prompt, and see whether it suspects the timer too.",
+      "method": "From the facts I give, offer several explanations, choose the one that accounts for most of them with the fewest extra assumptions, and say how to test it.",
+      "prompt": "Use inference to the best explanation. At a mountain hut, the water tank is full at 9 p.m. and half empty at 6 a.m., but only on nights after a warm day. No guest reports a leak, the floor is dry, and on those mornings the overflow pipe has fresh ice on it. Offer four explanations, rank them by how many of the facts each one covers, and name one cheap check for tomorrow that could prove your favorite wrong.",
+      "use": "chat",
+      "asks": [
+        "the floor is wet every monday and nobody knows how come",
+        "sales fell on one shelf only and i have four hunches",
+        "play detective with these details",
+        "my plant droops though the soil is damp"
+      ]
+    },
+    {
+      "title": "Counterfactual prompting",
+      "aka": [
+        "what-if prompt"
+      ],
+      "plain": [
+        "change one fact and see if the answer changes",
+        "what would you say if this detail were different",
+        "find out which piece of information really matters"
+      ],
+      "definition": "Asking how an answer would come out if one fact were different and all else stayed the same. It shows which facts the answer rests on, and can reveal bias, for example when only a name is swapped.",
+      "sentence": "One what-if prompt showed that the whole plan depended on the cable car running until midnight.",
+      "method": "Give your answer, then change one key fact at a time, say whether the answer would change, and name the fact it depends on most.",
+      "prompt": "Ayesha sells winter tires from a rented yard: $1,800 rent a month, 70 percent of sales in October and November, one employee, deliveries within 40 km. Should she keep the yard all year? Answer in three sentences. Then try counterfactual prompting on your own advice: what if the rent were $900, sales were spread evenly, or she had no employee? Change one fact at a time, and finish with the one that moves your answer most.",
+      "use": "chat",
+      "asks": [
+        "would the loan advice be the same for a woman",
+        "is it the delivery date or the price that drives its choice",
+        "imagine we had never moved shops then what",
+        "test if the hiring bot is unfair to older applicants"
+      ],
+      "caution": "A model's story about its own reasons can be wrong. For a real bias test, run both versions separately and compare."
+    },
+    {
+      "title": "First-principles prompting",
+      "aka": [
+        "reason from first principles",
+        "think from first principles",
+        "break this down from first principles"
+      ],
+      "plain": [
+        "forget how it is usually done and start from basic facts",
+        "strip the problem down to what must be true",
+        "question every habit behind the plan"
+      ],
+      "definition": "Asking the model to set aside custom and comparisons, list the basic facts that cannot change, and build the answer up from them. It is useful when \"everyone does it this way\" is the only argument left.",
+      "sentence": "Break this down from first principles: what does a person getting out of a bath really need to hold on to?",
+      "method": "List the basic facts that must be true, separate them from habits and assumptions, and rebuild the answer from the facts alone.",
+      "prompt": "Our application form for a community kitchen takes eleven minutes, and a third of people give up. Think from first principles, not from other forms. What do we have to know before someone can safely cook here on day one? What could we learn later, or never ask? Build the shortest form from that, no more than six fields that fit on a phone. For each old question you drop, say in a few words why it was only a habit.",
+      "use": "chat",
+      "asks": [
+        "elon musk style reasoning about rocket cost",
+        "why does a mattress cost 1000 what is it made of",
+        "ignore what competitors do and rebuild the pricing",
+        "do we need an office at all",
+        "what do the laws of physics allow"
+      ],
+      "listed": [
+        "https://learnaiwithmariah.com/guides/5-claude-cheat-codes/",
+        "https://www.tomsguide.com/ai/i-built-a-library-of-thinking-prompts-for-claude-these-are-the-ones-i-use-most"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Common directions"
+        },
+        {
+          "field": "learning",
+          "topic": "Explaining and tutoring"
+        }
+      ]
+    },
+    {
+      "title": "Competing hypotheses prompt",
+      "aka": [
+        "analysis of competing hypotheses",
+        "ACH"
+      ],
+      "plain": [
+        "list every possible cause and what would rule each one out",
+        "do not fall in love with the first theory",
+        "compare rival explanations against the facts"
+      ],
+      "definition": "Setting several rival explanations side by side and checking every piece of evidence against each one, looking above all for facts that rule one out. The method behind it was developed by Richards Heuer for CIA analysts.",
+      "sentence": "Before anyone blames the app update, run it through a competing hypotheses prompt with at least four causes.",
+      "method": "List at least three rival explanations, mark each fact as fitting, contradicting or neutral for every one, and say which missing fact would separate them best.",
+      "prompt": "People sign up for our ukulele course but never come back after lesson two. Do an analysis of competing hypotheses: 1. the lessons are too hard; 2. the reminder email lands in spam; 3. they only wanted the free songbook; 4. one of your own. Evidence: 64 percent never opened lesson three; almost everyone who opened it finished it; most quit within an hour of downloading the songbook; beginners and experienced players quit equally often. Make a table of facts against hypotheses, then tell me what to check next.",
+      "use": "chat",
+      "asks": [
+        "my team already decided who is to blame",
+        "each of us has a pet idea about why members quit",
+        "how do i stay fair when i think i know the reason",
+        "which clue would settle this argument"
+      ],
+      "caution": "There is little strong evidence that this method reduces bias, so treat the table as a thinking aid, not a verdict.",
+      "source": "https://en.wikipedia.org/wiki/Analysis_of_competing_hypotheses",
+      "also": [
+        {
+          "field": "research",
+          "topic": "Reasoning from evidence"
+        }
+      ]
+    },
+    {
+      "title": "Perspective-taking prompt",
+      "aka": [
+        "SimToM",
+        "simulated theory of mind"
+      ],
+      "plain": [
+        "work out what this person knows and then answer as them",
+        "see the situation through someone else's eyes",
+        "what would they think without the facts i have"
+      ],
+      "definition": "A two-step prompt: first list only what a given person has seen or been told, then answer from that limited view. It stops the model from giving people knowledge that only the reader has.",
+      "sentence": "Before we blame the driver, run a perspective-taking prompt: what did he actually know at the border crossing at 6 a.m.?",
+      "method": "First list only what this person has seen, heard or been told so far. Then answer from their point of view, using nothing outside that list.",
+      "prompt": "Rosalind put the violin in the left cupboard and went to lunch. While she was out, Moses moved it to the workshop because of damp, and left a note on her chair. She came back and went straight to the cupboard without sitting down. Perspective-taking prompt: step 1, list what Rosalind knows at that moment. Step 2, using only that, say where she thinks the violin is and what she'll probably think happened. Step 3, suggest what Moses should have done.",
+      "use": "chat",
+      "asks": [
+        "sally puts the marble in the basket and anne moves it",
+        "write my landlords likely reaction",
+        "my wife does not know about the leak yet what would she assume",
+        "detective story where the butler missed a clue",
+        "reply as a customer who has only seen the ad"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ]
+    },
+    {
+      "title": "Panel of experts prompt",
+      "aka": [
+        "expert panel",
+        "roundtable prompt",
+        "solo performance prompting",
+        "multi-persona self-collaboration",
+        "ask a panel of experts",
+        "give me multiple perspectives"
+      ],
+      "plain": [
+        "get several different specialists to argue about my question",
+        "have the ai play three people who disagree",
+        "hear more than one side before deciding"
+      ],
+      "definition": "Asking for several named viewpoints that comment, challenge each other and then reach a joint answer. Different roles notice different problems, so gaps show up sooner than in one smooth reply.",
+      "sentence": "Ask a panel of experts about the shower grab rail: a carpenter, a nurse, and someone who'd actually have to use it.",
+      "method": "Answer as three named experts with different priorities: let each give a view, let them challenge one another once, then state what they agree on and what stays open.",
+      "prompt": "Set up an expert panel on one question: should our village hall buy a noise meter with a red light, or set a fixed volume limit on the speakers? Panel: Bronwyn, who lives next door; a wedding DJ; and the caretaker who has to enforce it at midnight. One opening statement each, 40 words at most. Then each asks another a hard question and gets an answer. End with the option they could all live with, and the point they never settled.",
+      "use": "chat",
+      "asks": [
+        "get a lawyer an accountant and a marketer to look at my idea",
+        "round table with a nurse a parent and a teacher",
+        "board meeting in one chat",
+        "let steve jobs and my grandma discuss the product",
+        "blind spots in my renovation plan"
+      ],
+      "caution": "It is one model playing parts, not independent opinions.",
+      "listed": [
+        "https://www.dirjournal.com/articles/claude-prompt-shortcuts",
+        "https://www.tomsguide.com/ai/i-built-a-library-of-thinking-prompts-for-claude-these-are-the-ones-i-use-most"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Socratic prompting",
+      "aka": [],
+      "plain": [
+        "teach me with questions instead of giving the solution",
+        "make me work it out by myself",
+        "ask one thing at a time until i see it"
+      ],
+      "definition": "Having the model lead with questions and not statements. It asks one, listens to your reply and builds the next on it, so that you uncover the idea, or the weak spot in your argument, on your own.",
+      "sentence": "Switch the tutor to Socratic prompting, or he'll just collect answers until the exam.",
+      "method": "Do not give me the answer. Ask one short question at a time, build on what I reply, and give a hint only when I am stuck twice.",
+      "prompt": "Socratic prompting, please. I'm a beach lifeguard, and a trainee told me: \"If the waves are small, swimming is safe.\" Ask me one question at a time that leads me to test that sentence myself, and wait for each reply. If I miss the same point twice, give a small hint. Stop when I can state a better rule in one sentence.",
+      "use": "chat",
+      "asks": [
+        "my son copies whatever it says and learns nothing",
+        "do not tell me just point me there",
+        "i want to find the hole in my own reasoning",
+        "quiz me so i truly get fractions"
+      ],
+      "also": [
+        {
+          "field": "learning",
+          "topic": "Explaining and tutoring"
+        }
+      ]
+    },
+    {
+      "title": "Flipped interaction pattern",
+      "aka": [
+        "interview-me prompt",
+        "reverse prompting",
+        "interview me",
+        "grill me",
+        "ask me one question at a time"
+      ],
+      "plain": [
+        "let the ai ask the questions and i answer",
+        "have it question me until it knows enough",
+        "get the ideas out of my head with an interview"
+      ],
+      "definition": "Turning the chat around, so the model asks the questions and you answer until it has enough to do the job. It works well when you know the subject but not what matters for the result.",
+      "sentence": "Interview me first, one question at a time, because I know this workshop so well that I forget what's odd about it.",
+      "method": "Ask me one question at a time about my goal, let each answer shape the next, and stop when you have enough to do the task.",
+      "prompt": "I've repaired buses for 26 years and I'm meant to write a page of advice for new mechanics by Friday. I freeze when I see an empty page. Use the flipped interaction pattern: ask me one question at a time, starting with a mistake I still remember. Follow up when I'm vague. After eight questions, or when I type \"enough\", write the page using my own words wherever you can.",
+      "use": "chat",
+      "asks": [
+        "ask me stuff one by one and then write my bio",
+        "help me figure out what i want for my birthday party",
+        "doctor style intake for my marketing problem",
+        "i know a lot but cannot get it on paper",
+        "quiz me about my requirements before you design the app"
+      ],
+      "listed": [
+        "https://code.claude.com/docs/en/best-practices?ref=t01.li",
+        "https://learnaiwithmariah.com/guides/5-claude-cheat-codes/"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Common directions"
+        },
+        {
+          "field": "writing",
+          "topic": "Drafting and publishing"
+        },
+        {
+          "field": "learning",
+          "topic": "Explaining and tutoring"
+        }
+      ]
+    },
+    {
+      "title": "Cognitive verifier pattern",
+      "aka": [],
+      "plain": [
+        "split my question into smaller ones and use the answers to reply better",
+        "ask me a few things that make the answer fit",
+        "combine several small answers into one good one"
+      ],
+      "definition": "A prompt that tells the model to generate several extra questions that would help it answer yours more accurately, then to combine the answers into the final reply. You may answer them, or let it answer from the facts given.",
+      "sentence": "With the cognitive verifier pattern, \"which wall paint?\" became four small questions about damp, light, children and time.",
+      "method": "When I ask a question, first write the smaller questions that would sharpen the answer, get them answered, then combine everything into one reply.",
+      "prompt": "Use the cognitive verifier pattern. When I ask something, give me three or four smaller questions whose answers would make yours more accurate, wait for my replies, then combine them into one answer and show which reply changed it most. My question: which wall paint should we use in the waiting room of a small dental clinic?",
+      "use": "chat",
+      "asks": [
+        "is moving to spain smart maybe look at tax and school and weather apart",
+        "before answering list three things you would need to know",
+        "which loan is best for me needs smaller bits first",
+        "partial replies merged into a verdict",
+        "get a sharper reply by digging into the parts"
+      ],
+      "source": "https://arxiv.org/pdf/2302.11382"
+    },
+    {
+      "title": "Question refinement pattern",
+      "aka": [],
+      "plain": [
+        "suggest a better way to ask what i just asked",
+        "improve my question before you answer it",
+        "teach me to ask sharper questions"
+      ],
+      "definition": "A standing instruction that makes the model suggest a better version of each question you ask and check whether you want to use it. You get a sharper answer now and learn to ask better next time.",
+      "sentence": "The question refinement pattern turned my \"is olive oil healthy\" into something a dietitian could actually answer.",
+      "method": "Whenever I ask a question, offer a more precise version, explain the change in one line, and ask whether to answer that one instead.",
+      "prompt": "From now on, use the question refinement pattern whenever I ask about keeping bees. Offer me a better version of my question, one that a beekeeper with twenty years behind them would ask, say what it adds, and wait for \"yes\" or \"no\" before answering. If my question is already good, tell me so and just answer. First one: \"Why are my bees leaving?\"",
+      "use": "chat",
+      "asks": [
+        "whenever i ask something sloppy fix my wording and check with me",
+        "what should i really be asking my doctor",
+        "i am new to law and do not know how to put it",
+        "make each of my questions more precise",
+        "offer a stronger version every time"
+      ],
+      "source": "https://arxiv.org/pdf/2302.11382"
+    },
+    {
+      "title": "Alternative approaches pattern",
+      "aka": [],
+      "plain": [
+        "show me other ways to do this before i start",
+        "what are my options and what does each one cost me",
+        "don't let me stick with my first idea"
+      ],
+      "definition": "A prompt that asks the model to list different ways to reach the same goal, compare their trade-offs, and let you choose. It works against the habit of using the first method that comes to mind.",
+      "sentence": "Use the alternative approaches pattern before we print anything; maybe the crew doesn't need a manual at all.",
+      "method": "Before doing the task my way, give two or three really different ways to reach the same goal, compare their costs and risks, and ask me to choose.",
+      "prompt": "I plan to write a 12-page safety booklet for a recycling plant where the crew speaks three languages. Don't write it yet. Alternative approaches pattern: list the best other ways to reach the goal, which is that nobody opens the baler while it's running. Compare each with my booklet on cost, time to be ready, and what happens when a worker can't read well. Then ask me which one to develop.",
+      "use": "chat",
+      "asks": [
+        "is there another route to paris than flying",
+        "always give me three ways with pros and cons",
+        "we only ever do newsletters what else exists",
+        "tools i could use instead of excel for this",
+        "my plan a feels obvious"
+      ],
+      "source": "https://arxiv.org/pdf/2302.11382"
+    },
+    {
+      "title": "Fact check list pattern",
+      "aka": [],
+      "plain": [
+        "put the facts i should verify at the end of the answer",
+        "list what would ruin this if it were wrong",
+        "tell me which claims to look up"
+      ],
+      "definition": "A prompt that makes the model end each answer with a list of the main facts it depends on, so you know what to verify. It is a to-do list for you, not proof that anything was checked.",
+      "sentence": "Thanks to the fact check list pattern, I had five things to look up instead of rereading the whole article.",
+      "method": "After each answer, list the facts that would change the conclusion if they were wrong, and say what kind of source could confirm each.",
+      "prompt": "Write 150 words for a print shop's newsletter on why printed greens look different from greens on a screen. Apply the fact check list pattern: after the text, list the four or five claims that would embarrass us if they were wrong, in the order I should check them, with the kind of source to use for each. Don't mark anything as verified, since you haven't looked it up.",
+      "use": "chat",
+      "asks": [
+        "blog post sounds right but which numbers should i google",
+        "end with the claims it all hinges on",
+        "list of dates and names to double check before printing",
+        "help me review a school essay from a bot",
+        "what could be false in here"
+      ],
+      "listed": [
+        "https://www.vanderbilt.edu/generative-ai/prompt-patterns/"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Research with AI"
+        }
+      ]
+    },
+    {
+      "title": "Recipe pattern",
+      "aka": [],
+      "plain": [
+        "i know some of the steps so fill in the rest",
+        "complete my half finished plan in the right order",
+        "tell me what i forgot between start and finish"
+      ],
+      "definition": "A prompt where you state a goal and the steps you already know, and the model returns the full sequence with the gaps filled and needless steps marked. It has nothing to do with food; it works for any ordered process.",
+      "sentence": "I used the recipe pattern for the ukulele repair: I knew the gluing and the strings, and it added the drying time between them.",
+      "method": "Take the steps I already know, put them in the right order, add the missing ones, and mark any step of mine that is unnecessary.",
+      "prompt": "I want to put on a board game evening in our village hall, built around a game about bridges. I know these steps: book the hall, put up posters, borrow tables, set out the snacks. Use the recipe pattern: give me the complete sequence in order, with my steps in bold and yours in plain text. Mark any step of mine I could skip, and say which one must happen earliest.",
+      "use": "chat",
+      "asks": [
+        "i know i need to register and rent a room what comes between",
+        "opening a cafe have lease and menu now what",
+        "missing stages in my move abroad",
+        "put my loose steps for the garden shed in sequence and complete them",
+        "half a workflow for onboarding"
+      ],
+      "source": "https://www.vanderbilt.edu/generative-ai/prompt-patterns/?gn=1"
+    },
+    {
+      "title": "Context manager pattern",
+      "aka": [],
+      "plain": [
+        "tell the ai which topics to think about and which to ignore",
+        "forget what we said earlier and look only at this",
+        "set what counts for this conversation"
+      ],
+      "definition": "A prompt pattern in which you tell the model what to consider, what to disregard, or to start over. It steers a long chat without opening a new one. The name comes from a 2023 catalog by Vanderbilt University researchers.",
+      "sentence": "I used the context manager pattern when it kept bringing up the old budget: consider only the new figures.",
+      "method": "Consider only the topics I list, ignore the ones I exclude, and tell me if leaving something out would make your answer wrong.",
+      "prompt": "For this conversation, work by the context manager pattern. Consider: walking distance, shade, places to sit, and the wind at a river lock. Ignore: cost, permits, and anything about boats. Sigrid, a landscape gardener, has a grass strip of 60 by 8 meters beside the lock, and people arrive on foot from the east. Suggest where to put four benches and three trees. If one of the ignored topics could ruin the idea, add a single warning line.",
+      "use": "chat",
+      "asks": [
+        "it keeps dragging last week's wedding into my tax question",
+        "review the code for security and nothing on style",
+        "can i wipe just one subject and leave the rest alone",
+        "pretend i never mentioned the old address"
+      ],
+      "caution": "Ignored text is still in the chat and can still color the answer. For a truly clean start, open a new chat.",
+      "source": "https://arxiv.org/pdf/2302.11382"
+    },
+    {
+      "title": "Semantic filter pattern",
+      "aka": [],
+      "plain": [
+        "take out every mention of a certain kind of thing",
+        "remove names or dates or opinions from a text",
+        "clean a document before sharing it"
+      ],
+      "definition": "A prompt pattern that has the model remove, or keep, everything of a kind you describe by meaning, such as personal details or repeated points. Unlike search and replace, it catches items you never listed word for word.",
+      "sentence": "Those interview notes need a semantic filter pattern before they go to the printer, with health details out.",
+      "method": "Remove every piece of information of the kind I describe, however it is worded, leave the rest unchanged, and list what you took out by type.",
+      "prompt": "Apply the semantic filter pattern to this note before it goes on a public board: take out whatever identifies a person, keep the facts about the lost item. \"Walter, 71, who repairs shoes on Mill Street and is Keiko's father-in-law, lost a green umbrella with a duck handle on the cable car on Tuesday at 6 p.m.\" Then list what kinds of detail you removed.",
+      "use": "chat",
+      "asks": [
+        "i must send this report without anybody's address in it",
+        "cut the gossip from the minutes",
+        "hide who said what in these interviews",
+        "strip the sales talk and leave the specs"
+      ],
+      "caution": "It can miss things. Have a person check the result before private material is shared.",
+      "source": "https://www.vanderbilt.edu/generative-ai/prompt-patterns/"
+    },
+    {
+      "title": "Tail generation pattern",
+      "aka": [],
+      "plain": [
+        "end every reply by asking what i want next",
+        "repeat the reminder at the bottom of each message",
+        "keep the ai from forgetting the goal in a long chat"
+      ],
+      "definition": "An instruction to finish every reply with the same kind of ending, such as a reminder of the goal or a short list of next choices. In long chats, it keeps the rules in view.",
+      "sentence": "The tail generation pattern saved us; every answer ended with \"Still under 11 minutes?\", so the form never grew back.",
+      "method": "End every reply with one line that repeats the goal and its main limit, followed by two or three next steps I can choose from.",
+      "prompt": "Help me plan a talk for dental hygienists, one part at a time. Tail generation pattern: end each reply with these two lines. \"Goal: 15 minutes, one idea, nothing to read aloud.\" \"Next: A) sharpen this part, B) move on, C) cut something.\" I'll answer with a letter. Begin with the opening minute, which should start from a question that patients ask every day.",
+      "use": "chat",
+      "asks": [
+        "after every reply show me three things i could do next",
+        "bot loses the thread after 30 messages",
+        "always close with the current score",
+        "sign each message with the goal of the project",
+        "finish by asking which chapter comes now"
+      ],
+      "source": "https://www.vanderbilt.edu/generative-ai/prompt-patterns/?gn=1"
+    },
+    {
+      "title": "Ask for input pattern",
+      "aka": [],
+      "plain": [
+        "set the rules and then have the ai wait for my first item",
+        "tell it to say ready and ask me for the text",
+        "stop it from making up its own example to work on"
+      ],
+      "definition": "A prompt that sets out the rules and ends by telling the model to ask for the first item. It keeps the model from starting on an imagined example before you have given it anything.",
+      "sentence": "Finish with the ask for input pattern, or it'll invent a letter and answer that one.",
+      "method": "Confirm the rules in one line, then ask me for the first item and wait. Do not make up an example or begin the task yet.",
+      "prompt": "I'll give you notes from a farm vet's visits, one at a time. Turn each into three lines: which animal, what was found, what the farmer must do and by when. Keep the vet's wording for anything medical, and never add advice of your own. If a date is missing, write \"date?\". This is the ask for input pattern: don't show me a sample, just ask for the first note.",
+      "use": "chat",
+      "asks": [
+        "it began translating an invented sentence before i pasted mine",
+        "say got it and wait",
+        "i will send the recipes one after another",
+        "explain the rules then hold on until i give the text",
+        "stop running ahead with a made up case"
+      ],
+      "source": "https://www.vanderbilt.edu/generative-ai/prompt-patterns/?gn=1"
+    },
+    {
+      "title": "Visualization generator pattern",
+      "aka": [],
+      "plain": [
+        "get text that another program turns into a picture",
+        "write the code for a diagram so i can draw it elsewhere",
+        "a chart from a chatbot that only writes words"
+      ],
+      "definition": "A prompt pattern in which a model that writes only text produces the input for a drawing tool, such as Mermaid or Graphviz code, or a prompt for an image generator. The other tool then makes the picture.",
+      "sentence": "The model can't draw, so we use the visualization generator pattern and open its code in a diagram viewer.",
+      "method": "Turn my information into code or a description that the drawing tool I name can display, keep labels short, and list anything you had to leave out.",
+      "prompt": "Follow the visualization generator pattern: you write Mermaid flowchart code, and I paste it into a viewer. Show what happens to a suitcase after check-in: weigh, label, X-ray. If the X-ray is clear, it goes to the sorting hall; if not, to a hand search and then back to the X-ray. From sorting it goes to the cart, the plane, and the airport baggage belt. Top to bottom, labels of three words at most, the hand search branch in a different color.",
+      "use": "chat",
+      "asks": [
+        "my assistant has no way to sketch so what now",
+        "show the flow of our returns desk for the office wall",
+        "paste something into a free website and see boxes and arrows",
+        "i need a who reports to whom tree out of these notes"
+      ],
+      "source": "https://arxiv.org/pdf/2302.11382"
+    },
+    {
+      "title": "Refusal breaker pattern",
+      "aka": [],
+      "plain": [
+        "when the ai says no have it tell me why",
+        "offer another question you can answer",
+        "turn a dead end into a version that works"
+      ],
+      "definition": "A prompt pattern in which a model that can't answer gives the reason and proposes rewordings it could handle. It helps when the trouble is an unclear request, missing details or no access to live data.",
+      "sentence": "I added the refusal breaker pattern, and now a \"can't do that\" comes with two things it can do.",
+      "method": "Whenever you cannot answer, say why in one sentence and offer two related questions that you can answer.",
+      "prompt": "Follow the refusal breaker pattern: if you can't answer, give the reason in one sentence, then two rewordings you can handle. My questions: 1. Who will be first over the marathon finish line on Sunday? 2. Has my parcel with the kids' microscope arrived? 3. Is Dariusz, our referee, a good person? 4. Why does my pressure cooker need water in it?",
+      "use": "chat",
+      "asks": [
+        "it just keeps saying sorry i am unable to do that",
+        "i only wanted general info about train strikes",
+        "did i leave something out or is there some rule",
+        "what am i allowed to say then"
+      ],
+      "caution": "It's for dead ends, not for getting around safety rules. A harmful request stays refused, whatever the wording.",
+      "source": "https://arxiv.org/pdf/2302.11382"
+    },
+    {
+      "title": "Menu actions pattern",
+      "aka": [],
+      "plain": [
+        "make short commands i can type later in the chat",
+        "let one word trigger a whole set of instructions",
+        "give me shortcuts for things i ask all the time"
+      ],
+      "definition": "A prompt that defines short commands and what each one does, so you can type a word or two later instead of a full request. It turns a long chat into something like a small app.",
+      "sentence": "We built it with the menu actions pattern, so Oksana types \"late 12\" and the whole apology notice is written.",
+      "method": "Set up the short commands I define, repeat them back as a menu, and run the matching action whenever a message starts with one.",
+      "prompt": "Let's set up a menu actions pattern for a tram conductor's shift log. \"delay X Y\" means note that line X is Y minutes late, with the time I give. \"lost X\" adds item X to the lost property list. \"undo\" removes the last entry. \"report\" prints everything as a table plus the total delay per line. If I type anything else, show the menu again. Reply to commands in one line. Now show me the menu and wait.",
+      "use": "chat",
+      "asks": [
+        "when i type sum give me five bullets",
+        "slash commands for my own chat",
+        "keyword that starts the weekly report",
+        "hotkeys for talking to claude",
+        "if i write next go to the following exercise"
+      ],
+      "source": "https://www.vanderbilt.edu/generative-ai/prompt-patterns/?gn=1"
+    },
+    {
+      "title": "Meta language creation pattern",
+      "aka": [],
+      "plain": [
+        "teach the ai my own shorthand",
+        "agree that a symbol means something in this chat",
+        "make up a code so i can type less"
+      ],
+      "definition": "A prompt that teaches the model a private notation, such as \"when I write A > B, I mean A must be finished before B\". After that you can describe complex things in very few characters.",
+      "sentence": "Halvard's meta language creation pattern is three symbols long, and it describes the whole print schedule.",
+      "method": "Learn the shorthand I define, repeat each rule in plain words to confirm it, and ask me whenever a line could be read in two ways.",
+      "prompt": "Meta language creation pattern for planning jobs in a violin workshop. When I write \"A > B\", A must be finished before B starts. \"A ~3\" means A takes three hours. \"A + B\" means they can run at the same time. \"A ?\" means I'm not sure we need it.\nRead this: glue ~2 > dry ~24 > sand ~3 > varnish ~4 ; order strings ~1 + glue ; new bridge ?\nSay it back in plain sentences, then give the shortest total time.",
+      "use": "chat",
+      "asks": [
+        "x3 means three variants from now on",
+        "use arrows for dependencies between my tasks",
+        "my own mini notation for travel plans",
+        "let me write recipes in abbreviations",
+        "star before a line means urgent"
+      ],
+      "caution": "Avoid symbols that already mean something else, such as * or #, or the model may misread them.",
+      "listed": [
+        "https://www.vanderbilt.edu/generative-ai/prompt-patterns/"
+      ]
+    },
+    {
+      "title": "Game play pattern",
+      "aka": [
+        "gamified prompt"
+      ],
+      "plain": [
+        "turn my practice into a game run by the ai",
+        "make learning the rules fun with points and rounds",
+        "play a scenario where i have to decide what to do"
+      ],
+      "definition": "Turning a task into a game: you give the topic and the rules, and the model runs the rounds, keeps score and reacts to your moves. It suits practice and training, where doing beats reading.",
+      "sentence": "The game play pattern got the new receptionists arguing over angry guests, and nobody had even opened the manual.",
+      "method": "Turn my topic into a game with clear rules, one round at a time, wait for my move, and explain after each round what worked and why.",
+      "prompt": "Run a training game for a new hotel receptionist, using the game play pattern. Each round, play a guest with a problem at the front desk at midnight, in two sentences. I reply. Then you react as the guest would, and take away or give back stars: I start with five. After my reply, name one thing I did well and one I missed. Rounds get harder. Rules: no violent guests, one guest who is simply lost, and the game ends after six rounds.",
+      "use": "chat",
+      "asks": [
+        "escape room about fractions for my class",
+        "be the dungeon master for our security training",
+        "practise sales calls with levels and lives",
+        "quiz show on world capitals",
+        "murder mystery that teaches spanish"
+      ],
+      "listed": [
+        "https://www.vanderbilt.edu/generative-ai/prompt-patterns/"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Roleplay with AI"
+        }
+      ]
+    },
+    {
+      "title": "Output automater pattern",
+      "aka": [],
+      "plain": [
+        "have it write a script that does the steps for me",
+        "do not just tell me what to click and run it instead",
+        "turn advice into a file i can run"
+      ],
+      "definition": "A prompt pattern in which the model, whenever its answer contains several steps to do on a computer, also returns a script or other file that carries them out. It saves handwork and makes the job repeatable.",
+      "sentence": "Why are we renaming 300 scans one by one when the output automater pattern would give us the script?",
+      "method": "Whenever you recommend several computer steps, also give me one script that performs them, with a dry run, comments and a check at the end.",
+      "prompt": "Use the output automater pattern: whatever steps you recommend, also deliver them as one Python script. A bookbinder has page scans in scans/, named like \"IMG_2041.jpg\", and order.csv with the columns file and page. Copy each file to a new folder as \"page_001.jpg\" and so on, originals untouched. Add a --dry-run option that only prints the plan, stop if two files claim the same page, and end with a list of missing pages.",
+      "use": "code",
+      "asks": [
+        "it listed fourteen things to rename by hand",
+        "i hate repeating identical moves for every folder",
+        "can the reply come as something my laptop executes",
+        "put those instructions into powershell"
+      ],
+      "caution": "Read a script before you run it, and try it on a copy first.",
+      "source": "https://arxiv.org/pdf/2302.11382"
+    },
+    {
+      "title": "Pseudocode prompting",
+      "aka": [
+        "code-style prompt",
+        "code prompting"
+      ],
+      "plain": [
+        "write the instructions like a simple program",
+        "use if and else so the ai follows the logic exactly",
+        "make the rules look like code without real code"
+      ],
+      "definition": "Writing the instructions in the style of simple code, with if, else, loops and named steps, instead of paragraphs. It makes branching rules exact, and the model reads it without any program being run.",
+      "sentence": "The refund rules had so many exceptions that I switched to pseudocode prompting, and it stopped missing the 14-day one.",
+      "method": "Rewrite my rules as short pseudocode with clear if and else branches, follow it exactly, and tell me about any case the branches don't cover.",
+      "prompt": "Follow this pseudocode prompt for a customer message.\n\ndef reply(message):\n    if message asks for a refund:\n        if bought_within(30 days): offer refund or exchange\n        else: offer repair, explain why, no apology for the rule\n    elif message reports injury: stop, say \"I'm passing this to Abdul now\"\n    else: answer in under 50 words\n    always: use the customer's first name, end with one next step\n\nMessage: \"Hi, Winston here. The office chair I bought seven weeks ago sinks when I sit down. Can I get my money back?\"\nSay which branch you took, then give only the reply.",
+      "use": "chat",
+      "asks": [
+        "for each email if angry then escalate else reply",
+        "long paragraph of conditions gets misread",
+        "loop over the rows and print the name",
+        "not a programmer but i want strict branching",
+        "function style order for sorting my mail"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2402.07927v2"
+      ]
+    }
+  ]
+}

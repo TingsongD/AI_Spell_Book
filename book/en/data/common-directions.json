@@ -1,0 +1,1662 @@
+{
+  "topic": "Common directions",
+  "art": "compass",
+  "entries": [
+    {
+      "title": "Start with the question, not the data",
+      "aka": [
+        "Question first",
+        "Analysis starts with a question"
+      ],
+      "plain": [
+        "decide what you want to find out before opening the file",
+        "I have a huge spreadsheet and no idea what I am looking for",
+        "stop wandering around in numbers"
+      ],
+      "definition": "Write down what you want to know, and why, before you open the file. A clear question tells you which columns, dates and groups matter, and when you can stop.",
+      "sentence": "You've made six charts and nobody has said what we want to know; start with the question, not the data.",
+      "method": "Before any analysis, turn my goal into one specific question with a group, a measure and a time period, and check it with me.",
+      "prompt": "Moses gave me a year of tram ticket sales (stop, time, ticket type, price, payment method) and said \"find something interesting\". Start with the question, not the data. Ask me up to five short questions about who will use the answer and what they could change. Then suggest three specific questions this file could settle, each with the columns and dates it needs, and tell me which to do first.",
+      "use": "chat",
+      "asks": [
+        "boss handed me an export with 60 fields and said find something",
+        "spent two days making graphs and learned nothing",
+        "what should i even look for in our membership list",
+        "where do i begin with all these logs"
+      ]
+    },
+    {
+      "title": "What decision will this change?",
+      "aka": [
+        "What will we do differently?",
+        "So what would we do?"
+      ],
+      "plain": [
+        "will anybody act on this number",
+        "don't measure things nobody will use",
+        "say what happens if the answer is yes and what if it is no"
+      ],
+      "definition": "A question to ask before any analysis: what will you do if the result is high, and what if it is low? If the action is the same either way, skip the work.",
+      "sentence": "Before we spend a week on this survey, what decision will this change?",
+      "method": "For each analysis I ask for, state what I would do under each possible result, and tell me to skip it if nothing would change.",
+      "prompt": "A laundromat owner wants to study five things: busiest hours, average customer age, which machines break most, how far people travel, and favorite soap scent. The owner can change the opening hours, replace two machines or put up signs, nothing else. For each of the five, ask \"What decision will this change?\" and answer in a small table: this result leads to that action. Cross out any row where every result leads to the same action.",
+      "use": "chat",
+      "asks": [
+        "the team wants another report that will sit in a folder",
+        "is this survey worth two weeks of work",
+        "they keep asking for more charts but never choose",
+        "should i bother finding out the average age of our clients"
+      ]
+    },
+    {
+      "title": "Look at the raw data first",
+      "aka": [
+        "Read actual rows",
+        "Open the file and look",
+        "Look at examples"
+      ],
+      "plain": [
+        "read some real lines before making any chart",
+        "see with my own eyes what is actually in there",
+        "don't trust the totals until you have seen the entries"
+      ],
+      "definition": "Read real rows and values before you make a chart, a summary or a formula. Your eyes catch test entries, odd codes and repeated lines that a total or an average would hide.",
+      "sentence": "Look at the raw data first; I found forty orders from a customer called \"asdf\".",
+      "method": "Before calculating anything, show me 20 real rows from different parts of the data, list what looks odd, and ask about codes you don't understand.",
+      "prompt": "visits.csv has 8,200 rows from a school nurse's office: date, grade, reason, minutes, sent_home. Don't summarize anything yet. Look at the raw data first: with pandas, print the column types, the first 10 rows, 20 random rows, the five longest and five shortest visits, and every distinct reason with its count. Then tell me in plain words what looks odd, such as repeated lines, strange codes or impossible minutes, and ask me how to treat each one.",
+      "use": "code",
+      "asks": [
+        "average age came out as 214 in our list",
+        "my graph has a weird spike and i never opened the export",
+        "before i add anything up what should i check by eye",
+        "half the phone numbers might be junk"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/guides/good-data-analysis"
+      ]
+    },
+    {
+      "title": "Look at the distribution, not the average",
+      "aka": [
+        "Look at your distributions",
+        "Show me the spread"
+      ],
+      "plain": [
+        "how are the values spread out and not only the middle",
+        "one number hides that some people wait an hour",
+        "show the smallest and biggest and where most of them fall"
+      ],
+      "definition": "Ask for the full shape of the values, such as how many are low, middling or extreme, before you trust one summary number. Two groups with the same average can look completely different.",
+      "sentence": "Four days on average sounds fine, but look at the distribution, not the average: one customer in ten waits three weeks.",
+      "method": "For every average you report, also show the median, the 10th and 90th percentiles and a histogram, and describe the shape in one sentence.",
+      "prompt": "A shoe repairer's website promises \"about 5.5 days\", the average of these 20 jobs in days: 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 5, 14, 15, 17, 21. Look at the distribution, not the average. Group the jobs into bands, draw a text histogram, give the median, and guess what might be special about the four slow ones. Then write a more honest promise for the website.",
+      "use": "chat",
+      "asks": [
+        "typical repair takes 3 days but customers are furious",
+        "mean salary looks great but nobody i know earns it",
+        "two kinds of buyers hiding in one figure",
+        "some deliveries take forever and the report says all is fine"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/guides/good-data-analysis"
+      ]
+    },
+    {
+      "title": "Know your grain",
+      "aka": [
+        "Declare the grain",
+        "What is one row?",
+        "One row equals what?"
+      ],
+      "plain": [
+        "say exactly what a single line in the table stands for",
+        "is this one line per order or per item",
+        "figure out what I am really counting here"
+      ],
+      "definition": "Say exactly what one row stands for, such as one order, one item or one customer per day, before you count, join or add anything. Much double counting starts when two tables mean different things by a row.",
+      "sentence": "Know your grain before you count: this table has one row per repair visit, not one per bicycle.",
+      "method": "For every table, state in one sentence what a single row represents, test that the matching key is unique, and warn me before mixing levels.",
+      "prompt": "We sell door locks, and this PostgreSQL query reports far too much shipping income:\nSELECT SUM(o.shipping_usd) FROM orders o JOIN order_items i ON i.order_id = o.order_id;\nKnow your grain. For orders and order_items, write what one row is, plus a query that proves the key is unique. Then explain the mistake in two sentences and rewrite the query. I also need shipping per product category, so tell me what has to be decided before that number makes sense.",
+      "use": "code",
+      "asks": [
+        "we supposedly have more buyers than the town has people",
+        "each patient shows up five times so are those visits or people",
+        "sum of shipping doubled and i don't know why",
+        "two exports have different lengths for the same week"
+      ]
+    },
+    {
+      "title": "Count your rows before and after",
+      "aka": [
+        "Check the row count",
+        "Row count in, row count out"
+      ],
+      "plain": [
+        "check how many lines you had and how many are left",
+        "did the merge lose or add any records",
+        "make sure nothing vanished on the way"
+      ],
+      "definition": "Compare the number of records around every filter, join and import, and explain each one that was lost or added. It is a quick check that a step did only what you meant.",
+      "sentence": "Count your rows before and after the merge, because 412 members went in and 430 came out.",
+      "method": "Print the number of rows before and after each step, and stop with an explanation whenever the count changes in a way I did not ask for.",
+      "prompt": "clean_helmets.R uses dplyr to read 5,210 bicycle helmet orders, drop the canceled ones, then left join customers.csv on customer_id and stores.csv on store_id. Count your rows before and after every step, and print a line for each, such as \"join stores: 4,980 to 4,980\". Only the canceled step may change the count. If a join changes it, stop and show me the duplicate keys that caused it.",
+      "use": "code",
+      "asks": [
+        "put two lists together and now there are more people than before",
+        "imported the file and something is missing",
+        "my filter ate half the orders and i only noticed at the end",
+        "5000 went in and 4870 came out"
+      ]
+    },
+    {
+      "title": "Keep track of your N",
+      "aka": [
+        "Follow the n",
+        "Don't lose track of your N"
+      ],
+      "plain": [
+        "how many people are still in the study after each step",
+        "say how many answers every result is based on",
+        "show where the participants dropped out"
+      ],
+      "definition": "State how many cases remain after each step, and in each group, down to the final result. N is the number of cases, and following it shows who dropped out and whether that matters.",
+      "sentence": "Keep track of your N: the survey had 300 people, but this chart rests on 41.",
+      "method": "Report how many cases remain after every exclusion and in every group, and explain each drop down to the final number.",
+      "prompt": "I'm writing up a knee exercise study from a physical therapist's clinic. 184 patients were asked, 31 said no, 9 didn't meet the rules, 72 got an app and 72 got a paper sheet. After eight weeks, 58 app and 64 paper patients came back. Keep track of your N: draw a text flow chart with the number at every step, work out the share that dropped out of each group, and say how that difference could bend the result. Finish with one sentence for the methods section.",
+      "use": "chat",
+      "asks": [
+        "began with 300 forms, the last table has 187, no idea why",
+        "percentages on two pages clash because some skipped a question",
+        "thesis reader wants to know who got left out",
+        "different totals in every section of my paper"
+      ]
+    },
+    {
+      "title": "Count what you filter out",
+      "aka": [
+        "Say what you removed",
+        "Acknowledge and count your filtering"
+      ],
+      "plain": [
+        "write down how many records you threw away and why",
+        "who disappears when I drop the incomplete forms",
+        "show the share lost at each cut"
+      ],
+      "definition": "For every filter, list how many rows it removed, what share that is, and what kind of rows they were. A reasonable-looking cut can quietly take away one group of customers or one bad week.",
+      "sentence": "Count what you filter out, because \"valid addresses only\" just removed every farm in the county.",
+      "method": "For each filter, report the number and share of rows removed, compare them with the rows kept, and say whether the cut could change the conclusion.",
+      "prompt": "I'm about to publish the average delivery time for our ladders from orders.csv, 12,400 rows. My pandas code drops orders without a phone number, orders that took over 30 days, and orders from abroad. Count what you filter out: after each filter, print the rows removed, their share, and their median price and region mix next to the rows kept. Then recalculate the average with each filter switched off in turn, and flag any filter that moves it by more than 5%.",
+      "use": "code",
+      "asks": [
+        "deleted the blanks and now mostly young people are left",
+        "colleague asks why 900 orders are not in the chart",
+        "is it ok to leave out everyone without an email",
+        "i excluded the weird values and feel a bit guilty"
+      ],
+      "source": "https://developers.google.com/machine-learning/guides/good-data-analysis"
+    },
+    {
+      "title": "Show the n",
+      "aka": [
+        "Always give the base",
+        "Percent with its count"
+      ],
+      "plain": [
+        "write how many people are behind each percentage",
+        "half of two people is not news",
+        "put the group size next to the average"
+      ],
+      "definition": "Print the number of cases beside every percentage and average. \"75%\" can mean three people out of four or three thousand out of four thousand, and readers should judge those very differently.",
+      "sentence": "Show the n on that slide: 67% of dental hygienists sounds big until you see it was two out of three.",
+      "method": "Put the number of cases beside every percentage and average, and mark results based on a small group so that nobody over-reads them.",
+      "prompt": "Rewrite this paragraph and show the n for every figure: \"Riders love the new night bus. On the airport line 75% were satisfied, on the harbor line 62%, on the hospital line 100%.\" Counts: airport 6 of 8, harbor 155 of 250, hospital 3 of 3. Stay under 70 words, lead with the most solid result, and say plainly which lines have too few answers to compare.",
+      "use": "chat",
+      "asks": [
+        "ad says 9 out of 10 agree but whom did they ask",
+        "slide claims 100 percent satisfaction and it was three customers",
+        "which of these rates can i trust",
+        "my table compares a huge town with a tiny one"
+      ]
+    },
+    {
+      "title": "Never average averages",
+      "aka": [
+        "Don't average an average",
+        "Go back to the totals"
+      ],
+      "plain": [
+        "don't take the middle of two percentages from groups of different size",
+        "work it out again from the original sums",
+        "big and small branches should not count the same"
+      ],
+      "definition": "Don't combine group averages by averaging them, because a group of 10 then counts as much as a group of 10,000. Go back to the underlying totals, or weight each group by its size.",
+      "sentence": "Never average averages: the tiny branch with 20 orders just pulled our whole delivery time up.",
+      "method": "Calculate every combined rate or average from the underlying totals, and show how far it differs from a simple average of the group figures.",
+      "prompt": "My mattress depots are in rows 2 to 5: deliveries in B (1,200, 90, 400, 60) and average delivery days in C (2.1, 6.0, 3.2, 7.5). I used =AVERAGE(C2:C5) and told my manager 4.7 days. Never average averages, I know. Give me one formula for the true overall figure that works in Excel and Google Sheets, work it out by hand as well, and explain the gap to my manager in two sentences.",
+      "use": "chat",
+      "asks": [
+        "store one got 4 stars and store two got 2, so 3 overall",
+        "combine class means from rooms with 12 and 40 kids",
+        "regional rates do not match what head office says",
+        "how do i turn monthly means into a yearly one"
+      ],
+      "caution": "A plain average of group results is right only when every group should count equally."
+    },
+    {
+      "title": "Slice your data",
+      "aka": [
+        "Break it down",
+        "Cut it by segment",
+        "Slice and dice it"
+      ],
+      "plain": [
+        "split the total by place and time and type of customer",
+        "find out which part of the business makes the number move",
+        "one overall figure hides who is doing well"
+      ],
+      "definition": "Divide a headline number by time, place, product or customer type to see where it really comes from. A flat total can hide one group rising while another falls.",
+      "sentence": "Slice your data by day of the week before you blame the new menu.",
+      "method": "Break the main figure down by time, place, product and customer type, and show which slices explain most of the change, with the size of each.",
+      "prompt": "Weekly sales of our frozen dumplings fell from 5,000 to 4,700 boxes. By channel: grocery stores 2,900 to 2,950, schools 1,300 to 850, online 800 to 900. Slice your data further. Say what this split already tells us, which cut to try next, and what you'd expect to see if one big school account had left compared with every school ordering a little less. Finish with the exact table I should ask my colleague for.",
+      "use": "chat",
+      "asks": [
+        "sales dropped 6 percent and i need to know where",
+        "is it the newcomers or the old regulars",
+        "complaints are up but in which city",
+        "does the discount work for everyone or just students"
+      ],
+      "caution": "Slice in enough ways and some group will look special by chance, so check it on new data.",
+      "listed": [
+        "https://developers.google.com/machine-learning/guides/good-data-analysis"
+      ]
+    },
+    {
+      "title": "Check for what shouldn't change",
+      "aka": [
+        "Look for things that should stay flat"
+      ],
+      "plain": [
+        "make sure the other numbers stayed still",
+        "if everything went up then my update is not the reason",
+        "find something my new idea could not have touched"
+      ],
+      "definition": "Pick numbers that your change could not affect, and confirm that they held steady, before you believe the ones that moved. If they moved too, something else is going on.",
+      "sentence": "Check for what shouldn't change: if the untouched stores rose 8% as well, the new display gets no credit.",
+      "method": "Before crediting a change, list measures it could not have affected, check whether they stayed flat, and tell me what it means if they moved.",
+      "prompt": "On March 2, a sports center put booking for its climbing wall online. Climbing visits rose from 210 in February to 260 in March. We changed nothing for the pool, which went from 900 to 1,090, or the weight room, which went from 640 to 790. Check for what shouldn't change. How much of the climbing gain can the new booking page claim? Show the percentages, then tell me what to look at next.",
+      "use": "chat",
+      "asks": [
+        "new sign went up and sales rose but so did the shop next door",
+        "did the price test also shift stuff it has nothing to do with",
+        "returns improved right after the redesign and i'm suspicious",
+        "how do i know it wasn't just a busy week"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/guides/good-data-analysis"
+      ]
+    },
+    {
+      "title": "Standard first, custom second",
+      "aka": [
+        "Use the usual metric first"
+      ],
+      "plain": [
+        "report the normal measure before inventing your own",
+        "start with the number everybody already knows",
+        "why make up a new score when there is an accepted one"
+      ],
+      "definition": "Report the measures that people in the field already accept before you invent a new one. They can be compared with other work, and they show whether your own measure makes sense.",
+      "sentence": "Standard first, custom second: show me the plain on-time rate before this \"punctuality score\" of yours.",
+      "method": "Start with the accepted measures for this field, then add a custom one only if you can say what the standard ones miss, and compare the two.",
+      "prompt": "Sigrid, a weather forecaster for farmers, invented a \"Farm Trust Score\" that mixes five things. Standard first, custom second. Over 100 days: rain forecast and it rained, 24; rain forecast but dry, 8; no rain forecast but it rained, 6; dry as forecast, 62. Work out the measures forecasters normally use, such as probability of detection, false alarm ratio and accuracy, with one plain line on each. Then say what the new score must show to be worth adding.",
+      "use": "chat",
+      "asks": [
+        "someone built a happiness index and nobody understands it",
+        "should i design my own formula for store performance",
+        "our figures can't be compared with other companies",
+        "investor asked for churn and we sent something homemade"
+      ],
+      "source": "https://developers.google.com/machine-learning/guides/good-data-analysis"
+    },
+    {
+      "title": "Measure it twice, two ways",
+      "aka": [
+        "Measure twice, or more",
+        "Get the same answer another way"
+      ],
+      "plain": [
+        "work out the number by a second route and see if they agree",
+        "check our total against a different source",
+        "two counts that should match"
+      ],
+      "definition": "Calculate the same thing by a second method or from a second source, and explain any gap. When two independent routes agree, a mistake in either one is less likely.",
+      "sentence": "Measure it twice, two ways: count the tickets and count the seats, then tell me why they differ.",
+      "method": "Calculate each important figure by a second, independent method or source, show both, and explain the difference before using either.",
+      "prompt": "How many people rented our electric cargo bikes in May? Measure it twice, two ways, in PostgreSQL. First use rentals(rental_id, rider_id, started_at, status), then payments(payment_id, rider_id, paid_at, amount_usd). Both time columns are in UTC, but May means May in Chicago. Write both queries, plus one that lists riders found in only one table. Then name the likely reasons for a gap, such as free first rides or bills paid in June.",
+      "use": "code",
+      "asks": [
+        "till says 312 visitors and the door clicker says 355",
+        "i only have one formula and the whole budget hangs on it",
+        "is there another path to this figure",
+        "bank statement and sales list should be equal but are not"
+      ],
+      "caution": "Two reports fed by the same system can share the same mistake."
+    },
+    {
+      "title": "Be both skeptic and champion",
+      "aka": [
+        "Champion and skeptic"
+      ],
+      "plain": [
+        "argue for my result and then try to tear it apart",
+        "be my biggest fan and my toughest critic",
+        "find the holes before the audience does"
+      ],
+      "definition": "Defend your finding as strongly as you can, then attack it just as hard, before you present it. You end up with better evidence, an honest list of doubts, or a mistake caught in time.",
+      "sentence": "I need you to be both skeptic and champion on the parking numbers before they go to the council.",
+      "method": "Make the strongest honest case for the finding, then the strongest case against it, and finish with the checks that would settle the disagreement.",
+      "prompt": "Be both skeptic and champion for this claim: \"Painting the crosswalk at the tram stop yellow cut near misses by 40%.\" Two volunteers counted 35 in the four weeks before and 21 in the four weeks after. Schools were closed for one of the later weeks, and the volunteers knew about the paint. Argue for the claim in five sentences, then against it in five. End with two cheap checks and the sentence you'd be willing to print in a newsletter.",
+      "use": "chat",
+      "asks": [
+        "presenting on tuesday and afraid of hard questions",
+        "i love this idea too much to see its problems",
+        "what would an annoying expert say about my chart",
+        "reasons it holds up and reasons it might not"
+      ],
+      "source": "https://developers.google.com/machine-learning/guides/good-data-analysis"
+    },
+    {
+      "title": "Separate what you see from what it means",
+      "aka": [
+        "Description, then interpretation",
+        "Facts first, then the story"
+      ],
+      "plain": [
+        "give me the plain numbers before your theory",
+        "keep the guess about why apart from what happened",
+        "which part is measured and which part is your opinion"
+      ],
+      "definition": "State what the data shows first, in neutral words, then give your explanation and label it as one. Readers can accept the facts and still question the reason.",
+      "sentence": "Separate what you see from what it means: \"visits fell 12%\" is a fact, \"people got bored\" is your theory.",
+      "method": "Write two clearly labeled parts, first the plain observations with numbers, then the possible explanations with how sure you are of each.",
+      "prompt": "\"Orders collapsed in August because customers hate the new website, so the agency owes us a refund.\" That's the draft note from a print studio. Separate what you see from what it means. The numbers: 310 orders in July, 262 in August, 255 in August last year; the site went live on August 5. Give me three observations, then up to three explanations, each marked likely, possible or weak, with a way to test it.",
+      "use": "chat",
+      "asks": [
+        "this memo mixes figures and blame on the same line",
+        "coworker says sales fell because of rain but is that known",
+        "want to check the reasoning without arguing about the count",
+        "my teacher wrote that i jump to conclusions under the graph"
+      ]
+    },
+    {
+      "title": "Share with peers first",
+      "aka": [
+        "Peers before stakeholders",
+        "Get a second pair of eyes"
+      ],
+      "plain": [
+        "let a coworker check it before the boss sees it",
+        "have someone who knows the data look for mistakes",
+        "a friendly test run before the big meeting"
+      ],
+      "definition": "Show the work to a colleague who knows the subject before it goes to the people who will act on it. Someone close to the work can spot wrong figures and unclear wording while a correction is still cheap.",
+      "sentence": "Share with peers first; I'd rather hear about the missing depot from you than from the mayor.",
+      "method": "Review the work as a careful colleague would before it reaches decision-makers: question the definitions, recheck the key numbers, and list what to fix first.",
+      "prompt": "Tomorrow our results go to 60 homeowners, and I want to share with peers first. Write a message to two other solar panel installers, Gustavo and Hedda, asking for a 20-minute check. The claim: systems we fitted in 2025 made 6% more power than we had estimated. My doubts: three houses had gaps in the meter data, and it was a sunny year. Name three exact things to check, and make it easy for them to say \"this is wrong\".",
+      "use": "chat",
+      "asks": [
+        "sent the director a wrong total last time and never again",
+        "who should look over my spreadsheet",
+        "i have been staring at this for a week and can't see errors anymore",
+        "how do i ask a colleague to poke holes in my slides"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/guides/good-data-analysis"
+      ]
+    },
+    {
+      "title": "Rule out bad data first",
+      "aka": [
+        "Is it real or is it tracking?",
+        "Check the pipes first"
+      ],
+      "plain": [
+        "the number jumped so check the counting before the business",
+        "maybe the recording broke and nothing really happened",
+        "is this drop true or just missing records"
+      ],
+      "definition": "When a number suddenly rises or falls, check how it was collected, defined and loaded before looking for a business reason. Broken counters, changed definitions and lost files explain many sudden moves.",
+      "sentence": "Rule out bad data first, because bookings don't fall 90% by chance on the day we update the form.",
+      "method": "Before explaining any sudden change, check for missing records, changed definitions, duplicates and broken collection, and report what you ruled out.",
+      "prompt": "The counter at a border crossing logged 4,100 cars on Monday, 4,050 on Tuesday, 610 on Wednesday and 4,020 on Thursday. My manager already has a theory about a holiday. Rule out bad data first. Give me checks in order of speed: missing hours, a sensor restart, a changed file format, a lost upload, a new definition of \"car\". Say what each would look like in the hourly file, and which result would let us start talking about holidays.",
+      "use": "chat",
+      "asks": [
+        "signups fell to zero overnight and everyone panics",
+        "orders doubled on the day we switched forms",
+        "temperature sensor says minus 40 in july",
+        "before i call the sales team what should i look at"
+      ]
+    },
+    {
+      "title": "Is it just seasonality?",
+      "aka": [
+        "Is it just the season?",
+        "Rule out seasonality"
+      ],
+      "plain": [
+        "doesn't this happen every year at this time",
+        "compare with the same month last year before celebrating",
+        "is december always like this"
+      ],
+      "definition": "A question that makes you check the same period in earlier years before calling a rise or fall something new. Many numbers follow the calendar, so a big jump from last month can be perfectly ordinary.",
+      "sentence": "Our phones ring twice as much every October, so is it just seasonality or did the radio spot work?",
+      "method": "Compare each change with the same period in earlier years, show how much is the usual yearly pattern, and explain only what is left.",
+      "prompt": "We sell insulated lunch boxes. July and August this year: 1,000 and 2,100. Last year: 900 and 1,900. Two years ago: 800 and 1,650. We started an ad on August 1, and my partner credits it with doubling sales. Is it just seasonality? Work out the July-to-August growth for each year, say how much is left for the ad to explain, and put it in four sentences my partner would accept.",
+      "use": "chat",
+      "asks": [
+        "ice sales up 40 percent in june are we geniuses",
+        "bookings always die in january or is something wrong",
+        "ran an ad before the holidays and orders jumped",
+        "should i worry that fewer people came in february"
+      ]
+    },
+    {
+      "title": "Work on a copy",
+      "aka": [
+        "Never touch the original",
+        "Copy the file first",
+        "Duplicate before you clean",
+        "Make a copy",
+        "Make a backup first"
+      ],
+      "plain": [
+        "save a second version before you change anything",
+        "don't mess up the file I was sent",
+        "keep the first version safe in case I ruin it"
+      ],
+      "definition": "Leave the source file untouched and make every change in a second version. If a sort, macro or script goes wrong, you can start again instead of trying to rebuild what was lost.",
+      "sentence": "Work on a copy, please; that's the only file with the old serial numbers in it.",
+      "method": "Never change the file I gave you: make all edits in a new version with a clear name, and list what differs from the original.",
+      "prompt": "graves.xlsx is the only record of 3,400 plots in a hillside cemetery. Work on a copy: write graves_clean_v1.xlsx and never save to the original. With Python and openpyxl, trim spaces in the surname column and turn dates such as \"3 Mar 1891\" into 1891-03-03, kept as text because Excel can't store dates before 1900. Add a sheet called Changes with row, old value and new value for every edit. Print a SHA-256 checksum of the original before and after.",
+      "use": "code",
+      "asks": [
+        "i sorted the client list wrong and closed it",
+        "macro deleted lines and ctrl z does not bring them back",
+        "accountant sent the only ledger we have",
+        "want to try a risky find and replace"
+      ],
+      "listed": [
+        "https://kbroman.org/Paper_DataOrg/manuscript.html"
+      ]
+    },
+    {
+      "title": "One thing per cell",
+      "aka": [
+        "Put just one thing in a cell",
+        "One cell, one fact"
+      ],
+      "plain": [
+        "don't write the number and the unit and a note in the same box",
+        "split 12 kg fragile into separate columns",
+        "each box holds a single value"
+      ],
+      "definition": "Store one value in each cell, and move units, notes and second values into their own columns. The sheet can then sort, filter and add the values without anyone picking the text apart.",
+      "sentence": "One thing per cell, so \"2 ladders, one broken\" needs a count column and a condition column.",
+      "method": "Split any cell that holds more than one value into separate columns for number, unit, category and note, and list the cells you could not split safely.",
+      "prompt": "This is how we log deliveries at our scrapyard: \"120 kg copper, wet\", \"3 car doors (blue)\", \"45kg brass, call Olu\", \"2 metric tons steel\". One thing per cell, please. Rebuild it as a table I can paste into a spreadsheet, with columns for item, amount, unit, color, condition and note, and NA where nothing was given. Add a weight column in kilograms, leave the doors as NA there, and write one rule for typing new lines.",
+      "use": "chat",
+      "asks": [
+        "column says 3 boxes blue urgent and i cannot add it up",
+        "names and phone numbers are mixed in one field",
+        "wrote plate and color together and now filtering is impossible",
+        "total does not work because i typed kg after the amount"
+      ],
+      "source": "https://kbroman.org/Paper_DataOrg/manuscript.html"
+    },
+    {
+      "title": "One row, one record",
+      "aka": [
+        "One row per observation",
+        "Each row is one case"
+      ],
+      "plain": [
+        "give every person or order its own line",
+        "stop putting three children side by side on one line",
+        "don't spread several events across the same line"
+      ],
+      "definition": "Put each person, order or event on a separate row, with the same columns for all of them. The list can then be counted, filtered and extended without changing the layout.",
+      "sentence": "One row, one record: the second child goes on the next line, not in columns F to J.",
+      "method": "Restructure the table so that each row describes exactly one case, repeat the shared details on each row, and tell me what one row now stands for.",
+      "prompt": "A youth league referee keeps one line per Saturday: date, field, then home team, away team and score for up to six games, side by side. The headers run from A1 to T1, with 22 Saturdays below. One row, one record: show me new headers with one game per row and two example rows, with the score split into home goals and away goals. Then write a Google Apps Script that fills a new tab from the old one and skips empty games.",
+      "use": "chat",
+      "asks": [
+        "form has child 1 name child 2 name child 3 name going across",
+        "how to list many visits for the same client",
+        "my table grows sideways every week",
+        "two matches share a line and i can't count them"
+      ]
+    },
+    {
+      "title": "No empty cells",
+      "aka": [
+        "Fill every cell",
+        "Leave no blanks"
+      ],
+      "plain": [
+        "write something in every box even when the value is unknown",
+        "does this gap mean zero or did somebody forget",
+        "put a code where the information is missing"
+      ],
+      "definition": "Put a value or an agreed missing-data code in every cell, so that nobody has to guess whether a gap means zero, unknown or forgotten. Repeat labels on every row instead of writing them once.",
+      "sentence": "No empty cells in the rain log, please: write 0 if it stayed dry and NA if nobody checked.",
+      "method": "Replace every blank with the right value or an agreed missing code, keep zero for true zeros, and list the blanks you could not explain.",
+      "prompt": "Dogs walked per day at our animal shelter: Mon 14, Tue blank, Wed 9, Thu blank, Fri 0, Sat 21, Sun blank. On Tuesday nobody wrote it down, on Thursday walks were called off for a storm, and Sunday's page is torn. No empty cells: decide what belongs in each gap, explain your codes in a short key, and rewrite the week. Then show how the average in Excel or Google Sheets changes, since AVERAGE skips text but counts zeros.",
+      "use": "chat",
+      "asks": [
+        "half the rain gauge days have nothing typed in",
+        "only wrote the date on the first line of each group",
+        "did the volunteer skip it or was it really none",
+        "average shifts depending on how i treat the holes"
+      ],
+      "caution": "Do not fill unknowns with zero; use a code such as NA.",
+      "source": "https://kbroman.org/Paper_DataOrg/manuscript.html"
+    },
+    {
+      "title": "Be consistent",
+      "aka": [
+        "Same thing, same name",
+        "Pick one and stick with it"
+      ],
+      "plain": [
+        "use one spelling everywhere in the list",
+        "stop writing the same town in three different ways",
+        "keep the columns in the same order in every file"
+      ],
+      "definition": "Use one spelling, code, date style and layout everywhere, even if another would be just as good. A computer treats \"Oak St\", \"Oak Street\" and \"oak st.\" as three different places.",
+      "sentence": "Be consistent: it's either \"bike\" or \"bicycle\", I don't care which, but not both in one column.",
+      "method": "Choose one form for each repeated name, code, date and column heading, use it everywhere, and show me a list of what you changed.",
+      "prompt": "Our apple harvest crew speaks three languages, and column B of the crate log shows it: red, RED, \"Red \" with a space, rojo, czerwone, green, gren, verde, zielone. Be consistent: choose one English code per color and give me a mapping table for all nine entries. Then write one formula, for Excel and Google Sheets, that puts the clean code beside each entry and shows CHECK for anything not in the table. How do we stop new spellings from creeping in?",
+      "use": "chat",
+      "asks": [
+        "filter shows five kinds of medium",
+        "coworker writes male and i write m",
+        "each monthly tab is arranged differently",
+        "counted our cities and got 60 but there are only 40"
+      ],
+      "listed": [
+        "https://kbroman.org/Paper_DataOrg/manuscript.html"
+      ]
+    },
+    {
+      "title": "Write dates as year-month-day",
+      "aka": [
+        "Use ISO dates",
+        "Write dates like YYYY-MM-DD"
+      ],
+      "plain": [
+        "put the year first so the days sort in the right order",
+        "is 03/04 in march or april",
+        "one way to type days that nobody can misread"
+      ],
+      "definition": "Type every date in the order year, month, day, such as 2026-03-04. It sorts correctly even as text, and nobody can confuse March 4 with April 3.",
+      "sentence": "Write dates as year-month-day, because half the crew read 03/04 as April.",
+      "method": "Write every date in the form YYYY-MM-DD, with two digits for month and day, and flag any original date that could be read two ways.",
+      "prompt": "Write dates as year-month-day in this delivery list. Chicago puts the month first, Rotterdam the day first: 3/4/26 (Chicago), 17/3/26 (Rotterdam), Mar 9, 26 (Chicago), 5-6-2026 (Rotterdam), 12/11/26 (no office given). Make a table with the original, the converted date and the reason. Don't guess the last one; tell me the two possible dates and what to ask.",
+      "use": "chat",
+      "asks": [
+        "my files list january 2025 before february 2024",
+        "american and dutch partners read 5/6 differently",
+        "excel flipped half my days and months",
+        "how should i name photos so they stay in sequence"
+      ],
+      "caution": "A spreadsheet may change how a typed date looks, so set the column's format to yyyy-mm-dd.",
+      "listed": [
+        "https://kbroman.org/Paper_DataOrg/manuscript.html"
+      ]
+    },
+    {
+      "title": "Keep raw data raw",
+      "aka": [
+        "Raw data stays raw",
+        "Don't calculate in the data file",
+        "No calculations in the raw data"
+      ],
+      "plain": [
+        "never add formulas or colors to the file you exported",
+        "keep what was typed in apart from what was worked out",
+        "one place for facts and another for sums"
+      ],
+      "definition": "Keep typed or exported data in its own file or tab, with no formulas, colors or corrections, and do every calculation somewhere else. You can then always show what came in and what you did to it.",
+      "sentence": "Keep raw data raw: the sensor file gets no formulas, no yellow cells and no helpful little totals.",
+      "method": "Treat the original data as read-only, put corrections and calculations in separate tabs or files, and record each correction with the reason.",
+      "prompt": "I weigh 12 beehives every Sunday, and my Google Sheet is a jumble of weights, totals, colors for weak hives and typos I fixed. Keep raw data raw. Design three tabs: Weights (date, hive, kg, typed only), Corrections (date, hive, old kg, new kg, reason) and Results. For Results, write the formula that takes the corrected weight when there is one and the typed weight otherwise. Tell me what I must never do in the Weights tab.",
+      "use": "chat",
+      "asks": [
+        "my totals line ended up inside the import",
+        "someone overwrote a reading while fixing a sum",
+        "can i highlight cells in the sheet that comes from the machine",
+        "need to prove what we originally measured"
+      ],
+      "listed": [
+        "https://kbroman.org/Paper_DataOrg/manuscript.html"
+      ]
+    },
+    {
+      "title": "Filter, don't delete",
+      "aka": [
+        "Flag it, don't delete it",
+        "Hide, don't remove"
+      ],
+      "plain": [
+        "mark the unwanted lines instead of erasing them",
+        "I might need those records again later",
+        "let others see what was left out"
+      ],
+      "definition": "Mark or filter out rows you don't want, rather than erasing them. The choice stays visible, so that other people can check it and you can change your mind.",
+      "sentence": "Filter, don't delete: add a column that says \"test order\" and leave the row where it is.",
+      "method": "Never erase rows: add a column that marks each one as keep or exclude with the reason, and base results only on the kept ones.",
+      "prompt": "My sheet lists 2,300 kayak rentals: name in B, price in E, hours in F. Some are tests (the name contains \"test\"), some are staff trips (price 0), and some last over 24 hours, which may be typos. Filter, don't delete. Write one formula for column H that returns \"exclude: test\", \"exclude: staff\", \"check: long\" or \"keep\", and a second that adds up the price of the \"keep\" rows only. Both must work in Excel and Google Sheets.",
+      "use": "chat",
+      "asks": [
+        "wiped test orders last month and now the audit wants them",
+        "not sure if this duplicate is really a duplicate",
+        "how do i ignore the closed shops without losing them",
+        "want to undo my cleanup choice next week"
+      ],
+      "caution": "If a privacy law requires personal data to be erased, hiding it is not enough."
+    },
+    {
+      "title": "Fix it at the source",
+      "aka": [
+        "Fix it upstream",
+        "Correct the source, not the copy"
+      ],
+      "plain": [
+        "repair the form that creates the mistake and not the export",
+        "I clean the same error every single month",
+        "stop the bad entries where people type them"
+      ],
+      "definition": "Repair errors where the data is created, such as the form, the scanner or the master list, so that you don't clean the same mistake every month. A fix in your own copy helps only you.",
+      "sentence": "I've corrected that zip code in three reports; let's fix it at the source, in the customer list.",
+      "method": "For each recurring error, find where it enters the data and suggest a change there, with a temporary cleanup only until that is in place.",
+      "prompt": "Every month I lose three hours to the same four problems in our piano tuning bookings: phone numbers without an area code, \"upright\" spelled six ways, visits dated in the wrong year, and two records for one family. Bookings come from a web form, a phone app and paper slips that Lupita types in. Fix it at the source: for each problem, say where it probably starts, the smallest change that stops it, and who has to agree.",
+      "use": "chat",
+      "asks": [
+        "every first of the month i change sunndale to sunnydale again",
+        "cashier puts the size into the color box",
+        "one wrong address keeps coming back after i correct it",
+        "three teams each patch the same list in their own file"
+      ]
+    },
+    {
+      "title": "Document as you go",
+      "aka": [
+        "Write it down while you do it",
+        "Document while you work",
+        "Document it as you go"
+      ],
+      "plain": [
+        "take notes during the work and not at the end",
+        "write the reason next to the choice today",
+        "future me will forget why I did this"
+      ],
+      "definition": "Note sources, choices and definitions at the moment you make them, not from memory at the end. It takes a minute each time, and the small decisions are the first ones you forget.",
+      "sentence": "Document as you go: one line now saves you an afternoon in June.",
+      "method": "After each step, add a short note with the date, what was done, the choice made and the reason, without waiting to be asked.",
+      "prompt": "I'm a map maker combining two trail files in Python with GeoPandas: paths.geojson from the parks office and trails.geojson from a hiking club. Match trails that lie within 15 meters of each other, and keep both original IDs. Document as you go: each time you choose a source, drop a trail or set a number, add a line to NOTES.md at that moment with the date, the choice, the alternative and the reason. Describe every new column in columns.csv when you create it.",
+      "use": "code",
+      "asks": [
+        "finished the project and now i must remember everything since may",
+        "what does column q2b mean i made it myself",
+        "handing this in friday with zero explanations",
+        "why did we use 14 days and not 30"
+      ],
+      "listed": [
+        "https://vaccineanddrugevaluationcentre.github.io/info/posts/commandments"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Script it, don't click it",
+      "aka": [
+        "Analysis should be code",
+        "No untracked clicks"
+      ],
+      "plain": [
+        "save the steps so they can be run again",
+        "stop doing the same mouse work by hand",
+        "use recorded commands instead of dragging and deleting"
+      ],
+      "definition": "Do the steps in saved code, queries or recorded spreadsheet steps instead of by hand. Clicks leave little trace, while written steps can be checked, corrected and repeated on new data.",
+      "sentence": "Script it, don't click it, because in March nobody will remember which rows you dragged where.",
+      "method": "Turn every manual step into saved code or recorded steps that can run again on new data, and explain each step in a comment.",
+      "prompt": "Each Friday I open a CSV of library fines, delete the top three lines, split \"name (card number)\" into two columns, remove staff cards that start with 9, and total the fines by branch. Script it, don't click it. I use Excel on Windows and don't write code, so walk me through Power Query: each menu step, a clear name for it, and how next Friday's file gets in with one Refresh. End with a check that no fines were lost.",
+      "use": "chat",
+      "asks": [
+        "can't remember which filter i picked before exporting",
+        "same cleanup takes me two hours each friday",
+        "coworker gets other results with the same menus",
+        "how can a reviewer check what i did in excel"
+      ],
+      "listed": [
+        "https://agapow.substack.com/p/rules-of-thumb-for-analytics"
+      ]
+    },
+    {
+      "title": "Try it on ten rows first",
+      "aka": [
+        "Test on a small sample",
+        "Start with a few rows"
+      ],
+      "plain": [
+        "run it on a handful of lines and check by hand",
+        "don't let the formula loose on the whole file yet",
+        "a quick trial before the big job"
+      ],
+      "definition": "Run a formula, prompt or script on a handful of rows and check those yourself before using it on everything. Choose awkward rows on purpose, since easy ones rarely show the problem.",
+      "sentence": "Try it on ten rows first, and make sure two of them are in Portuguese.",
+      "method": "Process only ten varied rows, show input beside output so that I can check by hand, and wait for my approval before doing the rest.",
+      "prompt": "I have 6,500 hotel guest comments to sort into noise, bed, food, staff, price or other. Try it on ten rows first. Here are ten that I picked because they're difficult: [paste ten comments]. Show each comment with its label and how sure you are. Where two labels fit, ask me for a rule instead of choosing. After I correct you, write the final instructions for all 6,500.",
+      "use": "chat",
+      "asks": [
+        "about to have ai label 20000 comments and nervous about the cost",
+        "script ran for an hour and every result was wrong",
+        "will this find and replace ruin my price list",
+        "pasted a calculation down the entire column and got nonsense"
+      ],
+      "also": [
+        {
+          "field": "productivity",
+          "topic": "Assistants and automation"
+        }
+      ]
+    },
+    {
+      "title": "Check the top, the bottom and the middle",
+      "aka": [
+        "Head, tail and a random sample",
+        "Eyeball the first and last rows"
+      ],
+      "plain": [
+        "look at the beginning and the end and some lines in between",
+        "did the import cut off the last part",
+        "is there a stray total hiding under the list"
+      ],
+      "definition": "Look at the first rows, the last rows and some random ones after every import. Extra titles sit at the top, totals and cut-off lines at the bottom, and format changes somewhere in between.",
+      "sentence": "Check the top, the bottom and the middle; the last row of this file is the grand total.",
+      "method": "After loading data, show the first five, the last five and ten random rows, and report titles, totals, empty rows or format changes.",
+      "prompt": "temps.csv should hold one reading an hour from a hay barn for 2023, 2024 and 2025, so 26,304 rows. Check the top, the bottom and the middle in base R: print the first 6, the last 6 and 15 random rows with their row numbers, plus the row count and the first and last time stamp. Then explain how I would spot four problems there: a title line read as data, a total at the end, a file cut short, and a switch from Fahrenheit to Celsius halfway through.",
+      "use": "code",
+      "asks": [
+        "final line of my export says printed by admin",
+        "the download stopped at exactly 1000",
+        "the headings got read as a person",
+        "scrolled only through the start and the rest turned out blank"
+      ]
+    },
+    {
+      "title": "Calculate each figure only once",
+      "aka": [
+        "Calculate once, refer to it everywhere",
+        "One calculation, one place"
+      ],
+      "plain": [
+        "work out the total in one cell and point to it from the others",
+        "the same sum is typed in five sheets and they disagree",
+        "change it in one spot and everything follows"
+      ],
+      "definition": "Work out each number in one cell or function, and point to it everywhere else. If the same calculation lives in several places, someone will update one and miss the others.",
+      "sentence": "Calculate each figure only once: total revenue lives in Calc!C40, and every other sheet just points there.",
+      "method": "Find calculations that are repeated, keep one version of each in a clear place, and replace the others with references to it.",
+      "prompt": "In my wedding budget, the total cost appears three times. Summary!B4 has =SUM(Costs!D2:D60), Quote!C10 has =SUM(Costs!D2:D58)*1.1, and Chart!A2 has a typed 14,250. Calculate each figure only once. I do want to add 10% for surprises, but only in the quote. Tell me which differences look like mistakes, design a small Calc tab with subtotal, extra 10% and quote total, and give me the new formula for each of the three cells.",
+      "use": "chat",
+      "asks": [
+        "margin on the summary is 31 and on the detail page 29",
+        "had to update the tax in eleven locations",
+        "which of these three profit numbers is right",
+        "copied the same long addition onto each tab"
+      ],
+      "source": "https://www.stl-training.co.uk/download/forum/40296_FAST-Standard-02c-July-2019.pdf"
+    },
+    {
+      "title": "Link to the source, not to a link",
+      "aka": [
+        "No daisy chains",
+        "Don't link to links"
+      ],
+      "plain": [
+        "point straight to the cell where the number was typed",
+        "stop passing a value from sheet to sheet to sheet",
+        "I click through five tabs to find where it comes from"
+      ],
+      "definition": "Point every reference at the original cell, not at another cell that only repeats it. The origin is then one step away, and nothing breaks when a sheet in between is changed or removed.",
+      "sentence": "Link to the source, not to a link; Summary should read Inputs directly, not through Page 2.",
+      "method": "Replace references that pass through other cells with direct ones to the original cell, and list each chain you shortened.",
+      "prompt": "Our spreadsheet rule is: link to the source, not to a link. Write a Python script with openpyxl that checks rent_model.xlsx for it. Find cells whose whole formula is one reference, such as =Page2!D9, pointing to a cell whose formula is also just one reference. Print each chain from start to end and the direct formula that should replace it. Don't edit the file. Test it on a small workbook with one chain of three cells and one clean link.",
+      "use": "code",
+      "asks": [
+        "raised the price and page six never got it",
+        "this box says equals d4 and d4 says equals another box",
+        "someone removed a middle tab and everything broke",
+        "how do i trace a figure back faster"
+      ],
+      "source": "https://www.stl-training.co.uk/download/forum/40296_FAST-Standard-02c-July-2019.pdf"
+    },
+    {
+      "title": "Keep formulas shorter than your thumb",
+      "aka": [
+        "Rule of thumb for formulas",
+        "Short formulas"
+      ],
+      "plain": [
+        "if it is longer than my finger on the screen then split it",
+        "break one giant calculation into small steps",
+        "nobody can read this monster in the top bar"
+      ],
+      "definition": "A spreadsheet rule: if a formula is longer than your thumb held against the formula bar, divide it among labeled helper columns. Little pieces are easier to read, check and fix.",
+      "sentence": "Keep formulas shorter than your thumb; this one runs off the screen and nobody dares touch it.",
+      "method": "Break every long formula into short steps in labeled helper columns, each doing one thing, and confirm that the final result is unchanged.",
+      "prompt": "This prices a bus charter in dollars, and I'm scared to touch it:\n=IF(C2=\"weekend\",(B2*2.4+85)*1.15,B2*2.4+85)+IF(D2>40,120,0)+IF(E2=\"yes\",B2*0.3,0)\nB is miles, C the day type, D passengers, E toll roads. Keep formulas shorter than your thumb: split it into helper columns with clear headings and give me the formulas for row 2. For 100 miles, weekend, 45 passengers and tolls, the answer must still be 523.75.",
+      "use": "chat",
+      "asks": [
+        "inherited a cell with nine brackets at the end",
+        "wrote it last month and can't understand it now",
+        "how do i take apart this huge price calculation",
+        "one mistake in there and i would never find it"
+      ],
+      "source": "https://www.stl-training.co.uk/download/forum/40296_FAST-Standard-02c-July-2019.pdf"
+    },
+    {
+      "title": "Explain it in 24 seconds",
+      "aka": [
+        "24-second rule",
+        "If you can't explain the formula, split it"
+      ],
+      "plain": [
+        "can a coworker follow this calculation in under half a minute",
+        "say out loud what the cell does before you keep it",
+        "if it takes ages to describe then simplify it"
+      ],
+      "definition": "A test from a spreadsheet modeling standard: if a colleague can't follow your formula in 24 seconds, it is too complicated. The exact number matters less than the point, which is to simplify it.",
+      "sentence": "The 24-second rule killed my favorite formula, and the two columns that replaced it are easier on everyone.",
+      "method": "Explain each formula in two or three spoken sentences; if that is not possible, rewrite it in simpler steps and explain those.",
+      "prompt": "=SUMPRODUCT((B2:B200=\"Paid\")*(MONTH(A2:A200)=5)*(C2:C200>100)*C2:C200)\nExplain it in 24 seconds, about 60 spoken words, to Leilani, who knows SUM and IF and nothing else. A holds dates, B the status, C the amount in dollars. If you can't manage that, write a simpler version for Excel and Google Sheets and explain it instead. Also tell me what happens if the sheet holds May payments from two different years.",
+      "use": "chat",
+      "asks": [
+        "my replacement stared at one box for ten minutes",
+        "i can't tell the auditor what this sum does",
+        "is my math too clever for the team",
+        "teach me what k7 does so i can repeat it to my boss"
+      ],
+      "source": "https://www.stl-training.co.uk/download/forum/40296_FAST-Standard-02c-July-2019.pdf"
+    },
+    {
+      "title": "Read left to right, top to bottom",
+      "aka": [
+        "Flow left to right, top to bottom",
+        "Inputs left, results right"
+      ],
+      "plain": [
+        "lay out the sheet like a page in a book",
+        "put the things I type first and the answers at the end",
+        "no calculation should jump backward"
+      ],
+      "definition": "Arrange tabs, columns and formulas so that each step depends only on what came before it, like text on a page. Inputs sit on the left or at the top, results on the right or at the end.",
+      "sentence": "Our models read left to right, top to bottom, so why is the exchange rate hiding under the final total?",
+      "method": "Order the tabs and columns so that inputs come first, calculations next and results last, and flag any formula that looks backward.",
+      "prompt": "My toy rental workbook has these tabs, in this order: Profit, Old, Prices, Chart, Staff hours, Calculations, Notes. Profit uses Calculations. Calculations uses Prices, Staff hours and a discount rate typed at the bottom of Profit. Make the file read left to right, top to bottom: give me the new tab order with a reason for each, say where the discount belongs, and show me how to check that the profit figure hasn't changed.",
+      "use": "chat",
+      "asks": [
+        "have to scroll back and forth to follow my own budget",
+        "where should the profit tab go",
+        "someone put the rates under the totals",
+        "circular warning keeps popping up and i can't see why"
+      ],
+      "source": "https://www.stl-training.co.uk/download/forum/40296_FAST-Standard-02c-July-2019.pdf"
+    },
+    {
+      "title": "Never nest IFs",
+      "aka": [
+        "Avoid nested IFs",
+        "Flags instead of IFs"
+      ],
+      "plain": [
+        "stop putting one condition inside another inside another",
+        "use a small table instead of a pile of tests",
+        "too many brackets in my grading formula"
+      ],
+      "definition": "Replace stacked IF tests with a lookup table, yes-or-no columns or a function made for several conditions. A table row is easy to read and change, while the fifth bracket of a stacked formula is not.",
+      "sentence": "Never nest IFs for price bands; put the bands in a table and look them up.",
+      "method": "Replace stacked conditions with a lookup table or separate yes-or-no columns, keep the results identical, and test the values at each limit.",
+      "prompt": "Our parcel price in dollars, with the weight in kilograms in A2, is =IF(A2<=1,6,IF(A2<=3,9,IF(A2<=10,14,IF(A2<=25,22,35)))). The house rule is: never nest IFs. Give me a two-column table and one XLOOKUP that works in Excel 365 and Google Sheets. Exactly 3 kg must cost $9, and 3.1 kg must cost $14. Compare the old and new results for 0.5, 1, 3, 3.1, 10, 25 and 40.",
+      "use": "chat",
+      "asks": [
+        "my shipping cost cell checks seven weights one after another",
+        "adding one more discount level breaks the whole thing",
+        "a b c d f grades without a mile of code",
+        "one box asks ten questions in a row, is there a cleaner way"
+      ],
+      "caution": "A strict modeling-standard rule; one or two levels are often fine in everyday sheets.",
+      "source": "https://www.stl-training.co.uk/download/forum/40296_FAST-Standard-02c-July-2019.pdf"
+    },
+    {
+      "title": "Put the units in the label",
+      "aka": [
+        "Label your units",
+        "Always state the unit"
+      ],
+      "plain": [
+        "write kilograms or dollars in the column heading",
+        "is this number in thousands or not",
+        "nobody knows if that is minutes or hours"
+      ],
+      "definition": "Write kg, dollars, thousands or percent in every column heading, chart axis and total. The cells can then hold plain numbers that still calculate, and nobody has to guess the scale.",
+      "sentence": "Put the units in the label, or the crew will cut the rail 40 inches long instead of 40 centimeters.",
+      "method": "Add the unit and the scale to every column heading, axis and total, keep units out of the number cells, and ask when a unit is unclear.",
+      "prompt": "One row from the log of a small ferry in Norway: Distance 12.4, Speed 11, Fuel 380, Passengers 212, Fare 45, Delay 7. Put the units in the label. Suggest a new heading for each column, say which units you inferred from the values and which I must confirm with the captain, and show how the total row should be labeled.",
+      "use": "chat",
+      "asks": [
+        "engineer thought feet and we meant meters",
+        "chart says 42 and people reply 42 what",
+        "finance sent figures and i can't tell if they are millions",
+        "sheet mixes pounds and kilos without saying so"
+      ]
+    },
+    {
+      "title": "Mark temporary code clearly",
+      "aka": [
+        "Flag your quick fix",
+        "Make workarounds blindingly obvious"
+      ],
+      "plain": [
+        "make the test number bright red so it never goes out",
+        "leave a loud note on anything unfinished",
+        "remember to take out the patch later"
+      ],
+      "definition": "Make test values, workarounds and unfinished parts stand out, with a fixed word or a bright color, so that they can't slip into the final version. One searchable marker lets you find them all.",
+      "sentence": "Mark temporary code clearly: I just found a typed-in 5% that's been \"only for testing\" since spring.",
+      "method": "Label every test value, workaround and unfinished part with one searchable marker, the date, the owner and what will replace it.",
+      "prompt": "The exchange rate service behind our parking app is down until Thursday. In src/rates.py, return a fixed 1.08 USD per EUR so that we can keep working, and mark temporary code clearly: a comment that starts with TEMP-REMOVE, today's date, my initials (HK) and ticket 218. Show a red \"fixed rate\" banner on every page while it is active. Then add a check to our GitHub Actions workflow that fails the release build if TEMP-REMOVE appears anywhere in src/.",
+      "use": "code",
+      "asks": [
+        "sent the client a quote with my dummy price still in it",
+        "forgot i typed over the interest rate to try something",
+        "how do i find all the placeholders before launch",
+        "put in a hack at midnight and must undo it monday"
+      ],
+      "source": "https://www.stl-training.co.uk/download/forum/40296_FAST-Standard-02c-July-2019.pdf"
+    },
+    {
+      "title": "Make it explain itself",
+      "aka": [
+        "Self-explanatory spreadsheet",
+        "No instructions needed"
+      ],
+      "plain": [
+        "a stranger should understand the file without calling me",
+        "put the hints right where people type",
+        "headings so clear that nobody has to ask"
+      ],
+      "definition": "Build a file so that its labels, short notes and layout tell a stranger how to use it. The help sits beside the thing it explains, not in a separate manual that nobody opens.",
+      "sentence": "Make it explain itself, since the night shift has nobody to call.",
+      "method": "Improve labels, units, notes and layout until someone new can use this without help, then list the points where they would still get stuck.",
+      "prompt": "Volunteers at a food bank in a high school gym open my Google Sheet for the first time on a busy Saturday. The headings are Itm, Q1, Q2, Loc and X: item, boxes received, boxes given out, shelf, and use-by date. Make it explain itself. Give me better headings, a gray example row, a short hint for each column, dropdowns where people now type freely, and a warning that appears when more boxes go out than came in.",
+      "use": "chat",
+      "asks": [
+        "people phone me every week about the same order form",
+        "first timers get lost in our sign up sheet",
+        "my dad cannot work the budget i made",
+        "going on vacation and the team will be alone with this workbook"
+      ]
+    },
+    {
+      "title": "Sort the whole table, not one column",
+      "aka": [
+        "Select everything before you sort"
+      ],
+      "plain": [
+        "names moved but the phone numbers stayed where they were",
+        "put the list in order without mixing up the lines",
+        "keep each person's details together when I arrange by date"
+      ],
+      "definition": "Include every column when you sort, so that each row moves as one piece. If only one column moves, values end up beside the wrong records, and nothing in the sheet warns you.",
+      "sentence": "Sort the whole table, not one column, or Anders gets Ximena's allergies.",
+      "method": "Before reordering, make sure every column is included, add a row number so that the original order can be restored, and check a few rows afterward.",
+      "prompt": "I sorted only column A (last name) in an Excel list of 260 marathon helpers. Phone, shirt size, post, shift and email in B to F stayed where they were, and then I saved and closed it. Yes, I know: sort the whole table, not one column. Can it be repaired? I have a copy I emailed last week, with 240 of the names. Give me the steps in order, starting with what not to touch, and then a setup that prevents this.",
+      "use": "chat",
+      "asks": [
+        "ordered my guest list a to z and now the wrong people are vegetarian",
+        "excel asks about expanding something what do i click",
+        "grades ended up next to the wrong students",
+        "can i repair a scrambled address book"
+      ]
+    },
+    {
+      "title": "Aggregate before you join",
+      "aka": [
+        "Summarize first, then join",
+        "Sum before you merge"
+      ],
+      "plain": [
+        "add up the detailed list to one line per customer before matching it",
+        "my total got three times bigger after combining tables",
+        "squash the many lines into one first"
+      ],
+      "definition": "Bring a detailed table down to one row per key first, then join it. Otherwise each amount on the other side is repeated for every matching row, and the totals come out too high.",
+      "sentence": "Aggregate before you join: payments to one row per invoice, then match them to the invoices.",
+      "method": "Before joining, reduce each detailed table to one row per key, join those, and compare the totals with each original table.",
+      "prompt": "According to this PostgreSQL query, every region misses its sales target by miles:\nSELECT t.region, SUM(t.target_usd) AS target, SUM(s.amount_usd) AS sales\nFROM targets t JOIN sales s ON s.region = t.region AND date_trunc('month', s.sold_on) = t.month\nGROUP BY t.region;\ntargets has one row per region and month; sales has thousands. Explain why the target explodes. Then aggregate before you join: rewrite it with CTEs, keep regions without any sales, and add a query that compares both totals with the source tables.",
+      "use": "code",
+      "asks": [
+        "goal looks doubled when i put sales next to targets",
+        "one invoice has four payments and now it shows four times",
+        "ad spend repeats for each order that day",
+        "combining budget and expenses gives crazy amounts"
+      ]
+    },
+    {
+      "title": "Estimate first, then calculate",
+      "aka": [
+        "Predict the answer first"
+      ],
+      "plain": [
+        "guess roughly what the result should be before using the formula",
+        "if it comes out wildly different then something is wrong",
+        "do a quick sum in your head to catch silly mistakes"
+      ],
+      "definition": "Write down a rough expected figure before you run the real calculation. If the result is ten times higher or lower, you stop and look for the mistake instead of believing it.",
+      "sentence": "Estimate first, then calculate: 300 homes at about $9,000 each is under three million, so why does the sheet say 27?",
+      "method": "Before calculating, write a rough expected figure with the reasoning, then compare it with the exact result and explain any large gap.",
+      "prompt": "My car wash cleans 62 cars a day, uses 140 liters of water per car, opens 26 days a month and pays $3.80 per cubic meter. Estimate first, then calculate: a rough monthly cost with round numbers I could do in my head, then the exact figure. The water bill says $1,310. Is that close enough, or should I look for a leak or a wrong assumption?",
+      "use": "chat",
+      "asks": [
+        "my sheet says the trip costs 40000 and i nearly believed it",
+        "how would i notice a slipped zero",
+        "want a ballpark to hold the final figure against",
+        "chatbot gave me a price and i have no feeling if it's sane"
+      ]
+    },
+    {
+      "title": "Not obviously wrong does not mean right",
+      "aka": [
+        "Looks fine is not a test",
+        "Plausible is not proof"
+      ],
+      "plain": [
+        "the number seems reasonable but have you checked it",
+        "a believable answer can still be a mistake",
+        "prove it works instead of saying it seems good"
+      ],
+      "definition": "A reminder that many mistakes give believable numbers, so \"it looks reasonable\" is no check. Test the result against a known answer, a second method or a small case you can work out by hand.",
+      "sentence": "Not obviously wrong does not mean right, so run it on last year's figures, where we know the answer.",
+      "method": "Do not accept a result because it looks reasonable: test it on a known case, at the limits, and by a second method, and show me those tests.",
+      "prompt": "pay.py turns time sheets into weekly pay, and the output looks sensible. Not obviously wrong does not mean right. Don't change the code yet. Write pytest cases with the expected answer worked out by hand in a comment: 40 hours at $18 is $720; 45 hours, with overtime at 1.5 times, is $855; zero hours; a shift from 10 p.m. to 6 a.m.; a missing clock-out. Run them, and tell me which fail before you fix anything.",
+      "use": "code",
+      "asks": [
+        "total is about what i expected so can i send it",
+        "nothing crashed so the script is ok right",
+        "ai gave a sensible average but i never compared it",
+        "reviewer missed an error because the chart was pretty"
+      ]
+    },
+    {
+      "title": "A number on its own means nothing",
+      "aka": [
+        "Give it context",
+        "A number needs a comparison"
+      ],
+      "plain": [
+        "is 340 good or bad",
+        "put last year or the goal beside the figure",
+        "big or small compared with what"
+      ],
+      "definition": "Put a past value, a target, a similar group or a typical range beside every figure you report. Without one, the reader can't tell whether to be pleased, worried or neither.",
+      "sentence": "A number on its own means nothing; is 43 complaints a good month for a ferry line or a terrible one?",
+      "method": "Beside every figure, add the best available comparison, such as last year, a target or a similar group, and say what the comparison shows.",
+      "prompt": "Our secondhand uniform shop wants to tell parents: \"We handed out 340 items this semester.\" A number on its own means nothing. Write four versions, each with a different comparison: last year (260), our goal (400), the size of the school (850 students), and what the same clothes cost new (about $22 each). Say which version is the most honest, which could mislead, and which one to print.",
+      "use": "chat",
+      "asks": [
+        "boss says 3 percent and i don't know if i should cheer",
+        "we had 812 visitors is that a lot",
+        "how do i make this stat matter to parents",
+        "every slide has huge figures and nobody reacts"
+      ]
+    },
+    {
+      "title": "Round for the reader",
+      "aka": [
+        "Round the number",
+        "Drop the decimals"
+      ],
+      "plain": [
+        "say about 48 thousand instead of every last digit",
+        "nobody needs four digits after the point",
+        "make figures easy to remember in a speech"
+      ],
+      "definition": "Show only the digits a reader needs to get the point, and keep the full precision in the file. \"About 48,000\" is easier to remember and compare than \"47,861.37\".",
+      "sentence": "Round for the reader: say \"about a third\" on the poster and keep 33.7% in the table.",
+      "method": "Round figures in the text to the digits the reader needs, use the same rounding for numbers that are compared, and keep exact values in the source.",
+      "prompt": "I have to read this aloud at a harbor meeting: \"In 2026 the port handled 1,284,377 tons, up 6.8421% from 1,202,126 tons, at a cost of $9,118,204.55, or $7.0993 per ton.\" Round for the reader. Give me one version for listeners and one for the printed report, and tell me where rounding further would make this year and last year look the same.",
+      "use": "chat",
+      "asks": [
+        "my slide shows 33.3333 percent",
+        "how exact should i be when i talk to the town meeting",
+        "cents clutter my yearly budget page",
+        "can i shorten these amounts without lying"
+      ],
+      "caution": "Don't add up rounded figures; calculate with the full values and round at the end."
+    },
+    {
+      "title": "Give a range, not a number",
+      "aka": [
+        "Low, likely, high",
+        "Show the uncertainty"
+      ],
+      "plain": [
+        "tell me the best case and worst case and the most probable",
+        "an exact date sounds sure but you are guessing",
+        "between how much and how much"
+      ],
+      "definition": "Give a low, a likely and a high value instead of one exact-looking figure. The width shows how unsure you are, and it lets people prepare for the bad end.",
+      "sentence": "Give a range, not a number: tell the client six to nine weeks, most likely seven.",
+      "method": "Replace each single estimate with a low, likely and high value, say what would cause each end, and state how sure you are of the range.",
+      "prompt": "For our river cleanup, 120 people signed up. At the last three events, 55%, 70% and 62% of those who signed up came. How many sandwiches should I order? Give a range, not a number: low, likely and high, with the arithmetic. Then recommend one order size, knowing that a leftover sandwich costs us $4 and a hungry volunteer may not come back.",
+      "use": "chat",
+      "asks": [
+        "contractor says 11 weeks flat and i don't buy it",
+        "how many people will turn up so i can order food",
+        "client wants a price before i know the details",
+        "plan for a good month and a bad month"
+      ]
+    },
+    {
+      "title": "Forecasts are always wrong",
+      "aka": [
+        "The forecast is always wrong",
+        "Plan for the miss"
+      ],
+      "plain": [
+        "the prediction will miss so how far off could it be",
+        "have a plan B for when demand is higher than expected",
+        "don't bet everything on one line into the future"
+      ],
+      "definition": "A reminder that no prediction will be exactly right, so ask how wrong it is likely to be and what you will do then. It is a reason to prepare for error, not to stop predicting.",
+      "sentence": "Forecasts are always wrong, so tell me how wrong this one was last year.",
+      "method": "With every forecast, give its typical past error, a likely range, and what to do if the real value lands above or below it.",
+      "prompt": "We expect to sell 1,000 snow shovels this winter. Past winters, forecast then actual: 900 and 1,130; 950 and 720; 1,000 and 1,040; 980 and 1,250; 1,020 and 890. Forecasts are always wrong, so work out our average miss in shovels and turn it into a range. Then give me a plan for a weak, a normal and a strong winter. A shovel costs us $14, sells for $30, and a rush order takes ten days.",
+      "use": "chat",
+      "asks": [
+        "ordered exactly what the model said and ran out",
+        "last year the estimate was off by how much",
+        "what do i do if we sell half of what we hoped",
+        "supplier needs a firm order and i only have a guess"
+      ],
+      "caution": "A supply-chain teaching line; it means expect error, not that forecasting is useless."
+    },
+    {
+      "title": "Aggregate forecasts are more accurate",
+      "aka": [
+        "Forecast the group, not the item"
+      ],
+      "plain": [
+        "predict all colors together and divide them afterward",
+        "total sales are easier to guess than one size",
+        "ups and downs cancel out in a bigger pile"
+      ],
+      "definition": "Predict at the level of a whole product family, region or month, where random ups and downs partly cancel, and then share the total out among the items. Single items are usually harder to predict.",
+      "sentence": "Aggregate forecasts are more accurate, so predict all helmets first and split them by size afterward.",
+      "method": "Forecast the total for the group first, split it by recent shares, and compare that with forecasting each item separately.",
+      "prompt": "Our children's rain boot comes in 8 sizes and 4 colors, and most of the 32 versions sell 0 to 6 pairs a week. Forecasting each one alone is hopeless. Aggregate forecasts are more accurate, so write Python for boots.csv (week, size, color, pairs; two years): forecast total pairs for the next 8 weeks, then split them by each version's share of the last 26 weeks. Test it on the last 8 known weeks against 32 separate forecasts.",
+      "use": "code",
+      "asks": [
+        "guessing how many red size 38 we need is hopeless",
+        "each shop asks for its own figure and they are all off",
+        "how many of each flavor do i order knowing only the overall amount",
+        "tiny products jump around every week"
+      ],
+      "caution": "The total can be good while the split is poor, so check the error at both levels.",
+      "source": "https://www.dummies.com/article/business-careers-money/business/operations/the-fundamental-elements-of-forecasting-in-operations-management-162929/"
+    },
+    {
+      "title": "The further out, the worse the forecast",
+      "aka": [
+        "The farther out, the worse the forecast",
+        "The longer the horizon, the worse the forecast",
+        "Shorter horizons are more accurate"
+      ],
+      "plain": [
+        "next week is easier to predict than next year",
+        "how far ahead can I still trust this prediction",
+        "make the guess later when you know more"
+      ],
+      "definition": "Trust a prediction for tomorrow more than one for next summer, because more can change in between. Widen the range as you look further ahead, and delay the decisions that can wait.",
+      "sentence": "The further out, the worse the forecast, so book the tent now but order the food two weeks before.",
+      "method": "Widen the range for each step further ahead, say up to which date the forecast is still useful, and move decisions later where possible.",
+      "prompt": "Help me staff a campsite from April to September. Last year's guests: April 140, May 260, June 410, July 690, August 720, September 300. The further out, the worse the forecast, so don't give me one figure per month: give a narrow range for April and wider ones after that. One person can look after about 150 guests a month, and training takes three weeks. Which hires must I confirm now, which can wait, and when should we redo this?",
+      "use": "chat",
+      "asks": [
+        "ordering christmas stock in february feels crazy",
+        "five year plan with exact figures for year five",
+        "app shows rain in ten days should i cancel the picnic",
+        "can we decide closer to the date"
+      ],
+      "source": "https://www.dummies.com/article/business-careers-money/business/operations/the-fundamental-elements-of-forecasting-in-operations-management-162929/"
+    },
+    {
+      "title": "Beat last year first",
+      "aka": [
+        "Beat the naive forecast",
+        "Can you beat same-as-last-time?"
+      ],
+      "plain": [
+        "is the fancy prediction better than copying last year's number",
+        "compare the smart model with doing nothing clever",
+        "a lazy guess that every method has to top"
+      ],
+      "definition": "Compare any clever forecast with simply repeating the most recent value, or the one from the same season a year ago. If it can't do better, the extra method adds cost and no accuracy.",
+      "sentence": "Beat last year first, and then tell me about your neural network.",
+      "method": "Always include a simple forecast that repeats the last or same-season value, report both errors side by side, and recommend the complex one only if it clearly wins.",
+      "prompt": "A vendor says its AI forecast for our ice rink was \"90% accurate\". Visitors last winter, as actual, vendor, and same month a year earlier: November 2,100, 2,350, 2,050; December 4,800, 4,100, 4,650; January 3,900, 4,200, 4,000; February 3,000, 3,150, 2,700. My condition was: beat last year first. Work out the average miss for both methods, tell me which wins, and write a polite two-line reply to the vendor.",
+      "use": "chat",
+      "asks": [
+        "paid for forecasting software and it may be useless",
+        "just reused the july sales and got closer than the expert",
+        "how do i know if this ai prediction is any good",
+        "is 12 percent off good or bad"
+      ]
+    },
+    {
+      "title": "Tidy datasets are all alike",
+      "aka": [
+        "Tidy data is all alike",
+        "Every messy dataset is messy in its own way"
+      ],
+      "plain": [
+        "each file I get is broken in a new way",
+        "get all these different spreadsheets into the same simple layout",
+        "one standard shape makes every later step the same"
+      ],
+      "definition": "A saying by statistician Hadley Wickham: orderly data always has the same structure, while each untidy file goes wrong in a different way. So expect surprises in every file, but bring them all to one standard table.",
+      "sentence": "Tidy datasets are all alike, but every one of these six clinic files invented a new way to be awful.",
+      "method": "Describe what is wrong with each file separately, then bring them all to one table with a column per variable and a row per observation.",
+      "prompt": "Three bird clubs sent me their counts. Club A has species down the side and months across the top. Club B has one tab per month. Club C has a single column with text such as \"robin x 14, May\". Tidy datasets are all alike, so define the one target table first. Then write separate steps for each club's file, and a check that no bird gets lost on the way.",
+      "use": "chat",
+      "asks": [
+        "five towns sent their figures in five arrangements",
+        "one has months across the top and another has them as colors",
+        "my code breaks with each new supplier",
+        "where to begin when nothing lines up"
+      ],
+      "source": "https://tidyr.tidyverse.org/articles/tidy-data.html"
+    },
+    {
+      "title": "Most of the work is cleaning",
+      "aka": [
+        "80 percent of the work is cleaning",
+        "The 80/20 of data work"
+      ],
+      "plain": [
+        "fixing the data takes longer than the actual analysis",
+        "plan enough time to sort out the messy file",
+        "why am I still correcting spelling on day four"
+      ],
+      "definition": "Plan most of the time for finding, fixing and shaping the data, not for the final calculation. Saying so early stops people from expecting a chart an hour after they send the file.",
+      "sentence": "Most of the work is cleaning, so I'm quoting four days for the files and one for the charts.",
+      "method": "Estimate the time for finding, checking and fixing the data separately from the analysis, list the problems you expect, and say which to inspect first.",
+      "prompt": "Hedda wants \"a quick chart\" of 20 years of plum harvests by Friday. The sources are 11 paper notebooks, two spreadsheets with different field names, and some emails. I have 16 working hours. Most of the work is cleaning, and I need to explain that kindly. Split my hours over typing, matching names, checking odd values and drawing the chart. Say what to drop if it doesn't fit, and write a three-sentence reply to Hedda.",
+      "use": "chat",
+      "asks": [
+        "told my manager two days and i'm still deleting blanks",
+        "how long will it take to type in the old paper records",
+        "client thinks the graph is an hour of effort",
+        "quote for a job where the spreadsheet is a disaster"
+      ],
+      "caution": "The 80 percent figure comes from surveys and repetition, not a fixed law; shares vary widely.",
+      "listed": [
+        "https://blog.ldodds.com/2020/01/31/do-data-scientists-spend-80-of-their-time-cleaning-data-turns-out-no/"
+      ]
+    },
+    {
+      "title": "Data beats opinions",
+      "aka": [
+        "Data trumps opinions",
+        "Without data, you're just another person with an opinion"
+      ],
+      "plain": [
+        "stop arguing and look at the numbers",
+        "show me evidence for that claim",
+        "the loudest person should not decide"
+      ],
+      "definition": "Support each claim with facts that can be checked, or say plainly that it is an opinion. It moves a discussion from who is most certain to what can be measured.",
+      "sentence": "You two have argued about Sunday hours for a month; data beats opinions, so let's open for four Sundays and count.",
+      "method": "Mark each claim as supported by evidence or as opinion, and for the important opinions suggest the cheapest way to test them.",
+      "prompt": "Four remarks from our library meeting: \"Nobody borrows DVDs anymore.\" \"Teenagers only come for the wifi.\" \"We lose readers because we close at 5.\" \"The new chairs are ugly.\" Data beats opinions. Separate the testable claims from matters of taste. For each testable one, name a record we probably already have, the number that would prove it wrong, and how long the check takes. Keep it friendly, since the people who said it will read this.",
+      "use": "chat",
+      "asks": [
+        "boss is sure customers hate blue and i doubt it",
+        "two of us fight about opening sundays",
+        "how do i politely disagree with someone who goes by feeling",
+        "everybody swears the bus is always late is it true"
+      ],
+      "caution": "Often credited to W. Edwards Deming, but no reliable source shows he said it.",
+      "listed": [
+        "https://barrypopik.com/blog/a_person_without_data_is_just_another_person_with_an_opinion"
+      ]
+    },
+    {
+      "title": "Never cross a river four feet deep on average",
+      "aka": [
+        "Never cross a river that is on average four feet deep",
+        "Don't drown in the average"
+      ],
+      "plain": [
+        "the middle value looks safe but the worst case could ruin you",
+        "one bad spot is enough to sink you",
+        "check the extremes before you rely on a typical number"
+      ],
+      "definition": "A warning against relying on an average when the extremes can hurt you. A river with an average depth of four feet can still be over your head in places, so look at the worst case and the spread.",
+      "sentence": "Average flood height won't save the basement; never cross a river four feet deep on average.",
+      "method": "For any risky decision, look past the average: show the worst cases, how often they occur, and whether I could survive one.",
+      "prompt": "My workshop costs $7,500 a month to run and earns $9,000 in an average month, so a friend says I don't need savings. Never cross a river four feet deep on average. The last 12 months, in thousands of dollars: 14, 13, 12, 11, 9, 8, 3, 2, 4, 9, 11, 12. Find the longest bad stretch, work out how far below zero I'd be if it came first, and suggest a buffer. State your assumptions and what to ask an accountant.",
+      "use": "chat",
+      "asks": [
+        "our cash is fine in a normal month",
+        "the wind here is usually low so can i put up the big tent",
+        "mostly ten guests come but once it was ninety",
+        "most loans get repaid so should i lend out my savings"
+      ],
+      "listed": [
+        "https://towardsdatascience.com/never-cross-a-river-4-feet-deep-on-average-d1a8d1ec345c"
+      ]
+    },
+    {
+      "title": "Let the data speak for itself",
+      "aka": [
+        "Follow the data",
+        "Go where the data takes you"
+      ],
+      "plain": [
+        "look at the evidence without pushing it toward my favorite answer",
+        "don't hunt for numbers that prove me right",
+        "be open to a result I won't like"
+      ],
+      "definition": "Look at the evidence without forcing it to fit the answer you want. As a direction, it asks for neutral wording and for the findings that disagree with you, as well as the ones that don't.",
+      "sentence": "I had a slogan ready about happier drivers, but let the data speak for itself: they aren't happier.",
+      "method": "Report what the data shows before any preferred story, include results that go against it, and state the choices made in collecting and cutting it.",
+      "prompt": "I run a reading program for third graders and I'd love to say it works. Average test scores out of 100, before and after: 24 children in the program went from 61 to 68, and 22 children without it went from 60 to 66. Five more started the program and quit, and I left them out. Let the data speak for itself. Write two neutral paragraphs for our funders, quitters included, and point out any words in this message that show my bias.",
+      "use": "chat",
+      "asks": [
+        "director wants proof that the program works and i'm not sure it does",
+        "i keep dropping measurements that don't fit",
+        "how would this look to someone with no stake in it",
+        "writing about a study that came out the wrong way"
+      ],
+      "caution": "Data does not explain itself; choices of what to collect, cut and compare still need stating."
+    },
+    {
+      "title": "Give me the trend, not the snapshot",
+      "aka": [
+        "Show it over time",
+        "One point is not a trend"
+      ],
+      "plain": [
+        "one month tells me nothing so show the last two years",
+        "is it getting better or worse",
+        "don't only compare today with yesterday"
+      ],
+      "definition": "Show several periods in a row instead of a single value or a comparison of two dates. The direction and the usual wobble tell you more than where the number happens to be today.",
+      "sentence": "Give me the trend, not the snapshot: 81% on time could be the end of a slide or just one bad week.",
+      "method": "Show at least several periods in order for each key figure, mark known events, and describe the direction and the normal ups and downs.",
+      "prompt": "Every Monday I send the depot manager one line: \"Trucks on time last week: 81%.\" The answer came back: \"Give me the trend, not the snapshot.\" Here are 12 weeks in percent: 88, 87, 89, 86, 87, 85, 86, 84, 83, 84, 82, 81. Write a new weekly message of at most 40 words, with the direction, the size of the usual wobble and one question worth asking.",
+      "use": "chat",
+      "asks": [
+        "report says 72 percent this week and that's all",
+        "want to see if our waiting list keeps growing",
+        "seller shows one good quarter to get a higher price for the shop",
+        "are fewer bees coming each summer"
+      ]
+    },
+    {
+      "title": "Two points don't make a trend",
+      "aka": [
+        "Don't draw a line through two points"
+      ],
+      "plain": [
+        "it went up once so don't celebrate yet",
+        "this month against last month proves little",
+        "wait for more numbers before you panic"
+      ],
+      "definition": "Don't call a change a trend when you have only two values, since any two numbers are likely to differ. Collect more periods, or look further back, to see whether the direction holds.",
+      "sentence": "Complaints went from 9 to 12, and two points don't make a trend, so let's see May and June.",
+      "method": "Do not describe a change between two periods as a trend: add earlier or later periods, show the normal variation, and say what is still unknown.",
+      "prompt": "\"Bike theft soars 25%!\" says our newsletter draft, comparing 16 thefts in September with 20 in October. Two points don't make a trend. From November to August it was 14, 11, 17, 22, 15, 19, 21, 18, 13, 19. Is 20 unusual for our town? Write an honest headline and first sentence, and tell me what I'd need to see before I use the word \"rising\".",
+      "use": "chat",
+      "asks": [
+        "sales down from march to april should i fire the agency",
+        "my savings grew two weeks running am i on track",
+        "rents rose since last quarter and everyone shouts boom",
+        "how long until i can say it's growing"
+      ]
+    },
+    {
+      "title": "Answer the question that was asked",
+      "aka": [
+        "Answer first, extras later",
+        "Give them the number"
+      ],
+      "plain": [
+        "I asked for one number and got a lecture",
+        "say yes or no before the explanation",
+        "leave the other interesting stuff for later"
+      ],
+      "definition": "Give the requested figure clearly before adding other findings, charts or warnings. If the question can't be answered, say so at once, then offer what you can.",
+      "sentence": "Answer the question that was asked: how many seats are left, not how the booking system works.",
+      "method": "Put the direct answer in the first sentence, in the units I asked for, and keep anything extra to a short section after it.",
+      "prompt": "A client asked Ximena: \"How many of our 48 vans failed the spring inspection?\" The draft reply says: \"Inspections are complex. We changed garages in February, brake wear is seasonal, and two vans were sold. Overall we are pleased, though nine needed a second visit and three are still off the road.\" Answer the question that was asked, in two sentences with the number first. If the draft leaves the number unclear, say what Ximena has to check before sending.",
+      "use": "chat",
+      "asks": [
+        "my reports ramble and the manager loses patience",
+        "how many tents do we own is all they wanted",
+        "ai keeps giving me background i did not need",
+        "start my email with what they actually want to know"
+      ]
+    },
+    {
+      "title": "Anticipate the next question",
+      "aka": [
+        "Anticipate the follow-up",
+        "What will they ask next?"
+      ],
+      "plain": [
+        "have the answer ready before they bring it up",
+        "they will want to know compared with when",
+        "think of what the boss says after seeing this"
+      ],
+      "definition": "Add the obvious follow-up before anyone requests it, such as compared with when, in which group, and for what reason. One extra line often saves a second meeting.",
+      "sentence": "Anticipate the next question: if refunds doubled, the first thing they'll want to know is which store.",
+      "method": "After the main answer, predict the two or three most likely follow-up questions and answer them briefly, or say what data would be needed.",
+      "prompt": "Tonight I'm telling the parents of our swim club that fees go up from $42 to $47 a month. The reason: pool rent rose by $900 a month, and we have 180 swimmers. Anticipate the next question. List the five they are most likely to ask, in order, each with an answer of at most two sentences that uses only my numbers. Mark any I can't answer yet and name the figure I should look up.",
+      "use": "chat",
+      "asks": [
+        "always caught out in meetings when someone says why",
+        "gave the total and they wanted it per store",
+        "how will parents react when they read this letter",
+        "prepare me for the talk with the bank about our figures"
+      ]
+    },
+    {
+      "title": "Say what the data can't tell you",
+      "aka": [
+        "State the limits",
+        "Name the caveats"
+      ],
+      "plain": [
+        "be honest about the holes in the evidence",
+        "what do these numbers not show",
+        "which questions stay open after this survey"
+      ],
+      "definition": "Put the gaps, the missing groups and the unanswered points beside the findings, not in a footnote. It stops readers from using a result for something it never measured.",
+      "sentence": "We know how many people crossed the bridge, not why, so say what the data can't tell you before the mayor guesses.",
+      "method": "Next to the findings, list what this data cannot show, which groups are missing, and which conclusions would go too far.",
+      "prompt": "A sensor on our new river path counted 1,900 passes a week in May and 2,600 in June. The council wants to write that the path \"made residents healthier and cut car traffic\". There is no count from before the path opened, and the sensor can't tell one person passing twice from two people. Say what the data can't tell you, write three sentences the council can safely print, and name the one extra measurement that would help most.",
+      "use": "chat",
+      "asks": [
+        "newspaper wants to say our park cures stress",
+        "talked only to members so what about people who quit",
+        "report sounds too sure of itself",
+        "can i claim the new lights made the street safer"
+      ]
+    },
+    {
+      "title": "Show the pearls, not the oysters",
+      "aka": [
+        "Show the pearl, not the oysters",
+        "Don't show everything you found"
+      ],
+      "plain": [
+        "only bring the few results that matter",
+        "leave out the thirty charts that led nowhere",
+        "I don't need to see all the shells you opened"
+      ],
+      "definition": "Present the few findings that matter, not every chart and dead end on the way to them. You may open a hundred oysters to get two pearls, but the audience came for the pearls.",
+      "sentence": "Great digging, but show the pearls, not the oysters: three slides, and the other forty go in the appendix.",
+      "method": "Keep only the few findings that would change what the audience does, cut the rest, and list what was cut so that I can object.",
+      "prompt": "I have ten minutes with the board of a youth hostel, which can change one rule and pay for one repair. My findings: bookings are up 4%; groups cancel twice as often as single guests; most guests arrive on Fridays; 60% book by phone app; 31% of bad reviews mention the showers; the average guest is 24; groups that paid a deposit rarely cancel; July was hot. Show the pearls, not the oysters. Pick two or three, say why, and turn each into a slide title.",
+      "use": "chat",
+      "asks": [
+        "have 45 graphs and ten minutes",
+        "it took me weeks so i want to present all of it",
+        "audience was asleep by slide twenty",
+        "what can i cut from my thesis talk"
+      ],
+      "listed": [
+        "https://www.oreilly.com/library/view/storytelling-with-data/9781119002253/c01.xhtml",
+        "https://www.storytellingwithdata.com/blog/2021/8/16/exploring-data-is-different-than-explaining-data"
+      ]
+    },
+    {
+      "title": "Five-second rule for dashboards",
+      "aka": [
+        "At-a-glance test",
+        "Answer in five seconds"
+      ],
+      "plain": [
+        "can I see the main message as soon as the page opens",
+        "people look at the screen for a moment and walk on",
+        "what jumps out first on this report page"
+      ],
+      "definition": "A layout test: someone who opens the page should find its main message within about five seconds. If not, make the key number bigger, move it up, or remove things around it.",
+      "sentence": "It fails the five-second rule for dashboards: I stared for ten and still can't tell whether we're ahead.",
+      "method": "Make the main message readable within a few seconds: put the key figure large at the top left with its comparison, and remove whatever competes with it.",
+      "prompt": "Redesign dashboard.html (plain HTML, CSS and Chart.js) so that it passes the five-second rule for dashboards. It hangs in a school kitchen and answers one question: will today's 620 lunches be ready by 11:30? Right now it shows nine charts of equal size. Put lunches finished against plan at the top left, very large, with the word \"ahead\" or \"behind\". Keep three small items at most, and move the rest to details.html. It must be readable from 4 meters, without relying on color alone.",
+      "use": "code",
+      "asks": [
+        "our wall monitor has 22 charts and nobody looks",
+        "manager opens it and asks where to start",
+        "is my metrics display too busy",
+        "the driver should know if we are late while passing by"
+      ],
+      "caution": "A rule of thumb for layout, not a measured limit."
+    },
+    {
+      "title": "Numbers right, text left",
+      "aka": [
+        "Right-align numbers",
+        "Align numbers to the right"
+      ],
+      "plain": [
+        "make the columns line up so I can compare sizes",
+        "amounts should end at the same edge",
+        "why is my price list so hard to read down"
+      ],
+      "definition": "Set columns of numbers against the right edge and words against the left. With the same number of decimals, the digits then line up, so a bigger number looks longer.",
+      "sentence": "Numbers right, text left: centered prices make a $900 part look as big as a $90 one.",
+      "method": "Right-align number columns with the same number of decimals, left-align text, and match each heading to its column.",
+      "prompt": "The table in prices.html lists paper for a print studio: Code, Paper, Sheets, Weight (kg) and Price (USD). Restyle it with CSS only. Numbers right, text left: give number cells a class with text-align: right and font-variant-numeric: tabular-nums, align each heading with its column, and use one decimal for weight and two for price. Codes such as 00417 are labels, so they stay left. It must also fit a phone screen 360 pixels wide.",
+      "use": "code",
+      "asks": [
+        "centered everything and now it looks messy",
+        "the points in 4.5 and 12.25 don't sit under each other",
+        "tidy up this invoice so it is easy to scan",
+        "which side should the names go on"
+      ],
+      "caution": "Codes, zip codes and phone numbers are labels, not amounts, so keep them on the left."
+    },
+    {
+      "title": "Show your work so I can rerun it",
+      "aka": [
+        "Give me the steps, not just the answer",
+        "Give me the query"
+      ],
+      "plain": [
+        "let me repeat the calculation myself",
+        "I want the exact formulas and filters you used",
+        "don't only hand me the result"
+      ],
+      "definition": "A request for the formulas, code, filters and row counts along with the result, so that the work can be repeated and checked. A bare answer has to be trusted; a recipe can be tested.",
+      "sentence": "I believe you, Ignacio, but show your work so I can rerun it when the April file comes in.",
+      "method": "Along with the answer, give the exact formulas or code, every filter and definition used, and the row count after each step.",
+      "prompt": "I've attached returns.csv, our mattress returns for 2025: order_date, return_date, size, reason, refund_usd. What is the median number of days from order to return for each size? Show your work so I can rerun it: the code you ran, how you treated missing dates, how many rows you used and skipped, and the result as a small table. Then give me a spreadsheet formula so that I can check one size myself.",
+      "use": "chat",
+      "asks": [
+        "chatbot says 14 percent and i have no means to verify",
+        "consultant sent a pdf and nothing behind it",
+        "need to produce the same report next quarter alone",
+        "which lines did you skip when you added this up"
+      ]
+    },
+    {
+      "title": "Use code to do the math",
+      "aka": [
+        "Use code for the math",
+        "Compute it, don't estimate it",
+        "Run the calculation, don't guess"
+      ],
+      "plain": [
+        "don't let the chatbot add it up in its head",
+        "make it work out the real total from my file",
+        "the sum looks right but was it actually calculated"
+      ],
+      "definition": "Tell the AI to calculate with code or a formula on the real rows, not to write a number that merely looks likely. Language models can slip on arithmetic, while code that runs applies the same steps to every row.",
+      "sentence": "Use code to do the math, because yesterday it gave me two different totals for the same 40 receipts.",
+      "method": "Calculate every figure by running code or a formula on the actual data, show that code, and never write a number you did not compute.",
+      "prompt": "Use code to do the math on these invoices: $1,284.50, $97.20, $3,410.00, $58.75, $640.40, $12.99, $2,075.35, $410.10, $89.95. I need three numbers: the sum, the total with 8.25% sales tax added to each invoice and rounded to the cent, and the total if I tax the sum once instead. Show the code and its output. If you can't run code here, say so and give me spreadsheet formulas.",
+      "use": "chat",
+      "asks": [
+        "ai summed my 40 receipts and missed by 200 dollars",
+        "same question gives three different averages",
+        "can an assistant be trusted with long multiplication",
+        "want exact interest and not a believable one"
+      ],
+      "caution": "Correct code can still use the wrong rows or the wrong rule, so read what it does."
+    },
+    {
+      "title": "Tell me how many rows you read",
+      "aka": [
+        "Confirm you read the whole file",
+        "Prove you saw all of it"
+      ],
+      "plain": [
+        "did the chatbot look at my entire spreadsheet or just the start",
+        "say what you received before you analyze it",
+        "make sure nothing got cut off in the upload"
+      ],
+      "definition": "Make the AI report the number of rows, the columns, the date range and a total before it starts its analysis. If these don't match your file, it has seen only a part, and its answers can't be trusted.",
+      "sentence": "Before you summarize anything, tell me how many rows you read, because I sent 9,412.",
+      "method": "Before analyzing, report the number of rows and columns, the column names, the first and last date, and one total I can compare with my file.",
+      "prompt": "I've uploaded meters.xlsx, with monthly readings from 214 water meters for 2025. Before any analysis, tell me how many rows you read on each sheet, the column names, the first and last date, and the sum of the liters column. By my count there are two sheets with 2,568 readings in total. If you get something else, stop and say what's missing. If it matches, list the ten meters whose use grew most between January and December.",
+      "use": "chat",
+      "asks": [
+        "sent a year of orders and the answer only mentions january",
+        "ai skipped the second sheet and never said so",
+        "my csv is huge how do i know it went in",
+        "totals from the assistant are far too low"
+      ]
+    }
+  ]
+}

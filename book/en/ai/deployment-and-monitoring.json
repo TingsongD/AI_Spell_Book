@@ -1,0 +1,689 @@
+{
+  "topic": "Deployment and monitoring",
+  "art": "server",
+  "entries": [
+    {
+      "title": "LLMOps",
+      "aka": [
+        "large language model operations",
+        "GenAIOps"
+      ],
+      "plain": [
+        "everything needed to keep an ai app running well after launch",
+        "who watches the chatbot once it is live",
+        "from works on my laptop to works every day"
+      ],
+      "definition": "The day-to-day work of running language model apps for real users: testing prompts, releasing changes safely, watching quality, cost and speed, and fixing what breaks. It adapts older machine learning operations (MLOps) to prompts and rented models.",
+      "sentence": "The demo took a week; the LLMOps, meaning tests, logs, alerts and rollbacks, took the next two months.",
+      "method": "Plan for life after launch: how changes are tested, what is watched every day, who gets the alert, and how to undo a bad release.",
+      "prompt": "Our two-person team built an assistant that books driving lessons, and it goes live for nine schools in three weeks. Nobody owns it after launch. Give us the smallest sensible LLMOps setup: what to log, which five numbers to watch, how to test a prompt change, who reacts at night, how to roll back. Sort it into \"before launch\", \"first month\" and \"can wait\".",
+      "use": "chat",
+      "asks": [
+        "our gpt app broke after a model update who handles that",
+        "job posting asks for it what is it",
+        "versioning prompts logging cost and alerts",
+        "from demo to 10000 users",
+        "langsmith arize why do teams buy these"
+      ],
+      "listed": [
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "MLOps",
+      "aka": [
+        "machine learning operations"
+      ],
+      "plain": [
+        "how to keep a prediction model running after the data scientist leaves",
+        "retrain and release models without chaos",
+        "from notebook to something customers rely on"
+      ],
+      "definition": "The habits and tools for turning a trained model into something dependable: versioned data and code, automatic tests, repeatable releases, monitoring and retraining. It applies the ideas of DevOps to machine learning.",
+      "sentence": "They hired two data scientists and no one for MLOps, so every model dies on a laptop.",
+      "method": "Version the data, code and model together, automate tests before each release, and keep a quick way back to the previous version.",
+      "prompt": "Our demand forecast for wall paint runs from one notebook on Sunil's laptop, and Sunil leaves in five weeks. Plan the smallest MLOps setup two general developers can keep alive: versioned code and data, a weekly training run, a check that blocks a worse model, and a way back. Python, GitHub Actions, our existing Postgres. Say what we're knowingly skipping.",
+      "use": "code",
+      "asks": [
+        "our forecast lives on one laptop and nobody can rerun it",
+        "who gets paged when the recommender goes weird at night",
+        "tools to schedule weekly refits and roll back",
+        "hiring an engineer to look after algorithms",
+        "it was great in march and is terrible now"
+      ]
+    },
+    {
+      "title": "Trace",
+      "aka": [
+        "request trace",
+        "agent trace",
+        "distributed trace"
+      ],
+      "plain": [
+        "show me every step the ai took for this one answer",
+        "a recording of what happened from question to reply",
+        "find the exact point where it went wrong"
+      ],
+      "definition": "A step-by-step record of one request: the input, each model and tool call, what came back, and how long and how much each step took. It shows what the system did, not the model's private thoughts.",
+      "sentence": "Pull up the trace for that booking: the tool returned an empty list, and the model made up a time anyway.",
+      "method": "Record each step with its input, output, time and cost under one request ID, and leave out passwords and personal details.",
+      "prompt": "When our parking app's assistant gives a wrong price, we can't tell why. Add a trace to every request in the Python backend, using OpenTelemetry. One span each for the parking lot lookup, the model call, every tool call and the final reply, with model version, token counts and duration. Mask license plates and phone numbers before anything is stored. When a complaint comes in with a request ID, how do I find its trace?",
+      "use": "code",
+      "asks": [
+        "which call made my request take 40 seconds",
+        "customer complaint about reply 8812 so replay it",
+        "how many tokens did each stage use",
+        "bot looked up the wrong file where can i see that",
+        "waterfall view of one chat turn"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Prompt logging",
+      "aka": [
+        "prompt and response logging",
+        "LLM logging"
+      ],
+      "plain": [
+        "keep a record of what people asked and what the ai said",
+        "look back at the conversation that went wrong",
+        "save every question and reply"
+      ],
+      "definition": "Saving each request sent to a model together with its answer, the model version, time and cost, so problems can be found and quality reviewed later. Logs often catch private information, so they need limits.",
+      "sentence": "Without prompt logging we have nothing but a screenshot and an angry customer.",
+      "method": "Record each request, answer, version, time and cost, mask personal details before saving, and delete the records after a fixed period.",
+      "prompt": "Add prompt logging to our Express server's model calls. One Postgres row per request: ID, time, prompt version, model name, input and output tokens, cost in USD, milliseconds, finish reason, hashed user ID. Keep the prompt and answer in a separate table with emails and phone numbers masked, readable only by the support_lead role and deleted after 30 days. Write the log after the response is sent, so it never slows or breaks the reply. Test masking, deletion and a failed log write.",
+      "use": "code",
+      "asks": [
+        "customer swears the bot promised a refund how do i check",
+        "need transcripts to see why results got worse",
+        "what should i store from each llm call",
+        "can my employer see what i typed into the company assistant",
+        "debugging without any history is impossible"
+      ],
+      "caution": "Tell users that chats are stored, and check what your privacy notice and contracts allow."
+    },
+    {
+      "title": "Quality monitoring",
+      "aka": [
+        "production scoring",
+        "continuous evaluation"
+      ],
+      "plain": [
+        "keep checking whether the live answers are still good",
+        "look at a few real conversations every week",
+        "how would we notice if it got worse"
+      ],
+      "definition": "Regularly scoring a sample of real, live output, by people or by an automatic grader, so that a drop in quality is noticed early. Ordinary monitoring only tells you that the system is up and fast.",
+      "sentence": "Uptime was perfect all month, and quality monitoring still caught it giving the wrong refund rules since Tuesday.",
+      "method": "Score a random sample of live results each week against the same written checklist, and raise an alarm when the score drops.",
+      "prompt": "Our AI writes a short summary after every call to a bike courier office. We watch uptime, but nobody checks whether the summaries are right. Add quality monitoring as a nightly Python job. Pick 30 random calls and have a second model compare summary and transcript on four yes or no questions: right address, right parcel, nothing invented, next step named. Store the scores and send an alert when the weekly average falls five points below the first month. Every Friday, copy five graded calls to review.csv so that a person can check the grader.",
+      "use": "code",
+      "asks": [
+        "bot was good in june is it still",
+        "have a second model score 5 percent of the traffic",
+        "alert me when thumbs down go up",
+        "weekly read of random support answers",
+        "share of invented replies per day on a dashboard"
+      ],
+      "listed": [
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Data drift",
+      "aka": [
+        "input drift",
+        "feature drift",
+        "covariate shift"
+      ],
+      "plain": [
+        "the things people send us now look different from what we tested",
+        "new kinds of customers confuse the old system",
+        "the photos changed because the camera changed"
+      ],
+      "definition": "A change over time in what goes into a system, so that real inputs no longer look like the ones it was trained or tested on: new slang, new products, a different camera. The rules may be right, but the material isn't.",
+      "sentence": "Half the photos now come from the new drone, so that's data drift, and the crack detector never saw that angle.",
+      "method": "Compare recent inputs with the original test data, show which features changed most, and say whether quality dropped along with them.",
+      "prompt": "Our model finds cracks in bridge photos, and inspectors say it got worse this spring. Check for data drift. Compare the 2,000 training images with the 600 uploaded since March: brightness, resolution, camera model, distance, and embedding distance from a pretrained vision model. Use pandas and SciPy, one small chart per feature, sorted by size of change. A change in input doesn't always hurt, so also test accuracy on the 50 new photos I labeled in new_labels.csv.",
+      "use": "code",
+      "asks": [
+        "model trained before covid now fails",
+        "users write in spanish all of a sudden",
+        "new phone camera makes brighter pictures",
+        "average age of applicants changed",
+        "evidently ks test per column"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://www.lightly.ai/glossary/optimization-algorithms"
+      ]
+    },
+    {
+      "title": "Concept drift",
+      "aka": [],
+      "plain": [
+        "the same question now has a different right answer",
+        "what used to count as fraud is normal now",
+        "the rules of the world changed but the inputs look the same"
+      ],
+      "definition": "A change over time in the right answer itself. The inputs may look the same as before, but what they mean has changed, for example when buying twenty masks went from suspicious to ordinary.",
+      "sentence": "The orders look the same as last year's, but bulk buying isn't a fraud sign anymore, and that's concept drift.",
+      "method": "Check whether the correct answer for the same input has changed over time, and test old examples against fresh, recent labels.",
+      "prompt": "Two years ago we trained a model to flag urgent plumbing calls. Back then, low water pressure was minor. Since the city changed its pumps, it usually means a burst pipe within a day. Is this concept drift or data drift? Explain the difference with this case, say which old training labels to fix, and how dispatchers could report such changes in ten seconds.",
+      "use": "chat",
+      "asks": [
+        "spam used to be viagra and now it is crypto our filter lags",
+        "a luxury flat meant 500k before and it is ordinary today",
+        "people clicked masks in 2020 but nobody wants them now",
+        "same credit applicants but far more of them default since the layoffs",
+        "word sick became a compliment and my sentiment bot is confused"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ]
+    },
+    {
+      "title": "Model drift",
+      "aka": [
+        "model decay",
+        "performance decay",
+        "model degradation"
+      ],
+      "plain": [
+        "it was accurate last year and now it keeps missing",
+        "the predictions get worse month after month",
+        "when is it time to retrain"
+      ],
+      "definition": "A slow drop in how well a deployed model performs. The usual causes are changed inputs, changed right answers, or a change around the model, such as a new data source or a silent provider update.",
+      "sentence": "Nobody touched the forecast for a year, and model drift ate eleven points of accuracy.",
+      "method": "Track accuracy over time against real outcomes, find when the decline began, and say whether to retrain, fix the data or replace the model.",
+      "prompt": "Here's how often our laundromat demand forecast was within 10 percent of the truth: January 88, February 87, March 88, April 79, May 78, June 71, July 70. Is this model drift, or summer? In April a competitor opened next door, and in June we changed the opening hours. Tell me what each event would do to the numbers, which data would settle it, and whether to retrain now or wait. I check this once a month, so suggest a simple alarm rule.",
+      "use": "chat",
+      "asks": [
+        "our churn predictor hit 90 at launch and 71 today",
+        "how often do i need to refresh the recommendation engine",
+        "crop yield tool from 2021 is way off this season",
+        "nobody touched the code but it keeps losing accuracy",
+        "set an alarm for when my price estimator goes stale"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://roboflow.com/blog/glossary"
+      ]
+    },
+    {
+      "title": "Prompt drift",
+      "aka": [
+        "prompt decay"
+      ],
+      "plain": [
+        "the same instructions used to work and now they don't",
+        "my saved prompt gives worse answers since the update",
+        "little edits piled up until it stopped working"
+      ],
+      "definition": "When a prompt that worked well gives worse or different results over time, although nobody meant to change anything. Typical causes are a new model version, different incoming data or many small edits.",
+      "sentence": "It's prompt drift: same words, new model, and suddenly every reply opens with an apology.",
+      "method": "Run the same saved test cases today and compare them with earlier results, then change one thing at a time until the behavior returns.",
+      "prompt": "In May, this prompt gave me product texts of about 60 words in a dry, friendly tone. Now I get 120 words and three exclamation marks. I haven't touched it, so I suspect prompt drift after a model update. Below are the prompt, one text from May and one from today. Name the differences, guess which instruction the new version reads differently, and fix it with the smallest edit you can. Which five test cases should I keep for next time? [paste all three]",
+      "use": "chat",
+      "asks": [
+        "copy paste text that made perfect product blurbs in may is rubbish today",
+        "vendor swapped the model overnight and my format fell apart",
+        "five colleagues each added a sentence and now it rambles",
+        "my saved midjourney text gives another look in v7",
+        "weekly newsletter request slowly got worse and i dont know when it began"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Prompt versioning",
+      "aka": [
+        "prompt version control"
+      ],
+      "plain": [
+        "keep every old wording so i can go back",
+        "who changed the instructions and why",
+        "save prompts like code with a history"
+      ],
+      "definition": "Saving every change to a prompt with a number, a date, an author and a reason, so that you can compare results and go back. It treats the wording like code, because one changed sentence can change every answer.",
+      "sentence": "Check the prompt versioning: version 14 dropped the line about metric units, and complaints began the same day.",
+      "method": "Give every change to the instructions a version number, a reason and test results, and make it possible to return to any earlier one.",
+      "prompt": "Our prompts live as strings all over a Django project, and last week someone \"improved\" one with no record of it. Set up prompt versioning. Move each prompt into prompts/<name>/v001.md with a short header: author, date, reason, model, test score. Load them through one function, get_prompt(name, version=None). Write the version used into every request log. Add a check that fails the build if a released file is edited instead of copied to a new number.",
+      "use": "code",
+      "asks": [
+        "which wording was live on 3 march when the bot upset a customer",
+        "save each edit of my system message with a note",
+        "langfuse shows v12 and v13 side by side",
+        "our intern overwrote the good instructions how do i restore them",
+        "git for the texts we send to claude"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Prompt registry",
+      "aka": [
+        "prompt store",
+        "prompt management system"
+      ],
+      "plain": [
+        "one place where the whole team finds the approved prompts",
+        "stop copying instructions from old chat messages",
+        "change the wording without releasing the whole app"
+      ],
+      "definition": "A central place where a team keeps its prompts, with versions, owners and labels such as \"testing\" or \"live\". Apps fetch the current one from there, so the wording can change without a new software release.",
+      "sentence": "Don't paste it from chat; take the one marked live in the prompt registry.",
+      "method": "Keep each reusable prompt in one shared place with its purpose, owner, status, version and an example of good output.",
+      "prompt": "Eleven people at our knitwear studio share prompts through chat messages, and three versions of the size-chart one are going around. Plan a simple prompt registry in a spreadsheet, no new software. Which columns do we need, who may change a prompt marked \"live\", and how do we retire an old one? Fill in three sample rows. Keep the rules to half a page.",
+      "use": "chat",
+      "asks": [
+        "support sales and hr each keep their own bot texts in slack",
+        "one shelf for company approved ai requests",
+        "app should pull the live wording without a deploy",
+        "who owns the text behind the refund assistant",
+        "new colleague asks where our good chatgpt requests are"
+      ],
+      "listed": [
+        "https://langfuse.com/docs/glossary.md"
+      ]
+    },
+    {
+      "title": "Model registry",
+      "aka": [
+        "ML model registry"
+      ],
+      "plain": [
+        "one place that says which version is live",
+        "where did we save the good model",
+        "list of all our models with owner and status"
+      ],
+      "definition": "A shared record of a team's trained models: every version, the data and code behind it, its test results, and whether it is in testing, live or retired.",
+      "sentence": "Check the model registry before you panic; version 12 went live on Tuesday, and Zeynep approved it.",
+      "method": "Give every model version an entry with its data, code, test score, owner and status, and allow only one live version per task.",
+      "prompt": "We have seven odor models for a smart compost bin and three files called final.pt. Build a tiny model registry: one SQLite table with name, version, path, SHA-256, data snapshot, git commit, score, owner and status (candidate, live, retired), plus a Python command-line tool with register, promote, retire and show. Only one version per name may be live, and promote must fail if the file's hash has changed. Test both rules.",
+      "use": "code",
+      "asks": [
+        "file called final_v3_really_final.pkl and nobody knows what it learned from",
+        "auditor asks which algorithm scored applicants in june",
+        "how do teams approve a new one before customers see it",
+        "go back to last month's weights fast",
+        "three departments built the same classifier"
+      ]
+    },
+    {
+      "title": "Model version pinning",
+      "aka": [
+        "pinned snapshot",
+        "dated model version",
+        "pin the model version",
+        "version and pin your models"
+      ],
+      "plain": [
+        "keep using the exact same ai so the answers don't change",
+        "stop the provider from switching it under us",
+        "choose the dated one instead of the latest"
+      ],
+      "definition": "Naming one exact, dated model version in your settings instead of \"latest\", so that behavior doesn't change without warning. You then move to a newer version on purpose, after testing it.",
+      "sentence": "We never call \"latest\" in production; pin the model version and test the new one on the side.",
+      "method": "Fix the exact version of every model and tool, record it with each result, and test a newer one before switching.",
+      "prompt": "Search this repo for every place where we call a model by a floating name like \"latest\". Replace each with a dated version read from config/models.yaml, and make the app refuse to start if the name has no date. This is our model version pinning policy, so also add a weekly job that runs evals/ on the newest release and opens an issue with the score difference. Don't switch anything automatically.",
+      "use": "code",
+      "asks": [
+        "gpt 4o 2024 08 06 what is the date at the end for",
+        "answers changed on tuesday and we did not deploy anything",
+        "medical app must behave identically until we retest",
+        "claude sonnet alias or full id in the config",
+        "what happens when the old snapshot is retired"
+      ],
+      "caution": "Providers retire old versions, so put the shutdown date in your calendar.",
+      "listed": [
+        "https://oreilly.com/radar/what-we-learned-from-a-year-of-building-with-llms-part-ii"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Silent model update",
+      "aka": [
+        "unannounced model change",
+        "stealth model update"
+      ],
+      "plain": [
+        "same prompt but the answers changed overnight",
+        "did they swap the ai without telling us",
+        "it was fine last week and we changed nothing"
+      ],
+      "definition": "A change a provider makes to a model behind the same name without telling users, so the same prompt suddenly gives different results. Pinned versions and regular test prompts help you notice.",
+      "sentence": "Nobody touched the code, so my money is on a silent model update over the weekend.",
+      "method": "Run a fixed set of test prompts on a schedule, compare the results with saved ones, and warn me when they differ beyond normal variation.",
+      "prompt": "Since Monday our radio show's episode summaries come out twice as long and ignore our rule about exclamation marks. We changed nothing. Is this a silent model update? Give me a test I can finish in an hour: which old inputs to rerun, what to measure, how many repeats rule out ordinary randomness, and what to exclude on our side first.",
+      "use": "chat",
+      "asks": [
+        "my summaries got shorter since tuesday",
+        "the chatbot feels dumber lately is it just me",
+        "outputs stopped being valid json though our code is untouched",
+        "how can i prove the vendor altered something",
+        "our tone went from warm to stiff"
+      ],
+      "caution": "Rule out randomness, edited prompts and changed inputs before blaming the provider."
+    },
+    {
+      "title": "Model deprecation",
+      "aka": [
+        "model sunsetting"
+      ],
+      "plain": [
+        "they are switching off the ai version our app uses",
+        "how long until the old one stops working",
+        "notice that a model is going away"
+      ],
+      "definition": "A provider's announcement that a model will be shut down on a certain date. Until that day, often called retirement or end of life, it still answers; afterward, requests to it fail.",
+      "sentence": "Read the provider's model deprecation page once a quarter; we learned about the last one from an error message.",
+      "method": "Find every place that depends on a model due to shut down, list the date and the risk, and plan the replacement before then.",
+      "prompt": "Our provider announced a model deprecation: the model our code calls stops answering in 60 days. Search this repository for its name, including config files, tests, notebooks and docs, and show a table of file, line and what the call does. Move the name into one setting, MODEL_ID, and make startup fail with a clear message when it's missing. Don't switch models yet.",
+      "use": "code",
+      "asks": [
+        "got an email that it ends in october what do i do",
+        "will my scripts break when the vendor retires it",
+        "find every place in the repo with the outdated name",
+        "can we pay to keep the previous release alive",
+        "our chatbot started returning 404 not found"
+      ],
+      "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    {
+      "title": "Model migration",
+      "aka": [
+        "model swap",
+        "switching models"
+      ],
+      "plain": [
+        "move my app to a newer ai without breaking it",
+        "prompts that worked on the old one fail on the new one",
+        "compare results before and after the switch"
+      ],
+      "definition": "Moving an app from one model to another and adapting its prompts, settings and tests so the results stay as good. Changing the name alone is rarely enough, because models read instructions differently.",
+      "sentence": "Budget two weeks for the model migration, since the new one takes our instructions much more literally.",
+      "method": "Run my saved test cases on both models, show where results differ, and adjust the prompt for the new one before switching.",
+      "prompt": "Plan a three-week model migration for the chatbot that helps customers choose walking poles. It handles 1,900 chats a week, and we have 80 saved test chats with approved answers. The prompt runs to 1,400 words, all tuned for the old model. What do we test first with the prompt unchanged, which old instructions are worth trying to remove, how do we compare answers without knowing which model wrote them, what share of chats moves first, and which number would make us turn back?",
+      "use": "chat",
+      "asks": [
+        "should we jump to the latest release or wait",
+        "vendor b is cheaper how hard is it to change over",
+        "my formatting falls apart since i picked the other llm",
+        "run both side by side for a week first",
+        "who signs off that replies are still fine"
+      ]
+    },
+    {
+      "title": "Provider-agnostic design",
+      "aka": [
+        "model-agnostic design",
+        "vendor-agnostic design"
+      ],
+      "plain": [
+        "don't get stuck with one ai company",
+        "switch from one model maker to another with a setting",
+        "keep the rest of the code away from the vendor's library"
+      ],
+      "definition": "Building an app so the code talks to one neutral layer of your own, and the AI company behind it can be changed by a setting. It reduces lock-in, but features only one provider offers get harder to use.",
+      "sentence": "Provider-agnostic design paid off in April, when we moved half the traffic in one afternoon.",
+      "method": "Keep vendor-specific code in one adapter behind a neutral interface, so that changing the model provider is a configuration change.",
+      "prompt": "Refactor our TypeScript service toward provider-agnostic design. Eleven files import one vendor's SDK directly. Create an interface ChatModel with generate(messages, options) and stream(messages, options), plus our own message, tool-call and error types. Write an adapter for the current vendor and a fake one for tests, chosen by an environment variable. Where a feature exists only at this vendor, put it behind a supports() check. No behavior change; all current tests must pass. Show me the interface before you touch the eleven files.",
+      "use": "code",
+      "asks": [
+        "what happens to us if they double their prices",
+        "want a second llm as a backup when the first is down",
+        "our calls are scattered across 40 files and tied to a single sdk",
+        "boss hates depending on one supplier",
+        "can the cheap tasks go to a different firm"
+      ],
+      "caution": "Prompts still need retesting for each model. Swappable code doesn't mean equal answers."
+    },
+    {
+      "title": "AI gateway",
+      "aka": [
+        "LLM gateway",
+        "LLM proxy",
+        "model gateway"
+      ],
+      "plain": [
+        "one door that all our ai requests go through",
+        "keep the secret keys in one place",
+        "switch providers without touching every app"
+      ],
+      "definition": "A service that sits between your apps and the model providers. Every request passes through it, so keys, limits, logging, caching, fallbacks and choice of model are handled in one place instead of in every app.",
+      "sentence": "Take the provider key out of the mobile app and send everything through the AI gateway.",
+      "method": "Send every model call through one shared entry point that holds the keys, sets limits, logs usage and can switch providers.",
+      "prompt": "Four of our apps each keep their own copy of the provider key, and one leaked last month. Put a small AI gateway in front of them, in Go. It should check a token per app, add the real key, allow 60 requests a minute per app, log model, tokens and cost but never message text, and try the second provider if the first one fails twice. Keep the request format the apps already use. Write tests for a bad token, the limit and the switch.",
+      "use": "code",
+      "asks": [
+        "ten teams each have their own openai key and finance is angry",
+        "fall back to claude when gpt is down without code changes",
+        "put a monthly limit per department in a single spot",
+        "one log of everything our staff send to chatgpt apis",
+        "swap vendors for all fifteen tools in one afternoon"
+      ],
+      "caution": "It becomes a single point of failure, so run at least two copies.",
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://purplesec.us/resources/ai-security-glossary/"
+      ]
+    },
+    {
+      "title": "Canary rollout",
+      "aka": [
+        "canary release",
+        "canary deployment",
+        "staged rollout",
+        "phased rollout"
+      ],
+      "plain": [
+        "try the change on a few people before everyone gets it",
+        "let five percent of users go first",
+        "go live in small steps and stop if something breaks"
+      ],
+      "definition": "Releasing a change to a small share of users first, watching for problems, and widening it only if all is well. The name comes from canaries that miners carried to warn them of bad air.",
+      "sentence": "Do a canary rollout with the new prompt: five percent today, half on Thursday, everyone next week.",
+      "method": "Release to a small share first, name the numbers to watch and the limits that trigger a rollback, then widen in steps.",
+      "prompt": "We want to switch our ferry terminal's assistant to a new model. It answers about 4,000 travelers a day, busiest at dawn. Write a canary rollout plan with four steps, from 5 percent to everyone. For each step: how long it lasts, which three numbers we compare with the old model, the exact value that makes us go back, and who decides. Remember that 5 percent must include people who write in Turkish and Portuguese.",
+      "use": "chat",
+      "asks": [
+        "new checkout only for visitors in one city first",
+        "feature flag ramp 1 10 50 100 percent",
+        "miners took birds underground what has that to do with software",
+        "how do we switch our chatbot model without annoying all users",
+        "app store release to a slice of phones then wait"
+      ]
+    },
+    {
+      "title": "Champion-challenger test",
+      "aka": [
+        "champion-challenger testing"
+      ],
+      "plain": [
+        "let the new model compete with the current one before replacing it",
+        "keep the old one in charge while others try to beat it",
+        "give the rival a small slice of the traffic"
+      ],
+      "definition": "A comparison in which the model in use, the champion, keeps doing the real work while one or more challengers handle a small share or run in the background. A challenger takes over only if it clearly wins.",
+      "sentence": "The champion-challenger test ran all summer, and the old scorecard won by a hair.",
+      "method": "Keep the current version as the default, give the new one a small random share, and switch only if it beats a margin set in advance.",
+      "prompt": "Set up a champion-challenger test for 14 roadside motels with about 1,900 room-nights a week in total. The champion prices rooms with a simple rule; the challenger is a new model and gets 15% of room-nights, picked at random. Define one deciding measure, two warning signs that stop the test, and the winning margin. Is four weeks enough? State your assumptions.",
+      "use": "chat",
+      "asks": [
+        "bank wants to try a second credit scoring formula without risk",
+        "is the fancy version really better than what we have",
+        "90 percent stays and 10 percent goes to the newcomer",
+        "how long to run two fraud filters side by side",
+        "when do i crown the replacement"
+      ]
+    },
+    {
+      "title": "Pilot purgatory",
+      "aka": [
+        "proof-of-concept purgatory",
+        "POC purgatory"
+      ],
+      "plain": [
+        "our ai trial has been running for a year and nothing came of it",
+        "great demo but nobody ever launches it",
+        "stuck in testing forever"
+      ],
+      "definition": "When trial projects look promising but never become something people use every day, because nobody planned the budget, the owner, the data access or the decision that would end the trial.",
+      "sentence": "Half our projects are in pilot purgatory: the demo had a sponsor and the rollout didn't.",
+      "method": "For each trial, set an owner, a deadline, a success number and a decision to launch or stop, and point out what blocks daily use.",
+      "prompt": "Five of our AI trials are in pilot purgatory: photo inspection of chimneys (14 months), a call summarizer (9), quote drafts (8), a parts search (6), a route planner (4). Nobody owns any of them. Plan a one-hour meeting that ends with a decision on each: launch, stop, or one last test with a date. Give me the questions that expose the real blocker, and a rule for starting trials from now on.",
+      "use": "chat",
+      "asks": [
+        "seven experiments and zero in daily use",
+        "management loves the presentation then it dies",
+        "how do i get approval to roll it out to all branches",
+        "vendor keeps extending the free evaluation",
+        "set a date to kill it or ship it"
+      ]
+    },
+    {
+      "title": "Self-hosted model",
+      "aka": [
+        "self-hosting",
+        "on-premises AI",
+        "on-prem AI",
+        "on-premises deployment",
+        "local deployment"
+      ],
+      "plain": [
+        "run the ai on our own computers",
+        "keep everything in the building without using a cloud service",
+        "download a model and serve it ourselves"
+      ],
+      "definition": "A model you run on machines you control instead of calling a provider's service. Nothing has to leave your network, but you handle the hardware, updates, security and repairs. On-premises means the machines stand in your own building.",
+      "sentence": "The self-hosted model costs less per answer, until you count the person who gets up at night when it crashes.",
+      "method": "Plan for models and data to stay on hardware I control, with no outside calls, and include updates, backups, security and monitoring.",
+      "prompt": "A research station on a salt flat has power but no reliable internet, and its 25 staff want help searching 60,000 pages of manuals. Compare a self-hosted model with saving questions for the weekly satellite link. Size one server for five people asking at once: show the memory math for an open model of 8 billion parameters at 4 bits, then for one of 30 billion. List what we'd have to maintain ourselves, spare parts included, and mark which numbers are estimates.",
+      "use": "chat",
+      "asks": [
+        "factory floor has no outside connection but wants a chatbot",
+        "what graphics card do i need for a 30b at home",
+        "is buying hardware cheaper than paying per token",
+        "law firm it says nothing may go out",
+        "set up an open llm for twelve coworkers"
+      ],
+      "caution": "Open weights come with licenses. Check whether commercial use is allowed."
+    },
+    {
+      "title": "Managed model API",
+      "aka": [
+        "hosted model",
+        "hosted model API",
+        "model as a service"
+      ],
+      "plain": [
+        "use somebody else's ai over the internet instead of running my own",
+        "the provider looks after the machines and we just send requests",
+        "rent the brain and skip the hardware"
+      ],
+      "definition": "A model that a provider runs and that your software calls over the internet. They handle hardware, updates and scaling; you pay per use, send your data to them, and accept their limits and changes.",
+      "sentence": "Start on a managed model API, and only buy graphics cards when the monthly bill says so.",
+      "method": "Compare using a provider's model over the internet with running one ourselves: cost, privacy, speed, upkeep and what happens in an outage.",
+      "prompt": "Gustavo tunes pianos and wants an app that turns voice notes into invoices: maybe 25 notes a day, and he writes a bit of Python. Should he call a managed model API or run a small open model on his old desktop with 8 GB of memory? Compare the monthly cost, setup time, what happens to customers' names and addresses, and what he does when the internet is down in a village church. Recommend one and say what would change your mind.",
+      "use": "chat",
+      "asks": [
+        "pay per token instead of buying graphics cards",
+        "bedrock vertex or openai key which should my startup take",
+        "small team without a server admin wants to add ai",
+        "is my data safe if the computing happens at anthropic",
+        "calling claude from my website with a key"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+      ]
+    },
+    {
+      "title": "Private cloud deployment",
+      "aka": [
+        "VPC deployment"
+      ],
+      "plain": [
+        "our own fenced off corner of a cloud provider",
+        "use the model without sending anything over the open internet",
+        "rent servers that nobody else can reach"
+      ],
+      "definition": "Running a model inside a separate, closed-off part of a cloud provider's network that only your organization can reach, often called a virtual private cloud (VPC). You rent the machines, but traffic stays off the public internet.",
+      "sentence": "Compliance approved the private cloud deployment once the traffic stopped crossing the public internet.",
+      "method": "Put the model in an isolated network with no public address, allow access only from approved services, and log every connection.",
+      "prompt": "Write Terraform for a private cloud deployment of an open-weight model on AWS: one VPC with two private subnets, no public IP addresses, a GPU instance running vLLM behind an internal load balancer, port 443 open only to our app's security group, model files in S3 reached through a VPC endpoint, logs kept 30 days. Use variables for region and instance type. Add a rough monthly cost as a comment and list what to check before apply. Don't create anything; I'll review the plan first.",
+      "use": "code",
+      "asks": [
+        "security team says no public api but we own no hardware",
+        "can amazon or azure host it just for us",
+        "keep the llm behind our vpn",
+        "bank regulator asks how the connection is isolated",
+        "block the chatbot's machine from calling out"
+      ],
+      "caution": "Some vendors use the phrase for hardware reserved for one customer. Ask which kind they mean."
+    },
+    {
+      "title": "On-device AI",
+      "aka": [
+        "on-device inference",
+        "edge AI"
+      ],
+      "plain": [
+        "ai that works on my phone with no signal",
+        "the picture never leaves the camera",
+        "run it on the gadget instead of the internet"
+      ],
+      "definition": "Running the model on the phone, watch, camera or other device itself instead of a distant server. It works offline, reacts quickly and keeps data at hand, but the model must be small enough for the battery and memory.",
+      "sentence": "On-device AI means the hearing aid can still filter out traffic when the phone has no bars.",
+      "method": "Run the model on the device itself, keep it small, work without a connection, and send nothing out unless I ask for it.",
+      "prompt": "Prototype on-device AI for a beach lifeguard's Android phone: the camera counts swimmers past the buoy line with no network at all. Kotlin, CameraX, a small LiteRT object detector under 10 MB. Aim for 8 frames a second on a midrange phone and at most 10% battery per hour, and show both on a debug screen. Save no images. Put a plain warning on the main screen that this is only an aid and never replaces watching the water. Compare three detectors first and wait for my pick.",
+      "use": "code",
+      "asks": [
+        "hikers need plant recognition where there is no coverage",
+        "can a doorbell recognize my dog without uploading",
+        "live translation in airplane mode",
+        "which laptops have a chip for assistants",
+        "baby monitor that doesn't send video anywhere"
+      ]
+    },
+    {
+      "title": "Inference endpoint",
+      "aka": [
+        "model endpoint",
+        "serving endpoint"
+      ],
+      "plain": [
+        "the web address my program calls to use the model",
+        "put my trained model online so other apps can ask it",
+        "where do i send the request"
+      ],
+      "definition": "The web address where an app sends its input and gets the model's answer back. Behind it run the machines that load the model, check who is calling and scale up when requests pile up.",
+      "sentence": "The staging inference endpoint is up, so point your app at that and leave production alone.",
+      "method": "Serve the model behind one documented address with authentication, input checks, timeouts, clear errors and a health check.",
+      "prompt": "Turn our soup-kit photo checker into an inference endpoint with FastAPI and the PyTorch file checker.pt. POST /v1/predict takes a JPEG up to 5 MB and returns label, score and model version as JSON. Load the model once at startup, require an API key header, time out after 3 seconds, and return 415 for the wrong file type and 413 for oversized files. Add /health, which answers OK only when the model is loaded, plus a test for each error.",
+      "use": "code",
+      "asks": [
+        "got a key and a url from the vendor now what",
+        "my classifier sits in a notebook how can the website reach it",
+        "why does the first call after lunch take thirty seconds",
+        "what does a 429 from the server mean",
+        "expose predictions to the mobile team"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1033 @@
+{
+  "topic": "Game development",
+  "art": "target",
+  "entries": [
+    {
+      "title": "Game engine",
+      "aka": [],
+      "plain": [
+        "the program people use to make video games",
+        "ready-made graphics and sound and physics so I don't start from zero",
+        "which software should a beginner use to build a game"
+      ],
+      "definition": "Software that supplies the parts most games need, such as graphics, physics, sound, input and an editor, so you write only what is special about yours. Unity, Unreal and Godot are well-known ones.",
+      "sentence": "Don't write your own game engine for a game about folding blankets; pick one and finish the game.",
+      "method": "Compare the options by the game's type, target devices, team skills, license and community size, and build one tiny test before committing.",
+      "prompt": "Which game engine suits us? Two beginners, one knows a little Python, evenings only, six months. The game: a 2D story about running a hotel reception at night, mouse control, for Windows and the web. No money for licenses. Compare Godot, Unity and GameMaker on learning time, 2D tools, web export and terms of use, and say what to check on their sites because it changes. Recommend one and give us an exercise for the first weekend.",
+      "use": "chat",
+      "asks": [
+        "unity or godot or unreal for my first project",
+        "my son wants to make his own mario",
+        "i do not want to program light and shadows from scratch",
+        "free tool to build a 3d shooter",
+        "which one exports to phone and switch"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Delta time and fixed timestep",
+      "aka": [
+        "Delta time",
+        "Fixed timestep",
+        "Frame-rate independence"
+      ],
+      "plain": [
+        "the game runs twice as fast on my friend's computer",
+        "movement should be the same at 30 and at 144 pictures a second",
+        "jumps are higher on slow machines"
+      ],
+      "definition": "Two ways to keep a game's speed the same on every computer. Delta time multiplies movement by the seconds since the last frame; a fixed timestep runs the physics in equal small steps, whatever the frame rate.",
+      "sentence": "You forgot delta time, so on Samir's 144-hertz screen the train arrives in less than half the time.",
+      "method": "Multiply movement by the time since the last frame, run physics in equal fixed steps, and test at 30, 60 and 144 frames a second.",
+      "prompt": "On a fast computer my cargo bike flies across the map; on my old laptop it crawls. It's plain JavaScript with canvas: every frame adds 4 to x, and gravity adds 0.5 to the falling speed. Fix it with delta time and a fixed timestep of 1/60 second for the physics, smooth drawing in between, and a limit so a background tab doesn't cause a huge jump. Add a key that fakes 20 frames a second. The jump height must come out the same.",
+      "use": "code",
+      "asks": [
+        "my character runs faster on a gaming pc",
+        "multiply speed by time in unity update",
+        "bullet passes through walls when fps is low",
+        "should i put movement in fixedupdate",
+        "lag makes my player jump farther"
+      ]
+    },
+    {
+      "title": "Sprite",
+      "aka": [
+        "2D sprite",
+        "Game sprite"
+      ],
+      "plain": [
+        "a flat picture of a character that moves around in a game",
+        "small drawings for walking and jumping",
+        "how do I get my drawn hero into the level"
+      ],
+      "definition": "A 2D image used for a character, enemy or object in a game. Several frames shown quickly make it move; they are usually packed into one picture, called a sprite sheet or atlas.",
+      "sentence": "Give me one walking sprite with eight frames, facing right, and I'll flip it for the other direction.",
+      "method": "Show the subject from one fixed side view on a plain background, with a clear silhouette, the same size in every frame and no shadow on the ground.",
+      "prompt": "Game sprite of a ferry deckhand in an orange life vest and rubber boots, side view facing right. Six frames of a walk cycle in one row, same height and same ground line in every frame, arms and legs clearly apart. Flat colors, thick dark outline, light from the top left. Plain white background, even spacing, no text, no shadows. 3:1.",
+      "use": "image",
+      "asks": [
+        "how do i cut a sheet of poses into single frames",
+        "my drawn cat has a white box around it in the game",
+        "import png hero into godot",
+        "free 2d characters for my platformer",
+        "flip the character when it walks left"
+      ],
+      "caution": "Check the frames one by one: image tools often change a hand, a boot or the height between them."
+    },
+    {
+      "title": "Pixel art",
+      "aka": [
+        "Pixel graphics"
+      ],
+      "plain": [
+        "blocky pictures like old video games",
+        "drawings where you can see every little square",
+        "small images with only a few colors"
+      ],
+      "definition": "Images drawn at very low resolution, so each square dot is visible and placed on purpose. Artists work with few colors on a small grid, such as 32 by 32, and enlarge it without blurring.",
+      "sentence": "The pixel art looks blurry because you scaled it 1.5 times; use whole numbers like 2 or 3.",
+      "method": "Draw on a small grid with one consistent square size, at most 16 colors, hard edges without blur, and clear silhouettes.",
+      "prompt": "Pixel art background for a side-view game, drawn on a 320 by 180 grid and enlarged with hard edges: a fish market before sunrise, wet stone floor, crates of ice, three stalls with striped awnings, a gull sitting on a weighing scale. Sixteen colors, mostly navy, teal and pale orange. Every square the same size, no blur, no gradients, no text. 16:9.",
+      "use": "image",
+      "asks": [
+        "16 by 16 drawing of a sword",
+        "my drawing gets blurry when i scale it up",
+        "aseprite tutorial for beginners",
+        "retro nintendo style portrait of my dog",
+        "turn a photo into chunky squares"
+      ],
+      "caution": "Image tools often mix square sizes. Shrink the result to its true grid, then enlarge it without smoothing."
+    },
+    {
+      "title": "Tilemap",
+      "aka": [
+        "Tile map",
+        "Tile-based level"
+      ],
+      "plain": [
+        "build a level from small square pieces",
+        "the same ground block repeated many times",
+        "a grid where each number means grass or water or wall"
+      ],
+      "definition": "A level built from a grid of small repeated pictures, such as grass, water and wall. The map stores only which picture goes where, so large worlds take little memory and are quick to edit.",
+      "sentence": "Cut the boat shed into twelve pieces for the tilemap instead of one big picture, then we can reuse the planks.",
+      "method": "Build the level from a grid of equal squares, keep ground, walls and decoration on separate layers, and mark which squares are solid.",
+      "prompt": "Write a tilemap loader for Phaser that reads a Tiled JSON file of a scrapyard level: 60 by 40 tiles of 16 pixels. Layers: ground, wrecks (solid), decoration, and an object layer with the start position and five gloves to collect. The player must not get stuck on the seams between tiles. Include a 10 by 8 example map.",
+      "use": "code",
+      "asks": [
+        "paint my platformer map with grass blocks",
+        "thin lines appear between my ground squares",
+        "how was the first zelda world made",
+        "tiled editor export to phaser",
+        "make a big world without one huge picture"
+      ]
+    },
+    {
+      "title": "Hitbox",
+      "aka": [
+        "Collider",
+        "Collision box"
+      ],
+      "plain": [
+        "the invisible box around a character that counts as being touched",
+        "I got hit but it didn't even reach me",
+        "smaller shape than the picture so near misses feel fair"
+      ],
+      "definition": "An invisible shape, usually a box or circle, that a game uses to decide whether something was hit or touched. It is simpler than the visible picture and often a little smaller, so close calls feel fair.",
+      "sentence": "Players swear the forklift never touched them, so shrink its hitbox a bit.",
+      "method": "Use simple shapes slightly smaller than the visible subject for damage and slightly larger for pickups, and add a view that draws them.",
+      "prompt": "Players of our judo game complain that throws connect from too far away. In Godot 4, add one hitbox for the grabbing hands, active only in frames 6 to 9 of the animation, and one body shape that can be grabbed. A grab counts once, not on every frame. F3 shows all shapes, hands red, body green.",
+      "use": "code",
+      "asks": [
+        "bullets hit the air next to my enemy",
+        "sword swing does not register",
+        "the player gets stuck on corners",
+        "draw red outlines to see what counts as contact",
+        "my bird dies although it did not touch the pipe"
+      ]
+    },
+    {
+      "title": "Physics engine",
+      "aka": [],
+      "plain": [
+        "make things fall and bounce and roll like in real life",
+        "boxes that tumble when you knock them over",
+        "I don't want to calculate gravity myself"
+      ],
+      "definition": "The part of a game, or a separate library, that works out gravity, pushes, friction and bouncing. Objects it moves are called rigid bodies: you give them a mass and a shape, and it does the rest.",
+      "sentence": "Let the physics engine handle the falling crates, but move the elevator yourself or it'll wobble.",
+      "method": "Give moving objects sensible mass, friction and bounce, keep their shapes simple, and move them with forces instead of setting positions.",
+      "prompt": "Stack wool blankets on an office chair until the tower falls: that's my whole game. Use Matter.js as the physics engine in plain JavaScript. A blanket drops from the pointer on each click, and the chair rolls a little when hit from the side. Keep 40 blankets stable at 60 frames a second, and let resting ones sleep. The score is the height after two quiet seconds. Put the numbers I should play with at the top of the file.",
+      "use": "code",
+      "asks": [
+        "angry birds style tower that collapses",
+        "how do i let a ball roll down a hill in js",
+        "box2d or matter js",
+        "stacked crates shake and explode",
+        "make cloth or rope swing in my game"
+      ]
+    },
+    {
+      "title": "Raycast",
+      "aka": [
+        "Ray casting"
+      ],
+      "plain": [
+        "shoot an invisible line and see what it touches first",
+        "is there ground under my feet",
+        "can the guard see the player or is a wall in between"
+      ],
+      "definition": "Sending an invisible straight line from a point in a direction and asking what it hits first, and how far away. Games use it for line of sight, aiming, clicks on 3D objects and checking for ground.",
+      "sentence": "Do a quick raycast from the guard's eyes to the player, and if it hits a wall first, stay calm.",
+      "method": "Send a line from the right starting point with a maximum distance, ignore the sender's own shape, and draw it on screen while testing.",
+      "prompt": "My guard spots the player straight through walls, because Guard.cs only checks the distance. Add a raycast in Unity from eye height to the player's chest, up to 12 meters, that is stopped by walls and closed doors but not by glass or the guard's own collider. Draw the line in the Scene view, red when blocked and green when clear.",
+      "use": "code",
+      "asks": [
+        "which object did the player click on in 3d",
+        "laser gun should stop at the first wall",
+        "can the car see an obstacle ahead",
+        "my character floats because i cannot tell if it stands",
+        "line of sight for a security camera in unity"
+      ]
+    },
+    {
+      "title": "Player controller",
+      "aka": [
+        "Character controller"
+      ],
+      "plain": [
+        "code that makes the hero walk when I press a key",
+        "turn the joystick into movement",
+        "walking and stopping feel slippery"
+      ],
+      "definition": "The code that turns keys, touches or a gamepad into a character's movement, such as walking, jumping and stopping. Small numbers in it, like acceleration and jump height, decide how the game feels.",
+      "sentence": "The player controller still reads the keyboard directly, so the gamepad does nothing.",
+      "method": "Separate reading input from moving the character, expose speed, acceleration and jump height as settings, and support keyboard, gamepad and touch.",
+      "prompt": "Write a player controller in GDScript for Godot 4: a drywall installer carrying a ladder, side view. Walking speed is 120 pixels a second, reached in 0.15 seconds, with a stop in 0.1. With the ladder, slower and no jumping. I set the jump height in pixels and the time to the top, and you work out the gravity. Keyboard and gamepad go through the input map, and every number can be edited in the Inspector.",
+      "use": "code",
+      "asks": [
+        "my character keeps sliding after i let go of the key",
+        "the jump of my cat feels floaty like on the moon",
+        "make the hero move with wasd",
+        "double jump and dash in godot",
+        "first person walking gets stuck on stairs"
+      ]
+    },
+    {
+      "title": "Prefab",
+      "aka": [],
+      "plain": [
+        "make one enemy and reuse it a hundred times",
+        "fix the street sign once and every street sign in the level is fixed",
+        "a saved template for things in my level"
+      ],
+      "definition": "A saved template of a game object with its parts, settings and scripts, used to place many copies. Edit the template and every copy follows. The word comes from Unity; Godot uses scenes the same way.",
+      "sentence": "Make the goggles a prefab before you place thirty of them, or you'll be editing thirty objects tomorrow.",
+      "method": "Save each repeated object as one template, keep differences as small overrides, and change the template instead of single copies.",
+      "prompt": "Explain Unity's prefab system to me with a parking meter: post, screen, coin slot, price sign. I've copied the meter 18 times by hand, and now every sign needs a new font. Show me step by step how to turn it into a prefab without losing the different prices, and when to use a variant instead. Then write an editor script that swaps my 18 copies for real instances in the same positions.",
+      "use": "code",
+      "asks": [
+        "changed the color of one tree and now i must edit 300",
+        "unity blue icon in the hierarchy what is it",
+        "drag the same coin into every level",
+        "bullet blueprint that my gun can create",
+        "override health on one copy only"
+      ]
+    },
+    {
+      "title": "Spawning",
+      "aka": [
+        "Spawn"
+      ],
+      "plain": [
+        "new enemies keep appearing at the edge",
+        "put the player back after dying",
+        "drop a fresh item every thirty seconds"
+      ],
+      "definition": "Making something appear in a running game, such as an enemy, an item or the player. Bringing a player back after losing is called respawning; sending enemies in planned groups gives you waves.",
+      "sentence": "Stop spawning drones right on top of the player, give them at least half a screen of distance.",
+      "method": "Make new objects appear out of sight and away from the player, limit how many exist at once, and reuse old ones.",
+      "prompt": "Angry geese enter my campsite level in waves. Write the spawning in C# for Unity: a ScriptableObject lists each wave with type, number, pause and side of the map. Never closer than 6 meters to the player, never inside a tent or a tree, and at most 25 at once; the rest wait. Reuse objects from a pool. When a wave is gone, a ten-second break follows. Fill in five sample waves that get harder.",
+      "use": "code",
+      "asks": [
+        "zombies should pop up in waves",
+        "my character comes back inside a wall",
+        "instantiate coins at random places",
+        "how do i keep new monsters away from the player",
+        "boss appears when the door closes"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Enemy AI",
+      "aka": [
+        "NPC behavior",
+        "Game AI"
+      ],
+      "plain": [
+        "make the guard walk around and chase me",
+        "opponents that don't feel stupid",
+        "how do computer players decide what to do"
+      ],
+      "definition": "The rules that decide what computer-controlled characters do: patrol, chase, hide or attack. It is usually simple logic, not machine learning, and its aim is an interesting opponent, not an unbeatable one.",
+      "sentence": "The enemy AI sees you through walls and never misses, and that isn't hard, it's annoying.",
+      "method": "Give each character a few clear states, let it sense only what it could really see or hear, and add reaction time and mistakes.",
+      "prompt": "Design the enemy AI for a night guard in a zoo who hunts the player, an escaped parrot. States: patrol, suspicious, chase, give up. The guard sees a 70-degree cone up to 8 meters, hears flapping through walls, and takes 0.6 seconds to react. After losing the bird, the guard checks the last place and two perches nearby, then goes back grumbling. Write it as a small state machine in GDScript, and show the current state above the guard's head while testing.",
+      "use": "code",
+      "asks": [
+        "my zombie walks into walls all the time",
+        "enemy should flee when it is almost dead",
+        "make the goalkeeper in my soccer game less perfect",
+        "shopkeeper notices when i steal",
+        "chess opponent with an easy level"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Heads-up display",
+      "aka": [
+        "HUD"
+      ],
+      "plain": [
+        "health and score shown on top of the game",
+        "numbers in the corner while I play",
+        "how many lives do I have left without opening a menu"
+      ],
+      "definition": "The information drawn over a game while you play, such as health, score, map and time. A good one shows only what you need at that moment and keeps the middle of the screen clear.",
+      "sentence": "The HUD covers a third of the screen, so hide the map until someone presses Tab.",
+      "method": "Show only what the player needs right now, place it at the edges, make it readable on any background, and fade out what hasn't changed.",
+      "prompt": "Game screenshot mockup: the view from a small ferry's bridge toward a harbor in drizzle. Over it, a clean heads-up display: speed dial at the bottom left, rope tension as three upright bars at the bottom right, a thin compass strip along the top. White line icons with dark outlines, one orange warning color, no words. The center of the picture stays empty. 16:9.",
+      "use": "image",
+      "asks": [
+        "put a life bar in the top left of the screen",
+        "coin counter that stays while the camera moves",
+        "too much stuff covers the action",
+        "mini map and ammo display in unity",
+        "show speed on the windshield like in a jet"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Cooldown",
+      "aka": [
+        "Cooldown timer"
+      ],
+      "plain": [
+        "wait a few seconds before using the power again",
+        "stop players from pressing the same attack nonstop",
+        "the icon fills up slowly until I can use it"
+      ],
+      "definition": "The waiting time before an ability or item can be used again. It stops players from repeating the strongest move and makes them choose the right moment; games often show it as a dark icon filling up.",
+      "sentence": "With a two-second cooldown, everyone just repeats the net throw, so try six.",
+      "method": "Block the action for a set time after use, show the time left clearly, and accept a press made just before it ends.",
+      "prompt": "Three abilities for a swimming game in Unity: sprint (8 seconds), dive (12) and splash (3). Write one reusable cooldown class in C#, not a timer copied three times. It knows whether it's ready, the seconds left, and a value from 0 to 1 for the icon. Pausing the game pauses it. A button pressed within 0.2 seconds of ready still counts. Add unit tests that run without opening a scene.",
+      "use": "code",
+      "asks": [
+        "players spam the fireball",
+        "dash only every three seconds",
+        "gray button that becomes bright again",
+        "my healing potion is too strong because you can drink nonstop",
+        "make the gun wait between shots"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Inventory system",
+      "aka": [
+        "Inventory"
+      ],
+      "plain": [
+        "a bag where the player keeps the things they find",
+        "move items between slots and see how many I have",
+        "pick up a key and use it later"
+      ],
+      "definition": "The part of a game that stores what a player carries, shows it in slots or a list, and lets them use, stack, move or drop it. The item data is best kept apart from the screen that draws it.",
+      "sentence": "Keep the inventory system simple: ten slots, stacks of up to twenty, no weight.",
+      "method": "Keep the item list separate from its display, define maximum stack sizes, handle a full bag clearly, and never lose or double an item.",
+      "prompt": "Build the inventory system for a game about repairing costumes in a theater dressing room: thread, buttons, wigs, glue. Twelve slots, with a stack limit for each item type read from items.json. Functions: add, remove, move, split; adding returns what didn't fit. TypeScript, with no drawing code inside, so I can test it alone. Write tests for a full bag, for splitting a stack of one, and for dragging an item onto itself. Can any order of clicks create an extra wig?",
+      "use": "code",
+      "asks": [
+        "my backpack in the game holds ten things",
+        "stack arrows up to 99",
+        "drag a sword from the chest to my hand",
+        "pick up items in unity and save them",
+        "sell loot to the merchant from a grid of squares"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Loot table",
+      "aka": [
+        "Drop table"
+      ],
+      "plain": [
+        "decide what falls out of the chest and how often",
+        "rare things should appear once in a hundred tries",
+        "a list of prizes with chances"
+      ],
+      "definition": "A list of possible rewards with a chance or weight for each, used when an enemy falls or a chest opens. With weights of 70, 25 and 5, the last item turns up about one time in twenty.",
+      "sentence": "Nobody has seen the golden wrench in three weeks, so have a look at the loot table.",
+      "method": "List every reward with its weight, calculate the real percentages, guard against long unlucky streaks, and simulate many tries before release.",
+      "prompt": "Crates in my scrapyard game hold bolts (60), copper wire (25), a work glove (12) or a brass horn (3). Write a loot table in Python that picks by weight, with a seed for repeatable tests. After 40 crates without a horn, the next one has it. Simulate 100,000 players opening 50 crates each. How many would never find a horn without that rule?",
+      "use": "code",
+      "asks": [
+        "which treasure should the boss leave behind",
+        "1 percent odds for the golden sword",
+        "players complain they never get the good armor",
+        "code that picks a random reward but not equally",
+        "fishing game where boots are common and sharks are not"
+      ],
+      "caution": "If players pay real money for random rewards, stores require you to show the odds and some countries restrict it. Get legal advice.",
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Camera follow",
+      "aka": [
+        "Follow camera",
+        "Smooth camera"
+      ],
+      "plain": [
+        "the view moves along with my character",
+        "the picture jerks when the hero turns around",
+        "show more of what is ahead of the runner"
+      ],
+      "definition": "Making the game's view track the player. Instead of copying every move, a good follow camera trails softly, ignores tiny movements and looks a little ahead in the direction of travel.",
+      "sentence": "The follow camera is glued to the player, so every hop shakes the whole screen.",
+      "method": "Let the view trail the subject smoothly with a small dead zone, look slightly ahead, stay inside the level, and behave the same at any frame rate.",
+      "prompt": "Soften the camera follow in my 2D skateboard game. In Unity, CameraRig.cs simply copies the rider's position. I want a dead zone of 1 by 0.5 meters, gentle catch-up, two meters of look-ahead that changes slowly when the rider turns, and borders so the view never leaves the map. No jitter against the physics. Should I write this or use Cinemachine? Pick one and give me only that version.",
+      "use": "code",
+      "asks": [
+        "cinemachine settings for a side scroller",
+        "screen shakes when my runner stops",
+        "keep the hero near the middle of the screen",
+        "make it stop scrolling at the end of the map",
+        "players get dizzy because the view moves too much"
+      ]
+    },
+    {
+      "title": "Game feel",
+      "aka": [
+        "Juice",
+        "Game juice"
+      ],
+      "plain": [
+        "hitting things should be satisfying",
+        "everything works in my game yet pressing the buttons is no fun",
+        "add little shakes and sounds so each jump has punch"
+      ],
+      "definition": "How satisfying a game is to control from moment to moment. It comes from quick response plus small effects, often called juice: a tiny screen shake, a squash on landing, sparks, sound, a very short pause on impact.",
+      "sentence": "Everything works, but there's no game feel: I throw someone on the mat and nothing shakes, nothing thumps.",
+      "method": "Answer every input within a frame or two, add small sound, motion and particle effects to key actions, and let players turn off shaking.",
+      "prompt": "Hammering a nail is the main move in my workshop game, and it feels like clicking a spreadsheet. Improve the game feel of that one move in Godot 4, nothing else. Suggest eight small effects, such as a 60-millisecond freeze or a puff of dust, ranked by effect per hour of work. Build the best four, each with its own switch, so I can compare. Add a \"reduce motion\" setting. Which one will get annoying after the hundredth nail?",
+      "use": "code",
+      "asks": [
+        "my game is boring to touch although nothing is broken",
+        "screen shake and squash and pop when a coin is collected",
+        "shooting feels weak and lifeless",
+        "why is mario so nice to control",
+        "controller rumble and little freeze when the sword lands"
+      ],
+      "caution": "Strong shaking and flashes make some players ill, so always offer a way to turn them off.",
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Particle system",
+      "aka": [
+        "Particle effect"
+      ],
+      "plain": [
+        "make smoke and sparks and dust",
+        "hundreds of tiny dots that fly apart",
+        "snow falling in my game"
+      ],
+      "definition": "A tool that releases many tiny images, each with its own speed, size, color and lifetime, to look like smoke, fire, dust or rain. You set the rules, and it controls thousands at once.",
+      "sentence": "Add a small particle system under the tires, so you can see when the bike slides on the salt.",
+      "method": "Release many small images with random speed, size and lifetime, fade them out, limit the total number, and match the direction of the action.",
+      "prompt": "White dust should trail behind an electric cargo bike racing over a salt flat. Write the particle system for three.js: up to 3,000 soft round points in one draw call, born at the rear wheel, more at higher speed, pushed left by the wind, fading over 1.5 seconds. Give me sliders for amount, wind and size, and a phone setting with 500 points.",
+      "use": "code",
+      "asks": [
+        "explosion for my spaceship in unity",
+        "magic sparkles around the wand",
+        "campfire that looks alive",
+        "confetti when the player wins",
+        "my rain slows the phone down"
+      ]
+    },
+    {
+      "title": "Coyote time",
+      "aka": [],
+      "plain": [
+        "let me still jump a moment after I ran off the edge",
+        "I pressed the button in time but the hero just fell",
+        "make hopping between ledges more forgiving"
+      ],
+      "definition": "A short grace period, about a tenth of a second, in which a player can still jump after running off a ledge. Its partner, jump buffering, remembers a press made just before landing.",
+      "sentence": "Add a bit of coyote time, because testers keep swearing they pressed jump before the edge.",
+      "method": "Accept a jump for about a tenth of a second after the character leaves a ledge, and remember a press made just before landing.",
+      "prompt": "Testers fall off my cable car roof and blame the controls. Add coyote time of 0.1 seconds and a jump buffer of 0.12 seconds to player.gd in Godot 4. Neither may allow a double jump. Count in seconds, not frames. For testing, draw the character yellow while the grace period runs. How would a player notice if I set it too long?",
+      "use": "code",
+      "asks": [
+        "testers swear they pressed in time at the cliff",
+        "how does celeste feel so fair",
+        "input buffer for a leap before landing",
+        "my hero drops off the platform although i hit space",
+        "give players a tiny bit of extra time at the brink"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Difficulty curve",
+      "aka": [
+        "Difficulty progression"
+      ],
+      "plain": [
+        "the game should get harder little by little",
+        "players quit at level four because it is suddenly too hard",
+        "easy at the start but not boring later"
+      ],
+      "definition": "How a game's challenge rises from start to finish. A good one climbs slowly, adds one new idea at a time and gives easier stretches after hard ones, so players feel neither bored nor stuck.",
+      "sentence": "The difficulty curve has a cliff at level four: 93 percent finish level three, and then only 51.",
+      "method": "Raise the challenge in small steps, introduce one new idea at a time, follow each peak with a breather, and check where people give up.",
+      "prompt": "Look at my difficulty curve and tell me where it breaks. It's a puzzle game about loading a ferry. Share of players who finish levels 1 to 8: 98, 95, 93, 51, 49, 47, 46, 22 percent. New ideas: trucks in level 2; tilting deck plus timer in level 4; ice in level 8. What do these numbers suggest, and what can't they tell me? Reorder or split the levels, say what each one teaches, and name the change to test first.",
+      "use": "chat",
+      "asks": [
+        "my kids find the first stage easy and the second impossible",
+        "how many new monsters per stage",
+        "players rage quit at the third boss",
+        "how do i order my puzzles",
+        "experts yawn and beginners give up"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Game balance",
+      "aka": [
+        "Game balancing"
+      ],
+      "plain": [
+        "one weapon is so strong that nobody uses the others",
+        "make all characters equally worth choosing",
+        "tune the numbers so it stays fair"
+      ],
+      "definition": "Adjusting numbers such as damage, cost and speed so that no choice always wins, none is useless and the game stays fair. It takes calculation, many test rounds and small changes.",
+      "sentence": "Everyone picks the sewing machine, so the game balance is off: it's the best card at half the price.",
+      "method": "Compare options by value for their cost, change one number at a time, test against real play, and keep choices different rather than equal.",
+      "prompt": "Check the game balance of my four starter cards. Thread costs 2 coins and earns 1 point per turn; Scissors 3 and 2; Mannequin 5 and 3; Sewing machine 5 and 5, and it draws a card. A match lasts about eight turns. Which card is too strong, and why? Propose two fixes that change only one number each, then simulate 10,000 matches in Python between simple strategies. Explain the result to someone who hates math.",
+      "use": "code",
+      "asks": [
+        "everyone picks the sniper",
+        "should the axe cost 50 or 80 gold",
+        "one card wins every match in my card game",
+        "nerf or buff which one",
+        "warriors beat mages every time in playtests"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Core loop",
+      "aka": [
+        "Gameplay loop",
+        "Core gameplay loop"
+      ],
+      "plain": [
+        "the few things a player does again and again",
+        "collect then build then explore then collect more",
+        "what is fun about the first five minutes"
+      ],
+      "definition": "The short cycle of actions a player repeats all game long, such as explore, collect, build, then explore farther. If that cycle is not fun by itself, more levels and story rarely help.",
+      "sentence": "Tell me the core loop in one breath: you dive, grab scrap, sell it, buy better goggles, dive deeper.",
+      "method": "Describe the three to five actions a player repeats, what each one gives for the next, and why they would start another round.",
+      "prompt": "Challenge my core loop. The player runs a boat repair shed: take in a broken boat, find the fault, buy parts, repair it, get paid, get a better reputation and so harder boats. One round takes about six minutes. Draw it as a line of arrows, then tell me where the player makes a real decision and where they just click. Find the dullest step. Suggest two changes, one that shortens the round and one that adds a risk. Be blunt: so far it's only paper.",
+      "use": "chat",
+      "asks": [
+        "what do players actually do every minute in my game",
+        "my game has lots of features but nobody comes back",
+        "farm then sell then upgrade then farm",
+        "how do i describe my game to a publisher in one line",
+        "is my idea fun without story and graphics"
+      ],
+      "caution": "Not the game loop, which is the code that updates and draws every frame.",
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Save system",
+      "aka": [
+        "Save game"
+      ],
+      "plain": [
+        "continue where I stopped yesterday",
+        "my progress was gone after the update",
+        "keep three separate games for the family"
+      ],
+      "definition": "The part of a game that writes progress to disk or the cloud and loads it again later. It has to survive a crash in the middle of writing and still read files from older versions.",
+      "sentence": "Put a version number in the save system now, or the first update will break everybody's progress.",
+      "method": "Save to a temporary file first and then swap it in, store a version number, keep a backup, and test loading old files.",
+      "prompt": "Write a save system for an aquarium-building game in Unity with C#. Three slots, plus an automatic save every five minutes and when the app goes to the background. Store fish, money, tanks and the day as JSON with a version number. A crash during writing must never destroy the old file. Upgrade version 1 files, in which \"hunger\" didn't exist yet. If a file is damaged, offer the backup. Include tests for all of that.",
+      "use": "code",
+      "asks": [
+        "how do i store level and coins in unity",
+        "player closes the phone and starts from the beginning",
+        "checkpoint every few minutes without pressing anything",
+        "file got corrupted when the power went off",
+        "move my progress from phone to tablet"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Interactive fiction"
+        }
+      ]
+    },
+    {
+      "title": "Leaderboard",
+      "aka": [
+        "High score table",
+        "High scores"
+      ],
+      "plain": [
+        "a list of the best players",
+        "who has the most points this week",
+        "show my place even if I am number four thousand"
+      ],
+      "definition": "A ranking of players by score, time or another number. Most people will never see the top of a worldwide list, so weekly, local or friends-only versions keep more players interested.",
+      "sentence": "Make the leaderboard weekly, otherwise the same three people sit on top forever.",
+      "method": "Rank scores on the server, say how ties are settled, show each player their own place and neighbors, and reject impossible values.",
+      "prompt": "Fastest tire change wins: our racing mechanic game needs a weekly leaderboard. Use Node and Redis sorted sets. Show the top ten, plus the player's own rank with two neighbors above and below. Lower time is better; with equal times, the earlier one comes first. The server rejects anything under 1.8 seconds. Start fresh every Monday at 00:00 UTC.",
+      "use": "code",
+      "asks": [
+        "show the top 10 at the end of my snake game",
+        "friends want to compare points",
+        "someone cheated and sits at number one with a billion",
+        "rank my class by quiz points",
+        "how do i store initials like in the arcade"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Platformer",
+      "aka": [
+        "Platform game",
+        "Jump and run"
+      ],
+      "plain": [
+        "a game where you run and hop from ledge to ledge",
+        "don't fall into the gap",
+        "like the old jumping games seen from the side"
+      ],
+      "definition": "A game about running and jumping between ledges, over gaps and past enemies, usually seen from the side. Exact, comfortable jumping matters more than anything else in it.",
+      "sentence": "In a platformer, get the jump right first and draw the pretty backgrounds later.",
+      "method": "Base level distances on the measured jump height and length, make the first gaps safe to fail, and put restart points before hard parts.",
+      "prompt": "One screen, one hero, one afternoon: build a tiny platformer in a single HTML file with canvas and no libraries. Keiko, a tattoo artist, hops across rooftops to collect six lost ink bottles. Arrow keys, space bar and touch buttons. Holding jump longer jumps higher. Three ledges move. Falling puts Keiko back on the last safe roof within a second. Simple shapes are fine. Comment the numbers that control the jump.",
+      "use": "code",
+      "asks": [
+        "make something like super mario for my school project",
+        "side view with ledges and spikes",
+        "easiest genre for a first unity game",
+        "moving floors and coins and a flag at the end",
+        "how high should my character leap"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Roguelike",
+      "aka": [],
+      "plain": [
+        "every run has a new random map and dying means starting over",
+        "no saved progress when I lose",
+        "different items each time so no two rounds are the same"
+      ],
+      "definition": "A game with randomly built levels in which losing ends the run and you start again, with only your own experience kept. Roguelites, a softer kind, let you keep some upgrades between runs.",
+      "sentence": "It's a roguelike, so every delivery route is new and one crash ends the night.",
+      "method": "Generate each run from a seed, make losing final but quick to restart, offer choices that change the style of play, and keep runs short.",
+      "prompt": "Let's design a roguelike with no fighting at all. You're a hotel receptionist on a night shift; every floor is a random set of guests and problems, and three complaints end the run. Write the rules on one page: what is random, what the player chooses, eight items that change how you play, and two item pairs that feel almost unfair. A run lasts 20 minutes. Then list what a weekend prototype needs to show whether it's fun.",
+      "use": "chat",
+      "asks": [
+        "like hades or spelunky where you begin again",
+        "permanent death and generated dungeons",
+        "do i keep upgrades between attempts",
+        "why do people love losing and restarting",
+        "make my card game different every time"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Tower defense",
+      "aka": [],
+      "plain": [
+        "build things along the path to stop the enemies",
+        "groups walk to my base and I place shooters",
+        "upgrade or buy another one before the next attack"
+      ],
+      "definition": "A strategy game in which enemies walk along a path in waves and you stop them by placing and upgrading defenses beside it. The choices are where to build, what to upgrade and when to save money.",
+      "sentence": "What if it's a tower defense where gulls attack the fish market and the towers are sprinklers?",
+      "method": "Give each defense a clear strength and weakness, announce the next wave, pay enough for one good choice at a time, and show the path.",
+      "prompt": "Gulls want the fish. Make a small tower defense in Phaser with TypeScript: one winding path to a market stall, ten waves, and three defenses (a sprinkler slows, a scarecrow scares groups, a net catches one big bird). Keep all prices, ranges and speeds in balance.json. Get wave one playable first and stop there so I can try it.",
+      "use": "code",
+      "asks": [
+        "like bloons or kingdom rush",
+        "balloons come down the road and monkeys pop them",
+        "place cannons beside a winding route",
+        "how much money should each kill give",
+        "browser game where creeps come in rounds"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Endless runner",
+      "aka": [
+        "Infinite runner"
+      ],
+      "plain": [
+        "the hero keeps running and I only jump and dodge",
+        "the game goes on until I crash",
+        "it gets faster and faster forever"
+      ],
+      "definition": "A game in which the character runs forward without stopping and you only jump, slide or change lanes until you fail. The track is built piece by piece, speeds up over time, and the score is the distance.",
+      "sentence": "Make it an endless runner through the stadium tunnel, one thumb, about a minute a round.",
+      "method": "Build the track from tested pieces in random order, raise the speed slowly up to a limit, always leave one way through, and restart at once.",
+      "prompt": "Late for the opening whistle, a team mascot sprints through a stadium tunnel: that's my endless runner. Unity, three lanes, swipe left, right, up and down. Build the tunnel from 12 pieces and reuse them. Write a check that tests every pair of neighboring pieces at top speed, so no combination is impossible. Move the world instead of the player.",
+      "use": "code",
+      "asks": [
+        "subway surfers clone for my portfolio",
+        "little dinosaur in chrome when offline",
+        "swipe left and right to avoid trains",
+        "ground tiles that appear in front and vanish behind",
+        "score is how far you got"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Idle game",
+      "aka": [
+        "Clicker game",
+        "Incremental game"
+      ],
+      "plain": [
+        "a game that earns coins while I am away",
+        "tap to get more and buy helpers that tap for you",
+        "numbers that keep growing by themselves"
+      ],
+      "definition": "A game that makes progress mostly by itself, even while closed. You collect a resource, buy helpers that collect it for you, and watch the numbers grow; clicker games begin with plenty of tapping.",
+      "sentence": "The numbers in this idle game explode after an hour, so let each upgrade cost 15 percent more than the last.",
+      "method": "Raise each upgrade's price by a fixed percentage, calculate earnings during absence from the time passed, cap them, and format very large numbers.",
+      "prompt": "Simulate the economy of an idle game about a print studio in Python. Each printed sheet earns 1 coin. Helpers: hand stamp (1 sheet per second, 15 coins), hand press (8, 100 coins), offset press (47, 1,100 coins). Each purchase raises that price by 15 percent. A player starts with 15 coins and always buys the best value: what do they own after 10 minutes and after 1 hour? Then add 8 hours away with a cap of 4. Where does it get dull? No paid shortcuts.",
+      "use": "code",
+      "asks": [
+        "cookie clicker type game how do i code one",
+        "how much should the tenth grandma cost",
+        "numbers get so big that javascript shows e+21",
+        "prestige reset for a bonus",
+        "phone game for people who only look twice a day"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Netcode",
+      "aka": [
+        "Game networking"
+      ],
+      "plain": [
+        "my friend sees me in a different spot than I do",
+        "the game lags when we play online",
+        "keep two players in the same match at the same moment"
+      ],
+      "definition": "The code that keeps an online game in step between players despite network delay. Common tricks are showing your own move at once, correcting it when the server answers, and rolling back to replay a late input.",
+      "sentence": "On Wi-Fi the punches land late, and that's the netcode, not the animation.",
+      "method": "Send small input messages, show the player's own move at once, correct gently when the server disagrees, and test with delay and lost packets.",
+      "prompt": "In our two-player office chair race, the bump I see is not the bump you see. There are 120 milliseconds of delay between Lima and Oslo. Compare three kinds of netcode for this: waiting for both inputs, client-side prediction with corrections, and rollback. Walk through one bump at 0, 60 and 120 milliseconds in each, saying what both players see. We are two programmers using Godot 4. Recommend one and name the first test to build.",
+      "use": "chat",
+      "asks": [
+        "enemies teleport in my multiplayer shooter",
+        "i shot first but it says i died",
+        "rollback or lockstep for a fighting game",
+        "how do i hide 150 ms ping",
+        "car positions jump in my online racing game"
+      ]
+    },
+    {
+      "title": "Authoritative server",
+      "aka": [
+        "Server-authoritative",
+        "Authoritative game server"
+      ],
+      "plain": [
+        "the server has the last word on what really happened",
+        "stop players from giving themselves a thousand coins",
+        "don't trust what the player's computer says"
+      ],
+      "definition": "A setup in which the server alone decides the true state of an online game. Players send only what they want to do, and the server checks and applies it, so a changed game client can't invent coins or speed.",
+      "sentence": "With an authoritative server, the client can ask to buy the ladder, but it can't tell us how much money it has.",
+      "method": "Accept only intentions from the player's side, check each one against the rules on the server, and send back the resulting state.",
+      "prompt": "Someone in our trading game had 9 million coins after ten minutes. Right now the browser sends { coins: newTotal } to the server. Rebuild this as an authoritative server in Node with WebSockets: the client sends only actions like sell(itemId, amount), and the server checks ownership, price and how often it happens, changes the state and broadcasts the result. List every message in protocol.ts that trusts the client, worst first. Then write five tests that try to cheat and must fail.",
+      "use": "code",
+      "asks": [
+        "hackers fly through my multiplayer map",
+        "where should damage be calculated",
+        "host player can cheat in peer to peer",
+        "client sends moves and waits for the verdict",
+        "speedhack in my unity mirror game"
+      ]
+    },
+    {
+      "title": "Matchmaking",
+      "aka": [
+        "Player matchmaking"
+      ],
+      "plain": [
+        "find an opponent who is about as good as me",
+        "waiting too long for a game to start",
+        "put strangers into fair teams"
+      ],
+      "definition": "The system that puts players together for an online match, by skill, connection speed, group size and waiting time. It always trades a fairer match against a longer wait.",
+      "sentence": "At three in the morning, matchmaking should loosen up, or nobody gets a game at all.",
+      "method": "Pair people by skill and connection quality, widen the limits the longer they wait, show the expected wait, and never split groups.",
+      "prompt": "Only about 300 people are online at the busiest hour of our two-against-two swimming relay game. Write the matchmaking in Go as one process. Each player has a rating and a ping. Start within 50 rating points and widen by 25 every five seconds. Friends stay together. After 60 seconds, offer a match against bots. Simulate one evening with random arrivals, and print the average wait and rating gap for quiet and busy hours.",
+      "use": "code",
+      "asks": [
+        "beginners get crushed by veterans in my online game",
+        "elo or glicko for chess pairing",
+        "queue takes five minutes at night",
+        "friends of different level want to team up",
+        "how does fortnite choose who i play with"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Game design"
+        }
+      ]
+    },
+    {
+      "title": "Game loop",
+      "aka": [
+        "Update loop",
+        "Main loop"
+      ],
+      "plain": [
+        "the code that runs again and again while the game is on",
+        "check the keys then move everything then draw it",
+        "why does nothing happen after the first picture"
+      ],
+      "definition": "The code at the heart of a game that runs over and over, many times a second: read the input, update the world, draw the picture. Everything you see moving comes from this cycle.",
+      "sentence": "Take the file loading out of the game loop, because it runs sixty times a second.",
+      "method": "Keep input, updating and drawing as three separate steps, measure how long each takes, and move slow work out of the cycle.",
+      "prompt": "Show me a game loop from scratch in Python with pygame, for a class where half the students are behind. A cable car moves left and right with the arrow keys and stops at each end. Separate functions for input, update and draw, 60 times a second, no classes yet. Then add three small experiments that each break something on purpose, such as not clearing the screen, with the question \"What do you see, and why?\"",
+      "use": "code",
+      "asks": [
+        "what is the while running part in pygame",
+        "requestanimationframe for my javascript snake",
+        "my window opens and closes at once",
+        "order of input and move and draw",
+        "60 times per second what should happen"
+      ],
+      "caution": "Not the same as the core loop, the cycle of actions a player repeats."
+    },
+    {
+      "title": "Entity component system",
+      "aka": [
+        "ECS"
+      ],
+      "plain": [
+        "build game things from small data parts instead of big classes",
+        "ten thousand units without slowing down",
+        "a crate is just a number with position and weight attached"
+      ],
+      "definition": "A way to organize a game: an entity is only an ID, components are plain data such as position or health, and systems hold the logic for every entity that has certain components. It handles huge numbers of objects well.",
+      "sentence": "In an entity component system, a burning crate is just a crate with a Burning component, no new class needed.",
+      "method": "Keep data in small plain components, put behavior into systems that each do one job, and build new object types by combining components.",
+      "prompt": "Convert my class tree (GameObject > Vehicle > Boat > Ferry) into an entity component system with Bevy in Rust. Boats float, some carry passengers, some leak, and one is also a shop. List the components and systems first and wait for my okay. Then write the systems for floating, leaking and boarding, and measure them with 5,000 boats. Was it worth it? Compare speed, lines of code, and how easy it is to add a boat that flies.",
+      "use": "code",
+      "asks": [
+        "unity dots is it worth learning",
+        "bevy tutorial talks about systems and queries",
+        "my inheritance tree of monsters is a nightmare",
+        "add burning to any object by adding one piece of data",
+        "thousands of zombies drop my fps"
+      ],
+      "caution": "For a small game with a few dozen objects, it is usually more work than it saves."
+    },
+    {
+      "title": "Behavior tree",
+      "aka": [
+        "Behaviour tree"
+      ],
+      "plain": [
+        "a chart that decides what the monster does next",
+        "first check if hungry then look for food else wander",
+        "too many if and else rules for my characters"
+      ],
+      "definition": "A tree of checks and actions that a game character runs through again and again to pick what to do. Some branches try options until one works; others run steps in order until one fails.",
+      "sentence": "Put \"run away\" to the left of \"eat\" in the behavior tree, so fear wins over hunger.",
+      "method": "Order choices from most to least urgent, keep each check and action tiny and reusable, and show the active branch while testing.",
+      "prompt": "Draw a behavior tree for a zoo tiger as indented text, then write it in C#. Priorities: flee from loud noise, drink when thirsty, stalk if a visitor leans over the fence, nap in the sun, otherwise stroll. Stalking has three steps and must stop at once if there is a noise. Use only selector, sequence, condition and action nodes. Which nodes run when a horn sounds during stalking? When would a plain state machine have been simpler?",
+      "use": "code",
+      "asks": [
+        "unreal has a tree for my guard how do i use it",
+        "selector and sequence nodes explained",
+        "my boss switches between attack and heal all the time",
+        "state diagram for my npc has too many arrows",
+        "cat in my game should eat then sleep then play"
+      ]
+    },
+    {
+      "title": "Pathfinding",
+      "aka": [
+        "Path finding"
+      ],
+      "plain": [
+        "find the way around walls to the goal",
+        "my units get stuck behind a fence",
+        "the shortest route through a maze"
+      ],
+      "definition": "Working out a route from one point to another around walls and other obstacles. A*, the best-known method, explores the most promising squares of a grid first and finds a shortest route.",
+      "sentence": "The pathfinding takes the shortest way, straight through the mud, so give mud a higher cost.",
+      "method": "Find a route around obstacles, give slow ground a higher cost, handle a blocked goal sensibly, and spread heavy searches over several frames.",
+      "prompt": "Porters in my railway station game walk into luggage carts and stay there. Write A* pathfinding in Lua for LÖVE on a 64 by 64 grid: eight directions, no cutting corners between two carts, wet floor costs triple. If the goal is blocked, go to the nearest free square. Eighty porters share it, so limit the work per frame. Color the explored squares pale blue, so I can watch it search.",
+      "use": "code",
+      "asks": [
+        "a star algorithm for my grid game",
+        "robot vacuum should reach the kitchen",
+        "tanks take a stupid detour",
+        "dijkstra homework on a map",
+        "my soldiers walk into the river and not over the bridge"
+      ]
+    },
+    {
+      "title": "Navigation mesh",
+      "aka": [
+        "Navmesh",
+        "Nav mesh"
+      ],
+      "plain": [
+        "tell characters where the floor is in a 3D level",
+        "guards walk through tables or refuse to use the stairs",
+        "mark the walkable area of my map"
+      ],
+      "definition": "A simplified map of the walkable surfaces in a 3D level, made of connected polygons. Characters find routes across it, and its settings, such as step height and body width, decide which doors and stairs they can use.",
+      "sentence": "Rebuild the navmesh after you move the wardrobe, or everyone will keep walking around empty air.",
+      "method": "Mark floors, stairs and ramps as walkable with the right body width and step height, rebuild after layout changes, and show it while testing.",
+      "prompt": "Actors in my theater level refuse to go up three steps and through the stage door. Unity, AI Navigation package. Each step is 0.35 meters high, the door is 0.9 wide, and the agent has a radius of 0.5 and a step height of 0.4. Explain how the navigation mesh is built and which of these numbers causes it. Suggest new settings, say what they could break elsewhere, and treat the rolling costume racks as moving obstacles.",
+      "use": "code",
+      "asks": [
+        "bake the ground in unity for my agents",
+        "character floats up the wall to reach me",
+        "set how steep a slope my npc can climb",
+        "doorway is too narrow and nobody passes",
+        "blue area on the floor in the unity editor"
+      ]
+    },
+    {
+      "title": "Collision detection",
+      "aka": [
+        "Hit detection"
+      ],
+      "plain": [
+        "know when the player bumps into a wall or a coin",
+        "the ball goes through the wall when it is fast",
+        "why can my hero walk through the furniture"
+      ],
+      "definition": "Testing whether two shapes touch or overlap, so a game can react with a bounce, damage or a pickup. A quick rough check rules out distant pairs first, then an exact one looks at the rest.",
+      "sentence": "At that speed, collision detection misses the wall: the puck is in front of it in one frame and behind it in the next.",
+      "method": "Compare simple shapes, skip pairs that are far apart, check the whole path of fast objects, and separate finding a hit from reacting to it.",
+      "prompt": "How do I know when two circles touch, and what about a circle and a rectangle? I'm writing collision detection by hand in JavaScript for a game where swimming goggles slide over wet tiles. Explain both tests with the formula and a text sketch, then give me two small functions and ten test cases, including a touch exactly at a corner. After that, show why comparing 500 goggles with each other is slow, and fix it with a grid.",
+      "use": "code",
+      "asks": [
+        "ontriggerenter does not fire in unity",
+        "how do i check if two rectangles overlap",
+        "player falls through the floor",
+        "bullet flies past the enemy between two frames",
+        "pong ball gets stuck in the paddle"
+      ]
+    }
+  ]
+}

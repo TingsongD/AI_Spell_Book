@@ -1,0 +1,607 @@
+{
+  "topic": "Types and null safety",
+  "art": "guard",
+  "entries": [
+    {
+      "title": "Static and dynamic typing",
+      "aka": [
+        "static typing",
+        "statically typed",
+        "dynamic typing",
+        "dynamically typed"
+      ],
+      "plain": [
+        "does the computer check my kinds of data before or while it runs",
+        "why python lets me mix numbers and text until it crashes",
+        "languages where you must say what kind each value is"
+      ],
+      "definition": "When a language checks that values are of the right kind. With static typing, as in Java or TypeScript, mistakes show before the program runs. With dynamic typing, as in Python or JavaScript, they show while it runs.",
+      "sentence": "We moved the billing code to TypeScript because static typing catches the silly mistakes before a customer does.",
+      "method": "Say which mistakes the language will catch before running and which only while running. Add checks or tests for the second group.",
+      "prompt": "Should a two-person team add static typing to a Python app that is four years old? It handles bookings for a dance studio: 18,000 lines, few tests, and about one crash a week of the kind \"NoneType has no attribute\". Compare staying with dynamic typing, adding type hints with mypy one folder at a time, and rewriting it in another language. For each, estimate the weeks, and say what it would catch and what it wouldn't. Recommend one, and state your assumptions.",
+      "use": "chat",
+      "asks": [
+        "js let me put a string where the price goes and i found out in production",
+        "should i move my project to typescript or stay with plain js",
+        "java yells at me before i even start the program",
+        "newbie choosing between python and java what is the difference with variables"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Strong and weak typing",
+      "aka": [
+        "strong typing",
+        "weak typing",
+        "strongly typed",
+        "weakly typed"
+      ],
+      "plain": [
+        "does the language let me add a number to a word",
+        "javascript joins them and python complains",
+        "will it convert things behind my back"
+      ],
+      "definition": "Two attitudes to mixing unrelated types. Strongly typed languages such as Python refuse to add a number to text, while weakly typed ones such as JavaScript convert one side silently and carry on. It is a scale, not two boxes.",
+      "sentence": "Python is dynamically but strongly typed, which confuses everybody the first time they hear it.",
+      "method": "Convert values between types explicitly and in one visible place. Point out each spot where the language would otherwise convert one silently.",
+      "prompt": "I teach a lab class and want to show strong and weak typing with one small table. The rows are 1 + \"1\", \"5\" * 2 and \"5\" - 2. The columns are JavaScript, Python and Ruby. Put the exact result or the name of the error in each cell, then tell me which cells I should run myself to be sure. End with two sentences on why this is a different question from static and dynamic typing, since students mix them up every year.",
+      "use": "chat",
+      "asks": [
+        "why is 1 plus \"1\" equal to 11",
+        "my sum turned into one long string of digits",
+        "unsupported operand for plus, what does that mean",
+        "php made 0 out of my sentence"
+      ],
+      "caution": "Definitions vary and people argue about them. Name the exact conversion you mean."
+    },
+    {
+      "title": "Gradual typing",
+      "aka": [],
+      "plain": [
+        "add types to old python code a little at a time",
+        "check some files strictly and leave the rest alone",
+        "we cannot convert the whole project at once"
+      ],
+      "definition": "A system in which some parts of a program declare their types and get checked, while other parts stay dynamic, as in Python with hints or in TypeScript. A team can tighten the rules file by file.",
+      "sentence": "We went for gradual typing, starting with billing, and nobody had to stop shipping.",
+      "method": "Add types in small steps, starting with the riskiest code. Check finished files strictly, leave the others alone, and stop typed files from slipping back.",
+      "prompt": "Our Python booking system has 140 files without a single type hint. Plan gradual typing with mypy, in steps no bigger than one day. Money and dates come first: pricing.py, refunds.py and booking_dates.py. Show me the pyproject.toml section that is strict for those three modules and relaxed for the rest. Then add hints to pricing.py only, without changing its behavior, and list each place where the hints reveal something odd. New files should be strict from now on, so add a check for that to CI.",
+      "use": "code",
+      "asks": [
+        "where do i begin with six years of messy scripts",
+        "move a javascript app to ts while we still ship",
+        "mypy shows 900 complaints on day one",
+        "can both styles live side by side"
+      ],
+      "source": "https://jsiek.github.io/home/WhatIsGradualTyping.html"
+    },
+    {
+      "title": "Duck typing",
+      "aka": [],
+      "plain": [
+        "if it quacks like one treat it like one",
+        "accept any object that can do the needed action",
+        "I do not care what class it is as long as it can be read"
+      ],
+      "definition": "Accepting any object that has the methods the code needs, whatever class it belongs to. The name comes from the saying that if it walks and quacks like a duck, you can treat it as a duck.",
+      "sentence": "Thanks to duck typing, anything with a read method works here, even a fake file in a test.",
+      "method": "Rely on what an object can do rather than on its class. Write down which operations it must support, and give a clear error when one is missing.",
+      "prompt": "Explain duck typing to a Java developer with a small Python ferry. load(item) should accept cars, bikes and pallets, as long as each has weight_kg and a board() method, with no shared base class. What happens when somebody passes an umbrella with no weight? Show the error and improve it. Then describe the same idea with typing.Protocol, so mypy can check it.",
+      "use": "code",
+      "asks": [
+        "my function wants a file but i gave it a fake one in the test and it works",
+        "python did not complain that my class never inherited anything",
+        "anything with a len method should be accepted",
+        "if it has a speak function call it dog or robot"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/",
+        "https://docs.python.org/3.12/glossary.html"
+      ]
+    },
+    {
+      "title": "Structural and nominal typing",
+      "aka": [
+        "structural typing",
+        "nominal typing"
+      ],
+      "plain": [
+        "two types count as the same because they have the same fields",
+        "typescript let me pass the wrong kind of thing",
+        "is it the shape that matters or the name"
+      ],
+      "definition": "Two ways a language decides whether types match. Structural typing, as in TypeScript, looks only at the shape: anything with the needed fields fits. Nominal typing, as in Java, requires that the relationship is declared by name.",
+      "sentence": "Go interfaces use structural typing, so your logger fits ours without ever mentioning it.",
+      "method": "Say whether types here match by shape or by declared name, find places where two different things could be confused, and guard the risky ones.",
+      "prompt": "TypeScript accepts this, and I expected an error:\n\ntype Hive = { id: string };\ntype Keeper = { id: string };\ndeclare function inspect(hive: Hive): void;\ndeclare const keeper: Keeper;\ninspect(keeper);\n\nExplain it with structural and nominal typing, and show how the same code would fail in Java. Then give me the lightest change that makes TypeScript reject this call.",
+      "use": "code",
+      "asks": [
+        "gave it a user instead of a product and no warning",
+        "do i need implements in go",
+        "compiler refuses my class although it has every method",
+        "customers and suppliers get mixed up as both have an id"
+      ],
+      "source": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html"
+    },
+    {
+      "title": "Type inference",
+      "aka": [],
+      "plain": [
+        "the compiler works out what kind of value it is by itself",
+        "let me skip writing the obvious kinds",
+        "why can it not guess this one"
+      ],
+      "definition": "A compiler feature that works out the type of a variable or expression from how it is used, so you need not write it down. The checking stays just as strict; you only write less.",
+      "sentence": "Leave the loop variable to type inference, and spell out what the exported function returns.",
+      "method": "Leave out type annotations the compiler can work out. Write them where they help a reader or stop mistakes: public functions, empty collections and unclear results.",
+      "prompt": "Rust refuses this line with \"error[E0284]: type annotations needed\":\n\nlet depths = \"3 8 12\".split(' ').map(|s| s.parse().unwrap()).collect();\n\nI thought type inference would see the numbers. Explain what the compiler knows here and what it can't know. Show two places to write the type, pick the more common one, and make \"3 x 12\" give an error message instead of a crash.",
+      "use": "code",
+      "asks": [
+        "what does var do in c#",
+        "rust says annotations needed, but where",
+        "should i put : string everywhere",
+        "hover in vs code shows something i never typed"
+      ]
+    },
+    {
+      "title": "Type annotation",
+      "aka": [
+        "type hint",
+        "type declaration"
+      ],
+      "plain": [
+        "write next to a name whether it is a number or text",
+        "tell the editor what kind of value goes in here",
+        "a small label after the colon in python"
+      ],
+      "definition": "A note in the code that states what kind of value a name holds or a function returns, such as price: float. Editors and checkers use it to spot mistakes, and people read it as documentation.",
+      "sentence": "Add a type annotation to that return value, because right now nobody knows if it can be None.",
+      "method": "Write the expected type next to every input and result of public functions. Be honest about values that can be missing, and avoid catch-all types.",
+      "prompt": "Add type hints to inventory.py, which tracks hot sauce and olive oil for a small importer. We use Python 3.12, so write list[str] and X | None, not the old typing names. Look at how each function is really called before you decide; the docstrings are out of date. Every type annotation should admit it when a value can be missing. Run mypy --strict on the file, and show me the real bugs separately from the noise.",
+      "use": "code",
+      "asks": [
+        "vs code cannot suggest anything because it has no clue what user is",
+        "what is that arrow and str after a python function",
+        "ai wrote def total(price: float) what is the float for",
+        "make my old script easier for teammates to read without docs",
+        "mypy complains my function is missing something"
+      ],
+      "caution": "Python does not enforce these hints while the program runs; a checker such as mypy has to read them.",
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Type checking",
+      "aka": [
+        "type checker",
+        "typecheck"
+      ],
+      "plain": [
+        "let a tool look for mismatched values before i run it",
+        "make sure i never pass text where a number belongs",
+        "a check that reads the code without starting it"
+      ],
+      "definition": "Verifying that every value is used in a way its type allows, for example that a function expecting a number never gets text. A compiler or separate tool does it before the program runs, or the language does it while running.",
+      "sentence": "Type checking takes four seconds on this repo, so there's no excuse for skipping it before a commit.",
+      "method": "Run the project's type checker before calling the work done. Fix the causes of its errors, and don't hide them with ignore comments or looser settings.",
+      "prompt": "Our Vite and TypeScript app went live last week with a misspelled field, although the build was green. I've read that Vite strips the types without looking at them. Add real type checking: a \"typecheck\" script that runs tsc --noEmit, a step in our GitHub Actions workflow that blocks the merge, and a note in the README. Run it now, group what it finds by cause, and fix the misspelled field first. Don't add any or @ts-ignore to get to zero.",
+      "use": "code",
+      "asks": [
+        "vite builds fine but the editor is full of red",
+        "put tsc into our github pipeline",
+        "does python care about those hints at all",
+        "catch wrong arguments before release"
+      ]
+    },
+    {
+      "title": "Type safety",
+      "aka": [
+        "type-safe"
+      ],
+      "plain": [
+        "code that cannot mix up different kinds of values",
+        "make mistakes impossible instead of hoping",
+        "data from outside is not what my code thinks it is"
+      ],
+      "definition": "A guarantee, from the language or the design, that an operation is only applied to values it makes sense for. Mistakes such as calling a date function on a price are refused instead of giving nonsense.",
+      "sentence": "You lose all type safety at that network call, because we just trust whatever the server sends.",
+      "method": "Check outside data when it enters, give it a precise type there, and keep it precise everywhere after that, without casts that only silence the checker.",
+      "prompt": "Our skate park app does this with the answer from the server:\n\nconst session = JSON.parse(text) as Session;\n\nLast month the server began to send price as \"12.50\" instead of 12.5, and totals became \"012.5012.50\". Where exactly do we lose type safety? Replace the cast with a check at runtime, using Zod, that either returns a correct Session or a readable list of what's wrong. Test a good answer, a text price and a missing start time.",
+      "use": "code",
+      "asks": [
+        "api sends quantity in quotes and my math breaks",
+        "does writing as Booking really check anything",
+        "stop someone from passing a name where an amount goes",
+        "my json has a missing field and typescript stayed quiet"
+      ]
+    },
+    {
+      "title": "Type casting",
+      "aka": [
+        "type conversion",
+        "type cast"
+      ],
+      "plain": [
+        "turn the text 42 into the number 42",
+        "change one kind of value into another on purpose",
+        "everything from the form arrives as text and I need numbers"
+      ],
+      "definition": "Changing a value from one type to another on purpose, such as turning the text \"42\" into the number 42. You write the conversion yourself, so readers can see it and you can handle values that do not fit.",
+      "sentence": "Do the type casting right when the form arrives, because a browser sends everything as text.",
+      "method": "Convert values to the right type once, where they enter the program. Handle text that cannot be converted, and say what happens to decimals and empty values.",
+      "prompt": "Write parseQuantity(text) in TypeScript for an order form. Customers type \"3\", \" 3 \", \"3.0\", \"3,5\", \"three\" and sometimes nothing. Do the type casting in this one place: return a whole number from 1 to 500, or an error with a message for the customer. Don't rely on parseInt alone, since it turns \"3 boxes\" into 3 without complaint. Decide what \"3,5\" should do and tell me why. Test every example above, plus \"-1\" and \"1e3\".",
+      "use": "code",
+      "asks": [
+        "python input() gives me a string and i cannot add 5 to it",
+        "spreadsheet export has numbers as text and sum shows zero",
+        "how do i make 3.9 into 3",
+        "turn true false into 1 and 0 for my excel",
+        "parse the price 19.99 out of a csv"
+      ],
+      "caution": "In TypeScript, a type assertion such as \"as Order\" converts nothing. It only silences the checker.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Type coercion",
+      "aka": [
+        "implicit conversion"
+      ],
+      "plain": [
+        "the computer turns text into a number by itself",
+        "why does one plus one give eleven",
+        "it compares two different kinds of things and says they match"
+      ],
+      "definition": "A language changing a value's type on its own to make an operation work. In JavaScript, \"1\" + 1 gives \"11\" but \"3\" - 1 gives 2. It can be handy, but it also hides mistakes.",
+      "sentence": "That 1010 in the total is type coercion: one of your two tens is still text.",
+      "method": "Never let the language guess how to mix types. Convert values on purpose before comparing or adding them, and use strict comparison.",
+      "prompt": "A customer bought work gloves for 10 dollars plus 5 for shipping, and our site charged 105. I'm fairly sure it's type coercion. Find where text from an input field meets a number in cart.js, and explain in two sentences why JavaScript didn't complain. Fix it at the source, not at the plus sign, and add a test with this exact order.",
+      "use": "code",
+      "asks": [
+        "my cart shows 510 when i add 5 and 10",
+        "why is 0 == empty string true in javascript",
+        "sorted my prices and 100 came before 20",
+        "double equals or triple equals which one",
+        "php says 0 equals hello what is going on"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Type narrowing",
+      "aka": [
+        "type refinement",
+        "smart cast"
+      ],
+      "plain": [
+        "after an if the editor knows it is a number",
+        "convince the checker that this value is not empty",
+        "handle text and numbers differently in one function"
+      ],
+      "definition": "When a condition such as typeof x === \"number\" lets the type checker treat a value as a more specific type inside that branch. The conditions, and functions written for the purpose, are called type guards.",
+      "sentence": "Return early when it's a string, and type narrowing gives you a plain number for the rest of the function.",
+      "method": "Test the value first so the checker knows its exact type in each branch. Use real checks, not casts, and cover the remaining case.",
+      "prompt": "TypeScript complains, \"Property 'toFixed' does not exist on type 'string | number'\":\n\nfunction showWeight(w: string | number) {\n  return w.toFixed(1) + \" kg\";\n}\n\nAt the cattle auction the scale sends numbers, and people type things like \"612\" or \"about 600\". Fix it with type narrowing, not a cast. Text that is a clean number should be converted, and anything else shown as \"not weighed\". Explain what the compiler believes w is on each line.",
+      "use": "code",
+      "asks": [
+        "possibly undefined error stays although i looked first",
+        "why does instanceof make the red squiggle vanish",
+        "kotlin is happy once i test for null",
+        "one handler for clicks and for key presses"
+      ],
+      "source": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+    },
+    {
+      "title": "Generics",
+      "aka": [
+        "generic type",
+        "generic function",
+        "parametric polymorphism"
+      ],
+      "plain": [
+        "one list code that works for numbers and for names",
+        "what does the T in angle brackets mean",
+        "write it once for any kind of value but still get checked"
+      ],
+      "definition": "Code written once with a placeholder for the type, often called T, so it works for numbers, orders or anything else. The compiler still checks each use, so a list of orders cannot end up holding names.",
+      "sentence": "Use generics for the cache, so we write it once and still get an Order back without a cast.",
+      "method": "Write shared code once with a placeholder for the type, so callers keep full checking. Limit the placeholder to what the code really needs.",
+      "prompt": "Three Java classes are nearly identical: PolePage, NetPage and RailPage, for paging through walking poles, mosquito nets and grab rails. Replace them with one class that uses generics, Page<T>, holding the items, the page number and the total. No casts, no raw types. Show one place that calls it, before and after, and explain the <T> in three sentences.",
+      "use": "code",
+      "asks": [
+        "made a stack for strings and now i need the same for invoices",
+        "list string in java what are the pointy brackets",
+        "typescript says any and i lost all my hints",
+        "one api response wrapper for users and products without repeating code",
+        "box of something where something can be cat or car"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://docs.python.org/3.12/glossary.html"
+      ]
+    },
+    {
+      "title": "Covariance and contravariance",
+      "aka": [
+        "variance",
+        "generic variance"
+      ],
+      "plain": [
+        "why can i not pass a list of cows as a list of animals",
+        "may a box of oranges stand in for a box of fruit",
+        "what in and out mean on a generic"
+      ],
+      "definition": "Rules for when one generic type can replace another. A read-only list of cows can serve as a list of animals (covariant), and a handler for any animal can serve as a handler for cows (contravariant).",
+      "sentence": "The compiler is right: with that covariance you could slip a pig into the list of cows.",
+      "method": "For each generic input, decide whether the code only reads from it, only writes to it, or both, and choose the least strict type that stays safe.",
+      "prompt": "Java won't compile this: \"incompatible types: List<Cow> cannot be converted to List<Animal>\".\n\ndouble totalWeight(List<Animal> animals) { ... }\ntotalWeight(cows); // List<Cow>\n\nEvery cow is an animal, so explain why the compiler refuses, with an example of the damage it prevents. Then use covariance and contravariance to fix two methods: totalWeight, which only reads, and addCalves, which only adds Cow objects to a list. Say which wildcard belongs to which, and why.",
+      "use": "code",
+      "asks": [
+        "java refuses ArrayList<Dog> where a Pet collection is wanted",
+        "? extends or ? super, which one",
+        "c# allows ienumerable here but not icollection, odd",
+        "callback for any event used for a click event"
+      ],
+      "source": "https://learn.microsoft.com/en-us/dotnet/standard/generics/covariance-and-contravariance"
+    },
+    {
+      "title": "Primitive type",
+      "aka": [
+        "primitive",
+        "primitive value",
+        "primitive data type"
+      ],
+      "plain": [
+        "the basic kinds like whole number or single letter",
+        "the simplest building blocks of data in a language",
+        "values that cannot be broken into smaller parts"
+      ],
+      "definition": "A basic kind of value built into a language, such as a whole number, a decimal number or true/false. It is not made of smaller parts, and copying it copies the value itself, while larger objects are often shared.",
+      "sentence": "In Java, int is a primitive type, so it can never be null, but Integer can.",
+      "method": "Choose the simplest built-in type that fits each value. Give numbers that are easily mixed up, such as weights and prices, their own small named types.",
+      "prompt": "sendParcel(weight: Double, price: Double, distance: Double) compiles even when someone swaps weight and price, and on Friday a bike courier got a job paying 2 dollars for 18 kg. Replace each primitive type here with a small Kotlin value class: Kilograms, Money, Kilometers. Change only this function and its callers. Then tell me which primitives in the same file you would leave alone, because wrapping everything would be silly too.",
+      "use": "code",
+      "asks": [
+        "java exam asks int versus Integer",
+        "why does string behave differently from an array when i copy it",
+        "is a date a simple value or an object",
+        "list the 8 built in ones in java",
+        "char boolean double what do you call these together"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Any type",
+      "aka": [
+        "any"
+      ],
+      "plain": [
+        "turn off checking for this one value",
+        "it accepts everything and warns about nothing",
+        "the lazy way to make the red lines go away"
+      ],
+      "definition": "A special type, as in TypeScript and Python, that switches checking off for a value: anything can be assigned to it and done with it. Mistakes come back as crashes, and the gap spreads to whatever uses it.",
+      "sentence": "One \"any\" in the API client and half the app loses its autocomplete.",
+      "method": "Replace unchecked values with precise types, or with a type that must be tested before use. Keep any exception small, with a comment giving the reason.",
+      "prompt": "Search src/ for every use of the any type, including casts such as \"as any\". There should be around 60. Sort them by risk: values from the network and money first, test files last. Replace the ten riskiest with real types, or with unknown plus a check. Report each bug you uncover instead of quietly fixing it.",
+      "use": "code",
+      "asks": [
+        "is it ok to silence every complaint this way",
+        "unknown or that other one for json",
+        "how many holes are left in our codebase",
+        "no autocomplete after calling this library"
+      ],
+      "caution": "Python's Any and TypeScript's any switch checks off; TypeScript's unknown does not, so prefer it for outside data."
+    },
+    {
+      "title": "Null",
+      "aka": [
+        "nil",
+        "None"
+      ],
+      "plain": [
+        "an empty slot that means nothing is there",
+        "no value at all which is not the same as zero",
+        "the app crashes because something is missing"
+      ],
+      "definition": "A special value meaning that nothing is there, written null, nil or None depending on the language. It is not zero or empty text. JavaScript also has undefined, for things that were never set.",
+      "sentence": "The middle name can be null, so check before you try to print its first letter.",
+      "method": "Say for every value whether it can be missing and what that means. Handle the missing case on purpose instead of letting it crash or turning it into zero.",
+      "prompt": "What does null mean in each column of our visits table? A mobile clinic stores patient_id, arrival, left_at, fee and interpreter_language, and four of the five contain nulls. Our report counts a null fee as 0, so it looks as if 200 visits were free. For each column, list what null could mean: not known yet, not applicable, forgotten. Say which should be NOT NULL. Then write a PostgreSQL query that averages the fees honestly and shows how many are missing.",
+      "use": "chat",
+      "asks": [
+        "cannot read properties of undefined when a customer has no address",
+        "middle name is blank should i store empty or something else",
+        "NullPointerException in my homework what did i do",
+        "average is wrong because some people skipped the question",
+        "how do i say unknown birthday in the database"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Null safety",
+      "aka": [
+        "strict null checks"
+      ],
+      "plain": [
+        "let the compiler warn me when something might be empty",
+        "mark which values are allowed to be missing",
+        "no more crashes because there was nothing there"
+      ],
+      "definition": "A language feature that tracks in the type whether a value may be null. A nullable type such as String? must be checked before use, and an ordinary one counts as always present, so the mistake shows up before running.",
+      "sentence": "Kotlin's null safety caught it: the middle name can be missing, and we were printing it anyway.",
+      "method": "Mark in the types which values may be missing. Handle each of those before use, and don't silence warnings with forced unwrapping.",
+      "prompt": "I set <Nullable>enable</Nullable> in our C# project for taxi dispatch and got 212 warnings, mostly CS8602, \"Dereference of a possibly null reference.\" Make a plan to bring in null safety file by file with #nullable enable, starting with Trip.cs and Dispatch.cs. For each warning in those two, decide whether the value can really be missing. If so, handle it; if not, make that true in the constructor. No exclamation marks just to quiet the compiler. Tell me which warnings were real bugs.",
+      "use": "code",
+      "asks": [
+        "hundreds of warnings after i switched one c# setting on",
+        "why does int have a ? behind it",
+        "swift makes me unwrap everything",
+        "how do i promise that an email exists"
+      ],
+      "source": "https://kotlinlang.org/docs/null-safety.html"
+    },
+    {
+      "title": "Option type",
+      "aka": [
+        "Optional",
+        "Maybe type"
+      ],
+      "plain": [
+        "a box that holds either one value or nothing",
+        "make people deal with not found",
+        "better than handing back null"
+      ],
+      "definition": "A type that wraps a value that may be absent, so it is either \"some value\" or \"none\". Callers must open the wrapper and decide what to do when it is empty, which makes forgetting that case hard.",
+      "sentence": "Give findByPlate an option type, and whoever calls it has to say what happens with an unknown bus.",
+      "method": "Return a wrapper that can be empty wherever a lookup may find nothing. Make every caller handle the empty case, without forcing it open.",
+      "prompt": "Tram conductors scan a badge, and an unknown badge crashes our Java 21 service with \"NoSuchElementException: No value present\". The method is fine: Optional<Driver> findDriver(String badge). The callers just write findDriver(badge).get(). Show me how to use this option type properly in three cases: show \"Unknown badge\" on the screen, fall back to the day's reserve driver, and stop with our own exception. Then replace every bare .get() on an Optional in the project.",
+      "use": "code",
+      "asks": [
+        "difference between Some(x) and x in rust",
+        "search by license plate sometimes comes up dry",
+        "no value present exception in java",
+        "how should a lookup answer for a number we never issued"
+      ]
+    },
+    {
+      "title": "Result type",
+      "aka": [
+        "Either type"
+      ],
+      "plain": [
+        "hand back either the answer or the reason it failed",
+        "make failures part of what a function returns",
+        "no surprise crash from three levels down"
+      ],
+      "definition": "A type that holds either a success value or an error value, returned instead of throwing an exception. The possible failure is visible in the function's signature, an approach also called errors as values.",
+      "sentence": "Parsing returns a Result type now, so the import can collect every bad row and carry on.",
+      "method": "Return expected failures as typed values the caller must handle, with one clear case for each reason. Keep exceptions for bugs and broken systems.",
+      "prompt": "Write a Rust function, parse_weight, for tickets at a stone quarry. It takes text like \"18.4 t\" and returns a Result type: the weight in kilograms as u32, or a WeightError with the variants Empty, NotANumber, WrongUnit and OverLimit for anything above 40 t. No unwrap and no panic. Then write a second function that reads a list of tickets and returns all good weights plus every error with its line number. Include one test per variant, and \"18.4 t\" must give 18400.",
+      "use": "code",
+      "asks": [
+        "ok and err in rust",
+        "go gives me two things each time, why",
+        "do i need try catch for a wrong zip code",
+        "force my teammates to deal with a declined card"
+      ]
+    },
+    {
+      "title": "Enum",
+      "aka": [
+        "enumeration",
+        "enumerated type"
+      ],
+      "plain": [
+        "only let it be one of these five choices",
+        "a fixed list of options with names",
+        "stop people from typing the status in ten different ways"
+      ],
+      "definition": "A type whose value must come from a fixed, named list, such as PENDING, PAID or REFUNDED. Anything else is rejected. In an AI model's output format, it limits the answer to your list of allowed values.",
+      "sentence": "Make the status an enum, so the model can't invent a fifth label like \"sort of done\" in the middle of a report.",
+      "method": "Limit this value to a fixed list of named options and reject everything else. Include an option for cases that fit none of them.",
+      "prompt": "Sort 500 call center notes by reason with an LLM, and let it answer only from an enum: BILLING, DELIVERY, BROKEN_ITEM, CANCELLATION, COMPLIMENT, OTHER. Write the JSON Schema, the prompt that goes with it, and Python that rejects any other value and asks once more. Some notes fit two reasons, so decide how to handle that and defend your choice. If OTHER goes above 15 percent, print 20 samples, so Oksana can suggest a label we missed.",
+      "use": "code",
+      "asks": [
+        "orders have shipped Shipped and SHIPPED and my report is a mess",
+        "days of the week in code without typing strings",
+        "make chatgpt answer only with low medium or high",
+        "dropdown of shirt sizes but in typescript",
+        "typo in pendng broke our refunds"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://third-bit.com/sdxpy/glossary/"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Tools and protocols"
+        }
+      ]
+    },
+    {
+      "title": "Union type",
+      "aka": [],
+      "plain": [
+        "this can be text or a number or nothing",
+        "one field that accepts several kinds of values",
+        "allow only these three words"
+      ],
+      "definition": "A type that allows a value to be one of several listed types, such as string | number. Before using it, the code has to find out which one it got, and the checker makes sure of that.",
+      "sentence": "That field is a union type because old records have one phone number and new ones have a list.",
+      "method": "List exactly which types each value may have, handle every one of them, and convert to a single form as early as possible.",
+      "prompt": "Dispatchers enter a pickup time as \"now\", as minutes from now such as 20, or as an exact datetime. In Python 3.12, write normalize_pickup(value, now) with a union type for the input. It always returns a datetime with a time zone. Reject negative minutes, times in the past and datetimes without a zone, each with its own message. Watch out for True, which Python counts as an int. Test each kind of input, and make mypy --strict pass.",
+      "use": "code",
+      "asks": [
+        "what does the upright bar in this signature do",
+        "function should take one id or a whole batch",
+        "status can only be open, paid or canceled",
+        "python hints for two possible inputs"
+      ]
+    },
+    {
+      "title": "Discriminated union",
+      "aka": [
+        "tagged union",
+        "sum type"
+      ],
+      "plain": [
+        "a value that is one of several shapes with a label saying which",
+        "either a card payment or cash and each has its own fields",
+        "make the computer remind me of a case I forgot"
+      ],
+      "definition": "A type that can take one of several shapes, where a shared tag field says which shape this one is. Once the code checks the tag, the compiler knows which other fields exist and can point out missing cases.",
+      "sentence": "Model the payment as a discriminated union, so a cash payment can't carry a card number by accident.",
+      "method": "Give each variant its own fields and one shared label that names it. Handle every variant, and make a forgotten one an error before the program runs.",
+      "prompt": "Our shoe repair Ticket type has 14 optional fields, such as price, pickupDate and rejectReason, and half the combinations make no sense. Rewrite it in TypeScript as a discriminated union on status: \"received\", \"quoted\", \"in_repair\", \"ready\", \"rejected\". Each variant keeps only the fields that can exist at that point. Then write describe(ticket) with a switch and a never check, so a sixth status breaks the build. Which old lines stop compiling, and what does each one reveal?",
+      "use": "code",
+      "asks": [
+        "api gives me either a result or an error and typescript lets me read both",
+        "circle has radius square has side how do i model that",
+        "switch on kind and warn me when i add a new shape",
+        "paid by card needs last four digits paid by paypal needs an email",
+        "my object has ten optional fields and half make no sense together"
+      ],
+      "listed": [
+        "https://github.com/hemanth/functional-programming-jargon",
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Branded type",
+      "aka": [
+        "newtype",
+        "opaque type"
+      ],
+      "plain": [
+        "stop me from mixing up two ids that are both just text",
+        "a customer number is not an order number",
+        "give plain text its own label the checker understands"
+      ],
+      "definition": "A distinct type built on a simple one such as a string, so that a UserId and an OrderId cannot be swapped even though both are text. At runtime there is little or no extra cost.",
+      "sentence": "Use a branded type for meters, and nobody will hand the crane a number in feet again.",
+      "method": "Give each kind of ID or unit its own distinct type, create it only in a checked function, and make mixing two kinds an error before running.",
+      "prompt": "We canceled the wrong lesson, because one caller of cancelLesson(studentId: string, lessonId: string) had the two swapped. Add a branded type for each ID in TypeScript, without a new library. Lesson IDs look like L-20418 and student IDs like S-0093, so create them only through a function that checks the format. Change cancelLesson and its callers, and prove with @ts-expect-error that a swap no longer compiles.",
+      "use": "code",
+      "asks": [
+        "sent the refund to the wrong shop because codes look alike",
+        "emails that were already checked versus raw ones",
+        "canceled the wrong trip since i passed them backward",
+        "meters got treated as feet in our layout tool"
+      ]
+    }
+  ]
+}

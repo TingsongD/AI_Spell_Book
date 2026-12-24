@@ -1,0 +1,487 @@
+{
+  "topic": "Accessibility and legibility",
+  "art": "eye",
+  "entries": [
+    {
+      "title": "Contrast ratio",
+      "aka": [
+        "Color contrast ratio",
+        "WCAG contrast",
+        "4.5:1"
+      ],
+      "plain": [
+        "is my text dark enough to read on this background",
+        "number that says if two colors are different enough",
+        "pale words on a pale box that nobody can make out"
+      ],
+      "definition": "A number from 1:1 to 21:1 that compares the lightness of text with its background. The WCAG web standard asks for at least 4.5:1 for body text, and 3:1 for large text and non-text parts such as icons and button edges.",
+      "sentence": "The pale green price on white has a contrast ratio of about two to one, so older customers simply can't see it.",
+      "method": "Keep body text at 4.5:1 or more against its background, and large text, icons and button edges at 3:1 or more. Adjust colors until every pair passes.",
+      "prompt": "Our shop for shower grab rails is plain HTML with one styles.css. Write contrast.mjs, a small Node script that works out the contrast ratio of every text and background pair in that file. It should fail below 4.5:1 for body text and below 3:1 for large text, icons and input borders. Then darken the failing colors just enough to pass, keeping the same hue, and print a table with both ratios, before and after.",
+      "use": "code",
+      "asks": [
+        "browser plugin says my gray fails aa",
+        "button label white on yellow",
+        "3 to 1 for headlines",
+        "which darker orange passes",
+        "lawyer letter about accessibility"
+      ],
+      "caution": "A pass does not rescue thin or tiny type. Check it at real size as well.",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+      "also": [
+        {
+          "field": "image",
+          "topic": "Delivery and quality"
+        },
+        {
+          "field": "coding",
+          "topic": "Accessibility"
+        }
+      ]
+    },
+    {
+      "title": "Light reflectance value",
+      "aka": [
+        "LRV"
+      ],
+      "plain": [
+        "how much light a wall or sign color bounces back",
+        "number on a paint card that runs from black to white",
+        "will the door stand out from the wall for people with weak eyesight"
+      ],
+      "definition": "The percentage of visible light a surface color reflects, from 0 for perfect black to 100 for perfect white. Sign makers and architects compare two values to check that letters, doors and handrails stand out from what is behind them.",
+      "sentence": "The door has an LRV of 62 and the wall is 58, so anyone with low vision will walk straight past it.",
+      "method": "Choose surface colors that reflect clearly different amounts of light, so signs, doors, rails and step edges stand out from what is behind them. List the value for each color.",
+      "prompt": "We are repainting an apartment stairwell. The walls have a light reflectance value of 45. My paint cards say navy is LRV 6, brick red 14, mustard 48 and off-white 84. Compare each color with the wall for the floor numbers, the handrail and the front edge of every step. Give the difference in points, rank the choices, name the guideline you are judging against, and tell me what an access consultant should confirm.",
+      "use": "chat",
+      "asks": [
+        "benjamin moore number on the back",
+        "handrail must differ from the wall by 30 points",
+        "which white makes the north room brighter",
+        "nursing home doors",
+        "dark facade heats up"
+      ],
+      "caution": "LRV measures lightness only. Gloss, dirt and dim bulbs can still hide a sign that passes on paper.",
+      "source": "https://www.designingbuildings.co.uk/wiki/A_quick_guide_to_LRV_specification_and_lifts",
+      "also": [
+        {
+          "field": "home",
+          "topic": "Paint and wallpaper"
+        }
+      ]
+    },
+    {
+      "title": "APCA",
+      "aka": [
+        "Accessible Perceptual Contrast Algorithm",
+        "APCA contrast"
+      ],
+      "plain": [
+        "a newer way to score how well text stands out",
+        "why dark mode passes the test but is still hard to read",
+        "contrast number that cares about thin or tiny letters"
+      ],
+      "definition": "A newer method of scoring text contrast that models how eyes see brightness. It gives one value, treats light-on-dark differently from dark-on-light, and sets the target by letter size and weight instead of one fixed ratio.",
+      "sentence": "The caption passes the old ratio, but APCA gives it 48, and honestly my eyes agree with APCA.",
+      "method": "Score text contrast separately for each size, weight and light-or-dark direction, and still meet the older ratio wherever a law or contract asks for it.",
+      "prompt": "Our control screen for radio hosts has a dark theme that passes the 4.5:1 check, yet people squint at it. Write check-contrast.mjs in Node with the apca-w3 package. Read the text and background pairs, with size and weight, from tokens.json. Report the APCA value for each, and mark body text under Lc 75 and other reading text under Lc 60. Print the WCAG 2 ratio beside it, because our contract still names that one. Change no colors. Suggest the nearest passing shade for each failure.",
+      "use": "code",
+      "asks": [
+        "dark theme captions fail my eyes but pass the checker",
+        "is there something better than the 4.5 formula",
+        "what does lc 75 mean",
+        "orange button passes yet looks bad"
+      ],
+      "caution": "It is not part of any current legal standard. Use it beside WCAG 2 checks, not in place of them.",
+      "source": "https://a11yreadtech.github.io/ARC/tests/bronze-simple-mode"
+    },
+    {
+      "title": "Color-blind-safe palette",
+      "aka": [
+        "Colorblind-friendly palette",
+        "Color-blind friendly colors",
+        "Colour vision deficiency palette"
+      ],
+      "plain": [
+        "colors that people who mix up red and green can still tell apart",
+        "my boss can't see the difference between two lines on the chart",
+        "pick shades that work for everyone's eyes"
+      ],
+      "definition": "A set of colors that stay distinct for people with color vision deficiency, most often trouble telling red from green. It relies on differences in lightness as well as hue, for example dark blue with light orange.",
+      "sentence": "Swap the red and green for a color-blind-safe palette; one in twelve men may not see that split.",
+      "method": "Use colors that differ clearly in lightness as well as hue, avoid red against green, and repeat each meaning with a shape, pattern or label.",
+      "prompt": "A recycling plant marks its five belts with red, green, brown, orange and pink stripes, and Piotr keeps confusing three of them. Propose a color-blind-safe palette of five floor paints that stay apart under yellow factory light and dust. Give hex codes, describe how each looks to someone with red-green color blindness, and add one simple symbol per belt. Which pair is the riskiest?",
+      "use": "chat",
+      "asks": [
+        "my map uses red and green for good and bad",
+        "colleague cannot read the traffic light status",
+        "eight percent of men",
+        "subway lines confusing",
+        "excel graph for the board"
+      ],
+      "caution": "Do not rely on the palette alone. Check it in a simulator and in gray.",
+      "also": [
+        {
+          "field": "image",
+          "topic": "Delivery and quality"
+        },
+        {
+          "field": "data",
+          "topic": "Charts and chart choice"
+        }
+      ]
+    },
+    {
+      "title": "Legibility",
+      "aka": [],
+      "plain": [
+        "can you tell one letter from another",
+        "letters and numbers that never get mixed up",
+        "words you can make out fast from far away"
+      ],
+      "definition": "How easily single letters, numbers and words can be told apart at the size, distance and light where people meet them. Typeface, weight, spacing and contrast decide it, not how well the text is written.",
+      "sentence": "From across the square the tram number has no legibility at all, the 6 and the 8 look like the same blob.",
+      "method": "Use letterforms that are hard to confuse, with open shapes, medium weight, generous spacing and strong contrast, large enough for the real viewing distance.",
+      "prompt": "Front of a tram at dusk in light rain, the destination panel filling the top third of the picture. It reads \"86 HARBOR\" in a sturdy sans serif drawn for legibility: a wide open 6, two clear loops in the 8, loose spacing, warm white on matte black. The street behind is dark and soft. Straight-on photograph, 3:2, no other words anywhere.",
+      "use": "image",
+      "asks": [
+        "is that an a or an o",
+        "fancy script on my truck nobody can decipher",
+        "hospital wristband must be clear",
+        "which font do airport signs use",
+        "nobody can decipher the doctor's handwriting"
+      ],
+      "listed": [
+        "https://www.creativebloq.com/design/fonts-typography/typography-glossary-an-a-z-of-type-terms",
+        "https://typography.guru/term/"
+      ]
+    },
+    {
+      "title": "Readability",
+      "aka": [],
+      "plain": [
+        "long text that does not tire people out",
+        "pages someone will actually finish",
+        "make my article more comfortable to get through"
+      ],
+      "definition": "How comfortable it is to keep reading a longer text. Word choice, sentence length, type size, line length and line spacing all count, so clear letters alone are not enough.",
+      "sentence": "The letters are clear, Fergus, but the readability is terrible because one paragraph fills the whole page.",
+      "method": "Make the text comfortable to read at length: plain words, short paragraphs, moderate line length, generous line spacing and subheadings that say what comes next.",
+      "prompt": "People give up halfway through this story in our tenant association newsletter. It covers the noise complaints that started in spring. Improve its readability for tired adults who read it standing by the mailboxes: short paragraphs, three plain subheadings, no sentence over 20 words, every date and promise kept exactly. Then suggest type size, line length and line spacing for a two-column page. Story: [paste the story]",
+      "use": "chat",
+      "asks": [
+        "visitors leave my blog halfway",
+        "my report is a wall of words",
+        "which line length",
+        "how do i make a newsletter pleasant",
+        "kids give up after one page"
+      ],
+      "caution": "Readability formulas mostly count word and sentence length. A real reader still has to tell you whether it makes sense.",
+      "listed": [
+        "https://www.creativebloq.com/design/fonts-typography/typography-glossary-an-a-z-of-type-terms",
+        "https://typography.guru/term/"
+      ]
+    },
+    {
+      "title": "Glanceability",
+      "aka": [
+        "Glance legibility",
+        "At-a-glance reading"
+      ],
+      "plain": [
+        "people must get it in one second while walking",
+        "can a driver read this without looking away for long",
+        "the main number jumps out right away"
+      ],
+      "definition": "How well a sign, screen or dashboard gives its message in a second or two, without real reading. It depends on one clear main item, big type, few words and shapes people already know.",
+      "sentence": "Glanceability is the whole job here: he's driving a truck, so he gets one look at the next turn.",
+      "method": "Show one main message far larger than everything else, cut every word that is not needed, and leave wide empty space around it.",
+      "prompt": "Flat design for a subway platform display, made for glanceability by someone running down the stairs. Black background. One huge white \"2 min\" fills more than half of the panel. To its left, a yellow circle holds a bold black \"7\". Below, a third as tall: \"Harbor\". No logos, clock, icons or ads. Very wide 4:1 panel, straight-on, crisp edges.",
+      "use": "image",
+      "asks": [
+        "watch face with steps",
+        "billboard on the motorway",
+        "menu board above the counter",
+        "kpi screen in the hallway",
+        "bus stop timetable is too busy"
+      ]
+    },
+    {
+      "title": "Minimum type size",
+      "aka": [
+        "Minimum font size",
+        "Smallest readable size"
+      ],
+      "plain": [
+        "how tiny can the words on my label be",
+        "the print is so small that nobody over fifty can read it",
+        "what letter size is safe for a sign on a wall"
+      ],
+      "definition": "The smallest letters allowed in a design, set by reading distance, medium and readers' eyesight. Laws fix it for some packaging, and large print for people with low vision usually starts at about 16 to 18 point.",
+      "sentence": "Our minimum type size on the box is 7 point, so cut words, don't shrink them.",
+      "method": "Set the smallest allowed letter size for each item from its viewing distance and readers, and shorten the text rather than going below it.",
+      "prompt": "Set a minimum type size for each of these: the back of a bag of frozen dumplings sold in the EU, a price card read from 60 centimeters, a poster on a shop door read from 3 meters, and a phone order page. Many buyers forget their reading glasses. Give point or pixel sizes with the reasoning in one line each. For the food label, look up the legal letter height, link to the rule, and tell me whether it measures the whole letter or only the lower-case x.",
+      "use": "chat",
+      "asks": [
+        "ingredients list on my jam",
+        "grandpa needs a magnifier for the pill box",
+        "poster read from five meters",
+        "is 6 points legal",
+        "slides from the back row"
+      ],
+      "caution": "Point size misleads: two fonts at 8 point can look a full size apart. Compare the height of the x."
+    },
+    {
+      "title": "Character disambiguation",
+      "aka": [
+        "Distinct letterforms",
+        "Il1 test"
+      ],
+      "plain": [
+        "is that a zero or the letter O",
+        "people mix up the number one and a small L",
+        "codes that customers keep typing wrong"
+      ],
+      "definition": "Giving similar characters clearly different shapes, so that capital I, lower-case l and 1, or O and 0, cannot be confused. It matters most in codes, passwords, serial numbers and license plates.",
+      "sentence": "Check character disambiguation before you pick a font for the serial numbers; half our support calls are zero versus O.",
+      "method": "For every code or serial number, use a typeface with a slashed or dotted zero and distinct 1, l and I, and drop characters that are easily confused.",
+      "prompt": "Customers mistype the 8-character setup code printed inside our door lock's cover. Improve character disambiguation in two places. In codes.py, generate codes without 0, O, 1, I, L, 5, S, 8 and B, and confirm that enough combinations remain for two million locks. In label.css, choose a free typeface with clear letter shapes and group the code as 4 plus 4. Old codes must still work.",
+      "use": "code",
+      "asks": [
+        "wifi password on the router",
+        "voucher codes come back wrong",
+        "b and 8",
+        "license key with i and l",
+        "part numbers in the warehouse"
+      ]
+    },
+    {
+      "title": "Dyslexia-friendly type",
+      "aka": [
+        "Dyslexia-friendly design",
+        "Dyslexia-friendly text"
+      ],
+      "plain": [
+        "letters that seem to swim for some readers",
+        "make a handout easier for people who find reading hard work",
+        "layout that helps when lines blur together"
+      ],
+      "definition": "Text set to lower the strain for readers with dyslexia: plain letters, generous spacing, short left-aligned lines, clear headings, and no long italics or capitals. Most of these choices help everyone else too.",
+      "sentence": "Can we have the theory booklet in dyslexia-friendly type? Two of my learners give up by page three.",
+      "method": "Set text left-aligned in a plain typeface with wider line spacing, short lines, short paragraphs and frequent subheadings. Avoid italics, underlining and all capitals for whole sentences.",
+      "prompt": "Tomasz teaches driving, and two of his learners have dyslexia. His theory booklet is 24 pages of justified 10-point text with italic warnings and road rules in capitals. Write a one-page style sheet for a dyslexia-friendly type layout that he can set up in any word processor: typeface, size, line spacing, line length, alignment, headings, how to show warnings. Then rewrite this rule as a sample: \"ANY VEHICLE APPROACHING FROM THE RIGHT AT AN UNMARKED INTERSECTION MUST BE GIVEN PRIORITY.\" Mention where the research is weak.",
+      "use": "chat",
+      "asks": [
+        "my son hates worksheets because rows jump",
+        "is the opendyslexic font worth it",
+        "does a cream background help pupils",
+        "teacher needs a better exam sheet"
+      ],
+      "caution": "Studies of special dyslexia fonts mostly found no clear gain. Spacing and layout matter more than the font."
+    },
+    {
+      "title": "Low-contrast text",
+      "aka": [
+        "Light gray text",
+        "Faint text"
+      ],
+      "plain": [
+        "pale words that look stylish but I can't read them",
+        "thin gray writing on a white page",
+        "I have to tilt my phone to see the small print"
+      ],
+      "definition": "Words whose color is too close to the background, such as thin gray on white. Designers often choose it for a calm look, but it disappears in sunlight, on cheap screens and for older eyes.",
+      "sentence": "Every time we get low-contrast text in a mockup, it's the opening hours, the one thing people came for.",
+      "method": "Darken or lighten text until it stands out clearly from its background. Show lesser importance through size and position, not by fading the words.",
+      "prompt": "The site of a temple garden shows opening hours and ticket prices in #BFB6A8 on white, about 2 to 1. Find all low-contrast text in styles.css and the inline styles. Darken each color only as far as needed for 4.5:1, or 3:1 for large headings, and keep the warm tint. Turn the results into three CSS variables, list old and new values, and leave the logo alone.",
+      "use": "code",
+      "asks": [
+        "designer loves pastel gray captions",
+        "footnotes vanish in sunlight",
+        "my mother squints at the app",
+        "placeholder in the form is barely there",
+        "elegant but nobody sees the price"
+      ]
+    },
+    {
+      "title": "Halation",
+      "aka": [
+        "Irradiation"
+      ],
+      "plain": [
+        "white letters on black look fuzzy and fat",
+        "bright text seems to glow around the edges",
+        "pale words on a dark screen smear together"
+      ],
+      "definition": "The way light text on a dark background seems to glow and spread, so strokes look thicker and small gaps close up. Designers answer with a lighter weight, wider spacing and softer contrast.",
+      "sentence": "On the lit sign at the fish market, halation closes up every e and a, so go one weight lighter.",
+      "method": "Where light text sits on a dark background, use a slightly lighter weight, open the letter spacing, and choose off-white on dark gray over pure white on black.",
+      "prompt": "Dark mode in our stargazing log (React, colors in theme.css) looks smeared, above all to people with astigmatism. Reduce the halation: soft off-white on dark gray in place of #FFFFFF on #000000, body text down from weight 500 to 400, a touch more letter spacing. Dark mode only, contrast above 7:1, and a test that fails if pure white returns.",
+      "use": "code",
+      "asks": [
+        "neon sign lettering merges from across the street",
+        "my astigmatism hates night mode",
+        "reversed print on my poster swells",
+        "make the weight thinner on black"
+      ],
+      "caution": "In photography, halation is the reddish glow around bright lights on film. Say which one you mean.",
+      "source": "https://nerdy.dev/adjust-perceived-typepace-weight-for-dark-mode-without-layout-shift"
+    },
+    {
+      "title": "Text in images",
+      "aka": [
+        "Image of text",
+        "Baked-in text"
+      ],
+      "plain": [
+        "I can't copy the words because they are part of the picture",
+        "the flyer is one big photo and the phone can't read it aloud",
+        "writing gets blurry when I zoom in on my screen"
+      ],
+      "definition": "Words saved as pixels inside a picture instead of real type. Screen readers, search and translation tools can miss them, they blur when enlarged, and fixing one letter means making a new picture.",
+      "sentence": "The whole newsletter is text in images, so half our members open it and see a broken picture icon.",
+      "method": "Keep all words as real, selectable text, and place pictures behind or beside them. Where words must stay inside a picture, repeat them in the description.",
+      "prompt": "Our invitation to a storm shelter drill goes out as a single JPEG, and members who block pictures see nothing at all. Rebuild it as an HTML email with no text in images. Copy: \"Shelter drill, next Saturday, 10 am, Mill Road school. Bring water and any medicine you need.\" Use one 600-pixel column, table layout and inline styles, dark text on white, and a button that is real text. The photo of the shelter door stays as decoration. Add a plain-text version too.",
+      "use": "code",
+      "asks": [
+        "newsletter is one jpg",
+        "restaurant menu as a photo is not found by google",
+        "translate button does nothing",
+        "coupon banner unreadable on phone",
+        "alt for a quote picture"
+      ],
+      "also": [
+        {
+          "field": "languages",
+          "topic": "Localization"
+        }
+      ]
+    },
+    {
+      "title": "Tagged PDF",
+      "aka": [],
+      "plain": [
+        "a blind colleague can't use the file I sent",
+        "make the document read aloud in the right order",
+        "the computer voice jumps around the page"
+      ],
+      "definition": "A PDF with hidden labels that mark headings, lists, tables, reading order and image descriptions, so a screen reader can move through it properly. Every accessible PDF needs them; PDF/UA is the international standard with the full requirements.",
+      "sentence": "Send the board pack as a tagged PDF; Magnus uses a screen reader, and last month's file was just noise.",
+      "method": "Mark real headings, lists, table headers, reading order, language and image descriptions in the source document, then export with the structure included and test it.",
+      "prompt": "Hana has to publish a 14-page report on a cable car rebuild: headings made by hand in bold, two tables, a site map, three photos, page numbers. Write her a step-by-step guide to turn the word processor file into a tagged PDF. Start with what to repair in the source file and why printing to PDF ruins the work. Include a sample description for the site map. End with a ten-minute check: one free checker, plus listening to page one with a screen reader.",
+      "use": "chat",
+      "asks": [
+        "form for the city must work with jaws",
+        "export from word loses headings",
+        "acrobat checker shows errors",
+        "government says documents must be accessible",
+        "table is read as nonsense"
+      ],
+      "caution": "Passing an automatic checker is not enough. Software cannot tell whether a description or reading order makes sense."
+    },
+    {
+      "title": "Touch target size",
+      "aka": [
+        "Tap target",
+        "Hit area"
+      ],
+      "plain": [
+        "buttons too small for my thumb",
+        "I keep pressing the wrong thing on my phone",
+        "make the little x easier to hit"
+      ],
+      "definition": "The area of a screen that reacts to a finger, which can be larger than the icon drawn in it. Common guidance is about 44 to 48 pixels each way, with some space between neighbors.",
+      "sentence": "The icon can stay small, but give it a bigger tap target, because people use this with gloves on.",
+      "method": "Give every tappable control an active area of at least 44 by 44 pixels, with clear space around it, even where the visible icon is smaller.",
+      "prompt": "Skiers use our cable car ticket page with cold hands and thin gloves, and they often delete a ticket when they meant to add one. In TicketRow.tsx and its CSS module, raise the touch target size of the plus, minus and delete buttons to 48 by 48 CSS pixels without enlarging the icons. Keep 12 pixels between them and move delete to the far side of the row. Nothing may overflow at 320 pixels wide. Add a test that measures each button.",
+      "use": "code",
+      "asks": [
+        "close the ad but it opens",
+        "gloves and a kiosk",
+        "elderly users miss the checkbox",
+        "links too tight in my footer",
+        "add padding around the icon"
+      ]
+    },
+    {
+      "title": "Three-flash rule",
+      "aka": [
+        "Photosensitivity limit",
+        "Flash threshold"
+      ],
+      "plain": [
+        "blinking lights in a video that could make someone ill",
+        "how fast can something flash and still be safe",
+        "do I need a warning for strobe effects"
+      ],
+      "definition": "A safety limit from accessibility standards: nothing should flash more than three times in any one second, unless the flashing area is very small or dim. Faster flashing can trigger seizures in people with photosensitive epilepsy.",
+      "sentence": "Slow the strobe down in the opener, because right now it breaks the three-flash rule.",
+      "method": "Keep all light changes slow and gradual. Nothing flashes more than three times in any second, and there are no fast switches between strong red and dark.",
+      "prompt": "Night concert on a frozen lake, wide shot from the shore. A drummer on a small wooden stage plays hard, breath steaming, while a few hundred people in heavy coats sway. Follow the three-flash rule: the big blue and amber lights swell and fade in slow waves of about two seconds, with no strobe, no camera flashes and no sudden cuts to black. Slow push toward the stage. Deep drum echo across the ice, muffled cheering. 8 seconds.",
+      "use": "video",
+      "asks": [
+        "epilepsy and my music video",
+        "tv broadcaster rejected the ad",
+        "lightning in my game could hurt players",
+        "blinking banner gif on our site",
+        "that pokemon episode"
+      ],
+      "caution": "Test the finished clip with a flash analysis tool before showing it. A generator will not check this for you.",
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html"
+    },
+    {
+      "title": "Accessible chart",
+      "aka": [
+        "Accessible data visualization"
+      ],
+      "plain": [
+        "a graph that a blind person can understand too",
+        "chart that still makes sense in black and white",
+        "explain the picture of the numbers in words"
+      ],
+      "definition": "A chart that people can use without perfect sight or color vision. It has direct labels, strong contrast, patterns or shapes besides color, and the main finding and the numbers in text nearby.",
+      "sentence": "For the accessible chart, write the takeaway above it and put the table underneath, not in a separate download.",
+      "method": "Label data directly, never rely on color alone, state the main finding in a sentence, and offer the same numbers in a table.",
+      "prompt": "Build one HTML file with an accessible chart for a volunteer group whose list keeps shrinking. Drivers: 2022 41, 2023 36, 2024 28, 2025 19. Helpers: 30, 31, 27, 26. Hand-written inline SVG, no library. Label both lines at their right end, use a solid and a dashed line with different markers, and keep text at 4.5:1 or better. Put the main finding in the heading. Give the SVG a role, title and short description, and place the full table below it. It must print well in black and white.",
+      "use": "code",
+      "asks": [
+        "excel graph for a screen reader",
+        "pie with legend nobody can match",
+        "printed in gray the lines are the same",
+        "alt description for a trend",
+        "label the bars directly"
+      ]
+    },
+    {
+      "title": "Design localization",
+      "aka": [
+        "Cultural adaptation",
+        "Design localisation"
+      ],
+      "plain": [
+        "will this picture offend people in another country",
+        "make our poster work for readers who start on the right side",
+        "do these colors and signs mean the same thing abroad"
+      ],
+      "definition": "Adapting a design for another language or culture: not only the words but also layout, reading direction, images, symbols, colors, dates and prices. It finds what would confuse, offend or simply not fit.",
+      "sentence": "The translation is done, but the design localization isn't: the steps still run left to right in the Arabic version.",
+      "method": "For each new market, check reading direction, text length, symbols, hand signs, colors, pictures, dates and units, and have someone from there review the result.",
+      "prompt": "Our box for a puzzle of old maps sells in Canada and is going to Egypt and Germany next. The front has a thumbs-up, a piggy bank showing the price, the slogan \"Get lost!\", a map with one disputed border, and three assembly steps running from left to right. Do a first design localization review for each country: what could confuse or offend, what must change for Arabic, and which German words may outgrow their space. Separate what you know from what you only suspect, and write five questions for a local reviewer.",
+      "use": "chat",
+      "asks": [
+        "arabic version flips the page",
+        "german words burst my button",
+        "thumbs up rude in iran",
+        "date format on the ticket",
+        "launch our snack in japan"
+      ],
+      "caution": "Do not trust lists of what colors mean in each country. Ask people who live there.",
+      "also": [
+        {
+          "field": "languages",
+          "topic": "Localization"
+        }
+      ]
+    }
+  ]
+}

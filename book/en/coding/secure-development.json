@@ -1,0 +1,927 @@
+{
+  "topic": "Secure development",
+  "art": "guard",
+  "entries": [
+    {
+      "title": "Input validation",
+      "aka": [
+        "Validate input",
+        "Input checking"
+      ],
+      "plain": [
+        "check what people type before saving it",
+        "stop someone ordering minus three tents",
+        "refuse dates and numbers that make no sense"
+      ],
+      "definition": "Checking that data from outside has the right type, length, format and range before the program uses it. Checks in the browser help honest users, but only checks on the server protect the system.",
+      "sentence": "A quantity of minus four came through, so we need input validation on the server, not only in the form.",
+      "method": "Check every value that comes from outside for type, length, format and sensible range on the server, and return a clear message for each problem.",
+      "prompt": "An optician types eye measurements into our form. Add input validation on the server with Zod: sphere from -20 to +20 in steps of 0.25, axis a whole number from 0 to 180 and required only when cylinder isn't 0, birth date not in the future. Share the schema with the React form so messages appear early. Each message says what to enter, not just \"invalid\". Test both edges of every range. The ranges are my guesses, so flag any that an optician must confirm.",
+      "use": "code",
+      "asks": [
+        "visitor typed abc as phone number",
+        "age of 300 was accepted",
+        "is checking in the browser enough",
+        "email without an at sign was accepted by my signup",
+        "csv upload with empty rows broke the import"
+      ],
+      "listed": [
+        "https://cheatsheetseries.owasp.org/IndexASVS.html"
+      ]
+    },
+    {
+      "title": "Allowlist and denylist",
+      "aka": [
+        "Allowlist",
+        "Denylist",
+        "Whitelist",
+        "Blocklist",
+        "Blacklist"
+      ],
+      "plain": [
+        "only let in the names on my list",
+        "block these few and let everyone else through",
+        "choose which websites or tools are permitted"
+      ],
+      "definition": "Two ways to filter. An allowlist permits only what is on it and refuses all else; a denylist refuses what is on it and permits the rest. The first is safer, the second is easier to live with.",
+      "sentence": "For the agent's shell commands I want an allowlist, because nobody can think of every dangerous command in advance.",
+      "method": "Where a mistake would be costly, permit only the items on a short approved list and refuse the rest. Tell me what the list leaves out.",
+      "prompt": "Our coding agent may run shell commands in the repo of a second-hand uniform shop. Help me choose between an allowlist and a denylist. First show five harmful commands that a denylist of rm, sudo and curl would miss. Then write the allowlist version: a JSON file with exact commands such as npm test and git diff, and a small Node function that checks each request against it, refuses chained commands and logs every refusal for my weekly look.",
+      "use": "code",
+      "asks": [
+        "only our office ip may open the admin page",
+        "kids tablet with ten approved sites",
+        "swear words filter keeps missing new ones",
+        "email from my bank lands in spam",
+        "ai agent may run just these five commands"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md",
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Guardrails and moderation"
+        },
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    },
+    {
+      "title": "Output encoding",
+      "aka": [
+        "Output escaping",
+        "HTML escaping"
+      ],
+      "plain": [
+        "show angle brackets as text and not as code",
+        "make a typed name safe to print on the page",
+        "stop special characters from breaking my page"
+      ],
+      "definition": "Turning special characters into harmless forms just before data is shown, so a browser displays < as a symbol instead of reading it as code. The right form depends on the place: HTML, an attribute, a URL or JavaScript.",
+      "sentence": "Store the name exactly as typed and do the output encoding in the template, where you know the context.",
+      "method": "Convert special characters at the moment of display, using the rules for that exact spot in the page. Store the original text unchanged.",
+      "prompt": "A band called <Tin & Tar> shows up as &lt;Tin &amp; Tar&gt; in our gig list for street musicians, and O'Shea turns into O&#39;Shea in emails. We escape when saving, then the page escapes again. Switch to output encoding: store what was typed, escape once in the Jinja2 template for HTML, use the right method for links and for the JSON block in the page, and none for plain-text mail. Write a migration that repairs names already saved in escaped form, with a dry run first.",
+      "use": "code",
+      "asks": [
+        "user named less than script made a popup",
+        "ampersand shows as amp semicolon",
+        "react does it by itself right",
+        "safe way to put comments in the html",
+        "htmlspecialchars in php when"
+      ]
+    },
+    {
+      "title": "Input sanitization",
+      "aka": [
+        "Input cleaning",
+        "Input cleansing"
+      ],
+      "plain": [
+        "clean what people type before the app uses it",
+        "strip out dangerous code but keep bold and links",
+        "remove hidden instructions from text before the ai reads it"
+      ],
+      "definition": "Removing or neutralizing dangerous parts of incoming data before it is used, such as script tags in a comment or hidden instructions in a page an AI will read. It works alongside input validation, which rejects bad input outright.",
+      "sentence": "Run the event description through input sanitization, since organizers paste it straight from old newsletters.",
+      "method": "Clean untrusted content with a well-known library and a short list of allowed elements, escape it when it is shown, and treat any instructions found inside it as plain text.",
+      "prompt": "Add input sanitization to the lesson notes in our swim teacher app (React, Express). Teachers need only bold, lists and links. Use sanitize-html with an allowlist, not our own regex, clean on the server before saving, and allow only http, https and mailto links. Test with a script tag, an image with onerror, a javascript: link and a normal note that must survive unchanged.",
+      "use": "code",
+      "asks": [
+        "members paste from word and the page layout explodes",
+        "one review opens a popup for everyone who reads it",
+        "profile bios may have formatting but no javascript",
+        "candidate's resume contains white letters telling the bot to pick him",
+        "dompurify or write my own regex"
+      ],
+      "caution": "For AI tools, cleaning text does not stop prompt injection by itself. Also limit what the tool is allowed to do.",
+      "also": [
+        {
+          "field": "ai",
+          "topic": "AI security and red teaming"
+        }
+      ]
+    },
+    {
+      "title": "Parameterized query",
+      "aka": [
+        "Prepared statement",
+        "Query parameterization"
+      ],
+      "plain": [
+        "put question marks in the database command and send values apart",
+        "a safe way to search for a name with a quote in it",
+        "fill in the blanks instead of gluing text together"
+      ],
+      "definition": "A database command written with placeholders, while the actual values travel separately. The database treats them only as data, so nothing a user types can change what the command does.",
+      "sentence": "Use a parameterized query there, and O'Neill will stop breaking the search page.",
+      "method": "Write database commands with placeholders and pass all values separately. Table and column names cannot be passed that way, so pick those from a fixed list.",
+      "prompt": "Convert this Java method to a parameterized query with PreparedStatement. A camp counselor uses it to filter campers by cabin, age range and a list of allergies. Two tricky parts: the IN list varies in length, and ORDER BY takes a column name from the page, so map that through a fixed switch. Keep the method signature. [paste the method]",
+      "use": "code",
+      "asks": [
+        "o'brien breaks my login query",
+        "student name with drop table in it destroyed the school records",
+        "pdo with colon name",
+        "python and sqlite how do i pass the surname safely",
+        "is string formatting in sql really that dangerous"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://cheatsheetseries.owasp.org/IndexASVS.html"
+      ]
+    },
+    {
+      "title": "Security headers",
+      "aka": [
+        "HTTP security headers",
+        "Security response headers"
+      ],
+      "plain": [
+        "hidden instructions that tell the browser to be stricter",
+        "settings my server sends so browsers block bad scripts",
+        "raise my grade on the website safety scanner"
+      ],
+      "definition": "Lines a server adds to its responses to switch on protections inside the browser. HSTS forces HTTPS, Content-Security-Policy limits which scripts may run, and X-Frame-Options stops other sites from framing your pages.",
+      "sentence": "The site works fine, but the scan gave it an F because we send no security headers at all.",
+      "method": "Add the response settings that turn on browser protections, start with report-only where a strict rule could break pages, and say what each one does.",
+      "prompt": "Set up security headers for a funeral director's website on nginx. It embeds one video player, loads fonts from our own server and has a contact form. I want HSTS starting at one day and growing later, nosniff, a sensible Referrer-Policy, a Permissions-Policy that turns off camera and microphone, and CSP in report-only mode first. Explain each line in a comment.",
+      "use": "code",
+      "asks": [
+        "securityheaders com gives me an f",
+        "strict transport security max age",
+        "x frame options deny",
+        "nginx add header lines to paste",
+        "express site needs protection lines before the audit"
+      ],
+      "caution": "HSTS is hard to undo, because browsers remember it. Begin with a short time and raise it slowly.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Web application firewall",
+      "aka": [
+        "WAF"
+      ],
+      "plain": [
+        "a filter in front of my site that blocks nasty requests",
+        "stop known attacks before they reach the app",
+        "a guard at the door that reads each web request"
+      ],
+      "definition": "A filter that sits in front of a website, inspects each HTTP request and blocks those that look like attacks, such as SQL injection attempts. It buys time but doesn't repair the weak code behind it.",
+      "sentence": "The WAF blocked our own accountant yesterday, so let's look at that rule before the busy week.",
+      "method": "Plan a filter in front of the site that starts in log-only mode, checks for blocked honest visitors, then blocks rule by rule, and list what the code itself still needs.",
+      "prompt": "We sell umbrellas online with an old shop system that gets no more updates, and its replacement is ten weeks away. Would a web application firewall protect us until then? Explain what it can and can't stop, compare a cloud service with ModSecurity and the OWASP Core Rule Set on our own server, and give a rollout plan that starts in log-only mode. How would I spot honest customers being blocked?",
+      "use": "chat",
+      "asks": [
+        "wordpress gets hammered all night by weird urls",
+        "cloudflare has a managed rules switch, should i turn it on",
+        "honest customers suddenly get a 403 at checkout",
+        "plugin is broken and its maker went quiet, can i shield it",
+        "insurance form asks if we have one"
+      ]
+    },
+    {
+      "title": "CAPTCHA",
+      "aka": [
+        "Human verification",
+        "Bot check"
+      ],
+      "plain": [
+        "prove you are not a robot",
+        "pick all the pictures with a bus in them",
+        "keep spam programs out of my signup form"
+      ],
+      "definition": "A small test, such as picking pictures or ticking a box, meant to let people through and stop automated programs. Many newer versions watch behavior quietly and show a puzzle only when in doubt.",
+      "sentence": "Don't put a CAPTCHA on the first screen, show it only after a few strange attempts.",
+      "method": "Keep automated spam out of my form with the least effort for real people: quiet checks first, a visible test only when something looks suspicious.",
+      "prompt": "Fake signups fill every evening class at a high school gym: about 200 a night, all within two minutes. One real member uses a screen reader. Compare a hidden honeypot field, a time check, a limit per address, and a CAPTCHA that appears only on suspicion: what each stops, who it hurts, how hard it is in plain PHP. Then recommend a combination.",
+      "use": "chat",
+      "asks": [
+        "thousand fake accounts last night",
+        "recaptcha or turnstile or hcaptcha",
+        "squiggly letters i cannot read",
+        "blind visitors cannot pass the puzzle",
+        "bots buy all concert tickets"
+      ],
+      "caution": "Image puzzles block some disabled users, and AI can solve many of them. Do not rely on one alone.",
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md",
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Computer and browser use"
+        },
+        {
+          "field": "tech",
+          "topic": "Email, browsers and cloud"
+        }
+      ]
+    },
+    {
+      "title": "Account lockout",
+      "aka": [
+        "Login lockout"
+      ],
+      "plain": [
+        "stop guessing after five wrong passwords",
+        "block sign in for a while when someone keeps failing",
+        "how many tries should people get before they must wait"
+      ],
+      "definition": "Blocking sign-in to an account for a while after repeated failed attempts, which slows password guessing. Strict rules let an attacker shut out real users on purpose, so many sites use growing delays, called login throttling, instead.",
+      "sentence": "Our account lockout starts after ten bad tries and lifts by itself after fifteen minutes.",
+      "method": "Slow down repeated failed sign-ins per account and per address with growing waits, keep a way back in for the real owner, warn them, and log each block.",
+      "prompt": "Taxi dispatchers share three login names, and our account lockout after 3 mistakes freezes the whole night shift. Redesign it in Django: growing delays instead of a hard block, separate counters per account and per IP address, a manual unlock for the shift lead, and an alert after ten failures. Test that 20 wrong tries from one address don't stop a dispatcher at another. What would change with personal logins?",
+      "use": "code",
+      "asks": [
+        "grandma typed it badly three times and is now stuck",
+        "pupils freeze their teacher's profile every morning as a prank",
+        "log displays 9000 attempts on the admin name",
+        "what number does nist recommend",
+        "should it count by ip or by person"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Accounts and passwords"
+        }
+      ]
+    },
+    {
+      "title": "Security by design",
+      "aka": [
+        "Secure by design"
+      ],
+      "plain": [
+        "think about safety before writing any code",
+        "build protection in from the first drawing",
+        "the safest settings should already be switched on"
+      ],
+      "definition": "Thinking about attackers from the first sketch of a product, so that protection is part of its structure and not a patch added before launch. Its partner, secure by default, means the safest settings are already on when users arrive.",
+      "sentence": "If we take security by design seriously, we decide who can see a child's bus stop before we draw a single screen.",
+      "method": "Before building anything, list what needs protecting and who might misuse it, choose a structure that limits the damage, and make the safest setting the default.",
+      "prompt": "I'm planning an app that shows parents where the school bus is and lets the driver note who got on. Nothing is built yet, so let's do security by design. Ask me up to six questions first, one at a time, about who uses it and what could go wrong. After my answers, propose a structure where the safe choice is the easy one: what we never store, who sees which child, what stays off until someone turns it on, and what a stolen driver's phone would reveal.",
+      "use": "chat",
+      "asks": [
+        "customer database was open for a year because of the first setup",
+        "privacy and safety from sprint one",
+        "default password admin admin on our camera",
+        "cheaper to fix on paper than later",
+        "cisa pledge what is it"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://danielmiessler.com/blog/practical-security-principles"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Defense in depth",
+      "aka": [
+        "Layered security",
+        "Layered defense"
+      ],
+      "plain": [
+        "more than one lock on the same door",
+        "if the first protection breaks something else still catches it",
+        "do not trust a single safety check"
+      ],
+      "definition": "Using several independent protections, so that when one fails another still stands in the way. A login, a permission check and an alert together are stronger than one perfect-looking wall.",
+      "sentence": "The prompt filter will miss things, so for defense in depth the agent also can't touch the payments table.",
+      "method": "Do not rely on a single safeguard. Add at least one independent layer behind it, and say what still protects us when each layer fails.",
+      "prompt": "What happens if each of our safeguards fails, one at a time? An AI assistant helps people who buy sewing machines. It can look up orders and start refunds, and today the only protection is a line in its instructions: \"refund at most $50\". Design defense in depth with at least four layers outside the prompt, such as a hard limit in the refund code and a daily total. Give me a table: layer, what it stops, what still gets through, how we'd notice.",
+      "use": "chat",
+      "asks": [
+        "firewall is on so why also log in",
+        "castle with moat and wall and guard",
+        "antivirus missed it what next",
+        "swiss cheese slices picture",
+        "key plus alarm plus camera for our data"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://danielmiessler.com/blog/practical-security-principles"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        },
+        {
+          "field": "ai",
+          "topic": "AI security and red teaming"
+        },
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    },
+    {
+      "title": "CIA triad",
+      "aka": [
+        "Confidentiality, integrity and availability",
+        "AIC triad"
+      ],
+      "plain": [
+        "the three basic things security should protect",
+        "keep data secret and correct and reachable when needed",
+        "three letters in security that have nothing to do with spies"
+      ],
+      "definition": "Three goals that security work is measured against. Confidentiality means only the right people can read something, integrity means it isn't changed without permission, and availability means it works when people need it.",
+      "sentence": "Backups belong to the availability corner of the CIA triad, and we've spent nothing on that corner.",
+      "method": "Check the design against three questions: who could read this without permission, who could change it unnoticed, and what happens when it is down, then rank the gaps.",
+      "prompt": "Use the CIA triad to review how paramedics share shift notes: a group chat on private phones, a paper binder in the vehicle, and a spreadsheet anyone at the station can edit. For confidentiality, integrity and availability, give one realistic failure and one cheap improvement each. Which goal matters most at 3 a.m.? Flag what a privacy officer must decide about the health data.",
+      "use": "chat",
+      "asks": [
+        "exam question about the triangle in my infosec course",
+        "is a crashed server a hacking problem too",
+        "a pupil altered grades but stole no files",
+        "how do i explain protection of member files to volunteers",
+        "which matters most for an emergency phone tree"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    },
+    {
+      "title": "Zero trust",
+      "aka": [
+        "Zero trust architecture",
+        "Never trust, always verify"
+      ],
+      "plain": [
+        "being on the office network should not open any doors",
+        "check everyone every time even our own staff",
+        "stop treating the inside as safe"
+      ],
+      "definition": "A security approach in which nobody is trusted just for being inside the office network. Every person, device and program must prove who it is, and that it may do this particular thing, each time.",
+      "sentence": "With zero trust, the warehouse tablet proves itself on every request, even though it sits on our own network.",
+      "method": "Never grant access because of where a request comes from. Verify the identity, the device and the permission each time, and give only what the task needs.",
+      "prompt": "Our customs warehouse has 40 staff, 12 tablets, a scale that uploads weights and one VPN password that everybody knows. Once you're in, you can open everything. Sketch a zero trust plan in four steps over a year, cheapest first. For each step: what changes for a forklift driver on Monday morning, what it protects, and what breaks if the internet goes down. We have no security team, just Olu, who does IT two days a week.",
+      "use": "chat",
+      "asks": [
+        "contractor laptop on the wifi reaches everything",
+        "staff work from cafes so the office lan means nothing now",
+        "replace our vpn with something better",
+        "no trusted lan anymore",
+        "verify device and person for each app"
+      ],
+      "listed": [
+        "https://glossary.cncf.io/",
+        "https://cheatsheetseries.owasp.org/IndexASVS.html"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        },
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    },
+    {
+      "title": "Trust boundary",
+      "aka": [],
+      "plain": [
+        "the point where outside data enters our safe zone",
+        "where should i start checking and not believe what comes in",
+        "a line between what we control and what we do not"
+      ],
+      "definition": "A line in a system where data or requests pass from a less trusted part to a more trusted one, such as from browser to server, or from a web page into an AI's prompt. Everything crossing it must be checked.",
+      "sentence": "The phone app sits outside the trust boundary, so treat any price it sends as a suggestion.",
+      "method": "Mark every place where data moves from a less trusted part to a more trusted one, and check identity, permission, format and size at each crossing, on the trusted side.",
+      "prompt": "Draw our crop diary app as a Mermaid diagram. Parts: phone app, public API, PostgreSQL, photo storage, a weather feed from another company, and an AI helper that reads farmers' notes and can create tasks. Mark each trust boundary with a dashed line and number the data flows that cross one. For each, say what must be checked and by which side. What must the AI helper never do just because a note asks for it?",
+      "use": "code",
+      "asks": [
+        "price sits in a hidden form field, can someone fake it",
+        "partner drops files on our server every night, do we verify them",
+        "my agent summarizes emails and then runs tools",
+        "where on the diagram do the dotted red lines go",
+        "microservices inside our cluster call each other with no login"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "AI security and red teaming"
+        }
+      ]
+    },
+    {
+      "title": "Fail closed",
+      "aka": [
+        "Fail secure",
+        "Default deny",
+        "Deny by default",
+        "Fail-safe default"
+      ],
+      "plain": [
+        "if the check breaks then the answer is no",
+        "when in doubt keep the door locked",
+        "an error should not let people in"
+      ],
+      "definition": "Refusing access when a security check crashes, times out or finds no matching rule. Failing open is the opposite: when the check breaks, everyone gets through.",
+      "sentence": "If the permission service times out, fail closed: show an error, don't show the report.",
+      "method": "When a permission or safety check errors, times out or has no rule for the case, refuse the action, log why and show a clear message.",
+      "prompt": "Look at this line:\n\ntry { allowed = await canView(user, file) } catch { allowed = true }\n\nIt opens every customs file whenever the permission service hiccups. Make it fail closed, with one retry, a timeout of 800 ms and a message that says whom to call. Then search our TypeScript repo for the same mistake, including defaults like ?? true.",
+      "use": "code",
+      "asks": [
+        "auth server was down and everyone became admin",
+        "catch block returns true oops",
+        "fire doors unlock but bank vault should not",
+        "no rule matches so what happens",
+        "ai safety filter crashed do we send the text or not"
+      ],
+      "caution": "Safety exits can need the opposite: a door lock without power may have to fail open so people can get out.",
+      "listed": [
+        "https://danielmiessler.com/blog/practical-security-principles"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        },
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    },
+    {
+      "title": "Security through obscurity",
+      "aka": [
+        "Security by obscurity"
+      ],
+      "plain": [
+        "hoping nobody finds the secret address instead of using a password",
+        "hiding how it works is not the same as protecting it",
+        "a key under the doormat"
+      ],
+      "definition": "Relying on people not knowing how or where something works, such as an unlisted admin page, instead of real protection like a login. Hiding details may slow an attacker a little, but it fails the moment the secret gets out.",
+      "sentence": "An unlisted link is security through obscurity, and that link is already in somebody's browser history.",
+      "method": "Find protections that only work while something stays unknown, assume an attacker knows the design, and replace each with real access control, keeping hidden details only as an extra layer.",
+      "prompt": "Am I relying on security through obscurity? At our judo club, member photos sit in a public folder called x7-private. The admin page is at /club-9942 with no login. The database runs on an unusual port with a strong password. Invoices use random 128-bit links that expire after a day. Judge each one: real protection, weak, or fine as an extra. Give the smallest fix for the weak ones.",
+      "use": "chat",
+      "asks": [
+        "our back office url is so weird that no one will guess it",
+        "developer says our homemade cipher is safer since it is unpublished",
+        "moved ssh to port 2222, am i fine now",
+        "files are open but the link is super long",
+        "is open source riskier as everyone can read it"
+      ]
+    },
+    {
+      "title": "System hardening",
+      "aka": [
+        "Hardening"
+      ],
+      "plain": [
+        "turn off everything the server does not need",
+        "make a new machine safer before putting it online",
+        "close extra ports and remove default accounts"
+      ],
+      "definition": "Making a system harder to attack by removing what it doesn't need and tightening what stays: unused services, default accounts, open ports, broad rights and old software. Published baselines such as the CIS Benchmarks give ready checklists.",
+      "sentence": "Finish the hardening before this box gets a public address, please.",
+      "method": "Start from a published secure baseline, remove unused services and accounts, limit ports and rights, turn on automatic updates and logging, and check after every step that things still work.",
+      "prompt": "Write an Ansible playbook for system hardening of a fresh Ubuntu 24.04 server that controls the fans in a grain silo. I want SSH with keys only, no root login, a firewall that allows SSH and port 8080 from the local network, automatic security updates, unused services off, and logs kept for 90 days. The fans must keep running when the internet is down. Put the steps that could lock me out last, and show how to undo each one.",
+      "use": "code",
+      "asks": [
+        "rented my first ubuntu vps, what now",
+        "ssh with password or key",
+        "school laptops let any kid install games",
+        "the pc that controls our fans also has skype and a toolbar on it",
+        "which settings list will our auditor accept for linux"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    },
+    {
+      "title": "Threat modeling",
+      "aka": [
+        "Threat model"
+      ],
+      "plain": [
+        "think like a burglar before we build it",
+        "what could go wrong and who would do it",
+        "list the ways someone could misuse this feature"
+      ],
+      "definition": "Listing what you want to protect, who might attack it and how, then deciding what to do about each danger before building. STRIDE is a popular checklist for it, and attack trees draw the possible routes.",
+      "sentence": "Give me one hour of threat modeling before we let guests upload files; it's cheaper than the cleanup.",
+      "method": "List what is worth protecting, who might want it and how they could get it. Rank the dangers by likelihood and harm, with a defense for each.",
+      "prompt": "Threat modeling session, please: you lead it, and I'm the only developer. The feature: a hotel receptionist can text guests a link that opens their room door from a phone. Write the data flow as plain text first and let me correct it. Then go through STRIDE letter by letter, one realistic misuse each, and include an ex-employee and a lost phone. Close with the three dangers we must solve before launch and the ones we can accept, each with a reason.",
+      "use": "chat",
+      "asks": [
+        "stride letters what do they stand for",
+        "attackers eye view on our payment page",
+        "draw the system and mark dangers",
+        "whiteboard session about abuse of the invite link",
+        "who would want to hack a small clinic"
+      ],
+      "listed": [
+        "https://cheatsheetseries.owasp.org/IndexASVS.html"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "AI security and red teaming"
+        },
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    },
+    {
+      "title": "Security review",
+      "aka": [
+        "Security audit",
+        "Secure code review"
+      ],
+      "plain": [
+        "have an expert hunt for weak spots before launch",
+        "read my code like an attacker would",
+        "is this safe enough to put online"
+      ],
+      "definition": "A careful look at a design or code by someone hunting for weaknesses, not style problems. The result is a list of findings, each with how serious it is, how it could be used and how to fix it.",
+      "sentence": "The upload feature needs a security review before Friday's release, so please keep that pull request small.",
+      "method": "Read my change as an attacker would. Report each weakness with its location, how it could be used, how serious it is and the fix.",
+      "prompt": "Do a security review of the last pull request only, not the whole repo. It lets librarians attach scanned letters to a record in our Django site. Concentrate on who can upload, which file types get through, where files are stored and who can open them later. For each finding: severity, file and line, how it could be abused, fix. No style comments. If you find nothing serious, list what you checked, so that silence isn't mistaken for safety.",
+      "use": "code",
+      "asks": [
+        "pentest or somebody reading the source",
+        "investor wants a report before funding",
+        "checklist owasp for my pull request",
+        "i am a solo founder who can check my login code",
+        "findings with high and low"
+      ],
+      "caution": "An AI review misses things. Have a qualified person check anything that handles money, health or children's data.",
+      "listed": [
+        "https://cheatsheetseries.owasp.org/IndexASVS.html"
+      ]
+    },
+    {
+      "title": "Penetration test",
+      "aka": [
+        "Pen test",
+        "Pentest",
+        "Penetration testing"
+      ],
+      "plain": [
+        "pay someone to try to break into our own system and report back",
+        "friendly hackers check us with our permission",
+        "find the holes before real criminals do"
+      ],
+      "definition": "An authorized, simulated attack on a system by skilled testers, who look for weaknesses, show what they could reach and explain how to fix it. The scope, the dates and the permission are agreed in writing first.",
+      "sentence": "The pen test report has two serious findings, both in the part we nearly left out of scope.",
+      "method": "Prepare a written scope for an authorized test: systems included and excluded, dates, allowed methods, contacts, data handling and report format, and a retest after the fixes.",
+      "prompt": "Help me order our first penetration test. We sell tram tickets through a web shop, two phone apps and an admin panel, with 25 employees and a budget of $15,000. Draft the scope: what's in, what's out (the payment provider's systems), test accounts, quiet hours, an emergency contact, and no denial-of-service tests. Then give me five questions that separate skilled testers from firms that only run a scanner. Mark what our lawyer should check in the permission letter.",
+      "use": "chat",
+      "asks": [
+        "big client demands a yearly document from an outside security firm",
+        "quotes range from 3000 to 30000 dollars, why",
+        "automated scan or actual humans",
+        "could they take our shop down by accident",
+        "which logins do we hand over to them"
+      ],
+      "caution": "Testing systems without the owner's written permission is a crime in many countries.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    },
+    {
+      "title": "Red team and blue team",
+      "aka": [
+        "red team",
+        "blue team",
+        "red teaming"
+      ],
+      "plain": [
+        "one group attacks and the other defends as practice",
+        "a drill to see if we would notice a real break-in",
+        "friendly attackers against our own guards"
+      ],
+      "definition": "Two sides of a security exercise. The red team plays the attacker and tries to reach a goal unnoticed, while the blue team detects and stops them. When both sit together and share what they learn, people call it purple teaming.",
+      "sentence": "The red team got in through a printer, and the blue team spotted them eleven minutes later.",
+      "method": "Plan a practice attack with a clear goal, written rules and a stop word, score how fast it was noticed and contained, and turn every gap into a task.",
+      "prompt": "Run a tabletop red team and blue team exercise for the four of us who look after the software of an airport baggage belt. You play the red team: describe one believable step at a time, starting with a stolen laptop, and wait for our answer before the next. Give no technical attack instructions. After six rounds, become a neutral judge: what we noticed, what we missed, and what to practice next month.",
+      "use": "chat",
+      "asks": [
+        "would anybody here spot an intruder at 2 am",
+        "how is this different from a pentest",
+        "tabletop game for a four person it crew",
+        "how do we rehearse for ransomware",
+        "who plays the bad guy and what are they allowed to touch"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    },
+    {
+      "title": "Bug bounty",
+      "aka": [
+        "Bug bounty program",
+        "Vulnerability reward program"
+      ],
+      "plain": [
+        "pay strangers who find security holes in our site and tell us",
+        "a reward for reporting a weakness instead of using it",
+        "how much to give someone who found a hole"
+      ],
+      "definition": "A program that pays outside researchers who discover security flaws and report them under published rules. The rules say which systems may be tested, what is forbidden and how much each kind of finding earns.",
+      "sentence": "Let's fix what we already know about before we open a bug bounty.",
+      "method": "Write clear rules for outside testers: systems included, forbidden actions, reward by severity, promised reply times and safe-harbor wording, and estimate the work of sorting the reports.",
+      "prompt": "Should we start a bug bounty? We run a booking platform for lifeguard courses with 40,000 users, two developers and $6,000 a year for security, and nobody has ever tested it. Compare a public bounty, a private one by invitation, and a simple contact page with no reward. For the one you recommend, draft the rules and a reward table in dollars. Point out which sentence about legal protection for testers needs a lawyer.",
+      "use": "chat",
+      "asks": [
+        "some guy emailed that he can see our users' records and wants 500 dollars",
+        "hackerone or run it ourselves",
+        "inbox full of useless scanner screenshots from people begging for money",
+        "are we big enough for this",
+        "teenager noticed he could change prices, do we thank him"
+      ]
+    },
+    {
+      "title": "Responsible disclosure",
+      "aka": [
+        "Coordinated vulnerability disclosure",
+        "Coordinated disclosure"
+      ],
+      "plain": [
+        "tell the company about the hole privately before telling the world",
+        "i found a security problem on a website and want to report it properly",
+        "give them time to fix it before i publish"
+      ],
+      "definition": "Reporting a security flaw privately to whoever can fix it, and agreeing on a date before anything is made public. Ninety days is a common limit. Many organizations publish a disclosure policy that says where to write and what is allowed.",
+      "sentence": "Ximena followed responsible disclosure and gave the vendor three months before her talk.",
+      "method": "Write a calm private report with the affected page, the steps to confirm, the possible harm and a proposed date for publishing, without demands, extra data or more testing than needed.",
+      "prompt": "I mistyped a digit in a post office tracking link and saw another person's name and address. I kept nothing and stopped there. Write a responsible disclosure email: what I saw, how they can confirm it, why it matters, that I kept no data, and that I'd like a reply within 14 days. Polite, with no demand for money. Where do I find the right contact, and when should I get legal advice first?",
+      "use": "chat",
+      "asks": [
+        "i can read a stranger's invoice by changing one digit in the link",
+        "they ignore my emails about the leak",
+        "could i get sued for speaking up",
+        "who do i write to at a big shop",
+        "may i blog about a bug i discovered in my router"
+      ],
+      "caution": "Probing a system without permission can be illegal even with good intentions. Stop once you have enough to report.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    },
+    {
+      "title": "SAST and DAST",
+      "aka": [
+        "SAST",
+        "DAST",
+        "Static application security testing",
+        "Dynamic application security testing"
+      ],
+      "plain": [
+        "one tool reads my code and another attacks my running site",
+        "automatic scanners that look for security mistakes",
+        "scan the program before and after it is switched on"
+      ],
+      "definition": "Two kinds of automated security scan. SAST reads the source code without running it and points to risky lines. DAST attacks the running app from outside, as a stranger would, and finds problems the code alone does not show.",
+      "sentence": "SAST caught the hard-coded key, but it took DAST on the test site to find the open admin page.",
+      "method": "Scan the source code for risky patterns on every change, and probe a running test copy on a schedule. Report only new findings, worst first.",
+      "prompt": "Add SAST and DAST to the GitHub Actions setup of our Flask shop for walking poles. Static part: Semgrep on each pull request, under three minutes, failing only on new serious findings. Dynamic part: a ZAP baseline scan every night against staging, never production. Explain in a short SCANNING.md how to mark a false positive.",
+      "use": "code",
+      "asks": [
+        "semgrep or sonarqube or zap",
+        "pipeline step that finds sql injection",
+        "scanner says 300 problems most are false",
+        "attack my staging site automatically at night",
+        "veracode for a bank client"
+      ],
+      "caution": "Run the attacking kind only against systems you own or have written permission to test.",
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "DevSecOps",
+      "aka": [
+        "SecDevOps"
+      ],
+      "plain": [
+        "safety checks happen every day and not only at the end",
+        "developers and the security person work as one team",
+        "run safety scans on every change we make"
+      ],
+      "definition": "Making security a daily part of building and running software. Developers, operations and security people share the work, and automatic checks run on every change instead of one big inspection at the end.",
+      "sentence": "Since we moved to DevSecOps, Curtis from security improves our templates instead of blocking each release.",
+      "method": "Build security checks into everyday work: small automatic tests on every change, clear owners for fixes, and no single inspection that holds everything up at the end.",
+      "prompt": "Nobody owns security at our company: eight developers, one person who runs the servers, and a yearly test that always brings bad news. Plan our first 90 days of DevSecOps. In month one it may take the team two hours a week at most. Say what we automate first and why, who looks at the results, and which single finding would stop a release. Avoid tools that need a full-time expert.",
+      "use": "chat",
+      "asks": [
+        "security team says no one day before launch",
+        "scan containers in github actions",
+        "shift left for safety",
+        "champions in each squad",
+        "job title that mixes hacking and pipelines"
+      ],
+      "listed": [
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Security patch",
+      "aka": [
+        "Security update",
+        "Security fix"
+      ],
+      "plain": [
+        "an update that closes a hole hackers could use",
+        "should i install this update right away",
+        "keep old software from being broken into"
+      ],
+      "definition": "A software update that repairs a vulnerability. Once it is out, attackers can study what changed, so waiting gets riskier. Choosing which updates go where, testing them and checking that they arrived is called patch management.",
+      "sentence": "The security patch takes four minutes, and the restart can wait until the front desk closes.",
+      "method": "List what needs updating, put internet-facing and actively attacked software first, and for each item give the backup, the test, the install, the check and the way back.",
+      "prompt": "Plan this month's security patch round for a tiny island school: 22 Windows laptops, one file server, an eight-year-old Wi-Fi router, and a WordPress site with 11 plugins. One volunteer, Thursday evenings, slow satellite internet. Give the order, what to back up first, how to check that each patch really installed, and what to do if the router's maker no longer releases updates.",
+      "use": "chat",
+      "asks": [
+        "my phone keeps nagging me to restart tonight",
+        "plugin changelog mentions xss, does that matter",
+        "our cash register is still on windows 7",
+        "last time we upgraded everything crashed",
+        "how fast must we react when something critical comes out"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    },
+    {
+      "title": "SIEM",
+      "aka": [
+        "Security information and event management"
+      ],
+      "plain": [
+        "one place that watches all our logs for break-ins",
+        "connect a strange login here with a big download there",
+        "who tells me when someone is poking at our systems"
+      ],
+      "definition": "A system that gathers security logs from servers, apps and devices in one place, connects related events and raises an alarm when something looks like an attack.",
+      "sentence": "The SIEM connected three failed logins in one country with a success in another ten minutes later.",
+      "method": "Write alert rules that combine events from several sources, each with a time window, a severity and what the person on duty should check.",
+      "prompt": "Turn three worries into SIEM detection rules, in plain logic: a staff account signs in from two countries within an hour, someone downloads 500 customer files in ten minutes, the logs themselves stop arriving. For each, give the sources it needs, one innocent explanation, and the first thing Fatima should check when it fires at 3 a.m.",
+      "use": "chat",
+      "asks": [
+        "splunk or sentinel or wazuh",
+        "same user from brazil and norway in ten minutes",
+        "soc analyst job what tool do i learn",
+        "keep firewall and login records together for the auditor",
+        "5000 warnings a day from one console"
+      ],
+      "source": "https://csrc.nist.gov/glossary/term/security_information_and_event_management_tool",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Security practice"
+        }
+      ]
+    },
+    {
+      "title": "Secrets management",
+      "aka": [
+        "Secret management",
+        "Secret manager",
+        "Secrets vault",
+        "Credential vault"
+      ],
+      "plain": [
+        "where do I keep passwords that my program needs",
+        "get the keys out of my code",
+        "one safe place for all the tokens we use"
+      ],
+      "definition": "Keeping passwords, API keys and other credentials in a protected store, with control over who can read them, a record of each use and an easy way to replace them. They stay out of code, chats and logs.",
+      "sentence": "That key is in a public repo, so first we revoke it, and then we talk about secrets management.",
+      "method": "Keep all passwords, keys and tokens out of code, logs and chat. Read them from a protected store at run time, and give each service only its own.",
+      "prompt": "Four keys are hard-coded in this repo: payments, maps, email and an AI model. Fix our secrets management. It's a Python app on two small servers, with no cloud vault and no budget. Move the keys to an environment file only root can read, add .env to .gitignore, commit a .env.example with fake values, and install a pre-commit check that blocks new ones. The old keys are also in the Git history: tell me what to do about them, and in which order. Never print a key in your answer.",
+      "use": "code",
+      "asks": [
+        "env file on github and now bitcoin miners",
+        "hashicorp or aws or doppler",
+        "share the database pass with the team without slack",
+        "which app read the stripe key yesterday",
+        "kubernetes base64 is not secret right"
+      ],
+      "caution": "Deleting a key from the latest code is not enough. It stays in the history, so cancel it and make a new one.",
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://algomaster.io/roadmaps/backend"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "AI security and red teaming"
+        }
+      ]
+    },
+    {
+      "title": "Hard-coded secret",
+      "aka": [
+        "Hardcoded credentials",
+        "Hardcoded secret"
+      ],
+      "plain": [
+        "a password or api key written right inside the code",
+        "i pushed my key to github by mistake",
+        "anyone who reads the source can log in"
+      ],
+      "definition": "A password, API key or token written directly in source code. Everyone with access to the code can read it, and it stays in the git history even after you delete the line. Secret scanning tools search for such leaks.",
+      "sentence": "The scanner found a hard-coded secret in a test file older than anyone on the team.",
+      "method": "Search the code and its history for passwords, keys and tokens, move each into environment variables or a secrets manager, and treat any that were ever committed as stolen.",
+      "prompt": "Two hours ago I committed a live API key for our text-message provider to a public GitHub repo. What do I do in the next ten minutes, in order, starting with revoking the key? Then find any other hard-coded secret in this Node project, move them to environment variables with a .env.example, and add gitleaks as a pre-commit hook and in CI.",
+      "use": "code",
+      "asks": [
+        "aws emailed me about something exposed and a 900 dollar charge",
+        "is a private repo ok for keeping my stripe sk_live",
+        "removed it in the next commit, am i safe",
+        "ai assistant put my openai login straight into the script",
+        "where should it live instead"
+      ],
+      "caution": "Deleting the line or the repo isn't enough. Revoke the key and create a new one."
+    },
+    {
+      "title": "Secret rotation",
+      "aka": [
+        "Credential rotation",
+        "Key rotation"
+      ],
+      "plain": [
+        "change the keys regularly like changing the locks",
+        "swap an old password for a new one without downtime",
+        "what do we do now that the token has leaked"
+      ],
+      "definition": "Replacing passwords, keys and tokens with new ones, on a schedule or right after a leak, so that a stolen one soon stops working. Good systems accept old and new for a short time to avoid an outage.",
+      "sentence": "Do the secret rotation the day someone leaves, not whenever we happen to remember.",
+      "method": "Replace credentials without downtime: create the new one, deploy it, confirm it is in use, then cancel the old one. Write down who does it and when.",
+      "prompt": "Hana left on Friday and knew our database password. Write a secret rotation script in Bash for PostgreSQL 16 and three services under systemd. Order: create a second database user with the same rights, update each service's environment file, restart one at a time, check its health URL, and only then disable the old user. Stop at the first failure and say how to go back. Add a --dry-run option. No password may appear in the output or the shell history.",
+      "use": "code",
+      "asks": [
+        "employee left and knows all the logins",
+        "ninety day rule for api keys",
+        "two valid keys at the same time during the change",
+        "pushed my openai key to a public repo",
+        "database password from 2016 still in use"
+      ],
+      "caution": "This is for keys and service passwords. Making people change good personal passwords on a schedule often leads to weaker ones.",
+      "listed": [
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ]
+    }
+  ]
+}

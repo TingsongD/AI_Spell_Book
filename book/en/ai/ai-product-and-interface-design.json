@@ -1,0 +1,1193 @@
+{
+  "topic": "AI product and interface design",
+  "art": "phone",
+  "entries": [
+    {
+      "title": "AI product design",
+      "aka": [
+        "AI UX",
+        "AI user experience design"
+      ],
+      "plain": [
+        "how should the ai part of my app look and behave",
+        "what does the user see when the computer is unsure",
+        "plan screens for a smart feature that can be wrong"
+      ],
+      "definition": "Deciding what an AI feature should do, what people see while it works, and what happens when it is wrong. Unlike ordinary software design, it must plan for answers that vary and are sometimes mistaken.",
+      "sentence": "Good AI product design spends as much time on the wrong answer as on the right one.",
+      "method": "Design for the times the AI is wrong or unsure: show why it suggested something, and make fixing or ignoring it quick.",
+      "prompt": "Work with me on the AI product design of one screen. Our taxi dispatchers get a suggested driver for each call, and the model is right about 8 times in 10. They decide in under five seconds with a phone at one ear. Describe the screen in words: where the suggestion sits, how one key press overrules it, what shows when the model isn't sure, and how we learn from overrules without extra typing. Then name the two riskiest assumptions and a cheap way to test each.",
+      "use": "chat",
+      "asks": [
+        "adding an assistant to our dispatch software where do i begin",
+        "people click the magic button once and never again",
+        "engineers built a model and now we need buttons for it",
+        "should suggestions pop up or wait",
+        "examples of good layouts for a summarizer"
+      ]
+    },
+    {
+      "title": "Probabilistic output",
+      "aka": [
+        "non-deterministic output"
+      ],
+      "plain": [
+        "the same question can give a different answer each time",
+        "it might be right or wrong and i can't know in advance",
+        "build the screen so a strange reply doesn't break it"
+      ],
+      "definition": "Output that can vary from one try to the next and is likely, not certain, to be right. Ordinary software gives the same result every time; with AI, the design must expect surprises and let people check and fix them.",
+      "sentence": "This is probabilistic output, so plan the screen for the day it reads 8 a.m. as 8 p.m.",
+      "method": "Assume the result can vary or be wrong. Show how sure it is, make it easy to correct, and never let one answer trigger something irreversible.",
+      "prompt": "Our app reads handwritten delivery notes and fills in the address, and right now it just saves whatever it reads. Redesign that screen for probabilistic output. It gets about 93 percent right, and a long-haul trucker looks at it for ten seconds on a phone. Describe what appears when the reading is sure, unsure or impossible, what the driver can fix with one thumb, and which step must always ask first.",
+      "use": "chat",
+      "asks": [
+        "chatgpt wrote a different essay from identical words",
+        "my unit test fails sometimes because the llm rephrases",
+        "designers used to fixed screens now text length varies",
+        "how do i explain to my client that it may be wrong",
+        "run it five times and get five prices"
+      ],
+      "listed": [
+        "https://uxdesign.cc/20-genai-ux-patterns-examples-and-implementation-tactics-5b1868b7d4a1"
+      ]
+    },
+    {
+      "title": "Thin wrapper",
+      "aka": [
+        "GPT wrapper",
+        "AI wrapper"
+      ],
+      "plain": [
+        "an app that just passes my question to chatgpt",
+        "what stops somebody copying our ai tool in a weekend",
+        "is there anything here besides the model"
+      ],
+      "definition": "An app that adds little beyond a prompt and a screen on top of someone else's model. It's quick to build, but easy to copy, and it can be wiped out when the model maker adds the same feature.",
+      "sentence": "Call it a thin wrapper if you like; dentists still pay for it every month.",
+      "method": "Point out what the product offers beyond the underlying model, such as data, workflow or trust, and what a competitor could copy quickly.",
+      "prompt": "Be a skeptical investor and tell me whether my product is a thin wrapper. It turns three photos of an old chair into a repair quote: wood type, damage list, hours, price in EUR. Behind it sit one vision model and a long prompt. What we own so far: 2,100 finished quotes with the real final cost, and ties to 38 restoration workshops. What could a rival copy in a weekend, what couldn't they, and which one thing should we build in the next three months?",
+      "use": "chat",
+      "asks": [
+        "investor says we have no moat",
+        "the big lab announced our whole product as a button yesterday",
+        "charging 20 a month for a nice prompt is that a business",
+        "what can my startup own that they cannot",
+        "competitor cloned us in three days"
+      ],
+      "caution": "A wrapper isn't automatically bad. Some good products start as one and earn their edge through data, workflow and service."
+    },
+    {
+      "title": "Expectation setting",
+      "aka": [
+        "managing expectations",
+        "setting expectations"
+      ],
+      "plain": [
+        "tell users up front what the bot can't do",
+        "people think it knows everything",
+        "a short honest note on the first screen"
+      ],
+      "definition": "Telling people early, in plain words, what the AI can do, where it tends to fail and what they still have to check, so the first mistake doesn't come as a shock.",
+      "sentence": "Skip the expectation setting and your first review will come from someone who asked it to book a flight.",
+      "method": "Start by telling the user in one or two plain sentences what this can do, what it can't, and what they should double-check.",
+      "prompt": "Write the welcome text for an AI helper on a meal-plan site for shift workers. It can swap meals and build shopping lists. It can't give medical advice, doesn't know about allergies unless told, and sometimes gets prices wrong. Do the expectation setting in 45 friendly words or fewer, without legal language. Add the one sentence it says when asked about diabetes or medication.",
+      "use": "chat",
+      "asks": [
+        "customers are angry that the assistant couldn't change their flight",
+        "welcome message for a helper that only knows our manuals",
+        "should the intro admit it makes mistakes",
+        "beta testers thought it could do magic",
+        "write a line under the input box about accuracy"
+      ]
+    },
+    {
+      "title": "Mental model",
+      "aka": [],
+      "plain": [
+        "what people think is going on inside the app",
+        "users expect it to remember them but it doesn't",
+        "the picture in someone's head of how a thing works"
+      ],
+      "definition": "The idea a person has in their head of how something works, right or wrong. It decides what they try and what they trust. If people think a chatbot looks things up when it only predicts text, they'll believe wrong answers.",
+      "sentence": "Their mental model is a search engine, so they type two words and wonder why the answer is vague.",
+      "method": "Say what users probably believe about how this works, where that belief is wrong, and which words or screens would correct it.",
+      "prompt": "In interviews about our choir rehearsal app, singers said: \"It learns my voice.\" \"It's like the teacher.\" \"I told it on Monday that I'm an alto.\" In truth it forgets everything after each session and only compares pitch. Describe the mental model behind each remark, the mistake it will lead to, and one small change to the first screen that corrects it.",
+      "use": "chat",
+      "asks": [
+        "grandpa thinks deleting the icon deletes his photos",
+        "customers believe the bot reads their mind",
+        "folder or label people do not get it",
+        "users type google searches into the chat",
+        "how do i learn what my buyers imagine happens after paying"
+      ],
+      "listed": [
+        "https://uxdesign.cc/20-genai-ux-patterns-examples-and-implementation-tactics-5b1868b7d4a1"
+      ]
+    },
+    {
+      "title": "Personalization",
+      "aka": [],
+      "plain": [
+        "make the app remember what i like and act on it",
+        "different answers for different people",
+        "stop showing beginners the expert stuff"
+      ],
+      "definition": "Adjusting what a product shows or says to a particular person, based on their choices, history or situation. Done well it saves effort; done without asking, it can feel like being watched.",
+      "sentence": "Personalization went too far when the app mentioned my divorce in a push notification.",
+      "method": "Adapt the answer to the preferences and situation I've given, say which detail you used, and don't guess at private matters.",
+      "prompt": "Suggest personalization for a practice app for wedding DJs. We know three things about each user: the music styles they picked, the gigs on their calendar, and the songs they skipped. Give me six ideas, three based only on what they told us and three based on behavior. For each, write the line that explains it to the user (\"Because you have a Polish wedding on Saturday\"), how to switch it off, and what a wrong guess would look like. No idea may need new personal data.",
+      "use": "chat",
+      "asks": [
+        "newsletter greets everybody the same way can it differ by reader",
+        "my music service thinks i love polka since one party",
+        "teach the tutor that my son learns with pictures",
+        "coach should know i have a bad knee",
+        "how much tracking is creepy"
+      ]
+    },
+    {
+      "title": "Memory controls",
+      "aka": [
+        "memory settings"
+      ],
+      "plain": [
+        "see and delete what the assistant remembers about me",
+        "make it forget something i said",
+        "turn off remembering for this chat"
+      ],
+      "definition": "Settings that let people see what an assistant has stored about them, correct it, delete it or turn the storing off, often with a private mode for chats that leave nothing behind.",
+      "sentence": "Put the memory controls one tap from the chat, not five levels deep in the menu.",
+      "method": "Show people everything stored about them in plain sentences, with a way to edit, delete or pause it, and confirm when it's gone.",
+      "prompt": "Build a memory controls page in React for our planning assistant. Each saved memory is a row with the sentence, the date, the chat it came from, an edit button and a delete button. Above the list: a switch that pauses saving, a \"Forget everything\" button that asks once more, and a link to a private chat. Deleting must also clear the search index at once; say in small print that backups follow within 30 days. Make it work by keyboard. Test delete, pause and an empty list.",
+      "use": "code",
+      "asks": [
+        "it keeps bringing up my old job",
+        "wife and i share one account and it mixes us up",
+        "where is the list of stuff the ai saved",
+        "gift ideas leaked into my daughter's homework session",
+        "fix a wrong fact it believes about my allergies"
+      ]
+    },
+    {
+      "title": "Human-centered AI",
+      "aka": [
+        "human-centric AI",
+        "human-centred AI"
+      ],
+      "plain": [
+        "build it around what people need and not around what the computer can do",
+        "the person stays in charge of the tool",
+        "help workers without replacing their judgment"
+      ],
+      "definition": "Designing AI around people's needs, abilities and control, instead of starting from what the technology can do. In practice: involve the people affected, explain what the system does, and let them overrule it.",
+      "sentence": "If we mean human-centered AI, a security guard should be at this meeting, not just the vendor.",
+      "method": "Start from the people who will use this and those it affects, keep them able to understand, correct and refuse it, and say who was consulted.",
+      "prompt": "A company wants to put a camera system over the desks of our night security guards that \"scores alertness\" and tells the manager. Rework the idea as human-centered AI. Begin with what the guards themselves struggle with between 2 and 5 a.m. Propose three versions that help them first, say who sees which information in each, and how a guard can switch it off or object. End with six questions to ask the guards before anyone buys anything.",
+      "use": "chat",
+      "asks": [
+        "nurses hate the new software since nobody asked them",
+        "let teachers overrule the grading robot",
+        "university course stanford name for this approach",
+        "our staff fear being replaced how do we design it kindly",
+        "start from the farmers problem not from the model"
+      ],
+      "listed": [
+        "https://www.iapp.org/resources/ai-governance-glossary",
+        "https://www.nist.gov/document/eu-us-terminology-and-taxonomy-artificial-intelligence-second-edition"
+      ]
+    },
+    {
+      "title": "AI prototype",
+      "aka": [
+        "vibe-coded prototype"
+      ],
+      "plain": [
+        "throw together a working version to see if anyone wants it",
+        "rough app i can click through by friday",
+        "test the idea before paying developers"
+      ],
+      "definition": "A quick working version of an idea, built with AI tools in hours or days, so real people can try it and you can learn. It isn't ready for launch: security, odd cases and upkeep are missing.",
+      "sentence": "That AI prototype took Leilani one evening, and it killed a six-month project.",
+      "method": "Build the smallest version that answers one question about the idea, fake what you can, and mark clearly what isn't safe for launch.",
+      "prompt": "Build an AI prototype I can put in front of four puppet makers on Thursday: one page of plain HTML and JavaScript, no login, no database. They describe a character and get a materials list, a cutting order and a time estimate. Fake it with three canned answers and a 2-second pause. I want to learn whether they trust the time estimate, so let them change it and download their changes. Show a \"test version\" banner.",
+      "use": "code",
+      "asks": [
+        "built something in an afternoon with a chatbot can i put it live",
+        "show the boss how it would feel instead of slides",
+        "fake the database for now just the screens",
+        "five customers will play with it tuesday",
+        "what do i check before strangers type their details in"
+      ]
+    },
+    {
+      "title": "Task-technology fit",
+      "aka": [
+        "TTF"
+      ],
+      "plain": [
+        "is ai even the right tool for this job",
+        "would a spreadsheet do it better",
+        "match the tool to the work"
+      ],
+      "definition": "How well a tool's strengths match what a job really needs. Researchers Dale Goodhue and Ronald Thompson set out the idea in 1995; here it asks whether AI suits the task better than a rule, a form or a person.",
+      "sentence": "The model was fine; the task-technology fit was poor, because nobody wants to chat with a parking meter.",
+      "method": "Check whether a rule, form, search or person would do this better than AI before suggesting AI, and give the reason.",
+      "prompt": "Judge the task-technology fit for five jobs at our scrapyard before anyone buys anything: reading weights off the scale, telling copper from brass in photos of a mixed pile, answering \"What do you pay per pound today?\", writing the monthly report to the town, deciding which driver gets a warning. For each, choose a language model, image recognition, a simple rule or a person. One sentence why, and what a mistake would cost.",
+      "use": "chat",
+      "asks": [
+        "boss wants a chatbot for something a dropdown handles",
+        "adding up invoices with an llm good or bad idea",
+        "which parts of my day should i automate and which not",
+        "do we need machine learning to sort nuts from bolts",
+        "simple if then or something smarter"
+      ]
+    },
+    {
+      "title": "Use case prioritization",
+      "aka": [
+        "AI use case prioritization"
+      ],
+      "plain": [
+        "we have thirty ai ideas and time for two",
+        "which project should we start with",
+        "sort our wish list by payoff and difficulty"
+      ],
+      "definition": "Ranking possible AI projects by how much they would help and how hard or risky they are, often on a simple chart of value against effort, so the team starts with the few worth doing.",
+      "sentence": "After an hour of use case prioritization, the talking avatar had dropped to last place.",
+      "method": "Score each idea for benefit, effort and risk, show the reason for every score, and recommend the first one or two to start.",
+      "prompt": "Help me with use case prioritization at a recycling plant. Ideas: a camera that spots batteries on the belt, a chatbot for drivers, automatic shift plans, a report writer for the city, motor failure prediction, safety notes in four languages. Score each 1 to 5 for benefit, ease, and harm when it's wrong, with a one-line reason, and tell me which scores are guesses. We have one developer and $15,000 for six months. Which two do we start, and which one do we drop?",
+      "use": "chat",
+      "asks": [
+        "every department wants its own bot and there's one developer",
+        "help me say no to the ceo's favorite",
+        "quick wins for a small firm before the big stuff",
+        "score suggestions from the staff survey",
+        "what goes first the invoice reader or the forecast"
+      ]
+    },
+    {
+      "title": "AI readiness",
+      "aka": [
+        "AI readiness assessment"
+      ],
+      "plain": [
+        "are we prepared to use ai at all",
+        "our files are a mess so can we even start",
+        "what has to be in place first"
+      ],
+      "definition": "How prepared an organization is to use AI well: whether its data is usable, its processes are clear, its staff are trained and someone is responsible. A gap in any of these can sink a good model.",
+      "sentence": "The vendor's AI readiness quiz called us leaders, and then we tried to find last year's contracts.",
+      "method": "Rate data, processes, skills, rules and ownership from the facts I give, mark what is missing, and suggest the cheapest gap to fix first.",
+      "prompt": "Check our AI readiness before we spend money. We rent out shipping containers, 28 people: bookings in one database, damage reports on paper, prices in a spreadsheet only Birgit understands, no records for March, no written rules on AI, and about ten people quietly using chatbots. Rate data, processes, skills, rules and ownership red, yellow or green, with the evidence from what I told you. Then give the three cheapest fixes for the next 60 days. Where facts are missing, ask instead of guessing.",
+      "use": "chat",
+      "asks": [
+        "40 year old family company with paper records wants in",
+        "consultant quoted 30k for a checkup can i do it myself",
+        "half my crew never used a chatbot",
+        "nobody knows who owns the customer spreadsheet",
+        "ceo says we must do something by summer"
+      ]
+    },
+    {
+      "title": "AI slop",
+      "aka": [
+        "slop"
+      ],
+      "plain": [
+        "generic computer-made junk that nobody checked",
+        "endless posts and videos that all look and sound the same",
+        "how do i make my text not feel machine-written"
+      ],
+      "definition": "Low-quality AI-made text, pictures or video put out in bulk with little care or checking. The signs are sameness, empty phrases, wrong details, and no reason for anyone to have made it except to fill space.",
+      "sentence": "Three hundred product pages by Friday is how you get AI slop; give me twenty with real measurements.",
+      "method": "Leave out filler and stock phrases, use concrete details only this subject would have, and cut anything that could appear in any other piece.",
+      "prompt": "Read this like an editor who hates AI slop: \"In a fast-paced world, staying hydrated is more important than ever. Our water filter combines innovation with style to transform your daily routine.\" Underline what could be said about any product. Then rewrite it with these facts only: gravity filter, 4 liters in 25 minutes, no electricity, cartridge lasts six months, tested by mountain hut keepers for one winter. 45 words, no adjectives of praise.",
+      "use": "chat",
+      "asks": [
+        "linkedin full of same sounding posts with emojis",
+        "shrimp jesus pictures on facebook",
+        "pinterest results are all fake kitchens",
+        "my blog reads like chatgpt wrote it",
+        "youtube kids videos churned out by bots"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/generative",
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ],
+      "also": [
+        {
+          "field": "gtm",
+          "topic": "Content strategy"
+        },
+        {
+          "field": "video",
+          "topic": "Generative video failures"
+        },
+        {
+          "field": "writing",
+          "topic": "AI writing tells"
+        },
+        {
+          "field": "research",
+          "topic": "Research with AI"
+        }
+      ]
+    },
+    {
+      "title": "Workslop",
+      "aka": [],
+      "plain": [
+        "a colleague sends an ai report that i have to redo",
+        "it looks finished but there is nothing useful in it",
+        "polished pages that make more work for everybody else"
+      ],
+      "definition": "AI-made work that looks polished but lacks the substance to move a task forward, so the person who receives it has to check, guess or redo it. The sender saves time, and a colleague pays for it.",
+      "sentence": "Nine tidy pages and not one number we can use; sorry, but this is workslop.",
+      "method": "Before you call it finished, make sure the reader can act on it: state the decision needed, the facts behind it, and what is still unchecked.",
+      "prompt": "Check my report for workslop before I send it to Soraya, who has ten minutes to decide whether we repair the print studio's press or replace it. Mark sentences that sound good but say nothing, claims with no number or source, and anything that leaves the thinking to the reader. Don't fill gaps with guesses; list what only I can add. [paste your report]",
+      "use": "chat",
+      "asks": [
+        "my manager forwards chatgpt memos that say nothing",
+        "intern handed in 20 slides and i had to start over",
+        "pretty deck but no numbers or decision",
+        "teammate dumps raw bot output on me",
+        "how do i tell a coworker their report is hollow"
+      ],
+      "source": "https://builtin.com/articles/what-is-workslop",
+      "also": [
+        {
+          "field": "writing",
+          "topic": "AI writing tells"
+        }
+      ]
+    },
+    {
+      "title": "Conversational interface",
+      "aka": [
+        "conversational UI",
+        "chat interface"
+      ],
+      "plain": [
+        "use the app by talking to it",
+        "type what you want instead of clicking through menus",
+        "a chat box instead of a form"
+      ],
+      "definition": "A way of using a product by typing or speaking in ordinary sentences instead of pressing buttons and filling in forms. It suits open requests, but is slow for choices a simple button could handle.",
+      "sentence": "A conversational interface is lovely for planning a trip and maddening for setting an alarm.",
+      "method": "Let people ask in their own words, but offer buttons for fixed choices and show the result where it can be checked.",
+      "prompt": "Our school backpack shop has a filter page with 22 options. Where would a conversational interface help, and where would it only slow people down? Go through one purchase: finding a size for a 7-year-old, comparing two bags, picking a color, paying, returning. For each step choose buttons, chat or both. Then write six short turns for the step where chat wins.",
+      "use": "chat",
+      "asks": [
+        "grandma can't find anything in the settings let her just say it",
+        "should our booking page become a messenger",
+        "is asking in words faster than filters for shopping",
+        "replace the phone tree with something that listens",
+        "visitors write hello to the search bar"
+      ]
+    },
+    {
+      "title": "Conversation design",
+      "aka": [
+        "dialogue design",
+        "conversational design"
+      ],
+      "plain": [
+        "write what the bot says at every turn",
+        "plan the talk between customer and machine",
+        "what should it say when it didn't understand"
+      ],
+      "definition": "Planning how an assistant talks: its greeting, its questions, how it confirms, what it says when it doesn't understand and how a chat ends. The work is closer to writing a play than drawing screens.",
+      "sentence": "We hired a playwright for the conversation design, and far fewer callers hang up now.",
+      "method": "Keep each turn short, ask one thing at a time, confirm the important details, and always offer a way out when understanding fails.",
+      "prompt": "Do the conversation design for a voice line at an airport baggage belt, for travelers whose suitcase didn't arrive. They're tired, it's loud, and many speak English as a second language. Write an opening under 15 words, the four things to ask and in which order, how it repeats back a ten-digit tag number, and what it says after the first and second time it can't understand. It must never promise a delivery time. Show one smooth call and one that goes wrong and ends with a person.",
+      "use": "chat",
+      "asks": [
+        "our phone robot interrupts folks and sounds rude",
+        "script for a helper that takes lunch orders",
+        "map out yes no and maybe paths",
+        "callers hang up after the second question",
+        "how should it say goodbye"
+      ]
+    },
+    {
+      "title": "Generative UI",
+      "aka": [
+        "GenUI",
+        "generative user interface"
+      ],
+      "plain": [
+        "the ai builds little buttons and forms for me on the spot",
+        "the screen changes to fit what i asked",
+        "give me a slider instead of a paragraph"
+      ],
+      "definition": "An interface that the model puts together on the spot, such as a chart, a form or a set of buttons, to fit the current request, instead of screens that designers fixed in advance.",
+      "sentence": "Someone asks to compare three water filters, and generative UI gives them a table with sliders, not four paragraphs.",
+      "method": "Choose the simplest visual element that fits the request, build it only from approved parts, and fall back to plain text if something fails.",
+      "prompt": "Add generative UI to our language course chat (React, TypeScript). The model may answer with plain text or with JSON for one of four components we already have: FlashCard, FillInTheGap, ScheduleTable, ProgressBar. Validate the JSON with Zod before showing anything, and fall back to text if it fails. Never render HTML that comes from the model. Everything must work with a keyboard and a screen reader. Write tests for a good reply, an unknown component and broken JSON.",
+      "use": "code",
+      "asks": [
+        "ask for mortgage and get a calculator instead of text",
+        "claude makes a tiny app in the chat",
+        "travel bot should show a map with pins i can move",
+        "ai returns a table i can sort",
+        "vercel sdk render react components from the model"
+      ],
+      "source": "https://www.nngroup.com/articles/generative-ui/"
+    },
+    {
+      "title": "Canvas interface",
+      "aka": [
+        "canvas mode",
+        "artifact panel"
+      ],
+      "plain": [
+        "the document sits next to the chat and we both edit it",
+        "change one part without getting the whole thing again",
+        "stop scrolling up to find the latest version"
+      ],
+      "definition": "A layout with the chat on one side and the document, code or drawing on the other. You and the assistant both edit the same piece, so you can fix one paragraph without regenerating everything.",
+      "sentence": "Once we had a canvas interface, nobody copied drafts back and forth between windows anymore.",
+      "method": "Keep the working document in its own panel, change only the part I point to, and use the chat for questions and short notes.",
+      "prompt": "Open your canvas interface and write a two-page care guide for restored furniture there: Cleaning, Sunlight, Scratches, When to call us. Plain words, and no wax or oil advice without naming the finish it suits. Don't paste the guide into the chat. When I comment on a part, edit only that part and tell me in one line what changed.",
+      "use": "chat",
+      "asks": [
+        "each time i ask for a tweak it reprints all four pages",
+        "want to highlight a line and say shorter",
+        "where does my draft live while we talk",
+        "like shared docs but the other writer is a bot",
+        "tool for working on a webpage with a preview at the side"
+      ]
+    },
+    {
+      "title": "Inline suggestion",
+      "aka": [
+        "ghost text",
+        "autocomplete suggestion",
+        "smart autocomplete"
+      ],
+      "plain": [
+        "gray words that appear ahead of my cursor",
+        "it finishes my sentence and i press tab",
+        "a hint inside the text box while i type"
+      ],
+      "definition": "A proposed continuation shown in faint text right where the user is typing. One key, usually Tab, accepts it, and typing on ignores it. It must never get in the way of someone who already knows what to write.",
+      "sentence": "Show the inline suggestion only after a pause; flickering ghost text drives fast typists mad.",
+      "method": "Offer a short continuation where the person is typing, let one key accept it, and disappear at once when they keep typing.",
+      "prompt": "Dispatchers at our glass repair firm type the same job notes all day. Add an inline suggestion to the notes field in React. After a 400 ms pause, request up to eight words and show them as gray ghost text. Tab accepts, Escape dismisses, any other key hides it. Cancel the old request when a new one starts. Suggest nothing in the phone or price fields. Screen readers should hear it once, politely. Write tests for the pause, the cancel and all three keys.",
+      "use": "code",
+      "asks": [
+        "gmail knows what i am about to write",
+        "copilot shows pale code before i accept",
+        "how do i turn off the words popping up in google docs",
+        "phone finishes my texts can my website do that",
+        "add github style completions to my own editor"
+      ],
+      "listed": [
+        "https://uxdesign.cc/20-genai-ux-patterns-examples-and-implementation-tactics-5b1868b7d4a1",
+        "https://www.aiuxplayground.com/demos"
+      ]
+    },
+    {
+      "title": "Embedded AI feature",
+      "aka": [
+        "contextual AI action",
+        "in-context assistant",
+        "inline AI action"
+      ],
+      "plain": [
+        "a small ai button inside the program i already use",
+        "help right next to the thing i am editing",
+        "don't make me copy everything into a chat window"
+      ],
+      "definition": "AI help built into a tool people already use, at the spot where they need it, such as a \"Shorten\" button beside a paragraph. It already knows the context, so nobody has to copy text into a separate chat.",
+      "sentence": "Nobody opened the chat page, but the embedded AI feature on the invoice screen gets used forty times a day.",
+      "method": "Put the help next to the work it applies to, use what is already on the screen as context, and name the button after its result.",
+      "prompt": "Second-hand uniform shop, one screen: photo, school, size, condition, price, description. Volunteers lose the most time on the last two. Suggest three ideas for an embedded AI feature on this screen, not a chat window. For each one, give the button's exact wording, where it sits, what it reads from the page, what it changes, and how to undo it. Which one would you build first, and which would you refuse?",
+      "use": "chat",
+      "asks": [
+        "translate button inside my email program",
+        "notion has a sparkle icon how do i do that",
+        "summarise this customer right in our crm",
+        "staff paste client data into chatgpt because our tool lacks it",
+        "fix grammar with right click"
+      ],
+      "listed": [
+        "https://www.skills.lc/diegosouzapw/awesome-omni-skill/diegosouzapw-awesome-omni-skill-skills-design-ai-interaction-patterns-skill-md"
+      ]
+    },
+    {
+      "title": "Rewrite action",
+      "aka": [
+        "one-click rewrite"
+      ],
+      "plain": [
+        "select a paragraph and press make it shorter",
+        "one button that turns my notes polite",
+        "change the tone of highlighted text"
+      ],
+      "definition": "A button or menu item that rewrites the text you selected in a set way, such as shorter, friendlier, more formal or as a list, so you don't have to type a prompt.",
+      "sentence": "The rewrite action people press most is Shorter, by a mile.",
+      "method": "Rewrite only the selected text in the chosen way, keep names, numbers and meaning, and let me compare it with the original before replacing it.",
+      "prompt": "Add a rewrite action to our editor (TipTap, React). When a user selects three or more words, show four buttons: Shorter, Friendlier, More formal, As a list. Send the selection plus one paragraph on each side for context. Show the new version in place with Keep, Undo and Try again, and never replace the original before Keep. If a name, number, date or link comes back changed, show a warning. Test an empty selection, a selection across two paragraphs and a failed request.",
+      "use": "code",
+      "asks": [
+        "email sounds harsh fix it with one click",
+        "menu that pops up over marked words",
+        "turn these bullet scribbles into sentences quickly",
+        "which presets should our editor offer",
+        "keep the meaning but less stiff please"
+      ],
+      "also": [
+        {
+          "field": "writing",
+          "topic": "Editing and proofreading"
+        }
+      ]
+    },
+    {
+      "title": "AI autofill",
+      "aka": [
+        "AI-filled fields"
+      ],
+      "plain": [
+        "fill in the empty column for me",
+        "complete 500 rows from one instruction",
+        "the form reads my document and enters the answers"
+      ],
+      "definition": "A feature that completes many empty form fields or table cells at once from one instruction and the data around them, for example writing a category for 500 rows. Any cell can still be wrong, so samples need checking.",
+      "sentence": "AI autofill saved us a week of typing, and then we spent two days finding the invented zip codes.",
+      "method": "Fill only the empty fields, base each value on the given row, write unknown where the facts are missing, and list doubtful ones.",
+      "prompt": "In this product table the columns Category, Care and Pitch are empty. [paste the table] Work like an AI autofill column, row by row. Category: Cooking, Storage or Food. Care: only from the description, otherwise \"unknown\". Pitch: at most nine words, no superlatives. Leave columns that already have values alone. Below the table, list the rows you're least sure about.",
+      "use": "chat",
+      "asks": [
+        "supplier sent 300 products without categories",
+        "copy details from a pdf invoice into our boxes",
+        "drag down like excel but with brains",
+        "guess the country from the phone number for every contact",
+        "tag each comment happy or angry in the sheet"
+      ]
+    },
+    {
+      "title": "Prompt box",
+      "aka": [
+        "composer",
+        "chat input",
+        "open input"
+      ],
+      "plain": [
+        "the place where i type my question to the ai",
+        "the empty text field at the bottom of the chat",
+        "people don't know what to write there"
+      ],
+      "definition": "The field where a person writes a request to an AI, often with buttons for files, voice and sending. It looks simple but is hard to use when empty, because it gives no hint of what is possible.",
+      "sentence": "Make the prompt box grow with the text; people write better requests when they can see all of it.",
+      "method": "Design the input so that people can see what is possible, attach what they need, edit before sending and never lose what they typed.",
+      "prompt": "Build the prompt box for our map maker's assistant in plain HTML, CSS and JavaScript. It starts at one line, grows to eight, then scrolls. Enter sends, Shift+Enter makes a new line. A map image can be dropped in and removed again. Keep the draft in localStorage so that a lost connection on the night bus doesn't wipe it. The send button turns into a stop button while an answer is running. Label everything for screen readers.",
+      "use": "code",
+      "asks": [
+        "enter sends my message but i wanted a new line",
+        "where do i attach a photo for claude",
+        "make the typing area grow as i write",
+        "send icon paperclip and microphone layout",
+        "what hint should i put in the empty box"
+      ],
+      "listed": [
+        "https://www.skills.lc/diegosouzapw/awesome-omni-skill/diegosouzapw-awesome-omni-skill-skills-design-ai-interaction-patterns-skill-md"
+      ]
+    },
+    {
+      "title": "Context chip",
+      "aka": [
+        "context pill"
+      ],
+      "plain": [
+        "the little tag that shows which file i attached",
+        "how do i know what the assistant is looking at",
+        "type @ to point it at a document"
+      ],
+      "definition": "A small label in or above the prompt box that shows which file, page, person or selection the assistant will read with your message. You can remove it with one click, and often add one by typing @.",
+      "sentence": "If there's no context chip above the box, assume it hasn't read your file.",
+      "method": "Show clearly which files or people are included as context, let the user remove each one, and use nothing that isn't shown.",
+      "prompt": "Write the behavior rules for a context chip in our map-making app, where users type @ to add a map sheet, a survey note or a colleague to their question. Cover names longer than 24 characters, an icon for each type, a file that was deleted meanwhile, ten chips on a phone screen, a file the user has no right to open, and the text a screen reader speaks. Make it a table: situation, what the user sees, why.",
+      "use": "chat",
+      "asks": [
+        "it answered about the wrong spreadsheet",
+        "can i take one attachment off before sending",
+        "how do users add a colleague's notes to the question",
+        "what should linked items look like near the text field",
+        "is the open tab included automatically"
+      ]
+    },
+    {
+      "title": "Voice mode",
+      "aka": [
+        "voice conversation mode",
+        "voice chat"
+      ],
+      "plain": [
+        "talk to the ai out loud and hear it answer",
+        "use it hands-free while i drive or cook",
+        "i don't want to type or read"
+      ],
+      "definition": "A way to use an assistant by speaking and listening instead of typing. You can usually interrupt it, and it should answer in short, spoken-style sentences, because nobody can skim or scroll back through sound.",
+      "sentence": "Switch to voice mode in the basement; your hands will be wet and the screen will be no use.",
+      "method": "Answer as if speaking: one or two short sentences at a time, no lists or symbols, repeat key numbers once, and wait for my reply.",
+      "prompt": "We're in voice mode, and I'm standing in a flooded basement with gloves on. The water is ankle deep and still rising slowly. Take me through the first steps one at a time, one or two short sentences each, and wait until I say \"done\". Start with whether I should be in here at all, because of the electricity. No lists. If I say \"repeat\", say it again more slowly. Tell me clearly when to stop and call an emergency number.",
+      "use": "chat",
+      "asks": [
+        "chat with claude on my commute",
+        "my hands are full of dough and i have a question",
+        "blind uncle wants to speak with chatgpt",
+        "practice spanish speaking with a machine",
+        "it keeps interrupting me when i pause"
+      ],
+      "listed": [
+        "https://www.aiuxplayground.com/demos"
+      ],
+      "also": [
+        {
+          "field": "languages",
+          "topic": "Conversation practice"
+        }
+      ]
+    },
+    {
+      "title": "Model picker",
+      "aka": [
+        "model selector",
+        "model switcher"
+      ],
+      "plain": [
+        "the menu where i choose which ai answers",
+        "fast or smart which setting should i use",
+        "too many versions to choose from"
+      ],
+      "definition": "The menu where a user chooses which model or mode answers, for example a quick one or one that reasons longer. Long lists confuse people, so many products pick automatically and tuck the menu away.",
+      "sentence": "Most people never open the model picker, so the default matters more than the list.",
+      "method": "Offer a few clearly named choices with one line on when to use each, and set a sensible default for everyone else.",
+      "prompt": "Clean up our model picker. It lists six options: Tarn 2 Mini, Tarn 2, Tarn 2 Long, Tarn 2 Think, Tarn 2 Think High, Tarn 1 Legacy. Our users translate contracts and don't know what a token is. Cut it to three choices plus Automatic. Give each a name of one or two words, a line on when to use it, and a hint about the wait. Say where each old option ends up.",
+      "use": "chat",
+      "asks": [
+        "what's the difference between mini pro and thinking",
+        "customers leave it on the slowest one and complain",
+        "name three options so my dad understands them",
+        "should the app decide by itself",
+        "hide it or show it next to the send button"
+      ]
+    },
+    {
+      "title": "Starter prompts",
+      "aka": [
+        "conversation starters",
+        "suggested prompts",
+        "prompt starters"
+      ],
+      "plain": [
+        "ready-made examples i can click when i don't know what to ask",
+        "show new users what this thing can do",
+        "the little suggestions on the empty chat screen"
+      ],
+      "definition": "A few ready-made requests shown before the first message, so that new users see what the assistant can do and can begin with one tap. Good ones are specific and show different abilities.",
+      "sentence": "Swap those starter prompts; \"Tell me something interesting\" teaches nobody what our pilot assistant is for.",
+      "method": "Offer a few short, specific example requests that show different things the tool does well, worded the way real users talk.",
+      "prompt": "Write four starter prompts for an assistant used by harbor pilots. It can read tide tables, summarize ship documents, draft handover notes and translate radio phrases, but it can't give steering orders. Each must fit on a phone button, eight words at most, and show a different skill. Then name two tempting ones we should not offer, and why.",
+      "use": "chat",
+      "asks": [
+        "new users open our bot and leave without writing",
+        "what should i put above the box like plan my week",
+        "four little cards on the chatgpt home page",
+        "suggest questions about our shop when chat opens",
+        "students freeze in front of a blank assistant"
+      ],
+      "listed": [
+        "https://www.aiuxplayground.com/demos"
+      ]
+    },
+    {
+      "title": "Prompt gallery",
+      "aka": [
+        "example gallery",
+        "template gallery"
+      ],
+      "plain": [
+        "a page of finished examples with the words that made them",
+        "browse what others made and copy how they asked",
+        "pick one i like and change it"
+      ],
+      "definition": "A collection people can browse, showing finished results together with the prompts that made them. Users pick one close to what they want and change it, which is easier than starting from an empty box.",
+      "sentence": "Half our new users begin in the prompt gallery, change two words, and never face the empty box.",
+      "method": "Pair each finished example with the exact request behind it, and mark the parts that people should change for their own case.",
+      "prompt": "Plan a prompt gallery for a print studio's poster tool. Customers are schools and clubs, and most have never written a prompt. Propose six examples in three groups. Give each one a title, a one-line picture description, the full prompt behind it, and the words a customer should swap, in capitals. Don't let them all look like the same poster.",
+      "use": "chat",
+      "asks": [
+        "midjourney explore page how does it work",
+        "pinterest but with the text behind each image",
+        "show teachers sample requests they can copy",
+        "library of good requests for our office",
+        "see what people typed to get that dragon"
+      ],
+      "listed": [
+        "https://www.skills.lc/diegosouzapw/awesome-omni-skill/diegosouzapw-awesome-omni-skill-skills-design-ai-interaction-patterns-skill-md"
+      ]
+    },
+    {
+      "title": "Suggested follow-ups",
+      "aka": [
+        "quick replies",
+        "reply chips",
+        "follow-up chips"
+      ],
+      "plain": [
+        "buttons under the answer with the next question",
+        "tap instead of typing the next message",
+        "show me what i could ask now"
+      ],
+      "definition": "Short, tappable suggestions shown after an answer, offering a likely next question or action. They save typing and keep the conversation going, as long as they fit this answer and not just any answer.",
+      "sentence": "Those reply chips are useless if they always say \"Tell me more\"; make them about this repair.",
+      "method": "After each answer, offer two or three short next steps that fit what was just said, each leading somewhere different.",
+      "prompt": "From now on, end every answer with three suggested follow-ups, each under seven words and written as if I were speaking. One goes deeper, one asks for a comparison, one turns the answer into something I can do today. First question: our repair subscription loses customers every January, right after the first renewal. What are the most likely reasons?",
+      "use": "chat",
+      "asks": [
+        "after it tells me the weather offer what to wear",
+        "little bubbles below the reply on messenger",
+        "customers on phones hate typing in our help chat",
+        "perplexity lists related questions at the bottom how",
+        "yes no and tell me extra as taps"
+      ],
+      "listed": [
+        "https://www.aiuxplayground.com/demos",
+        "https://www.skills.lc/diegosouzapw/awesome-omni-skill/diegosouzapw-awesome-omni-skill-skills-design-ai-interaction-patterns-skill-md"
+      ]
+    },
+    {
+      "title": "Blank page problem",
+      "aka": [
+        "blank canvas problem"
+      ],
+      "plain": [
+        "people stare at the empty box and type nothing",
+        "i don't know what to ask it",
+        "they open the assistant and leave"
+      ],
+      "definition": "The freeze people feel in front of an empty text box: they don't know what to ask or how to put it. Usability expert Jakob Nielsen calls the second half, putting a wish into words, the articulation barrier.",
+      "sentence": "Templates fixed the blank page problem for the sales team; the engineers just wanted the box back.",
+      "method": "Give people a starting point instead of an empty box: a few concrete examples, a choice to tap or a draft to correct.",
+      "prompt": "New users of our gardening assistant hit the blank page problem: 4 in 10 open it and never type a word. They have a small plot, rainy weather and no gardening vocabulary. Suggest five ways to a first useful answer without typing from zero, such as a photo of a leaf. For each, give the exact words on the screen.",
+      "use": "chat",
+      "asks": [
+        "signups are fine but 60 percent never send a first message",
+        "what could a new user even say to this thing",
+        "my mother needs ideas not a blinking cursor",
+        "homepage with examples or a search field",
+        "staff got licenses and nobody tries them"
+      ],
+      "source": "https://www.uxtigers.com/post/ai-articulation-barrier"
+    },
+    {
+      "title": "Guided prompting",
+      "aka": [
+        "prompt builder"
+      ],
+      "plain": [
+        "menus that write the instruction for me",
+        "pick tone length and audience from lists",
+        "fill in a few boxes and get a good request"
+      ],
+      "definition": "An interface that asks for the pieces of a request through menus, sliders and short fields, then writes the full prompt for the user. People get good results without knowing how to phrase one.",
+      "sentence": "With guided prompting, the interns picked audience and length from a list and never saw the actual prompt.",
+      "method": "Ask me for the missing pieces one at a time with a few options each, then assemble my answers into one complete prompt.",
+      "prompt": "Do guided prompting with me. I'm a tattoo artist and want sketches from an image tool for a client's forearm piece. Ask about motif, line weight, shading, size in inches and what to avoid, one question at a time, each with a few options plus \"other\". Then write one image prompt of under 80 words, and show which answer produced which part.",
+      "use": "chat",
+      "asks": [
+        "my team types two words and wonders why it comes out bad",
+        "easy way to create product ads for people with no ai skills",
+        "a dial that goes from formal to funny",
+        "our best request lives in one person's head how can anyone reuse it",
+        "volunteers need a simple way to make posters with ai"
+      ]
+    },
+    {
+      "title": "Style preset",
+      "aka": [
+        "saved style",
+        "look preset"
+      ],
+      "plain": [
+        "one click that gives every picture the same look",
+        "save my favorite look and use it again",
+        "make all of these match without explaining it each time"
+      ],
+      "definition": "A saved, named look or tone, such as \"soft pencil\" or \"short and formal\", that a user applies in one click instead of describing it every time. It keeps many outputs consistent.",
+      "sentence": "Save that as a style preset called \"winter catalog\", or we'll never get the same gray twice.",
+      "method": "Keep the same medium, colors, light and framing across every image, and change only the subject.",
+      "prompt": "Style preset \"field notebook\", used for every picture in this set: loose brown ink lines, two watercolor washes in moss green and rust, cream paper with visible grain, the subject alone with lots of empty paper around it. Subject for this one: a folding canoe, half unfolded on wet grass, paddle beside it, seen slightly from above. No text, no people. 4:5.",
+      "use": "image",
+      "asks": [
+        "keep all my instagram posts in the same watercolor feel",
+        "formal voice for clients casual for friends as a setting",
+        "lightroom has these for photos can ai do it",
+        "reuse the cartoon look from last week",
+        "dropdown with noir anime oil painting"
+      ],
+      "listed": [
+        "https://www.skills.lc/diegosouzapw/awesome-omni-skill/diegosouzapw-awesome-omni-skill-skills-design-ai-interaction-patterns-skill-md"
+      ]
+    },
+    {
+      "title": "Progressive disclosure",
+      "aka": [],
+      "plain": [
+        "show the basics first and hide the rest behind a click",
+        "don't scare people with every option at once",
+        "give the short answer and let me ask for more"
+      ],
+      "definition": "Showing only what people need right now and revealing detail when they ask for it or reach that step. It keeps first screens calm and easy to learn, without taking away the advanced options.",
+      "sentence": "Use progressive disclosure here: price and size up front, the eleven technical settings behind \"More options\".",
+      "method": "Start with the shortest useful answer or simplest view, and keep the details one clear step away for people who want them.",
+      "prompt": "Our booking form for a mountain hut shows 23 fields at once, and people give up. Rework BookingForm.tsx with progressive disclosure. First screen: dates, number of people, name. Food, gear rental and group discount appear only when they matter, for example the discount from eight people up. Keep hidden fields out of the tab order, show how many steps are left, and never clear what somebody typed when a section closes. Add tests for a couple and for a group of twelve.",
+      "use": "code",
+      "asks": [
+        "my tax form shows 60 fields and people run away",
+        "hide advanced settings under a link",
+        "long faq answer first line then the rest",
+        "camera app with simple and pro",
+        "agent should read only file names first then open what it needs"
+      ],
+      "caution": "Don't bury costs, risks or cancellation terms behind the extra click.",
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding",
+        "https://aman.ai/primers/ai/context-engineering/"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Digital and interface graphics"
+        },
+        {
+          "field": "coding",
+          "topic": "UX and interface design"
+        },
+        {
+          "field": "psychology",
+          "topic": "User experience psychology"
+        }
+      ]
+    },
+    {
+      "title": "Progress update",
+      "aka": [
+        "status update"
+      ],
+      "plain": [
+        "tell me what it's doing while it works",
+        "is it stuck or still going",
+        "short notes along the way instead of silence"
+      ],
+      "definition": "A short message from an assistant or agent during a long job that says what it is doing now, what is finished and what comes next, so nobody wonders whether it froze.",
+      "sentence": "Give me a progress update when the import passes the halfway mark, not every ten seconds.",
+      "method": "During long work, report briefly at each milestone what is done, what comes next and any problem, without narrating every small step.",
+      "prompt": "Rename and sort the 2,400 scanned maps in /scans by region and year. Post a progress update after every 300 files: how many done, how many skipped and why, in two lines at most. Stay quiet in between. If more than 5% of a batch has no readable year, stop and ask. Write every change to renames.csv so it can be undone.",
+      "use": "code",
+      "asks": [
+        "the agent ran for twenty minutes and i had no idea",
+        "say which file you are on",
+        "how often should a bot report during a big cleanup",
+        "spinning circle tells me nothing",
+        "send a line when half the invoices are through"
+      ]
+    },
+    {
+      "title": "Cost estimate preview",
+      "aka": [
+        "cost preview",
+        "credit estimate"
+      ],
+      "plain": [
+        "show me the price before you run it",
+        "how many credits will this use",
+        "warn me if the job gets expensive"
+      ],
+      "definition": "A notice before a large job starts that shows what it will probably cost in money, credits or time, with a chance to shrink it or cancel. It prevents surprise bills.",
+      "sentence": "A cost estimate preview would have saved Renzo from that $400 render.",
+      "method": "Before any large or paid job, show the estimated cost and time, offer a smaller option, and wait for my approval.",
+      "prompt": "Add a cost estimate preview to our command-line batch tool. Before calling the model, count the input tokens of all files, assume 400 output tokens per file, and print files, tokens and price at $2 per million input and $10 per million output tokens. Then ask \"Run it? y/N\", defaulting to no. The flag --max-cost 5 stops anything above $5. Check the math in a test: 1,000 files of 1,500 tokens should come to $7.00.",
+      "use": "code",
+      "asks": [
+        "my kid burned through our video allowance in one evening",
+        "ask first if it goes over five dollars",
+        "what would it be to transcribe 90 hours",
+        "give a quote like a mechanic does",
+        "people rage when the balance hits zero mid render"
+      ]
+    },
+    {
+      "title": "Stop button",
+      "aka": [
+        "cancel generation",
+        "interrupt control"
+      ],
+      "plain": [
+        "let me cut it off while it is still answering",
+        "make it quit right now",
+        "it went the wrong way and i want to halt it"
+      ],
+      "definition": "A control that ends an AI's reply or action at once, while it is still running. What was done so far should stay visible, and for actions, the user must be told what already happened.",
+      "sentence": "The stop button has to stop the sending, not just hide the text on the screen.",
+      "method": "Let the person interrupt at any moment, halt the work itself, keep what was finished, and say clearly what was and was not done.",
+      "prompt": "Pressing the stop button in our newsletter tool only freezes the text; the server goes on writing and paying for tokens. Fix it end to end in Next.js. The click must abort the fetch, cancel the model stream on the server and save the partial draft. If the assistant is in the middle of sending emails, finish the current one, start no more, and show \"Sent 14 of 60, stopped\". Test a click before the first word, in the middle and just after the end.",
+      "use": "code",
+      "asks": [
+        "it is writing a 2000 word essay i do not need",
+        "agent is about to email the wrong client halt",
+        "press escape in claude code",
+        "where is the square icon in chatgpt",
+        "background job needs a kill option for customers"
+      ],
+      "listed": [
+        "https://www.aiuxplayground.com/demos"
+      ]
+    },
+    {
+      "title": "Regenerate",
+      "aka": [
+        "try again",
+        "reroll"
+      ],
+      "plain": [
+        "give me another version of the same answer",
+        "i don't like this one so do it over",
+        "press the button to get a fresh try"
+      ],
+      "definition": "Asking for a new answer to the same request, usually with one button. Because the output varies, the second try may be better or worse, so good tools keep the earlier versions to go back to.",
+      "sentence": "Don't regenerate six times; tell it what was wrong with the first one.",
+      "method": "Make a new version that differs clearly from the last one in approach, not just in wording, and say what you changed.",
+      "prompt": "Regenerate the slogan for the puzzle of old maps, but don't just shuffle the words. The last one, \"Piece together the past\", sounds like every museum shop. Give me one new try that starts from the moment when someone finds their own street on a 1780 map. Eight words at most, no puns on \"piece\". Under it, say in one line what you did differently, so that I can steer the next one.",
+      "use": "chat",
+      "asks": [
+        "logo came out weird spin again",
+        "same question once more please the joke was flat",
+        "circular arrow under the reply",
+        "how many credits does another roll cost",
+        "earlier answer vanished when i asked for a new one"
+      ],
+      "listed": [
+        "https://www.skills.lc/diegosouzapw/awesome-omni-skill/diegosouzapw-awesome-omni-skill-skills-design-ai-interaction-patterns-skill-md"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Roleplay with AI"
+        }
+      ]
+    },
+    {
+      "title": "Variations",
+      "aka": [
+        "multiple drafts"
+      ],
+      "plain": [
+        "show me a few different options side by side",
+        "make four of these so i can choose",
+        "same idea but changed a little each time"
+      ],
+      "definition": "Several outputs offered for one request, so that a person can compare and choose instead of judging a single result. The most useful sets change one thing on purpose, such as light, tone or layout.",
+      "sentence": "Give the client three variations that disagree with each other, not one idea in three shades of blue.",
+      "method": "Make several versions that keep the subject the same and change one clear thing each, so that they can be compared side by side.",
+      "prompt": "Four variations of one product photo, in a 2 by 2 grid. The same product in each: a gray felt e-reader case with a brown leather button, standing upright, same size and angle. Only the light changes. Top left: hard noon sun with a sharp shadow. Top right: soft window light from the left. Bottom left: warm evening light, low, from behind. Bottom right: flat studio light on white. Plain backgrounds, no text, thin white gaps between the four.",
+      "use": "image",
+      "asks": [
+        "four thumbnails to pick from for my video",
+        "give me 5 slogans not one",
+        "client wants a choice between logos",
+        "midjourney gives a grid of four what are the v buttons",
+        "all three texts came out nearly identical"
+      ],
+      "listed": [
+        "https://www.skills.lc/diegosouzapw/awesome-omni-skill/diegosouzapw-awesome-omni-skill-skills-design-ai-interaction-patterns-skill-md"
+      ]
+    },
+    {
+      "title": "Conversation branching",
+      "aka": [
+        "chat branching",
+        "forked chat"
+      ],
+      "plain": [
+        "go back and try a different question without losing this chat",
+        "two versions of the same talk",
+        "change what i said three messages ago"
+      ],
+      "definition": "Going back to an earlier message and continuing from there in a new direction while the original thread stays intact. You can compare two paths without one confusing the other.",
+      "sentence": "Use conversation branching to try the risky version; the main thread stays as it was.",
+      "method": "Continue from the point I choose as a separate path, ignore what was said after it, and summarize the branch so I can compare.",
+      "prompt": "So far we agree on the facts for Katya's dance studio: 140 students paying $68 a month, rent going up by $600 a month. I'm using conversation branching from here. This branch covers only raising the fee; another one will look at renting out rooms by the hour, so leave that out. If 5% of students quit, what fee covers the new rent? Show the math, then close with a three-line summary I can set beside the other branch.",
+      "use": "chat",
+      "asks": [
+        "i want plan a and plan b from the same starting point",
+        "we went off the rails halfway down",
+        "can i copy this discussion and take it elsewhere",
+        "keep the good part and redo the ending",
+        "test a cheaper idea on the side then return"
+      ],
+      "also": [
+        {
+          "field": "fiction",
+          "topic": "Roleplay with AI"
+        }
+      ]
+    },
+    {
+      "title": "Change preview",
+      "aka": [
+        "diff view",
+        "diff preview"
+      ],
+      "plain": [
+        "show me what you would change before you do it",
+        "old text and new text side by side",
+        "let me say yes or no to every edit"
+      ],
+      "definition": "A view that shows exactly what would be added, removed or altered before anything is saved, so a person can accept or refuse each edit.",
+      "sentence": "I never let it touch the price list without a change preview.",
+      "method": "Before changing anything, show the old and new version of each affected part, leave out what stays the same, and wait for approval.",
+      "prompt": "Raise every price under $6 in this list by 4%, rounded to the nearest $0.05, and correct the two spelling mistakes. Pickled carrots $5.20, pickeled radish $4.75, sauerkraut $6.10, kimchi $8.40, gherkins $3.95, pickled beets $5.00, sweet chili cucumbres $7.25. Show a change preview first, old next to new, and leave out rows that stay the same. Hold back the finished list until I write \"apply\" or name rows to skip.",
+      "use": "chat",
+      "asks": [
+        "it rewrote my contract and i can't tell which words moved",
+        "red and green lines like programmers have",
+        "approve updates to 80 prices one by one",
+        "undo is not enough i want to see first",
+        "what will happen to my files if i click ok"
+      ]
+    },
+    {
+      "title": "Source card",
+      "aka": [
+        "view sources",
+        "citation card"
+      ],
+      "plain": [
+        "a little box that shows where the answer came from",
+        "let me click to check the original page",
+        "how do i know it didn't make this up"
+      ],
+      "definition": "A small panel attached to an AI answer that shows where a statement came from: the page title, site or file, date, and ideally the exact passage, so that the reader can check it without searching.",
+      "sentence": "Put the date on the source card, because half of these timetables are from last winter.",
+      "method": "For each important statement, show the source's name, date and the exact passage used, and mark any statement that has no source.",
+      "prompt": "Design a source card for an assistant that answers questions about water rules on rice terraces. It draws on 300 PDFs from the farm office, and some contradict each other. Say what the card shows when closed and when opened, how it marks an outdated document, two sources that disagree, and an answer with no source at all. Many readers use small, cracked phones, so draw it in plain text at 36 characters wide.",
+      "use": "chat",
+      "asks": [
+        "perplexity has little numbers with websites",
+        "student needs to know which page of the book it used",
+        "hover on the footnote and see the site name",
+        "our help bot should link the policy document",
+        "lawyer wants proof for each claim"
+      ],
+      "listed": [
+        "https://www.aiuxplayground.com/demos"
+      ]
+    },
+    {
+      "title": "Conversational repair",
+      "aka": [
+        "misunderstanding recovery",
+        "repair strategy"
+      ],
+      "plain": [
+        "what the bot should say when it got me wrong",
+        "get the chat back on track after a mix-up",
+        "stop it from repeating sorry i didn't understand"
+      ],
+      "definition": "What people and assistants do to get back on track after a misunderstanding: notice it, say what was understood, ask a short, specific question and carry on without starting over.",
+      "sentence": "Two failed tries and then a human, that's the rule for conversational repair on this line.",
+      "method": "When something is unclear, say what you did understand, offer two likely meanings to choose from, and keep everything already agreed.",
+      "prompt": "Rewrite this chat to show good conversational repair. Customer: \"The order from Tuesday came wrong.\" Bot: \"Sorry, I didn't understand. Please rephrase.\" Customer: \"Wrong noodles!!\" Bot: \"Sorry, I didn't understand. Please rephrase.\" Our shop sells instant noodles by the case. Use at most six messages, then say at which point the bot should hand over to Tomasz.",
+      "use": "chat",
+      "asks": [
+        "customer said cancel and the bot booked another one",
+        "asks me to rephrase five times until i hang up",
+        "alexa heard jazz instead of chess",
+        "what do i write when the assistant is unsure what they meant",
+        "phone menu gets stuck when i mumble"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "Correction handling",
+      "aka": [
+        "user corrections",
+        "feedback incorporation"
+      ],
+      "plain": [
+        "when i say no that's wrong it should fix everything that depends on it",
+        "i corrected one number and the rest stayed the same",
+        "listen when i tell you the right answer"
+      ],
+      "definition": "How a system reacts when a user corrects it: it accepts or questions the new fact, updates everything that depended on the old one, and keeps using it for the rest of the task.",
+      "sentence": "Test the correction handling: change the date in message five and see whether the price in message two gets fixed.",
+      "method": "When I correct a fact, update every result that depended on it, list what changed, and do not bring back the old value later.",
+      "prompt": "The volunteer schedule below assumes that Fatima can drive the van. That's wrong: Fatima has no license, but Mateo does, though never on Thursdays. Show me good correction handling. First list every part of the schedule that depended on the old fact, then change only those parts, and put old and new side by side. If the correction creates a new problem, say so instead of quietly working around it. [paste the schedule]",
+      "use": "chat",
+      "asks": [
+        "told chatgpt my name is spelled with k and it slipped back",
+        "it says you are right and then repeats the mistake",
+        "changed the wedding date but the invitations still have the old one",
+        "gives in even if i am the one who is mistaken",
+        "budget sheet did not update after i fixed the rent"
+      ],
+      "listed": [
+        "https://uxdesign.cc/20-genai-ux-patterns-examples-and-implementation-tactics-5b1868b7d4a1"
+      ]
+    },
+    {
+      "title": "Disambiguation prompt",
+      "aka": [
+        "did you mean"
+      ],
+      "plain": [
+        "ask which one i meant when there are several",
+        "there are two people called omar so check first",
+        "let me pick from a list instead of guessing"
+      ],
+      "definition": "A short question an assistant asks when a request could mean several things, usually with the likely meanings as choices. A user who types Springfield, for example, might be shown three towns.",
+      "sentence": "We added a disambiguation prompt after the app texted the wrong Fergus twice.",
+      "method": "When a request could mean several things, ask one short question with the likely options instead of guessing, unless the choice is harmless.",
+      "prompt": "Write a disambiguation prompt for each of these requests to our office assistant: \"Send the March report\" (there are two, damage and fuel), \"Call Omar\" (three Omars), \"Cancel the pickup\" (one today, one Friday). Use one question under 12 words plus the choices. Then write the rule for when the assistant should simply go ahead.",
+      "use": "chat",
+      "asks": [
+        "it emailed the wrong david",
+        "user types jaguar car or animal",
+        "book the later one but there were two later ones",
+        "when should a bot confirm and when just assume",
+        "search found four invoices with that number"
+      ]
+    },
+    {
+      "title": "Handoff to a human",
+      "aka": [
+        "human handoff",
+        "live agent handover"
+      ],
+      "plain": [
+        "let me talk to a real person",
+        "pass the chat to staff with the whole story",
+        "the bot should give up and call someone"
+      ],
+      "definition": "Passing a conversation from an AI assistant to a person, together with what was said and tried so far. A good one tells the customer how long it takes and saves them repeating themselves.",
+      "sentence": "The handoff to a human took four minutes, but at least she already knew my order number.",
+      "method": "Pass the case to a person when you're unsure, the stakes are high or they ask, with a summary of facts and steps tried.",
+      "prompt": "Write the rules for the handoff to a human in our rice cooker support chat. Refund requests doubled last month, and people complain about explaining everything twice. Define five triggers; the first is smoke or burns: safety message, then a person at once. Say what the bot writes during and after office hours, and what the note to staff contains. Include a filled-in sample note for a customer named Tariq. The bot may never promise a refund itself.",
+      "use": "chat",
+      "asks": [
+        "callers scream representative at our phone robot",
+        "when must the assistant stop trying",
+        "night shift has nobody online what then",
+        "send a summary to the colleague who takes over",
+        "angry client has to explain everything twice"
+      ]
+    }
+  ]
+}

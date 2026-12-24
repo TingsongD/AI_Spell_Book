@@ -1,0 +1,568 @@
+{
+  "topic": "Site content, SEO and localization",
+  "art": "globe",
+  "entries": [
+    {
+      "title": "Content management system",
+      "aka": [
+        "CMS"
+      ],
+      "plain": [
+        "change the text on my website without a programmer",
+        "log in and edit pages and photos myself",
+        "the back office where blog posts are written"
+      ],
+      "definition": "Software for writing, editing and publishing website content without touching code. A headless one stores only the content and sends it through an API, so any site or app can show it.",
+      "sentence": "Put the opening hours in the content management system, so the library can change them without calling us.",
+      "method": "Make every text, photo and price that changes often editable by a non-programmer, with clear field names, a preview and a draft step.",
+      "prompt": "Help a small-town library choose a content management system. Three staff members, none of them technical, will add events every week in two languages, and past events should disappear by themselves. The budget is 20 dollars a month, plus one volunteer who knows some PHP. Compare a hosted site builder, WordPress, and a headless CMS with a static site. For each: the weekly work, what breaks and who fixes it, and how we'd leave later. Pick one, and tell me which prices I should check because yours may be out of date.",
+      "use": "chat",
+      "asks": [
+        "wordpress or drupal or joomla",
+        "our choir wants to post concert dates without calling me",
+        "agency hands over a site can the client update it",
+        "schedule an article for friday",
+        "journalists write and editor approves"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://clutch.co/resources/app-development-glossary-64-essential-terms"
+      ]
+    },
+    {
+      "title": "Headless CMS",
+      "aka": [
+        "API-first CMS"
+      ],
+      "plain": [
+        "write text once and show it on the website and in the app",
+        "editors type in one tool while developers build the pages separately",
+        "a content back office with no website attached"
+      ],
+      "definition": "A content system that stores and edits text and images but has no built-in website. Your site, app or lobby screen fetches the content through an API, so editors and developers can work separately.",
+      "sentence": "If the app and the lobby screens need the same tour texts, a headless CMS saves us from typing everything three times.",
+      "method": "Keep content out of the page code, store it as clearly named fields, load it through an API, and show something sensible when that API is down.",
+      "prompt": "Set up a headless CMS for a wind farm's visitor center, using Strapi and a Next.js site. Content types: Tour (title, date, places left, photo), Notice (text, start date, end date) and Guide page. The same notices must also appear on a lobby screen that only reads JSON. Show the content type definitions, the API calls with a read-only token, and a rebuild that starts when an editor publishes. What should visitors see if the API is down for an hour?",
+      "use": "code",
+      "asks": [
+        "contentful or sanity or strapi with next js",
+        "same article for watch and tv screen and site",
+        "wordpress as a backend only",
+        "graphql content for my flutter program",
+        "my writers miss seeing the design"
+      ],
+      "caution": "Previews and page layouts, which an ordinary CMS includes, are things you have to build yourself."
+    },
+    {
+      "title": "Draft preview",
+      "aka": [
+        "Preview mode"
+      ],
+      "plain": [
+        "let the editor see the page before it goes live",
+        "look at an unpublished article in the real design",
+        "a secret link to check tomorrow's post"
+      ],
+      "definition": "A way for editors to see unpublished content on the real site, with the real design, before visitors can. The site loads the draft version only for people with a secret link or a login.",
+      "sentence": "Can you turn on draft preview for Hana, who keeps publishing half-finished pages just to see how they look?",
+      "method": "Let editors open unpublished changes in the real page layout, keep those pages out of caches and search engines, and mark them clearly as drafts.",
+      "prompt": "A funeral director writes death notices in Sanity and can't see them on the site until they are public, which has already gone wrong once. Add draft preview to our Next.js App Router site: a /api/draft route that checks a secret and turns on Draft Mode, a yellow bar saying \"Draft, not public\" with an exit link, and no caching for those requests. A wrong secret gets a 401. Write a test proving that a normal visitor never receives draft content.",
+      "use": "code",
+      "asks": [
+        "next js draft cookie from sanity",
+        "boss wants to approve the announcement before the public sees it",
+        "preview button in contentful gives 404",
+        "is google able to see the unpublished text",
+        "check how the headline breaks on the real homepage tonight"
+      ],
+      "caution": "Preview links get forwarded. Give them an expiry date or ask for a login."
+    },
+    {
+      "title": "Static asset",
+      "aka": [
+        "Static file"
+      ],
+      "plain": [
+        "pictures and fonts and scripts the site sends exactly as they are",
+        "where do I put the logo so the page finds it",
+        "files that are the same for every visitor"
+      ],
+      "definition": "A file the server sends exactly as it is, such as an image, font, stylesheet or script. Since it is the same for everyone, browsers and delivery networks can keep copies and load it fast.",
+      "sentence": "Move the price list PDF in with the static assets, there's no reason for the server to build it on every request.",
+      "method": "Serve unchanging files from their own folder with long cache times, and put a content hash in each file name so updates appear at once.",
+      "prompt": "After each deploy, customers of our tent peg shop see the old logo and a broken layout until they clear their cache. The static assets live in /public, and nginx sends them all with a 30-day max-age. We use Vite. Change the setup so bundled files get a hash in the name and a one-year cache, while index.html is always checked again. Tell me which files to move out of /public, and how to check the headers with curl.",
+      "use": "code",
+      "asks": [
+        "public folder in vite or next",
+        "css file gives 404 after deploy",
+        "put images on a cdn",
+        "django site has no styling in production",
+        "long cache for things that never change"
+      ],
+      "caution": "Anyone can download what is in the public folder, so never put secrets or customer files there."
+    },
+    {
+      "title": "Favicon",
+      "aka": [
+        "Site icon"
+      ],
+      "plain": [
+        "tiny picture in the browser tab",
+        "little logo next to my site's name in bookmarks",
+        "what symbol shows when I have twenty tabs open"
+      ],
+      "definition": "The small icon that stands for a site in browser tabs, bookmarks and some search results. It is often shown only 16 pixels wide, so it needs one simple shape. Phones use a larger version, the touch icon, on the home screen.",
+      "sentence": "The favicon is just a gray blur at tab size, so drop the letters and keep the goggles.",
+      "method": "Make a tiny site icon from one simple, bold shape that stays clear at 16 pixels, on both light and dark browser tabs.",
+      "prompt": "Make a favicon for a shop that sells bike lights: a yellow circle with three short rays on the right, on a dark blue square with rounded corners. Write it as favicon.svg. Then give me the commands to export favicon.ico and a 180-pixel apple-touch-icon.png, and the link tags for the head. If the rays melt together at 16 pixels, drop one.",
+      "use": "code",
+      "asks": [
+        "gray globe shows up in place of my logo",
+        "which sizes in png or ico",
+        "google result has no logo beside it",
+        "still the old one after i replaced it",
+        "svg version for dark mode"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Logos and marks"
+        }
+      ]
+    },
+    {
+      "title": "Title tag and meta description",
+      "aka": [
+        "Title tag",
+        "Page title",
+        "Meta title",
+        "Meta description"
+      ],
+      "plain": [
+        "the headline and gray text people see in search results",
+        "what my page is called in the browser tab",
+        "every page of my site has the same name when people search"
+      ],
+      "definition": "Two pieces of text in a page's HTML. The title tag names the page in the browser tab and usually in search results; the meta description is a short summary that search engines may show underneath.",
+      "sentence": "Every page has the same title tag, so in the search results you can't tell winter tires from wheel repair.",
+      "method": "Give every page its own short title with the main topic first, plus a one- or two-sentence summary that matches what the page really says.",
+      "prompt": "Write a title tag and meta description for four pages of a clock repairer's site: home, grandfather clock service, watch batteries while you wait, prices. Facts: workshop in an old boat shed in Galway, repairs take two to three weeks, free estimates, closed Mondays. Keep titles under about 60 characters with the service first, and descriptions around 150 characters in plain words. No invented awards or reviews. Put everything in a table with character counts.",
+      "use": "chat",
+      "asks": [
+        "how do i change what google writes under my link",
+        "how long may the blue line be",
+        "my bakery shows up as home page 1 when someone looks for bread",
+        "home untitled document in results",
+        "words that make people click in a result list"
+      ],
+      "caution": "Search engines often rewrite both. The description is not a ranking factor; it mainly helps people decide whether to click."
+    },
+    {
+      "title": "Web crawler",
+      "aka": [
+        "Crawler",
+        "Spider",
+        "Web spider"
+      ],
+      "plain": [
+        "robot that visits web pages one after another",
+        "how search engines find my site",
+        "program that follows every link and saves what it reads"
+      ],
+      "definition": "A program that visits web pages automatically, reads them and follows their links to find more. Search engines use crawlers to build their index, and AI companies use them to collect text.",
+      "sentence": "Half our traffic is one web crawler reading the same calendar pages over and over.",
+      "method": "Visit only the allowed pages, read robots.txt first, wait between requests, identify yourself honestly, and stop at a set limit.",
+      "prompt": "Write a small, polite web crawler in Python that checks our own site, printshop.example, for pages with no title or a price in the wrong format. Start at the home page and stay on that domain. Obey robots.txt, wait one second between requests, stop at 500 pages, and don't visit the same page twice because of tracking parameters. Its user agent says who we are and links to our contact page. Save the address, status, title and problem as a CSV. Test it against a tiny local site.",
+      "use": "code",
+      "asks": [
+        "googlebot visited 9000 times yesterday",
+        "robots txt keep gptbot out",
+        "build my own in python with scrapy",
+        "how does google know about my new page",
+        "bot got stuck in my calendar forever"
+      ],
+      "caution": "Ask before collecting other people's pages in bulk, and respect robots.txt and the site's terms.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://www.knime.com/blog/data-science-glossary"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Computer and browser use"
+        }
+      ]
+    },
+    {
+      "title": "RSS feed",
+      "aka": [
+        "RSS",
+        "Web feed"
+      ],
+      "plain": [
+        "let people follow my blog in their reader app",
+        "a file that lists my newest posts for other programs",
+        "get new articles without giving anyone an email address"
+      ],
+      "definition": "A file on a website that lists its newest items in a standard format. Reader and podcast apps check it regularly, so people see new posts without visiting or signing up. Atom is a similar format.",
+      "sentence": "Does the site have an RSS feed? I'd rather follow it in my reader than get another newsletter.",
+      "method": "Publish a standard feed of the newest items, with a title, link, date and permanent ID for each, and point to it from every page's head.",
+      "prompt": "Drivers at our bus depot read route changes in a feed reader, because the official app drains their phones. Add an RSS feed at /feed.xml to this Astro site, with the 30 newest notices from src/content/notices in full. Give each a permanent guid, so an edited notice doesn't show up as new, and escape titles like \"Stops A & B closed\".",
+      "use": "code",
+      "asks": [
+        "follow 40 news sites without facebook",
+        "podcast needs an xml link for spotify",
+        "feedly cannot find my blog",
+        "orange symbol with waves",
+        "send new posts to telegram automatically"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Web searching"
+        }
+      ]
+    },
+    {
+      "title": "Broken link",
+      "aka": [
+        "Dead link"
+      ],
+      "plain": [
+        "I click and get page not found",
+        "find places on my site that lead nowhere",
+        "the page it pointed to is gone"
+      ],
+      "definition": "A link that no longer works because its target was moved, renamed or deleted, so visitors often land on a 404 error page. When this slowly spreads through old pages over the years, people call it link rot.",
+      "sentence": "There's a broken link in the welcome email, and the new hire starts Monday.",
+      "method": "Check every link, list the ones that fail with the page they are on, and suggest a replacement, a redirect or removal for each.",
+      "prompt": "Find every broken link in docs/, the bus mechanics' handbook: Markdown files, images, and anchors such as #brakes. Many files were renamed last month, so use git log to see where each one went, and fix those links yourself. For outside sites that are gone, don't guess a replacement. List the file, line and address for me instead.",
+      "use": "code",
+      "asks": [
+        "moved my site and google search console lists 200 errors",
+        "wikipedia source is gone",
+        "check all my pages for bad addresses",
+        "customer clicked in my old newsletter and got nothing",
+        "what do i do when another site points to a page i deleted"
+      ],
+      "listed": [
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ]
+    },
+    {
+      "title": "String externalization",
+      "aka": [
+        "String extraction",
+        "Externalizing strings"
+      ],
+      "plain": [
+        "move all the words on screen out of the code",
+        "get the app ready for translators",
+        "put every label and message in one language file"
+      ],
+      "definition": "Moving all visible text out of the code and into separate files, where each piece has a key such as cart.empty. Translators work on those files, and the app loads the right language.",
+      "sentence": "Let's do the string externalization now, while there are forty labels and not four thousand.",
+      "method": "Move every visible text into language files with descriptive keys, keep whole sentences together with named placeholders, and add a note where the meaning is unclear.",
+      "prompt": "Go through src/components and do the string externalization for our van rental app: React, TypeScript, react-i18next. Every visible text, including aria-labels, error messages and page titles, moves to locales/en.json under keys grouped by screen, like booking.pickupTime. Never glue a sentence together from pieces; use placeholders such as {{days}}. Leave log messages alone. Add an ESLint rule that catches new hard-coded text, and list the strings a translator could misread, such as \"Book\".",
+      "use": "code",
+      "asks": [
+        "hello is written straight into 90 components",
+        "t function with a name like button save",
+        "strings xml in android",
+        "how do i hand the texts to a translation agency",
+        "change a wording without a release"
+      ],
+      "caution": "Don't reuse one key just because the English matches: \"Open\" can be a button or a state, and other languages use different words.",
+      "also": [
+        {
+          "field": "languages",
+          "topic": "Localization"
+        }
+      ]
+    },
+    {
+      "title": "Pluralization rules",
+      "aka": [
+        "Plural forms",
+        "Plural rules"
+      ],
+      "plain": [
+        "say 1 ticket but 2 tickets and get it right in Polish too",
+        "stop the screen from saying 1 items",
+        "languages that need more than two word endings for numbers"
+      ],
+      "definition": "The rules that decide which word form goes with a number. English has two forms, Arabic has six and Japanese one, so code should look up the right form instead of adding an s.",
+      "sentence": "Adding an s isn't enough here, because the pluralization rules in Polish give you different words for 2 files and 5 files.",
+      "method": "Choose the word form from the language's own plural rules, test with 0, 1, 2, 5, 21 and 1.5, and write the zero case as its own sentence.",
+      "prompt": "Our camping shop prints `${n} tent${n === 1 ? \"\" : \"s\"} left`, and now we open in Poland and Egypt. Replace this pattern everywhere in src/ with ICU messages that follow the pluralization rules of each language. Write them in English, Polish and Arabic, and mark the last two \"needs a native speaker's check\". Test 0, 1, 2, 3, 5, 11, 12, 22 and 1.5.",
+      "use": "code",
+      "asks": [
+        "icu message format one few many",
+        "you have 0 messages or no messages",
+        "russian 1 2 5 21 what a pain",
+        "is adding an s with an if good enough",
+        "arabic translator needs six versions of a sentence"
+      ],
+      "also": [
+        {
+          "field": "languages",
+          "topic": "Localization"
+        }
+      ]
+    },
+    {
+      "title": "Right-to-left layout",
+      "aka": [
+        "RTL",
+        "RTL layout",
+        "Bidirectional layout"
+      ],
+      "plain": [
+        "flip the whole page for Arabic and Hebrew",
+        "the menu should start from the other side",
+        "sentences that read the other way with English words mixed in"
+      ],
+      "definition": "A mirrored interface for languages such as Arabic and Hebrew, where reading starts on the right, so menus, columns and back arrows swap sides. Mixing in English words or numbers makes bidirectional text, which needs extra care.",
+      "sentence": "Check the invoice in right-to-left layout too, because the phone number came out scrambled in the Arabic version.",
+      "method": "Mirror the layout for languages read from the right, use start and end instead of left and right, and keep numbers, logos and code unmirrored.",
+      "prompt": "Night nurses asked for our shift app in Arabic, so prepare it for right-to-left layout (React, plain CSS). Set dir and lang on the html element from the chosen language. Replace left and right in the CSS with logical properties such as margin-inline-start. Flip the back arrow and the progress steps, but not the clock, the play button or the logo. Wrap names and room codes in bdi, because \"Room 4B\" gets scrambled inside Arabic sentences. List anything a native speaker should check.",
+      "use": "code",
+      "asks": [
+        "css margin inline start rather than left",
+        "dir attribute on html",
+        "our israeli customers see everything mirrored wrong",
+        "phone number in arabic text jumps around",
+        "should icons like play be flipped"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Typesetting"
+        },
+        {
+          "field": "languages",
+          "topic": "Localization"
+        }
+      ]
+    },
+    {
+      "title": "Text expansion",
+      "aka": [
+        "Translation expansion"
+      ],
+      "plain": [
+        "the German words don't fit in my button",
+        "leave room because other languages are longer",
+        "labels get cut off after translation"
+      ],
+      "definition": "The extra room a text often needs after translation. German or Finnish labels can be much longer than the English ones, and short words grow the most, so layouts must be able to stretch or wrap.",
+      "sentence": "Allow for text expansion on that button: \"Save\" has four letters, and the German \"Speichern\" has nine.",
+      "method": "Let buttons, tabs and table headers grow or wrap with their text, set no fixed widths or heights, and test with labels twice as long.",
+      "prompt": "Check this stylesheet for text expansion trouble: [paste the CSS]. It belongs to the ticket machine screens of an underground parking lot, designed in English and about to go into German, Finnish and Greek. Point out every fixed width, fixed height, nowrap and hidden overflow that would cut off a label 40 percent longer. Rewrite those rules so the boxes grow or wrap. Which three kinds of labels would you shorten in English first?",
+      "use": "code",
+      "asks": [
+        "finnish word breaks my menu",
+        "design with 30 percent more space",
+        "button cut off in russian version",
+        "how much longer is french than english",
+        "fixed width labels are a bad idea why"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Accessibility and legibility"
+        },
+        {
+          "field": "languages",
+          "topic": "Localization"
+        }
+      ]
+    },
+    {
+      "title": "Pseudo-localization",
+      "aka": [
+        "Pseudo-translation"
+      ],
+      "plain": [
+        "test with fake foreign letters before paying translators",
+        "find words the programmers forgot to make translatable",
+        "make the English longer with odd accents to see what breaks"
+      ],
+      "definition": "Testing an app with fake translated text: the English gets accents, extra length and brackets, such as [Šåvé çhåñgéš~~~]. Plain English that remains is hard-coded, and a missing bracket shows where text is cut off.",
+      "sentence": "Run the pseudo-localization build first, and we'll see what breaks before we pay anyone to translate.",
+      "method": "Generate a fake language from the English text with accented letters, 40 percent extra length and brackets around each message, then list whatever still looks untouched.",
+      "prompt": "Add a pseudo-localization locale, en-XA, to our Vue app with vue-i18n. A script builds it from en.json: accented vowels, about 40 percent extra length, square brackets around each message, placeholders like {name} left alone. Show it in the language menu only in development. Then open the five main screens with Playwright and report any text without brackets.",
+      "use": "code",
+      "asks": [
+        "how do i check translations before we have any",
+        "hard coded words hide in our screens",
+        "letters with hats and dots in square brackets on microsoft builds",
+        "is our layout ready for polish",
+        "test language en xa on android"
+      ],
+      "also": [
+        {
+          "field": "languages",
+          "topic": "Localization"
+        }
+      ]
+    },
+    {
+      "title": "Localized routing",
+      "aka": [
+        "Locale routing",
+        "Internationalized routing",
+        "Language-prefixed URLs"
+      ],
+      "plain": [
+        "give each language its own web address",
+        "should the Spanish pages live under their own path",
+        "share a link that opens in the right language"
+      ],
+      "definition": "Giving each language version of a page its own address, such as /en/prices and /es/precios. People can share and bookmark the right one, and hreflang tags tell search engines which versions belong together.",
+      "sentence": "With localized routing, the Spanish leaflet can point straight to /es/alquiler instead of dropping people on the English page.",
+      "method": "Put the language in each page's address, link every version to the others for search engines, and send unknown addresses to a sensible default.",
+      "prompt": "Gustavo sends customers a link to our van rental page in Spanish, but it opens in English, because the site picks the language from the browser. Switch this Next.js App Router project to localized routing with next-intl: /en, /es and /pt in front of every path, translated slugs for prices and pickup points, hreflang tags including x-default, and permanent redirects from the old addresses. List any old URL that has no new match.",
+      "use": "code",
+      "asks": [
+        "example com slash fr or fr dot example com",
+        "hreflang tags for google",
+        "next js folder with lang",
+        "browser says german but the link was for english",
+        "canonical for each translation"
+      ],
+      "caution": "Don't force people to a language by their IP address. Travelers and search crawlers may never reach the other versions.",
+      "also": [
+        {
+          "field": "languages",
+          "topic": "Localization"
+        }
+      ]
+    },
+    {
+      "title": "Language switcher",
+      "aka": [
+        "Locale switcher",
+        "Language picker",
+        "Language selector"
+      ],
+      "plain": [
+        "button to change the site from English to French",
+        "where visitors choose the language they read",
+        "should I use flags for languages"
+      ],
+      "definition": "The control that lets people change the language of a site or app. A good one shows each language in its own name, keeps you on the same page and remembers your choice.",
+      "sentence": "People who can't read Dutch won't scroll to the footer to look for the language switcher, so put it in the header.",
+      "method": "Name each language in that language, keep the person on the same page after switching, remember the choice, and don't rely on flags.",
+      "prompt": "Guests from everywhere open a tea plantation's tour site by QR code. Build its language switcher in SvelteKit for English, Français, Deutsch, 日本語, 中文, தமிழ் and हिन्दी, each written in its own script with the right lang attribute and no flags. It sits at the top right, works with keyboard and screen reader, keeps people on the same page and saves the choice in a cookie. If a page isn't translated yet, say so instead of jumping to the home page.",
+      "use": "code",
+      "asks": [
+        "flag of spain for mexicans is that bad",
+        "where do i put it header or bottom",
+        "visitor lands on japanese and wants out",
+        "remember my choice next time",
+        "write deutsch or german in the list"
+      ],
+      "caution": "Flags stand for countries, not languages. Which one would you pick for Arabic or Spanish?",
+      "also": [
+        {
+          "field": "languages",
+          "topic": "Localization"
+        }
+      ]
+    },
+    {
+      "title": "Locale-aware formatting",
+      "aka": [
+        "Date and number formatting",
+        "Locale formatting"
+      ],
+      "plain": [
+        "show 3/4 so nobody mixes up march and april",
+        "put the euro sign where French people expect it",
+        "write prices and times the way each country does"
+      ],
+      "definition": "Showing dates, numbers and money the way people in a region write them. The same price is $1,234.50 in the United States and 1.234,50 $ in Germany; the stored value never changes.",
+      "sentence": "We need locale-aware formatting on the invoices, because Omar read 03/04 as the third of April and paid a month late.",
+      "method": "Format dates, numbers and money with the system's own regional rules, store the raw values unchanged, and never build formats by hand.",
+      "prompt": "The accountant at our co-op says French members see €1,234.5 and everybody sees 12/5/2026. Replace the hand-written helpers in utils/format.ts with locale-aware formatting through Intl. The locale comes from the member's profile, the currency from the order. CSV exports keep ISO dates and decimal points. Test en-US, en-GB, fr-FR, de-DE and ja-JP, including yen without decimals.",
+      "use": "code",
+      "asks": [
+        "intl numberformat in js",
+        "invoice for switzerland with apostrophes",
+        "is it 5 pm or 17 uhr",
+        "excel export has points and commas mixed",
+        "am pm for americans only"
+      ],
+      "caution": "Changing the format does not convert the money. Always keep the currency code next to the amount.",
+      "also": [
+        {
+          "field": "languages",
+          "topic": "Localization"
+        }
+      ]
+    },
+    {
+      "title": "Input method editor",
+      "aka": [
+        "IME",
+        "Input method"
+      ],
+      "plain": [
+        "typing Chinese or Japanese with a normal keyboard",
+        "pressing enter to pick a character sends my message too early",
+        "the little list of characters that shows while I type"
+      ],
+      "definition": "A tool for typing scripts with more characters than keys, such as Chinese and Japanese. People type sounds, then pick the right characters, so Enter may only confirm a word, not send the form.",
+      "sentence": "Keiko can't use the chat, because the Enter key in the input method editor sends the message half written.",
+      "method": "While someone is still composing characters, ignore Enter, shortcuts and live search, and act only once the text is confirmed.",
+      "prompt": "Keiko sells frozen dumplings and reports that our search box \"goes crazy\" with Japanese. We think it's the IME: Enter picks a character, but our code treats it as Search. In SearchBox.tsx, skip Enter while event.nativeEvent.isComposing is true. Also handle Safari, where composition ends just before that last Enter arrives with keyCode 229. Hold live suggestions until compositionend. Write tests that fire the events in both orders, and give Keiko five things to try by hand.",
+      "use": "code",
+      "asks": [
+        "chat box submits while my japanese users are still choosing kanji",
+        "pinyin keyboard on windows",
+        "korean letters get doubled in my text box",
+        "autocomplete goes crazy for korean",
+        "how do people write hanzi on a phone"
+      ],
+      "source": "https://developer.chrome.com/docs/modern-web-guidance/guides/forms/ime-safe-enter-submit",
+      "also": [
+        {
+          "field": "languages",
+          "topic": "Writing systems and typing"
+        }
+      ]
+    },
+    {
+      "title": "HTML email",
+      "aka": [
+        "HTML email template"
+      ],
+      "plain": [
+        "a newsletter with pictures and buttons that looks right everywhere",
+        "my message looks fine in one mail app and broken in another",
+        "design a nice mail with code"
+      ],
+      "definition": "An email with layout, colors, images and buttons, built in HTML. Mail apps support much less than browsers do and differ from each other, so it relies on tables, inline styles and simple code.",
+      "sentence": "The HTML email looks fine on my phone, but in Hector's old Outlook the button has vanished.",
+      "method": "Build the layout with tables and inline styles at about 600 pixels wide, add alt text and a plain-text version, and make it readable with images off.",
+      "prompt": "Code an HTML email for a window cleaner's regular customers: a heading, two short paragraphs about new prices from March 1, a three-row price table, one button saying \"Keep my slot\", and a footer with address and unsubscribe link. One column, tables, inline CSS, and a button that also works in classic Outlook for Windows. Respect dark mode. Write the plain-text version too.",
+      "use": "code",
+      "asks": [
+        "outlook ignores my css",
+        "tables for layout like in 1999",
+        "mjml or react email",
+        "dark mode turns my logo black",
+        "gmail clips the message at 102 kb"
+      ],
+      "caution": "Keep the code small: Gmail cuts off messages above roughly 100 KB, and the unsubscribe link disappears with the rest."
+    }
+  ]
+}

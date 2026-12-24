@@ -1,0 +1,864 @@
+{
+  "topic": "Reinforcement learning and robotics",
+  "art": "loop",
+  "entries": [
+    {
+      "title": "Vision-language-action model",
+      "aka": [
+        "VLA",
+        "VLA model"
+      ],
+      "plain": [
+        "a robot that sees and understands what i say and then moves",
+        "tell the robot arm what to do in normal words",
+        "turn camera pictures into movements"
+      ],
+      "definition": "A robot model that takes in camera images and a spoken or written instruction, and puts out movements, such as where the arm should go next. One model covers seeing, understanding and acting.",
+      "sentence": "The vision-language-action model understood \"the blue glove\", but it still grabs too hard.",
+      "method": "Base each movement on what the camera shows and what the instruction says, check the result after every move, and stop when unsure.",
+      "prompt": "We are testing a robot arm that folds towels in a laundromat, driven by a vision-language-action model. Write 12 test instructions, from easy (\"pick up the white towel\") to tricky (\"fold everything except the wet one\"). For each, note whether it tests seeing, understanding or moving. Add three that it should refuse or question, and the safety stop that must exist before anyone stands within reach.",
+      "use": "chat",
+      "asks": [
+        "put the red cup in the sink and the machine does it",
+        "rt 2 and openvla",
+        "robot that folds laundry after hearing me",
+        "does one network do seeing and moving",
+        "kitchen helper robot that takes orders in plain english"
+      ],
+      "listed": [
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Reinforcement learning",
+      "aka": [
+        "RL"
+      ],
+      "plain": [
+        "learn by trying things and getting points",
+        "train it like a dog with treats",
+        "good moves get rewarded and bad ones do not"
+      ],
+      "definition": "Training in which a program, called an agent, tries actions and learns from rewards which ones pay off over time. Nobody shows it the right answer. Deep reinforcement learning uses a neural network to make the choices.",
+      "sentence": "Reinforcement learning is overkill for a thermostat; it needs thousands of tries to learn what one rule already does.",
+      "method": "Improve by trial and error: try an option, score the result against the goal, keep what scores well, and vary it again.",
+      "prompt": "A laundromat owner wants software that decides when each of 20 dryers may start, to keep the electricity bill down without making people wait. Is reinforcement learning a sensible choice? Compare it with three fixed rules and with an ordinary scheduling program. Say what it would have to try out, what bad days customers would suffer while it learns, and whether a simulator could take that pain instead. Finish with a clear recommendation.",
+      "use": "chat",
+      "asks": [
+        "how did a computer teach itself atari",
+        "mario playing bot in python",
+        "award a virtual mouse for finding cheese",
+        "learns to walk after falling 1000 times",
+        "no teacher only a score at the end"
+      ],
+      "listed": [
+        "https://arxiv.org/pdf/2310.19852v3",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Environment",
+      "aka": [
+        "RL environment",
+        "RL gym"
+      ],
+      "plain": [
+        "the practice world where the agent tries things",
+        "a game or simulator that answers each move",
+        "the place that gives back the next situation and a score"
+      ],
+      "definition": "The world, real or simulated, that a learning agent acts in. After each action it returns the new situation and a reward, and it decides when a run is over.",
+      "sentence": "Half the odd behavior came from the environment, which let taxis drive straight through the river.",
+      "method": "Build a simple simulated world with clear rules: what can be seen, what can be done, what each action changes and when it ends.",
+      "prompt": "Write a Gymnasium environment for training a taxi dispatcher. The town is a 10 by 10 grid with four taxis and ride requests that appear at random. The agent sees taxi positions and open requests, and each step it sends one free taxi or waits. Reward: plus 1 for a pickup, minus 0.1 for each waiting passenger. Support seeds and reset, run 1,000 random steps as a test, and check that no taxi ever leaves the grid.",
+      "use": "code",
+      "asks": [
+        "cartpole in gymnasium how do i begin",
+        "build a maze my bot can practise in",
+        "fake web shop where an agent can click without harm",
+        "what does the bot see after each move",
+        "my reset and step functions return the wrong shapes"
+      ],
+      "listed": [
+        "https://roboflow.com/blog/glossary",
+        "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html"
+      ]
+    },
+    {
+      "title": "Policy",
+      "aka": [
+        "agent policy",
+        "control policy"
+      ],
+      "plain": [
+        "the rule that says what to do in each situation",
+        "if this happens then do that",
+        "the agent's way of choosing its next move"
+      ],
+      "definition": "The rule an agent follows to choose an action in each situation. A deterministic policy always picks the same action for the same situation; a stochastic one gives chances. Training means improving this rule.",
+      "sentence": "The learned policy is no better than \"always send the nearest taxi\", so ship the simple one.",
+      "method": "Write down for every situation which action to take, find situations with no rule, and compare the whole set with a simple baseline.",
+      "prompt": "Write a simple hand-made policy for a simulated harbor crane, so that we have something to beat. What it sees: wind speed, load height, swing angle, distance to the ship. What it can do: lift, lower, hold, move left, move right. Give the rules as a table, in order of priority, with safety first. Then name five situations where two rules disagree or no rule fits. This is for a simulator only, not for real equipment.",
+      "use": "chat",
+      "asks": [
+        "which move does my chess bot make here and why",
+        "mapping from what it sees to what it does",
+        "robot always goes left when blocked",
+        "random with 10 percent otherwise best",
+        "state in and action out as a small network"
+      ],
+      "caution": "In this field the word has nothing to do with company rules or privacy statements.",
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Reward",
+      "aka": [
+        "reward signal",
+        "reward function"
+      ],
+      "plain": [
+        "points for doing well",
+        "the number that tells the agent how good that move was",
+        "what it is really being trained to chase"
+      ],
+      "definition": "The number an agent receives after an action, telling it how good that step was. Reward shaping adds small hints along the way; a sparse reward comes rarely, for example only at the very end.",
+      "sentence": "It spins in circles because the reward counts movement, not arriving.",
+      "method": "Score exactly the result I want, look for ways to earn points without reaching it, and close each loophole before using the score.",
+      "prompt": "Play the lazy robot. A cleaning robot in an open-plan office gets this reward: plus 1 for each piece of trash it picks up, minus 0.01 per second. Find six ways to collect many points while leaving the office dirty or annoying people, such as dropping the same cup again and again. Then rewrite the reward so that each trick stops paying, and tell me which loophole is still open.",
+      "use": "chat",
+      "asks": [
+        "plus one for a goal and minus one for a crash",
+        "bot found that spinning gives points",
+        "how do i score a cleaning robot",
+        "sparse or dense hints",
+        "kid gets a sticker for each tidy toy"
+      ],
+      "listed": [
+        "https://arxiv.org/pdf/2310.19852v3",
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Discount factor",
+      "aka": [
+        "gamma",
+        "discount rate"
+      ],
+      "plain": [
+        "how much a reward later is worth compared with now",
+        "patient or impatient agent",
+        "points tomorrow count less than points today"
+      ],
+      "definition": "A number between 0 and 1 that sets how much future rewards count compared with immediate ones. Near 1 the agent is patient and plans ahead; near 0 it grabs what it can get now.",
+      "sentence": "Raise the discount factor to 0.99, or it will never walk past the small prize to reach the big one.",
+      "method": "State how far ahead to look, count later gains as worth a little less than immediate ones, and show how the choice changes with more patience.",
+      "prompt": "Which plan wins under two values of the discount factor, 0.9 and 0.5? Plan A pays 10 points now and nothing later. Plan B pays 0, 0, 0 and then 20. Show every multiplication, and explain the result with a squirrel at a bird feeder. Then find the value at which both plans are worth the same, to two decimals.",
+      "use": "chat",
+      "asks": [
+        "0.99 or 0.9 what is the difference",
+        "marshmallow now or two later",
+        "bot grabs small coins and ignores the treasure at the end",
+        "infinite game sum must not blow up",
+        "how far ahead does it look"
+      ],
+      "listed": [
+        "https://media3.bournemouth.ac.uk/spss/focus_pages/main_glossary.htm",
+        "https://www.uvm.edu/~statdhtx/fundamentals9/Glossary/Glossary.html"
+      ]
+    },
+    {
+      "title": "Episode",
+      "aka": [
+        "RL episode",
+        "training episode"
+      ],
+      "plain": [
+        "one full try from start to finish",
+        "play the game once until it ends",
+        "one round before everything resets"
+      ],
+      "definition": "One full run of a task, from the starting position until it ends in success, failure or a time limit. Then the world resets and the next run begins.",
+      "sentence": "Each episode ends the moment the box falls, so the robot never learns to pick it up again.",
+      "method": "Define where one run starts, what counts as success, failure or running out of time, and reset everything before the next run.",
+      "prompt": "Set clear episode rules in our package-sorting simulator, a Python class called PostOffice. Success: all 12 parcels are in the right bin. Failure: a parcel falls. After 400 steps the run is cut short. Return \"terminated\" for the first two and \"truncated\" for the third, because our trainer treats them differently. Reset parcels, arm and random seed, and write one test per ending.",
+      "use": "code",
+      "asks": [
+        "pole falls and it starts over",
+        "total score per round chart",
+        "time limit of 200 moves",
+        "how many games did it play overnight",
+        "a lap in the racing simulator"
+      ],
+      "listed": [
+        "https://voxel51.com/glossary",
+        "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html"
+      ]
+    },
+    {
+      "title": "Value function",
+      "aka": [
+        "state-value function",
+        "V-function"
+      ],
+      "plain": [
+        "how good is it to be in this spot",
+        "expected points from here to the end",
+        "a map of promising and bad positions"
+      ],
+      "definition": "An estimate of how much total future reward an agent can expect from a given situation. A close relative, the Q-function, scores each possible action in that situation instead.",
+      "sentence": "According to the value function that corner is worthless, which is why the agent never goes near the switch.",
+      "method": "Estimate for each position how much can still be gained from there, and use those estimates to choose the most promising next step.",
+      "prompt": "Four rooms lie in a row inside a storm shelter, with the exit after room 4. Reaching the exit pays 10 points, and every move costs 1. Work out the value function by hand, with no discount, starting from the room nearest the exit and going backward. Then add a side door in room 2 that leads straight out but pays only 9. Show which values change and which way a smart agent would go from each room.",
+      "use": "chat",
+      "asks": [
+        "is this chess board good for white as a number",
+        "heat map of a maze with high numbers near the exit",
+        "bellman equation homework with a small grid",
+        "being one step from the cheese is worth more than ten"
+      ],
+      "listed": [
+        "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html"
+      ]
+    },
+    {
+      "title": "Markov decision process",
+      "aka": [
+        "MDP"
+      ],
+      "plain": [
+        "write a problem as situations choices and results",
+        "the formal way to describe a decision game",
+        "next step depends only on where you are now"
+      ],
+      "definition": "A formal way to describe a decision problem: the possible states, the actions, how likely each action leads where, and the rewards. The next state depends only on the current one. If part of it is hidden, it is a partially observable MDP.",
+      "sentence": "Write it down as a Markov decision process first, and you'll see that nobody has defined the reward.",
+      "method": "Describe the problem as states, actions, chances of each outcome and rewards, and check that each state holds everything needed to decide.",
+      "prompt": "Turn this job into a Markov decision process: a night dispatcher with four taxis decides for every call whether to accept it, which car to send, or to say \"20 minutes, please\". List states, actions, transitions, rewards and discount in a table, with small numbers I can check. Then test the key assumption: which facts from the past half hour matter but are missing from the state? Name anything the dispatcher cannot see at all.",
+      "use": "chat",
+      "asks": [
+        "s a p r gamma tuple",
+        "grid world exercise with slippery floor",
+        "when to replace a machine month by month",
+        "inventory choices each day under random demand",
+        "formal description before i code my bot"
+      ],
+      "listed": [
+        "https://arxiv.org/pdf/2310.19852v3",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Exploration-exploitation tradeoff",
+      "aka": [
+        "exploration versus exploitation",
+        "explore-exploit tradeoff"
+      ],
+      "plain": [
+        "try something new or stick with what works",
+        "the usual restaurant or a new one",
+        "how long should i keep testing before i settle"
+      ],
+      "definition": "The choice between trying options you know little about and using the best one you know so far. Too little trying misses better options; too much wastes time. A simple fix, epsilon-greedy, explores at random now and then.",
+      "sentence": "We've sold at the same Saturday market for six years, so our explore-exploit tradeoff is all exploit and no explore.",
+      "method": "Spend a planned share of tries on options I know little about, use the best known option otherwise, and shrink that share as evidence grows.",
+      "prompt": "Lupita sells homemade hot sauce at one market a week and has 12 Saturdays left this season. The usual market brings in about $400 a day. Two others are untested: one costs $60 a day more, the other might be empty in rain. Use the exploration-exploitation tradeoff to plan the 12 weeks. Say when to test, how many visits give a fair picture, which result means \"switch for good\", and how the plan would change with only four Saturdays left.",
+      "use": "chat",
+      "asks": [
+        "always order the same pizza or risk the special",
+        "try a new supplier or keep the old one",
+        "epsilon greedy setting",
+        "keep dating or marry this one",
+        "my song app plays the same stuff and never surprises me"
+      ],
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Thompson sampling",
+      "aka": [],
+      "plain": [
+        "try each option about as often as it might be the winner",
+        "give the unsure ones a fair chance while testing",
+        "pick by rolling dice loaded by what we know so far"
+      ],
+      "definition": "A way to choose between options while still learning about them. Each round it draws one believable success rate per option from the data so far and plays the highest, so likely winners get picked most and uncertain ones still get a turn.",
+      "sentence": "Thompson sampling had already moved most of the sends to version B before anyone opened the report.",
+      "method": "Choose among my options in proportion to the chance that each one is the best, and update those chances after every result.",
+      "prompt": "Write a short Python script with NumPy for a parking app that is testing three push notices. Results so far: A, 18 taps from 200 sends; B, 27 from 210; C, 3 from 25. Use Thompson sampling with a Beta(1,1) prior on each tap rate. Draw 100,000 samples per notice and print how often each one comes out highest. Test that the three shares add up to 1. Then explain in two sentences why C still deserves sends.",
+      "use": "code",
+      "asks": [
+        "three push notice wordings and i hate sending the bad ones all month",
+        "how do i test headlines without wasting half my traffic",
+        "which slot machine should the bot pull next",
+        "an ad has only 20 views, do i drop it already",
+        "smarter than a plain fifty fifty ab test"
+      ],
+      "caution": "It assumes that success rates stay put. If tastes shift over time, let old results count less."
+    },
+    {
+      "title": "Multi-armed bandit",
+      "aka": [
+        "bandit algorithm",
+        "bandit test"
+      ],
+      "plain": [
+        "test several versions and send more people to the winner as you go",
+        "learn which option is best without wasting too many tries",
+        "choose between slot machines with unknown odds"
+      ],
+      "definition": "The problem of choosing again and again among options with unknown payoffs while earning as much as possible along the way. In marketing, a bandit test moves traffic toward the better version while the test still runs.",
+      "sentence": "The sale lasts four days, so run a multi-armed bandit instead of waiting three weeks for a clean A/B test.",
+      "method": "Start by trying every option, shift more tries to whichever performs best, and keep a small share going to the others.",
+      "prompt": "Simulate a multi-armed bandit in Python for three headlines on a page that sells hand cream for gardeners. The true buying rates are 2.0%, 2.6% and 3.1%, unknown to the program. With 6,000 visitors, compare Thompson sampling with an even three-way split. Run each 500 times. Report average sales, how often the best headline came out on top, and the worst run. Then explain in comments when I should still prefer the even split.",
+      "use": "code",
+      "asks": [
+        "five headlines and i do not want to waste traffic on losers",
+        "thompson or ucb which",
+        "split test takes too long and loses sales",
+        "doctors want fewer patients on the worse drug",
+        "casino levers which one pays"
+      ],
+      "caution": "It earns more during the test but gives weaker proof of how much better the winner is.",
+      "listed": [
+        "https://confidence.spotify.com/glossary",
+        "https://www.convert.com/glossary/"
+      ],
+      "also": [
+        {
+          "field": "gtm",
+          "topic": "A/B testing and statistics"
+        }
+      ]
+    },
+    {
+      "title": "Contextual bandit",
+      "aka": [
+        "contextual bandit algorithm"
+      ],
+      "plain": [
+        "pick the best option for this kind of person or moment",
+        "show different versions depending on the situation",
+        "the winner is not the same for everyone"
+      ],
+      "definition": "A method that keeps choosing among options and learns which works best in which situation, using facts such as time of day or device. A plain bandit looks for one winner; this one can pick different winners.",
+      "sentence": "Morning readers click the audiobook and night readers click the thriller, so a contextual bandit makes sense here.",
+      "method": "Choose the option that suits the current situation, record the situation, the choice and the result, and keep testing the others now and then.",
+      "prompt": "Our library app sends one of three reminders before a loan ends: a short text, a friendly one, or one with a renew button. Build a contextual bandit in Python that chooses by hour of day, days left and number of loans, and by nothing else about the person. Log context, choice, probability of that choice and whether the book was renewed. Keep 10% random choices, and write a script that uses the log to estimate how a new rule would have done.",
+      "use": "code",
+      "asks": [
+        "news for commuters in the morning and films at night learned automatically",
+        "which coupon for which shopper right now",
+        "students like videos and retirees like text learn it on the fly",
+        "phone users click b and laptop users click a"
+      ],
+      "listed": [
+        "https://people.engr.tamu.edu/guni/csce421/files/RLbook2018.pdf"
+      ]
+    },
+    {
+      "title": "Regret",
+      "aka": [
+        "Cumulative regret"
+      ],
+      "plain": [
+        "how much we lost by not picking the best one every time",
+        "the price paid for trying things out",
+        "points missed while it was still learning"
+      ],
+      "definition": "The reward given up by not choosing the best option every time, added up over all rounds. It puts a number on the cost of exploring; for a good learner the total keeps growing, but more and more slowly.",
+      "sentence": "Plot the regret for both algorithms, because the one that wins in week one is far behind by week six.",
+      "method": "Add up what was lost against always choosing the best option, and show how that total grows from round to round.",
+      "prompt": "A tax preparer sent 100 reminders in a simulator where the true reply rates are known: text 30%, email 20%, letter 10%. The learner chose text 50 times, email 30 times and letter 20 times. Work out the expected cumulative regret in replies, two ways: channel by channel, and as best possible total minus expected total. The two results must match. Show the arithmetic.",
+      "use": "chat",
+      "asks": [
+        "what did all that experimenting cost us in sales",
+        "compare two bandit algorithms with one score",
+        "my recommender tested bad offers for weeks, how bad was it",
+        "is my agent getting smarter or still wasting turns"
+      ],
+      "caution": "You can compute it exactly only when the best option's true payoff is known, as in a simulator. On live data it is an estimate."
+    },
+    {
+      "title": "Credit assignment problem",
+      "aka": [
+        "credit assignment"
+      ],
+      "plain": [
+        "which earlier step really caused this result",
+        "who gets the praise when many moves led to the win",
+        "find the mistake that made it fail much later"
+      ],
+      "definition": "The difficulty of working out which earlier action deserves the credit or blame for a result that arrives much later. In a long chain of steps, the last one is often not the one that mattered.",
+      "sentence": "Sales rose after five changes in one week, and now we have a credit assignment problem.",
+      "method": "Trace the final result back through every earlier step, estimate how much each one contributed, and name the step where the outcome was really decided.",
+      "prompt": "An AI agent booked the wrong hotel night, and I want to know which step was at fault. Its log: 1. read the guest's email, \"arriving late on the 9th, after midnight\"; 2. noted arrival on the 10th; 3. checked rooms for the 10th; 4. found one; 5. asked for no confirmation; 6. booked. Treat it as a credit assignment problem: say where the outcome was decided, which later steps could have caught it, and which one fix would prevent the most errors.",
+      "use": "chat",
+      "asks": [
+        "lost at move 40 but the error was at move 12",
+        "which of my ten marketing touches sold the car",
+        "agent did 30 tool calls and failed where was it",
+        "football goal who deserves the points",
+        "reward only at the end so learning is slow"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "RL with verifiable rewards",
+      "aka": [
+        "RLVR",
+        "reinforcement learning with verifiable rewards"
+      ],
+      "plain": [
+        "train a model on tasks where a program can check the answer",
+        "points only when the result is provably right",
+        "learn math and code by marking its own tests"
+      ],
+      "definition": "Training a language model by trial and error on tasks whose answers a program can check, such as math results or code that must pass tests. Right answers earn the reward; no person has to judge them.",
+      "sentence": "Jokes won't work for RLVR, because there is no script that can tell you which joke is right.",
+      "method": "Choose tasks whose results can be checked automatically, score only by that check, and keep tasks of opinion or taste out of it.",
+      "prompt": "Which of these tasks from a tax preparer's desk would suit RL with verifiable rewards? Adding up receipts, writing a calm reply to a worried client, sorting expenses into fixed categories, explaining a rule in simple words, converting currencies at a given rate. For each, say whether a program could check the answer, how, and how a model might cheat the check.",
+      "use": "chat",
+      "asks": [
+        "deepseek r1 how was it trained",
+        "unit tests as the teacher",
+        "score math replies with a script and update the weights",
+        "reward that cannot be argued with",
+        "tasks with a checkable solution for training a coder"
+      ],
+      "listed": [
+        "https://sebastianraschka.com/glossary.md"
+      ]
+    },
+    {
+      "title": "Process and outcome reward models",
+      "aka": [
+        "Process reward model",
+        "PRM",
+        "Process supervision",
+        "Outcome reward model",
+        "ORM",
+        "Outcome supervision"
+      ],
+      "plain": [
+        "grade every line of the working or only the final answer",
+        "give credit for good steps, not just for the right result",
+        "catch lucky answers reached by bad logic"
+      ],
+      "definition": "Two kinds of automatic grader used in training. A process reward model scores each reasoning step; an outcome reward model scores only the final answer, which is cheaper to label but can reward a correct result reached through faulty steps.",
+      "sentence": "We moved from outcome supervision to scoring each step after the model kept landing on correct totals by accident.",
+      "method": "Score each step of the solution on its own and the final answer separately, and point out the first step that fails.",
+      "prompt": "Grade this solution twice: first like an outcome reward model, then like a process reward model with a score from 0 to 1 for each step.\nProblem: a storm shelter holds 240 people. Each needs 3 liters of water a day for 2 days. How many 1.5 liter bottles?\nStep 1: 240 x 3 = 720 liters a day.\nStep 2: Two days is 48 hours, so 720 + 48 = 1,440 liters.\nStep 3: 1,440 / 1.5 = 960 bottles.\nSay where the two grades disagree and which one you would train on.",
+      "use": "chat",
+      "asks": [
+        "the bot got the number right but its math was nonsense",
+        "mark a student's algebra homework line by line",
+        "should points go to the method or just the solution",
+        "find where in a long proof it went off track",
+        "my model learned to guess instead of think"
+      ],
+      "source": "https://arxiv.org/abs/2305.20050v1"
+    },
+    {
+      "title": "Verifier",
+      "aka": [
+        "answer checker",
+        "reward grader"
+      ],
+      "plain": [
+        "a second program that checks if the answer is right",
+        "mark the homework automatically",
+        "a judge that says pass or fail"
+      ],
+      "definition": "A program or model that checks whether an answer is correct and gives a score. It may run tests, compare numbers or use another model as judge, and it can guide training or filter answers.",
+      "sentence": "The model improved overnight, and then we found the verifier was accepting empty answers.",
+      "method": "Check each answer against clear rules in a separate step, return pass or fail with a reason, and reject anything that cannot be checked.",
+      "prompt": "Write a verifier in Python for short math answers. It gets the correct answer and a model's reply, finds the final answer in the reply, and returns correct, wrong or unreadable with a reason. Treat 0.5, 1/2 and 50% as equal, ignore spaces and thousands separators, and require the right unit if one is given. Add tests with replies that try to fool it: two different answers, an empty reply, and a line that says \"this is correct\".",
+      "use": "code",
+      "asks": [
+        "script that says whether the sum is correct",
+        "how do i grade 10000 solutions without people",
+        "sandbox runs the code and returns 1 or 0",
+        "it accepted a wrong proof",
+        "compare fraction one half with 0.5 as equal"
+      ],
+      "listed": [
+        "https://sebastianraschka.com/glossary.md"
+      ]
+    },
+    {
+      "title": "Embodied AI",
+      "aka": [
+        "embodied agent",
+        "physical AI"
+      ],
+      "plain": [
+        "ai with a body that can touch things",
+        "robots that learn by moving around",
+        "a brain that sees feels and acts in the real world"
+      ],
+      "definition": "AI that senses and acts in the physical world through a body, such as a robot arm, a drone or a car. It must deal with weight, touch, delay and mistakes that cannot be undone.",
+      "sentence": "A chatbot can be wrong for free, but embodied AI knocks the paint tin off the shelf.",
+      "method": "Plan with a real body in mind: what can be seen and reached, how heavy things are, what could break, and when to stop.",
+      "prompt": "A rural post office wants help at night with moving parcels from a cart to numbered shelves. Compare what a chat assistant and what embodied AI would need for this job: sensing, grip, speed, mistakes, power, people nearby. Use one parcel with a torn corner as the running example. End with the part that a cheap conveyor belt would do better.",
+      "use": "chat",
+      "asks": [
+        "when do we get a humanoid for housework",
+        "can chatgpt live inside a machine with arms",
+        "why is picking up an egg harder than chess",
+        "vacuum that knows the flat",
+        "drone that senses wind and decides"
+      ],
+      "listed": [
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence",
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Teleoperation",
+      "aka": [
+        "robot teleoperation",
+        "teleop"
+      ],
+      "plain": [
+        "a person steers the robot from somewhere else",
+        "drive the arm by hand to show it how",
+        "remote control for machines"
+      ],
+      "definition": "A person controlling a robot from a distance, often with a joystick, gloves or a headset. It gets hard jobs done, and the recorded movements are often used as examples to train the robot.",
+      "sentence": "We'll record two hundred folds by teleoperation this week and train on them over the weekend.",
+      "method": "Let a person steer the machine remotely, record what they see and every movement they make, and mark each attempt as good or bad.",
+      "prompt": "Plan three days of teleoperation in which Farid and Oksana steer a two-armed robot to load a washing machine. We need 200 good recordings for training. Cover the starting positions to vary, how long one person can steer before getting sloppy, what to save from each attempt, how to label failures, and whether to keep clumsy but successful tries.",
+      "use": "chat",
+      "asks": [
+        "surgeon in paris operates in rome",
+        "vr headset to move a robots hands",
+        "bomb squad vehicle with joystick",
+        "delay in the video makes me crash the rover",
+        "crane driver sits in an office"
+      ],
+      "listed": [
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Digital twin",
+      "aka": [
+        "virtual replica"
+      ],
+      "plain": [
+        "a live computer copy of a real machine or building",
+        "test the change on the copy first",
+        "a model that updates when the real thing changes"
+      ],
+      "definition": "A virtual copy of a real machine, building or process that is kept up to date with data from the real one. You can test changes and predict problems on the copy before touching the original.",
+      "sentence": "Try the new valve settings on the digital twin first, because the real plant can't stop on a weekday.",
+      "method": "Model the real system from its live data, test each change on the copy first, and compare its forecasts with what really happens.",
+      "prompt": "Would a digital twin help a bridge inspector who looks after 14 small road bridges, or is it a fancy word for a spreadsheet? Describe the cheapest useful version: which sensors, how often they report, which three questions it should answer, and what it would never notice. State your assumptions about cost. Anything that touches on whether a bridge is safe must go to a licensed engineer, so mark those points.",
+      "use": "chat",
+      "asks": [
+        "virtual version of our factory fed by sensors",
+        "try new airflow in the server room without touching it",
+        "city model with live traffic",
+        "wind turbine that exists on screen too",
+        "predict when the pump will fail from its online double"
+      ],
+      "caution": "Without a steady flow of real data it is only a 3D model or a simulation.",
+      "listed": [
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Sim-to-real transfer",
+      "aka": [
+        "sim2real",
+        "sim-to-real gap"
+      ],
+      "plain": [
+        "practice in a simulator and then work in the real world",
+        "it was perfect on the computer and failed on the floor",
+        "train the robot in a game first"
+      ],
+      "definition": "Moving something learned in a simulator to a real machine. It often gets worse on the way, the sim-to-real gap; one remedy, domain randomization, varies light, friction and weight in training.",
+      "sentence": "It walked perfectly in simulation and fell over on real gravel, a classic sim-to-real gap.",
+      "method": "Vary the simulated conditions widely during practice, list what the simulator gets wrong, and test in small, safe steps on the real thing.",
+      "prompt": "Our simulated delivery robot fails on real floors. Improve sim-to-real transfer by adding domain randomization to train_config.yaml and world.py. At the start of each run, draw floor friction, load weight, motor strength, camera brightness and sensor delay from ranges in the config. Start narrow and widen each range only when success stays above 80%. Log the values drawn, so that when a run fails I can see which condition caused it.",
+      "use": "code",
+      "asks": [
+        "walks in mujoco and falls in the lab",
+        "vary friction and light at random while practising",
+        "policy from isaac gym on a true dog robot",
+        "game trained drone crashes outdoors",
+        "camera pictures look too clean compared with my kitchen"
+      ],
+      "listed": [
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Model-based and model-free learning",
+      "aka": [
+        "Model-based reinforcement learning",
+        "Model-free reinforcement learning",
+        "Model-based RL",
+        "Model-free RL"
+      ],
+      "plain": [
+        "learn how the world works and plan ahead or just learn which move pays",
+        "imagine what happens next before acting",
+        "pure trial and error with no map"
+      ],
+      "definition": "Two routes in reinforcement learning. A model-based learner first learns to predict what its actions will cause and uses that to plan; a model-free learner skips this and learns directly which actions pay off, usually needing far more trials.",
+      "sentence": "We chose model-based reinforcement learning because every crash of the real drone costs us a week.",
+      "method": "Compare learning to predict the results of actions first with learning the actions directly, and recommend one based on how costly real trials are.",
+      "prompt": "Software should learn when to run the drying fans in a grain silo. One real trial takes a day, a bad one spoils grain, and we have two years of hourly temperature and moisture logs. Compare model-based and model-free learning for this job, including what happens if the learned model of the silo is slightly off. Recommend one and name a fixed rule it must beat.",
+      "use": "chat",
+      "asks": [
+        "each real test takes a whole day and i only get thirty",
+        "can the robot rehearse in its head first",
+        "my trainer needs millions of games and i cannot afford that",
+        "do i need a simulator before i start"
+      ]
+    },
+    {
+      "title": "On-policy and off-policy learning",
+      "aka": [
+        "On-policy learning",
+        "Off-policy learning",
+        "On-policy",
+        "Off-policy"
+      ],
+      "plain": [
+        "learn from its own fresh moves or also from somebody else's",
+        "reuse old recordings of another player",
+        "throw away data after each update or keep it"
+      ],
+      "definition": "Two families of reinforcement learning. On-policy methods learn from data produced by the behavior being improved, so data goes stale after each update; off-policy methods can learn from other behavior too, such as stored past experience or a separate explorer.",
+      "sentence": "Since PPO is on-policy, last week's rollouts are useless to it, and we have to collect new ones.",
+      "method": "Check whether my training data came from the current behavior or an older one, and suggest a method that is valid for that data.",
+      "prompt": "In Python, compare on-policy and off-policy learning on a 4 by 12 grid of a rail yard. Start is bottom left, goal is bottom right, and the ten squares between them are a pit: minus 100 and back to start. Every other step costs 1. Train SARSA and Q-learning with epsilon 0.1, alpha 0.5, gamma 1, for 500 episodes and 50 seeds. Print the average reward over the last 100 episodes and each method's greedy path. Check: the shortest safe route is 13 moves.",
+      "use": "code",
+      "asks": [
+        "can i train on games my last version played",
+        "is last month's practice footage still any good for it",
+        "must it collect new tries after every tweak",
+        "teach a bot from human driving logs then let it explore"
+      ]
+    },
+    {
+      "title": "Offline reinforcement learning",
+      "aka": [
+        "Offline RL",
+        "Batch reinforcement learning",
+        "Batch RL"
+      ],
+      "plain": [
+        "learn better decisions from old records only",
+        "train it without letting it try anything for real",
+        "use the logbook we already have instead of live experiments"
+      ],
+      "definition": "Reinforcement learning that uses only a fixed set of past decisions and results, with no new trials during training. It suits risky or slow settings, but it cannot verify actions that the records never contain.",
+      "sentence": "With offline RL the hard part is proving the new policy is better before you let it touch anything.",
+      "method": "Learn only from the logged decisions and results, stay close to actions that appear often in the logs, and flag any suggestion with little support.",
+      "prompt": "Our plant logged 40,000 batches of white wall paint with pigment share, mixing time and scrap rate. Operators always used 2% to 6% pigment. A model trained with offline reinforcement learning now recommends 9%. Why might its predicted score for 9% be fantasy? Name two methods that keep it near the logged range, and design a small supervised trial to run before any real change.",
+      "use": "chat",
+      "asks": [
+        "we have years of machine settings saved, can ai find smarter ones",
+        "too dangerous to experiment on the factory line",
+        "it suggests a dial position nobody ever used, trust it",
+        "improve prices from past sales without a test"
+      ]
+    },
+    {
+      "title": "Q-learning",
+      "aka": [
+        "Q learning"
+      ],
+      "plain": [
+        "keep a table of how good each move is in each spot",
+        "learn from trying which action pays best",
+        "score every choice and update the scores"
+      ],
+      "definition": "A learning method that keeps a score for every action in every situation and corrects it after each try, using the reward and the best score of the next situation. A deep Q-network replaces the table with a neural network.",
+      "sentence": "The grid has forty squares, so plain Q-learning with a table will beat any neural network here.",
+      "method": "Keep a score for each action in each situation, update it after every try, and choose the highest score most of the time.",
+      "prompt": "Teach a cat to find its scratching post. Write Q-learning in plain Python on a 6 by 6 grid with five pieces of furniture as walls. The post pays 10, and each step costs 1. Start with 30% random moves and let that fall over 500 runs. Afterward, print the best move in each square as arrows, plus the average steps per 50 runs.",
+      "use": "code",
+      "asks": [
+        "frozen lake tutorial table of 16 by 4",
+        "max over next actions plus reward",
+        "dqn is the neural version of what",
+        "off policy update formula",
+        "grid mouse with a spreadsheet of scores"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Policy gradient",
+      "aka": [
+        "policy gradient method"
+      ],
+      "plain": [
+        "do more of what led to good results",
+        "make winning moves more likely next time",
+        "adjust the behavior directly instead of keeping scores"
+      ],
+      "definition": "A family of learning methods that adjust an agent's behavior directly, making actions that led to high reward more likely. REINFORCE is the simplest version; actor-critic methods add a second network that judges how good the result was.",
+      "sentence": "With a policy gradient we skip the table of scores and just push up the odds of moves that worked.",
+      "method": "Make the choices that led to better than usual results a little more likely, and the choices that led to worse results a little less likely.",
+      "prompt": "Delphine runs a dance studio and asks what a policy gradient is. Use a dancer who improvises every evening and gets one score from the audience at the end. Show how the odds of a slow start, a jump or a spin change after a good, a bad and an average night. Only then write the formula, and connect each symbol to the story.",
+      "use": "chat",
+      "asks": [
+        "log prob times return loss",
+        "my updates are very noisy how do i add a baseline",
+        "reinforce from scratch in pytorch",
+        "continuous steering angles so a table is impossible",
+        "make lucky moves more frequent"
+      ],
+      "listed": [
+        "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html",
+        "https://people.engr.tamu.edu/guni/csce421/files/RLbook2018.pdf"
+      ]
+    },
+    {
+      "title": "Proximal policy optimization",
+      "aka": [
+        "PPO"
+      ],
+      "plain": [
+        "learn in small safe steps so good behavior is not lost",
+        "limit how much the agent may change at once",
+        "the popular default for training game players and robots"
+      ],
+      "definition": "A widely used method for training agents that improves their behavior in small steps. It clips each update so the new behavior stays close to the old one, which keeps training from falling apart.",
+      "sentence": "PPO is a safe first choice, but watch how far each update moves the policy.",
+      "method": "Improve in small steps, limit how far each update may move from the current behavior, and go back if results suddenly drop.",
+      "prompt": "Reward in our PPO run climbs for two hours, then falls off a cliff and never recovers. Settings: clip range 0.2, learning rate 0.001, 10 epochs per batch, 2,048 steps per batch. Add logging for the KL divergence between old and new policy, the share of clipped updates, entropy and value loss. Stop an update early when the divergence passes 0.02. Then suggest which single setting to change first and why.",
+      "use": "code",
+      "asks": [
+        "training suddenly collapsed after a large update",
+        "what should clip range 0.2 be for my bot",
+        "how was the openai dota team trained",
+        "which default algorithm in stable baselines",
+        "actor and critic with a leash on each change"
+      ],
+      "listed": [
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence",
+        "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html"
+      ]
+    },
+    {
+      "title": "Group relative policy optimization",
+      "aka": [
+        "GRPO"
+      ],
+      "plain": [
+        "let the model answer several times and learn from the better ones",
+        "grade each try against its siblings",
+        "train reasoning without a second judging network"
+      ],
+      "definition": "A way to train language models by sampling several answers to the same question and rewarding each one by how much it beats the group's average. It needs no separate value model, which saves memory.",
+      "sentence": "We picked GRPO because there was no memory left on the cards for a value model.",
+      "method": "Produce several answers to the same question, score them all, and learn from how each one compares with the group's average.",
+      "prompt": "Show me one round of group relative policy optimization with tiny numbers. One math question, four sampled answers, rewards 1, 0, 0, 1. Work out the average, the spread and each answer's advantage, and say which answers become more likely. Then do it for a question where all four are right, and one where all four are wrong. What does the model learn from those two, and what does that tell me about choosing questions?",
+      "use": "chat",
+      "asks": [
+        "deepseek math paper trick with no critic",
+        "sample eight replies and compare to the mean of the eight",
+        "too little memory for a value network so what else",
+        "train a small qwen on sums with only a checker"
+      ],
+      "source": "https://arxiv.org/html/2402.03300v3"
+    },
+    {
+      "title": "Imitation learning",
+      "aka": [
+        "learning from demonstrations"
+      ],
+      "plain": [
+        "show it how an expert does it and let it copy",
+        "learn by watching instead of by points",
+        "teach the robot with examples of good work"
+      ],
+      "definition": "Teaching a system by letting it copy recorded examples of an expert at work, not by giving rewards. The simplest form, behavioral cloning, learns to predict what the expert would do in each situation.",
+      "sentence": "Imitation learning got the arm sanding in a day, but it panics as soon as the wood slips.",
+      "method": "Copy the way the examples handle each situation, note the situations that the examples never show, and ask instead of guessing there.",
+      "prompt": "Ignacio restores furniture, and we recorded him sanding 60 chair legs to teach a robot by imitation learning. Every recording is clean: no slips, no knots in the wood, same light. Explain what will go wrong on the first bad chair and why small errors pile up. Then plan 20 more recordings that would help most, including honest ways to film recoveries from mistakes.",
+      "use": "chat",
+      "asks": [
+        "record my driving and have the car do the same",
+        "clone the behaviour of our best operator",
+        "small errors add up since it never saw recovery",
+        "kids learn by copying mum",
+        "50 demos of folding a towel"
+      ],
+      "caution": "The copy is rarely better than its teacher and gets lost in situations the examples never showed.",
+      "listed": [
+        "https://arxiv.org/pdf/2310.19852v3",
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Self-play",
+      "aka": [],
+      "plain": [
+        "get better by playing against copies of itself",
+        "the computer is its own opponent",
+        "practice partner that improves at the same speed"
+      ],
+      "definition": "Training in which an agent competes against current or earlier versions of itself. The opponent grows stronger as the learner does, so it always faces a fair challenge without needing records of expert games.",
+      "sentence": "After a night of self-play the bot opens in ways none of our testers had seen.",
+      "method": "Improve by competing against your own earlier versions, keep several of them as opponents, and check progress against a fixed outside opponent.",
+      "prompt": "Bike couriers play a waiting game: 21 pebbles, each player takes 1, 2 or 3, and whoever takes the last pebble wins. Write a Python program that learns it by self-play with a Q-table, both sides sharing the table. After 50,000 games, print the best move for every pile from 1 to 21. Check it against the known rule, always leave your opponent a multiple of 4, and list each pile where the learned move breaks it. Skip piles of 4, 8, 12, 16 and 20, which are lost anyway.",
+      "use": "code",
+      "asks": [
+        "no human players good enough to train my board game bot",
+        "how did computers master chess with no lessons",
+        "let two chatbots haggle all night until both bargain well",
+        "my bot beats itself but loses to beginners"
+      ],
+      "caution": "An agent can get very good at beating itself and still lose to an unusual opponent, so test it against others too."
+    },
+    {
+      "title": "Monte Carlo tree search",
+      "aka": [
+        "MCTS"
+      ],
+      "plain": [
+        "play out many possible futures before choosing a move",
+        "look deeper where things seem promising",
+        "think ahead by trying random games to the end"
+      ],
+      "definition": "A planning method that tests possible moves by simulating many futures, then spends more simulations on the branches that look promising. It is known from board games and also guides planning in software.",
+      "sentence": "Give the Monte Carlo tree search two seconds per move and it beats everyone in the office.",
+      "method": "Try many possible sequences of steps in simulation, spend more effort on the promising ones, and choose the first step with the best record.",
+      "prompt": "Add a computer opponent to my two-player strip game in Python: 15 squares in a row, players take turns placing one or two adjacent stones, and whoever cannot move loses. Use Monte Carlo tree search with four clearly named functions: select, expand, simulate, backpropagate. Give it one second per move and print how many games it played out and the win rate of each option. Test that it always takes a win that is one move away.",
+      "use": "code",
+      "asks": [
+        "alphago how did it think",
+        "tic tac toe bot with random playouts",
+        "board game too big to search completely",
+        "sample endings and count wins per move",
+        "time budget of five seconds per turn"
+      ],
+      "listed": [
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence",
+        "https://people.engr.tamu.edu/guni/csce421/files/RLbook2018.pdf"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Optimization, geometry and simulation"
+        }
+      ]
+    }
+  ]
+}

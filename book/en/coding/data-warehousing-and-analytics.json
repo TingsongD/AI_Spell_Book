@@ -1,0 +1,704 @@
+{
+  "topic": "Data warehousing and analytics",
+  "art": "bars",
+  "entries": [
+    {
+      "title": "Data warehouse",
+      "aka": [],
+      "plain": [
+        "one big database just for reports",
+        "put sales and stock and staff numbers in one place to compare them",
+        "ask questions about years of history without slowing the shop"
+      ],
+      "definition": "A central database built for analysis and reporting. It brings cleaned data from many systems together, keeps years of history, and answers large questions without slowing down the systems that run the business.",
+      "sentence": "Don't run that five-year report on the live shop database; that's what the data warehouse is for.",
+      "method": "Bring cleaned data from each system into one central store for analysis, keep its history, and leave the live systems alone.",
+      "prompt": "Do we need a data warehouse yet? We run a laundromat chain with 12 shops. Card machines export CSV, bookings sit in PostgreSQL, staff hours are in a spreadsheet, and every month Ingrid spends two days joining them by hand. About 15,000 rows a day. Compare three options: stay with spreadsheets, a read copy of PostgreSQL, or a small cloud warehouse. Judge them on Ingrid's time, cost and what we could newly answer. State your assumptions about prices.",
+      "use": "chat",
+      "asks": [
+        "snowflake redshift bigquery what are they",
+        "ceo wants five years of sales by region",
+        "reports from crm and shop and hr combined",
+        "our shop's mysql can't handle analytics"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Dashboards and reports"
+        }
+      ]
+    },
+    {
+      "title": "Schema-on-read and schema-on-write",
+      "aka": [
+        "Schema-on-read",
+        "Schema-on-write"
+      ],
+      "plain": [
+        "decide the columns before saving or only when reading",
+        "store messy data now and make sense of it later",
+        "strict table first or loose files first"
+      ],
+      "definition": "Two moments for giving data its structure. Schema-on-write demands the right fields and types before anything is stored; schema-on-read stores data as it comes and applies structure when someone queries it.",
+      "sentence": "We chose schema-on-read for the sensor files, and now every analyst guesses what field seven means.",
+      "method": "Say whether structure is checked when data is stored or when it is read, and where bad records are caught in each case.",
+      "prompt": "A hotel group collects payments, guest feedback in eight languages, and door sensor logs whose format changes with each supplier. For each, choose schema-on-read or schema-on-write and say why. Then describe what happens in both cases when a payment arrives with no amount: who notices, when, and what the repair costs.",
+      "use": "chat",
+      "asks": [
+        "mongodb lets me insert anything",
+        "json logs now figure out later",
+        "postgres refuses my row because of type",
+        "hadoop approach versus sql",
+        "strict at the door or strict at the exit"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary",
+        "https://www.modern-datatools.com/glossary"
+      ]
+    },
+    {
+      "title": "Data lake",
+      "aka": [],
+      "plain": [
+        "dump all raw files in one cheap place for later",
+        "keep photos and logs and tables together",
+        "storage for data nobody has cleaned yet"
+      ],
+      "definition": "A large, cheap store for raw data in any format: tables, logs, photos, sound. Nothing has to be cleaned first. Without owners, descriptions and rules it turns into a data swamp, where nobody can find or trust anything.",
+      "sentence": "Put the raw scans in the data lake, but write down what they are, or next year it's a swamp.",
+      "method": "Store raw files unchanged in a clear folder structure by source and date, with an owner, a description and a deletion rule for each.",
+      "prompt": "Design the folder layout for a data lake on S3. A company that tests hearing aids will store sound recordings, sensor logs in JSON, and nightly exports from its order system. Give me the path pattern, a small metadata file that every new source must have, Terraform for the bucket with encryption and access per team, and rules that delete recordings of people after 90 days. Add a script that lists folders with no owner.",
+      "use": "code",
+      "asks": [
+        "sensor logs and audio and pdf kept cheaply",
+        "it became a swamp and nobody knows what's inside",
+        "data scientists want untouched originals",
+        "don't throw away anything yet"
+      ],
+      "listed": [
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary",
+        "https://www.modern-datatools.com/glossary"
+      ]
+    },
+    {
+      "title": "Data lakehouse",
+      "aka": [
+        "Lakehouse"
+      ],
+      "plain": [
+        "cheap file storage that behaves like a proper database",
+        "fix or undo rows in a pile of files",
+        "one place for raw files and for reports"
+      ],
+      "definition": "A data lake with warehouse features on top. An open table format, such as Apache Iceberg or Delta Lake, adds tables, safe updates and history to plain files, so reports and machine learning can share one copy.",
+      "sentence": "With a lakehouse we stopped copying everything twice, once for the reports and once for the models.",
+      "method": "Keep the data once as open-format tables on cheap storage, and use transactions, version history and access rules for every change.",
+      "prompt": "Turn our folder of Parquet files on S3 into the first table of a data lakehouse, using Apache Iceberg and Spark. The files hold four years of winter tire sales, split by month. I need to correct single rows, delete one customer's records on request, and see how the table looked last quarter. Show the create, load, update, delete and time travel commands, then the housekeeping jobs that remove old snapshots. Note that a deletion isn't complete until those snapshots expire.",
+      "use": "code",
+      "asks": [
+        "databricks what are they selling",
+        "delete one customer from a heap of parquet for gdpr",
+        "same copy for machine learning and dashboards",
+        "see how the table looked last tuesday"
+      ],
+      "listed": [
+        "https://www.modern-datatools.com/glossary",
+        "https://docs.databricks.com/aws/en/resources/glossary.md"
+      ]
+    },
+    {
+      "title": "Data mart",
+      "aka": [],
+      "plain": [
+        "a small slice of the big database for one team",
+        "give the sales people only their tables",
+        "simple tables made for one department's questions"
+      ],
+      "definition": "A smaller part of a data warehouse prepared for one team or subject, such as sales or repairs. It holds only the tables that team needs, with names and calculations they recognize.",
+      "sentence": "Give the workshop its own data mart; they don't need to dig through 300 tables to find brake jobs.",
+      "method": "Build a small set of tables for one team from the central data, using their words, their usual questions and only the access they need.",
+      "prompt": "Build a data mart for the bus workshop in dbt from our clean tables vehicles, work_orders, parts_used and mechanics. It must answer three things: which buses return within 30 days for the same fault, which parts run out, and how long each job type takes. At most four tables, named the way a mechanic would say it. Leave out wages.",
+      "use": "code",
+      "asks": [
+        "marketing only needs campaign numbers",
+        "hide salary tables from everyone but hr",
+        "finance wants its own simple corner",
+        "the full warehouse is overwhelming for the store managers"
+      ],
+      "listed": [
+        "https://www.modern-datatools.com/glossary"
+      ]
+    },
+    {
+      "title": "Data mesh",
+      "aka": [],
+      "plain": [
+        "let each department look after and share its own data",
+        "the central data team can't keep up any more",
+        "treat shared tables like something you make for customers"
+      ],
+      "definition": "A way of organizing data in which each business area owns its data and publishes it for others, with common rules and shared tools. What they publish is called a data product, with an owner, documentation and quality promises.",
+      "sentence": "A data mesh won't save us if no team wants to own its tables.",
+      "method": "Name an owning team for each data area, define what it publishes and promises to others, and list the few rules everyone shares.",
+      "prompt": "Our school district has 40 schools, five departments and one data team with a nine-week waiting list. Someone suggested a data mesh. Argue both sides for our case, then say what you'd do. If we tried it with one area, attendance, describe the data product: owner, users, tables, promises and support. List the shared rules we would still need, above all for children's data, and three signs that we're too small for this.",
+      "use": "chat",
+      "asks": [
+        "central analytics group is a bottleneck with 40 requests",
+        "logistics publishes its own dataset for the others",
+        "who owns the numbers in a big corporation",
+        "bank with nine divisions and one overworked data crew"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://www.modern-datatools.com/glossary"
+      ]
+    },
+    {
+      "title": "Data silo",
+      "aka": [
+        "Information silo"
+      ],
+      "plain": [
+        "each team keeps its own numbers and nobody can see them all",
+        "the information is stuck in one department",
+        "two offices with two different customer lists"
+      ],
+      "definition": "Data that sits inside one team or system where others cannot reach it or do not know it exists. It leads to double work and to reports that disagree with each other.",
+      "sentence": "Reception has its own guest list and marketing has another; it's a classic data silo.",
+      "method": "Find where the same information is kept separately, who cannot see it, what that causes, and the simplest way to connect it.",
+      "prompt": "At our caravan park, bookings live in one program, electricity use in a spreadsheet on Halvard's laptop, and complaints in the reception mailbox. Last week we sent a \"we miss you\" letter to a guest who is still here. Map each data silo, say what it causes, and rank the fixes, starting with one that needs no new software.",
+      "use": "chat",
+      "asks": [
+        "marketing doesn't know what support knows",
+        "hospital wards can't see each other's records",
+        "every department has its own excel",
+        "ask three people for one number",
+        "merge crm and billing knowledge"
+      ],
+      "listed": [
+        "https://www.modern-datatools.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data quality and checks"
+        }
+      ]
+    },
+    {
+      "title": "OLTP and OLAP",
+      "aka": [
+        "Online transaction processing",
+        "Online analytical processing",
+        "Transactional database",
+        "Analytical database"
+      ],
+      "plain": [
+        "one database for taking orders and another for big reports",
+        "why does my report slow down the checkout",
+        "many tiny updates or a few huge questions"
+      ],
+      "definition": "Two kinds of database work. OLTP handles many small reads and writes, such as saving one booking. OLAP answers a few large questions over many rows, such as sales per month for five years. Most databases are built for one of them.",
+      "sentence": "We never separated OLTP and OLAP, so every time the owner opens her yearly report, checkout freezes.",
+      "method": "Separate the small, frequent transactions from the large reporting queries, and give each a database suited to it.",
+      "prompt": "Explain OLTP and OLAP to a hotel receptionist who now looks after our software. Use the front desk for one and the yearly occupancy report for the other. Then sort these: change a guest's room; average stay by country since 2019; check whether room 12 is free; busiest arrival hour per weekday; add a breakfast.",
+      "use": "chat",
+      "asks": [
+        "analyst's query froze the cash registers",
+        "mysql for the shop and something else for charts",
+        "bookings all day long and yearly trends once a week",
+        "row store or column store"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary",
+        "https://www.modern-datatools.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Reshaping and pivot tables"
+        }
+      ]
+    },
+    {
+      "title": "Drill-down",
+      "aka": [
+        "Drill down",
+        "Drilling down"
+      ],
+      "plain": [
+        "click a total to see what it is made of",
+        "go from the yearly number to the single orders behind it",
+        "open up a chart bar for more detail"
+      ],
+      "definition": "Moving from a summary to the finer detail beneath it, such as from year to month to day, or region to store. Drill-through jumps to another report or the raw records; slicing and dicing filters and rearranges the same data.",
+      "sentence": "Add a drill-down on that revenue bar, because the first question is always which store.",
+      "method": "Let the reader open any total into its next level of detail, keep the current filters, show where they are, and make the parts add up to the whole.",
+      "prompt": "On our React and Recharts dashboard for a seed packet company, add a drill-down to the revenue chart: region, then store, then day, then the orders themselves. Clicking a bar opens the next level, a breadcrumb leads back, and the date filter stays in place. Each level is one API call that returns the total and at most 200 rows per page. Test that the parts always add up to the bar that was clicked.",
+      "use": "code",
+      "asks": [
+        "sales dropped 12 percent and i want to know which branch did it",
+        "manager asks where this 48000 comes from",
+        "let people press on a region and get its cities",
+        "dashboard is pretty but i cannot dig any deeper",
+        "show me the receipts under that figure"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Reshaping and pivot tables"
+        }
+      ]
+    },
+    {
+      "title": "Medallion architecture",
+      "aka": [
+        "Bronze, silver and gold layers"
+      ],
+      "plain": [
+        "raw data then cleaned data then ready for reports",
+        "three steps of tidying in separate folders",
+        "keep the original and the polished version apart"
+      ],
+      "definition": "A way to arrange data in three layers. Bronze keeps it exactly as it arrived, silver holds cleaned and matched records, and gold holds tables ready for reports. If something goes wrong, you can rebuild from bronze.",
+      "sentence": "The whole point of a medallion architecture is that you fix a spelling once, in silver, and not in nine reports.",
+      "method": "Keep raw, cleaned and report-ready data in separate layers, change each layer only through code, and be able to rebuild from the raw one.",
+      "prompt": "Set up a medallion architecture in Databricks SQL for a food court with 22 stalls. Raw input: one JSON file per stall per hour. The stalls spell the same dish in different ways and sometimes send a file twice. Write the bronze table (everything, plus file name and arrival time), the silver table (duplicates gone, dish names matched through a lookup), and one gold table with sales per dish and hour. In comments, say which layer catches each problem.",
+      "use": "code",
+      "asks": [
+        "databricks tutorial has three folders with metal names",
+        "csv gets cleaned in stages one after another",
+        "redo the cleaning without downloading again",
+        "where should dashboards read from"
+      ],
+      "source": "https://docs.databricks.com/aws/en/lakehouse/medallion"
+    },
+    {
+      "title": "Staging table",
+      "aka": [
+        "Landing table",
+        "Load table"
+      ],
+      "plain": [
+        "a waiting room for new data before it enters the real tables",
+        "load the file somewhere temporary and check it first",
+        "a rough copy we clean up before anyone sees it"
+      ],
+      "definition": "A table where newly arrived data is placed first, almost as received, so it can be checked and cleaned before it is merged into the tables people use. It is usually emptied or replaced at every load.",
+      "sentence": "Load it into a staging table first; if the counts look odd, we just throw it away.",
+      "method": "Put incoming data in a temporary table, check counts, types and duplicates there, and merge it into the real one in a single transaction only if it passes.",
+      "prompt": "Write the Postgres load for a daily 5-million-row stock file. Copy it into an unlogged staging table with text columns, then check that SKUs are unique, quantities are whole numbers, and the row count is within 10% of yesterday's. If all is well, upsert into stock in one transaction. If not, leave stock untouched and keep the staging table for Hedda.",
+      "use": "code",
+      "asks": [
+        "a bad csv overwrote our good customer list",
+        "import five million lines without locking the shop",
+        "try the file out and only go ahead if it looks right",
+        "half the upload went in before it crashed",
+        "compare today's delivery from the supplier with what we already hold"
+      ],
+      "caution": "It has nothing to do with the staging environment, the test copy of a whole system."
+    },
+    {
+      "title": "Dimensional modeling",
+      "aka": [
+        "Kimball modeling"
+      ],
+      "plain": [
+        "arrange tables so business people can understand them",
+        "split numbers from the descriptions around them",
+        "plan report tables around things that happen"
+      ],
+      "definition": "A method for designing analysis tables. You pick an event, such as a sale, decide what one row stands for, and split the data into facts (the numbers) and dimensions (who, what, where, when).",
+      "sentence": "Before any dimensional modeling, tell me what one row is: a visit, or a tooth?",
+      "method": "Choose the business event, state what one row means, then list the numbers to measure and the descriptions to group them by.",
+      "prompt": "Walk me through dimensional modeling for a dog grooming salon with three shops. I want to answer: which services bring dogs back within eight weeks, which groomer has the most no-shows, and how much a rainy day costs us. A visit can include several services. Go in order: the business event, what one row means, the dimensions, the measures. Ask me at most two questions first if something would change the design. Then show the tables with three example rows each.",
+      "use": "chat",
+      "asks": [
+        "what does a single row mean in my hotel report table",
+        "revenue by who what where and when",
+        "stays per month and city for managers",
+        "plan the tables before building our sales reports"
+      ],
+      "listed": [
+        "https://www.modern-datatools.com/glossary"
+      ]
+    },
+    {
+      "title": "Star schema",
+      "aka": [],
+      "plain": [
+        "one table of events in the middle with lookup tables around it",
+        "make report queries short and fast",
+        "simple table layout for dashboards"
+      ],
+      "definition": "A table layout with one fact table in the center and dimension tables joined directly to it, like the points of a star. In a snowflake schema, the dimensions are split further into smaller linked tables.",
+      "sentence": "Keep it a star schema; nobody on the finance team wants to write six joins to see paint sales.",
+      "method": "Put the measurable events in one central table, join each descriptive table to it directly, and avoid chains of lookups.",
+      "prompt": "Our wall paint shops report from 31 normalized tables, and a simple question takes nine joins. Design a star schema in PostgreSQL for sales. One row is one product line on one receipt. I need store, product (with color family and finish), customer type, date and promotion. Write the CREATE TABLE statements, the query that fills the fact table, and one query for liters sold per color family and month. Say where you were tempted to snowflake and why you didn't.",
+      "use": "code",
+      "asks": [
+        "power bi wants which table layout",
+        "snowflaked or flat product table",
+        "order lines in center with date store and item around",
+        "too many joins in my report"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Joins and matching"
+        }
+      ]
+    },
+    {
+      "title": "Fact and dimension tables",
+      "aka": [
+        "Fact table",
+        "Dimension table"
+      ],
+      "plain": [
+        "one table for the numbers and others for the names",
+        "which columns go in the big table",
+        "sales rows here and product details there"
+      ],
+      "definition": "Two kinds of analysis table. A fact table holds events, one row each, with numbers to add up, called measures. Dimension tables describe the people, places, products and dates those events refer to.",
+      "sentence": "Price paid belongs in the fact table; the canoe's color goes in the dimension table.",
+      "method": "Put events and their numbers in one table, put descriptions in others, and link them with simple keys.",
+      "prompt": "Sort these columns into fact and dimension tables for a folding canoe rental: rental ID, canoe model, hull color, pickup time, return time, deposit, damage fee, customer's town, birth year, weather at pickup, river name, river difficulty. Say what one row of the fact table is. Two columns are debatable: tell me which ones, and what you'd choose.",
+      "use": "chat",
+      "asks": [
+        "is price a measure or a label",
+        "customer city belongs in which one",
+        "one row per receipt or per product",
+        "why do I need a calendar table",
+        "orders keep only ids and the names sit elsewhere"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Joins and matching"
+        }
+      ]
+    },
+    {
+      "title": "Date dimension",
+      "aka": [
+        "Calendar table",
+        "Date table"
+      ],
+      "plain": [
+        "a table with a row for every day of the year",
+        "mark which dates are holidays or weekends for our reports",
+        "group sales by our own business year"
+      ],
+      "definition": "A table with one row per day and columns that describe it: weekday, month, quarter, fiscal period, holiday. Reports join to it, so everybody groups dates the same way. A bare list of days without the extras is a date spine.",
+      "sentence": "Once the calendar table knew our school breaks, the attendance chart finally made sense.",
+      "method": "Use one shared table with a row per day, including empty days, weekends, holidays and business periods, and join all date reporting to it.",
+      "prompt": "Create a date dimension in Postgres with generate_series, from ten years ago to five years ahead. Columns: date key, weekday name, ISO week and ISO year, month, quarter, US federal holiday flag, and our fiscal year, which starts on July 1. Then join it to visits at our island campground, so that days with zero visitors still appear in the chart.",
+      "use": "code",
+      "asks": [
+        "sundays with no orders simply vanish from the chart",
+        "our books run from october to september and excel does not get it",
+        "compare this easter with last easter",
+        "how many working days were there last quarter",
+        "is week one the same in every country"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Dates and times"
+        }
+      ]
+    },
+    {
+      "title": "Grain",
+      "aka": [
+        "Granularity",
+        "Table grain"
+      ],
+      "plain": [
+        "what does one row in this table stand for",
+        "is it one line per order or one line per product in the order",
+        "how fine the detail in our data is"
+      ],
+      "definition": "The exact thing that one row of a table represents, such as one order, one item within an order or one store per day. Mixing two levels in a table, or joining across them carelessly, counts money twice.",
+      "sentence": "Before you add columns, tell me the grain: is it an order or an order line?",
+      "method": "Say in one sentence what a single row represents, check that no two rows break that rule, and bring tables to the same level before joining them.",
+      "prompt": "Our umbrella sales report is too high. Order 1042 has three lines and one $12 shipping fee, but after joining orders to order_lines the report shows $36 for shipping. Explain it in terms of grain. Then write a Postgres query with revenue and shipping per month that counts each fee once, and a test for duplicate rows at the stated grain.",
+      "use": "code",
+      "asks": [
+        "revenue doubled after i merged some lists",
+        "the discount gets subtracted again and again in my totals",
+        "can we see hourly numbers or only monthly",
+        "my average is wrong because some customers show up repeatedly",
+        "what should i settle before designing the sales table"
+      ],
+      "source": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Reshaping and pivot tables"
+        }
+      ]
+    },
+    {
+      "title": "Slowly changing dimension",
+      "aka": [
+        "SCD"
+      ],
+      "plain": [
+        "remember what the address was at the time of the order",
+        "keep the old value when details change",
+        "why did last year's report change by itself"
+      ],
+      "definition": "Descriptive data that changes now and then, such as a customer's town, and the ways to store the change. Type 1 overwrites the old value; Type 2 adds a new row with start and end dates, so history stays true.",
+      "sentence": "He moved to the Oslo branch in May, so without a slowly changing dimension his spring sales jump to Oslo too.",
+      "method": "When a descriptive detail changes, add a new dated version instead of overwriting it, and link each event to the version valid then.",
+      "prompt": "Last year's sales by region keep changing, because we overwrite a customer's region whenever they move. Rebuild dim_customer as a slowly changing dimension, Type 2, in Snowflake SQL. Track region and price group; simply overwrite phone and spelling fixes. Write the MERGE for the nightly load, with valid_from, valid_to and is_current, then the join that gives each sale the region valid on its date. Test a customer who moves twice in one month and one who moves back.",
+      "use": "code",
+      "asks": [
+        "customer moved from paris to lyon and past sales moved too",
+        "sales rep switched region midyear",
+        "product was renamed but keep both",
+        "valid from and valid to columns"
+      ],
+      "source": "https://learn.microsoft.com/en-gb/training/modules/design-dimensional-models-fabric/5-implement-slowly-changing-dimensions"
+    },
+    {
+      "title": "One big table",
+      "aka": [
+        "OBT",
+        "Wide table",
+        "Flat table"
+      ],
+      "plain": [
+        "put everything the report needs into a single wide sheet",
+        "no more joining eight tables for each question",
+        "one ready-made table for the dashboard"
+      ],
+      "definition": "An analytics design where facts and their descriptions are joined ahead of time into a single table with many columns. Questions get simple and often fast; the price is repeated data and more work when a description changes.",
+      "sentence": "The dashboard reads from one big table, but we still build that from a proper star schema underneath.",
+      "method": "Join the facts and their descriptions into one documented table for reporting, state what a row represents, and rebuild it from clean source tables.",
+      "prompt": "Build one big table in dbt for our repair subscription reports. One row per repair visit, joined with customer, technician, product, plan and calendar, about 35 columns. Group the columns with prefixes such as customer_ and product_, keep both the customer's city at the time of the visit and the city today, and partition by visit date. Add tests for row count and unique visit_id. Tell me when I should stop adding columns.",
+      "use": "code",
+      "asks": [
+        "analysts keep messing up their sql",
+        "our bi tool crawls whenever it combines customers and products",
+        "just give me one giant csv i can filter",
+        "customer moved and now half the rows show the old city",
+        "is it fine to repeat the store name a million times"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Reshaping and pivot tables"
+        }
+      ]
+    },
+    {
+      "title": "Semantic layer",
+      "aka": [
+        "Metrics layer",
+        "Metric store",
+        "Business definitions layer"
+      ],
+      "plain": [
+        "one agreed meaning of active customer for every report",
+        "two dashboards show different revenue",
+        "teach the ai what our business words mean"
+      ],
+      "definition": "A shared set of definitions between the raw tables and the people or AI tools asking questions. It states once how each metric, such as active customer, is calculated, so every report and assistant gives the same number.",
+      "sentence": "Finance says 4,100 customers and sales says 5,300, so before we buy another dashboard we need a semantic layer.",
+      "method": "Define each business term and metric once, with its formula, filters, owner and synonyms, and make every report and AI answer use that definition.",
+      "prompt": "Help me write the first ten entries of a semantic layer for an accounting app, so that people and our AI assistant answer with the same numbers. Sales says \"active customer\" means anyone who pays; support says anyone who logged in this month. Start with active customer, churn, monthly revenue and trial. For each entry: plain definition, formula, what is left out, synonyms people type, and an owner. Where our teams disagree, show both versions and the question we have to settle.",
+      "use": "chat",
+      "asks": [
+        "sales says 1.2 million and finance says 1.1",
+        "does revenue include refunds",
+        "chatbot over our database invents its own formulas",
+        "decide once how churn is counted"
+      ],
+      "listed": [
+        "https://www.modern-datatools.com/glossary",
+        "https://atlan.com/context-layer/glossary.md"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Retrieval and grounding"
+        },
+        {
+          "field": "data",
+          "topic": "Dashboards and reports"
+        }
+      ]
+    },
+    {
+      "title": "Business intelligence",
+      "aka": [
+        "BI"
+      ],
+      "plain": [
+        "charts and reports that help a manager decide",
+        "turn sales records into something the boss can read",
+        "tools for watching how the company is doing"
+      ],
+      "definition": "The tools and work that turn company data into reports and dashboards, so people can see what is happening and decide what to do. It mostly describes the past and present, not the future.",
+      "sentence": "We have business intelligence for everything except the one question the owner asks every Monday.",
+      "method": "Start from the decisions people must make, then choose the few numbers, comparisons and update times that support each one.",
+      "prompt": "Our owner asks for \"business intelligence\", but I suspect she needs one page. She runs two boxing gyms and decides three things each month: which classes to drop, when to hire a trainer, whether to raise prices. We have check-ins, payments and cancellations. For each decision, give one number, what to compare it with, and when to act.",
+      "use": "chat",
+      "asks": [
+        "power bi tableau or looker for a small firm",
+        "owner of three cafes wants to see best sellers",
+        "job title analyst what do they do",
+        "monthly numbers on one screen for the board"
+      ],
+      "listed": [
+        "https://www.modern-datatools.com/glossary",
+        "https://docs.databricks.com/aws/en/resources/glossary.md"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Dashboards and reports"
+        }
+      ]
+    },
+    {
+      "title": "Ad hoc query",
+      "aka": [
+        "Ad hoc analysis",
+        "Exploratory query",
+        "One-off query"
+      ],
+      "plain": [
+        "a quick question to the database that no report answers",
+        "look something up in the data just this once",
+        "ask the numbers something nobody planned for"
+      ],
+      "definition": "A single question asked of the data when it comes up, outside the regular reports. If the same one keeps coming back, it deserves a saved report; if it is heavy, it should run away from the live system.",
+      "sentence": "Noor's ad hoc query from March is somehow the board's favorite number now.",
+      "method": "Answer the one-time question with a read-only query, state the assumptions and date range, sanity-check the result, and suggest a report only if it will be asked again.",
+      "prompt": "Write an ad hoc query for this: did customers who bought toddler rain boots last spring come back for a larger size within 12 months? Postgres tables: orders(id, customer_id, ordered_at, status), order_lines(order_id, product_id, size, qty), products(id, name, category). Ignore canceled orders. Return the number of buyers, the number who returned and the share. Use a read-only connection with a 60-second timeout, and list two ways the answer could mislead me.",
+      "use": "code",
+      "asks": [
+        "ceo wants to know by noon how many people bought twice in may",
+        "there is no dashboard for this",
+        "poke around in the tables to see what is odd",
+        "my select ran for forty minutes and slowed the shop",
+        "same request came from three colleagues this month"
+      ]
+    },
+    {
+      "title": "Data catalog",
+      "aka": [
+        "Metadata catalog"
+      ],
+      "plain": [
+        "a searchable list of all our tables and what they mean",
+        "which dataset has the sales by store",
+        "find data without asking five people"
+      ],
+      "definition": "A searchable inventory of an organization's data: what each table or file contains, what its columns mean, who owns it, how fresh it is and who may use it. It saves people from asking around or using the wrong table.",
+      "sentence": "Check the data catalog first; there are four tables called bookings and only one is alive.",
+      "method": "List each dataset with a plain description, column meanings, owner, update time, sensitivity and one example of proper use.",
+      "prompt": "Generate a first data catalog from our PostgreSQL warehouse. Read information_schema, the comments and pg_stat_user_tables, then write one Markdown page per table: purpose, columns with meaning, row count, and which dbt model builds it. Guess a description only when the name makes it obvious, and mark every guess with \"please confirm\". Flag columns that look personal, such as phone or birth date. Put an index at the top, with the most often scanned tables first.",
+      "use": "code",
+      "asks": [
+        "new analyst can't tell which orders table is right",
+        "3000 tables and no descriptions",
+        "google but for our company's datasets",
+        "who do I ask about this weird column",
+        "is there personal information in here"
+      ],
+      "listed": [
+        "https://www.modern-datatools.com/glossary",
+        "https://docs.databricks.com/aws/en/resources/glossary.md"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Sharing and documenting"
+        }
+      ]
+    },
+    {
+      "title": "Data governance",
+      "aka": [],
+      "plain": [
+        "who is allowed to see and change which information",
+        "rules for customer data in our company",
+        "who do I ask when a number looks wrong"
+      ],
+      "definition": "The rules, roles and habits that keep an organization's data correct, protected and used properly. A data owner decides who may use a dataset and for what; a data steward looks after its quality and definitions day to day.",
+      "sentence": "Data governance sounds heavy, but step one was just writing down who owns the customer list.",
+      "method": "For each important dataset, name an owner, who may use it and why, how long it is kept, and who fixes mistakes.",
+      "prompt": "Write a two-page data governance starter for a hearing aid company with 35 people. We hold customer contacts, hearing test results and marketing lists. Right now anyone can export anything, and the sales team once mailed an offer to people who had asked us to stop. Name an owner and a steward for each dataset by job title, set access and deletion rules, and give the five rules every employee must know. Mark what our privacy lawyer has to confirm.",
+      "use": "chat",
+      "asks": [
+        "hospital staff can open any patient file and nobody is in charge of it",
+        "two departments report different sales totals and argue",
+        "how long may we keep old employee records",
+        "the intern exported our whole mailing list without permission",
+        "who signs off before marketing uses birthdays"
+      ],
+      "listed": [
+        "https://www.modern-datatools.com/glossary",
+        "https://docs.databricks.com/aws/en/resources/glossary.md"
+      ],
+      "also": [
+        {
+          "field": "gtm",
+          "topic": "Marketing operations and data"
+        },
+        {
+          "field": "data",
+          "topic": "Data quality and checks"
+        }
+      ]
+    },
+    {
+      "title": "Embedded analytics",
+      "aka": [
+        "Customer-facing analytics"
+      ],
+      "plain": [
+        "show customers charts of their own numbers inside my app",
+        "add reports to the product so people stop exporting",
+        "a small dashboard built into the software"
+      ],
+      "definition": "Charts and reports built into another product, so its users see their own data without opening a separate tool. The hard parts are speed and making sure no customer can see another customer's numbers.",
+      "sentence": "Clinics keep exporting to spreadsheets, so embedded analytics would save them a trip and us a support ticket.",
+      "method": "Show users their own figures inside the product, filtered on the server, with a few useful charts, a date range and an export.",
+      "prompt": "Add embedded analytics to our clinic booking tool (Next.js, PostgreSQL). Each clinic gets one page with bookings per week, no-show rate and busiest hours, for the last 90 days. The clinic ID must come from the session, never from the URL, and row-level security should back that up. Pre-calculate the figures every night so the page loads in under a second. Write a test in which clinic A tries to read clinic B's numbers and gets nothing. Show an empty state for clinics with under two weeks of data.",
+      "use": "code",
+      "asks": [
+        "my booking software clients keep asking for monthly graphs",
+        "landlords want to see their rent income inside our portal",
+        "how do i put graphs in my saas without building them myself",
+        "gym owners log in and only get raw numbers",
+        "each merchant should only see their own sales on the screen"
+      ],
+      "listed": [
+        "https://www.modern-datatools.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Dashboards and reports"
+        }
+      ]
+    }
+  ]
+}

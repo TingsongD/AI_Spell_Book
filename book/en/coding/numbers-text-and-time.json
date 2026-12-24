@@ -1,0 +1,1367 @@
+{
+  "topic": "Numbers, text and time",
+  "art": "clock",
+  "entries": [
+    {
+      "title": "Integer overflow",
+      "aka": [
+        "arithmetic overflow"
+      ],
+      "plain": [
+        "the counter suddenly turned into a huge negative number",
+        "a whole number got too big for its space",
+        "math goes wrong only with large values"
+      ],
+      "definition": "What happens when a whole-number result is too large, or too far below zero, for its type. Depending on the language, it silently wraps around to a wrong value, stops with an error, or is not allowed to happen at all.",
+      "sentence": "The view counter went from two billion to minus two billion overnight, which is a textbook integer overflow.",
+      "method": "Work out the largest value each whole number can reach, choose types that hold it with room to spare, and make calculations that could exceed it fail loudly.",
+      "prompt": "A wind farm dashboard shows negative or absurd running times once a turbine passes 596 hours. The Java line is:\n\nlong ms = hours * 3600 * 1000;\n\nhours is an int. Explain why this integer overflow happens even though ms is a long. Fix it so that it either gives the right answer or throws, and look for the same pattern in RuntimeStats.java. Test 596, 597 and 100,000 hours.",
+      "use": "code",
+      "asks": [
+        "total running hours show minus two billion",
+        "int or long for milliseconds in java",
+        "database id stopped at 2147483647",
+        "why does adding 1 give a minus"
+      ],
+      "caution": "Java wraps silently, Rust stops in debug builds, Python integers simply grow. Check your language."
+    },
+    {
+      "title": "Modulo",
+      "aka": [
+        "modulus operator",
+        "remainder operator",
+        "mod"
+      ],
+      "plain": [
+        "what is left over after dividing",
+        "start again at the beginning when the list runs out",
+        "do something on every third row"
+      ],
+      "definition": "The operation that gives what remains after a division, usually written %. So 17 % 5 is 2. It is used for repeating patterns, for wrapping around a list, and for checking whether a number divides evenly.",
+      "sentence": "Take the row number modulo two and give the odd ones a light stripe.",
+      "method": "Use the remainder after division for repeating or wrapping positions, and make sure negative numbers also land inside the valid range.",
+      "prompt": "Our design gallery wraps around with modulo. \"Next\" works: designs[(i + 1) % designs.length]. \"Previous\" shows a blank page on the first design: designs[(i - 1) % designs.length]. Explain what JavaScript gives for -1 % 5 and what Python would give. Write one helper, wrapIndex, that is right for any step in either direction, and say what it does with an empty list.",
+      "use": "code",
+      "asks": [
+        "how do i tell even from odd",
+        "rotate five guards over the days of the month",
+        "previous button breaks on the first photo",
+        "turn 200 minutes into hours and minutes"
+      ],
+      "caution": "With negative numbers the sign differs: -1 % 7 is -1 in JavaScript and 6 in Python."
+    },
+    {
+      "title": "Floating-point number",
+      "aka": [
+        "float"
+      ],
+      "plain": [
+        "why does 0.1 plus 0.2 not give exactly 0.3",
+        "decimal numbers that are slightly off in my program",
+        "my prices add up wrong by one cent"
+      ],
+      "definition": "The usual way computers store decimal numbers: a close binary approximation with a limited number of digits. That is why 0.1 + 0.2 gives 0.30000000000000004. It is fine for measurements but wrong for exact money.",
+      "sentence": "Never store prices as a float; use whole cents or a decimal type, and the missing penny goes away.",
+      "method": "Use whole units or a decimal type for money and anything that must be exact. Compare measured decimals with a small tolerance, never with plain equality.",
+      "prompt": "The cash register at our fish market is off by a cent about twice a day. receipt.js multiplies weights like 1.35 kg by prices like 18.90 per kg and adds up the lines, all with floating-point numbers. Show me one real receipt where that goes wrong, step by step. Then make it count in whole cents, rounding each line once, half up. Write the rounding rule in a comment, so our accountant can confirm it, and compare 200 random receipts with exact arithmetic.",
+      "use": "code",
+      "asks": [
+        "19.99 times 100 gives 1998.9999",
+        "should i store prices as double",
+        "compare two decimals and it says not equal",
+        "excel shows a tiny leftover like 4e minus 16",
+        "round to two places in python goes wrong"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://github.com/ephraimduncan/awesome-developer-dictionary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Formula basics and logic"
+        }
+      ]
+    },
+    {
+      "title": "NaN",
+      "aka": [
+        "not a number"
+      ],
+      "plain": [
+        "the total shows a strange three-letter word instead of a sum",
+        "what you get when a calculation makes no sense",
+        "one bad field spoils every result on the page"
+      ],
+      "definition": "A special value meaning \"not a number\", produced by impossible math such as 0/0 or by turning \"abc\" into a number. It spreads through later calculations and never equals anything, not even itself.",
+      "sentence": "One empty weight field gave us NaN, and after that every total on the page was NaN too.",
+      "method": "Check that every number is valid before calculating with it. Stop or show a clear message at the first invalid one instead of passing it along.",
+      "prompt": "The garage dashboard shows \"NaN km\" for one mechanic's test drives. The numbers come from an odometer form, pass through toKm() and average() in stats.js, and land on the page. Find where the first NaN is born and stop it there. Explain why if (x === NaN) never works. When there is nothing left to average, show \"no data\".",
+      "use": "code",
+      "asks": [
+        "javascript cart shows weird letters where the price should be",
+        "parseint of empty text",
+        "why is it not equal to itself",
+        "pandas column full of missing values",
+        "average is broken because of one empty box"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Decimal type",
+      "aka": [
+        "decimal data type"
+      ],
+      "plain": [
+        "store 19.99 as exactly 19.99",
+        "stop adding up prices and getting a long tail of digits",
+        "a number that behaves like the ones on paper"
+      ],
+      "definition": "A number type that stores digits in base ten, the way people write them, so 0.1 is exactly 0.1. It is slower than ordinary floating point, but suits money, tax rates and measurements with fixed digits.",
+      "sentence": "The payroll table uses a decimal type, so why is this script turning everything into floats?",
+      "method": "Use exact base-ten numbers for money and rates from input to storage. Create them from text, not from floating-point values, and round only at stated points.",
+      "prompt": "Our Python accounting app gives trial balances that are off by a cent. Prices come from a CSV, become float, and go into a PostgreSQL column of type real. Switch the whole route to a decimal type: Decimal in Python and numeric(12, 2) in the database. Create each Decimal from the CSV text, since Decimal(19.99) already carries the error. Write the migration, a check that lists every row whose value changes, and a test that adds 0.10 a thousand times and gets exactly 100.00.",
+      "use": "code",
+      "asks": [
+        "python says 0.1 plus 0.2 is 0.30000000000000004",
+        "which postgres column is right for invoices",
+        "yearly report is one penny off",
+        "totals on screen and on the receipt disagree"
+      ]
+    },
+    {
+      "title": "Minor currency unit",
+      "aka": [
+        "amounts in cents",
+        "minor units"
+      ],
+      "plain": [
+        "save 1999 instead of 19.99",
+        "keep prices as whole numbers of cents",
+        "no fractions in the money columns"
+      ],
+      "definition": "The smallest step of a currency, such as the cent, used to store money as whole numbers: $19.99 becomes 1999. Whole numbers add up exactly. The step differs by currency, and Japanese yen has none.",
+      "sentence": "Everything behind the API is in minor currency units, and only the receipt template knows about decimal points.",
+      "method": "Store and calculate money as whole numbers of the smallest unit, together with the currency code, and format it for people only at the edge.",
+      "prompt": "We sell refillable pens in USD, JPY and KWD, and our TypeScript turns prices into cents with Math.trunc(price * 100). A $19.99 pen was charged at $19.98. Show why. Then store amounts as whole minor currency units plus a currency code, and parse the price from text without floating point. Remember that yen has no decimals and Kuwaiti dinar has three. Write parsePrice and formatPrice, and test 19.99 USD, 1500 JPY and 2.750 KWD both ways.",
+      "use": "code",
+      "asks": [
+        "payment api wants 500 for five dollars, why",
+        "someone got billed a penny too little",
+        "does every country even have pennies",
+        "what do i put in the total field of a bill"
+      ],
+      "source": "https://docs.adyen.com/development-resources/currency-codes"
+    },
+    {
+      "title": "Arbitrary-precision number",
+      "aka": [
+        "BigInt",
+        "big integer",
+        "bignum"
+      ],
+      "plain": [
+        "calculate with numbers longer than the computer normally allows",
+        "exact math with hundreds of digits",
+        "the last digits of my long ID keep changing"
+      ],
+      "definition": "A number that can have as many digits as memory allows, so very large values stay exact. Python integers work this way by default, JavaScript has BigInt and Java has BigInteger. They are slower than normal numbers.",
+      "sentence": "The parcel IDs have nineteen digits, so read them as BigInt or as text, or the last digits will change.",
+      "method": "Keep very large or long numbers exact from input to storage. Use a type without a size limit, or text, wherever ordinary numbers would lose digits.",
+      "prompt": "Customer 9007199254740993 keeps opening customer 9007199254740992's page. What does JavaScript do to that number, and why is there no error? Tell me whether to switch to an arbitrary-precision number with BigInt or treat the ID as text everywhere; we never do math with it. Then make the smallest change in our Express code, with a test that uses exactly these two IDs.",
+      "use": "code",
+      "asks": [
+        "factorial of 100 in javascript gives infinity",
+        "twitter id ends in zeros after json parse",
+        "overflow error when i multiply two huge values",
+        "rsa homework needs giant primes",
+        "add a bigger type in java for astronomy sums"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Rounding mode",
+      "aka": [
+        "rounding rule",
+        "rounding method"
+      ],
+      "plain": [
+        "which way does a half go, up or down",
+        "excel and python disagree by one cent",
+        "pick how to cut the extra digits"
+      ],
+      "definition": "The choice of what to do with digits that must go, above all an exact half. Half up turns 2.5 into 3, while banker's rounding, also called half to even, turns 2.5 into 2 and 3.5 into 4.",
+      "sentence": "Which rounding mode does the tax office expect, half up or half to even?",
+      "method": "Pick one stated way to round halves and use it everywhere. Say whether each line or only the total is rounded, and test exact halves.",
+      "prompt": "Excel says 4.13 for a line of 4.125, and our Python report says 4.12, so the bookkeeper sends it back every month. Explain which rounding mode each uses. Make report.py match Excel, using Decimal with an explicit mode, for positive and negative amounts. Test 4.125, 4.135 and -4.125.",
+      "use": "code",
+      "asks": [
+        "2.5 became 2 and not 3, is that a bug",
+        "invoice lines do not add up to the total",
+        "should tax always go up",
+        "accountant wants the same pennies as the spreadsheet"
+      ],
+      "caution": "Tax and accounting rules differ by country. Check the required method before you choose one.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Math and counting formulas"
+        }
+      ]
+    },
+    {
+      "title": "Clamping",
+      "aka": [],
+      "plain": [
+        "never let the value go under zero or over a hundred",
+        "stop the map from being dragged off the screen",
+        "hold a number between two limits"
+      ],
+      "definition": "Forcing a value to stay between a lowest and a highest allowed number. Anything below becomes the lowest, anything above becomes the highest, and everything in between is left alone.",
+      "sentence": "Try clamping the zoom between one and eight, and that blank screen goes away.",
+      "method": "Limit each changing value to a stated minimum and maximum in one small function, and decide clearly what happens if the limits themselves are in the wrong order.",
+      "prompt": "On our map maker's page, visitors can drag the map until only white is left. The map is 2400 pixels wide in an 800 pixel view, so its x position should stay between -1600 and 0. Add clamping for x and y in pan.js as one small function. When someone zooms out until the map is smaller than the view, the limits swap over: center the map in that case. Test the edges and the swapped case.",
+      "use": "code",
+      "asks": [
+        "volume slider reaches 104 percent",
+        "player walks through the edge of the level",
+        "font too tiny on phones and giant on tv",
+        "discount code made the price negative"
+      ],
+      "caution": "It hides bad input. If a value should never be out of range, log it or refuse it instead."
+    },
+    {
+      "title": "Half-open range",
+      "aka": [
+        "half-open interval"
+      ],
+      "plain": [
+        "count the first day but not the last",
+        "one booking ends exactly when the next one begins",
+        "the last day of the month is missing from my report"
+      ],
+      "definition": "A range that includes its start and leaves out its end, written [start, end). Neighboring ranges then meet without a gap or an overlap, and the length is simply the end minus the start.",
+      "sentence": "Treat every shift as a half-open range, and the 2 p.m. handoff belongs to exactly one person.",
+      "method": "Treat each range as including its start and excluding its end, name the variables so that this is clear, and test the exact moments where two ranges meet.",
+      "prompt": "Our monthly report misses almost everything sold on the last day. The PostgreSQL condition is:\n\nWHERE sold_at BETWEEN :first_day AND :last_day\n\nsold_at is a timestamp, and both parameters are dates. Explain what is lost, then rewrite it as a half-open range from the first of this month to the first of the next. Test one sale at midnight on the first, one at 23:59:59.5 on the last day, and one at midnight on the next first.",
+      "use": "code",
+      "asks": [
+        "sales after midnight on the 31st disappear",
+        "can two rentals touch at noon without clashing",
+        "python stops at four when i ask for five",
+        "between in sql, is the second date in"
+      ]
+    },
+    {
+      "title": "Linear interpolation",
+      "aka": [
+        "lerp"
+      ],
+      "plain": [
+        "find a value partway between two known ones",
+        "fill in the gap with a straight line",
+        "turn a sensor reading into meters"
+      ],
+      "definition": "Finding an in-between value by assuming a straight line between two known points: 25% of the way from 10 to 20 is 12.5. Animations, sensor scales and filling small gaps in data all use it.",
+      "sentence": "Use linear interpolation between the two nearest readings, and flag any gap longer than an hour.",
+      "method": "Calculate in-between values along a straight line from the two nearest known points. Don't extend past the ends or across large gaps without saying so.",
+      "prompt": "A grain silo's level sensor sends 4 mA when empty and 20 mA at 12 meters. Write a Python function, level_m(ma), that uses linear interpolation, so 10 mA gives 4.5 meters. Under 3.6 or over 21 mA means a broken sensor, so raise an error. Between those and the normal range, return 0 or 12. Test every limit.",
+      "use": "code",
+      "asks": [
+        "4 to 20 ma signal, how full is my tank",
+        "move the box smoothly from here to there",
+        "missing temperature at 3 pm but i have 2 and 4",
+        "blend blue into red over ten steps"
+      ]
+    },
+    {
+      "title": "Hexadecimal",
+      "aka": [
+        "hex",
+        "base 16"
+      ],
+      "plain": [
+        "numbers written with letters a to f",
+        "what does the color code with the hash sign mean",
+        "counting in sixteens instead of tens"
+      ],
+      "definition": "A way of writing numbers in base 16, using the digits 0 to 9 and the letters A to F. Two characters describe exactly one byte, so it is common for colors, such as #FF8800, and for raw data.",
+      "sentence": "That color is FF8800 in hex: full red, about half green and no blue.",
+      "method": "Show byte values in base 16 with a clear prefix, grouped evenly, and give the ordinary decimal number beside each one a reader must understand.",
+      "prompt": "The tag scanner beside an airport baggage belt sends this: 02 4A 30 37 31 0D. Decode the hexadecimal for me in a table: hex, decimal and character for each byte, and which ones are control codes. Then write a Python function that checks for 02 at the start and 0D at the end, and returns the text in between.",
+      "use": "code",
+      "asks": [
+        "convert ff0088 to red green blue",
+        "memory shown as 0x7ffe what is that",
+        "how do i turn 255 into two characters",
+        "wifi adapter address has letters and colons",
+        "read a firmware dump byte by byte"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Bitwise operation",
+      "aka": [
+        "bitwise operator",
+        "bit manipulation"
+      ],
+      "plain": [
+        "store eight yes or no settings in one number",
+        "work on the ones and zeros inside a number",
+        "what do the and sign and the double arrows do in C"
+      ],
+      "definition": "Working directly on the ones and zeros of a number with AND, OR, XOR, NOT and shifts. A common use is bit flags: several on/off settings packed into one number and read out with a mask.",
+      "sentence": "The status byte holds eight flags, so use a bitwise operation with a mask to read just the door switch.",
+      "method": "Give every bit a name instead of using bare numbers. Write small functions to set, clear and test each one, and explain each step in a comment.",
+      "prompt": "Write C code that reads one status byte from a vending machine in a stadium tunnel. Bit 0 means door open, bit 1 coin box full, bit 2 cooling fault. Bits 4 to 7 hold the number of empty slots, 0 to 15. Use a bitwise operation with a named mask for each, uint8_t throughout, no magic numbers. Then work through 0xB5 by hand: what is the machine telling me? Add tests for 0x00 and 0xFF.",
+      "use": "code",
+      "asks": [
+        "chmod 755 what is behind it",
+        "xor trick to find the single number",
+        "pack permissions read write delete in one integer",
+        "is a number even without dividing",
+        "mask out the lowest four of a sensor register"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Endianness",
+      "aka": [
+        "byte order",
+        "big-endian and little-endian"
+      ],
+      "plain": [
+        "the pieces of a number arrive in the wrong order",
+        "I read 256 but the device sent 1",
+        "is the most important part of the number first or last"
+      ],
+      "definition": "The order in which a number's bytes are stored or sent. Big-endian puts the most significant byte first, little-endian puts it last. Read a two-byte 1 in the wrong order and you get 256.",
+      "sentence": "The sensor sends big-endian and your laptop is little-endian, so check the byte order before you blame the cable.",
+      "method": "State the order of bytes in every binary format, and convert explicitly when reading and writing. Never rely on whatever the current machine does.",
+      "prompt": "My sensor in a mountain hut reports 1280 degrees, while the thermometer beside it says 5. It sends a signed 16-bit integer over a serial cable, and I read it in Python with struct.unpack(\"<h\", data). Show with the actual bytes why endianness explains this, and correct the format string. Then test minus 12 degrees too, so I know that negative temperatures survive.",
+      "use": "code",
+      "asks": [
+        "temperature sensor returns crazy huge values over i2c",
+        "htons in c what for",
+        "swap two bytes after reading a tiff",
+        "x86 and network do not agree",
+        "hex editor shows my integer backwards"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Random seed",
+      "aka": [
+        "seed",
+        "RNG seed"
+      ],
+      "plain": [
+        "get the same random numbers every time",
+        "repeat the exact same shuffle tomorrow",
+        "a starting number for the computer's dice"
+      ],
+      "definition": "The starting number given to a random number generator. Ordinary generators are pseudorandom: they calculate their numbers, so the same start gives the same sequence. That makes tests, games and experiments repeatable.",
+      "sentence": "Log the random seed with every test run, so when one fails we can replay exactly the same shuffle.",
+      "method": "Let the starting number for all randomness be set from outside, and record it with the results, so any run can be repeated exactly.",
+      "prompt": "Parents complained that our judo teacher picks the tournament pairs, so the draw must be random and provable. Write a Python script that reads names.txt, shuffles with a random seed, and prints the pairs, the seed and the original order. Anyone who runs it again must get the same draw. The seed is the date plus a number that a parent calls out. An odd number of fighters means one gets a bye. Explain why the order of names.txt matters.",
+      "use": "code",
+      "asks": [
+        "same minecraft world as my friend",
+        "my experiment gives another result on each run",
+        "np random 42 why",
+        "raffle winners must be reproducible for the notary",
+        "ai picture came out great and i want it once more"
+      ],
+      "caution": "Never make passwords or tokens with a seeded everyday generator; use the language's cryptographic one.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "String",
+      "aka": [
+        "text string"
+      ],
+      "plain": [
+        "a piece of text in a program between quotes",
+        "words and letters stored as one value",
+        "why is my number behaving like text"
+      ],
+      "definition": "A piece of text in a program: letters, digits, spaces and symbols in order, usually written between quotes. \"42\" in quotes is text, not a number, so in many languages adding to it joins characters instead of doing math.",
+      "sentence": "The house number should be a string, because 12B isn't a number.",
+      "method": "Treat names, codes and phone numbers as text, never as numbers. Trim stray spaces, and expect accents, emoji and very long values.",
+      "prompt": "Write cleanName(input) in JavaScript. It takes a string that volunteers typed from old gravestones at a hillside cemetery, such as \"  o'BRIEN,  mary \" or \"MÜLLER jean-pierre\". Remove extra spaces, keep accents, apostrophes and hyphens, and return { first, last } in normal capitals. Without a comma, don't guess which part is the last name; set needsReview to true. Test ten strings, including an empty one and one with only spaces.",
+      "use": "code",
+      "asks": [
+        "1 plus 1 gives 11 in javascript",
+        "how do i count the letters in a name",
+        "join first and last name",
+        "turn a price from a form into a real number",
+        "compare two words ignoring capitals"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://developer.mozilla.org/docs/Glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Text formulas"
+        }
+      ]
+    },
+    {
+      "title": "String interpolation",
+      "aka": [
+        "template literal",
+        "f-string",
+        "template string"
+      ],
+      "plain": [
+        "put a name into the middle of a sentence in code",
+        "fill in the blanks in a message automatically",
+        "stop gluing text together with plus signs"
+      ],
+      "definition": "Placing variables directly inside a piece of text, so the program fills them in, as in \"Hello, {name}\". Python does it with f-strings and JavaScript with template literals. It reads better than joining pieces with plus signs.",
+      "sentence": "Use an f-string there; I counted nine plus signs, and the space before the unit is still missing.",
+      "method": "Build messages by placing values directly inside readable text. Format numbers and dates clearly, and never build database queries this way.",
+      "prompt": "Rewrite our pickup messages in JavaScript with string interpolation. Right now they are glued together with plus signs, and spaces go missing. The message greets the customer by name, says that the ukulele is ready, gives the price with two decimals and a dollar sign, and ends with the pickup day in words. Use \"is\" for one item and \"are\" for more. Show me the output for Nadia with one item, for three items, and for a missing name.",
+      "use": "code",
+      "asks": [
+        "dear customer mail should show the persons name",
+        "curly braces before the f in python",
+        "backticks and dollar sign in js",
+        "print total with two decimals inside a sentence",
+        "my output literally says {name}"
+      ],
+      "caution": "Never place user input inside an SQL query this way; use query parameters.",
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Escape sequence",
+      "aka": [
+        "backslash escape",
+        "escape character"
+      ],
+      "plain": [
+        "how to put a quote mark inside quotes",
+        "what does backslash n mean",
+        "write a line break inside a piece of text"
+      ],
+      "definition": "A short code, usually starting with a backslash, for a character that is hard to type inside text: \\n for a new line, \\t for a tab, \\\" for a quote. The backslash says the next character is special.",
+      "sentence": "Your Windows path breaks because the \\n in C:\\new is an escape sequence, so double the backslash.",
+      "method": "Write special characters inside text with the correct codes for this language. Show both how it looks in the code and what it prints.",
+      "prompt": "Explain each escape sequence in this Python line, and show exactly what it prints:\n\nprint(\"Size:\\t42\\nNote: \\\"wide fit\\\"\\\\new stock\")\n\nThen answer two questions. Why do people put an r in front of Windows folder names? And how do I write one single backslash in a JSON file? Give me one short example for each.",
+      "use": "chat",
+      "asks": [
+        "windows path c users new breaks in python",
+        "json with quotation marks inside gives an error",
+        "print a tab between two columns",
+        "double slash needed in my pattern why",
+        "the word can't ends my text too early"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Character encoding",
+      "aka": [
+        "text encoding",
+        "charset"
+      ],
+      "plain": [
+        "strange symbols where the accents should be",
+        "my customer list came out as gibberish after the import",
+        "which bytes stand for which letters"
+      ],
+      "definition": "The rule that says which bytes stand for which characters. If a file is saved with one rule and opened with another, café turns into cafÃ©. UTF-8 is the usual choice today.",
+      "sentence": "The names aren't broken, the character encoding is: open the file as UTF-8 and the accents come back.",
+      "method": "Read and write all text in one stated encoding, preferably UTF-8, and name it explicitly every time. Report characters that cannot be converted instead of dropping them.",
+      "prompt": "After an import, 2,400 of our 9,000 customer names look like \"JosÃ©\" or \"MÃ¼ller\". Starting from the bytes of é, explain which character encoding was mistaken for which. Then write a Python script that repairs only the damaged rows, leaves correct ones alone, and lists any it isn't sure about. Begin with a dry run that shows 20 names before and after. Which line in import.py must change so this doesn't happen again?",
+      "use": "code",
+      "asks": [
+        "french words get a capital a with a squiggle in excel",
+        "csv from sap has question marks for umlauts",
+        "utf 8 or latin 1",
+        "unicodedecodeerror when opening a file",
+        "email subject shows garbage in russian"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data types and files"
+        },
+        {
+          "field": "languages",
+          "topic": "Writing systems and typing"
+        },
+        {
+          "field": "tech",
+          "topic": "Files and formats"
+        }
+      ]
+    },
+    {
+      "title": "Unicode",
+      "aka": [],
+      "plain": [
+        "one number for every letter and emoji in the world",
+        "support chinese arabic and emoji in my app",
+        "two names look the same but do not match"
+      ],
+      "definition": "The standard that gives every character in the world's writing systems, plus emoji, its own number. UTF-8 is the most common way to store those numbers as bytes, so the two are related but not the same.",
+      "sentence": "There are two ways to write é in Unicode, so compare the names only after you normalize them.",
+      "method": "Support every script and emoji in all text. Normalize before comparing, and count characters the way a reader sees them, not in bytes.",
+      "prompt": "Test our sign-up form for Unicode trouble. A translator told us that their Vietnamese name was cut off, so our limit of 20 must be counting something other than letters. Explain bytes, code points and what a reader sees as one character, using \"é\", \"ệ\" and one family emoji. Then write a JavaScript function that counts what the reader sees, with Intl.Segmenter. Give me ten names to paste into the form, including Arabic, Thai and one with an emoji.",
+      "use": "code",
+      "asks": [
+        "heart smiley counts as two characters",
+        "name with accent typed on mac does not equal the one from windows",
+        "mysql cuts the text at a smiley",
+        "which code is the euro sign",
+        "hebrew and thai in one document"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Text formulas"
+        },
+        {
+          "field": "languages",
+          "topic": "Writing systems and typing"
+        }
+      ]
+    },
+    {
+      "title": "ASCII",
+      "aka": [
+        "US-ASCII",
+        "American Standard Code for Information Interchange"
+      ],
+      "plain": [
+        "the old set of basic english letters and symbols",
+        "only plain a to z with no accents",
+        "the ancient printer cannot print special letters"
+      ],
+      "definition": "An early standard that gives the numbers 0 to 127 to English letters, digits, punctuation and control codes. It has no accents or other scripts. UTF-8 kept the same numbers, so plain English text is identical in both.",
+      "sentence": "The label printer only understands ASCII, so turn \"Łódź\" into \"Lodz\" before you send it.",
+      "method": "Use only basic English letters, digits and common symbols where old systems need it. Replace other characters with the closest plain form, and list what was changed.",
+      "prompt": "The receipt printer in our print shop dates from 1998 and prints only ASCII. Write a Python function, to_ascii(text), that turns accented letters into plain ones, curly quotes into straight ones and the euro sign into EUR. \"Øystein\" and \"Weiß\" need a sensible result, not a question mark. Return the text plus a list of anything you couldn't convert. Which replacements might a customer object to in their own name?",
+      "use": "code",
+      "asks": [
+        "what is number 65 in the table",
+        "make art from keyboard characters",
+        "remove umlauts for a file name",
+        "receipt machine shows junk for spanish names",
+        "why does a come after capital z when sorting"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Grapheme cluster",
+      "aka": [
+        "user-perceived character"
+      ],
+      "plain": [
+        "what looks like one letter but the computer counts as several",
+        "my emoji got cut in half",
+        "count characters the way people see them"
+      ],
+      "definition": "What a reader sees as one character, even if the computer stores it as several code points, such as a letter plus an accent, a flag, or a family emoji. Cutting inside one breaks the text.",
+      "sentence": "Limit the nickname by grapheme clusters, not by bytes, or people with accents get shorter names.",
+      "method": "Count, cut and reverse text by the characters a reader sees, not by bytes or code units, and test with accents, flags and joined emoji.",
+      "prompt": "A tattoo artist's website shows a preview of up to 20 characters. We cut the text with text.slice(0, 20), and a family emoji at the end turned into one stray face. In JavaScript that emoji has a length of 11. Rewrite the limit to count each grapheme cluster with Intl.Segmenter, and test plain letters, an e followed by a combining accent, a flag, and the family emoji at position 20.",
+      "use": "code",
+      "asks": [
+        "javascript says one smiley has length 11",
+        "spell a word backward without wrecking the umlauts",
+        "name limit of 20 ruins hindi badly",
+        "backspace removes only the skin tone"
+      ],
+      "source": "https://www.unicode.org/reports/tr29/tr29-44.html"
+    },
+    {
+      "title": "Mojibake",
+      "aka": [],
+      "plain": [
+        "strange symbols where an o with two dots should be",
+        "the accents in people's names turned into nonsense",
+        "the file looks fine on one computer and broken on another"
+      ],
+      "definition": "Garbled characters that appear when text saved in one encoding is read in another, for example UTF-8 read as Windows-1252. The name is Japanese. The original can often be recovered, unless some characters were dropped or replaced on the way.",
+      "sentence": "The export is full of mojibake, so somebody opened it with the wrong encoding before we got it.",
+      "method": "Find the step that reads or writes text with the wrong encoding and fix that step. Don't swap broken characters one by one, and work on a copy.",
+      "prompt": "Our Python script writes vendors.csv for a county fair. In a text editor the rows look right, but when the office double-clicks the file, Excel shows \"JalapeÃ±o relish\" instead of \"Jalapeño relish\". Is that mojibake, and is the file itself damaged? Explain in three sentences. Then change the script so that a double click works, tell me what the extra bytes at the start of the file are, and which other programs might stumble over them. Also give the office a way to open last year's files correctly.",
+      "use": "code",
+      "asks": [
+        "customers show up with a weird capital a and other signs",
+        "mail subject is full of squiggles after the upgrade",
+        "question marks in black diamonds on my page",
+        "fix weird letters after moving the database"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Mojibake",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data types and files"
+        },
+        {
+          "field": "languages",
+          "topic": "Writing systems and typing"
+        },
+        {
+          "field": "tech",
+          "topic": "Files and formats"
+        }
+      ]
+    },
+    {
+      "title": "Line ending",
+      "aka": [
+        "end of line",
+        "CRLF and LF"
+      ],
+      "plain": [
+        "the invisible mark at the end of each row of text",
+        "windows and mac save the same file differently",
+        "git says the whole file changed but i edited one word"
+      ],
+      "definition": "The hidden character or pair that ends each line of a text file. Linux and macOS use one, LF, and Windows traditionally uses two, CR and LF. Mixing them confuses scripts and makes comparisons look huge.",
+      "sentence": "Your diff is 1,900 lines long because the editor switched every line ending.",
+      "method": "Use one style for the end of lines in the whole project, set it in a file under version control, and keep that cleanup apart from real changes.",
+      "prompt": "Two of us work on Windows and one on a Mac, and pull requests keep showing whole files as changed. Fix line endings in our Git repository for good. Write a .gitattributes that stores LF, keeps CRLF for .bat files and leaves images alone. Give me the commands that convert existing files in one separate commit, and tell my colleagues what to run afterward.",
+      "use": "code",
+      "asks": [
+        "what is ^M doing in vim",
+        "\\r command not found in bash",
+        "reviewer asks why i touched 2000 places",
+        "notepad squeezes it all together"
+      ]
+    },
+    {
+      "title": "Delimiter",
+      "aka": [
+        "separator"
+      ],
+      "plain": [
+        "the comma or tab that splits the columns",
+        "an address with a comma in it breaks my file",
+        "everything lands in one column when i open it"
+      ],
+      "definition": "The character that marks where one piece of text ends and the next begins, such as the comma in a CSV file. If it can also appear inside the data, that data must be quoted or escaped.",
+      "sentence": "Pick a tab as the delimiter; nobody types a tab into the notes field.",
+      "method": "Detect or ask for the character that separates fields, use a real parser that understands quotes, and stop if rows have different numbers of fields.",
+      "prompt": "A supplier in Germany sends files like this, and our Python import puts everything in one column:\n\nArtikel;Preis;Menge\n\"Picnic table; oak\";149,90;3\n\nThe delimiter is a semicolon, and prices use a decimal comma. Read it with the csv module, turn prices into Decimal, and name the row number if a row doesn't have three fields. Don't use split.",
+      "use": "code",
+      "asks": [
+        "european spreadsheet export is full of semicolons",
+        "cut a sentence into words",
+        "which sign is safe between names and notes",
+        "join a list with slashes in python"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data types and files"
+        }
+      ]
+    },
+    {
+      "title": "Slug",
+      "aka": [
+        "slugify",
+        "URL slug"
+      ],
+      "plain": [
+        "the readable end part of a web address",
+        "turn a title into something that fits in a link",
+        "lower case words with dashes after the last slash"
+      ],
+      "definition": "The readable part of a web address that names a page, such as winter-trail-shoes. It is usually made from the title: lower case, hyphens for spaces, no special characters. Making one is called slugifying.",
+      "sentence": "Don't regenerate the slug when someone edits the title, or every old link breaks.",
+      "method": "Make web addresses from titles in lower case with hyphens and plain letters. Keep them unique, and leave existing ones unchanged when a title is edited.",
+      "prompt": "Write a function in TypeScript that turns a product title into a slug. \"Paper planner 2027: Shift Workers' Edition!\" should become paper-planner-2027-shift-workers-edition. Handle accents, the & sign, double spaces, and a title made only of symbols. Cut at 60 characters, but never inside a word. If the result is already taken, add -2, then -3. Published ones must never change, so tell me where in our code that rule should live.",
+      "use": "code",
+      "asks": [
+        "my blog post link should show the title",
+        "two articles with the same headline need different links",
+        "wordpress made my post address p=123 and i want words",
+        "replace spaces and accents for the address",
+        "should i change it when the title changes"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Locale",
+      "aka": [],
+      "plain": [
+        "settings for which country and language someone uses",
+        "comma or dot in numbers depending on the country",
+        "day first or month first in dates"
+      ],
+      "definition": "A language and region setting, such as en-US or fr-CA, that tells software how to show dates, numbers, money and sorted lists. The same number appears as 1,234.5 in one and 1.234,5 in another.",
+      "sentence": "Format it with the customer's locale, because 03/04 means April in Paris and March in Chicago.",
+      "method": "Format dates, numbers, money and sorted lists by the reader's language and region setting. Store the plain value separately, and never read the formatted text back in.",
+      "prompt": "Show one order in four locales: en-US, de-DE, fr-CA and ja-JP. The order is 1,250.50 euros for 3 storage crates, placed on March 4, 2026 at 2:30 pm. Write one JavaScript function that takes the locale as input and uses only the built-in Intl objects. Print a table, and point out what could confuse a customer.",
+      "use": "code",
+      "asks": [
+        "1.000 means a thousand here and one there",
+        "spanish customers see english month names",
+        "guess from the browser if a guest wants pounds or euros",
+        "sort swedish names in the right order",
+        "tolocalestring gives different results on the server"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data types and files"
+        },
+        {
+          "field": "languages",
+          "topic": "Localization"
+        },
+        {
+          "field": "tech",
+          "topic": "Systems, apps and updates"
+        }
+      ]
+    },
+    {
+      "title": "Internationalization",
+      "aka": [
+        "i18n",
+        "internationalisation"
+      ],
+      "plain": [
+        "get the app ready for other languages before translating",
+        "move all the words out of the code",
+        "buttons break when the words get longer"
+      ],
+      "definition": "Preparing software so it can work in many languages and regions without code changes: text kept in separate files, flexible layouts, rules for dates and plurals. Translating for one place comes later and is called localization.",
+      "sentence": "Do the internationalization now, while there are 200 texts on the screens and not 5,000.",
+      "method": "Keep all visible text out of the code, handle plurals and dates by language rules, and leave room for longer words and right-to-left reading.",
+      "prompt": "Prepare our crop diary app for internationalization, but don't translate anything yet. It's React Native, with about 340 English texts written straight into the components. Use i18next. Move one screen, HarvestScreen, first, so I can judge how you name the keys. Handle \"1 crate\" and \"5 crates\" with plural rules, and never build a sentence from pieces. Then add a fake language with words 40 percent longer, so we can see which buttons break.",
+      "use": "code",
+      "asks": [
+        "we might sell in japan next year what should we prepare",
+        "strings are hard coded in 200 files",
+        "german text is 40 percent longer",
+        "right to left for arabic",
+        "plural rules differ in polish"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://softwaretestpilot.com/istqb/glossary"
+      ],
+      "also": [
+        {
+          "field": "languages",
+          "topic": "Localization"
+        }
+      ]
+    },
+    {
+      "title": "Localization",
+      "aka": [
+        "l10n",
+        "localisation"
+      ],
+      "plain": [
+        "translate and adapt the app for one country",
+        "make it feel as if it was made for people there",
+        "change the money and units too and not just the words"
+      ],
+      "definition": "Adapting a product for one language and region: translating the text, but also changing units, currency, examples, images and tone. It builds on internationalization, which makes the software ready for it.",
+      "sentence": "Localization isn't only translation: for Japan we also changed the paper size, the name order and the level of politeness.",
+      "method": "Adapt the text for the stated language and region, including units, currency, formality, examples and length limits. Flag anything that needs a local reviewer.",
+      "prompt": "Do the Mexican Spanish localization of these app texts. The readers are night guards and nurses who follow a meal plan, so use an informal \"tú\". Buttons may have 18 characters at most, messages 90.\n\nsave_btn: Save my week\nempty_day: Nothing planned. Take a night off from cooking?\nreminder: Eat something before your shift starts at {time}.\ntip: Heat the oven to 400°F.\n\nLeave {time} as it is. Return key, translation and character count, and mark any line where a word-for-word version would sound wrong.",
+      "use": "chat",
+      "asks": [
+        "our game flopped in china because of the jokes",
+        "miles to kilometers and dollars to pesos for the mexican release",
+        "photos with thanksgiving make no sense in france",
+        "translated menu sounds odd because nobody showed the translator our screens",
+        "launch the shop in brazil what must be altered"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Base64",
+      "aka": [],
+      "plain": [
+        "a long string of letters and numbers that is really a picture",
+        "send a file through something that only takes text",
+        "it often ends with one or two equals signs"
+      ],
+      "definition": "A way to write any data, such as an image, using only 64 safe text characters. It lets binary files travel through places that accept only text, like JSON or email, but makes them about a third bigger.",
+      "sentence": "Don't put the photos in the JSON as Base64; upload the file and send a link.",
+      "method": "Encode binary files as text only where a system accepts nothing else. Expect them to grow by about a third, and never treat this as protection.",
+      "prompt": "A contractor stored our pharmacy customers' passwords as Base64 and told Philippa, the owner, that they were encrypted. Help me explain the problem to a pharmacist who doesn't program. In five sentences, say what Base64 is and show that cGFzczEyMw== turns back into readable text in one step. Then outline a plan for our developer: how passwords should be stored and how to move existing customers over. Point out which questions need a privacy lawyer.",
+      "use": "chat",
+      "asks": [
+        "data image png in my css what is that",
+        "upload a photo inside json",
+        "decode this weird text ending in ==",
+        "is it encryption because i cannot read it",
+        "email attachment looks like endless gibberish"
+      ],
+      "caution": "It hides nothing: anyone can decode it in a second, so never use it to protect secrets.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "UUID",
+      "aka": [
+        "universally unique identifier",
+        "GUID"
+      ],
+      "plain": [
+        "a long random ID that no one else will have",
+        "give each record its own number without asking the server",
+        "letters and digits in five groups with dashes"
+      ],
+      "definition": "A 128-bit ID, usually written as 32 hexadecimal digits with four hyphens, that any device can create on its own. The chance of two being the same is so tiny that people treat each one as unique.",
+      "sentence": "Give each order a UUID on the phone, so it already has an ID before the network comes back.",
+      "method": "Create each record's ID where the record is made, in a form that cannot clash with others. Never build meaning or access rights into the ID.",
+      "prompt": "Our window cleaners create jobs on their phones in stairwells with no signal, and when Olu and Bram sync, both have a job number 118. Switch new jobs to a UUID created on the phone. Compare version 4 and version 7 for a PostgreSQL primary key: order, index size, and what each reveals. Pick one. Keep a short number for talking to customers, and write the migration so that old jobs and links still work.",
+      "use": "code",
+      "asks": [
+        "550e8400 e29b what kind of code is that",
+        "two offline phones create notes and must not collide",
+        "hide how many invoices we have",
+        "name uploaded pictures so that two users never overwrite each other",
+        "better or worse than counting numbers for my table"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Checksum",
+      "aka": [],
+      "plain": [
+        "a short code to check that a file was not damaged",
+        "make sure the copy is exactly the same as the original",
+        "did my download arrive complete"
+      ],
+      "definition": "A short value calculated from a file or message. Calculate it again after copying or downloading: if the two values differ, something changed. It finds accidental damage, and only strong ones, such as SHA-256, resist tampering.",
+      "sentence": "Compare the checksum before you reinstall anything; that download stopped twice last night.",
+      "method": "Calculate a fingerprint of the data before and after moving it, compare the two automatically, and report exactly which files do not match.",
+      "prompt": "Every week a print studio copies about 700 files, 60 GB in all, to a portable drive. Write a Python script with two commands. \"make\" writes a SHA-256 checksum for every file into manifest.txt with relative paths. \"check\" reads it on the other machine and lists files that are missing, changed or extra. Read big files in chunks, show progress, and exit with 1 if anything is wrong.",
+      "use": "code",
+      "asks": [
+        "4 gb movie on a usb stick might be broken",
+        "what are those long letters next to the install button",
+        "compare two folders on different machines",
+        "sha256sum, how do i use it"
+      ],
+      "caution": "If an attacker could change the file, they could change a value stored beside it too. That needs a signature.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data quality and checks"
+        },
+        {
+          "field": "tech",
+          "topic": "Files and formats"
+        }
+      ]
+    },
+    {
+      "title": "Luhn algorithm",
+      "aka": [
+        "mod 10 algorithm",
+        "Luhn check"
+      ],
+      "plain": [
+        "catch a mistyped card number before sending it",
+        "the last digit is there to check the others",
+        "is this number even possible"
+      ],
+      "definition": "A simple sum over the digits of a number, with every second one doubled, that must come out divisible by ten. The last digit, the check digit, is chosen to make it work, so most typing mistakes are caught.",
+      "sentence": "The Luhn algorithm only tells you the number is well formed, not that the card exists.",
+      "method": "Check long numbers for typing mistakes with a check digit before sending them anywhere, explain failures kindly, and never store or log the number itself.",
+      "prompt": "Write a TypeScript function, passesLuhn(input), for the gift cards of a dance studio. It uses the Luhn algorithm, ignores spaces and dashes, and returns false for letters, for empty text and for any length other than 11 digits. Test that 7992 7398 713 passes, and that 79927398710 and 79927398731 fail. Add a comment naming one kind of mistake this check misses. The number must never appear in logs or error messages.",
+      "use": "code",
+      "asks": [
+        "shoppers mix up 13 and 31 in long codes",
+        "validate a visa field without calling the bank",
+        "website knew about my typo before i hit pay",
+        "make an account code that finds errors"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Luhn_algorithm"
+    },
+    {
+      "title": "Timestamp",
+      "aka": [
+        "Unix timestamp",
+        "epoch time"
+      ],
+      "plain": [
+        "the exact moment when something was saved",
+        "what is this ten-digit number in my log",
+        "who changed it first and when"
+      ],
+      "definition": "A record of the exact moment something happened, such as when an order was saved. Unix time, also called epoch time, writes it as the number of seconds since January 1, 1970, UTC.",
+      "sentence": "Add a timestamp to every change, so we can tell who edited the meal plan first.",
+      "method": "Record the exact moment of every important event together with its time zone or offset. Show it to people in their own local time.",
+      "prompt": "Do these three timestamps mean the same moment? One log says 1767225600, another 1767225600000, and the third \"01/01/26 00:00\". Convert each one, say which unit it uses, and explain why nobody can be sure about the third. Then write a small Python function that accepts the first two styles, returns a UTC datetime, and refuses anything unclear instead of guessing.",
+      "use": "code",
+      "asks": [
+        "1734858000 convert to a real day",
+        "why do computers count seconds from january 1970",
+        "when did this file arrive to the millisecond",
+        "milliseconds or seconds my year is 56000",
+        "sort chat messages by when they were sent"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Dates and times"
+        }
+      ]
+    },
+    {
+      "title": "ISO 8601",
+      "aka": [
+        "ISO date format"
+      ],
+      "plain": [
+        "write dates as year then month then day",
+        "a date format that no country can misread",
+        "make my files sort by date correctly"
+      ],
+      "definition": "The international standard for writing dates and times as text, largest unit first, such as 2026-12-22T09:00:00Z. Nobody can mix up day and month, and sorting the text also sorts the dates.",
+      "sentence": "Name the files with ISO 8601 dates, and the folder sorts itself.",
+      "method": "Write all dates as year, month, day with leading zeros, and add the time zone whenever a time is included.",
+      "prompt": "Convert these dates to ISO 8601. They come from a bookbinder's order book, written by three people: \"3/4/26\", \"12 Dec 2025\", \"25.1.26\", \"Jan 5\", \"2026-2-9 14h\". The book covers November 2025 to April 2026. Give me a table with the original, the converted date and how sure you are. Where day and month could be swapped, or the year is missing, don't guess: tell me what I should ask.",
+      "use": "chat",
+      "asks": [
+        "03/04/2026 is it march or april",
+        "what are the t and the z in my date",
+        "name my photos so they are in order",
+        "json has no date type how do i write it",
+        "duration written as pt30m"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Dates and times"
+        }
+      ]
+    },
+    {
+      "title": "UTC",
+      "aka": [
+        "Coordinated Universal Time"
+      ],
+      "plain": [
+        "one world clock that never changes for summer",
+        "store times so that two countries agree",
+        "appointments moved by an hour when the clocks changed"
+      ],
+      "definition": "The world's shared reference time, which has no daylight saving changes. Programs usually store moments in it and convert to local time for display. Clocks in London match it in winter, but not in summer.",
+      "sentence": "Store the match times in UTC, and let each phone show them in its own time zone.",
+      "method": "Store and compare past moments in one universal reference time. Convert to the viewer's time zone only when displaying, and name that zone.",
+      "prompt": "Every appointment moved by an hour when the clocks changed. A physiotherapist in Lisbon books patients weeks ahead, and our app stores everything in UTC. Explain why that is right for \"the patient arrived at\" but wrong for \"every Tuesday at 9:00\". For future visits, store local time plus the zone name, Europe/Lisbon. Show me the PostgreSQL columns, the conversion in Python with zoneinfo, and a test that crosses the last Sunday in October.",
+      "use": "code",
+      "asks": [
+        "meeting with new york and berlin what time is it",
+        "server in ohio shows wrong hours",
+        "is gmt the same thing",
+        "save in local or world time",
+        "birthday shifts to the day before in california"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Dates and times"
+        }
+      ]
+    },
+    {
+      "title": "Time zone",
+      "aka": [
+        "timezone"
+      ],
+      "plain": [
+        "the event shows the wrong hour for people in other cities",
+        "how do i save two o'clock in denver",
+        "make each visitor see their own local hour"
+      ],
+      "definition": "A region that shares one set of rules for local clock time, best stored by its IANA name, such as Europe/Lisbon. A plain offset such as +01:00 is true there for only part of the year.",
+      "sentence": "Save the time zone with the appointment, because this client books from Lisbon and shows up in Toronto.",
+      "method": "Store the zone by its region name next to the local time, convert only for display, and always show people which zone a time is in.",
+      "prompt": "A county fair streams its shows online, and viewers in other countries arrive at the wrong hour. The organizer types \"Saturday, 2:00 PM\" and we save it as text. Change the PostgreSQL table and the Python code: keep the local time plus the time zone America/Denver, because these are future events and clock rules can change. Compute UTC when sending. In the browser, show the viewer's own time with the fair's time beside it. Test viewers in Auckland and Lisbon.",
+      "use": "code",
+      "asks": [
+        "webinar at 2 pm eastern but berlin came late",
+        "is it better to keep minus five or chicago",
+        "new date() gives yesterday for our australian users",
+        "flight lands before it takes off in my app"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Dates and times"
+        }
+      ]
+    },
+    {
+      "title": "Daylight saving time",
+      "aka": [
+        "DST",
+        "summer time"
+      ],
+      "plain": [
+        "the clocks change and my program is an hour off",
+        "one day a year has only 23 hours",
+        "something ran twice in november"
+      ],
+      "definition": "Moving clocks forward by an hour for part of the year, used in some countries and not in others. On one night an hour is skipped, and on another it repeats, which breaks schedules and simple time sums.",
+      "sentence": "Nothing should be scheduled between one and three in the morning, unless you enjoy daylight saving time surprises.",
+      "method": "Calculate durations from exact moments, not from clock readings. State what happens to anything scheduled inside the skipped hour or the repeated one, and test both nights.",
+      "prompt": "Security guards in Chicago work from 10 PM to 6 AM and are paid by the hour. Our Python code does end - start on two datetimes that share ZoneInfo(\"America/Chicago\"), and it always says 8 hours. On the two nights when daylight saving time starts or ends, that's wrong: it should be 7 or 9. Explain why Python does this, and fix paid_hours in shifts.py. Then write tests for a normal night and both change nights, taking the dates from the zone data.",
+      "use": "code",
+      "asks": [
+        "job at 2:30 am did not run last sunday",
+        "payroll shorted the crew who worked that long shift",
+        "alarm rings early after march",
+        "why is arizona out of step with denver in july"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Dates and times"
+        },
+        {
+          "field": "productivity",
+          "topic": "Calendar and scheduling"
+        }
+      ]
+    },
+    {
+      "title": "Date arithmetic",
+      "aka": [
+        "date math"
+      ],
+      "plain": [
+        "add one month to the 31st",
+        "how many working days until the deadline",
+        "next payment falls on a day that does not exist"
+      ],
+      "definition": "Calculating with calendar dates: adding days or months, or counting between two dates. Months differ in length and years can have a leap day, so \"one month later\" needs a stated rule.",
+      "sentence": "Never do date arithmetic by adding 30 days and calling it a month.",
+      "method": "Use the language's calendar functions, state the rule for months that are too short, and test month ends, leap years and the turn of the year.",
+      "prompt": "We send paper planner refills once a month, on the day the customer signed up. Someone who joined on January 31 got the next one on March 3, because of this JavaScript:\n\ndate.setMonth(date.getMonth() + 1);\n\nFix the date arithmetic. Rule: use the original day if the month has it, otherwise the last day of that month, and go back to the 31st when possible. Write nextRefill(signupDay, year, month), and test sign-up days 28, 29, 30 and 31 over a leap year.",
+      "use": "code",
+      "asks": [
+        "subscription started january 31, when is february's bill",
+        "javascript jumps to march 3",
+        "how old is someone born on february 29",
+        "how many nights is friday to tuesday"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Dates and times"
+        }
+      ]
+    },
+    {
+      "title": "Regular expression",
+      "aka": [
+        "regex",
+        "regexp"
+      ],
+      "plain": [
+        "a search pattern for finding phone numbers in text",
+        "find anything that looks like an email address",
+        "that line of strange symbols that matches text"
+      ],
+      "definition": "A compact pattern that describes what text should look like, such as \\d{4} for four digits in a row. Programs use it to find, check, split or replace text without listing every possible case.",
+      "sentence": "A regular expression can find the case numbers, but don't try to read whole web pages with one.",
+      "method": "Write a pattern that matches only the text I describe. Explain it piece by piece, and show examples it accepts and examples it must reject.",
+      "prompt": "Write a regular expression that finds case numbers in a court stenographer's transcripts. They look like CR-2026-00417: two capital letters, a hyphen, a year from 2000 to 2099, a hyphen, five digits. It must not match inside longer codes such as XCR-2026-004178. Use Python's verbose mode, with a comment on each part, and test six good and six bad strings.",
+      "use": "code",
+      "asks": [
+        "check that a postcode has the right form",
+        "remove everything between brackets in 500 lines",
+        "grep for lines that begin with error",
+        "what does backslash d plus mean",
+        "pull all prices out of a long page"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://developer.mozilla.org/docs/Glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Text formulas"
+        },
+        {
+          "field": "productivity",
+          "topic": "Assistants and automation"
+        }
+      ]
+    },
+    {
+      "title": "Character class",
+      "aka": [
+        "character set",
+        "bracket expression"
+      ],
+      "plain": [
+        "match any one letter from a list inside square brackets",
+        "allow a or e in the same spot",
+        "any digit or letter but no spaces"
+      ],
+      "definition": "In a regular expression, square brackets that match exactly one character from a list or range: gr[ae]y finds gray and gray, and [0-9] finds any digit. A ^ right after the bracket means anything except these.",
+      "sentence": "Put the hyphen at the end of the character class, or the regex thinks you mean a range.",
+      "method": "Match exactly one character from a clearly listed set at each position. State whether accents, capitals, spaces and underscores count, and test each.",
+      "prompt": "My pattern for license plates, ^[A-z0-9]+$, also accepts AB_12 and AB^12. Why? Explain what the character class A-z really covers, using the order of ASCII codes. Then write a correct pattern: capital letters and digits, 5 to 8 of them, with one optional hyphen in the middle. How would it change for a mechanic near the border who also sees Ä, Ö and Ü?",
+      "use": "code",
+      "asks": [
+        "caret inside brackets means not",
+        "find every vowel in a sentence with a pattern",
+        "i want hyphen and underscore allowed too",
+        "accept 0 to 9 and a to f",
+        "difference between round and square ones in a pattern"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Text formulas"
+        }
+      ]
+    },
+    {
+      "title": "Regex quantifier",
+      "aka": [
+        "repetition operator"
+      ],
+      "plain": [
+        "how many times a letter or digit may repeat in a pattern",
+        "what the star, plus and curly brackets mean",
+        "match two to five digits in a row"
+      ],
+      "definition": "A mark after part of a regular expression that says how often it may repeat: * for zero or more, + for one or more, ? for optional, and {2,5} for two to five times.",
+      "sentence": "Swap that plus for a regex quantifier with a limit, like {1,3}, or it'll accept a forty-digit table number.",
+      "method": "Set exactly how many times each part of the pattern may repeat, prefer fixed limits over unlimited ones, and show examples that match and that don't.",
+      "prompt": "Write a JavaScript regular expression for the stage equipment tags in a theater dressing room. A tag has one or two capital letters, an optional dash, exactly three digits, and maybe one small letter at the end. Valid: HB-204, K017, AB300c. Not valid: ABC-204, H-20, HB--204, HB-204cc. Explain each regex quantifier in one short line, and give me a test that runs all seven.",
+      "use": "code",
+      "asks": [
+        "zip codes with an extra four that may be absent",
+        "let people leave out the dash",
+        "what does {3,} do in this search",
+        "it grabs far too much of my page"
+      ]
+    },
+    {
+      "title": "Greedy and lazy matching",
+      "aka": [
+        "greedy quantifier",
+        "lazy quantifier",
+        "non-greedy matching"
+      ],
+      "plain": [
+        "my pattern grabs too much text up to the last quote",
+        "stop at the first possible end and not the last one",
+        "it should find two titles but returns one giant piece"
+      ],
+      "definition": "Two ways a repeated part of a regular expression can behave. Greedy, the default, takes as much text as it can and gives some back if needed. Lazy, written with an extra ? as in .*?, takes as little as possible.",
+      "sentence": "Your .* is a greedy quantifier, so it runs to the last quote on the line; add a question mark.",
+      "method": "Make repeated parts of the pattern stop at the first possible end. Show what is matched on a line containing several candidates.",
+      "prompt": "This should pull out two titles, but it returns one giant match:\n\nre.findall(r'\"(.+)\"', 'Sold \"Blue Ukulele\" and \"Night Shift Meals\" today')\n\nShow me greedy and lazy matching on this exact line. Fix it once with a lazy quantifier and once with [^\"]+, and tell me which you would keep and why. Then give me a case where greedy is what I want.",
+      "use": "code",
+      "asks": [
+        "dot star eats the entire line",
+        "question mark after star or plus",
+        "html tags get matched together from first to last",
+        "extract each quoted word separately",
+        "css selector dump returns everything between first and last brace"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Regex anchor",
+      "aka": [
+        "start and end anchors"
+      ],
+      "plain": [
+        "match only at the very beginning or end of the text",
+        "make the pattern cover the whole field and not just a part",
+        "what the little roof and dollar sign mean"
+      ],
+      "definition": "A mark in a regular expression that matches a position, not a character: ^ for the start, $ for the end, and \\b for the edge of a word. Without them, a pattern can match anywhere inside the text.",
+      "sentence": "You forgot the regex anchors, so \"please ignore 123456\" counts as a valid badge number.",
+      "method": "When checking a whole value, tie the pattern to the start and the end of the text. Show an input that passed before and is refused now.",
+      "prompt": "Students type a six-digit locker number, and our JavaScript check /\\d{6}/.test(code) also accepts \"12345678\" and \"x123456\". Which regex anchor is missing, and where? Fix it, say what the m flag would change, and tell me how the same check should look in Python so that a trailing line break doesn't slip through.",
+      "use": "code",
+      "asks": [
+        "zip box takes ten digits and never complains",
+        "find log rows with error up front",
+        "why does cat also hit category",
+        "validation says ok for abc123456xyz"
+      ],
+      "caution": "In Ruby, ^ and $ match at every line, so use \\A and \\z to check a whole value.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Text formulas"
+        }
+      ]
+    },
+    {
+      "title": "Capture group",
+      "aka": [
+        "capturing group"
+      ],
+      "plain": [
+        "pull the date out of a longer text",
+        "swap first and last name with find and replace",
+        "remember the part inside the round brackets"
+      ],
+      "definition": "A part of a regular expression in parentheses whose matched text is remembered, so you can read it or reuse it in a replacement as $1 or \\1. A named group can also be read by its label.",
+      "sentence": "Put the invoice number in its own capture group, and the script can read it straight from the file name.",
+      "method": "Put each part I need to keep in its own group, named where the tool allows it, show what each one holds for a sample, and use them in the replacement.",
+      "prompt": "In VS Code I have 300 lines like this one:\n\nOkafor, Chidi - 03/14/2025\n\nI want each to read: 2025-03-14 Chidi Okafor. Give me the find pattern and the replacement for the search panel with regular expressions switched on. Tell me what each capture group holds for this line. Then show what happens to \"Silva Santos, Ximena - 11/02/2024\", since some last names have two words, and adjust the pattern if needed.",
+      "use": "chat",
+      "asks": [
+        "put the day before the month on hundreds of rows",
+        "what is $1 in the search box of my editor",
+        "get the order id from an email subject",
+        "rename files but keep the digits"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Text formulas"
+        }
+      ]
+    },
+    {
+      "title": "Backreference",
+      "aka": [],
+      "plain": [
+        "find a word that is typed twice in a row",
+        "match the same thing that was found earlier in the pattern",
+        "the closing quote must be the same as the opening one"
+      ],
+      "definition": "A way to say \"the same text again\" inside a regular expression. \\1 matches exactly what the first group in parentheses matched, so it finds doubled words or a closing quote of the same kind.",
+      "sentence": "You need a backreference there, so a string that opens with a single quote can't end with a double one.",
+      "method": "Where two parts of the text must be identical, make the pattern refer back to the first one, and ignore differences in capitals where that makes sense.",
+      "prompt": "Write a Python script that checks our tenant newsletter for doubled words such as \"the the\" or \"The the\", even when a line break sits between them. Use a backreference. Read every .md file in issues/, and print file, line number and the words around each find, without changing anything. \"had had\" and \"that that\" can be correct, so list them separately at the end.",
+      "use": "code",
+      "asks": [
+        "remove every \"the the\" from my handbook",
+        "does the end tag fit the start tag",
+        "look for codes like 11, 22 and 33",
+        "my go program refuses \\1"
+      ],
+      "caution": "Some engines leave it out for speed, including Go's regexp package and RE2."
+    },
+    {
+      "title": "Lookahead and lookbehind",
+      "aka": [
+        "lookahead",
+        "lookbehind",
+        "lookaround"
+      ],
+      "plain": [
+        "match a word only if something else comes right after it",
+        "find the number after the dollar sign but not the sign itself",
+        "look at the neighbors without grabbing them"
+      ],
+      "definition": "Conditions in a regular expression that check what comes after a spot (lookahead) or before it (lookbehind) without including that text in the match. Both also have a negative form: must not be there.",
+      "sentence": "A lookbehind for the dollar sign gives you the bare amount, with nothing to trim afterward.",
+      "method": "Match only the text I need and test its surroundings with conditions that stay out of the result. Explain each condition in plain words.",
+      "prompt": "Our rule: every TODO in the code carries a ticket, like TODO(FAIR-12). Give me a ripgrep command that finds each TODO without one, using a lookahead. Mention the option ripgrep needs for that. It should skip node_modules, and \"TODOLIST\" is not a hit. Then show the same check as a pre-commit hook that blocks only newly added lines.",
+      "use": "code",
+      "asks": [
+        "todo notes without a ticket",
+        "every price but without the currency",
+        "what does (?= mean in this pattern",
+        "split a long digit string into thousands"
+      ]
+    },
+    {
+      "title": "Catastrophic backtracking",
+      "aka": [
+        "exponential backtracking"
+      ],
+      "plain": [
+        "one odd input makes my text pattern run forever",
+        "the server freezes while checking a name",
+        "a search that gets twice as slow with every extra letter"
+      ],
+      "definition": "When a regular expression can split the same text in so many ways that a failed match takes exponentially longer with each character. Attackers can use it to freeze a server, which is called ReDoS.",
+      "sentence": "That comment form went down because of catastrophic backtracking on a single long line.",
+      "method": "Check each pattern for repeats inside repeats, rewrite those so the text can match in only one way, limit the input length, and time the worst case.",
+      "prompt": "Our Node 22 sign-up form checks names with this pattern:\n\n/^(\\w+\\s?)*$/\n\nThirty letters followed by an exclamation mark block the server for several seconds, and each extra letter doubles that. Explain this catastrophic backtracking step by step on a short example. Rewrite the pattern so that it accepts the same non-empty names in linear time, and add a length limit before it runs. Then list other patterns in src/validation/ with a repeat inside a repeat, and add a test that fails if any takes longer than 50 ms.",
+      "use": "code",
+      "asks": [
+        "cpu at 100 percent from a form field",
+        "node hangs on a long string of a's",
+        "is this validation safe for public use",
+        "fine with ten, dead tab with thirty"
+      ],
+      "source": "https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS"
+    }
+  ]
+}

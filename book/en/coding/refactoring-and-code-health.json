@@ -1,0 +1,1005 @@
+{
+  "topic": "Refactoring and code health",
+  "art": "loop",
+  "entries": [
+    {
+      "title": "Technical debt",
+      "aka": [
+        "tech debt",
+        "code debt"
+      ],
+      "plain": [
+        "shortcuts we took that slow us down now",
+        "quick fixes we'll have to pay for later",
+        "why does every new feature take longer than the last"
+      ],
+      "definition": "The future cost of a shortcut, or of an improvement that was put off. Like a loan, it lets you move faster now, but every later change costs extra until you fix it.",
+      "sentence": "We shipped on time, but that hard-coded tax table is technical debt, and we should pay it back in January.",
+      "method": "List the shortcuts in this project, what each one costs us today, what fixing it would take, and which to fix first.",
+      "prompt": "Write a technical debt list that a boss who doesn't program will read to the end. Go through our accounting app's repo, including TODO comments, skipped tests and outdated packages. For the eight worst items, give one line each: the shortcut, what it costs us now in lost hours or risk, a rough effort to fix, and what happens if we wait a year. Mark guesses as guesses. Group them: fix now, fix when we touch it, live with it.",
+      "use": "code",
+      "asks": [
+        "how do i explain to my boss that we must clean up",
+        "two years of quick hacks and now a button takes a week",
+        "ward cunningham loan comparison",
+        "can we skip the tests and add them later",
+        "interest we pay on old decisions"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/",
+        "https://www.scrum.org/resources/blog/gross-definitions-144-agile-terms-you-simply-have-know"
+      ]
+    },
+    {
+      "title": "Boy Scout rule",
+      "aka": [
+        "campsite rule",
+        "leave it better than you found it"
+      ],
+      "plain": [
+        "tidy a little every time you touch a file",
+        "clean up one small thing while you're in there",
+        "like picking up litter on the way out of camp"
+      ],
+      "definition": "A habit: whenever you change a file, leave it slightly cleaner than you found it, for example with one better name or one deleted leftover. Small steps add up without a big cleanup project.",
+      "sentence": "Boy Scout rule: since you're in that file anyway, rename tmp2 before you go.",
+      "method": "While making the change, also tidy one small thing in the lines you touch, and list it separately from the main change.",
+      "prompt": "Night nurses report that their handover notes lose line breaks, and the bug is in notes/format.ts. Fix it, and follow the Boy Scout rule while you're there, within limits: at most three tiny cleanups, only in functions you have to change anyway, in a separate commit. A better name or a dead branch counts. Moving files or reformatting doesn't. If you spot something bigger, write it down for me and leave it alone.",
+      "use": "code",
+      "asks": [
+        "fixed one bug and also renamed an ugly word",
+        "no time for a big cleanup project",
+        "should i tidy next to my change or not",
+        "robert martin advice from scouts",
+        "make old files a bit nicer each week"
+      ],
+      "caution": "Keep cleanups small and close to the change. AI agents can easily spread them across the whole project.",
+      "listed": [
+        "https://dev.to/devteam/whats-your-favorite-it-quote-or-rule-and-how-does-it-influence-your-work-26pa",
+        "https://dev.to/dev_tips/15-unbreakable-laws-of-software-engineering-that-keep-breaking-us-4cb6"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Refactoring",
+      "aka": [
+        "code restructuring"
+      ],
+      "plain": [
+        "clean up the code without changing what it does",
+        "same results but easier to read inside",
+        "reorganize my messy program safely"
+      ],
+      "definition": "Changing the structure of code so it is easier to read and change, while what it does stays exactly the same. It happens in small steps, checked by tests, and kept apart from new features.",
+      "sentence": "This pull request is pure refactoring: same screens, same numbers, half the code.",
+      "method": "Improve the structure in small steps without changing any behavior, run the tests after each step, and keep new features and fixes out.",
+      "prompt": "queue_builder.py turns a wedding DJ's song requests into a playlist. It works, and nobody dares touch it. Let's do some careful refactoring. First write tests that record what it does today, odd parts included. Then improve it in small commits: names, long functions, repeated blocks, with passing tests after each. If you find a bug, tell me instead of fixing it.",
+      "use": "code",
+      "asks": [
+        "my script works but looks awful",
+        "teacher says works but restructure it",
+        "how do i tidy 800 lines without breaking them",
+        "intellij menu with extract and rename",
+        "when do i stop cleaning"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/",
+        "https://www.scrum.org/resources/blog/gross-definitions-144-agile-terms-you-simply-have-know"
+      ]
+    },
+    {
+      "title": "Behavior-preserving change",
+      "aka": [
+        "behavior-preserving transformation"
+      ],
+      "plain": [
+        "tidy the code without altering what it does",
+        "the program must give the same results before and after",
+        "change only how it is written"
+      ],
+      "definition": "An edit to code after which the program does exactly what it did before for anyone using it. Renaming, extracting and reordering are typical. Fixing a bug or adding an option is not one.",
+      "sentence": "This pull request is behavior-preserving changes only, so if any number on the report moves, that's a mistake.",
+      "method": "Improve the structure only, keep every output, error and side effect the same, and list any bugs you notice without fixing them.",
+      "prompt": "climate.py runs the fans on a mushroom farm: 400 lines, no tests. Clean it up using behavior-preserving changes only, such as renames, extractions and removing copies. First save what control_step() returns for the 500 rows in sample.csv, and compare after every commit. The fan never stops at exactly 90 percent humidity, which looks like a bug. Leave it alone and write it down separately.",
+      "use": "code",
+      "asks": [
+        "clean this script up but the numbers have to stay identical",
+        "how can i be sure the reorganized file still works like yesterday",
+        "reviewer cannot tell if this diff alters anything for customers",
+        "shorten my function and break nothing"
+      ],
+      "caution": "Tests, logs and timing count too if someone relies on them. Never hide a bug fix inside such an edit."
+    },
+    {
+      "title": "Preparatory refactoring",
+      "aka": [
+        "make the change easy"
+      ],
+      "plain": [
+        "tidy the area first so the new feature slides in",
+        "rearrange things before adding something",
+        "do the cleanup and the real work as two separate steps"
+      ],
+      "definition": "Restructuring code, without altering what it does, right before a planned feature so that the feature itself becomes small and simple. Kent Beck's advice is to make the change easy, then make the easy change.",
+      "sentence": "The feature took twenty minutes; the preparatory refactoring before it took the whole day, and that was the right order.",
+      "method": "Before adding the feature, restructure only the code it touches with no change in behavior, deliver that separately, then add the feature as a small second step.",
+      "prompt": "Our camping gear store shows prices in US dollars, with \"$\" and toFixed(2) scattered over 19 JavaScript files. We want to add Canadian dollars. Do the preparatory refactoring first: one formatMoney(amountInCents, currency) used everywhere, with every page looking the same as before. Stop there so I can review it. The second pull request, which adds CAD, should then touch no more than three files.",
+      "use": "code",
+      "asks": [
+        "putting in one checkbox means editing half the project",
+        "where do i begin when the feature does not fit the current code",
+        "split my pull request into boring part and new part",
+        "this button would take an hour if the module were organized differently"
+      ]
+    },
+    {
+      "title": "Big-bang rewrite",
+      "aka": [
+        "rewrite from scratch",
+        "big rewrite"
+      ],
+      "plain": [
+        "throw the old program away and build it all again",
+        "switch everything over on a single day",
+        "replace the whole system in one go"
+      ],
+      "definition": "Replacing an entire system with a newly written one and switching over all at once. It is risky because the old code holds years of forgotten rules, and nothing useful ships until the end.",
+      "sentence": "Every big rewrite I've joined was \"about ten months\", and none of them shipped inside two years.",
+      "method": "Weigh replacing everything at once against replacing it in parts, including hidden rules, frozen features, data migration and what users get in the meantime.",
+      "prompt": "Two of us maintain an accounting app: 90,000 lines of Visual Basic 6 and 400 paying customers. We're tempted by a big-bang rewrite in C#, estimated at ten months. Argue the other side. What knowledge is buried in the old code, what will customers live with during those months, and what would have to be true for the rewrite to be the right choice? Then sketch an alternative that ships something every six weeks. State your assumptions.",
+      "use": "chat",
+      "asks": [
+        "our code is so bad we want to start over",
+        "is it wise to stop all updates for a year",
+        "boss wants a fresh start in a modern language",
+        "is it smarter to fix the old mess piece by piece"
+      ]
+    },
+    {
+      "title": "Branch by abstraction",
+      "aka": [],
+      "plain": [
+        "swap a big part slowly while everyone keeps working on the main code",
+        "put a layer in between and move callers over one by one",
+        "the old and the new version live side by side for a while"
+      ],
+      "definition": "A way to replace a large component gradually on the main branch: put an interface in front of the old version, move all callers to it, build the new version behind it, switch, then delete the old one.",
+      "sentence": "We're doing branch by abstraction for the search engine, so main stays releasable the whole time.",
+      "method": "Put an interface in front of the part being replaced, move callers to it, add the new version behind a switch, and keep every step releasable.",
+      "prompt": "We must replace the PDF library in our bridge inspection reports, which is called in 38 places in the Java code. Use branch by abstraction, everything on main. Steps: a ReportWriter interface, callers moved over in small commits, the new library behind a config switch, both versions compared on 50 old reports, the old one deleted. Write the commit list, then do the first two.",
+      "use": "code",
+      "asks": [
+        "three months on a side copy and now the merge is hell",
+        "how to get rid of our payment provider without a release freeze",
+        "run both email providers and compare",
+        "how do i change the storage engine and still release on fridays"
+      ],
+      "source": "https://www.martinfowler.com/bliki/BranchByAbstraction.html"
+    },
+    {
+      "title": "Parallel change",
+      "aka": [
+        "expand and contract",
+        "expand-contract",
+        "expand-contract migration"
+      ],
+      "plain": [
+        "add the new one next to the old one before removing it",
+        "rename a database column while people are using the app",
+        "switch everyone over gradually then delete the old way"
+      ],
+      "definition": "A safe way to replace something that others use, in three steps: add the new version beside the old one, move every user over, then remove the old one. Nothing breaks along the way.",
+      "sentence": "Do it as a parallel change: write both columns this week, switch the readers next week, drop the old one in March.",
+      "method": "Replace this in three separate releases: add the new form beside the old, move every user across, then remove the old form once nothing uses it.",
+      "prompt": "Rename the column addr to delivery_address in our Postgres parcels table while the rural post office app keeps running. Plan it as a parallel change. For each of the three phases, give me the migration, the code change, how to check that it worked and how to go back. Old app versions stay on some phones for two weeks, so the last phase needs proof that nobody still reads addr. The table has 30 million rows, so avoid anything that locks it for long.",
+      "use": "code",
+      "asks": [
+        "zero downtime rename from username to login",
+        "write to old and new column for a while",
+        "mobile clients still call the previous endpoint",
+        "remove a field that ten teams use",
+        "fill the new column in the background then drop"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Strangler fig pattern",
+      "aka": [
+        "strangler pattern",
+        "strangler fig",
+        "incremental rewrite"
+      ],
+      "plain": [
+        "replace the old system bit by bit until it's gone",
+        "no big rewrite that takes two years",
+        "put a new front in place and move pages over one by one"
+      ],
+      "definition": "Replacing an old system piece by piece. New parts grow around it and take over one function at a time, while the rest keeps running, until the old system can be switched off.",
+      "sentence": "No big-bang rewrite this time: we go strangler fig, and the opening hours are the first page to move.",
+      "method": "Put a switch in front of the old system, move one small function at a time to the new one, and keep a way back for each.",
+      "prompt": "A county fair runs on a 2006 PHP app that nobody wants to touch, and the gates open in ten months. Plan its replacement with the strangler fig pattern. It handles the schedule page, ticket sales, stall bookings, printed passes and a year-end report. Which goes first, which last, and why? How do old and new share logins and data in between? Show what's live at three dates, and name the function we might never move. Two developers, part time.",
+      "use": "chat",
+      "asks": [
+        "20 year old cobol system must go but not overnight",
+        "plant that grows around a tree",
+        "route only the invoices page to the new site",
+        "martin fowler replacing a monolith",
+        "big rewrite failed twice already"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Mikado method",
+      "aka": [],
+      "plain": [
+        "try the big change, note what breaks, undo it, fix those things first",
+        "draw a map of what has to happen before what",
+        "never leave the code broken while preparing something large"
+      ],
+      "definition": "Ola Ellnestam and Daniel Brolund's way to make a large change safely: attempt it, write down what breaks as prerequisites in a graph, undo everything, then solve the outermost prerequisites first. The code works at every step.",
+      "sentence": "Revert it, add that error to the graph, and we'll carry on with the Mikado method from the smallest leaf tomorrow.",
+      "method": "Attempt the goal, record each blocker as a prerequisite in a graph, revert, then complete the prerequisites that depend on nothing first, committing only working code.",
+      "prompt": "Goal: delete the static Config class from our Java scheduling server. 70 classes read from it. Work by the Mikado method. Attempt the removal, note each compile or test failure as a prerequisite, then revert completely before trying the next level. Keep the graph in mikado.md as a Mermaid diagram. Never commit red code. Stop when three leaves are done and merged, and show me what the graph looks like then.",
+      "use": "code",
+      "asks": [
+        "i pulled one thread and now two hundred compile errors",
+        "which small step comes first when everything depends on everything",
+        "every time i remove this class the whole build falls over",
+        "halfway through a huge refactor and i cannot commit"
+      ],
+      "caution": "The undo step feels wasteful, and skipping it is the usual mistake. Keep the notes, not the half-finished code."
+    },
+    {
+      "title": "Sprout method",
+      "aka": [
+        "sprout function"
+      ],
+      "plain": [
+        "put the new behavior in its own small function next to the old code",
+        "add a feature to a scary file without rewriting it",
+        "only the new part gets tests"
+      ],
+      "definition": "Michael Feathers' technique for untested legacy code: put new behavior in a fresh, tested function and add one call to it. With a sprout class the new code gets its own class; a wrap method runs new code around the old.",
+      "sentence": "I didn't dare touch the loop, so I added a sprout method with eight tests and one line that calls it.",
+      "method": "Write the new behavior as a separate, fully tested function, add a single call to it in the old code, and leave everything else there untouched.",
+      "prompt": "billing.php has a 700-line function, chargeSubscriptions(), with no tests:\nforeach ($subs as $sub) { /* 200 lines of dates, taxes, emails */ }\nCustomers of our tool repair subscription can now pause it. Paused ones must not be charged. Use a sprout method, isPausedOn(array $sub, DateTimeImmutable $day): bool, test-first, including the first and last day of a pause. Then add exactly one line to the loop, and nothing else in that file.",
+      "use": "code",
+      "asks": [
+        "need one extra check inside a monster loop nobody understands",
+        "ancient invoice script and a deadline tomorrow",
+        "where does my extra logic go when the class is untouchable",
+        "boss wants seniors to get a discount but i am afraid of that module"
+      ]
+    },
+    {
+      "title": "Legacy code",
+      "aka": [
+        "legacy codebase"
+      ],
+      "plain": [
+        "old code everybody is afraid to change",
+        "the program the previous developer left behind",
+        "it works but nobody knows how and there are no tests"
+      ],
+      "definition": "Old code that still does useful work but is risky to change, often because it has no tests, uses outdated parts, or nobody left understands it. A whole program like this is called a legacy system.",
+      "sentence": "It's legacy code, sure, but it has paid every invoice for eleven years, so be polite to it.",
+      "method": "Before changing old code, explain what it does, record its current behavior in tests, and make the smallest change that solves the problem.",
+      "prompt": "I inherited legacy code: one 2,300-line VB.NET file that schedules cranes in a harbor. No tests, no notes, and Kwame, who wrote it, has retired. I have to change one rule: no lifts when the wind is above 60 km/h, instead of 72. Find where the rule lives, including disguised copies such as 20 meters per second. What should I record before touching anything? What would you leave alone, however ugly? List whatever the crane safety officer has to confirm.",
+      "use": "code",
+      "asks": [
+        "which book helps when you take over somebody elses awful program",
+        "php 5 shop from 2009",
+        "the only person who knew it retired",
+        "vb6 program runs our factory",
+        "inherited a mess what do i do first"
+      ],
+      "listed": [
+        "https://realpython.com/ref/software-engineering-glossary/"
+      ]
+    },
+    {
+      "title": "Codemod",
+      "aka": [
+        "code mod"
+      ],
+      "plain": [
+        "a script that makes the same edit in hundreds of files",
+        "update every old call to the new form automatically",
+        "like find and replace that understands the code"
+      ],
+      "definition": "A script that rewrites a code pattern across a whole codebase. It usually parses each file into a syntax tree, so it understands the structure and does not get confused by spacing, comments or strings.",
+      "sentence": "Somebody already published a codemod for that upgrade, so nobody has to edit those files by hand.",
+      "method": "Write a script that rewrites this pattern through a syntax tree, test it on sample files, do a dry run, and mark the cases it can't handle.",
+      "prompt": "Write a jscodeshift codemod for about 600 React files. <Button primary> becomes <Button variant=\"primary\">, and <Button danger> becomes <Button variant=\"danger\">. Touch only Buttons imported from \"ui/Button\", also when the import was renamed. If both props are present, leave the tag alone and add a TODO comment. Include five before-and-after fixtures and a dry-run command that counts changed and skipped tags.",
+      "use": "code",
+      "asks": [
+        "we renamed a setting that is mentioned everywhere",
+        "regex keeps breaking nested brackets",
+        "is there an automatic way to move our callbacks to promises",
+        "library upgrade changed the argument order everywhere"
+      ]
+    },
+    {
+      "title": "Code migration",
+      "aka": [],
+      "plain": [
+        "move our program to a newer version or another language",
+        "get off the old framework before support ends",
+        "bring years of code over to a new platform"
+      ],
+      "definition": "Moving existing code to a newer version, another framework, another language or another platform while it keeps doing its job. Doing it across an old company system is often called legacy modernization.",
+      "sentence": "The code migration is 80 percent done, which means the twelve hardest files are left.",
+      "method": "List what the new version removes or changes, find each use in my code, and order the work into small steps that can each be released.",
+      "prompt": "Plan the code migration of our dental recall app from Vue 2 to Vue 3: 120 components, Vuex, 14 files with template filters, and 3 components that use $on as an event bus. Check each against the official migration guide and link the section. Propose an order in which every step can be released, starting with the compat build. For each step give the files, the risk, and how we'd notice a mistake. Convert one filter component as a sample.",
+      "use": "code",
+      "asks": [
+        "python 2 scripts at work stopped getting security fixes",
+        "turn this cobol program into java",
+        "how long to go from angular to react with three developers",
+        "which files should we upgrade first"
+      ]
+    },
+    {
+      "title": "Feature parity",
+      "aka": [],
+      "plain": [
+        "the new version can do everything the old one could",
+        "nothing people use is missing after the switch",
+        "check both apps side by side for gaps"
+      ],
+      "definition": "The point at which a new version, platform or competitor's product offers the same functions as the one it is compared with. Teams use it to decide when the old system can be switched off.",
+      "sentence": "We hit feature parity in March, and people still open the old app because the shortcuts are in their fingers.",
+      "method": "Compare the old and new versions function by function, mark each as present, missing or different, and use real usage to decide what must be copied.",
+      "prompt": "Paramedics check their vehicles with an old desktop program, and we're building a tablet app. Uses of the old one in the last 90 days: checklist 9,400, signature 9,100, expiry warnings 2,300, photo of damage 640, PDF export 12, color themes 3. The tablet app has the checklist and photos. Make a feature parity table: must have before the switch, can come later, drop. Question anything I'd be copying only out of habit, and say what to ask users first.",
+      "use": "chat",
+      "asks": [
+        "when can we finally shut the old desktop program down",
+        "users complain the redesigned site lost the export button",
+        "android has things the iphone version does not",
+        "list what is still missing before we move customers over"
+      ],
+      "caution": "Copying everything also copies what nobody uses. Check usage before treating the full list as the goal."
+    },
+    {
+      "title": "Porting",
+      "aka": [
+        "code porting"
+      ],
+      "plain": [
+        "move my program to another language",
+        "make the windows app work on a mac",
+        "rewrite the script so it runs somewhere else"
+      ],
+      "definition": "Adapting software so that it runs somewhere new: another operating system, device or programming language. What the program does should stay the same, even though parts of the code must change.",
+      "sentence": "Porting the label tool to Linux took a day, but the printer driver took two weeks.",
+      "method": "Move this to the new platform or language with the same behavior, note every difference that can't be avoided, and compare results with the original.",
+      "prompt": "Help me with porting a 600-line MATLAB script to Python with NumPy. It estimates ice thickness on a frozen lake from radar readings, and park rangers place warning signs by it, so the numbers have to match. Go one function at a time. Watch for indexes that start at one, column-first arrays and different rounding. After each function, compare with the saved MATLAB output in reference/ to six decimals. List anything you couldn't verify.",
+      "use": "code",
+      "asks": [
+        "can i get my ps5 game on the switch",
+        "python 2 to python 3",
+        "excel macro into python",
+        "matlab script to c for the robot",
+        "doom runs on a fridge how"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Deprecation",
+      "aka": [
+        "deprecated",
+        "deprecation notice"
+      ],
+      "plain": [
+        "still works but will be removed soon so stop using it",
+        "warn people before we delete an old function",
+        "put an end date on the old version"
+      ],
+      "definition": "Marking a feature as outdated while it still works, to warn people that it will be removed later. A good notice says what to use instead and when the old way stops.",
+      "sentence": "Don't delete the v1 endpoint yet, start the deprecation now and remove it in June.",
+      "method": "Mark the old way as outdated without breaking it, say what replaces it and when it goes away, and log who still uses it.",
+      "prompt": "About 300 projects use our npm package for wall paint quantities. getPrice() has to go, because quote() replaces it and returns tax separately. Handle the deprecation properly: a JSDoc @deprecated tag, a console warning that shows once per run and not on every call, a changelog entry, and a migration note with before and after code. Removal comes in version 5, six months from now. How could we find out who still uses it?",
+      "use": "code",
+      "asks": [
+        "what does the strikethrough in my editor mean",
+        "pandas warns that this will go away in a later release",
+        "api v1 will be switched off in june how do we tell people",
+        "java annotation for old methods",
+        "is it safe to ignore this yellow message"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://developers.cloudflare.com/glossary/index.md"
+      ]
+    },
+    {
+      "title": "Software rot",
+      "aka": [
+        "bit rot",
+        "code rot",
+        "software decay"
+      ],
+      "plain": [
+        "a program that worked for years stops working although nobody touched it",
+        "old code slowly falls apart as everything around it moves on",
+        "it will not even build on a new laptop"
+      ],
+      "definition": "The slow worsening of software over time. Its surroundings move on, as libraries, systems and services change, while small rushed edits pile up, until it becomes hard to run or alter.",
+      "sentence": "The payment API it called was shut down in the spring, so put this one down to bit rot.",
+      "method": "Check what has changed around the code, such as runtimes, libraries, certificates and external services, list what no longer works, and suggest the smallest repair for each.",
+      "prompt": "Nobody has touched this Rails 5 app for a tenants' newsletter in three years, and now it won't build on a new laptop. Assume software rot, not a single bug. Check the Ruby version, abandoned gems, expired certificates, API versions and the CI image. Upgrade nothing yet. Give me a table of what is broken, the evidence, and the smallest fix for each.",
+      "use": "code",
+      "asks": [
+        "my thesis project from 2019 fails on npm install",
+        "certificate expired and the api it calls was shut down",
+        "why does untouched code break",
+        "nobody dares to open this repo anymore"
+      ]
+    },
+    {
+      "title": "Broken windows theory",
+      "aka": [],
+      "plain": [
+        "one sloppy corner makes everybody careless",
+        "small neglected messes invite bigger ones",
+        "fix little ugly things early so people keep standards up"
+      ],
+      "definition": "An idea borrowed from criminology: visible neglect signals that nobody cares, so more follows. In code it means that ignored warnings and messy files invite more mess, so small damage is repaired quickly.",
+      "sentence": "I know it's one skipped test, but I take the broken windows theory seriously, and last month the count was zero.",
+      "method": "Find the most visible small signs of neglect in the code, fix the cheap ones, and add a check that keeps their number from growing.",
+      "prompt": "Broken windows theory has come true in our Kotlin repo: 212 compiler warnings, 9 skipped tests, 40 TODOs with no name on them, and new code now looks the same. I can spend three hours. Pick the cheapest fixes that people will notice most and do those. Then add a CI check that fails when the warning count goes above today's number, and lowers the limit by itself when it drops.",
+      "use": "code",
+      "asks": [
+        "build log is full of yellow text and we stopped looking",
+        "new people copy the bad style they see",
+        "is it worth repairing tiny stuff when we are busy",
+        "every week another disabled unit test appears"
+      ],
+      "caution": "As an explanation for crime the theory is heavily disputed. For code, treat it as a useful habit and not a proven law."
+    },
+    {
+      "title": "Cyclomatic complexity",
+      "aka": [
+        "McCabe complexity"
+      ],
+      "plain": [
+        "count how many different paths go through a function",
+        "too many ifs and loops in one place",
+        "a number that says how hard this is to test"
+      ],
+      "definition": "A number that counts the independent paths through a function: one, plus one for each if, loop or case. A higher number means more tests are needed and more can go wrong.",
+      "sentence": "The linter is complaining because the cyclomatic complexity of checkBag() is 31, and our limit is 10.",
+      "method": "Measure the branching in each function, list the worst ones, and simplify them with early exits, lookups and smaller functions, keeping behavior the same.",
+      "prompt": "Run ESLint's complexity rule on src/ and show me the ten functions with the highest cyclomatic complexity. I expect routeBag() at the top, with about 30. It decides where each suitcase goes on an airport baggage belt. Write a test for every path first, then bring it under 10 without changing where any bag ends up. Early returns and a lookup table are welcome. Scattering the same branches over ten helpers just to please the tool isn't.",
+      "use": "code",
+      "asks": [
+        "sonarqube says 27 for this method",
+        "eslint limit of 10 paths",
+        "how many tests do i need to cover every branch",
+        "which file is the most tangled",
+        "switch with 40 cases"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Cognitive complexity",
+      "aka": [],
+      "plain": [
+        "a number for how hard a function is to follow in your head",
+        "the more twists and nested ifs the higher the score",
+        "a warning that this code is too tangled to read"
+      ],
+      "definition": "A score from SonarSource for how hard a function's flow is for a person to follow. Each break in the straight path adds points, and nesting adds more. Cyclomatic complexity, by contrast, counts independent paths.",
+      "sentence": "Same number of branches, but flattening them took the cognitive complexity from 31 to 9.",
+      "method": "Lower the mental effort of each function by returning early, removing nesting and naming conditions, while keeping its results the same.",
+      "prompt": "SonarQube reports a cognitive complexity of 47 for scoreMatch() in our TypeScript judo scoring app. The limit is 15. Show me which lines add the points, then bring it under 15 with early returns, named conditions and extracted functions that make sense on their own. Splitting it into step1() and step2() doesn't count. All 26 existing tests must pass unchanged.",
+      "use": "code",
+      "asks": [
+        "sonar flags my method and i do not know what it counts",
+        "which of my methods hurt the brain the most",
+        "five levels of ifs and a loop with breaks",
+        "how do i make this readable and not just shorter"
+      ],
+      "source": "https://www.sonarsource.com/blog/cognitive-complexity-because-testability-understandability/"
+    },
+    {
+      "title": "Code churn",
+      "aka": [
+        "churn"
+      ],
+      "plain": [
+        "how often the same lines get rewritten",
+        "files that are edited again and again every week",
+        "find the parts of the project that never settle down"
+      ],
+      "definition": "A measure of how much code is added, changed or deleted over a period, often counted per file from the version history. High values can point to unclear requirements, a bad split or fragile code.",
+      "sentence": "Sort by churn and the checkout module wins by a mile, which nobody here will find surprising.",
+      "method": "Measure from the version history how often each file changes, leave out generated files, and look closely at files that are both large and often changed.",
+      "prompt": "Write a Python script that ranks files by code churn over the last six months, using git log --numstat. For each file show lines added plus deleted, number of commits, number of authors and current length. Follow renames, and skip lock files and anything in dist/. Print the top 20 as CSV. Next, read the commit messages for the top three and tell me whether they change because of bugs, new wishes, or because too much lives in one file.",
+      "use": "code",
+      "asks": [
+        "which modules do we keep fixing over and over",
+        "git history shows this one touched daily",
+        "where should we spend our cleanup time",
+        "the pricing file was redone four times this quarter"
+      ],
+      "caution": "Use it to find risky files, never to rate people. Early work on a new feature naturally scores high."
+    },
+    {
+      "title": "Extract function",
+      "aka": [
+        "extract method"
+      ],
+      "plain": [
+        "take these lines out and give them their own name",
+        "break a long function into smaller named steps",
+        "turn a commented block into something I can call"
+      ],
+      "definition": "A refactoring step: take a group of lines that does one thing, move it into a new function, and name it after what it does. The old place then just calls it.",
+      "sentence": "Extract function on that block, call it parseAddress, and the comment above it can go.",
+      "method": "Find blocks in long functions that do one clear thing, move each into its own function named for its purpose, and pass in only what it needs.",
+      "prompt": "printTicket() in our shoe repair app is 140 lines long, with comments like \"// now the discount part\" between the sections. Use extract function on each section. Name the new functions after what they achieve, and delete a comment when the name already says it. If a section needs more than four inputs, leave it and tell me why.",
+      "use": "code",
+      "asks": [
+        "my main is 300 lines how do i cut it",
+        "intellij ctrl alt m",
+        "comment says now calculate tax so make it separate",
+        "same five lines inside two functions",
+        "scroll and scroll to read one procedure"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://www.martinfowler.com/articles/refactoring-2nd-changes.html"
+      ]
+    },
+    {
+      "title": "Inline function",
+      "aka": [
+        "inline method"
+      ],
+      "plain": [
+        "remove a tiny helper that adds nothing",
+        "put the code back where it's called",
+        "the function name says no more than its one line"
+      ],
+      "definition": "A refactoring step: replace each call to a function with the code inside it, then delete the function. Use it when the body is as clear as the name. Doing this to a variable is called inline variable.",
+      "sentence": "isAdult() just returns age >= 18 and is called once, so inline function and move on.",
+      "method": "Find small functions and variables that add no meaning, put their contents back where they are used, and delete them.",
+      "prompt": "Somebody split our radio playlist code into far too many tiny functions: get_show calls fetch_show, which calls load_show, which runs one line of SQL. Go through playlist.rb and apply inline function wherever the body is as clear as the name. Keep helpers that are used in several places or that name a real rule, like night_program?. Ask me before you remove a method that other files call. I want fewer jumps, not fewer lines.",
+      "use": "code",
+      "asks": [
+        "isgreaterthanfive just returns x greater than 5",
+        "jumping through eight tiny functions to read one thing",
+        "get rid of a wrapper that only calls another",
+        "too many one liners",
+        "collapse two layers into one"
+      ],
+      "caution": "In C++ and Kotlin, \"inline\" is also a keyword for the compiler. Say you mean the cleanup if both could fit.",
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://www.martinfowler.com/articles/refactoring-2nd-changes.html"
+      ]
+    },
+    {
+      "title": "Extract variable",
+      "aka": [
+        "introduce explaining variable",
+        "explaining variable"
+      ],
+      "plain": [
+        "give part of a long calculation a name",
+        "this one line does too much so name the pieces",
+        "what does this big condition really mean"
+      ],
+      "definition": "A refactoring step: take part of a long or cryptic expression, store it in a variable with a meaningful name, and use that name instead. The result stays the same, but the code explains itself.",
+      "sentence": "Extract variable for that middle part, something like isAfterDeadline, and the if will read like English.",
+      "method": "Break long expressions into parts with names that say what each part means, without changing the result.",
+      "prompt": "Can you make this JavaScript line readable? total = qty * price * (1 - (c.trade ? 0.18 : qty > 50 ? 0.1 : 0)) + (w > 20 ? 14.5 : 6.9) * (zone === 3 ? 1.6 : 1); It prices orders of wall paint. Use extract variable for every part that has a meaning of its own, and turn numbers that look like business rules into named constants. Mark each guess with a question for me, and show with three sample orders that the total hasn't changed.",
+      "use": "chat",
+      "asks": [
+        "price times quantity minus something minus something else on one row",
+        "if with six parts and nobody gets it",
+        "intellij ctrl alt v",
+        "same calculation written twice in one line",
+        "put a name on the magic part before the question mark"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://www.martinfowler.com/articles/refactoring-2nd-changes.html"
+      ]
+    },
+    {
+      "title": "Rename variable",
+      "aka": [
+        "rename symbol",
+        "rename method",
+        "rename field"
+      ],
+      "plain": [
+        "give this thing a better name everywhere",
+        "x2 tells me nothing so call it something clear",
+        "change a name without breaking the places that use it"
+      ],
+      "definition": "A refactoring step: give a variable a clearer name and update every place that uses it. The same works for functions, fields and classes, and code editors do it safely with a command called rename symbol.",
+      "sentence": "Rename variable d to daysUntilPickup, and you can drop the comment that explains it.",
+      "method": "Replace vague names with ones that say what the thing holds, with units where useful, and update every use, including tests and documentation.",
+      "prompt": "data2, tmp, flag and lst appear 60 times in shelter.py, and I can't follow how beds in a storm shelter are assigned. Work out what each one really holds and propose a new name with a one-line reason. Once I say yes, use a proper rename symbol tool instead of text search, so strings stay untouched. I think \"flag\" means two different things in the second half. If so, split it in two.",
+      "use": "code",
+      "asks": [
+        "f2 in vs code",
+        "variable called tmp2 and data3",
+        "find and replace changed other words too",
+        "the word customer became client in our company",
+        "spelling mistake in a name used in 80 files"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://www.martinfowler.com/articles/refactoring-2nd-changes.html"
+      ]
+    },
+    {
+      "title": "Change function declaration",
+      "aka": [
+        "change signature",
+        "add parameter",
+        "remove parameter"
+      ],
+      "plain": [
+        "add an input to a function and fix all the calls",
+        "this function's inputs are in a confusing order",
+        "take out an argument nobody uses"
+      ],
+      "definition": "A refactoring step: change a function's name or its list of inputs, and update every place that calls it. Adding, removing and reordering inputs all count. If outsiders call it, keep the old form working for a while.",
+      "sentence": "It needs a time zone as well, so change function declaration and let the tool update the forty callers.",
+      "method": "Change the function's name or inputs to what callers really need, update every call, and tell me about any call you couldn't update safely.",
+      "prompt": "Nobody can read bookProjector(date, true, null, room, 2), which our school uses to lend out a portable projector. Do a change function declaration in TypeScript: drop the null, unused since 2022, turn true into a named option called withScreen, and put room first. There are about 35 callers here, plus two in another repo that I can't touch this week, so leave a thin old version that forwards to the new one. Show me five converted calls before you do the rest.",
+      "use": "code",
+      "asks": [
+        "add a currency input to a function used in 60 places",
+        "swap the first and second value everywhere",
+        "last flag is always false can it go",
+        "sendmail needs a cc now and 40 callers will break",
+        "make the new input optional so old callers survive"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://www.martinfowler.com/articles/refactoring-2nd-changes.html"
+      ]
+    },
+    {
+      "title": "Encapsulate variable",
+      "aka": [
+        "encapsulate field",
+        "self-encapsulate field"
+      ],
+      "plain": [
+        "don't let everyone change this global value directly",
+        "go through one function to read or set it",
+        "find out who keeps changing this setting"
+      ],
+      "definition": "A refactoring step: stop code from touching a piece of data directly, and route every read and write through functions. You then have one place to check values, log changes or move the data later.",
+      "sentence": "Encapsulate variable first, then we can log who keeps resetting the tariff.",
+      "method": "Route every read and write of shared data through functions, make the data itself private, and check or log changes there.",
+      "prompt": "Around noon, something sets our taxi dispatcher's prices back to the night rate. currentTariff is a global JavaScript object that anyone can change. Before we hunt for the culprit, encapsulate variable: move it into tariff.js, export getTariff() and setTariff(), and replace every direct use. getTariff() returns a copy, and setTariff() logs the old value, the new value and the caller. List every place that used to write to it directly, since one of them is probably our bug.",
+      "use": "code",
+      "asks": [
+        "public static config is written from everywhere",
+        "put a breakpoint where the value gets changed",
+        "add a check whenever the discount is set",
+        "replace direct access with getdiscount",
+        "database url is a loose value used by all files"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://www.martinfowler.com/articles/refactoring-2nd-changes.html"
+      ]
+    },
+    {
+      "title": "Introduce parameter object",
+      "aka": [
+        "parameter object",
+        "options object"
+      ],
+      "plain": [
+        "this function takes nine inputs so bundle them",
+        "start date and end date always travel together",
+        "pass one thing instead of a long list"
+      ],
+      "definition": "A refactoring step: when the same group of inputs keeps appearing together, such as a start and end date, bundle them into one object and pass that. The new type often attracts rules of its own.",
+      "sentence": "from, to and timezone show up in twelve functions, so introduce a parameter object and call it Period.",
+      "method": "Find inputs that always travel together, bundle them into one named type, and move the checks that belong to them into it.",
+      "prompt": "Fourteen Kotlin functions in our zoo feeding planner take (animalId, startDate, endDate, portionGrams, unit), and last week two calls had the dates swapped. Introduce parameter object where it makes sense. I suspect a DateRange and a Portion, not one giant bag. DateRange rejects an end before the start. Convert in small steps, so the project compiles after each.",
+      "use": "code",
+      "asks": [
+        "street and number and zip and city always go together",
+        "function with nine commas in the call",
+        "too many arguments warning from pylint",
+        "js function with a braces argument for settings",
+        "x and y and z passed around everywhere"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://www.martinfowler.com/articles/refactoring-2nd-changes.html"
+      ]
+    },
+    {
+      "title": "Split phase",
+      "aka": [],
+      "plain": [
+        "separate reading the input from working with it",
+        "first figure out what is asked then calculate it",
+        "one block mixes two jobs that should happen in turn"
+      ],
+      "definition": "A refactoring step for code that does two things in a row, such as reading input and then calculating. Separate it into two stages, joined by a simple data structure that the first hands to the second.",
+      "sentence": "Split phase here: turn the order line into an object first, then price it, so we can test pricing without strings.",
+      "method": "Separate the code into two stages, first preparing the data and then using it, with one clear structure passed between them.",
+      "prompt": "quote.py reads an upholsterer's order line such as \"sofa 3-seat velvet 14m rush\", and one loop cuts up the text, looks up fabric prices and adds the rush fee. Split phase, please. Stage one turns the text into an Order with named fields and collects words it can't read. Stage two prices an Order and never sees the text. Test them apart: messy input for the first, plain values for the second. Our web form will reuse stage two.",
+      "use": "code",
+      "asks": [
+        "my script parses the csv while it computes totals",
+        "compiler reads first and generates later",
+        "formatting is mixed into the price math",
+        "make json output next to the text output",
+        "order string is decoded and priced in one go"
+      ],
+      "listed": [
+        "https://www.martinfowler.com/articles/refactoring-2nd-changes.html"
+      ]
+    },
+    {
+      "title": "Extract class",
+      "aka": [],
+      "plain": [
+        "this class does two jobs so move one out",
+        "a big class has a smaller one hiding inside",
+        "phone and address stuff should live on its own"
+      ],
+      "definition": "A refactoring step: when one class does the work of two, create a new class and move the related data and methods into it. A group of fields with the same prefix is a good hint.",
+      "sentence": "Everything starting with address_ wants to be its own thing, so extract class and move the six fields.",
+      "method": "Find data and functions inside a large class that belong together, move them into a new class, and leave the original with one job.",
+      "prompt": "Our C# Customer class has 41 fields. I can already see one group, loyaltyPoints, loyaltyTier, loyaltySince and three methods about them, but look for others. Choose the best candidate for extract class, show what Customer would keep, and move that one group only. The database table stays as it is. Before you start, check which tests cover the moved code and write what's missing.",
+      "use": "code",
+      "asks": [
+        "customer has 40 fields and half are about shipping",
+        "user file has 1500 lines",
+        "bank details should be separate from the person",
+        "some fields are only used by three methods",
+        "god object in our crm"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://www.martinfowler.com/articles/refactoring-2nd-changes.html"
+      ]
+    },
+    {
+      "title": "Extract interface",
+      "aka": [],
+      "plain": [
+        "list only the functions this code really uses",
+        "separate what it can do from how it does it",
+        "let me plug in a fake one for testing"
+      ],
+      "definition": "A refactoring step: declare the methods that callers actually use as a separate interface, and let the existing class implement it. Callers then depend on that short list, so another class can take its place.",
+      "sentence": "The report only calls two of its thirty methods, so extract interface and test with a small fake.",
+      "method": "Find which methods callers really use, declare only those as an interface, and make the callers depend on it instead of the full class.",
+      "prompt": "PrinterService in our print studio's Java app has 26 public methods, and InvoiceSender needs two of them. Extract interface from what InvoiceSender really calls, name it after the role (DocumentPrinter, maybe) and not IPrinterService, and pass it in through the constructor. Then write the test we never could: the printer is out of paper, and the invoice is kept for later.",
+      "use": "code",
+      "asks": [
+        "payment class is hard to replace in unit tests",
+        "caller needs only two of thirty methods",
+        "second supplier will come next month and must fit",
+        "right click menu in eclipse to create it",
+        "two unrelated types share save and load"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://www.martinfowler.com/articles/refactoring-2nd-changes.html"
+      ]
+    },
+    {
+      "title": "Move function",
+      "aka": [
+        "move method"
+      ],
+      "plain": [
+        "put this function where its data lives",
+        "this helper is in the wrong file",
+        "it uses another class more than its own"
+      ],
+      "definition": "A refactoring step: move a function to the module or class whose data it uses most, and update the callers. A function that keeps asking another class for values is usually in the wrong place.",
+      "sentence": "lateFee() reads five things from Loan and nothing from Report, so move function and put it on Loan.",
+      "method": "For each function, check whose data it uses most, move it there if that is somewhere else, and update every caller.",
+      "prompt": "Which functions live in the wrong place in our radio station's Python project? My first suspect is Host.minutes_left(), which reads only the show's start, length and ad breaks. For each one you find, count how many values it takes from its own class and from others. Then apply move function to the clearest three, one commit each.",
+      "use": "code",
+      "asks": [
+        "invoice code calls customer five times to get data",
+        "utils file became a dumping ground",
+        "the price routine sits in the user file but reads only products",
+        "circular import goes away if this lives elsewhere",
+        "cut and paste a routine to the class where it belongs"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://www.martinfowler.com/articles/refactoring-2nd-changes.html"
+      ]
+    },
+    {
+      "title": "Replace loop with pipeline",
+      "aka": [],
+      "plain": [
+        "turn my for loop into filter and map steps",
+        "one loop does five things at once",
+        "read it as a list of steps instead of counters"
+      ],
+      "definition": "A refactoring step: rewrite a loop as a chain of operations such as filter, map and sum, so each step says what happens to the data instead of how to count through it.",
+      "sentence": "That loop filters, converts and sums in one go, so replace loop with pipeline and it becomes three readable lines.",
+      "method": "Rewrite loops as a chain of clear steps where that reads better, and keep a loop where it needs an early exit or changes something outside.",
+      "prompt": "Stock.cs has two long loops over jars of pickled vegetables. The first skips expired jars, groups the rest by supplier and adds up the weights. The second does something similar but also writes to the database halfway through. Replace loop with pipeline in the first one, using LINQ, with the same results in the same order. I think the second should stay a loop, or be split first. Do you agree?",
+      "use": "code",
+      "asks": [
+        "python for with if and append and sum",
+        "linq or java streams version of my code",
+        "i i plus plus is so old school",
+        "one block filters and converts and adds up",
+        "rewrite using array methods in js"
+      ],
+      "listed": [
+        "https://www.martinfowler.com/articles/refactoring-2nd-changes.html"
+      ]
+    },
+    {
+      "title": "Replace primitive with object",
+      "aka": [
+        "replace data value with object"
+      ],
+      "plain": [
+        "make a real type for phone numbers instead of plain text",
+        "stop mixing up dollars and cents",
+        "an email address should check itself"
+      ],
+      "definition": "A refactoring step: give a plain number or text with a special meaning, such as a phone number or an amount of money, its own small type. Checks and formatting then live in one place.",
+      "sentence": "A weight is not just a number, so replace primitive with object before someone adds pounds to kilos.",
+      "method": "Give important values such as money, dates and codes their own small types that check themselves, and use those instead of plain text and numbers.",
+      "prompt": "Parcel weights in our post office app are plain numbers: grams here, kilograms there, and once pounds. Replace primitive with object: a Weight type in TypeScript that can only be made with Weight.grams(), Weight.kilograms() or Weight.pounds(), plus add(), isOver() and a display method. The database keeps storing grams. Start with the postage calculator, and tell me about any bug this uncovers.",
+      "use": "code",
+      "asks": [
+        "zip code as integer lost its leading zero",
+        "mars probe mixed pounds and newtons",
+        "validation of iban is copied in ten places",
+        "user id passed where order id was expected",
+        "compare 10 usd with 10 eur says equal"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://www.martinfowler.com/articles/refactoring-2nd-changes.html"
+      ]
+    },
+    {
+      "title": "Decompose conditional",
+      "aka": [],
+      "plain": [
+        "make this giant if statement readable",
+        "name the condition and what happens in each case",
+        "nobody understands when this branch runs"
+      ],
+      "definition": "A refactoring step: move a complicated condition, and the code in each branch, into functions with clear names, so the if reads like a sentence. Its partner, consolidate conditional expression, merges several checks with the same result into one.",
+      "sentence": "Decompose conditional, please, so the if says isHighSeason() and I don't have to decode the dates.",
+      "method": "Give each complicated condition and each branch a function with a clear name, so the decision reads like a sentence.",
+      "prompt": "It took me ten minutes to work out who pays the weekend price at our county fair: if ((d.getDay() === 0 || d.getDay() === 6 || holidays.includes(d)) && age > 12 && !(member && visits < 3)). Decompose conditional in gate.js so it reads like the sign at the entrance. I also doubt that holidays.includes(d) ever works, since it compares Date objects. Prove it with a test and fix that in a separate commit.",
+      "use": "code",
+      "asks": [
+        "if with and or not and brackets over five lines",
+        "summer price or winter price condition",
+        "reading this check gives me a headache",
+        "else branch has 60 lines",
+        "give the test a name like issummer"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://www.martinfowler.com/articles/refactoring-2nd-changes.html"
+      ]
+    },
+    {
+      "title": "Replace conditional with polymorphism",
+      "aka": [],
+      "plain": [
+        "the same switch on type shows up in six files",
+        "give each kind its own class instead of checking",
+        "stop asking what type it is before every action"
+      ],
+      "definition": "A refactoring step: when the same type check appears in many places, make a class for each type and move its branch there. The program then calls one method, and each class does its own thing.",
+      "sentence": "Six files switch on vehicle type, so it's time to replace conditional with polymorphism.",
+      "method": "Where the same type check repeats in several places, give each type its own version of the behavior and remove the checks.",
+      "prompt": "switch (machine.type) appears in seven files of our Java app for sewing machine repairs: pricing, parts, test steps, warranty and three more. First show me a table of type against behavior, so we can see whether \"vintage\" really differs or is just \"domestic\" with a surcharge. Then replace conditional with polymorphism, one switch at a time, starting with pricing. A single factory keeps the last remaining check. A switch that nobody repeats may stay as it is.",
+      "use": "code",
+      "asks": [
+        "switch on employee type for salary and bonus and vacation",
+        "adding a new vehicle means editing nine ifs",
+        "bird speed depends on kind",
+        "python match statement everywhere",
+        "each plan free pro team has its own rules"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://www.martinfowler.com/articles/refactoring-2nd-changes.html"
+      ]
+    },
+    {
+      "title": "Parameterize function",
+      "aka": [
+        "parameterize method"
+      ],
+      "plain": [
+        "three functions that differ by one number should be one",
+        "make the fixed value an input",
+        "same code twice with a different percentage inside"
+      ],
+      "definition": "A refactoring step: when several functions do the same thing with different fixed values, merge them into one and pass the value in as an input.",
+      "sentence": "sendDayReminder and sendWeekReminder differ by one number, so parameterize function and delete one of them.",
+      "method": "Merge functions that differ only in a fixed value, make that value an input with a clear name, and update the callers.",
+      "prompt": "The label app for our hospital pastry kitchen has printSmallTrayLabel(), printLargeTrayLabel() and printAllergenTrayLabel(). The first two differ only in width and font size, so parameterize function for those, in Swift, with named sizes instead of bare numbers. The allergen version also adds a red border and a second signature line. Does it belong in the same function, or would that need a flag that changes behavior? Decide and defend it in two sentences.",
+      "use": "code",
+      "asks": [
+        "tenpercentraise and fivepercentraise are the same",
+        "one procedure mails anna and a twin of it mails bob",
+        "two copies that differ only in the color",
+        "one report for january and one for february in code",
+        "hard coded limit of 100 inside"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://www.martinfowler.com/articles/refactoring-2nd-changes.html"
+      ]
+    },
+    {
+      "title": "Replace inheritance with delegation",
+      "aka": [
+        "replace superclass with delegate"
+      ],
+      "plain": [
+        "hold one inside instead of being a kind of it",
+        "my class got forty functions from its parent that make no sense",
+        "stop extending a list just to reuse two methods"
+      ],
+      "definition": "A refactoring step: instead of extending a parent class, keep an object of that class inside and pass it only the calls you want. The same move away from a child class is called replace subclass with delegate.",
+      "sentence": "A playlist isn't a list, it has one, so replace inheritance with delegation and hide the forty extra methods.",
+      "method": "Where a type extends another only to reuse code, hold it as a private part instead and pass on only the calls that make sense.",
+      "prompt": "ShiftRoster extends ArrayList<Shift> in our night nurses' planner, so any code can call clear() or add a shift that overlaps another. Last month something did. Replace inheritance with delegation: ShiftRoster keeps a private list, offers assign(), swap(), forNurse() and a read-only view, and checks overlaps itself. First list every ArrayList method that other code calls on a roster and how you'd cover it. Saving to JSON relies on it being a list, so handle that too.",
+      "use": "code",
+      "asks": [
+        "stack extends arraylist and people can insert in the middle",
+        "java properties and hashtable mistake",
+        "subclass throws unsupported for half of the methods",
+        "my printer extends logger just to print",
+        "undo an extends that was a bad idea"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://www.martinfowler.com/articles/refactoring-2nd-changes.html"
+      ]
+    }
+  ]
+}

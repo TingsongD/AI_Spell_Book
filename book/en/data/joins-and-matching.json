@@ -1,0 +1,599 @@
+{
+  "topic": "Joins and matching",
+  "art": "nodes",
+  "entries": [
+    {
+      "title": "Geocoding",
+      "aka": [
+        "Address geocoding",
+        "Address to coordinates"
+      ],
+      "plain": [
+        "turn street addresses into dots on a map",
+        "get latitude and longitude for a list of places",
+        "find which town a pair of map numbers belongs to"
+      ],
+      "definition": "Turning an address or place name into map coordinates, latitude and longitude, so it can be plotted or measured. Going the other way, from coordinates to an address, is called reverse geocoding.",
+      "sentence": "The geocoding put our Springfield branch in the wrong state, so include the zip code next time.",
+      "method": "Convert each address to latitude and longitude, keep the original text, record how exact each result is, and list addresses that were not found or look wrong.",
+      "prompt": "Write a Python script for 420 plumbing jobs in addresses.csv: id, street, city, state, zip. Do the geocoding with geopy and the Nominatim service, respecting its limit of one request per second and its rule on naming your application. Save lat, lon and the matched address, and cache results so that a rerun doesn't ask twice. Put rows with no result, or a result in another state, in a separate file. Before I run it, tell me what I'd be sending to an outside service, since these are people's homes.",
+      "use": "code",
+      "asks": [
+        "300 customer homes in a spreadsheet and i want pins",
+        "delivery app needs figures like 49.28 and -123.1",
+        "which neighborhoods do our donors live in",
+        "half the shops landed in the ocean off africa"
+      ],
+      "caution": "A pin at 0, 0, in the ocean off West Africa, means the lookup failed."
+    },
+    {
+      "title": "Unique identifier",
+      "aka": [
+        "Unique ID",
+        "Record ID"
+      ],
+      "plain": [
+        "a number that belongs to one customer and nobody else",
+        "tell apart two people with the same name",
+        "give every row its own code"
+      ],
+      "definition": "A code that belongs to exactly one record and never changes, such as an order number. It makes matching tables reliable, which names cannot do because they repeat and get misspelled.",
+      "sentence": "Paint a unique identifier on every ladder, because \"the blue one\" describes six of them.",
+      "method": "Check that each record has its own code with no blanks and no repeats, keep that code unchanged, and use it instead of names for matching.",
+      "prompt": "Our museum hands out 64 radios and key rings to its guards, and the log says things like \"radio near the gift shop\". Design a unique identifier for each item: short enough for a label, easy to read aloud, no meaning that can go out of date, no letters that look like digits. Give the pattern, six examples, and a Google Sheets rule that turns a cell red when an ID is used for two items.",
+      "use": "chat",
+      "asks": [
+        "two john garcias in the club file and their payments got mixed",
+        "should i number my products and how",
+        "email changes so what do i use to know who is who",
+        "excel renumbers everything when i sort"
+      ],
+      "caution": "Row numbers are not IDs: they change as soon as someone sorts the sheet.",
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary",
+        "https://assets.datacamp.com/production/repositories/6317/datasets/2cfd3e0b6dcc39fc26f0f7823173d6e082e56031/Data%20Preparation%20in%20Excel%20-%20Course%20Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Match key",
+      "aka": [
+        "Join key",
+        "Linking column"
+      ],
+      "plain": [
+        "which column do both tables have in common",
+        "what do I use to line up two lists",
+        "connect orders to customers through one shared number"
+      ],
+      "definition": "The column, or set of columns, that lines up rows from two tables. A good one is filled in on both sides, written the same way, and free of repeats in at least one table.",
+      "sentence": "Don't use the email as the match key; half of those crews share one office address.",
+      "method": "Propose which column or combination of columns should line up the two tables, then check it for blanks, repeats and differences in format before using it.",
+      "prompt": "Two exports from an airport lost-luggage desk need to become one table. A: bag tag, flight, flight date, surname, belt. B: claim number, tag, date reported, flight, color of bag. Tag numbers are reused after some months, and 9 percent of claims have no tag. Recommend a match key and a fallback, explain the risk of each, and list what to check before joining.",
+      "use": "chat",
+      "asks": [
+        "sales file and staff file both have badge no",
+        "is zip plus last name enough to pair them",
+        "what has to be the first field before i combine",
+        "supplier spreadsheet calls it item and ours calls it sku"
+      ]
+    },
+    {
+      "title": "Choosing a join type",
+      "aka": [
+        "Join type",
+        "Which join to use"
+      ],
+      "plain": [
+        "do I keep the customers who never bought anything",
+        "should rows without a partner stay or go",
+        "decide what happens to the leftovers when two tables meet"
+      ],
+      "definition": "Deciding which rows survive when two tables are combined: all rows of the first table (left join), only rows found in both (inner), everything (full outer), or only the unmatched (anti).",
+      "sentence": "Before you pick a join type, tell me what should happen to drivers who had no accidents.",
+      "method": "Decide and state which unmatched rows are kept, which are dropped and which are listed, then choose the join that does this and report the row counts.",
+      "prompt": "Help me with choosing a join type, in plain words first. One table lists 85 students at a tiny island school; the other has the nurse's vision checks, supposedly one row for each of 61 students. I need three lists: every student with a result or a blank, only students with a result, and students who still need a check. For each, name the join, the Power Query option and the number of rows to expect. What does it mean if the first list comes back with 88?",
+      "use": "chat",
+      "asks": [
+        "after combining with payments the unpaid members vanished",
+        "left or right or outer what is the difference in normal words",
+        "report should show all 50 schools even those with no data",
+        "power query offers six options and i always click the top one"
+      ]
+    },
+    {
+      "title": "Semi join",
+      "aka": [
+        "Left semi join",
+        "EXISTS filter"
+      ],
+      "plain": [
+        "keep only the rows that also appear in my other list",
+        "show customers who bought at least once",
+        "filter one table by another without adding columns"
+      ],
+      "definition": "Keeping the rows of one table that have at least one match in another, without adding any columns. Unlike a normal join, it never repeats a row when there are several matches.",
+      "sentence": "You don't need their order details, only who ordered, so make it a semi join.",
+      "method": "Keep only rows whose key appears in the other table, add no columns, and confirm that no row is repeated.",
+      "prompt": "SQLite, two tables: customers (id, name, email) and orders (id, customer_id, product, ordered_on). I want each customer who ordered tent pegs at least once since January 1, 2026, listed exactly one time. My inner join returns some people four times, and I hide that with DISTINCT. Rewrite it as a semi join with EXISTS and explain in two sentences why nobody repeats.",
+      "use": "code",
+      "asks": [
+        "from 5000 contacts i only want the people who came to the workshop",
+        "which of our products were ever returned",
+        "throw out everyone not on the guest sheet",
+        "combined the two and now each client is there three times"
+      ]
+    },
+    {
+      "title": "Cross join",
+      "aka": [
+        "Cartesian product",
+        "Cartesian join"
+      ],
+      "plain": [
+        "pair every item in one list with every item in another",
+        "all sizes times all colors",
+        "make a full grid of shops and days"
+      ],
+      "definition": "Pairing every row of one table with every row of another, so 4 sizes and 5 colors give 20 rows. Useful for building complete grids, disastrous when it happens by accident on large tables.",
+      "sentence": "Somebody forgot the join condition, and that accidental cross join kept the server busy all night.",
+      "method": "Build every possible combination of the two lists, state the expected number of rows before running it, and stop if the result would be far too large.",
+      "prompt": "A garden store prints shelf tags for 14 kinds of seed packets in 3 sizes and 2 languages. In Google Sheets, kinds are in A2:A15, sizes in B2:B4, languages in C2:C3. Write one formula that makes a cross join of the three lists, one combination per row, and tell me how many rows to expect. Then explain how the same thing happens by accident in a database query, and how many rows two tables of 3,000 rows would give.",
+      "use": "chat",
+      "asks": [
+        "8 teams on 6 fields and i want each possibility",
+        "query returned 9 million lines from two little lists",
+        "price tags for each shirt in each language",
+        "every nurse against every shift so i can tick boxes"
+      ]
+    },
+    {
+      "title": "Self join",
+      "aka": [
+        "Joining a table to itself"
+      ],
+      "plain": [
+        "the manager is in the same list as the employees",
+        "match a table with a copy of itself",
+        "compare each row with other rows of the same list"
+      ],
+      "definition": "Joining a table to a second copy of itself. It links rows that refer to other rows in the same list, such as employees to their managers, or finds pairs that share something.",
+      "sentence": "Managers are employees too, so one self join gives you both names on the same line.",
+      "method": "Treat the table as two copies with different names, link them through the right columns, and keep rows that have no partner visible.",
+      "prompt": "PostgreSQL table staff: id, name, role, manager_id. The manager is another row in the same table, and Birgit, who runs the plant, has none. Write a self join that lists every person with their manager's name and shows \"no manager\" for Birgit, so nobody disappears. Name the two copies worker and boss, and explain in one line why an inner join would lose Birgit.",
+      "use": "code",
+      "asks": [
+        "staff sheet has boss number but i need the boss's name",
+        "find pairs of products with equal price",
+        "which two members live at one address",
+        "who started earlier than whom in my crew"
+      ]
+    },
+    {
+      "title": "Rolling join",
+      "aka": [
+        "As-of join"
+      ],
+      "plain": [
+        "use the price that was valid on the day of the sale",
+        "match each order to the latest earlier rate",
+        "line up two logs whose times are never exactly equal"
+      ],
+      "definition": "Matching each row to the closest earlier record instead of an exactly equal one, such as the price in force on the sale date. It fits prices, rates and readings that change at irregular times.",
+      "sentence": "The rates change whenever they feel like it, so you want a rolling join, not an exact match.",
+      "method": "For each row, take the most recent earlier record for the same item, never a later one, and flag rows that have no earlier record.",
+      "prompt": "Use pandas merge_asof for this rolling join. The file trips.csv has trip_id, driver, country and left_on; fuel.csv has country, valid_from and price_per_liter in EUR, changed at irregular dates. Each truck trip needs the fuel price in force in that country on the day it left, never a later one. Sort both files as the function requires, match by country, and list trips that start before the first known price. Add a test with three prices and four trips that I can check by eye.",
+      "use": "code",
+      "asks": [
+        "exchange table only has mondays but i got paid on thursday",
+        "diesel cost changes every few weeks which one applied to trip 88",
+        "thermometer log at 9:02 and weather report at 9:00",
+        "what hourly wage did she have when she did that job"
+      ],
+      "source": "https://pandas.pydata.org/docs/reference/api/pandas.merge_asof.html"
+    },
+    {
+      "title": "Range join",
+      "aka": [
+        "Interval join",
+        "Between join"
+      ],
+      "plain": [
+        "match a weight to the price band it falls in",
+        "find which time slot each call belongs to",
+        "link rows when a number lies inside from and to"
+      ],
+      "definition": "Matching rows when a value falls between a start and an end in the other table, instead of being equal. It puts weights into price bands, dates into seasons, or calls into shifts.",
+      "sentence": "There's no ID that links calls to shifts, so do a range join on the start and end times.",
+      "method": "Match each value to the row whose lower and upper limits contain it, state whether the limits themselves are included, and list values that fit none or several.",
+      "prompt": "PostgreSQL. The table noise_readings holds meter_id, read_at and decibels, one row a minute. The table events holds name, starts_at and ends_at for concerts on a square, and two of them overlap. Write a range join that tags each reading with the event running at that moment, start included, end excluded. Keep readings outside any event as \"no event\", and show me how to find readings that matched two events, because those would be counted twice.",
+      "use": "code",
+      "asks": [
+        "parcel of 3.4 kg and the table says 2 to 5 is 9 dollars",
+        "which campaign was running when this lead came in",
+        "age 37 belongs to which insurance group",
+        "at 14:20 who was on duty"
+      ]
+    },
+    {
+      "title": "Mapping table",
+      "aka": [
+        "Crosswalk",
+        "Concordance table"
+      ],
+      "plain": [
+        "a two column list that says old code equals new code",
+        "their product names are different from ours",
+        "translate one system's codes into another's"
+      ],
+      "definition": "A list that links one set of codes or names to another, so files from different systems can be joined. Each row says: this code here equals that code there.",
+      "sentence": "Don't rename anything in the old file, just add the new codes to the mapping table.",
+      "method": "Build a list that pairs every code in the first system with its match in the second, mark doubtful pairs, and list codes without any partner.",
+      "prompt": "Our old supplier closed, and the new one uses other item codes. Old: WG-S, WG-M and WG-L work gloves, TB-1 leather tool belt, TB-2 nylon tool belt, FA-10 first-aid kit for 10 people. New: 4410, 4411 and 4412 gloves in sizes 8, 9 and 10, 5520 nylon tool belt, 7001 first-aid kit for up to 10 people. Make a mapping table with old code, new code, confidence and a note. Don't force a match where there is none, and tell me which pairs to confirm with the supplier.",
+      "use": "chat",
+      "asks": [
+        "supplier calls it WG-L and we say gloves large",
+        "accounting moved to fresh account numbers how do i compare with 2024",
+        "country written as DE here and germany there",
+        "three shops three ways to write the same department"
+      ]
+    },
+    {
+      "title": "Key normalization",
+      "aka": [
+        "Key standardization"
+      ],
+      "plain": [
+        "make the codes look the same before matching",
+        "a123 and A-123 should count as equal",
+        "clean up spaces and capital letters so lists line up"
+      ],
+      "definition": "Writing the matching column the same way in both tables before joining: same case, no stray spaces, same punctuation, same number of digits. Values that mean the same thing then really are equal.",
+      "sentence": "The matches went from 60 to 98 percent after key normalization, and all we did was trim spaces and add zeros.",
+      "method": "Apply the same cleaning to the matching column in both tables, keep the original next to it, and check that no two different values become equal.",
+      "prompt": "Python function normalize_plate(text) for license plates logged at a border crossing: upper case, no spaces, dots or hyphens, and leave the letter O and the digit 0 alone. Use it for key normalization in crossings.csv and permits.csv, both with a column plate, then join them. Keep the raw values. Print how many crossings match before and after, and list different raw permits that end up with the same key. Add five unit tests, including an empty cell.",
+      "use": "code",
+      "asks": [
+        "lookup fails although i can see it in both files",
+        "one sheet has 00412 and the other 412",
+        "phone numbers with plus signs and dashes never pair up",
+        "license plates typed five different ways"
+      ]
+    },
+    {
+      "title": "Match rate",
+      "aka": [
+        "Join rate",
+        "Match coverage"
+      ],
+      "plain": [
+        "how many rows found a partner",
+        "what percent of my list was recognized in the other",
+        "check after combining whether enough lined up"
+      ],
+      "definition": "The share of rows in one table that found a partner in the other, reported after a join. A low or uneven figure shows that keys are dirty or that a whole group is missing.",
+      "sentence": "Always give me the match rate too, because a tidy table with a third of the rows blank has fooled me before.",
+      "method": "After combining, report how many rows from each side found a partner, as a count and a percentage, split by the groups that matter.",
+      "prompt": "Tax preparer here. I joined 1,250 client folders to the payment list and 1,175 matched. By office: north 610 of 620, south 540 of 555, island 25 of 75. Work out the match rate overall and per office, tell me what the overall figure hides, and give the three most likely causes for the odd one out, each with a quick check.",
+      "use": "chat",
+      "asks": [
+        "uploaded 2000 emails and the ad site knew 1240 of them",
+        "is 87 good enough or do i have a problem",
+        "merged with the census and must say how well it went",
+        "half of the invoices came back empty after the vlookup"
+      ]
+    },
+    {
+      "title": "Unmatched rows",
+      "aka": [
+        "Leftover rows",
+        "Unmatched records"
+      ],
+      "plain": [
+        "list everything that found no partner",
+        "who is in the shipping file but not in the orders",
+        "show me what is left over after matching"
+      ],
+      "definition": "Records that find no partner when two tables are joined. Each one has a reason, such as a typo, a late entry or a missing source, so they are listed and explained instead of dropped.",
+      "sentence": "Send me the unmatched rows first; the ones that line up don't worry me.",
+      "method": "List every record without a partner from both sides, group them by likely reason, and count how many rows and how much value each group holds.",
+      "prompt": "A scrapyard pays its suppliers by weigh ticket. After joining last month's tickets to the payments I have 31 unmatched rows: 22 tickets without a payment, worth $8,140, and 9 payments without a ticket, worth $2,960. Suggest likely reasons for each side and sort them into harmless, needs a phone call and possible fraud. What should the owner look at first?",
+      "use": "chat",
+      "asks": [
+        "37 invoices do not belong to any client what now",
+        "bank shows deposits that our books have never heard of",
+        "why are these names blank after the merge",
+        "badges that fit no employee"
+      ]
+    },
+    {
+      "title": "Silent row loss",
+      "aka": [
+        "Rows dropped by the join",
+        "Lost records"
+      ],
+      "plain": [
+        "rows vanished and nobody noticed",
+        "the total got smaller after I combined the tables",
+        "no error message but some customers are gone"
+      ],
+      "definition": "Rows disappearing in a join or filter without any error or warning. Totals shrink, the result still looks tidy, and only a row count before and after each step reveals it.",
+      "sentence": "Classic silent row loss: the join threw out every order without a store number and never said a word.",
+      "method": "Print the number of rows and one control total before and after every step, and stop with a clear message if rows disappear without a reason.",
+      "prompt": "Check build_report.py for silent row loss. It reads shipments.csv (48,210 rows), merges depots.csv on depot_code with the pandas default, drops rows without a weight, removes returned goods, then sums kilos by country. The yearly total is 4 percent too low. Log the row count and total kilos after each step, switch the merge to a left join with indicator=True, and raise a clear error if a merge changes the number of shipments. Keep the output format, and tell me which step you suspect first.",
+      "use": "code",
+      "asks": [
+        "started with 4812 lines and ended with 4390",
+        "revenue in the new report is 6 percent under the old version",
+        "members with no phone disappeared from the mailing",
+        "it threw out blanks and never told me"
+      ]
+    },
+    {
+      "title": "List comparison",
+      "aka": [
+        "Compare two lists",
+        "Diff two lists"
+      ],
+      "plain": [
+        "what is in one list but not in the other",
+        "which names are on both sheets",
+        "see who was added and who was removed"
+      ],
+      "definition": "Sorting the items of two lists into three groups: in both, only in the first, only in the second. It shows what was added, removed or forgotten.",
+      "sentence": "Do a list comparison with last month's roster and call everyone who dropped off.",
+      "method": "Compare the two lists and return three groups, in both, only in the first and only in the second, with a count for each and near-matches shown separately.",
+      "prompt": "Two supply lists for the same storm shelter. A: first-aid kit, 40 blankets, water, flashlight batteries, can opener, diapers, radio. B: radio, blankets, drinking water, folding chairs, first aid box, diapers, phone chargers. Make a list comparison: in both, only in A, only in B. Treat different wording for the same thing as a match, but show me those pairs so I can object.",
+      "use": "chat",
+      "asks": [
+        "last year's members against this year's who left",
+        "stock on the shelf and stock in the computer do not agree",
+        "two caterers sent menus what do they share",
+        "old phone contacts and new phone contacts"
+      ]
+    },
+    {
+      "title": "Similarity score",
+      "aka": [
+        "String similarity"
+      ],
+      "plain": [
+        "a number for how alike two names are",
+        "is Jon Smyth close enough to John Smith",
+        "how much do these two spellings look the same"
+      ],
+      "definition": "A number, often from 0 to 1, for how alike two pieces of text are. You choose a threshold above which a pair counts as the same, and check the doubtful middle by hand.",
+      "sentence": "Pairs with a similarity score between 0.75 and 0.9 go to Winston, who knows the suppliers by heart.",
+      "method": "Give every candidate pair a score for how alike the texts are, sort by it, and show examples just above and just below the cut-off.",
+      "prompt": "A map maker has 2,300 place names typed from old maps and a modern list of 9,000. Using Python and rapidfuzz, find the three best candidates for each old name with a similarity score from token_sort_ratio, ignoring case and accents for the comparison only. Write a CSV with the pair, the score and an empty column for my decision. Then print 10 random pairs scoring 70 to 80 and 10 scoring 85 to 95, so I can choose the cut-off from real cases.",
+      "use": "code",
+      "asks": [
+        "0.86 for two street names should i accept",
+        "it is clearly one company but typed differently",
+        "where do i draw the line between same and not the same",
+        "excel add in gave each pair a percentage"
+      ],
+      "caution": "A high score is not proof: \"Room 12\" and \"Room 13\" look almost the same."
+    },
+    {
+      "title": "Deterministic and probabilistic matching",
+      "aka": [
+        "Deterministic matching",
+        "Probabilistic matching",
+        "Exact and probabilistic matching"
+      ],
+      "plain": [
+        "match only when the number is identical or weigh several clues",
+        "are these two patient files the same person",
+        "no shared ID, only name and birthday and address"
+      ],
+      "definition": "Two ways to decide whether records belong together. Deterministic matching links them only when chosen fields agree exactly; probabilistic matching weighs how strongly several fields agree, even with errors in some.",
+      "sentence": "With a clean member number, deterministic matching is enough; save the scoring for the handwritten forms.",
+      "method": "Link records first where a reliable ID agrees exactly, then score the rest on several fields together, and report how many links each method made.",
+      "prompt": "Explain deterministic and probabilistic matching to a school nurse who must combine two health registers with no shared student number. Use three pairs: same name and birth date, different street; same birth date and phone, surname Olsen and Olson; same name, birth dates one year apart. For each pair, say what a strict rule would do and what weighing the clues would do. Then recommend an order of steps, and say which links a person must check, because a wrong one could put an allergy in the wrong child's file.",
+      "use": "chat",
+      "asks": [
+        "clinic merged with another and both have their own cards",
+        "same birthday and street but the surname changed after a wedding",
+        "government file has tax numbers and ours does not",
+        "how sure can i be that it is one human"
+      ],
+      "source": "https://moj-analytical-services.github.io/splink3_legacy_docs/topic_guides/theory/probabilistic_vs_deterministic.html"
+    },
+    {
+      "title": "False match and missed match",
+      "aka": [
+        "False match",
+        "Missed match",
+        "Overmatching and undermatching"
+      ],
+      "plain": [
+        "two different people got merged into one",
+        "the same person is still in my list twice",
+        "which mistake is worse when pairing records"
+      ],
+      "definition": "The two errors of record matching. A false match joins records of two different things; a missed match leaves records of the same thing apart. A looser rule trades fewer of one for more of the other.",
+      "sentence": "One false match here sends a bill to the wrong family, so I'd rather live with a few duplicates.",
+      "method": "Estimate both kinds of matching error from a checked sample, say which one costs more in this case, and set the rule accordingly.",
+      "prompt": "In a locksmith's customer file I checked 200 pairs that the software linked and 200 it compared but left apart. Of the linked pairs, 14 were two different households; of the others, 6 were really the same. Explain false match and missed match with these results, give both as percentages, and say what they don't tell me about pairs that were never compared. A wrong link could show a stranger someone's key code; a missed one only means a second postcard. Should the rule be stricter or looser?",
+      "use": "chat",
+      "asks": [
+        "father and son with one name now share one bill",
+        "strict settings leave hundreds of repeats",
+        "loosened it and a stranger got somebody's letter",
+        "how many wrong links can i live with"
+      ]
+    },
+    {
+      "title": "Match blocking",
+      "aka": [
+        "Blocking in record linkage",
+        "Record blocking"
+      ],
+      "plain": [
+        "only compare people in the same zip code",
+        "matching two big lists takes forever",
+        "cut down the number of pairs before comparing"
+      ],
+      "definition": "Comparing only records that already share something simple, such as zip code or birth year, instead of every possible pair. Large matching jobs become fast, but pairs that differ in that field are never compared.",
+      "sentence": "Without match blocking that's six billion comparisons; with the zip code it's done before lunch.",
+      "method": "Compare only pairs that share a simple field, run a second pass with a different field, and report how many comparisons each pass needs.",
+      "prompt": "My Python script compares every row of donors_a.csv (40,000) with every row of donors_b.csv (55,000) and never finishes. Add match blocking with the recordlinkage library: a first pass on zip code, a second on the first three letters of the surname plus birth year, then the union of both sets of pairs. Print the number of pairs per pass next to the full 2.2 billion. Explain which true matches would slip through both passes.",
+      "use": "code",
+      "asks": [
+        "80000 against 80000 would run until christmas",
+        "computer freezes when it checks each name with each other name",
+        "do i really need to test a farm in texas against one in ohio",
+        "group by first letter to go faster"
+      ],
+      "listed": [
+        "https://openrefine.org/docs/technical-reference/clustering-in-depth"
+      ]
+    },
+    {
+      "title": "Manual match review",
+      "aka": [
+        "Clerical review",
+        "Human match review"
+      ],
+      "plain": [
+        "a person looks at the pairs the computer is not sure about",
+        "decide by hand on the doubtful ones in the middle",
+        "let someone check before two records become one"
+      ],
+      "definition": "Letting a person judge the pairs a matching program is unsure about, the gray zone between clear yes and clear no. Decisions and reasons are written down so the rules can be improved.",
+      "sentence": "Leave the top and bottom scores alone; clerical review is only for the middle pile.",
+      "method": "Accept clear matches, reject clear mismatches, and put the uncertain middle into a list with both records side by side, a decision column and a reason column.",
+      "prompt": "Two volunteers, Salma and Kwame, will do a manual match review of 140 uncertain pairs in a charity's member lists. Design the review sheet: which details to show side by side, the allowed answers, and at most six reason codes. Both judge the same 30 pairs first: explain how to compare their answers and what to do if they agree on fewer than 25. Add three lines on handling members' personal details with care.",
+      "use": "chat",
+      "asks": [
+        "120 maybes left and i have one afternoon",
+        "who says if acme ltd and acme limited are one company",
+        "software gives 60 to 80 percent and now what",
+        "volunteers will go through the list what do they need on the screen"
+      ]
+    },
+    {
+      "title": "Data blending",
+      "aka": [
+        "Blended data"
+      ],
+      "plain": [
+        "add up each source first and then put them side by side",
+        "combine ad costs with sales in one chart",
+        "two systems only share the month"
+      ],
+      "definition": "Combining data from several sources after each has been added up to the same level, such as month or region. It avoids joining raw rows, which would repeat and inflate the numbers.",
+      "sentence": "Use data blending by week, because the ad costs and the orders have nothing else in common.",
+      "method": "Add up each source to the same level first, such as day or region, then line the summaries up side by side and compare each total with its source.",
+      "prompt": "Hand cream for gardeners sells online and at garden fairs. I have daily ad spend for 3 campaigns, single web orders with time stamps, and fair sales that arrive once a month on paper. I want one chart of cost and sales. Explain why data blending by month fits, why joining ad rows to order rows would count the spend several times, and sketch the three summary tables with column names. Which questions can this chart not answer?",
+      "use": "chat",
+      "asks": [
+        "budget is per quarter and sales are per receipt",
+        "looker studio shows ten times the real cost after i linked them",
+        "facebook spend here and shop orders there on one page",
+        "website visits and phone calls by city together"
+      ],
+      "source": "https://help.tableau.com/current/pro/desktop/en-us/multiple_connections.htm"
+    },
+    {
+      "title": "First non-blank value",
+      "aka": [
+        "COALESCE",
+        "Fallback value"
+      ],
+      "plain": [
+        "use the cell phone and if it is empty use the home phone",
+        "take whichever column is filled in",
+        "fill gaps from a second source"
+      ],
+      "definition": "Taking the first filled entry from several columns in a fixed order, such as mobile, then home, then work phone. Databases do this with COALESCE; a spreadsheet needs a short formula.",
+      "sentence": "For the badge, take the first non-blank value of nickname, first name and surname.",
+      "method": "Check the columns in the stated order, take the first one that holds a real value, and add a note showing which column it came from.",
+      "prompt": "Phone list of 480 volunteers in Excel 365: mobile in C, home in D, work in E. Many cells are empty, some hold only a space, and a few say \"none\". Write a formula for column F that returns the first non-blank value in that order, treating a space and \"none\" as empty, and \"no phone\" if nothing is left.",
+      "use": "chat",
+      "asks": [
+        "preferred name else legal name for the badges",
+        "three price fields and only one has something",
+        "show the actual delivery day or the planned one if there is none",
+        "so many nested ifs just to skip empties"
+      ],
+      "caution": "A cell with a space, or with a formula that returns empty text, looks blank but is not."
+    },
+    {
+      "title": "Consolidate workbooks",
+      "aka": [
+        "Workbook consolidation",
+        "Roll up sheets"
+      ],
+      "plain": [
+        "add up the same sheet from five branches",
+        "one total from everybody's monthly file",
+        "collect identical forms from many offices into one"
+      ],
+      "definition": "Bringing same-shaped sheets from several people, places or months into one combined table or total. It works only if every file keeps the same layout, so check that before adding anything up.",
+      "sentence": "I consolidate workbooks from nine depots every month, and it's always the one with the extra row that hurts.",
+      "method": "Check that all files have the same columns and units, stack them with a column naming the source file, then total and compare with each original.",
+      "prompt": "Every month five recycling plants each send me an Excel file with the same table: material, tons collected, tons rejected, 14 materials. Show me how to consolidate workbooks like these with Power Query from one folder, so that next month I only drop in new files and press refresh. Take the plant's name from the file name, check that every plant has exactly 14 rows, and finish with total tons per plant so I can compare them with the originals.",
+      "use": "chat",
+      "asks": [
+        "twelve stores email me excel on the 3rd",
+        "each region filled in the budget template and i copy by hand",
+        "sum b7 over all tabs",
+        "someone inserted a line and now everything is shifted"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary"
+      ]
+    },
+    {
+      "title": "Table relationship",
+      "aka": [
+        "Data model relationship"
+      ],
+      "plain": [
+        "connect two tables so one report can use both",
+        "link customers and orders without merging them",
+        "tell the pivot table how my lists belong together"
+      ],
+      "definition": "A defined link between two tables through a shared key, usually one row on one side and many on the other. Reports can then use fields from both while the tables stay separate.",
+      "sentence": "Create the table relationship on product code first, otherwise the pivot repeats the grand total on every line.",
+      "method": "Keep the tables separate and link them through a key that is unique on one side, then test that totals by group add up to the whole.",
+      "prompt": "A frozen dumpling wholesaler has two Excel tables: Sales (date, item code, quantity, amount, 22,000 rows) and Items (item code, name, category, 310 rows). I want a pivot table with sales by category. Walk me through creating the table relationship in the data model, say which side is the \"one\" side, and what happens if an item code appears twice in Items.",
+      "use": "chat",
+      "asks": [
+        "power bi drew a line between two boxes what is it",
+        "identical grand total on every row after adding the second list",
+        "stop using 40000 vlookups and use the data model",
+        "one client with lots of invoices how do i set that up"
+      ]
+    },
+    {
+      "title": "Merge or append",
+      "aka": [
+        "Merge and append",
+        "Join or stack",
+        "Merge queries",
+        "Append queries"
+      ],
+      "plain": [
+        "add columns from the other table or add its rows below",
+        "put January under December",
+        "should the second file go beside or underneath"
+      ],
+      "definition": "Two ways to combine tables. Merging adds columns by matching rows on a key; appending adds rows underneath, for tables with the same columns. Mixing them up gives blank cells or doubled rows.",
+      "sentence": "Merge or append, which one is it: are these new customers, or new facts about the old ones?",
+      "method": "Check whether the second table holds more records or more facts about the same records, then add rows or columns accordingly and compare the row count.",
+      "prompt": "For each case, tell me merge or append, name the key if there is one, and say how many rows I should end up with. 1: January orders (310 rows) and February orders (284), same columns. 2: those 594 orders and a list of 120 customers with addresses. 3: 90 car seats, one row per serial number, and a recall list with 7 of those serial numbers. 4: attendance sheets of three classes with 22, 25 and 19 students, same columns.",
+      "use": "chat",
+      "asks": [
+        "two lists and i do not know which button in power query",
+        "2025 sheet plus 2026 sheet into a long one",
+        "need the phone number from file b next to the name in file a",
+        "pasted it at the bottom and everything doubled"
+      ],
+      "listed": [
+        "https://healthdatalab.usc.edu/data-terms-glossary/"
+      ]
+    }
+  ]
+}

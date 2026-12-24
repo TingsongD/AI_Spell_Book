@@ -1,0 +1,724 @@
+{
+  "topic": "Latency, cost and capacity",
+  "art": "clock",
+  "entries": [
+    {
+      "title": "Time to first token",
+      "aka": [
+        "TTFT"
+      ],
+      "plain": [
+        "how long i stare at an empty box before the answer starts",
+        "the pause between pressing enter and the first word",
+        "why does it take so long to begin typing"
+      ],
+      "definition": "The delay between sending a request and seeing the first piece of the answer. It decides whether a chat feels quick or stuck, and it grows with long prompts, busy servers and hidden thinking.",
+      "sentence": "Total time is fine, it's the time to first token that makes guests think the chat has frozen.",
+      "method": "Show something useful as early as possible, measure the wait before the first words separately from the total time, and keep the prompt short.",
+      "prompt": "Guests at our hotel stare at an empty chat box for four seconds. Measure time to first token apart from total time. In bench.ts, send the 30 questions in questions.json to the streaming endpoint, one by one, and log when the request leaves, when the first text arrives and when it ends. Repeat without the long house-rules prompt. Print median and slowest for both runs, then tell me whether prompt length is to blame.",
+      "use": "code",
+      "asks": [
+        "spinner turns for four seconds before the bot says anything",
+        "long prompts make it sit there before replying",
+        "caller hears silence before the voice begins",
+        "how do i make our chat feel snappy at the start"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Inter-token latency",
+      "aka": [
+        "ITL",
+        "time per output token",
+        "TPOT"
+      ],
+      "plain": [
+        "the little gaps between words while it is typing",
+        "the answer comes out in stutters",
+        "how steadily the text flows once it has started"
+      ],
+      "definition": "The average time between one generated token and the next, once an answer has begun. Small, even gaps make text flow; large or uneven ones make it stutter, which matters most when the answer is read aloud.",
+      "sentence": "The first word comes quickly, but inter-token latency jumps at lunchtime and the voice starts to stutter.",
+      "method": "Measure the average and the worst gap between generated tokens while many people use the system, not only when it is quiet.",
+      "prompt": "Park rangers hear our assistant's answers read aloud while it is still writing. Speech uses about four tokens a second. Inter-token latency is 45 milliseconds with one user and 310 with forty. Convert both to tokens per second. Will the voice keep up? Assuming the delay grows in a straight line, at how many users does it begin to stutter? Show the math and suggest three things to try, cheapest first.",
+      "use": "chat",
+      "asks": [
+        "reply freezes for a moment in the middle of a sentence",
+        "words arrive in bursts like a bad phone line",
+        "our voice bot sounds choppy because text comes unevenly",
+        "milliseconds for each following word on my gpu"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/"
+      ]
+    },
+    {
+      "title": "Tail latency",
+      "aka": [
+        "p95 latency",
+        "p99 latency"
+      ],
+      "plain": [
+        "most answers are quick but a few take forever",
+        "how bad is it for the unluckiest users",
+        "the slowest few out of every hundred"
+      ],
+      "definition": "How long the slowest few percent of requests take, usually given as p95 or p99: the time that 95 or 99 out of 100 requests stay under. An average hides these waits, but users remember them.",
+      "sentence": "The average is 1.2 seconds, but look at the tail latency: one request in a hundred takes nineteen.",
+      "method": "Report the median, the 95th and the 99th percentile of response time, and explain what the slowest requests have in common.",
+      "prompt": "Paulo says the locksmith dispatch app is fast, 1.2 seconds on average. The locksmiths say it hangs. Settle it by looking at tail latency. From requests.csv (time, route, milliseconds), use pandas to print median, p95 and p99 for each route and hour of the day. List the ten slowest requests and what they share. Suggest a timeout that won't make the busy hour worse.",
+      "use": "code",
+      "asks": [
+        "average is 200 ms but some shoppers wait nine seconds",
+        "dashboard looks great yet one in a hundred complains",
+        "checkout hangs only for a handful of people",
+        "why is the average hiding our worst cases"
+      ],
+      "listed": [
+        "https://costhawk.ai/glossary"
+      ]
+    },
+    {
+      "title": "Latency budget",
+      "aka": [
+        "response time budget"
+      ],
+      "plain": [
+        "each step only gets so many milliseconds",
+        "split the total waiting time between the parts",
+        "how slow may our search be if the answer must come in two seconds"
+      ],
+      "definition": "A limit on total waiting time, divided among the parts of a system, such as search, model and database. Each part must stay within its share, so you can see which one is too slow.",
+      "sentence": "Safety checks eat 200 milliseconds of the latency budget, which leaves the model barely a second.",
+      "method": "Split the allowed response time across every step, measure each one, and flag any step that exceeds its share.",
+      "prompt": "The repair hotline at our wind farm must start talking within 900 ms after a caller stops. Measured now: end-of-speech detection 300 ms, transcription 180, fault-code lookup 420, the model's first words 380, voice synthesis 150. Add that up, then build a latency budget: current time, target and one idea per step, totaling 850 ms with 50 in reserve. Start with changes that don't make the answers worse, such as running the lookup in parallel.",
+      "use": "chat",
+      "asks": [
+        "voice bot leaves awkward gaps which bit should we speed up",
+        "users give up after three seconds where do we cut",
+        "the lookup eats half of it and the llm the rest",
+        "checkout must finish before people leave",
+        "api call plus safety check adds up to forever"
+      ],
+      "caution": "Budget for slow cases such as the 95th percentile. Averages hide the waits that annoy people."
+    },
+    {
+      "title": "Perceived latency",
+      "aka": [
+        "perceived performance"
+      ],
+      "plain": [
+        "it feels slow even though it isn't",
+        "make the wait feel shorter without a faster computer",
+        "show something while people wait"
+      ],
+      "definition": "How long a delay seems to the person, which can differ from the time on the clock. Seeing the first words, an honest note about what is happening or a partial result makes the same delay easier to bear.",
+      "sentence": "We didn't touch the server, just streamed the text, and the complaints about perceived latency stopped.",
+      "method": "Show an honest sign of activity at once, stream partial results as they arrive, and keep the interface usable while the work continues.",
+      "prompt": "In our Vue app for comparing shower grab rails, the AI answer takes about 7 seconds and we can't speed up the model. Improve the perceived latency: within 200 ms of the click say what is really happening (\"Reading 14 spec sheets\"), stream the text as it arrives, and keep Cancel reachable. Announce status changes to screen readers. Add tests for slow and failed requests.",
+      "use": "code",
+      "asks": [
+        "visitors stare at a spinner and close the tab",
+        "answers take eight seconds can i keep them from getting bored",
+        "should text appear bit by bit",
+        "our app is quick on paper but reviews call it sluggish",
+        "loading screen ideas for a report that needs a minute"
+      ],
+      "caution": "Don't invent progress. A bar that sticks at 99 percent costs more trust than a plain wait."
+    },
+    {
+      "title": "Tokens per second",
+      "aka": [
+        "TPS",
+        "output speed",
+        "generation speed"
+      ],
+      "plain": [
+        "how quickly the words pour out once it starts",
+        "is this one a fast writer or a slow one",
+        "how long will a two thousand word answer take"
+      ],
+      "definition": "How many new tokens a model writes each second. Seen by one user, it is how fast an answer pours out; added up over all users, it is how much a server can produce. Say which one you mean.",
+      "sentence": "At 35 tokens per second it writes faster than I read, so for chat we don't need the bigger machine.",
+      "method": "Say how fast the output must appear for this use, and test short and long answers under the same load before choosing a model.",
+      "prompt": "Is 35 tokens per second fast enough? Shirin runs a food truck and has three jobs: reading replies as they appear, waiting for a 2,000-word menu translation, and making 500 allergy labels overnight. Assume 1.3 tokens per word and a reader who manages four words a second. Do the sums, then say which job deserves a faster model.",
+      "use": "chat",
+      "asks": [
+        "how fast does my graphics card spit out text",
+        "12 a second on my mac is that good",
+        "compare the writing pace of two models",
+        "chat crawls slower than i can read",
+        "time to produce a ten page story"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://inferencex.semianalysis.com/glossary"
+      ]
+    },
+    {
+      "title": "Goodput",
+      "aka": [],
+      "plain": [
+        "how many people get an answer quickly enough to be happy",
+        "count only the requests that were fast enough",
+        "busy server but nobody gets a decent speed"
+      ],
+      "definition": "The number of requests per second that finish within your speed targets, such as a first word within one second. Throughput counts every finished request; this counts only those that users would call fast enough.",
+      "sentence": "Throughput still climbs at 30 requests a second, but goodput falls off a cliff after 18, so that's our limit.",
+      "method": "Set clear speed targets first, then count only the requests that meet all of them, and find the load at which that number stops rising.",
+      "prompt": "Find the point where our vLLM server gets busy but useless. Write loadtest.py that runs 2, 4, 8, 16 and 32 requests per second for five minutes each with the prompts in sample.jsonl. A request counts as good if the first token arrives within 800 ms and later tokens average under 60 ms. Plot throughput and goodput on one chart, mark the peak of goodput, and recommend a safe limit with 20 percent spare room.",
+      "use": "code",
+      "asks": [
+        "server handles 50 a second but most are too late to matter",
+        "how many served customers were actually served on time",
+        "raising the batch size made totals rise and people angry",
+        "measure useful output and not just volume"
+      ],
+      "source": "https://docs.nvidia.com/aiperf/latest/tutorials/metrics-analysis/benchmark-goodput-with-ai-perf"
+    },
+    {
+      "title": "Concurrency",
+      "aka": [
+        "concurrent requests",
+        "simultaneous requests",
+        "concurrent sessions"
+      ],
+      "plain": [
+        "how many people can use it at the same moment",
+        "what happens when the whole class presses the button together",
+        "doing several jobs at once instead of one after another"
+      ],
+      "definition": "The number of requests being handled at the same moment. It isn't the same as requests per minute: long answers overlap and pile up. Providers often set a limit, and extra requests must wait or fail.",
+      "sentence": "Our plan allows a concurrency of twenty, so the twenty-first student gets an error unless we queue.",
+      "method": "Limit how many requests run at the same moment, put the rest in a queue, and show waiting users their place in line.",
+      "prompt": "At ten o'clock, 90 students in a high school gym will press \"Ask\" within a few seconds. Each answer takes 8 seconds and our plan allows a concurrency of 20. How long do the first, the fiftieth and the last student wait? Compare three free fixes: a visible queue, shorter answers, or one question per group of three. Pick one for tomorrow.",
+      "use": "chat",
+      "asks": [
+        "thirty pupils log in together and the site dies",
+        "429 error when i send 20 calls together",
+        "how many chats can one gpu juggle",
+        "black friday crowd all asking the bot at noon",
+        "run ten downloads side by side"
+      ],
+      "listed": [
+        "https://inferencex.semianalysis.com/glossary"
+      ]
+    },
+    {
+      "title": "Provisioned throughput",
+      "aka": [
+        "reserved capacity",
+        "dedicated capacity"
+      ],
+      "plain": [
+        "pay a fixed fee so there is always room for us",
+        "stop getting too busy errors at peak time",
+        "rent our own slice of the ai provider's machines"
+      ],
+      "definition": "Paying a provider a fixed price for a guaranteed amount of processing, instead of sharing a pool and paying per use. You get steady speed and fewer \"too busy\" errors, but you pay even when nobody is using it.",
+      "sentence": "Provisioned throughput pays off for the daytime load; leave the night jobs on pay-per-use.",
+      "method": "Compare paying per use with reserving fixed capacity, using my busiest hour, my quietest hour and the break-even point.",
+      "prompt": "Should we move to provisioned throughput? Today we pay per token, about $7,400 a month. A reserved unit costs $5,200 a month, handles 300,000 tokens a minute and needs a six-month contract. Our traffic: around 250,000 a minute on weekdays from 8 to 6, peaks of 420,000 on Mondays, almost nothing at night. Show the sums for all reserved, all pay-per-use and a mix. Say what happens to users at the Monday peak and which of my numbers matters most.",
+      "use": "chat",
+      "asks": [
+        "our bot gets throttled every weekday at nine",
+        "can we book gpu power in advance for the holiday rush",
+        "monthly flat rate from azure or bedrock instead of per call",
+        "need steady speed for a call center contract"
+      ],
+      "listed": [
+        "https://costhawk.ai/glossary"
+      ]
+    },
+    {
+      "title": "Serverless inference",
+      "aka": [
+        "on-demand inference",
+        "pay-per-token API"
+      ],
+      "plain": [
+        "use an ai without renting a computer for it",
+        "pay only when somebody actually asks something",
+        "i don't want to look after a server"
+      ],
+      "definition": "Calling a model on a provider's machines without renting or managing any yourself. You pay for what you use and nothing while it sits idle; in return you accept shared limits and sometimes a slow first call.",
+      "sentence": "It gets thirty questions a day, so serverless inference beats a machine that hums all night for nothing.",
+      "method": "Avoid always-on machines for light or uneven use, plan for a slow first call after a quiet spell, and estimate the monthly cost.",
+      "prompt": "Rangers photograph tree bark about 30 times a day, mostly between 7 and 9 in the morning, and our 400 MB classifier runs on a GPU server that costs money around the clock. Move it to serverless inference. Write the handler in Python so that the model loads once per container, not once per call, and make the app show \"waking up\" during a slow start. Compare monthly cost for both setups and list the prices you assumed.",
+      "use": "code",
+      "asks": [
+        "my little app has ten visitors a day but a gpu costs 900 monthly",
+        "just give me a key and bill me per request",
+        "call llama over the internet and own no hardware",
+        "first request after lunch takes ages to wake up"
+      ],
+      "listed": [
+        "https://costhawk.ai/glossary"
+      ]
+    },
+    {
+      "title": "Batch inference",
+      "aka": [
+        "batch API",
+        "offline inference",
+        "asynchronous batch processing"
+      ],
+      "plain": [
+        "run thousands of items overnight instead of one by one",
+        "i don't need the answers right away so make it cheaper",
+        "send one big file of requests and collect the results later"
+      ],
+      "definition": "Sending many requests to a model together and collecting the results later, when nobody is waiting on screen. Providers often charge less for it, because they can fit the work into quiet hours.",
+      "sentence": "Nobody reads those labels before Monday, so send them through batch inference and halve the bill.",
+      "method": "Split the work into jobs that someone is waiting for and jobs that can finish overnight, and group the second kind into one large run.",
+      "prompt": "A soil laboratory has 48,000 old field notes to tag with soil type, depth and acidity. Nobody needs them before Monday. Write a batch inference script in Python: build JSONL files of 5,000 requests, each with a stable ID, submit them to the provider's batch endpoint, check every ten minutes and save results as they come. A rerun must skip finished IDs. Put failures in failed.jsonl with the reason. Try 50 notes first and print the expected cost before the full run.",
+      "use": "code",
+      "asks": [
+        "translate 20000 product pages by tomorrow morning at half the cost",
+        "is there a discount if i can wait a day",
+        "upload a jsonl and download answers at breakfast",
+        "night job that tags every photo in the archive"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://costhawk.ai/glossary"
+      ]
+    },
+    {
+      "title": "Prompt caching",
+      "aka": [
+        "context caching",
+        "prefix caching"
+      ],
+      "plain": [
+        "stop paying full price for the same long instructions every time",
+        "the ai remembers the beginning of the prompt it already processed",
+        "reuse the manual we send with each question"
+      ],
+      "definition": "Saving the work a model has already done on the beginning of a prompt, so that the next request with exactly the same beginning is cheaper and starts sooner. Anything after the first difference is processed from scratch.",
+      "sentence": "Move the date to the bottom; it changes daily and wrecks prompt caching for the whole manual above it.",
+      "method": "Put everything that stays the same at the start, word for word identical each time, and everything that changes at the very end.",
+      "prompt": "We send the same 9,000-token repair manual with every question about sewing machines. Rework build_prompt() so that prompt caching can do its job: rules, manual and examples first, then date, customer name and question. Something near the top changes on every call; find it. Log cached and uncached tokens. Test that the first 9,000 tokens are identical for two different customers.",
+      "use": "code",
+      "asks": [
+        "we paste the same 40 page handbook into each call and it gets expensive",
+        "second message in the chat replies faster than the first why",
+        "keep the system text at the top so it bills less",
+        "mark the fixed block so claude does not charge it again"
+      ],
+      "caution": "A single changed character near the top makes everything after it count as new.",
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding",
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "Cache hit rate",
+      "aka": [
+        "cache hit ratio",
+        "prefix cache hit rate"
+      ],
+      "plain": [
+        "how often we could reuse work instead of doing it again",
+        "what share of requests came from the saved copy",
+        "why did our savings suddenly disappear"
+      ],
+      "definition": "The share of requests, or of input tokens, that could be served from saved work instead of being computed again. A high share means lower cost and faster starts; a sudden drop usually means something in the prompt changed.",
+      "sentence": "When the cache hit rate drops overnight, look at line one of the prompt before you blame the provider.",
+      "method": "Track what share of work is reused, for each type of request, and check what changed whenever that share drops.",
+      "prompt": "Our prompt cache hit rate fell from 84 to 31 percent on Tuesday, and the bill doubled. Three things changed that day. A new tool joined the tool list. The customer's name moved into the opening line. Saved prompts now expire after five minutes, not an hour. Rank these suspects, explain how each could cause the drop, and give me one quick test for each.",
+      "use": "chat",
+      "asks": [
+        "dashboard shows only 12 percent reused since we put the date at the top",
+        "how do i check whether the discount is really kicking in",
+        "reads versus writes in the usage report",
+        "bill doubled after somebody edited the first line"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://inferencex.semianalysis.com/glossary"
+      ]
+    },
+    {
+      "title": "Semantic caching",
+      "aka": [
+        "similar-question cache"
+      ],
+      "plain": [
+        "people ask the same thing in different words so reuse the answer",
+        "don't call the ai again for a question we already answered",
+        "spot that two questions mean the same"
+      ],
+      "definition": "Saving answers and reusing one when a new question means the same thing, even if the words differ. It compares meaning with embeddings, so \"When do you open?\" can reuse the answer to \"What are your hours?\"",
+      "sentence": "Half the questions are about opening hours, so semantic caching would spare us thousands of calls.",
+      "method": "Reuse a saved answer only when the new question means exactly the same, and never for personal, dated or account-specific questions.",
+      "prompt": "Add semantic caching in front of our museum map shop's question bot (FastAPI, Postgres with pgvector). Save each question's embedding with its answer, and reuse the answer above a similarity threshold. Never cache anything with an order number, a price or a date. Entries expire after seven days. Before we pick the threshold, run the 400 question pairs in pairs.csv, marked same or different, and show wrong matches at 0.85, 0.90 and 0.95.",
+      "use": "code",
+      "asks": [
+        "what time do you open and when are you open need one stored reply",
+        "my faq bot pays again for every rephrased question",
+        "keep old replies and look for a near twin first",
+        "two shoppers got each others answer because the wording was close"
+      ],
+      "caution": "\"Open on Monday?\" and \"Open on Sunday?\" look almost identical to it, so test near misses.",
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Response caching",
+      "aka": [
+        "exact-match caching"
+      ],
+      "plain": [
+        "save the reply and reuse it when somebody asks the identical question",
+        "why pay twice for the same answer",
+        "hand back the stored result"
+      ],
+      "definition": "Saving an answer and returning the saved copy when exactly the same request comes again, instead of running the model twice. It is fast and nearly free, but any change in wording misses the cache.",
+      "sentence": "Turn on response caching for the FAQ endpoint and leave it off for anything personal.",
+      "method": "Reuse a stored answer only when model, prompt version and every input match, give it an expiry time, and never share private answers between users.",
+      "prompt": "Add response caching to generate_description(product_id, language) in our FastAPI service; the same 3,200 products are requested about 90,000 times a day. Build the key from model name, prompt version, product_id, the product's updated_at value and language, hashed with SHA-256. Keep replies in Redis for 7 days. Never cache errors or refusals. Log hits and misses. Tests: a repeat calls the model once, an edited product misses, two languages get two entries, and the service still answers when Redis is down.",
+      "use": "code",
+      "asks": [
+        "everybody types what time do you open and each one costs me a cent",
+        "our help bot gets forty copies of one message daily",
+        "product description generated again on every page load",
+        "can i keep what the llm said in redis",
+        "bill drops if repeated calls skip the api"
+      ],
+      "caution": "Not the same as prompt caching, which reuses the processed prompt but still writes a new answer."
+    },
+    {
+      "title": "Token budget",
+      "aka": [
+        "token allowance",
+        "token cap"
+      ],
+      "plain": [
+        "set a limit on how much the ai may read and write for this job",
+        "don't let it burn through my credits",
+        "how to divide the space between background and answer"
+      ],
+      "definition": "A limit on how many tokens one request, task or workflow may use, often split between background, thinking and answer. It keeps cost and length under control, and says what to cut first when space runs out.",
+      "sentence": "Give the research step a token budget of twenty thousand, or it'll read the whole internet to pick a ladder.",
+      "method": "Stay within the token limit I set, spend it on the most important parts first, and tell me what you left out if it runs short.",
+      "prompt": "Move the tests in tests/legacy from Mocha to Vitest, with a token budget of about 200,000 for the whole session. List the files first and read only those you're about to change. Don't print whole files; one line per finished file is enough. At half the budget, stop and tell me what's done, what's left and whether the rest will fit. If it won't, suggest which files to leave for a person.",
+      "use": "code",
+      "asks": [
+        "my agent spent 40 dollars reading the entire repo last night",
+        "reserve 2000 for the reply and give the rest to the documents",
+        "tell claude to stop after a fixed number",
+        "chat history eats all the room before my actual question"
+      ],
+      "listed": [
+        "https://costhawk.ai/glossary",
+        "https://567-labs.github.io/systematically-improving-rag/book/glossary"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Context for coding agents"
+        }
+      ]
+    },
+    {
+      "title": "Input and output token pricing",
+      "aka": [
+        "price per million tokens",
+        "token pricing",
+        "cost per token"
+      ],
+      "plain": [
+        "why do long answers cost more than long questions",
+        "how the ai bill is worked out",
+        "separate prices for what i send and what it writes"
+      ],
+      "definition": "The usual way to charge for models: one price for tokens you send and a higher one for tokens the model writes, quoted per million. Many providers also price reused, cached input much lower, and count hidden thinking as output.",
+      "sentence": "Look at the token pricing again: output costs five times as much as input, so trim the answers first.",
+      "method": "Work out the cost from tokens sent, tokens reused and tokens written, each at its own price, and show which part costs most.",
+      "prompt": "Work out our bill from the price per million tokens: $3 for input, $0.30 for cached input, $15 for output. One reply uses 6,000 input tokens, 5,000 of them cached, and writes 400. We send 1,200 replies a day. Show the cost of one reply and of thirty days, line by line. Would halving the answers save more than halving the uncached input?",
+      "use": "chat",
+      "asks": [
+        "what does 3 dollars in and 15 out per million mean",
+        "estimate the monthly fee for a chatbot with 1000 users",
+        "why am i charged more for the story than for my notes",
+        "compare the rate cards of openai and anthropic"
+      ],
+      "caution": "Prices change often, so look up the provider's current page before you plan a budget.",
+      "listed": [
+        "https://costhawk.ai/glossary"
+      ]
+    },
+    {
+      "title": "Cost per request",
+      "aka": [
+        "cost per call",
+        "cost per query"
+      ],
+      "plain": [
+        "how much money does one question cost us",
+        "what are we spending each time somebody presses the button",
+        "work out the price of a single answer"
+      ],
+      "definition": "The average spend for one call to an AI system, counting input, output and any searches or tools it used. It is easy to measure, but says nothing about whether the answer was any good.",
+      "sentence": "Cost per request is only two cents, but each booking takes eleven requests, so do that sum again.",
+      "method": "Add up everything one call uses, including retries, searches and tools, and show the average, the median and the most expensive cases.",
+      "prompt": "I want to see cost per request in our logs. In llm_client.py, after each call, record model, input, cached and output tokens, tool calls, retries and the total in dollars. Keep prices in prices.yaml with a start date for each, so old entries stay right when prices change. Unknown model: log a warning and store null, never zero. Add a small report command that prints average, median and the five most expensive calls of the day.",
+      "use": "code",
+      "asks": [
+        "is one chat reply a tenth of a cent or ten cents",
+        "my boss wants a number for each lookup",
+        "how much do i lose if a visitor asks twenty things for free",
+        "divide the monthly invoice by the number of messages"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://costhawk.ai/glossary"
+      ]
+    },
+    {
+      "title": "Cost per successful task",
+      "aka": [
+        "cost per resolution",
+        "cost per completed task",
+        "cost per resolved task"
+      ],
+      "plain": [
+        "what do we pay for each job that really got done",
+        "cheap tries that fail aren't cheap",
+        "count the money wasted on wrong answers too"
+      ],
+      "definition": "All the money spent, including failed tries, retries and human repair, divided by the number of tasks that were really done well. It often shows that a cheap model that fails a lot is the expensive one.",
+      "sentence": "The small model wins on price per call and loses badly on cost per successful task.",
+      "method": "Divide the total cost, including failures and human repair time, by the number of results that passed my quality check.",
+      "prompt": "Compare two models by cost per successful task. Both handle questions at our ferry ticket office, 1,000 a week. Model A costs 2 cents a try and gets 60 percent right. Model B costs 5 cents and gets 90 percent right. Every miss takes a clerk six minutes at $24 an hour. Show the arithmetic with and without the clerk's time. How good would model A have to become to win?",
+      "use": "chat",
+      "asks": [
+        "bargain model needs five retries so is it really cheaper",
+        "how much for one ticket closed without a human",
+        "staff spend an hour fixing the robots drafts and nobody adds that up",
+        "compare two vendors by finished work and not by price tag"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Jevons paradox",
+      "aka": [
+        "Jevons effect"
+      ],
+      "plain": [
+        "it got cheaper so we used so much more that we pay more overall",
+        "why did our bill go up after the price went down",
+        "saving on each one but spending more in total"
+      ],
+      "definition": "When something becomes cheaper or more efficient to use, people may use so much more of it that total spending rises. Named after an economist who saw it with coal in 1865; if only part of the saving is lost, that is a rebound effect.",
+      "sentence": "Prices fell by half and our AI bill tripled; that's the Jevons paradox in one line.",
+      "method": "Forecast how much usage will grow once this gets cheaper, not just the saving per use, and show the total spend in three cases.",
+      "prompt": "Last spring we made each AI translation 80 percent cheaper. The yearly bill then rose by 40 percent. Is this the Jevons paradox? Work out how many times more translations we must be making. Oksana thinks we were cheated, so write five calm sentences for the budget meeting, and name two questions that tell useful extra work from waste.",
+      "use": "chat",
+      "asks": [
+        "bought an efficient heater and now we warm every room",
+        "led bulbs were supposed to lower our power bill",
+        "tokens fell 90 percent in price and we spend triple",
+        "wider highway brought more cars"
+      ],
+      "caution": "It's a possibility, not a law: often usage grows, but total spending still falls.",
+      "listed": [
+        "https://aiethicslab.rutgers.edu/index/glossary"
+      ]
+    },
+    {
+      "title": "Cost attribution",
+      "aka": [
+        "cost allocation",
+        "usage tagging"
+      ],
+      "plain": [
+        "find out which team is spending all the money on ai",
+        "split one big bill between projects",
+        "which feature or customer costs us the most"
+      ],
+      "definition": "Tracing AI spending back to the team, feature or customer that caused it, usually by tagging every request. Showing teams their share is called showback; actually billing them for it is called chargeback.",
+      "sentence": "Without cost attribution, ask who ran up this bill and all you get is a shrug from five teams.",
+      "method": "Tag every request with its team, feature and customer, refuse untagged ones, and report spending by each tag.",
+      "prompt": "One AI bill arrives each month, $11,000, and nobody can say who caused it. Set up cost attribution in our TypeScript gateway. Every call must carry team, feature and customer tags; reject untagged calls in staging, but only warn in production for two weeks. Write daily totals to Postgres, and give me the SQL for spending by team, by feature and by customer.",
+      "use": "code",
+      "asks": [
+        "one invoice from openai and six departments pointing at each other",
+        "put a tag on each call so finance knows who to charge",
+        "is it the search feature or the chat that burns our cash",
+        "which client should i pass this expense on to"
+      ],
+      "listed": [
+        "https://costhawk.ai/glossary"
+      ]
+    },
+    {
+      "title": "Spend cap",
+      "aka": [
+        "spending limit",
+        "budget limit",
+        "cost ceiling"
+      ],
+      "plain": [
+        "stop the app before the bill gets out of hand",
+        "never charge me more than a set amount this month",
+        "warn me when spending suddenly jumps"
+      ],
+      "definition": "A hard limit on what a key, team or project may spend, after which requests stop or switch to something cheaper. It works best with earlier warnings: alerts at set levels and for sudden, unusual jumps.",
+      "sentence": "Put a spend cap on the test key before you hand it to forty students.",
+      "method": "Set a hard limit on spending, warn well before it is reached, and decide in advance what users see when it is hit.",
+      "prompt": "A retry loop burned $2,300 over a weekend. Add a spend cap to our Python client so that it can't happen again. Limits per API key, per day and per month, stored in Redis. Send a message to the team channel at 50 and 80 percent, and at once if one hour costs five times the usual. At 100 percent, block background jobs but let the customer chat fall back to the small model. Test the exact boundary and two processes spending at the same time.",
+      "use": "code",
+      "asks": [
+        "a loop ran overnight and i woke up to a 900 dollar invoice",
+        "how do i put a ceiling on my api key",
+        "give every intern ten dollars of credit and no more",
+        "switch off when we reach 50 this week"
+      ],
+      "listed": [
+        "https://costhawk.ai/glossary"
+      ]
+    },
+    {
+      "title": "Token efficiency",
+      "aka": [],
+      "plain": [
+        "get the same answer with fewer words going in",
+        "stop wasting ai credits on long-winded instructions",
+        "more useful work for each bit i pay for"
+      ],
+      "definition": "How much useful result you get for the tokens you spend. Cutting repeated instructions, sending only the relevant pages and asking for short formats improve it, as long as quality holds.",
+      "sentence": "Same accuracy with a third of the prompt: that's token efficiency, and it shows on the bill.",
+      "method": "Cut words that do not change the result, send only the parts that matter, and confirm that the quality stays the same.",
+      "prompt": "Improve the token efficiency of this prompt without changing what it does: \"You are a very helpful and extremely knowledgeable assistant. Please carefully read the text below, which is a customer message, and then please tell me, if you can, whether the customer is asking for a refund or not asking for a refund. Please answer with only yes or no. Do not write anything except yes or no. Remember, only yes or no.\" Show the short version, estimate the saving, and name any edge case that the cut might hurt.",
+      "use": "chat",
+      "asks": [
+        "my prompt is two pages and half of it is please and thank you",
+        "do i really need to attach the whole contract",
+        "make claude answer in a table and skip the chit chat",
+        "my plan runs out by wednesday every week how do i stretch it"
+      ],
+      "listed": [
+        "https://aman.ai/primers/ai/context-engineering/"
+      ]
+    },
+    {
+      "title": "Model routing",
+      "aka": [
+        "LLM routing",
+        "model router",
+        "prompt routing"
+      ],
+      "plain": [
+        "send easy questions to the cheap ai and hard ones to the smart ai",
+        "pick the right helper for each job automatically",
+        "don't use the expensive one for everything"
+      ],
+      "definition": "Sending each request to the model that suits it, for example a small, cheap one for sorting messages and a strong one for hard analysis. The choice can follow simple rules or a small classifier, made before any model answers.",
+      "sentence": "With model routing, the small one sorts the mail and only the contract questions reach the expensive one.",
+      "method": "Match each kind of task to the smallest model that does it well, say why, and define which cases go to a stronger one.",
+      "prompt": "Build model routing for the tailor shops' assistant in Go. Three kinds of request: opening hours and sizes go to the small model, alteration quotes to the medium one, complaints and anything over 1,500 words to the large one. Start with plain rules, no classifier. Keep the table in routes.yaml, log which rule fired, and let a header override it for testing. Prove it on the 200 labeled requests in eval.jsonl: quality and cost against sending everything to the large model.",
+      "use": "code",
+      "asks": [
+        "use haiku for sorting mail and opus for legal stuff",
+        "something in front that decides which ai gets the question",
+        "we pay top price for hello and thanks",
+        "automatic switch between gpt and claude depending on difficulty"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/generative",
+        "https://sureprompts.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Coding agents and permissions"
+        }
+      ]
+    },
+    {
+      "title": "Model cascade",
+      "aka": [
+        "LLM cascade",
+        "cascade"
+      ],
+      "plain": [
+        "try the cheap ai first and only ask the clever one if needed",
+        "pass it up when the first answer looks shaky",
+        "like a junior who calls the boss when unsure"
+      ],
+      "definition": "A setup that tries a cheap model first, checks its answer, and passes the task to a stronger model only if the check fails. Unlike routing, the decision comes after seeing a first answer.",
+      "sentence": "In the cascade, 78 percent of invoices stop at the small model, and the rest climb to the big one.",
+      "method": "Try the cheapest option first, check the result against a clear test, and move up to a stronger one only when it fails.",
+      "prompt": "Turn our receipt reader into a model cascade. Step one, the small model extracts shop, date, items and total. Step two, plain code checks it: do the items add up to the total, is the date real, is anything missing? Only when a check fails does the photo go to the large model. If that fails too, it goes to Mei-Ling's review list. Don't ask the small model how confident it is. Report how many receipts stop at each step, and the cost.",
+      "use": "code",
+      "asks": [
+        "start with the small one and escalate only when it is unsure",
+        "first line helpdesk then the specialist",
+        "cut our bill by letting the big brain see only the leftovers",
+        "how do i know when the cheap reply is not good enough"
+      ],
+      "caution": "A weak check ruins it: wrong answers that look fine never reach the stronger model.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/generative"
+      ]
+    },
+    {
+      "title": "Quality-cost-latency trade-off",
+      "aka": [
+        "cost-quality-latency trade-off"
+      ],
+      "plain": [
+        "good fast or cheap pick two for ai",
+        "is the expensive slow model worth it here",
+        "what do i give up if i choose the small one"
+      ],
+      "definition": "The choice every AI product faces: better answers usually cost more or take longer, so you can't have the best quality, the lowest price and the shortest wait at once. You decide which one this task needs least.",
+      "sentence": "For the night batch job, the quality-cost-latency trade-off is easy: let it run slowly and buy accuracy.",
+      "method": "Compare the options on quality, cost and speed for this task, say which one matters least here, and recommend a choice on that basis.",
+      "prompt": "Every month we sort 40,000 photos of cracked tiles in one night, 20 at a time. Model A: 96% right, $0.012 each, 6 seconds. Model B: 91% right, $0.002 each, 1 second. Each wrong label costs about $0.50 of someone's time. Work out the monthly bill for both, model plus mistakes, and show the steps. What does running overnight do to the quality-cost-latency trade-off? Then describe a test of a mix: B first, A only where B is unsure.",
+      "use": "chat",
+      "asks": [
+        "premium version nails it but needs four seconds per ticket",
+        "which llm for labeling a million receipts",
+        "our legal summaries must be right i don't care how much",
+        "chat must be snappy even if a bit dumber",
+        "compare three vendors on dollars accuracy and speed"
+      ]
+    },
+    {
+      "title": "FinOps for AI",
+      "aka": [
+        "AI FinOps",
+        "AI cost management"
+      ],
+      "plain": [
+        "keep the ai bill under control every month",
+        "who is spending all this money on model calls",
+        "give each team a budget for tokens"
+      ],
+      "definition": "A working routine in which engineers, finance and product owners track AI spending together, tie it to teams and results, and adjust models, limits and usage. It grew out of the same discipline for cloud bills.",
+      "sentence": "Nobody owned the token bill until FinOps for AI landed on Rosalind's desk.",
+      "method": "Track spending by team and feature next to the result it produces, flag unusual jumps, and suggest the cheapest change with the least quality loss.",
+      "prompt": "Set up a light FinOps for AI routine for a company of 45. We spend about $7,400 a month with three model providers, and two teams log the same feature under different names. I need one naming rule, five numbers to check on Mondays, alerts at 50, 80 and 100 percent of budget, and an agenda for a 25-minute monthly meeting.",
+      "use": "chat",
+      "asks": [
+        "our invoice from the llm vendor tripled and accounting wants answers",
+        "want alerts before we blow through the quota",
+        "which feature burns the most dollars per customer",
+        "set up a regular meeting about server expenses for machine learning",
+        "intern ran a script all weekend and cost us 900"
+      ]
+    }
+  ]
+}

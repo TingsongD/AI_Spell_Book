@@ -1,0 +1,557 @@
+{
+  "topic": "How image generators work",
+  "art": "frame",
+  "entries": [
+    {
+      "title": "Diffusion model",
+      "aka": [
+        "denoising diffusion model",
+        "DDPM",
+        "image diffusion"
+      ],
+      "plain": [
+        "an AI that starts with random dots and cleans them into a picture",
+        "how does the picture tool make an image out of static",
+        "it removes noise step by step until a photo appears"
+      ],
+      "definition": "An image generator that learned to remove noise, so it can start from random static and clean it up step by step until a new picture appears. Score-based models are the same family, described with different math.",
+      "sentence": "A diffusion model settles the big shapes in the first steps and the fine texture at the end.",
+      "method": "Plan the large shapes, light and layout first, then texture and small detail, and judge the composition before spending time on finishing touches.",
+      "prompt": "Explain to a tattoo artist how a diffusion model makes a picture, comparing it with their own work: stencil, then line, then shading. Cover three practical things: why a new seed changes the whole composition, why more steps stop helping after a while, and why small edits need only a little noise. No formulas, under 250 words, then two small experiments to try.",
+      "use": "chat",
+      "asks": [
+        "how do dall e type programs actually paint from nothing",
+        "why does the preview look like tv snow and slowly turn into a cat",
+        "explain to my class how midjourney draws",
+        "my render starts fuzzy and gets clearer every second"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Image models and training"
+        }
+      ]
+    },
+    {
+      "title": "Latent diffusion",
+      "aka": [
+        "latent diffusion model",
+        "LDM"
+      ],
+      "plain": [
+        "make the picture small and coded first then blow it up",
+        "why can my home computer make images at all",
+        "do the heavy work on a shrunken version"
+      ],
+      "definition": "Running the noise-removing steps on a small compressed version of the picture instead of on every pixel, then decoding it to full size. It needs far less memory than pixel-space diffusion, but tiny text and faces can suffer.",
+      "sentence": "We chose latent diffusion because a pixel model at this size wouldn't fit on the graphics card.",
+      "method": "Work out the image at a small size first, then enlarge it, and check tiny text, faces and thin lines after enlarging.",
+      "prompt": "I want to run a latent diffusion model on an 8 GB graphics card for a community theater's posters, 1024 by 1024. Using Python and the diffusers library, write generate.py with half precision, VAE tiling and model offloading as switches, so I can see what each one saves. Print peak memory and seconds per image. In comments, say which part works in the compressed space and which part turns it back into pixels. Also save a 200 percent crop of any small text, since that's where we expect trouble.",
+      "use": "code",
+      "asks": [
+        "how can stable diffusion run on my gaming laptop with 8 gb",
+        "it works at 64 by 64 and still hands me a big photo",
+        "image generation is too slow when it handles full resolution",
+        "what makes these picture tools cheap enough for a normal graphics card"
+      ],
+      "listed": [
+        "https://education.civitai.com/generative-ai-glossary/"
+      ]
+    },
+    {
+      "title": "Latent space",
+      "aka": [
+        "latent representation",
+        "latents"
+      ],
+      "plain": [
+        "the hidden map where similar pictures sit near each other",
+        "mix two images by moving between them",
+        "the model's private way of storing an image as numbers"
+      ],
+      "definition": "The compressed inner world of a model, where each picture is a set of numbers and similar pictures lie near each other. Moving smoothly between two points gives a gradual change from one picture to another.",
+      "sentence": "Walk through the latent space between the rain boot and the umbrella, and you get some very odd rubber shapes in the middle.",
+      "method": "Show a smooth series of in-between versions from the first idea to the second, changing form gradually, with every step still a believable object.",
+      "prompt": "Six objects in a row on one wide sheet, like a walk through latent space from a child's yellow rain boot to a closed yellow umbrella. Each step still looks real: the boot's opening narrows, the sole becomes a tip, rubber turns into cloth, a handle grows. Same angle, same size, soft window light, plain pale gray background, equal spacing. No labels.",
+      "use": "image",
+      "asks": [
+        "morph a face into another face smoothly halfway between",
+        "a tiny nudge in the values changes the smile but keeps the person",
+        "blend a chair and an avocado into something in the middle",
+        "where does the ai keep its idea of cat before drawing it"
+      ],
+      "listed": [
+        "https://sureprompts.com/glossary",
+        "https://aivideobootcamp.com/blog/ai-image-video-glossary-2026/"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Image models and training"
+        }
+      ]
+    },
+    {
+      "title": "Flow matching",
+      "aka": [],
+      "plain": [
+        "learn the smooth road from random noise to a finished picture",
+        "newer way to train image models that needs fewer steps",
+        "one steady path instead of many small cleanups"
+      ],
+      "definition": "A way to train generators in which the model learns which direction to move at each moment, carrying noise smoothly into an image. Rectified flow is a version that aims for straight paths, so fewer steps are needed.",
+      "sentence": "The new model was trained with flow matching, so 20 steps look as good as 50 did before.",
+      "method": "Compare results at several step counts with the same seed and prompt, and use the lowest count where shapes, hands and text stay correct.",
+      "prompt": "Write a small teaching example of flow matching in PyTorch: one file, under 150 lines, two minutes on a laptop CPU. Data: 2D points shaped like two raindrops. Train a small network to predict the velocity from random noise to data along straight lines, then sample with Euler steps using 1, 2, 5, 20 and 50 steps. Plot the results side by side and comment each formula in plain words.",
+      "use": "code",
+      "asks": [
+        "why does flux need only 20 steps when my old one took 50",
+        "straight line route from static to image",
+        "what are they training the brand new video generators with",
+        "reading a paper about velocity and noise and i am lost"
+      ],
+      "listed": [
+        "https://runware.ai/docs/learn/glossary.md",
+        "https://runware.ai/docs/learn/glossary"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Image models and training"
+        }
+      ]
+    },
+    {
+      "title": "Forward and reverse diffusion",
+      "aka": [
+        "noising and denoising"
+      ],
+      "plain": [
+        "ruin a picture with noise and then learn to bring it back",
+        "first add static then take it away",
+        "the two halves of how picture AI learns"
+      ],
+      "definition": "The two halves of diffusion. Forward diffusion adds a little noise at a time to training pictures until only static is left; reverse diffusion is the learned way back, which creates new pictures from static.",
+      "sentence": "In forward and reverse diffusion only the reverse half needs training, because adding noise is simple arithmetic.",
+      "method": "Show the sequence in both directions, label each stage, and mark which half follows a fixed rule and which half is learned.",
+      "prompt": "Plan a 20-minute hands-on activity that shows teenagers forward and reverse diffusion without a computer. We have trays, white rice and colored beans. They ruin a simple bean picture in five small stages, photograph each stage, then swap trays and try to go backward using only the photos. Give timings and what to say at each stage. Also say where the comparison breaks down: a model learns from millions of pictures and makes a new one, it doesn't restore the old one. End with three questions to check they understood.",
+      "use": "chat",
+      "asks": [
+        "explain how an art generator is taught using spoiled photos",
+        "school project drawing that shows a cat fading to snow and coming back",
+        "why would anyone wreck good pictures on purpose to teach a computer",
+        "what happens during training versus when i press generate"
+      ],
+      "listed": [
+        "https://aivideobootcamp.com/blog/ai-image-video-glossary-2026/",
+        "https://runware.ai/docs/learn/glossary.md"
+      ]
+    },
+    {
+      "title": "Initial noise",
+      "aka": [
+        "starting noise",
+        "starting latent"
+      ],
+      "plain": [
+        "the random speckles the picture grows from",
+        "like tv static at the very beginning",
+        "why the same words give a different picture each time"
+      ],
+      "definition": "The random pattern a diffusion model begins with and then cleans up, step by step, into an image. It strongly shapes the composition, and a seed is the number that recreates it.",
+      "sentence": "Keep the initial noise fixed while you edit the prompt, or you'll never know what the new word did.",
+      "method": "Keep the same starting noise, composition and camera angle for every version, and change only the one detail that I ask for.",
+      "prompt": "The seed is locked in the settings, so this starts from the same initial noise as my last picture. Change only the weather. A bookbinder sews a thick book at a table beside a wide window that fills the left third. Before: clear morning, hard light, sharp shadows. Now: heavy rain, soft gray light, drops on the glass. Same pose, same table, same framing. Realistic photo, 35mm look, 3:2.",
+      "use": "image",
+      "asks": [
+        "i loved version three and can't get it back",
+        "should i write down some code to repeat my result",
+        "the whole layout jumps when i only wanted another hat",
+        "same prompt on my friend's laptop looks nothing like mine"
+      ],
+      "caution": "Set the seed in the tool's settings. Writing it in the prompt usually does nothing."
+    },
+    {
+      "title": "Ancestral sampler",
+      "aka": [
+        "ancestral sampling"
+      ],
+      "plain": [
+        "it keeps changing the picture the more steps i add",
+        "the drawing method that never settles down",
+        "a bit of new randomness at every step"
+      ],
+      "definition": "A kind of random (stochastic) sampler that removes noise and then adds a little fresh noise at every step. Results never fully settle, so raising the step count can change the image instead of only refining it.",
+      "sentence": "Switch off the ancestral sampler before you compare step counts, or you're only comparing dice rolls.",
+      "method": "Compare a sampler that adds fresh noise with one that does not, using the same seed and prompt, and say which suits my goal.",
+      "prompt": "I draw birds for trail signs with a local image model and the ancestral sampler Euler a. At 20 steps I loved the heron. At 40 steps, with the same seed, its wings and pose are different. Explain why in plain words. Then suggest settings for two goals: many surprising ideas quickly, and one sketch that only gets cleaner. What depends on the model I use?",
+      "use": "chat",
+      "asks": [
+        "euler a gives me another face at 30 than at 20",
+        "why can't i reproduce my friend's portrait",
+        "which option do i pick if i want surprises",
+        "more passes should sharpen it and not swap the dog"
+      ],
+      "source": "https://stable-diffusion-art.com/?p=3609"
+    },
+    {
+      "title": "DDIM sampler",
+      "aka": [
+        "DDIM",
+        "DDIM sampling",
+        "denoising diffusion implicit model"
+      ],
+      "plain": [
+        "a setting that gives the same picture every time from the same seed",
+        "make images in fewer steps without random changes",
+        "turn an existing picture back into its noise"
+      ],
+      "definition": "A sampling method for diffusion models that can skip most steps and, in its usual setting, adds no new randomness, so the same seed and prompt give the same image. It can also run backward to turn a real image into noise.",
+      "sentence": "Use the DDIM sampler for the comparison sheet, so the only thing that changes between rows is the prompt.",
+      "method": "Keep the seed, step count and size fixed, change one thing at a time, and save the settings with every image.",
+      "prompt": "Set up a fair prompt test with Python and diffusers, using the DDIM sampler with eta at 0. Take four prompts about an airport baggage belt, three fixed seeds, and 10, 20 and 50 steps. Save one grid per prompt, seeds in rows and steps in columns, plus a JSON file with every setting. Run the whole set twice and compare the images pixel by pixel; if they differ, tell me which GPU setting to check. In the README, explain why raising eta above 0 would spoil this test.",
+      "use": "code",
+      "asks": [
+        "every time i press generate with the same number the face shifts slightly",
+        "which dropdown option gives repeatable results in 20 steps",
+        "my colleague cannot reproduce the image i sent her",
+        "need to invert a real photo so i can edit it"
+      ],
+      "source": "https://huggingface.co/docs/diffusers/v0.19.2/api/schedulers/ddim"
+    },
+    {
+      "title": "Parameter sweep grid",
+      "aka": [
+        "X/Y plot",
+        "XYZ plot"
+      ],
+      "plain": [
+        "a table of pictures with a different setting in each row",
+        "see side by side what one slider does",
+        "test many values at once and compare"
+      ],
+      "definition": "A sheet of images in which one setting changes along the rows and another along the columns, while prompt and seed stay the same. It shows quickly what each setting really does.",
+      "sentence": "Run an X/Y plot before you argue about the guidance value.",
+      "method": "Vary only two settings, one by row and one by column, keep prompt and seed fixed, and label every row and column.",
+      "prompt": "Write a Python script with the diffusers library that makes a parameter sweep grid. Prompt: \"cast-iron pan on a wooden table, light from the side\". Rows: guidance 3, 5, 7, 9. Columns: 10, 20, 30, 40 steps. Same seed for all 16 images. Paste them into one labeled PNG and save a CSV with the settings and seconds per image. Repeat it for two more seeds, because one lucky seed can fool us.",
+      "use": "code",
+      "asks": [
+        "i change five things and no longer know what helped",
+        "which strength number is best for my style",
+        "find the sweet spot without two hundred random tries",
+        "show my boss why we chose 30"
+      ]
+    },
+    {
+      "title": "Text encoder",
+      "aka": [
+        "prompt encoder"
+      ],
+      "plain": [
+        "the part that reads my prompt and turns it into numbers",
+        "why does it ignore the end of my long prompt",
+        "why does it mix up which color belongs to which thing"
+      ],
+      "definition": "The part of an image model that turns your prompt into numbers the generator can follow. CLIP encoders catch style and keywords but cut long prompts short; T5 and similar language models follow long sentences better.",
+      "sentence": "This model only has a CLIP text encoder, so put the important words in the first 75 tokens.",
+      "method": "Put the most important subject and style words first, keep each color next to its object, and cut words that change nothing in the picture.",
+      "prompt": "Rewrite this image prompt twice: once for a CLIP text encoder with a short limit, once for a T5-style encoder that reads full sentences. Idea: a driving instructor in a green raincoat waits beside a small white car with a red L sign on the roof, heavy rain, community garden plots behind, a bored teenager at the wheel, late afternoon, documentary photo. First version: under 60 words, key things first. Second: up to 90 words, clear about who wears green and what is red. Under each, name one mistake to expect.",
+      "use": "chat",
+      "asks": [
+        "last half of my long description never shows up in the image",
+        "clip or t5 which one should i download",
+        "it understands keywords but not full sentences",
+        "error about missing clip file when loading my image workflow"
+      ],
+      "listed": [
+        "https://runware.ai/docs/learn/glossary.md",
+        "https://runware.ai/docs/learn/glossary"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Image models and training"
+        }
+      ]
+    },
+    {
+      "title": "Conditioning",
+      "aka": [
+        "conditional generation",
+        "control signal",
+        "guidance signal"
+      ],
+      "plain": [
+        "the things you give it to steer the picture such as words or a pose",
+        "make it follow my sketch and not just the text",
+        "extra hints that control the result"
+      ],
+      "definition": "Any input that steers what a generator makes: a text prompt, a reference photo, a pose, a depth map or a class label such as dog. Several can be combined, and each can be made stronger or weaker.",
+      "sentence": "We use two kinds of conditioning: the text sets the mood and the depth map keeps the room in place.",
+      "method": "Use each supplied input for its own job only: layout from the sketch, look from the style picture, content from the text.",
+      "prompt": "County fair poster image with three kinds of conditioning. Text: a prize pumpkin on a cart, a crowd behind it, early evening. Attached sketch: layout only, pumpkin low left, empty sky top right for a title. Attached photo of an old seed packet: look only, four flat inks, cream paper. If the two disagree, follow the sketch. No lettering. Portrait, 2:3.",
+      "use": "image",
+      "asks": [
+        "hand it a doodle so the house ends up in the right spot",
+        "keep the dancer in this exact position but change her outfit",
+        "words alone are not enough to tell it where the tree goes",
+        "feed the generator a label so it draws only shoes"
+      ],
+      "listed": [
+        "https://runware.ai/docs/learn/glossary.md",
+        "https://runware.ai/docs/learn/glossary"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Image models and training"
+        }
+      ]
+    },
+    {
+      "title": "Diffusion transformer",
+      "aka": [
+        "DiT"
+      ],
+      "plain": [
+        "picture AI built like a chatbot's brain",
+        "cuts the image into little squares and looks at them all together",
+        "the newer design behind many image and video tools"
+      ],
+      "definition": "An image or video generator that removes noise with a transformer, the design behind chatbots, instead of the older U-Net. It cuts the compressed picture into patches that all influence each other. MMDiT is a version that handles text and image patches together.",
+      "sentence": "Moving from a U-Net to a diffusion transformer gave us better lettering, but it needs twice the memory.",
+      "method": "Compare model designs on the same prompts, size and hardware, and report quality, speed and memory together, not quality alone.",
+      "prompt": "Our small print shop must choose between two open image models: an older one with a U-Net, and a newer diffusion transformer. We have one 12 GB graphics card, make about 80 posters a week with short text on them, and rely on three pose-control add-ons made for the older model. Compare them for lettering, long prompts, memory, speed and add-ons. Say which facts you're sure of and which depend on the exact model. End with a one-day test and the result that should decide it.",
+      "use": "chat",
+      "asks": [
+        "why did they drop the unet in sd3 and flux",
+        "what is inside sora that makes clips so consistent",
+        "does a picture generator use patches the way gpt uses words",
+        "which architecture should my thesis on image generation cover"
+      ],
+      "listed": [
+        "https://aivideobootcamp.com/blog/ai-image-video-glossary-2026/",
+        "https://runware.ai/docs/learn/glossary.md"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Image models and training"
+        }
+      ]
+    },
+    {
+      "title": "Variational autoencoder",
+      "aka": [
+        "VAE"
+      ],
+      "plain": [
+        "the part that shrinks the picture to code and opens it again",
+        "why do my images look washed out or gray",
+        "colors look wrong until I change one file"
+      ],
+      "definition": "A network in two halves: an encoder squeezes an image into a small code, the latents, and a decoder turns the code back into a picture. Many image generators work on that code, so a bad decoder gives gray colors or smeared faces.",
+      "sentence": "The composition is fine but everything looks washed out, so check the VAE before you rewrite the prompt.",
+      "method": "Check color, contrast and small faces separately from the composition, and test the picture decoding step before changing the prompt.",
+      "prompt": "All images from our diffusers script come out pale, with purple blotches on skin. The same prompt and model work in another tool, so I suspect the variational autoencoder. Write check_vae.py: load the model's VAE, encode and decode five normal photos without any diffusion, and save before and after with the average color shift. Test half and full precision, and a replacement VAE whose path I pass in. Print a verdict: VAE fault, precision fault or neither. Explain the scaling factor in one comment.",
+      "use": "code",
+      "asks": [
+        "everything i render has a purple haze until i load another file",
+        "faces look smeared even though the prompt is fine",
+        "faded contrast in every picture from my new checkpoint",
+        "black square instead of an image after decoding"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Image models and training"
+        }
+      ]
+    },
+    {
+      "title": "Vector quantization",
+      "aka": [
+        "VQ"
+      ],
+      "plain": [
+        "replace each bit of the picture with the closest piece from a fixed set",
+        "like building a photo from a box of numbered tiles",
+        "turn an image into a list of codes"
+      ],
+      "definition": "Replacing each small piece of data with the nearest entry from a fixed list called a codebook, so an image becomes a series of code numbers. A VQ-VAE learns such a codebook, which lets language-style models work with pictures.",
+      "sentence": "After vector quantization the whole photo is just 1,024 numbers, each pointing to an entry in the codebook.",
+      "method": "Replace each piece with the closest item from a fixed set, show the set, and report how much detail was lost and how small the result became.",
+      "prompt": "Teach me vector quantization by building it on one photo, with NumPy, Pillow and scikit-learn only. Load lock.jpg (a river lock, 512 by 512), cut it into 8 by 8 blocks, learn codebooks of 16, 64, 256 and 1,024 entries with k-means, and rebuild the image from the nearest entries. Show the four results in a row, the 64-entry codebook as a grid of tiles, and a table of bits per block and error. Then explain in five sentences how a VQ-VAE differs from this.",
+      "use": "code",
+      "asks": [
+        "how can a photo become a row of integers that a language program reads",
+        "like picking the nearest crayon from a box of 512",
+        "compress sound into a small set of code numbers",
+        "my codebook only uses ten of its entries during training"
+      ],
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf",
+        "https://machinelearning.wtf/"
+      ]
+    },
+    {
+      "title": "Autoregressive image generation",
+      "aka": [
+        "autoregressive image model"
+      ],
+      "plain": [
+        "makes the picture piece by piece like writing a sentence",
+        "the image is built in order from the top down",
+        "each new bit depends on the bits before it"
+      ],
+      "definition": "Making a picture as a sequence, one small piece or one level of detail after another, each based on what came before, the way a language model writes text. It often follows instructions and lettering well but can be slow.",
+      "sentence": "With autoregressive image generation you can sometimes watch the top of the picture appear before the bottom exists.",
+      "method": "Build the picture in the order given, from top to bottom, keep the exact wording of any text, and leave enough room for the parts that come later.",
+      "prompt": "This is for autoregressive image generation, so I'm describing it from top to bottom. A hand-painted sign at a marathon finish line, photographed straight on. Top: gray sky. Below it, white capitals on dark green: \"FREE SOUP\". Under that, smaller: \"FOR ALL 312 RUNNERS\". Lower left corner: a smudge of mud. Bottom: three steaming paper cups. Flat daylight, phone-photo look, 4:5.",
+      "use": "image",
+      "asks": [
+        "chatgpt picture loads from the top strip to the bottom why",
+        "draws one tile then the next tile then the next",
+        "is there a way to make art the way a text bot writes",
+        "image comes out in rows as if a printer made it"
+      ],
+      "listed": [
+        "https://runware.ai/docs/learn/glossary"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Image models and training"
+        }
+      ]
+    },
+    {
+      "title": "Generative adversarial network",
+      "aka": [
+        "GAN"
+      ],
+      "plain": [
+        "two AIs compete and one makes fakes while the other spots them",
+        "the older way to make realistic faces",
+        "a forger and a detective training each other"
+      ],
+      "definition": "Two networks trained against each other: a generator makes fakes and a discriminator tries to spot them, so both improve. A conditional GAN also takes a label or image as a guide; StyleGAN is known for realistic faces.",
+      "sentence": "Most art tools have moved on from the generative adversarial network, but ours still sharpens video frames in one fast pass.",
+      "method": "Set up one side to create and another to criticize, let each round use the criticism, and stop when the critic can no longer tell the difference.",
+      "prompt": "Our GAN for repairing scratched photos of old eyeglass frames has gone wrong: after epoch 12 the generator makes almost the same frame for every input. PyTorch, train.py, 3,400 image pairs, 256 pixels, batch size 8. I suspect mode collapse. Read the training loop and losses, tell me what in the logs would confirm it, and propose changes one at a time, cheapest first. Implement the first two behind flags, save 16 fixed samples each epoch, and never change the generator and the discriminator in the same step.",
+      "use": "code",
+      "asks": [
+        "how did that site create portraits of people who do not exist",
+        "training two networks and one always wins and then it collapses",
+        "turn horses into zebras using the 2018 trick",
+        "my generator only produces the same three faces"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Image models and training"
+        }
+      ]
+    },
+    {
+      "title": "Consistency model",
+      "aka": [],
+      "plain": [
+        "make a picture in one or two steps instead of thirty",
+        "get images almost instantly while i type",
+        "a fast version that jumps straight to the result"
+      ],
+      "definition": "A generator trained to go from noise almost directly to a finished image, in one to a few steps and not dozens. Latent consistency models (LCM) do this in compressed space. The speed usually costs some detail and variety.",
+      "sentence": "Use the consistency model while we try out ideas, then do the final picture with the slow one.",
+      "method": "Compare a few-step fast model with a slower full one for my use, covering speed, detail, variety and hardware.",
+      "prompt": "Do I need a consistency model? At a high school fundraiser, guests who agree get a comic portrait of themselves on a card. I expect 60 an hour and have one laptop. My present model takes 25 seconds in 30 steps; a four-step version takes about 3. Printing and talking take another 40 seconds per person. Work out both totals per person, compare the quality risks, such as hands and lettering, and plan a test with ten photos.",
+      "use": "chat",
+      "asks": [
+        "i want it to redraw while i move my pencil",
+        "waiting 20 seconds per sketch kills the mood",
+        "run it on a weak laptop",
+        "skin turned to plastic when i cut the count to four"
+      ],
+      "source": "https://huggingface.co/docs/diffusers/main/en/using-diffusers/lcm"
+    },
+    {
+      "title": "Image model checkpoint",
+      "aka": [
+        "checkpoint file"
+      ],
+      "plain": [
+        "the big file you download to make pictures in a certain style",
+        "which saved model to load",
+        "the six gigabyte file that does the drawing"
+      ],
+      "definition": "A saved file with an image model's learned weights from one moment of training. You load it to generate, and different ones, including community versions, have their own styles, licenses and matching add-ons.",
+      "sentence": "Which image model checkpoint is this? The hands are better, but my old add-ons stopped working.",
+      "method": "Check which model file fits my goal, hardware and add-ons, and point me to its license, format and source before I download anything.",
+      "prompt": "Help me choose an image model checkpoint for upholstery pictures: realistic fabric, correct stitching, 3:2 format. My graphics card has 12 GB, and I sell the photos, so the license must allow that. Which facts should I read on a model's page? Then plan a fair test of three candidates with the same five prompts and seeds, and a score from 1 to 5 for the stitching. Don't invent model names or license terms.",
+      "use": "chat",
+      "asks": [
+        "my friend's anime setup looks nothing like mine",
+        "is it safe to open one from a stranger",
+        "can i sell prints made with a free one",
+        "my extra pack refuses to work with this base"
+      ],
+      "caution": "Prefer the safetensors format. Older pickle files can run hidden code when you load them."
+    },
+    {
+      "title": "Unified generation model",
+      "aka": [
+        "unified multimodal model"
+      ],
+      "plain": [
+        "one AI that both looks at pictures and draws them",
+        "talk to it about a photo and have it change the photo",
+        "no separate program for seeing and for making"
+      ],
+      "definition": "A single model that both understands and creates images, usually along with text. Because one system does both, it can follow a conversation, reason about a picture and edit it without handing notes to another model.",
+      "sentence": "With a unified multimodal model you can say \"same chair, now in the rain\", and it knows which chair.",
+      "method": "Study the uploaded picture first, keep everything I do not mention, and make only the change I describe, with the same light and perspective.",
+      "prompt": "You're a unified generation model, so look first and draw second. The attached photo shows an old sewing machine in a motel parking lot. In two sentences, tell me what weakens it as a sales picture. Then fix only that: calm background, soft side light, square format. Same machine, same scratches, same angle, no new parts or lettering.",
+      "use": "image",
+      "asks": [
+        "how can the chat fix only the sleeve and remember the rest",
+        "it read the label i uploaded and put those words on a poster",
+        "does it call another app to paint",
+        "which kind follows a long list of wishes best"
+      ]
+    },
+    {
+      "title": "U-Net",
+      "aka": [
+        "UNet"
+      ],
+      "plain": [
+        "the part of the image model that cleans up the noise",
+        "a network shaped like the letter u",
+        "shrinks the picture down and builds it back up without losing detail"
+      ],
+      "definition": "A neural network that shrinks an image to grasp the whole, then enlarges it again, with skip links that carry fine detail across. It came from medical image analysis and drove many earlier diffusion models.",
+      "sentence": "The older generator has a U-Net inside, and the new one swapped it for a transformer.",
+      "method": "Use an encoder and a decoder with skip connections at every resolution, check that the shapes match, and test on a tiny dataset first.",
+      "prompt": "Write a small U-Net in PyTorch that marks cracks in photos of stone walls, to help a stone mason sort them. Input: 256 by 256 color images. Output: one mask of the same size. Three levels down, three up, with skip connections. Print the tensor shape after every block. I have only 80 labeled photos, so add flips and brightness changes. Check first that it can overfit five images, then report IoU on 16 photos it has never seen.",
+      "use": "code",
+      "asks": [
+        "what is that extra file next to the encoder in my folder",
+        "my tutor drew a valley with bridges",
+        "trace a tumor in a scan pixel by pixel",
+        "older drawing programs versus the newer transformer ones"
+      ]
+    }
+  ]
+}

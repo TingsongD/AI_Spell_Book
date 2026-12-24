@@ -1,0 +1,905 @@
+{
+  "topic": "Software architecture",
+  "art": "nodes",
+  "entries": [
+    {
+      "title": "Bounded context",
+      "aka": [],
+      "plain": [
+        "draw a border around one part of the business and its words",
+        "let two departments each keep their own idea of a customer",
+        "stop forcing one shared model on everybody"
+      ],
+      "definition": "A clearly bordered part of a system in which every term has one exact meaning and one model, named by Eric Evans. The same word, such as \"customer\", may mean something different on the other side of the border.",
+      "sentence": "Shipping and accounting are separate bounded contexts, so don't be surprised that \"delivered\" isn't the same status in both.",
+      "method": "Split the system into areas where each word has one meaning, give each area its own types, and translate explicitly wherever two areas exchange data.",
+      "prompt": "In our van rental system, \"vehicle\" means a price group to the booking team, a license plate to the front desk, and a repair history to the mechanics. One Vehicle class with 48 fields serves all three. Propose bounded contexts for this TypeScript codebase: a folder for each, the fields it keeps, its own Vehicle type, and the ID they share. Show how a finished repair reaches the front desk without either side importing the other's types. Plan only, no edits yet.",
+      "use": "code",
+      "asks": [
+        "sales says delivered and the bookkeeper says delivered but they disagree",
+        "one giant object with sixty columns because all teams want theirs in it",
+        "should billing and shipping use the same product table",
+        "we argue every week over who counts as an active account"
+      ],
+      "caution": "The border follows meaning, not team size or servers. One deployed app can hold several contexts.",
+      "source": "https://www.dddcommunity.org/resources/ddd_terms/"
+    },
+    {
+      "title": "Ubiquitous language",
+      "aka": [],
+      "plain": [
+        "use the same words in the code that the experts use when they talk",
+        "one agreed vocabulary for the whole project",
+        "stop translating between office words and programmer words"
+      ],
+      "definition": "A single set of terms, agreed with the people who know the business, that everyone uses in conversation, documents, screens and code. It belongs to one area of the system, so other areas may have their own.",
+      "sentence": "If the drivers say \"run\" and never \"trip\", then \"run\" goes into our ubiquitous language and the class gets renamed.",
+      "method": "Collect the terms the domain experts really use, define each one once, and make names in code, database and screens match those terms.",
+      "prompt": "Our farm vets say \"visit\". The database says appointment, the API says booking, and the mobile app says job, all for the same thing. Help us settle on a ubiquitous language in this Kotlin project: find every class, table and endpoint that uses another word, draft a glossary entry a vet would agree with, and plan the renames so old API clients keep working.",
+      "use": "code",
+      "asks": [
+        "developers call it a job but our nurses call it a visit",
+        "nobody in the meeting understands our class names",
+        "four names for one thing across database and app",
+        "new hire keeps asking whether client and account are identical"
+      ],
+      "source": "https://www.dddcommunity.org/resources/ddd_terms/"
+    },
+    {
+      "title": "Aggregate",
+      "aka": [],
+      "plain": [
+        "a group of objects you only change through one main object",
+        "save the order and all its lines as one unit",
+        "nobody may edit the inside parts directly"
+      ],
+      "definition": "A cluster of related objects treated as one unit when data changes. Outside code goes through a single entry object, the aggregate root, which checks the rules before anything inside is altered or saved.",
+      "sentence": "Keep the aggregate small: the trip and its stops belong together, but the driver should only be referenced by ID.",
+      "method": "Group objects that must stay consistent, allow changes only through the group's root, check the rules there, and save the whole group in one transaction.",
+      "prompt": "Java, no framework. A Passage through our river lock holds at most six boats with a combined length of 60 meters. Any code can call passage.getBoats().add(boat), so last Sunday we had 71 meters booked. Turn Passage into an aggregate: boats are added and removed only through its methods, the limits are checked there, and getBoats() returns a read-only copy. One repository loads and saves the whole passage. Add tests for exactly 60 meters, 61 meters, and a seventh boat.",
+      "use": "code",
+      "asks": [
+        "someone added a line to an invoice and the total stayed old",
+        "how do i stop anyone from booking seat 51 on a 50 seat bus",
+        "which records belong in the same transaction",
+        "child rows get altered behind the parent's back"
+      ],
+      "caution": "Don't mix this up with SQL aggregates such as SUM and COUNT, which calculate one figure from many rows.",
+      "source": "https://www.dddcommunity.org/resources/ddd_terms/"
+    },
+    {
+      "title": "Domain event",
+      "aka": [
+        "business event"
+      ],
+      "plain": [
+        "a note saying something important just happened in the business",
+        "tell the rest of the app that an order was shipped",
+        "record of a real happening written in past tense"
+      ],
+      "definition": "A small record that something meaningful happened in the business, such as \"booking canceled\" or \"invoice paid\". It is named in the past tense and never edited, and other parts of the system can react to it.",
+      "sentence": "Raise a domain event called RentalReturned, and let billing and cleaning each react in their own time.",
+      "method": "Name the important things that happen in my business in the past tense, record each with its time and details, and let other parts react to them.",
+      "prompt": "List the domain events for a laundromat that washes bags overnight and keeps them in lockers. Follow one customer from drop-off at midnight to pickup, and name each event in the past tense with the words the staff would use. For each, say what triggers it, which data it must carry and who reacts. Leave out technical things like \"row updated\".",
+      "use": "chat",
+      "asks": [
+        "orderplaced or placeorder how do i name it",
+        "ddd book talks about something that occurred",
+        "membership expired and three departments care",
+        "what do i write down at the end of an event storming",
+        "raise something inside my aggregate"
+      ],
+      "listed": [
+        "https://microservices.io/patterns/"
+      ]
+    },
+    {
+      "title": "Domain-driven design",
+      "aka": [
+        "DDD"
+      ],
+      "plain": [
+        "build the software around how the business really works",
+        "learn the trade first and then write classes that match it",
+        "let the experts' rules shape the program"
+      ],
+      "definition": "An approach by Eric Evans in which developers and business experts build a shared model of the work, and the code uses the same concepts, rules and words. It suits complicated businesses more than simple data entry.",
+      "sentence": "We tried domain-driven design on the pricing engine only, because the rest of the app is just forms.",
+      "method": "Model the real business first: list its things, events, rules and terms, mark each guess, and write code whose names and structure follow that model.",
+      "prompt": "Use domain-driven design to help me plan an app for my upholstery workshop. A customer sends photos, I give an estimate, they approve it, fabric is ordered, and work starts only after the fabric arrives and passes my check. If the fabric is faulty, the promised date moves. Write this back to me as a model: the things, the events, the rules, and the words I use. Flag every rule you had to guess. Then write Python classes for the estimate step only.",
+      "use": "code",
+      "asks": [
+        "my app works but the staff say it does not fit their job",
+        "where do i start when the insurance rules are this complicated",
+        "code full of tables but no trace of how claims are handled",
+        "how to turn talks with a tax clerk into classes"
+      ],
+      "caution": "For a small app that mostly stores and shows records, the full method costs more than it gives back.",
+      "source": "https://www.dddcommunity.org/resources/ddd_terms/"
+    },
+    {
+      "title": "Anti-corruption layer",
+      "aka": [],
+      "plain": [
+        "a translator between our clean code and an ugly old system",
+        "keep the supplier's strange field names from spreading everywhere",
+        "wrap the legacy service so its ideas stay outside"
+      ],
+      "definition": "A boundary of code that talks to another system and converts its data and concepts into your own, in both directions. If that system changes or has odd ideas, only this part needs to know.",
+      "sentence": "Every weird status code from the payroll system stops at the anti-corruption layer, and nothing past it should ever see one.",
+      "method": "Put one translation boundary between the outside system and the core code, convert its data to our own types there, and reject values that make no sense.",
+      "prompt": "The package carrier's old SOAP service answers with STAT_CD=\"07\", DLV_DT=\"00000000\" (meaning not delivered yet) and weights in hundredths of a pound. Those raw values have leaked into 23 files of our C# app for rural post offices. Build an anti-corruption layer: one CarrierGateway that returns our own Shipment type, with a DeliveryStatus enum, a nullable date and kilograms as decimal. An unknown status code raises a clear error. Done means a search for STAT_CD outside that folder finds nothing.",
+      "use": "code",
+      "asks": [
+        "vendor codes like 07 and ZZ are scattered through our whole app",
+        "the mainframe sends dates as eight zeros",
+        "how to connect to a messy partner api without copying its mess",
+        "we are replacing the old erp and do not want its quirks"
+      ],
+      "caution": "Some books shorten it to ACL, which in security work means access control list, so spell it out."
+    },
+    {
+      "title": "Architecture fitness function",
+      "aka": [
+        "Architectural fitness function",
+        "architecture test"
+      ],
+      "plain": [
+        "a test that fails when code breaks our structure rules",
+        "stop people importing the database from the screens",
+        "check automatically that the design stays the way we drew it"
+      ],
+      "definition": "An automated check, named by Neal Ford, Rebecca Parsons and Patrick Kua, that a system still has a quality its designers want, such as allowed import directions, response time or no circular dependencies. It usually runs on every change, like any other test.",
+      "sentence": "Nobody followed the layering rule on the wiki, so now an architecture fitness function fails the build instead.",
+      "method": "Turn each structure rule into an automated check that runs on every change and reports which rule was broken and by which files.",
+      "prompt": "Write an architecture fitness function for this TypeScript layout: src/domain, src/app, src/web, src/db. Rules: domain imports nothing from the other three, web never imports db, and there are no circular imports. Use dependency-cruiser and run it in GitHub Actions. A failure names the rule and the two files involved. Eleven imports break the rules today, so record them in a baseline that may shrink but never grow.",
+      "use": "code",
+      "asks": [
+        "juniors keep calling sql straight from the ui folder",
+        "diagram on the wiki no longer matches the repo",
+        "can ci reject a pull request that ignores our layers",
+        "every review i repeat which package may use which"
+      ],
+      "source": "https://thoughtworks.com/radar/techniques/architectural-fitness-function"
+    },
+    {
+      "title": "Software architecture",
+      "aka": [],
+      "plain": [
+        "the big parts of a program and how they fit together",
+        "the decisions that are painful to change later",
+        "an overall plan before the coding starts"
+      ],
+      "definition": "The main structure of a system: its large parts, how they communicate, and the choices that are costly to reverse. Common overall patterns, such as layers or microservices, are called architectural styles.",
+      "sentence": "Can someone explain the software architecture on one whiteboard before I touch the payment code?",
+      "method": "Describe the main parts, what each is responsible for and how they communicate, then list the hard-to-reverse decisions with one rejected alternative for each.",
+      "prompt": "Two volunteers run the booking system for nine village halls: about 300 bookings a month, card payments, and a schedule each caretaker prints on Friday. Suggest a software architecture that costs under $40 a month and that nobody has to watch at night. Give the main parts, where the data lives, and what happens when the payment provider is down. For the three decisions that are hardest to undo, name what you rejected and why.",
+      "use": "chat",
+      "asks": [
+        "do i need a separate server for my small booking site",
+        "which choices must be right before we hire developers",
+        "one database or several for a startup",
+        "draw me boxes and arrows for our new ordering app"
+      ]
+    },
+    {
+      "title": "Monolith",
+      "aka": [
+        "monolithic architecture",
+        "monolithic app"
+      ],
+      "plain": [
+        "the whole app is one program that ships together",
+        "one big codebase that goes live in one go",
+        "not split into many little servers"
+      ],
+      "definition": "An application built and released as one unit, with all its parts in one program and usually one database. It is simple to build and run; a very large one can become slow to change and release.",
+      "sentence": "There are only three of us, so stay with a monolith until a real problem forces a split.",
+      "method": "Keep the whole application in one unit that is released together, with clear internal parts, and name the signs that would justify splitting it later.",
+      "prompt": "Talk me into or out of starting as a monolith. We're three developers building a choir rehearsal app: schedules, sheet music, practice recordings, payments. We expect about 200 choirs in year one, and the budget was just cut by a third. One of us keeps pushing for separate services. Argue each side in a short paragraph, then decide. If it's a monolith, show how you'd divide the folders so the recordings part could move out later.",
+      "use": "chat",
+      "asks": [
+        "is it bad to have everything in one django project",
+        "startup with three developers should we split",
+        "one deploy brings down shop and blog and admin",
+        "majestic one by dhh",
+        "build takes 40 minutes because it is all together"
+      ],
+      "caution": "One unit does not have to mean one mess: clear internal modules matter more than the number of servers.",
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary"
+      ]
+    },
+    {
+      "title": "Modular monolith",
+      "aka": [],
+      "plain": [
+        "one app to deploy but with strict walls between its parts",
+        "keep a single program and still separate the teams' code",
+        "organize a big codebase without splitting it into services"
+      ],
+      "definition": "An application that is built and deployed as one unit but divided inside into modules with clear borders, each used only through its public interface. It avoids the network and operations work that separate services bring.",
+      "sentence": "Start with a modular monolith, and if the billing module ever needs its own servers, it will already have a clean edge.",
+      "method": "Keep one deployable application, split it into modules by business area, allow access only through each module's public interface, and enforce that with an automated check.",
+      "prompt": "In our Django project, apps/fleet, apps/rentals and apps/payments import each other's models freely. Make it a modular monolith, still one deploy and one PostgreSQL database. Each module gets an api.py, the only file the others may import, and import-linter enforces that in CI. Start with payments: list every import that breaks the rule and fix only those.",
+      "use": "code",
+      "asks": [
+        "we are five devs and microservices sound like too much",
+        "everything in our rails project touches everything else",
+        "can i get clean boundaries and still ship one thing",
+        "payments code reaches into the inventory tables"
+      ]
+    },
+    {
+      "title": "Microservices",
+      "aka": [
+        "microservice architecture"
+      ],
+      "plain": [
+        "split the app into many small programs that each do one thing",
+        "teams can release their part without waiting for the others",
+        "lots of little servers talking to each other"
+      ],
+      "definition": "An application split into small services that are built, released and scaled separately, each covering one business ability such as payments or search. Choosing where to cut is called service decomposition, and each cut is a service boundary.",
+      "sentence": "We moved to microservices for the teams, not for speed, and now each one can release on its own day.",
+      "method": "Split the system by business ability, let each part own its data and release alone, and state the extra operating work this brings.",
+      "prompt": "Sunil's team wants to break our freight app into microservices. Truckers use it to find loads, upload papers and get paid. Twenty-five developers work on it, and a release takes two weeks because everyone waits for everyone. Propose services based on business abilities, not on database tables. For each one, give its job, the data it owns and what it needs from the others. Mark which to split off first and which two should stay together, and list what must be in place before the first split, such as request tracing.",
+      "use": "chat",
+      "asks": [
+        "netflix has hundreds of them do we need that",
+        "one repo and team for payments another for search",
+        "when is the right time to cut up our program",
+        "only the video part needs ten servers",
+        "now each feature touches five deployments"
+      ],
+      "caution": "They bring network failures, extra monitoring and data syncing. Small teams usually do better with one application.",
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary"
+      ]
+    },
+    {
+      "title": "Distributed monolith",
+      "aka": [],
+      "plain": [
+        "many small services that can still only be released together",
+        "we split the app but every change touches all the pieces",
+        "all the pain of microservices with none of the freedom"
+      ],
+      "definition": "A system split into separate services that are so tightly tied, through shared databases, shared code or long chains of calls, that they must still be changed and deployed together. It has the costs of both styles.",
+      "sentence": "Seven repos, one release night and a shared database: congratulations, we run a distributed monolith.",
+      "method": "Check which services must change or deploy together, find the shared data or code behind it, and suggest merging them or truly separating them.",
+      "prompt": "We have six services, one shared MySQL database and a shared-models package. Of last month's 14 releases, 11 had to ship three or more services on the same evening. Is this a distributed monolith? Tell me what the git history would show if it is, then name the first two services to merge back or separate properly, with the cost of each option.",
+      "use": "code",
+      "asks": [
+        "a tiny field edit needs six pull requests in six repos",
+        "when one goes down the whole site dies",
+        "we need a spreadsheet to decide what ships first",
+        "we cut the app apart and everything got slower"
+      ]
+    },
+    {
+      "title": "Service-oriented architecture",
+      "aka": [
+        "SOA"
+      ],
+      "plain": [
+        "big shared services that every department's apps can use",
+        "connect all the company's old systems through one hub",
+        "one billing service for the whole organization"
+      ],
+      "definition": "A company-wide design where larger services, such as customer records or billing, are shared by many applications through agreed contracts. Classic versions send everything through a central hub called an enterprise service bus, or ESB.",
+      "sentence": "The port still runs a service-oriented architecture from 2009, and every message passes through one bus.",
+      "method": "Look for abilities that several applications duplicate, turn them into shared services with clear contracts, and keep business rules out of the layer that connects them.",
+      "prompt": "I've just joined a customs warehouse whose systems were built as a service-oriented architecture around 2010. Eleven applications talk through an enterprise service bus, and nobody remembers which rules live inside it. I'm used to small REST services, so first explain how this differs from what I know. Then give me a two-week plan for mapping it without documentation: whom to ask, what to look for in the bus configuration, and which three risks to report first.",
+      "use": "chat",
+      "asks": [
+        "soap and esb from 2008 what was the idea",
+        "bank connects mainframe and crm and web shop",
+        "exam question compare it with microservices",
+        "insurance group wants a common customer lookup",
+        "ibm integration bus at my new job"
+      ],
+      "source": "https://www.ibm.com/think/topics/soa-vs-microservices"
+    },
+    {
+      "title": "Client-server architecture",
+      "aka": [
+        "client-server",
+        "client-server model"
+      ],
+      "plain": [
+        "the phone asks and a central computer answers",
+        "many devices using one shared machine for their data",
+        "which work happens on the phone and which on the main machine"
+      ],
+      "definition": "A setup where one side, the client (a browser or phone app), asks for things, and the other side, the server, holds the shared data and answers. One server can serve many clients.",
+      "sentence": "It's plain client-server: the tablets at the gate ask, and the machine in the office answers.",
+      "method": "State which work happens on the user's device and which on the server, and never trust the device for prices, permissions or rules.",
+      "prompt": "Design the client-server architecture for an online board game about bridges, two to four players, browser clients and one Node server. Where should each of these happen, and why: rolling dice, checking legal moves, drawing the board, keeping score, running the turn timer? Assume somebody will cheat by editing the page. List the messages that travel between client and server.",
+      "use": "chat",
+      "asks": [
+        "what is the difference between front and back",
+        "does my game need a central machine",
+        "school network with one big pc and thirty small",
+        "can i put the price calculation on the phone",
+        "who starts the conversation in web programs"
+      ],
+      "listed": [
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary",
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Peer-to-peer",
+      "aka": [
+        "P2P",
+        "peer-to-peer network"
+      ],
+      "plain": [
+        "devices talk straight to each other with no middle computer",
+        "share files between two laptops without uploading them",
+        "every machine both gives and takes"
+      ],
+      "definition": "A network where devices connect to each other directly and each one both asks and answers, instead of going through a central server. File sharing and many video calls work this way.",
+      "sentence": "The two tablets sync peer-to-peer over the local Wi-Fi, so nothing stops when the island loses its internet.",
+      "method": "Let devices exchange data directly where possible, and say how they find each other, what happens when one goes offline, and how conflicts are settled.",
+      "prompt": "Could two teachers' laptops share lesson videos peer-to-peer? Our tiny island school has a good local network, but the internet line is slow and often down. Compare WebRTC in the browser with a ready-made file sync program. For each: how do the laptops find each other without internet, what if one closes its lid mid-copy, and who can see the files?",
+      "use": "chat",
+      "asks": [
+        "bittorrent how does it work",
+        "send a movie to my friend directly",
+        "bitcoin has no head office machine",
+        "game hosted by one of the players",
+        "walkie talkie program without internet"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Networks and connections"
+        }
+      ]
+    },
+    {
+      "title": "Layered architecture",
+      "aka": [
+        "N-tier architecture",
+        "layering",
+        "layered design"
+      ],
+      "plain": [
+        "put screens, rules and storage on separate levels",
+        "each level only talks to the one right below it",
+        "keep sql out of the page code"
+      ],
+      "definition": "A structure that sorts code into layers, typically screens on top, business logic in the middle and data access at the bottom, where each uses only the layer beneath it. The version with those three is often called three-tier.",
+      "sentence": "With layering this strict, a change to the invoice table shouldn't reach the screens at all.",
+      "method": "Separate the code into presentation, business logic and data access, let each layer call only the one below, and move anything that sits in the wrong layer.",
+      "prompt": "routes/repairs.js in our Express app is 900 lines, and every handler looks like this:\nrouter.post('/repairs', async (req, res) => { /* validate, price, INSERT, send email */ })\nRefactor it to a layered architecture with controllers, services and repositories. Services never see req or res, and SQL exists only in repositories. Move POST /repairs first and stop there. Its JSON responses stay the same, and the new service test runs without a database.",
+      "use": "code",
+      "asks": [
+        "my route file checks prices and writes to mysql in the same function",
+        "where should validation live versus queries",
+        "tutorial says controller service repository but why",
+        "i cannot test the pricing without starting a server"
+      ],
+      "caution": "Layers separate code; tiers often mean separate machines. A layer that only passes calls through may not be worth having."
+    },
+    {
+      "title": "Hexagonal architecture",
+      "aka": [
+        "Ports and adapters"
+      ],
+      "plain": [
+        "keep the core rules free of databases and screens",
+        "plug in a real or a fake device without touching the logic",
+        "the middle of the app defines the sockets and the outside fits into them"
+      ],
+      "definition": "Alistair Cockburn's style in which the core logic talks to the outside only through interfaces it defines, called ports. Adapters connect each port to something real, such as a database, web page or test fake.",
+      "sentence": "Thanks to ports and adapters, trying a second card terminal took us an afternoon and never touched the pricing code.",
+      "method": "Let the core logic define the interfaces it needs, put every database, network or screen behind an adapter, and include in-memory adapters for tests.",
+      "prompt": "Restructure our cable car ticket code in Go using hexagonal architecture. The core package owns two ports, SeatCounter and PaymentTaker, and imports only the standard library. Adapters: card terminal, web payments, in-memory fakes. Show the folder tree, both ports and one fake adapter, then test this rule in the core with no network: two adults with up to three children pay $42 in total.",
+      "use": "code",
+      "asks": [
+        "run price calculations on my laptop with no network",
+        "replace stripe with another payment company without a rewrite",
+        "same calculation needed on a kiosk and a website",
+        "our domain code imports the aws sdk"
+      ]
+    },
+    {
+      "title": "Clean architecture",
+      "aka": [],
+      "plain": [
+        "the business rules in the middle know nothing about the framework",
+        "all imports point inward to the rules",
+        "the database is a detail on the outside"
+      ],
+      "definition": "Robert C. Martin's structure of rings with business rules at the center and frameworks, databases and screens at the edge. Code may only depend on rings further in. Jeffrey Palermo's older onion architecture works on the same idea.",
+      "sentence": "That import breaks clean architecture: a use case shouldn't know what a web request is.",
+      "method": "Keep business rules in the center with no framework imports, make every dependency point inward, and flag any file that breaks this.",
+      "prompt": "Swift app, about 4,000 lines: window cleaners plan their rounds offline. I'm following clean architecture, with entities Customer, Visit and Round in the center and SwiftUI and SwiftData outside. My doubt is that Visit carries SwiftData's @Model macro. Does that break the inward rule, how much mapping code would separating it add, and is it worth it at this size?",
+      "use": "code",
+      "asks": [
+        "upgrading the framework breaks our pricing logic",
+        "may my entity classes carry orm annotations",
+        "use cases and entities folders confuse me",
+        "is all this mapping worth it for a small ios app"
+      ]
+    },
+    {
+      "title": "Event-driven architecture",
+      "aka": [
+        "EDA"
+      ],
+      "plain": [
+        "one part shouts that something happened and others react",
+        "services don't wait for each other to answer",
+        "add a new reaction without touching the sender"
+      ],
+      "definition": "A design where parts of a system announce that something happened, and other parts react, instead of calling each other directly. Event-driven programming is the same idea inside one program, such as code that runs on a click.",
+      "sentence": "Thanks to the event-driven architecture, the loyalty team added points for returns without asking us to change a line.",
+      "method": "Have each part announce what happened instead of calling the others, and make every receiver safe against duplicate, late or missing messages.",
+      "prompt": "When a parcel is scanned at our courier depot, the scan service calls billing, tracking, customer texts and statistics one after another. If texting is slow, the scanner freezes and bike couriers stand waiting at the door. Redesign this as an event-driven architecture with RabbitMQ and Python. Show the event's fields, who listens, and what happens when a message arrives twice or out of order. How would we notice that billing stopped listening? Code for the publisher and one listener is enough.",
+      "use": "code",
+      "asks": [
+        "customer moved and billing and shipping must notice",
+        "kafka in the middle of everything",
+        "hard to see what happens after a click now",
+        "button click handlers and services similar idea",
+        "nothing should block when mail is slow"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Serverless architecture",
+      "aka": [
+        "serverless",
+        "serverless computing"
+      ],
+      "plain": [
+        "run my code only when someone needs it",
+        "pay for each use and not for an idle machine",
+        "put code online without looking after a computer"
+      ],
+      "definition": "A way to run code without renting or looking after servers: the cloud provider starts it when it is needed and charges by use. Servers still exist, but they are someone else's job.",
+      "sentence": "The receipt generator runs maybe forty times a day, so serverless is cheaper than a machine that sits idle.",
+      "method": "Run each task as a small function that starts on demand, keeps nothing in memory between runs, and finishes within the provider's time limit.",
+      "prompt": "An oyster farmer's water sensors post a temperature every ten minutes, and the farmer should get a text when it stays above 20 degrees Celsius for an hour. A rented server does this now and mostly sits idle. Rebuild it as a serverless architecture in TypeScript: pick one cloud provider and say why, write the function, decide where the last readings are stored, and define it all as infrastructure as code. List the assumptions behind the monthly cost instead of promising a price. What if a reading arrives late?",
+      "use": "code",
+      "asks": [
+        "aws lambda or cloudflare workers",
+        "my site gets ten visitors per day why pay 20 dollars",
+        "first call after a while takes two seconds",
+        "resize a picture when it lands in a bucket",
+        "surprise bill because of a loop"
+      ],
+      "caution": "Set spending limits and alerts first: a loop or a traffic spike can run up a bill overnight.",
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Pipes and filters",
+      "aka": [
+        "pipeline architecture"
+      ],
+      "plain": [
+        "data goes through a row of little stations",
+        "each step makes one change and hands it on",
+        "swap one stage without touching the rest"
+      ],
+      "definition": "A design where data flows through a chain of independent steps, the filters, joined by connections, the pipes. Each step makes one change and passes the result on, so steps can be reordered or replaced.",
+      "sentence": "The subtitle import is a pipes and filters design, so adding a spell check was just one more stage.",
+      "method": "Arrange the work as independent steps that share one input and output format, so any step can be added, removed or rerun alone.",
+      "prompt": "Translators send us subtitles in five file types. Build the import in Python as pipes and filters. The first stage turns any file into a common list of cues. After that, every stage takes cues and returns cues plus warnings, and knows nothing about its neighbors: fix overlapping times, check line length, flag missing translations. A small config file sets the order. I want to run any single stage alone when something looks wrong. Test the overlap fix well.",
+      "use": "code",
+      "asks": [
+        "cat grep sort uniq in linux",
+        "compiler with lexer then parser then generator",
+        "photo passes crop then sharpen then watermark",
+        "etl job as small chained scripts",
+        "assembly line for text cleaning"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns",
+        "https://www.enterpriseintegrationpatterns.com/toc.html"
+      ]
+    },
+    {
+      "title": "Local-first software",
+      "aka": [
+        "local-first"
+      ],
+      "plain": [
+        "the app works fully without internet and catches up later",
+        "my data lives on my phone first and not in the cloud",
+        "no spinner because everything is already on the device"
+      ],
+      "definition": "Apps that keep the main copy of your data on your own device, so they work instantly without internet and sync in the background. Offline-first is a close relative, where a server often still holds the main copy.",
+      "sentence": "Make the rehearsal notes local-first, because that basement has no signal at all.",
+      "method": "Save everything on the device first, keep every feature working without a connection, sync in the background, and explain how conflicting edits are merged.",
+      "prompt": "Backstage there's no signal, so our theater app has to be local-first software. Dressers tick off costume changes in the dressing rooms on three phones, and the lists should match again once anyone steps outside. Today it's React with one REST endpoint. Compare a CRDT library such as Yjs with a simple rule, the latest change to each checkbox wins, and pick one for this case. Build the sync for the checklist only, with a test where two phones change the same box while offline.",
+      "use": "code",
+      "asks": [
+        "linear and obsidian feel instant why",
+        "ink and switch essay",
+        "crdt for my notes program",
+        "what if the startup dies do i keep my files",
+        "notes program that i can use in a cabin and that nobody can shut down"
+      ],
+      "source": "https://inkandswitch.com/essay/local-first/",
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Headless architecture",
+      "aka": [
+        "headless"
+      ],
+      "plain": [
+        "a backend with no screens of its own",
+        "one set of data feeding the website, the tablet and the phone app",
+        "separate the shop engine from how the shop looks"
+      ],
+      "definition": "A setup in which the backend offers its data and functions only through an API and has no built-in user interface. Any website, app or screen can sit in front. Online shops call this headless commerce.",
+      "sentence": "Our headless architecture gives the designers total freedom, but the editors still miss their page preview.",
+      "method": "Separate the backend from every user interface, expose all data and actions through a documented API, and treat each screen as just another client.",
+      "prompt": "We sell sewing machines through a website and a showroom tablet, and a phone app is next. Prices and stock are baked into PHP templates, so each screen has its own copy. Plan a move to headless architecture, with a JSON API for products, stock, cart and orders and the current site as its first client. List the endpoints with one sample response, say what we lose, such as themes and page previews, and pick a first step that one developer can ship in two weeks.",
+      "use": "code",
+      "asks": [
+        "we want a new storefront design without replacing the store system",
+        "content editors use wordpress but the app needs the same articles",
+        "prices are typed into three places and never match",
+        "can a kiosk and our site share one cart"
+      ]
+    },
+    {
+      "title": "Micro-frontend",
+      "aka": [
+        "MFE"
+      ],
+      "plain": [
+        "split one website into pieces that separate teams release by themselves",
+        "the menu, search and payment pages come from different projects",
+        "load part of the page from another team's app"
+      ],
+      "definition": "A part of a website that one team builds, tests and deploys independently, combined with other teams' parts into one page or site. Tools such as Module Federation load these parts and share libraries while the site runs.",
+      "sentence": "Search is its own micro-frontend, which is why their release didn't have to wait for our broken header.",
+      "method": "Divide the interface by business area, let each part be deployed alone, share the main framework once, and show a fallback when a part fails to load.",
+      "prompt": "Three teams share one React site, and checkout is tired of waiting for our Thursday release. Set up a micro-frontend with Rspack and Module Federation: a shell app that loads catalog and checkout at runtime, one shared copy of React, and a \"checkout is unavailable\" panel when its files don't load. Show the config for the shell and checkout only. After that, measure how much extra JavaScript a first-time visitor downloads, and tell me what result would make you advise against the split.",
+      "use": "code",
+      "asks": [
+        "we wait days for everybody else just to fix the cart",
+        "forty developers in a single react repo step on toes daily",
+        "can the profile page be vue while the rest is react",
+        "replace an old angular site one screen at a time"
+      ],
+      "caution": "It solves a team-size problem. For one small team it mostly adds duplicate code and slower pages."
+    },
+    {
+      "title": "Backend for frontend",
+      "aka": [
+        "BFF"
+      ],
+      "plain": [
+        "a helper server just for the phone app",
+        "stop the mobile app from making nine calls for one screen",
+        "separate server side for web and for mobile"
+      ],
+      "definition": "A small server made for one particular client, such as the phone app or the website. It gathers data from other services and returns exactly what that client's screens need.",
+      "sentence": "The watch app gets its own backend for frontend, because the web responses are ten times bigger than it needs.",
+      "method": "Shape the server's responses for one client's screens, combine the calls it needs into one, and leave shared business rules in the services behind it.",
+      "prompt": "The home screen of our app for bus mechanics takes six seconds on a slow phone, because it calls jobs, parts, shifts, messages, weather and profile one after another. Build a backend for frontend in Node with Fastify, used only by that app. One endpoint, GET /home, asks the services in parallel, returns only the fields HomeScreen.tsx uses, and still answers when weather or messages fail. No business rules in there. Add a test where one service times out.",
+      "use": "code",
+      "asks": [
+        "android team waits for the web team because of a shared api",
+        "watch needs just three fields",
+        "one endpoint per screen",
+        "netflix has a separate one for tv",
+        "api returns 300 fields and mobile uses 5"
+      ],
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends"
+    },
+    {
+      "title": "API gateway",
+      "aka": [],
+      "plain": [
+        "one front door for all our services",
+        "check logins and limits in a single place",
+        "clients should only need to know one address"
+      ],
+      "definition": "A single front door for a set of services. It sends each request to the right one and handles shared jobs such as sign-in checks and rate limits. Some also combine several answers into one, called gateway aggregation or API composition.",
+      "sentence": "Rate limits belong in the API gateway, so every team doesn't have to write its own version.",
+      "method": "Give clients one entry point, handle identity checks, limits and logging there, and keep business rules in the services behind it.",
+      "prompt": "Put an API gateway in front of the four services behind our trail shoes shop: catalog, reviews, cart, orders. Kong in Docker Compose is fine. Anyone may read catalog and reviews, everything else needs a valid JWT, and /catalog/search is limited to 60 requests a minute per client. Include five curl commands that prove the rules work, one of which must be refused.",
+      "use": "code",
+      "asks": [
+        "kong or aws or apigee",
+        "each of our 12 services checks the token again",
+        "rate limit per customer before it hits us",
+        "partner should get one url only",
+        "version 1 to old service and version 2 to new"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns",
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary"
+      ]
+    },
+    {
+      "title": "Service mesh",
+      "aka": [],
+      "plain": [
+        "handle encryption and retries between services without changing their code",
+        "a traffic control layer for dozens of small programs",
+        "see which service is slow when they all call each other"
+      ],
+      "definition": "A layer of infrastructure that handles the traffic between services, including encryption, retries and measurements, without changes to their code. It often works through small helper proxies placed beside each service.",
+      "sentence": "Don't add a service mesh for six services, a shared library gives us the same retries with far less to run.",
+      "method": "Move retries, encryption and traffic measurement out of the services and into the network layer, after comparing that cost with a simpler option.",
+      "prompt": "Do we need a service mesh? The facts: 34 services on Kubernetes, four programming languages, two platform engineers, an auditor who wants traffic inside the cluster encrypted by June, and a storm of retries that took down checkout last month. Compare adopting one now, solving only the encryption another way, and fixing retries in our shared libraries. For each, say what it solves, what it costs us every week and what could go wrong in month one. Then describe a trial in one namespace that we could undo in a day.",
+      "use": "chat",
+      "asks": [
+        "istio or linkerd do we need it",
+        "envoy next to each pod",
+        "security wants everything encrypted inside the cluster",
+        "send 5 percent to the new version by yaml",
+        "60 microservices in five languages and each does retries differently"
+      ],
+      "listed": [
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Sidecar",
+      "aka": [
+        "sidecar container",
+        "sidecar pattern"
+      ],
+      "plain": [
+        "a small helper program that runs next to the main one",
+        "add logging to an old app without changing its code",
+        "a companion container in the same pod"
+      ],
+      "definition": "A helper process that runs right beside an application and shares its machine or pod. It takes on side jobs such as logging, certificates or network traffic, so the main program's code stays untouched.",
+      "sentence": "The old Java app can't send its logs anywhere, so we gave it a sidecar that reads the file and forwards it.",
+      "method": "Put the supporting job in a separate helper that runs beside the main program, starts and stops with it, and has its own resource limits.",
+      "prompt": "A piano tuner's booking system is a closed program from 2014 that writes to /var/log/tuner.log and nowhere else. Add a sidecar to its Kubernetes pod that follows that file through a shared volume and sends the lines to our Loki server. Write the full deployment YAML with memory and CPU limits for both containers. The last log lines must still be sent when the pod shuts down, so explain the shutdown order on version 1.30.",
+      "use": "code",
+      "asks": [
+        "two containers in one pod why",
+        "fluent bit beside my program",
+        "motorcycle with an extra seat",
+        "init container or this",
+        "old java thing needs https but nobody can edit it"
+      ],
+      "source": "https://v1-31.docs.kubernetes.io/docs/concepts/workloads/pods/sidecar-containers"
+    },
+    {
+      "title": "Service discovery",
+      "aka": [],
+      "plain": [
+        "how does one service know where another one is running now",
+        "stop hardcoding server addresses",
+        "look up a program by name when its address keeps changing"
+      ],
+      "definition": "The way services find each other's current network address when machines come and go. Often each one signs in to a shared list, called a service registry, and callers look up a name instead of a fixed address.",
+      "sentence": "Fixed addresses worked until we added autoscaling, and now we need service discovery so callers can find the new machines.",
+      "method": "Refer to other services by name, look up their current address when calling, and stop sending traffic to any that fail a health check.",
+      "prompt": "Our Go services read each other's IP addresses from a YAML file, and somebody edits it by hand after every restart. Suggest service discovery for twelve services on five virtual machines, without Kubernetes. Compare plain DNS records with Consul. For the winner, show how one service registers, how another finds it, and what callers do while a dead machine is still listed.",
+      "use": "code",
+      "asks": [
+        "consul or eureka or kubernetes dns",
+        "container gets a new ip on every restart",
+        "config file full of 10.0.3.17",
+        "autoscaled copies must be found by the others",
+        "service a says connection refused after b moved"
+      ],
+      "listed": [
+        "https://glossary.cncf.io/",
+        "https://microservices.io/patterns/"
+      ]
+    },
+    {
+      "title": "Database per service",
+      "aka": [],
+      "plain": [
+        "every service keeps its own private data",
+        "no more two programs writing to the same tables",
+        "ask the other team's service instead of reading their tables"
+      ],
+      "definition": "A rule for systems split into services: each service keeps its own data, and others must ask through its API. The opposite, one shared database, is easier to query but ties every service to the same tables.",
+      "sentence": "If we're serious about database per service, the report tool has to stop reading the orders tables directly.",
+      "method": "Give each service sole ownership of its data, let others get it through an interface or events, and explain how combined reports will work.",
+      "prompt": "Two teams share one Postgres database. Orders and Returns both write to the customers table and even use different names for the same thing, client and buyer. We want database per service. Plan the move for these two in steps that can each be undone while the shop stays open: who owns which columns, how Returns gets customer names afterward, and how the monthly report that joins six tables survives. Say plainly what gets harder once this is done.",
+      "use": "chat",
+      "asks": [
+        "team orders reads our customers table and we cannot change it",
+        "do i need five postgres servers",
+        "reports across all services are hard now",
+        "join between two microservices how",
+        "shared mysql makes each release scary"
+      ],
+      "listed": [
+        "https://microservices.io/patterns/",
+        "https://www.enterpriseintegrationpatterns.com/toc.html"
+      ]
+    },
+    {
+      "title": "Multi-tenancy",
+      "aka": [
+        "multi-tenant architecture"
+      ],
+      "plain": [
+        "one app for many companies that can't see each other's data",
+        "every client shares the same system but feels alone in it",
+        "stop customer A from seeing customer B"
+      ],
+      "definition": "One running system that serves many customers, called tenants, while keeping each one's data and settings apart. Giving every customer a separate copy of the system is called single-tenant.",
+      "sentence": "Multi-tenancy is fine for the small zoos, but the city zoo's contract asks for its own database.",
+      "method": "Attach a customer ID to every record and query, block access across customers in the lowest layer possible, and test that one never sees another's data.",
+      "prompt": "Our feeding-schedule app was written for one zoo and now has three, so it needs multi-tenancy. Rails and Postgres. Use one database with a zoo_id on every table plus row-level security, so a forgotten filter returns nothing instead of another zoo's animals. List the tables that need the column, write the migrations in a safe order, and set the current zoo on every request. The test I care about most: a zookeeper from zoo A guesses the ID of a record from zoo B.",
+      "use": "code",
+      "asks": [
+        "saas for dentists where each clinic is separate",
+        "tenant id in each row or own schema",
+        "big customer wants a dedicated copy",
+        "one gym owner saw members of another gym",
+        "onboard a new company without a new server"
+      ],
+      "caution": "Background jobs, caches and uploaded files need the same separation as the database, and are often forgotten.",
+      "listed": [
+        "https://learn.microsoft.com/lb-lu/entra/identity-platform/developer-glossary",
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Twelve-factor app",
+      "aka": [
+        "12-factor app"
+      ],
+      "plain": [
+        "rules that make an app easy to run on any cloud",
+        "keep settings out of the code and nothing saved on the server",
+        "checklist for getting a web app ready for hosting"
+      ],
+      "definition": "An app that follows twelve published rules for running well in the cloud. For example, settings come from the environment, logs go out as a stream, and nothing important is kept inside the running process.",
+      "sentence": "Even the most relaxed twelve-factor app keeps passwords out of the code, so let's move that one first.",
+      "method": "Keep settings in environment variables, store nothing important on the server itself, write logs to the standard output, and keep test and live environments alike.",
+      "prompt": "Check our Flask app against the twelve-factor app rules. It lives on one hand-configured server in a clock tower: settings in config.py, uploads in a local folder, sessions in memory, a cron job beside it. Mark each factor pass, fail or not relevant. Then fix the three failures that would hurt first if we ran two copies behind a load balancer.",
+      "use": "code",
+      "asks": [
+        "heroku guidelines for web programs",
+        "config in env and logs to stdout",
+        "uploads vanish when the container restarts",
+        "dev and prod should be alike",
+        "what do i fix before moving my old php thing to kubernetes"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Cloud-native",
+      "aka": [
+        "Cloud-native architecture"
+      ],
+      "plain": [
+        "built from the start to run on many rented servers that come and go",
+        "the app survives when a machine disappears",
+        "more copies start by themselves when it gets busy"
+      ],
+      "definition": "Designed to use what cloud platforms offer: small containers, automatic scaling, managed services and automated deployment. Any copy of the program can stop or start at any time without losing data.",
+      "sentence": "The sales page says cloud-native, yet it forgets every session when we restart it.",
+      "method": "Keep no important state inside a running copy, read settings from the environment, add health checks and clean shutdown, and automate deployment and scaling.",
+      "prompt": "We sell boat show tickets: almost no visitors for 50 weeks, then 40,000 people in ten minutes. Today it's one Java program on one large server that sits idle all year. Sketch a cloud-native version. Which parts run as containers that multiply by themselves, which managed services replace what we look after now, and what happens to an order when its copy is stopped halfway? Estimate a quiet month and sale week in US dollars, with your assumptions. We're two developers, so say plainly if Kubernetes is overkill.",
+      "use": "chat",
+      "asks": [
+        "we moved our server to aws and nothing got better",
+        "app forgets logged in users after a restart",
+        "site falls over the minute our concert goes on sale",
+        "uploads vanish when the instance is replaced"
+      ]
+    },
+    {
+      "title": "Evolutionary architecture",
+      "aka": [],
+      "plain": [
+        "design a system so it can change direction cheaply later",
+        "decide late and protect what matters with checks",
+        "let the structure grow step by step without rotting"
+      ],
+      "definition": "An approach that expects requirements to change and supports small guided changes to the structure over time. Automated checks, called fitness functions, protect the qualities that must not get worse.",
+      "sentence": "We chose evolutionary architecture because nobody, including the founders, could tell us what this product would be in two years.",
+      "method": "Find the decisions that are hard to undo, make those cheap to change, keep everything else simple, and add an automated check for each quality to protect.",
+      "prompt": "Our compost bin subscription may stay in one city or open in twelve, and nobody knows yet. Apply evolutionary architecture to the Rails backend. Pick the few decisions that would be hard to undo and make each one cheap to change. Then write a check that runs on every merge for these: pages answer within 300 ms, no customer addresses in the logs, one command deploys. Don't build multi-city support now. Tell me what signal should make us start.",
+      "use": "code",
+      "asks": [
+        "no idea yet if we will sell abroad next summer",
+        "big plan up front was outdated after two months",
+        "how to keep options open without building everything now",
+        "every quick feature leaves the app a bit slower and messier"
+      ]
+    },
+    {
+      "title": "Platform engineering",
+      "aka": [],
+      "plain": [
+        "a team that builds tools for the other developers",
+        "let our programmers set up a server without opening a ticket",
+        "one easy standard way to get new services running"
+      ],
+      "definition": "Building internal tools and standard paths so that product teams can create, release and run software without waiting for a specialist. The result is called an internal developer platform, and its recommended route a paved road or golden path.",
+      "sentence": "Platform engineering starts with the ticket list: whatever developers ask you for every week, make it self-service.",
+      "method": "Treat developers as customers: find the request they wait on most, make it self-service with safe defaults, and measure how long it takes.",
+      "prompt": "Greta and Bogdan are our whole platform engineering team, and they serve nine product teams. Last quarter's tickets: 61 for new databases, 48 for access, 33 for broken pipelines, 12 for new services, with an average wait of four days. Help them plan the next three months. What should become self-service first, what's the smallest version worth releasing, and what should they refuse to build? Add two measures the product teams would call fair, and a short announcement that doesn't sound like an order.",
+      "use": "chat",
+      "asks": [
+        "one internal website where our coders find templates and buttons for hosting",
+        "developers wait two weeks for a database",
+        "golden road for new services",
+        "devops team drowns in requests from 12 squads",
+        "self service page to create a repo and pipeline"
+      ],
+      "listed": [
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "System design",
+      "aka": [],
+      "plain": [
+        "work out the parts, data flow and size of a big app before building",
+        "plan a service for millions of people",
+        "sketch how requests travel through servers and databases"
+      ],
+      "definition": "Planning how a software system will meet its goals: the components, how data moves and is stored, how much load to expect, and what happens when something fails. It is also a common exercise in job interviews.",
+      "sentence": "My system design round went fine until they asked what happens when the message broker is down.",
+      "method": "Start from the requirements and rough numbers, sketch the components and data flow, estimate load and storage, and point out the first bottleneck and failure case.",
+      "prompt": "Give me a 45-minute system design practice interview. The task: a service that texts drivers when the wait at a border crossing passes 60 minutes, with 2 million subscribers and 40 crossings. Tell me only the goal at first and answer my questions about requirements. Make me estimate messages per second, choose storage and handle a failed text provider. Push back whenever I skip the numbers. Afterward, show a stronger answer for my weakest part.",
+      "use": "chat",
+      "asks": [
+        "how would you build a chat app for a whole country",
+        "google asks me to draw a url shortener on a whiteboard",
+        "will one postgres machine hold 5000 orders a minute",
+        "what breaks first if our traffic grows tenfold"
+      ]
+    },
+    {
+      "title": "Reference architecture",
+      "aka": [],
+      "plain": [
+        "a ready-made blueprint for this kind of system",
+        "copy a proven setup instead of starting from nothing",
+        "show me how others usually build this"
+      ],
+      "definition": "A proven, documented template for a type of system, such as an online shop or a data warehouse. It shows the recommended parts and connections, so teams can adapt it instead of starting from a blank page.",
+      "sentence": "Start from the reference architecture and write down only where our warehouse differs from it.",
+      "method": "Start from a well-known blueprint for this type of system, list where my situation differs, and remove the parts I don't need.",
+      "prompt": "What does the usual reference architecture look like for live vehicle tracking? We run 60 coaches that send a position every 15 seconds, and we want a public map and one year of history. Sketch the common blueprint with each part's job, then strike out what a company our size doesn't need. Name any published blueprint you're drawing on, so I can check. We have one part-time developer.",
+      "use": "chat",
+      "asks": [
+        "aws well architected drawing for a web shop",
+        "microsoft azure sample setup for hospital data",
+        "which boxes do i need for a data lake",
+        "consultant shows a standard picture",
+        "is there a proven layout for a chatbot with documents"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md"
+      ]
+    }
+  ]
+}

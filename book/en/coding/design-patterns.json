@@ -1,0 +1,1257 @@
+{
+  "topic": "Design patterns",
+  "art": "grid",
+  "entries": [
+    {
+      "title": "Gang of Four patterns",
+      "aka": [
+        "GoF patterns",
+        "GoF",
+        "Gang of Four"
+      ],
+      "plain": [
+        "the famous list of 23 ready-made object designs",
+        "classic solutions from a well known 1994 textbook",
+        "standard shapes for classes that programmers know by name"
+      ],
+      "definition": "The 23 object-oriented design patterns from the 1994 book Design Patterns by Gamma, Helm, Johnson and Vlissides. They come in three groups: creating objects, structuring them, and dividing up behavior.",
+      "sentence": "Half of the Gang of Four patterns shrink to a plain function once your language has closures.",
+      "method": "Find which classic object-oriented patterns the code already uses, name them correctly, and suggest a new one only where it removes a problem that exists.",
+      "prompt": "Read the src/ folder of our PHP ferry timetable site and tell me which Gang of Four patterns are already in it, even under other names. For each one give the file, the pattern, the problem it solves here, and whether a simple function would do the same job. Don't propose a new pattern unless the same edit has already been needed in three or more places.",
+      "use": "code",
+      "asks": [
+        "which observer strategy decorator stuff should i learn first",
+        "interview prep for a senior java job",
+        "everyone on the team drops words like visitor and memento",
+        "is code advice from thirty years ago still worth reading"
+      ],
+      "caution": "Use them to name solutions, not as a checklist. Patterns added without a problem only add classes."
+    },
+    {
+      "title": "Abstract factory pattern",
+      "aka": [
+        "abstract factory"
+      ],
+      "plain": [
+        "make matching sets of things that belong together",
+        "all the parts must come from the same family",
+        "switch the whole style by swapping one creator"
+      ],
+      "definition": "A design where one object creates a whole family of matching objects, such as buttons, menus and dialogs in the same style. Swap that object, and everything it makes changes together.",
+      "sentence": "We used an abstract factory, so a kiosk can never mix a German receipt with a French keypad.",
+      "method": "When several parts must match, create them all through one object per family, so switching the family switches every part together.",
+      "prompt": "Our museum ticket machine comes in two versions: a touch screen, and large buttons with speech for blind visitors. Buttons, lists and error messages must always come from the same set, but last week one screen mixed them. Use the abstract factory pattern in C#, with one factory per version, chosen once at startup. Show the interfaces, both factories, and one screen that uses them without knowing which it got. How much work would a third version be?",
+      "use": "code",
+      "asks": [
+        "windows and mac versions need their own buttons and menus",
+        "dark theme got mixed with light theme icons",
+        "modern furniture with modern sofa and never a victorian chair",
+        "swap all the postgres classes for mysql classes at once",
+        "my game has ice world enemies and fire world enemies"
+      ],
+      "listed": [
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "Factory pattern",
+      "aka": [
+        "simple factory",
+        "factory function",
+        "factory method"
+      ],
+      "plain": [
+        "one function that picks which kind of thing to create",
+        "stop repeating the same checks before every new",
+        "give it a file and get back the right reader"
+      ],
+      "definition": "One function or method that decides which kind of object to create and returns it, so callers never choose a class themselves. When child classes make that choice by overriding a method, it is called a factory method.",
+      "sentence": "Hide that if-chain in a factory function, so the rest of the code just asks for a reader and gets the right one.",
+      "method": "Put the choice of which type to create in one place, return something all types share, and give a clear error for unknown cases.",
+      "prompt": "Five places in imports/ check a file's extension and then create a CsvReader, XlsxReader or JsonReader. Replace them with the factory pattern: one Python function, reader_for(path), returns the right reader or raises an error listing the supported types. The customs warehouse also sends files ending in .CSV and .csv.gz, so handle both. Nothing outside that function should name a reader class anymore.",
+      "use": "code",
+      "asks": [
+        "my code has a long if else to decide pdf or csv or excel",
+        "depending on the country create a different tax calculator",
+        "where should i put the switch that chooses the payment provider",
+        "open the right parser from the file extension",
+        "pick car or truck object from a string"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/",
+        "https://realpython.com/ref/software-engineering-glossary/"
+      ]
+    },
+    {
+      "title": "Builder pattern",
+      "aka": [
+        "builder"
+      ],
+      "plain": [
+        "create a complicated thing step by step",
+        "a constructor with twelve inputs is impossible to read",
+        "choose options one at a time then finish"
+      ],
+      "definition": "A helper object that assembles a complicated object step by step, with a named call for each choice, and hands over the finished result at the end. It replaces long constructors full of unclear arguments.",
+      "sentence": "Nobody can read new Invoice(true, false, null, 3), so let's give it a builder.",
+      "method": "Create complicated objects in small named steps, check at the end that everything required is there, and never hand out a half-built one.",
+      "prompt": "new Visit(horse, null, true, 45, null, \"farm\", false) appears all over a farm vet's Java app, and nobody can tell what true means. Introduce the builder pattern with readable steps for animal, place, length, urgent and notes. build() refuses a visit without an animal or a place and says what's missing. Convert the scheduling package only. Before you start, tell me whether a small options object would do the job just as well.",
+      "use": "code",
+      "asks": [
+        "my function call has true false null null 5 and i forgot what they mean",
+        "make a pizza order object with optional toppings",
+        "how do i build a long sql query bit by bit in java",
+        "test users with only a few fields set",
+        "putting together an email with optional attachments and cc"
+      ],
+      "listed": [
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "Prototype pattern",
+      "aka": [],
+      "plain": [
+        "make a new thing by copying one that already exists",
+        "duplicate a finished setup and change two details",
+        "start from a sample instead of filling in forty settings again"
+      ],
+      "definition": "A design in which new objects are made by cloning an existing one and then adjusting the copy. It helps when setting up an object is slow or has many options.",
+      "sentence": "Rather than a constructor with forty arguments, we keep one sample enemy and use the prototype pattern to clone it.",
+      "method": "Give the object a method that returns an independent copy, copy nested lists and objects too, and assign a new identity to every copy.",
+      "prompt": "Our TypeScript puppet editor needs a \"New puppet from this one\" button. A puppet has 40 settings plus a list of joints, and my first try copied only the outer object, so bending the copy's elbow also bent the original's. Use the prototype pattern: clone() on Puppet and Joint, new IDs, \" copy\" added to the name. A test must change every nested value in the copy and prove the original is untouched.",
+      "use": "code",
+      "asks": [
+        "add a duplicate button to our poster editor",
+        "editing the second one also altered the first",
+        "spawn a hundred enemies from a ready example",
+        "building this from scratch takes ages so reuse a finished one"
+      ],
+      "caution": "This is not the same as JavaScript's prototype chain. Decide for every nested object whether to copy it or share it."
+    },
+    {
+      "title": "Singleton pattern",
+      "aka": [
+        "singleton"
+      ],
+      "plain": [
+        "make sure there is only ever one of these",
+        "one shared settings object for the whole program",
+        "everybody uses the same one and nobody makes a second"
+      ],
+      "definition": "A class that allows only one object of itself and gives the whole program access to it. It is often used for settings or logs, but it acts like a global variable and can make testing harder.",
+      "sentence": "The logger is a singleton, so changing its level in one place changes it for the whole app.",
+      "method": "Keep exactly one shared instance of this, create it in one place at startup, and pass it to the code that needs it.",
+      "prompt": "Tests in our Swift app pass or fail depending on the order they run in. I blame our five singletons: Settings.shared, Database.shared, Player.shared, Analytics.shared, CurrentUser.shared. Look at each use of the singleton pattern and say whether one shared instance is really required or was just convenient. For the two that hurt the tests most, pass the object in at startup instead.",
+      "use": "code",
+      "asks": [
+        "my app opened five connections to the same database file",
+        "two copies of the logger write over each other",
+        "the whole game needs one score keeper",
+        "how do i share the config across all my python files",
+        "is a global object bad practice"
+      ],
+      "caution": "Hidden global access lets tests affect each other. Often it is enough to create one object and pass it around.",
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "Object pool pattern",
+      "aka": [
+        "object pool",
+        "resource pool"
+      ],
+      "plain": [
+        "reuse expensive things instead of making new ones each time",
+        "borrow one from a shared set and give it back",
+        "keep ten connections ready and share them"
+      ],
+      "definition": "A set of ready-made objects that are borrowed, used and returned instead of being created and destroyed each time. It pays off when creating one is slow, as with database connections.",
+      "sentence": "Opening a connection takes 80 milliseconds, so keep an object pool of ten and hand them out.",
+      "method": "Keep a limited set of reusable objects, lend them out, reset each one when it comes back, and say what happens when none is free.",
+      "prompt": "Our browser game creates and throws away a thousand raindrops and paper cranes every second, and phones stutter whenever the garbage collector runs. Add an object pool in TypeScript for both. Reset everything when an item comes back, because in my attempt a crane reappeared falling like rain. Measure frame times before and after, and tell me honestly if it didn't help.",
+      "use": "code",
+      "asks": [
+        "opening a database connection for each visitor is slow",
+        "my shooter lags whenever hundreds of bullets are spawned",
+        "too many connections error under load",
+        "recycle threads rather than start fresh ones",
+        "like bowling shoes you rent and return"
+      ],
+      "listed": [
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "Lazy initialization",
+      "aka": [
+        "lazy instantiation"
+      ],
+      "plain": [
+        "don't create it until somebody first uses it",
+        "make the app start faster by setting things up later",
+        "load the big thing only at the moment it's needed"
+      ],
+      "definition": "Waiting to create an object or load a value until the first time it is used, then keeping it for later. The program starts faster, but that first use is slower.",
+      "sentence": "With lazy initialization, the map engine only loads when someone opens the map tab.",
+      "method": "Delay creating anything slow until its first use, keep it afterward, and make sure two simultaneous first uses don't create it twice.",
+      "prompt": "The desktop app at our bus depot takes nine seconds to start. Six of those go to the route map, the PDF engine and the spell checker, which most people never open. Apply lazy initialization to these three in C# with Lazy<T>. Two threads may ask for the map at once, and it must still be created only once. Suggest what the user sees during the slower first use, then report the new start time.",
+      "use": "code",
+      "asks": [
+        "my program loads a 2 gb model even when nobody needs it",
+        "startup takes 20 seconds because of all the imports",
+        "only connect to the printer when someone prints",
+        "read the settings file the first time it is asked for",
+        "the menu should open now and the maps later"
+      ],
+      "listed": [
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "Adapter pattern",
+      "aka": [
+        "adapter",
+        "wrapper pattern"
+      ],
+      "plain": [
+        "make two things fit that weren't designed for each other",
+        "translate their function names into ours",
+        "like a travel plug for code"
+      ],
+      "definition": "A small piece of code that sits between two parts that don't fit and translates one interface into the one the other expects. Neither side has to change, as with a travel plug.",
+      "sentence": "Don't spread the courier's odd date format everywhere, write one adapter and keep it there.",
+      "method": "Write one thin layer that turns the outside service's names, units and errors into ours, and let the rest of the code see only ours.",
+      "prompt": "Our recycling plant is getting new scales. Our Go code calls Weigh() and expects kilograms. The new library offers ReadGross() and ReadTare(), answers in pounds, and returns error code 7 while the platform is moving. Write an adapter that keeps Weigh() working: convert units, subtract the tare, turn code 7 into our ErrUnstable. Only the adapter file may import the new library.",
+      "use": "code",
+      "asks": [
+        "the new payment company has different method names from the old one",
+        "library wants celsius but my code gives fahrenheit",
+        "old xml service must work with my json app",
+        "we changed sms supplier and do not want to touch 60 files",
+        "plug a square peg into a round hole in java"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "Bridge pattern",
+      "aka": [],
+      "plain": [
+        "two things that vary shouldn't multiply into dozens of classes",
+        "keep what it does apart from how it gets delivered",
+        "combine any type with any output freely"
+      ],
+      "definition": "A design that splits one class tree into two, what something is and how it is carried out, and links them by a reference. Each side can then grow without multiplying the other.",
+      "sentence": "Once we had three shapes times four renderers, the bridge pattern paid for itself.",
+      "method": "Find the two things that vary independently, put each in its own set of classes, and connect them by passing one into the other.",
+      "prompt": "Our ski patrol app has 12 Kotlin classes such as AvalancheSmsAlert, AvalancheRadioAlert and LiftClosedSmsAlert: 4 kinds of alert times 3 channels. Now they also want app push, which would make 16. Refactor with the bridge pattern, so an Alert holds a Channel and we end up with 4 plus 4 classes. Message texts stay exactly the same. Show how a fifth kind of alert would be added.",
+      "use": "code",
+      "asks": [
+        "we have PdfInvoice HtmlInvoice PdfQuote HtmlQuote and more every month",
+        "adding one color means a new subclass of every shape",
+        "same remote should drive any brand of tv",
+        "inheritance tree exploded when we supported a second platform"
+      ]
+    },
+    {
+      "title": "Composite pattern",
+      "aka": [],
+      "plain": [
+        "a group should behave just like a single item",
+        "boxes inside boxes with one total price",
+        "treat a folder and a file the same way"
+      ],
+      "definition": "A tree design in which single objects and groups of objects share one interface, so code can call the same method on either. A group answers by asking its members.",
+      "sentence": "With the composite pattern, a kit can hold other kits and the price still comes from one call.",
+      "method": "Give single items and groups the same interface, let a group compute its answer from its members, and stop a group from containing itself.",
+      "prompt": "Write a small Python example of the composite pattern for a school science lab's order list. Item has a name and a price in cents. Kit has a name and parts, which can be items or other kits. Both answer total_cents() and count(). Adding a kit to itself, even three levels down, raises an error. Test with a \"microscopy\" kit that contains a \"slides\" kit.",
+      "use": "code",
+      "asks": [
+        "add up the weight of a set that contains other sets",
+        "nested menu where submenus and links share one function",
+        "i keep checking if this is a list or a lone product",
+        "organization chart where a team answers like a person"
+      ]
+    },
+    {
+      "title": "Decorator pattern",
+      "aka": [
+        "decorator",
+        "function decorator"
+      ],
+      "plain": [
+        "add extra behavior around a function without editing it",
+        "wrap it so every call is logged and timed",
+        "stack small extras on top of something that works"
+      ],
+      "definition": "A wrapper that adds behavior to an object or function while keeping the same interface, so callers notice no difference. Several can be stacked. Python's @ syntax applies the same idea to functions.",
+      "sentence": "Add caching as a decorator, so the price function itself stays exactly as it is.",
+      "method": "Add the extra behavior in a wrapper with the same interface, leave the original untouched, and let several wrappers be combined in a clear order.",
+      "prompt": "Write a Python decorator, @warn_if_slower_than(seconds), for a physiotherapist's booking code. It logs the function's name and duration when a call takes longer than the limit, and otherwise stays silent. It has to work on normal and async functions, keep the original name and docstring, and never swallow an exception. Test with a fake clock, no real sleeping.",
+      "use": "code",
+      "asks": [
+        "what does the at sign above a python function do",
+        "time every function without pasting the timer in each",
+        "retry on failure without changing the download code",
+        "coffee with milk then sugar then caramel price example",
+        "only logged in users may run this function"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Facade pattern",
+      "aka": [
+        "facade"
+      ],
+      "plain": [
+        "one simple front for a complicated set of parts",
+        "hide twelve steps behind a single easy call",
+        "I only want one button that does the whole thing"
+      ],
+      "definition": "One simple interface placed in front of a complicated set of parts. Callers make a single easy call, and the many steps happen behind it. The parts stay reachable for special cases.",
+      "sentence": "Give the volunteers a facade with three calls, so they never have to see the lighting and sound libraries behind it.",
+      "method": "Put one small, friendly interface in front of the complicated parts, cover only the common tasks, and hide the order of the steps inside it.",
+      "prompt": "Changing a scene in our community theater takes eleven calls in the right order, to the lights, the sound desk, the curtain motor and the projector. The director wants one cue button. Build a facade in TypeScript with three methods: startScene(name), blackout() and houseLightsUp(). If the projector doesn't answer, the show goes on and a warning is logged. Leave the device classes as they are. The code behind the button should end up as one line.",
+      "use": "code",
+      "asks": [
+        "to send one invoice i must call seven classes in the right sequence",
+        "video library is too hard and i only need convert",
+        "give the new developer a simple way to use our messy system",
+        "one call that books flight hotel and car",
+        "home theater remote example turn everything on"
+      ],
+      "listed": [
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "Flyweight pattern",
+      "aka": [
+        "flyweight"
+      ],
+      "plain": [
+        "share the common data between thousands of small things",
+        "my map uses too much memory because every tree stores its own picture",
+        "store the repeated part once and point to it"
+      ],
+      "definition": "A way to save memory when there are huge numbers of similar objects: the data they have in common is stored once and shared, and each object keeps only what is different.",
+      "sentence": "Every seat marker carried its own icon, so we turned them into flyweights that share four icons, and the page stopped crashing.",
+      "method": "Separate the data that repeats from the data that differs, store the repeated part once, and have each small object point to it.",
+      "prompt": "Memory is the problem in our rice terrace simulation: two million plants, each a Java object with its own variety name, color table, growth curve and 3D model. Only position, height and water level really differ. Use the flyweight pattern to share the rest between plants of the same variety, and make the shared part immutable so one plant can't change its neighbors. Estimate bytes per plant before and after, then check with a heap dump. If plain arrays would beat objects altogether, say so.",
+      "use": "code",
+      "asks": [
+        "a million letters on screen each hold their own font data",
+        "my forest game uses 6 gb of ram",
+        "same icon loaded for every marker",
+        "how do text editors handle so many characters",
+        "thousands of bullets with identical sprites eat memory"
+      ],
+      "listed": [
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "Proxy pattern",
+      "aka": [
+        "proxy object"
+      ],
+      "plain": [
+        "a stand-in that looks the same but checks or waits first",
+        "put a guard in front of an object",
+        "load the heavy file only when somebody really opens it"
+      ],
+      "definition": "An object with the same interface as the real one that stands in front of it and controls access. It can delay loading, check permission, cache results or log calls while callers notice nothing.",
+      "sentence": "You're calling a proxy object there, and it opens the transaction before the real repository runs.",
+      "method": "Put an object with the same interface in front of the real one, and handle access checks, delayed loading or logging there without changing the callers.",
+      "prompt": "Java. new CourtFile(id) downloads up to 80 MB, and our clerk's list creates 200 of them just to show titles. Add a CourtFileProxy using the proxy pattern. It has the same interface, shows the title without downloading, fetches the content on the first read() only, refuses users without the CLERK role, and logs who opened what. Tests: building the list causes zero downloads, and reading one file twice causes exactly one.",
+      "use": "code",
+      "asks": [
+        "my inbox page fetches all the scans before it shows one line",
+        "log each access without editing the original class",
+        "only managers may call this but the class has no idea about roles",
+        "pretend the remote thing is local"
+      ],
+      "caution": "Not to be confused with a network proxy server, which forwards web traffic between computers."
+    },
+    {
+      "title": "Chain of responsibility pattern",
+      "aka": [
+        "chain of responsibility"
+      ],
+      "plain": [
+        "pass the request along until somebody can handle it",
+        "like help desk levels one and two and three",
+        "each checker may deal with it or hand it on"
+      ],
+      "definition": "A row of handlers where each one either deals with a request or passes it to the next. The sender doesn't know who will answer, and handlers can be added or reordered.",
+      "sentence": "Refunds go through a chain of responsibility: the bot first, then the shift lead, then Ines for anything over 500.",
+      "method": "Set up a row of handlers that each deal with a request or pass it on, and define what happens when nobody takes it.",
+      "prompt": "Model refund approval for a taxi company as a chain of responsibility in Kotlin. Under 20 dollars is automatic, up to 100 goes to the dispatcher, and anything above that or with a complaint attached goes to the manager. Each handler knows only that there is a next one. The order lives in a single list, because a fraud check will join the middle later. A request nobody handles must never vanish silently. Log who passed it on and why.",
+      "use": "code",
+      "asks": [
+        "refund under 50 the cashier decides and above it the manager",
+        "my event should bubble up until someone deals with it",
+        "too many if checks before approving a vacation request",
+        "try the cache then the disk then the web",
+        "support ticket goes to billing if tech cannot solve it"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "Command pattern",
+      "aka": [],
+      "plain": [
+        "turn each action into a thing I can store and undo",
+        "a list of what the user did so they can step back",
+        "put a button press in a queue to run later"
+      ],
+      "definition": "A design that wraps an action and its details in an object, so it can be stored, queued, logged, repeated or undone instead of just being carried out at once.",
+      "sentence": "If every edit uses the command pattern, undo is just taking the last one off the list and running it backward.",
+      "method": "Represent each user action as an object that can run, undo itself and describe itself, and keep a history of them.",
+      "prompt": "Add undo and redo to a knitwear designer's chart editor with the command pattern. Users color single stitches, fill rows and repeat a motif across the chart. Each action becomes a command with apply() and undo() that stores only the stitches it changed. Dragging across twenty stitches counts as one step. Plain TypeScript, 200 steps of history, and any new action after an undo clears the redo list. Test this order: fill, undo, draw, redo.",
+      "use": "code",
+      "asks": [
+        "how do i add ctrl z to my drawing app",
+        "record a macro and play it back",
+        "let users assign any key to any action in my game",
+        "replay everything the user clicked",
+        "menu item and toolbar icon and shortcut should run the same thing"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Mediator pattern",
+      "aka": [
+        "mediator"
+      ],
+      "plain": [
+        "one coordinator so the parts don't all talk to each other",
+        "like a control tower for the pieces of a form",
+        "stop every field from knowing about every other field"
+      ],
+      "definition": "One central object that coordinates a group of others. Instead of calling each other, they report to it and it decides what happens next, like a control tower guiding planes.",
+      "sentence": "Every dropdown updates every other dropdown, so let's put a mediator in the middle before it gets worse.",
+      "method": "Route communication between these parts through one coordinator that holds the rules, so no part needs to know about the others.",
+      "prompt": "Signing up for judo classes takes people eleven minutes, partly because the form's fields fight: changing the age changes the class list, which resets the day, which clears the price. Rewrite that logic in Vue with a mediator. Fields only report changes and show what they're told, and one object holds the rules about who affects whom. Start by listing the rules you find, because I suspect two of them contradict each other.",
+      "use": "code",
+      "asks": [
+        "checking one box should disable three others and hide a button",
+        "my chat users should not hold references to each other",
+        "planes should not negotiate landing among themselves",
+        "every widget on my screen calls every other widget",
+        "dialog logic is scattered over ten components"
+      ],
+      "caution": "Keep only coordination rules in it, or it slowly swallows the whole program.",
+      "listed": [
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "Memento pattern",
+      "aka": [
+        "memento",
+        "snapshot pattern"
+      ],
+      "plain": [
+        "save a copy of the state so I can go back to it",
+        "restore the drawing to how it was before",
+        "a save point like in a video game"
+      ],
+      "definition": "Saving an object's state in a sealed snapshot so it can be restored later. Only the object itself can read what is inside, so the code that stores the snapshot doesn't depend on those details.",
+      "sentence": "Take a memento before the import starts, and if row 300 fails, put the stock list back as it was.",
+      "method": "Save a snapshot of the state before a risky change, offer a way to restore it, and keep the snapshot's contents private.",
+      "prompt": "A tattoo artist sketches on a tablet and wants named save points such as \"before shading\" and \"client version\". Build them in Swift with the memento pattern. The Canvas makes and restores snapshots; the list that keeps them can't look inside. A layer can be 30 MB, so snapshots should share unchanged layers instead of copying them. What should happen when someone restores an old point and keeps drawing? Propose a rule, then code it.",
+      "use": "code",
+      "asks": [
+        "player wants to load the game from before the boss fight",
+        "revert the document to an earlier version",
+        "how do i store undo without exposing private fields",
+        "go back three moves in my chess program",
+        "keep checkpoints while editing a photo"
+      ],
+      "listed": [
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "Observer pattern",
+      "aka": [
+        "observer",
+        "event listener pattern"
+      ],
+      "plain": [
+        "get told automatically when something changes",
+        "many screens update when one value changes",
+        "sign up to hear about changes instead of checking all the time"
+      ],
+      "definition": "One object, the subject, keeps a list of others that want to know about changes and notifies them all when something happens. Listeners can join or leave without any change to the subject.",
+      "sentence": "The score panel and the sound effects are both observers, so the game itself doesn't know they exist.",
+      "method": "Let interested parts subscribe to changes and be notified, instead of checking repeatedly, and make sure they unsubscribe when they go away.",
+      "prompt": "A water sensor in a flooded basement reports a new level, and the pump control, the phone alert and the graph should all react. Today one Python function calls all three directly. Rebuild it with the observer pattern: listeners can be added and removed, and one broken listener must not stop the others. The pump is always told first. Under 80 lines, no framework, and explain how you avoid keeping dead listeners in memory.",
+      "use": "code",
+      "asks": [
+        "the cart icon should refresh when an item is added",
+        "email subscribers when the shoes are back in stock",
+        "my chart does not redraw when the temperature changes",
+        "how does addeventlistener work behind the scenes",
+        "memory leak because i never unsubscribed"
+      ],
+      "listed": [
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "State pattern",
+      "aka": [],
+      "plain": [
+        "an object acts differently depending on what mode it is in",
+        "replace a pile of true-false flags with one object per mode",
+        "the same button does something else while it is busy"
+      ],
+      "definition": "A design that puts the behavior for each condition of an object into its own class. The object passes calls to the current one, and changing condition means swapping that class, not testing flags everywhere.",
+      "sentence": "We moved to the state pattern after the third bug where an order was both shipped and canceled.",
+      "method": "Create one class per condition of the object, move the matching behavior into it, and let each class decide which condition may come next.",
+      "prompt": "This C# freight elevator simulator has six bool flags, and every method begins with something like if (moving && !doorOpen && !overloaded). Rewrite it with the state pattern: Idle, Moving, DoorsOpen and Overloaded, each deciding what PressButton, CloseDoor and LoadChanged do. Show the allowed changes in a table, and test every forbidden one. The doors can never open while it's moving.",
+      "use": "code",
+      "asks": [
+        "isPaused isLoading isLocked flags all contradict each other",
+        "draft orders can be edited but shipped ones cannot",
+        "my media player has a switch statement in every function",
+        "vending machine should ignore coins when it is empty"
+      ],
+      "caution": "With only two or three simple conditions, an enum and a switch is easier to read."
+    },
+    {
+      "title": "Strategy pattern",
+      "aka": [
+        "strategy",
+        "policy pattern"
+      ],
+      "plain": [
+        "swap the way something is calculated without touching the rest",
+        "choose between several methods while the program runs",
+        "use a different rule for each customer"
+      ],
+      "definition": "Putting several ways of doing the same job, such as pricing or sorting rules, behind one interface, so the program can pick or swap them while running.",
+      "sentence": "Make the delivery fee a strategy, so weekend pricing is another class and not another if.",
+      "method": "Put each way of doing this job in its own unit with the same inputs and outputs, and choose between them in one place.",
+      "prompt": "Show me the strategy pattern on something real: a repair subscription for office chairs that charges in three ways, per repair, flat monthly, or pay what you can. Write it twice in Python, once with classes and once with plain functions in a dictionary, each under 40 lines. Which version would you keep for three rules, and what would change your mind?",
+      "use": "code",
+      "asks": [
+        "students and seniors and members all pay different fares",
+        "let the user pick fastest or cheapest or scenic route",
+        "giant switch for shipping cost keeps growing",
+        "try zip or rar compression without rewriting the saver",
+        "change how my game enemy attacks at runtime"
+      ],
+      "listed": [
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "Template method pattern",
+      "aka": [
+        "template method"
+      ],
+      "plain": [
+        "fixed order of steps with some blanks to fill in",
+        "every report follows the same recipe but one part differs",
+        "the parent runs the steps and the child fills the gaps"
+      ],
+      "definition": "A method in a parent class that fixes the order of steps in a job and lets child classes fill in some of them. The recipe stays the same while the details vary.",
+      "sentence": "The base importer has a template method: open, check, convert, save, and each format only writes its own convert step.",
+      "method": "Fix the order of the steps in one place, mark which steps may vary, and let each variant supply only those.",
+      "prompt": "Inspections at our bus depot always run the same way: open a record, check the vehicle, take photos, sign, close. Only the checking differs between electric buses, diesel buses and trailers, yet we have three copies of the whole thing in PHP. Combine them with the template method pattern. Make the fixed method final, the check step abstract, and photos optional. Prove with PHPUnit that the record is closed even when a check throws.",
+      "use": "code",
+      "asks": [
+        "tea and coffee are made almost the same way",
+        "csv and pdf export share everything except the writing part",
+        "my classes copy the same five lines and change one",
+        "framework tells me to override only one function",
+        "open then read then process then close for each file type"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "Visitor pattern",
+      "aka": [
+        "visitor"
+      ],
+      "plain": [
+        "add a new operation to many types without editing each one",
+        "walk through a tree and do something different for each kind of node",
+        "one class that knows what to do with every type"
+      ],
+      "definition": "A way to add a new operation to a fixed set of classes without editing them each time: the operation lives in its own object, with one method for each class it may meet.",
+      "sentence": "Export, count and validate are all visitors, so the document classes haven't changed in a year.",
+      "method": "Put the new operation in its own unit with one case for each type, leave the types unchanged, and make a missing case an error.",
+      "prompt": "Our price formula language has five node types in C#: Number, Field, Add, Multiply, If. It needs three operations: calculate, print as text, list the fields used. Write them with the visitor pattern, so each node class gets one Accept method and is then left alone. Next, show the same thing as a switch expression with pattern matching. Compare the two: what breaks when we add a sixth node type, and what breaks when we add a fourth operation?",
+      "use": "code",
+      "asks": [
+        "my compiler has nodes for plus and minus and numbers",
+        "export all shapes to xml without touching the shape classes",
+        "calculate tax for books and food and medicine in one place",
+        "add a print function to twenty classes at once",
+        "what is double dispatch good for"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://wikiwand.com/en/articles/Software_design_pattern"
+      ]
+    },
+    {
+      "title": "Null object pattern",
+      "aka": [
+        "null object",
+        "introduce null object"
+      ],
+      "plain": [
+        "a stand-in that does nothing so I don't need empty checks",
+        "stop writing if it's not null everywhere",
+        "a guest user that safely answers like a normal one"
+      ],
+      "definition": "A harmless stand-in used where something is missing. It has the same methods but does nothing or returns safe defaults, so callers need no null checks. A stand-in for any unusual case is called a special case.",
+      "sentence": "If there's no discount, return a null object whose apply() simply gives the price back.",
+      "method": "Return a harmless stand-in when something is missing, so callers don't need empty checks, but still report cases where missing means an error.",
+      "prompt": "Half the lines in our museum audio app are if (guide != null). Visitors who haven't picked a guide should hear nothing and see the standard map. Use the null object pattern: a SilentGuide with the same Java interface, and no more pointless checks. One case is different: a guide that failed to download has to show an error, not go quiet.",
+      "use": "code",
+      "asks": [
+        "cannot read property name of undefined everywhere",
+        "my code is full of if user is none",
+        "what should i return when no customer is found",
+        "crash because there is no logger set up in tests",
+        "people without a discount should just get zero off"
+      ],
+      "caution": "Don't use it where a missing value is a real error, or failures will pass unnoticed.",
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/",
+        "https://refactoring.guru/catalog"
+      ]
+    },
+    {
+      "title": "Specification pattern",
+      "aka": [],
+      "plain": [
+        "business rules as small yes-or-no pieces you can combine",
+        "join conditions with and, or, not",
+        "reuse the same check for filtering and for validation"
+      ],
+      "definition": "A design in which each business rule is an object that answers yes or no for a candidate, and rules join with and, or and not. One rule can filter lists, check input and explain a refusal.",
+      "sentence": "The free shipping check is built with the specification pattern now, so the cart and the ad banner finally agree.",
+      "method": "Turn each business condition into a named object with one yes-or-no check, make them combinable with and, or and not, and reuse them everywhere.",
+      "prompt": "Our RV park matches rigs to sites with one 14-line if statement. Rework it in Python with the specification pattern: FitsLength(feet), HasPower(amps), AllowsPets and FreeBetween(start, end), each with is_satisfied_by(site), combinable with &, | and ~. When no site fits, tell the guest which single condition removed the most sites. Tests: a 32-foot rig on a 32-foot site is allowed, and a stay may start on the day another one ends.",
+      "use": "code",
+      "asks": [
+        "eligibility logic copied into the search page and the checkout",
+        "mix and match filters like cheap and nearby but not booked",
+        "find customers who qualify for the discount using one shared definition",
+        "our giant if with nine parts nobody can read"
+      ]
+    },
+    {
+      "title": "Repository pattern",
+      "aka": [],
+      "plain": [
+        "ask for saved objects as if they were in a simple collection",
+        "hide the database behind find, add and remove",
+        "tests should run without a real database"
+      ],
+      "definition": "An object that looks like an in-memory collection of domain objects, with calls such as find, add and remove, and hides how they are stored. Business code never sees queries.",
+      "sentence": "We put the repository pattern in to escape the ORM, and then someone added a method that returns raw query builders.",
+      "method": "Hide all storage of each main business object behind a small collection-like interface, and add an in-memory version for tests.",
+      "prompt": "Prisma calls are spread over 31 files of our rice farm records app (TypeScript). Introduce the repository pattern for fields and harvests only. FieldRepository offers byId, harvestedBetween, add and remove, and no method may accept or return a Prisma type. Write the Prisma version and an in-memory one, and run the same test suite against both.",
+      "use": "code",
+      "asks": [
+        "orm calls are all over our business code",
+        "we may switch from mongo to postgres next year",
+        "my unit tests need a docker container just to load a user",
+        "one place for how orders are looked up"
+      ],
+      "caution": "Many ORMs already act as one. An extra wrapper that only repeats every ORM method adds work without hiding anything.",
+      "source": "https://www.dddcommunity.org/resources/ddd_terms/"
+    },
+    {
+      "title": "Unit of work",
+      "aka": [],
+      "plain": [
+        "collect all the changes and save them in one go",
+        "either everything gets stored or none of it",
+        "remember what was added, edited and removed during one task"
+      ],
+      "definition": "An object that keeps track of everything created, changed or deleted during one business operation and writes it all in a single transaction at the end. If something fails, nothing is saved.",
+      "sentence": "The unit of work flushes once at the end, which is why the insert didn't show up while you were debugging.",
+      "method": "Gather all changes of one business operation, write them in a single transaction at the end, and roll everything back if any step fails.",
+      "prompt": "Booking a home visit in our midwives' app does three things: create the visit, reserve an equipment bag, update the midwife's travel list. Last week a crash after the second step left a bag reserved for a visit that didn't exist. Write a unit of work in Python with sqlite3, used as a with block that commits at the end or rolls back. In a test, make step three fail and show that all three tables are unchanged.",
+      "use": "code",
+      "asks": [
+        "power cut in the middle left an invoice with no lines",
+        "my service calls save five separate times",
+        "undo the first two inserts if the third fails",
+        "how does the orm know which rows to write at the end"
+      ],
+      "source": "https://www.martinfowler.com/eaaCatalog/unitOfWork.html"
+    },
+    {
+      "title": "Active record pattern",
+      "aka": [
+        "active record"
+      ],
+      "plain": [
+        "each object is one table row and knows how to save itself",
+        "call save right on the user object",
+        "the class and the table are the same thing"
+      ],
+      "definition": "A design in which an object holds one database row, includes business logic about it, and has methods to load, save and delete itself. It is quick to use but ties logic closely to the table.",
+      "sentence": "Active record is perfect for this little admin tool, since every class is just a table with a face.",
+      "method": "Give each table its own class whose objects hold one row, carry the related logic, and can find, save and delete themselves with parameterized queries.",
+      "prompt": "Teach me how Rails models work by building a tiny active record base class in plain Ruby with the sqlite3 gem. It needs find, save and destroy, reads the column names from PRAGMA table_info, and uses bound parameters only. Stay under 80 lines. Then define class Planner < TinyRecord with a title and a page count and show a full round trip. Add a comment wherever real Rails does something smarter.",
+      "use": "code",
+      "asks": [
+        "how does user.save work under the hood in rails",
+        "quick crud app where models talk to mysql themselves",
+        "is it fine to put validation inside a laravel model",
+        "how do i get from sql columns to php classes fast"
+      ],
+      "caution": "Business rules end up needing a database to be tested. Large, rule-heavy systems often move to separate mapping code."
+    },
+    {
+      "title": "Data mapper pattern",
+      "aka": [
+        "data mapper"
+      ],
+      "plain": [
+        "plain objects that know nothing about the database",
+        "a separate piece moves values between tables and objects",
+        "the class should not have a save method"
+      ],
+      "definition": "A design in which a separate layer moves data between database tables and ordinary objects, so the objects contain no storage code. Tables and classes can then have different shapes.",
+      "sentence": "We switched to the data mapper pattern when the table layout and the way we think about orders no longer matched.",
+      "method": "Keep business objects free of storage code and put all conversion between rows and objects into one separate mapping layer.",
+      "prompt": "We use TypeORM in active record style: WaterFilter extends BaseEntity and code calls filter.save(). Convert WaterFilter and FilterChange to data mapper style, with plain classes and saving through a repository. Replace every static find on them. The method daysUntilChange() must then run in a unit test with no database connection. Leave the other entities alone and list which one you'd convert next.",
+      "use": "code",
+      "asks": [
+        "test pricing rules without connecting to postgres",
+        "column names and property names do not match at all",
+        "our model extends BaseEntity and i want it gone",
+        "hibernate or doctrine style versus rails style"
+      ]
+    },
+    {
+      "title": "Data access object",
+      "aka": [
+        "DAO"
+      ],
+      "plain": [
+        "put all queries for one table in one class",
+        "the rest of the code calls simple functions like getById",
+        "keep sql away from the screens"
+      ],
+      "definition": "An object that contains all the code for reading and writing one data source, often one table, and offers simple methods to callers. Together, such objects form the data access or persistence layer.",
+      "sentence": "Your query belongs in the DAO, because the screen shouldn't know that column even exists.",
+      "method": "Collect every query for one data source in a single object with clearly named methods, and let the rest of the code call only those.",
+      "prompt": "Write a Room DAO in Kotlin for our noise meter app. The table noise_reading has id, taken_at (epoch milliseconds) and decibels. I need: insert one reading, observe the readings between two times as a Flow, get the loudest reading per hour for one day, and delete everything older than 90 days, returning how many rows went. Add an instrumented test for the hour grouping that includes a reading at exactly midnight.",
+      "use": "code",
+      "asks": [
+        "room database on android wants an interface with annotations",
+        "sql strings are pasted into every activity",
+        "which file should insert and delete go in",
+        "swap a csv file for sqlite without touching the ui"
+      ]
+    },
+    {
+      "title": "Service layer",
+      "aka": [],
+      "plain": [
+        "one place that holds everything the app can do",
+        "the website and the app call the same action",
+        "keep the steps of canceling a booking out of the page code"
+      ],
+      "definition": "A layer that lists the operations an application offers, such as \"cancel booking\", and coordinates the steps, transaction and calls behind each. Web pages, APIs and scheduled jobs all use it. Its classes are often called application services.",
+      "sentence": "Move that into the service layer, otherwise the command line tool will need its own copy.",
+      "method": "Give each thing the application can do one method in a shared layer, coordinate its steps and transaction there, and keep controllers and jobs thin.",
+      "prompt": "In our Spring app for physiotherapists, canceling a session is written four times: web controller, mobile API, nightly job, admin script. Only two of them send the refund. List every difference in behavior and ask me which version is right. Then move the logic to a service layer method, SessionService.cancel(sessionId, reason), inside one transaction, and make all four callers use it.",
+      "use": "code",
+      "asks": [
+        "signing up in the browser sends a letter but not by phone",
+        "my controllers are huge and hard to follow",
+        "nightly task copies code from the rest handler",
+        "where do i start a transaction and send the email"
+      ]
+    },
+    {
+      "title": "Registry pattern",
+      "aka": [],
+      "plain": [
+        "a known place where things sign up under a name",
+        "pick the right handler by its label instead of a long if chain",
+        "new parts add themselves to a list"
+      ],
+      "definition": "A well-known object that stores other objects or classes under a key, so any code can find them by name. Parts register themselves, and the lookup replaces long chains of conditions.",
+      "sentence": "The registry pattern means your exporter shows up in the dropdown as soon as the file is imported.",
+      "method": "Keep a central table from names to implementations, let each one register itself, reject duplicate names, and list the valid names when a lookup fails.",
+      "prompt": "Our Python label printer script chooses between seven jar label layouts with if and elif. Replace that using the registry pattern: a @register(\"small_jar\") decorator adds each layout class to a dictionary. Two layouts with one name fail at import. An unknown name raises an error that lists the valid ones. Nothing can be registered once printing has started.",
+      "use": "code",
+      "asks": [
+        "every new export format means editing the same elif block",
+        "let extensions announce themselves at startup",
+        "map a string from the config to the class that does it",
+        "which formats does this program currently support"
+      ],
+      "caution": "A registry reachable from everywhere acts like a global variable. Pass it in where you can, and clear it between tests."
+    },
+    {
+      "title": "Service locator",
+      "aka": [],
+      "plain": [
+        "code asks one global object for the tools it needs",
+        "call get mailer from anywhere",
+        "a class hides what it depends on"
+      ],
+      "definition": "A central object that code asks for the services it needs, often by name or type. Callers stay short, but their dependencies are hidden inside, so many developers call it an anti-pattern and prefer passing dependencies in.",
+      "sentence": "There's a service locator call on line 212, and that's the only reason this test needs a mail server.",
+      "method": "Find every place that fetches dependencies from a global lookup, list what each class secretly needs, and pass those in from outside where possible.",
+      "prompt": "Around 60 PHP classes in our library app call ServiceLocator::get('mailer') and similar inside their methods. Make a table of class, hidden dependencies and number of calls. Convert the five with the most calls so that everything arrives through the constructor, and leave the service locator working for the rest. The existing PHPUnit tests must stay green.",
+      "use": "code",
+      "asks": [
+        "tests explode because something reaches for the container inside a method",
+        "constructor looks empty yet the class uses six things",
+        "app helper returns any service by string",
+        "how do i find out what this controller really needs"
+      ]
+    },
+    {
+      "title": "Dependency injection container",
+      "aka": [
+        "IoC container",
+        "DI container"
+      ],
+      "plain": [
+        "a tool that builds objects and hands them what they need",
+        "stop wiring forty classes together by hand",
+        "tell it once which class to use and it creates the rest"
+      ],
+      "definition": "A library that creates objects and supplies the other objects they depend on, following rules registered at startup. It also controls how long each one lives, for example one per request or one for the whole program.",
+      "sentence": "The DI container decides how long that object lives, so check its registration before blaming the cache.",
+      "method": "Register each dependency once with a clear lifetime, let the container build the objects, and check at startup that everything can be created.",
+      "prompt": "In our ASP.NET Core app, PriceCache is registered as a singleton but takes AppDbContext, which is scoped. Customers sometimes see old prices, and the log says \"a second operation was started on this context instance\". Explain in five sentences how the dependency injection container let this happen. Fix PriceCache with IDbContextFactory, then turn on ValidateScopes and ValidateOnBuild so that a mistake like this stops the app at startup.",
+      "use": "code",
+      "asks": [
+        "what does AddScoped versus AddSingleton really change",
+        "cannot consume scoped service error in dotnet",
+        "spring says no qualifying bean of type",
+        "startup file has two hundred lines of new new new"
+      ]
+    },
+    {
+      "title": "Composition root",
+      "aka": [],
+      "plain": [
+        "the one spot at startup where all the pieces get connected",
+        "build every object in main and pass them down",
+        "only a single file knows which real database is used"
+      ],
+      "definition": "The single place, close to the program's starting point, where all objects are created and connected to each other. Everywhere else, code just receives what it needs and never builds it.",
+      "sentence": "If you want to see what this app is made of, read the composition root in main.go.",
+      "method": "Create and connect all long-lived objects in one place at startup, pass them to the code that needs them, and build none of them elsewhere.",
+      "prompt": "new PostgresClient() shows up in 14 files of our Node and TypeScript app, and process.env in 22. Create one composition root in src/main.ts that reads the settings, stops with a clear message if one is missing, builds the clients and services, and passes them on. Add an ESLint rule that forbids process.env anywhere else. Work folder by folder, one commit each.",
+      "use": "code",
+      "asks": [
+        "connections are opened in a dozen places",
+        "where do i put all the setup lines so i can find them",
+        "env variables are read all over the project",
+        "i want to start the app with fake email in development"
+      ],
+      "source": "https://blog.ploeh.dk/2011/07/28/CompositionRoot/"
+    },
+    {
+      "title": "Constructor injection",
+      "aka": [],
+      "plain": [
+        "give an object its tools when you create it",
+        "pass in the database and the clock instead of making them inside",
+        "you can see from the first line what a class needs"
+      ],
+      "definition": "Handing an object everything it depends on as constructor arguments, so it is complete from the start and its needs are visible. Tests can pass in fakes the same way.",
+      "sentence": "Constructor injection makes it embarrassing in a good way: nine arguments and everyone can see the class does too much.",
+      "method": "Pass every dependency in through the constructor, including the clock and random numbers, and remove any place where the class creates its own.",
+      "prompt": "This Python class can't be tested without texting real passengers of our night bus:\nclass RideReminder:\n    def send(self, rider_id):\n        db = Database(\"prod.db\")\n        sms = SmsClient(os.environ[\"SMS_KEY\"])\n        now = datetime.now()\nChange it to constructor injection for the database, the SMS client and a clock function. Then write tests with fakes for a ride at 12:10 a.m., where \"tomorrow\" is easy to get wrong. Update the one caller in jobs.py.",
+      "use": "code",
+      "asks": [
+        "every run of my checks emails actual clients",
+        "my class opens its own connection and i want a fake one",
+        "setter was never called and the field was null",
+        "function uses the current time so tests fail at midnight"
+      ]
+    },
+    {
+      "title": "Plugin pattern",
+      "aka": [
+        "plugin",
+        "plugin architecture",
+        "plug-in architecture"
+      ],
+      "plain": [
+        "let other people add features without changing my app",
+        "drop a file in a folder and get a new option",
+        "small core with add-ons that can be switched off"
+      ],
+      "definition": "A design where a small core program loads optional extensions through a defined interface, so features can be added or removed without editing the core. A whole system built this way is said to have a microkernel architecture.",
+      "sentence": "New label printers come in as plugins, so the warehouse team can add one without waiting for our release.",
+      "method": "Keep the core small, define exactly what an extension must provide and may access, and make sure a broken extension can't stop the core.",
+      "prompt": "Hobby developers keep asking to extend our Python desktop app for gardeners: new crops, a compost bin calculator, weather feeds. Design a plugin pattern for it. How are plugins found, which three hooks would you offer first, how are versions checked, and what happens when one crashes at startup? Plugins run with the user's own permissions, so tell me plainly what that means for safety. Write the loader and one example plugin, nothing more.",
+      "use": "code",
+      "asks": [
+        "how do browsers let you install extensions",
+        "i want fans to make mods for my game",
+        "each payment method should be a separate download",
+        "how does wordpress add so many features",
+        "third party developers want to extend our tool"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Middleware pattern",
+      "aka": [
+        "middleware",
+        "middleware chain",
+        "request pipeline"
+      ],
+      "plain": [
+        "steps every web request goes through before the real answer",
+        "check login and log the call before my code runs",
+        "functions that each pass the request to the next"
+      ],
+      "definition": "A chain of small functions that every request passes through before and after the main handler. Each can inspect it, change it, stop it or pass it on, which suits logging, sign-in checks and error handling.",
+      "sentence": "Put the request ID in middleware, so every route gets it and nobody has to remember.",
+      "method": "Handle the jobs shared by every request in a chain of small steps, each doing one thing, in an order you explain.",
+      "prompt": "Set up middleware for the Express API behind a taxi dispatch screen, in TypeScript, one file per step. I need a request ID, logging with duration, a 100 KB limit on JSON bodies, a login check that /health skips, and one error handler at the end. Put them in the right order and tell me what goes wrong if each one sits in the wrong place. Test with Supertest: no token, body too large, handler throws.",
+      "use": "code",
+      "asks": [
+        "where do i put the check that a user is signed in for express",
+        "every route repeats the same token check",
+        "what does next do in express js",
+        "add cors headers to all responses in one spot",
+        "count how long each page call takes in django"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Interceptor",
+      "aka": [
+        "interceptor pattern"
+      ],
+      "plain": [
+        "code that steps in before and after every call",
+        "add the login token to all requests in one place",
+        "check or change something on its way through"
+      ],
+      "definition": "Code that sits around a call or request and runs before it, after it or both. It can inspect, change, log, retry or stop the call without changes to the code on either side.",
+      "sentence": "The HTTP client already has an interceptor for the auth header, so leave it out of your call.",
+      "method": "Handle this shared step in one piece of code that wraps every call, leaves the call sites unchanged, and avoids triggering itself in a loop.",
+      "prompt": "Add an Axios interceptor to our TypeScript booking client. It attaches the access token to each request. On a 401 it refreshes the token once and repeats the request. If five requests fail together, they share a single refresh. The refresh call itself is never retried, and a second 401 logs the user out. Test all of that against a mock server.",
+      "use": "code",
+      "asks": [
+        "every fetch needs the same header and i keep forgetting it",
+        "session expired so refresh and try again automatically",
+        "measure how long each grpc method takes without editing them all",
+        "show one error popup for any failed fetch"
+      ]
+    },
+    {
+      "title": "Publish-subscribe pattern",
+      "aka": [
+        "pub/sub",
+        "publish-subscribe",
+        "publisher-subscriber"
+      ],
+      "plain": [
+        "send one message and everyone who signed up gets a copy",
+        "like radio stations and listeners but for programs",
+        "the sender doesn't know or care who is listening"
+      ],
+      "definition": "Senders publish messages to a named channel, called a topic, and every subscriber to it gets a copy. Senders and receivers don't know each other, unlike the observer pattern, where the subject keeps its own list of listeners.",
+      "sentence": "Send it once over pub/sub, and the display board, the app and the archive each take their own copy.",
+      "method": "Publish each message to a named channel, let any number of receivers subscribe, and define what happens to a receiver that was offline.",
+      "prompt": "When a train changes track at our subway station, five systems must know: signs, announcements, the phone app, staff tablets and the archive. Plan a publish-subscribe pattern for this. Define the topic names and the message fields. Signs may miss a message, because they refresh every ten seconds; the archive may never miss one. Check whether Redis pub/sub can meet that, and choose another broker if it can't. Then write the publisher and the archive subscriber in Node.",
+      "use": "code",
+      "asks": [
+        "order placed and email and stock and loyalty all need to know",
+        "how do i broadcast a price change to many programs",
+        "a new department wants to hear about sign ups without us changing code",
+        "thermostat sends temperature and three apps show it",
+        "like following a news channel but for software"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/",
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns"
+      ]
+    },
+    {
+      "title": "Event bus",
+      "aka": [
+        "event aggregator"
+      ],
+      "plain": [
+        "one shared channel where parts of the app announce what happened",
+        "listen for a named message without knowing who sent it",
+        "the menu tells the map something without a direct link"
+      ],
+      "definition": "A shared channel inside a program, or between services, where code publishes named events and other code subscribes to them. Senders and receivers never refer to each other directly.",
+      "sentence": "Who's listening to that? With an event bus you have to search the whole repo to find out.",
+      "method": "Send named, typed events through one shared channel, let listeners subscribe and unsubscribe, and make sure one failing listener can't stop the others.",
+      "prompt": "Write a typed event bus in TypeScript, no libraries, under 50 lines, for a kindergarten sign-in tablet. Events: childArrived, childPickedUp and roomFull, each with its own payload type, so a wrong payload won't compile. It needs on, once and emit, and on returns an unsubscribe function. If one listener throws, the others still run. Include a test that shows no listeners are left behind after a screen closes.",
+      "use": "code",
+      "asks": [
+        "two widgets on my page must react when a child is signed in",
+        "passing callbacks through seven components is awful",
+        "how can plugins hear about a new order",
+        "emit and on functions in plain javascript"
+      ],
+      "caution": "Flows become hard to follow when everything is an event. Keep direct calls where one part clearly needs an answer from another."
+    },
+    {
+      "title": "Model-view-controller",
+      "aka": [
+        "MVC",
+        "MVC pattern",
+        "MVC architecture"
+      ],
+      "plain": [
+        "split an app into data and screen and input handling",
+        "where do I put this code in my web framework",
+        "keep the page template free of database calls"
+      ],
+      "definition": "A way to split an interface into three parts: the model holds data and rules, the view shows it, and the controller turns user input into actions. In a variant, model-view-presenter, a presenter passes everything between the other two.",
+      "sentence": "In MVC terms, that price check belongs in the model, not in the controller.",
+      "method": "Keep data and rules, screens, and input handling in three separate places, and move any rule you find in a screen or input handler.",
+      "prompt": "I'm new to Laravel and never know where my code should go. My app lends out tools: ladders, work gloves, a folding canoe. Explain model-view-controller by sorting these jobs into the three parts: check if an item is free, show the list, read the search box, calculate the due date, redirect after saving, color late items red. Say which ones people argue about. Then write the smallest working version of \"borrow an item\", with a comment naming each part.",
+      "use": "chat",
+      "asks": [
+        "my php page has sql and html all mixed together",
+        "what are the folders named controllers and views in laravel",
+        "same data shown as a chart and as a list",
+        "designer keeps breaking my logic when editing the html",
+        "how should i structure my first django or rails site"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Model-view-viewmodel",
+      "aka": [
+        "MVVM"
+      ],
+      "plain": [
+        "the screen only shows what a separate object tells it",
+        "keep button logic out of the layout",
+        "the display updates itself when the data behind it changes"
+      ],
+      "definition": "A structure for user interfaces: the model holds data and rules, the view draws the screen, and the view model between them exposes ready-to-show state and actions. The view binds to it and updates automatically.",
+      "sentence": "In MVVM terms, that date formatting belongs in the view model, not in the button.",
+      "method": "Keep the screen free of logic, expose its state and actions through a view model that knows nothing about the screen, and test that model alone.",
+      "prompt": "Build the timer screen of our rice cooker remote with Jetpack Compose and MVVM. TimerViewModel exposes one StateFlow<TimerUiState> (minutes left, running, error text) and offers start(), pause() and cancel(). The composable contains no logic. The countdown survives turning the phone, and losing the cooker's Wi-Fi shows a message but keeps the time. Unit test the view model with a virtual clock, no emulator.",
+      "use": "code",
+      "asks": [
+        "typed text is gone when i turn the tablet sideways",
+        "activity class is 1200 lines of ui and network code",
+        "want to test a screen with no emulator",
+        "wpf binding does not refresh the textbox"
+      ]
+    },
+    {
+      "title": "Finite state machine",
+      "aka": [
+        "FSM",
+        "state machine",
+        "finite automaton"
+      ],
+      "plain": [
+        "list every status and which status can come next",
+        "stop a canceled order from being shipped",
+        "draw the steps with arrows for what is allowed"
+      ],
+      "definition": "A model with a fixed list of states, such as waiting, paid and shipped, and rules for which event moves it from one to another. It is in exactly one state at a time, so impossible mixes can't happen.",
+      "sentence": "Draw the state machine first, because right now a canceled ride can still become \"arrived\".",
+      "method": "List every state, the events that move between them and what is forbidden, and reject any change that isn't on the list.",
+      "prompt": "Turn this description into a finite state machine. A farm vet's visit is requested, confirmed, on the way, in progress, done, then billed. The farmer can cancel until the vet is on the way. The vet can postpone, which sends it back to requested. A billed visit can be reopened once. Give me a table of state, event and next state, plus a Mermaid diagram. Where my description leaves a gap, ask me instead of filling it in.",
+      "use": "chat",
+      "asks": [
+        "traffic light program goes from green straight to red",
+        "a player should not jump while already in the air",
+        "my code has five booleans like isloading and isdone",
+        "the vending machine gives a drink before the coin",
+        "ticket went from closed back to new by accident"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Workflows and approvals"
+        }
+      ]
+    },
+    {
+      "title": "Statechart",
+      "aka": [
+        "Harel statechart",
+        "hierarchical state machine"
+      ],
+      "plain": [
+        "a diagram of modes with modes inside them",
+        "several things can be on or off independently without endless combinations",
+        "from any busy step one button brings you back to safe"
+      ],
+      "definition": "David Harel's extension of the state machine, in which states can contain other states and several regions can be active at once. Shared rules sit on the outer state, so far fewer arrows are needed.",
+      "sentence": "Draw the statechart before you code it, because product will spot the missing \"timed out\" state in ten seconds.",
+      "method": "Model the behavior as nested and parallel states, put shared transitions on the outer state, and show it as a diagram before writing code.",
+      "prompt": "We're building a training simulator for crane operators in TypeScript with XState v5. Two regions run in parallel: connection (online, offline) and movement (idle, moving). Moving contains slow and fast, and fast can only be reached from slow. An emergency stop works from every movement state, and only a supervisor reset leaves it. Draw the statechart in Mermaid first and list anything I forgot to specify. After my okay, write the machine and one test per transition.",
+      "use": "code",
+      "asks": [
+        "checkout wizard has forty possible screens and weird jumps",
+        "is connected and is recording both change independently",
+        "xstate nested and parallel example",
+        "stop button must work no matter which substep we are in"
+      ]
+    },
+    {
+      "title": "Dirty flag",
+      "aka": [],
+      "plain": [
+        "mark something as changed and redo the work only then",
+        "skip the calculation when nothing moved",
+        "remember that this needs saving"
+      ],
+      "definition": "A true-or-false marker saying that data has changed since a result was last worked out or saved. The expensive work runs only when the marker is set, and is skipped otherwise.",
+      "sentence": "Set the dirty flag in the setter, or the autosave will think there's nothing to do.",
+      "method": "Mark data as changed whenever it is edited, do the expensive work only when the result is needed and the mark is set, then clear the mark.",
+      "prompt": "Our C++ puppet animation tool recalculates the world position of all 300 joints every frame, even when one finger moves. Add a dirty flag to Joint: setLocal() marks the joint and everything below it, and world() recalculates only if marked. Prove it with a counter: moving a hand with five one-joint fingers recalculates 6 joints, and a frame with no movement recalculates none.",
+      "use": "code",
+      "asks": [
+        "editor saves every second even when i typed nothing",
+        "game recomputes all positions each frame and it is slow",
+        "show a dot next to unsaved documents",
+        "report rebuilds from zero after one tiny edit"
+      ],
+      "caution": "The classic bug is forgetting to set it in one place. Allow changes only through functions that mark the data."
+    },
+    {
+      "title": "Fluent interface",
+      "aka": [
+        "fluent API"
+      ],
+      "plain": [
+        "code that reads like a sentence with dots between steps",
+        "join calls one after another on the same line",
+        "where and orderBy and limit all in one line"
+      ],
+      "definition": "A style where each call returns an object you can call again, so several steps join into a line that reads almost like a sentence, such as query.where().sort().limit(). Linking calls this way is called method chaining.",
+      "sentence": "The test library has a fluent interface, so even our tester can read expect(total).to.be.above(12) aloud.",
+      "method": "Let each call return an object that the next call can use, and name the steps so the whole line reads naturally.",
+      "prompt": "I'd like to write remind(patient).daysBefore(2).at(\"09:00\").bySms() in our physiotherapy clinic app. Design that fluent interface in Kotlin. Each step returns a new object instead of changing the old one, so a half-built schedule can be reused. Forgetting the time must be a compile error, not a surprise at night. Show the types, three sample schedules, and what the editor suggests after each dot.",
+      "use": "code",
+      "asks": [
+        "how does jquery let you put one after the other",
+        "why does pandas code have so many dots",
+        "i want my query code to read like english",
+        "return this at the end of every method",
+        "make my test checks look like plain sentences"
+      ],
+      "source": "https://martinfowler.com/bliki/FluentInterface.html"
+    },
+    {
+      "title": "Rules engine",
+      "aka": [
+        "business rules engine"
+      ],
+      "plain": [
+        "keep the business conditions in a table that staff can change",
+        "if this then that without editing the program",
+        "decide prices from a list of conditions stored as data"
+      ],
+      "definition": "A component that reads conditions and actions stored as data, such as a table or JSON file, and applies the ones that match. Rules can be changed, listed and explained without rewriting the program.",
+      "sentence": "Finance edits the rules engine table on Mondays now, and I haven't touched a discount since spring.",
+      "method": "Store the business rules as data with a condition, a result and a priority, evaluate them in a fixed order, and report which rule decided.",
+      "prompt": "A second-hand uniform shop gives store credit for clothes, and the owner changes the rules every season. Write a small rules engine in Python that reads rules.json. Each rule has a name, conditions on fields such as item, condition and size, a credit in dollars and a priority. The highest priority match wins. No eval. explain(item) says which rule decided and which came close. When loading, refuse unknown fields and two rules with the same priority. Include four sample rules.",
+      "use": "code",
+      "asks": [
+        "marketing changes the discount every month and we redeploy each time",
+        "let the office edit approval limits themselves",
+        "which condition made the system reject this loan",
+        "hundreds of nested ifs about trade-in values"
+      ],
+      "caution": "It can grow into a homemade programming language nobody can debug. For a few stable rules, plain code is clearer."
+    },
+    {
+      "title": "Context manager",
+      "aka": [
+        "execute-around pattern"
+      ],
+      "plain": [
+        "make sure the file gets closed even if something crashes",
+        "set something up and always clean up afterwards",
+        "automatically let go of the lock when finished"
+      ],
+      "definition": "A construct that runs setup before a block of code and cleanup after it, even when the block fails. Python uses it through the with statement; C# has using and Java has try-with-resources for the same job.",
+      "sentence": "Open the file with a context manager, and it closes itself even if the import crashes halfway.",
+      "method": "Wrap anything that must be closed, released or reset so the cleanup always happens, even when an error interrupts the work.",
+      "prompt": "Yesterday an exception left the conveyor belt at our recycling plant running. The Python script turns it on, sorts a batch and turns it off. Write a context manager, used as `with belt_running(speed=2):`, that stops the belt on a normal exit, on any error and on Ctrl+C. The original error must still show. Test all three exits with a fake belt. A power cut or a killed process gets past this, so suggest a second safeguard.",
+      "use": "code",
+      "asks": [
+        "too many open files error in my python script",
+        "what does with open actually do",
+        "the temp folder is never removed when the script fails",
+        "connection stays open after an exception",
+        "is try finally the only way to clean up"
+      ],
+      "source": "https://docs.python.org/3/glossary.html"
+    },
+    {
+      "title": "Copy-on-write",
+      "aka": [
+        "COW"
+      ],
+      "plain": [
+        "share the same data until somebody changes it",
+        "make the duplicate only when it is really needed",
+        "copying a huge list should cost nothing until you edit it"
+      ],
+      "definition": "A technique in which several users share one piece of data as long as they only read it. The moment one of them writes, it gets its own private copy, so the others never see the change.",
+      "sentence": "Taking the snapshot is instant because it's copy-on-write, and disk space only goes once files start to change.",
+      "method": "Share data between readers, make a private copy only at the first write, and ensure that no write is ever visible to the other holders.",
+      "prompt": "Since we moved to pandas 3, this line no longer changes anything:\ndf[\"depth_cm\"][df[\"depth_cm\"] < 0] = 0\nIt cleans snow depth readings from ski patrollers. Explain how copy-on-write causes that, for someone who has never heard of it. Fix the line with .loc, then find every other chained assignment in notebooks/ and fix those too. Add a check that no negative depths are left.",
+      "use": "code",
+      "asks": [
+        "my dataframe edit has no effect any more since the update",
+        "how can fork be so quick with gigabytes of memory",
+        "snapshot of a disk takes no space at first",
+        "two arrays looked independent but used the same memory"
+      ]
+    }
+  ]
+}

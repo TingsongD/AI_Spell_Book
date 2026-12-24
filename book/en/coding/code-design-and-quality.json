@@ -1,0 +1,1009 @@
+{
+  "topic": "Code design and quality",
+  "art": "layers",
+  "entries": [
+    {
+      "title": "Unix philosophy",
+      "aka": [
+        "do one thing well",
+        "do one thing and do it well"
+      ],
+      "plain": [
+        "small tools that each have a single job and work together",
+        "chain little commands instead of one giant program",
+        "stop my script from trying to handle everything"
+      ],
+      "definition": "Advice from the makers of the Unix operating system: write small programs that each do one job well, and let them work together by passing plain text. Many people apply the same idea to functions.",
+      "sentence": "In the spirit of the Unix philosophy, let the converter only convert and leave the renaming to another tool.",
+      "method": "Split the work into small tools that each do one job, read simple input, write simple output and can be combined in any order.",
+      "prompt": "photosort.sh renames, resizes, uploads and emails a report about pictures from our scrapyard, and changing one part breaks another. Rebuild it by the Unix philosophy: four small commands that read file names from standard input and write file names to standard output, so I can pipe them together or run one alone. Errors go to standard error. Use Bash where that's easy and Python where it isn't. Show three useful pipelines, including one that skips the upload.",
+      "use": "code",
+      "asks": [
+        "grep sort uniq why so many tiny programs",
+        "my backup script also sends mail and resizes pictures",
+        "text streams between programs idea from the seventies",
+        "swiss army knife or a set of single knives"
+      ],
+      "listed": [
+        "https://dev.to/ben/what-s-your-favorite-software-idiom-2cj9/comments",
+        "https://publish.obsidian.md/davidgasquez/Programming"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Coupling",
+      "aka": [
+        "tight coupling",
+        "loose coupling"
+      ],
+      "plain": [
+        "changing one part breaks three others",
+        "how much the pieces of a program depend on each other",
+        "parts so tangled that nothing can be swapped out"
+      ],
+      "definition": "How strongly one part of a program depends on another. With tight coupling, a change in one place forces changes elsewhere; with loose coupling, parts can change alone. Reducing it is called decoupling.",
+      "sentence": "The coupling between billing and dispatch is so tight that we can't rename a column without breaking both.",
+      "method": "Point out which parts must change together and why, then reduce what each one knows about the others.",
+      "prompt": "Map the coupling in our taxi dispatch app before we replace the map provider. List every place where code in packages/dispatch uses the provider's own TypeScript types, error codes or URLs, hardest to change first. Then suggest the smallest interface that would let us switch providers in one file. Change nothing yet.",
+      "use": "code",
+      "asks": [
+        "I touched the invoice class and the login died",
+        "can't change database without rewriting the screens",
+        "classes know each other's insides",
+        "like christmas lights where one bulb kills the rest"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Temporal coupling",
+      "aka": [],
+      "plain": [
+        "it only works if i call these in one order nobody wrote down",
+        "forgot to call init first and got zero",
+        "two steps that secretly depend on each other"
+      ],
+      "definition": "A hidden dependency between calls: the code works only if they happen in a certain order, and nothing in the names or types says so. Move one line and it breaks, often without an error.",
+      "sentence": "There's temporal coupling between login and setRegion, and the only record of it is a comment from years ago.",
+      "method": "Find calls that must happen in a certain order. Redesign them so that the wrong order is impossible, or fails at once with a message naming the missing step.",
+      "prompt": "Our van rental code in TypeScript has bad temporal coupling. This gives the right price:\n\nconst q = new VanQuote();\nq.setDates(from, to);\nq.setVan(\"long\");\nq.total();\n\nSwap the two setters, and the weekend rate is silently missing. Redesign it so that a quote can only be created with everything it needs, and the compiler rejects an incomplete one. Keep prices identical and update the 12 callers.",
+      "use": "code",
+      "asks": [
+        "upload returns nothing unless i log on beforehand",
+        "do i add the logo before or after resizing",
+        "new teammate swapped two rows and the report broke",
+        "how can the compiler remind me to open it first"
+      ],
+      "caution": "Also used for files that keep changing together in version history. Say which one you mean.",
+      "source": "https://www.pluralsight.com/resources/blog/software-development/forms-of-temporal-coupling"
+    },
+    {
+      "title": "Cohesion",
+      "aka": [
+        "high cohesion"
+      ],
+      "plain": [
+        "things that belong together are kept together",
+        "this file is a drawer full of random stuff",
+        "does everything in here share one purpose"
+      ],
+      "definition": "How closely the contents of one module or class belong together. High cohesion means everything inside serves one purpose; low cohesion looks like a junk drawer of unrelated helpers.",
+      "sentence": "utils.py has no cohesion at all: date math, PDF headers and a tax table in one file.",
+      "method": "Group code by purpose, so everything in one file serves the same job, and move anything unrelated to where it belongs.",
+      "prompt": "Judge the cohesion of helpers.php, 900 lines that grew over six years inside a courthouse lobby kiosk. Sort its functions into groups that share a purpose, name each group, and tell me which functions fit nowhere. Then move only the smallest group to its own file, update the includes and run PHPUnit, so I can see what one step looks like.",
+      "use": "code",
+      "asks": [
+        "utils file with 90 unrelated functions",
+        "what should live in this class",
+        "order class also sends birthday mails",
+        "kitchen cupboard with socks in it but code"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary"
+      ]
+    },
+    {
+      "title": "Orthogonality",
+      "aka": [],
+      "plain": [
+        "changing one thing should not disturb anything unrelated",
+        "i changed the paper size and the prices went wrong",
+        "keep separate things truly separate"
+      ],
+      "definition": "A design quality borrowed from geometry: parts are independent, so changing one has no effect on unrelated ones. Options can be combined freely, and a bug in one place stays in that place.",
+      "sentence": "The orthogonality of theme and language pays off now: six themes, nine languages, and no special cases.",
+      "method": "Check that each setting and module can change without affecting unrelated ones. List every surprising link you find, and separate the worst one first.",
+      "prompt": "At our print shop, someone changed LABEL_WIDTH in config.py from 40 to 32, and prices on some invoices became 0. It turns out labels.py cuts item names to that width, and pricing.py uses the cut name to look up the price. Restore orthogonality: look up prices by item ID, so the label size can't touch them, and prove it with a test at widths of 10, 32 and 40. Then list up to five other settings in this Python project that reach into unrelated parts.",
+      "use": "code",
+      "asks": [
+        "every little fix breaks two other screens",
+        "swap the database without rewriting the emails",
+        "settings that affect each other in odd ways",
+        "why would a font tweak alter the tax"
+      ]
+    },
+    {
+      "title": "Modularity",
+      "aka": [
+        "modular design"
+      ],
+      "plain": [
+        "build it from separate pieces that can be swapped",
+        "split the app so people can work on different parts at once",
+        "replace one part without opening the others"
+      ],
+      "definition": "Building a system from separate parts that can be developed, tested and replaced one at a time. Each part does a clear job and hides how it does it.",
+      "sentence": "We need more modularity before we hire, because right now two people can't work without editing the same file.",
+      "method": "Divide the project into parts with one clear job each, so that any part can be replaced or tested without opening the others.",
+      "prompt": "Plan the folders and packages for a repair subscription: customers pay monthly and send in shoes, and a shoe repairer logs the work. Two developers, Next.js and Postgres, one deployment. Modularity matters to us because each person should own whole parts, and we may replace the payment company within a year. Propose five modules at most. For each, say what it owns and what it offers the others. Add one rule that a linter can enforce to keep them apart.",
+      "use": "chat",
+      "asks": [
+        "lego bricks approach to our app",
+        "replace the payment piece without touching the rest",
+        "one team does maps and one does chat",
+        "my program is one huge file how do I divide it"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Module boundary",
+      "aka": [
+        "module interface"
+      ],
+      "plain": [
+        "the line between what others may use and what stays private",
+        "which functions should outsiders be allowed to call",
+        "stop other code from reaching into my files"
+      ],
+      "definition": "The line between what a module offers to the rest of the program and what it keeps to itself. Outside code may use only the public side, so the inside can change freely.",
+      "sentence": "The report page reaches across the module boundary and reads our tables directly, so every cleanup breaks it.",
+      "method": "Expose only the few functions that others need, keep everything else private, and flag any outside code that reaches into the internals.",
+      "prompt": "Other packages in our Go service import inventory/store and run their own queries on the winter tires table. Set a proper module boundary: move the internals under inventory/internal, expose only Reserve, Release and Available from the inventory package, and fix the callers. If a caller needs something else, stop and describe the need instead of exporting more.",
+      "use": "code",
+      "asks": [
+        "public and private in java what to choose",
+        "teammates import my internal helpers and I can't change them",
+        "only expose three functions to others",
+        "index file as the front door"
+      ]
+    },
+    {
+      "title": "Deep module",
+      "aka": [],
+      "plain": [
+        "a small simple front with a lot of work hidden behind it",
+        "callers should need one line and not seven",
+        "fewer buttons on the outside and more brains inside"
+      ],
+      "definition": "John Ousterhout's name for a module with a small, simple interface and a lot of useful work behind it. A shallow one is the opposite: its interface is nearly as complicated as what it does for you.",
+      "sentence": "The file API in most operating systems is a deep module: open, read, write, close, and a world of trouble hidden below.",
+      "method": "Give callers the smallest interface that covers their real needs, and move steps, checks and defaults inside. Point out wrappers that hide nothing.",
+      "prompt": "To store one photo of a clock before repair, callers of our Python module images.py must call check_type, strip_gps, resize, make_name, upload and insert_row, in that order. Two of the six callers forget strip_gps. Turn it into a deep module with two public functions, save_photo(file, clock_id) and photo_url(photo_id), and make the rest private. Switch all six callers.",
+      "use": "code",
+      "asks": [
+        "my upload helper has 14 functions and people still misuse it",
+        "wrapper classes that add nothing",
+        "how much should one file do for its users",
+        "make this package easier to call"
+      ],
+      "source": "https://web.stanford.edu/~ouster/cgi-bin/cs190-winter18/lecture.php%3Ftopic%3DmodularDesign"
+    },
+    {
+      "title": "Public API surface",
+      "aka": [
+        "public surface",
+        "API surface"
+      ],
+      "plain": [
+        "everything other people can call or rely on from the outside",
+        "we show 48 functions and they use nine",
+        "what am i promising to keep working"
+      ],
+      "definition": "Everything a module, package or service exposes to others: functions, types, settings, even error texts. Once people depend on a part, changing it can break them, so a smaller one is easier to keep stable.",
+      "sentence": "Every export we add grows the public API surface, and we'll be supporting it for years.",
+      "method": "Expose only what users need, keep everything else internal, and list each change that could break an outside user before making it.",
+      "prompt": "Our npm package for repair subscriptions exports 48 names from index.ts, and the three apps that use it import only nine. Shrink the public API surface. List all 48 in a table: used by whom, keep, deprecate or hide. Use the \"exports\" field in package.json to block imports from inner folders. Mark deprecated names with @deprecated now, and remove them only in the next major version. Finish with a test that fails when a new name is exported by accident.",
+      "use": "code",
+      "asks": [
+        "can i rename this helper or will someone's app crash",
+        "hide the inner files from npm users",
+        "which exports are really needed",
+        "small update and three customers complained"
+      ]
+    },
+    {
+      "title": "Implementation detail",
+      "aka": [],
+      "plain": [
+        "how it works inside, which outsiders should not care about",
+        "my tests break whenever i rename something private",
+        "do not rely on the order it happens to come out"
+      ],
+      "definition": "A choice inside a piece of code, such as which list type or cache it uses, that callers should not notice or depend on. As long as it stays hidden, it can be changed freely.",
+      "sentence": "Whether we cache that is an implementation detail; the page only needs to know the answer is fresh enough.",
+      "method": "Test and use code only through what it promises. Point out every place that depends on inner fields, order or storage, and offer a public way instead.",
+      "prompt": "I renamed one private field in Cart.js, and 38 Jest tests failed, though the shop works. They look like this:\n\nexpect(cart._lines[0].q).toBe(2);\n\nThe field is an implementation detail, so rewrite these tests to use what a customer of the class would see: add, remove, count and total. Merge the ones that turn out to check the same thing. If some behavior can't be seen from outside, list it instead of adding a getter. Then rename _lines once more to prove that nothing fails.",
+      "use": "code",
+      "asks": [
+        "a tiny cleanup turned the whole suite red",
+        "is it safe to read the underscore field",
+        "should other teams know we run on redis",
+        "swapped the storage and strangers' apps stopped"
+      ]
+    },
+    {
+      "title": "Seam",
+      "aka": [],
+      "plain": [
+        "a spot where i can swap one part without editing the code there",
+        "test old code without really sending the emails",
+        "put a fake clock into code that has no opening for it"
+      ],
+      "definition": "Michael Feathers' word for a place where you can change what a program does without editing the code at that place, such as an input that accepts a fake clock. It is how untested old code gets its first tests.",
+      "sentence": "Is there a seam anywhere in this class, or does it build its own database connection?",
+      "method": "Find or create a small place where a part can be swapped from outside, change as little as possible to open it, and use it to add the first tests.",
+      "prompt": "I'm afraid to touch this old PHP function, because it has no tests and sends real mail:\n\nfunction remindLate($db) {\n    $today = date('Y-m-d');\n    foreach ($db->lateItems($today) as $item) {\n        mail($item['email'], 'Please return your ladder', '...');\n    }\n}\n\nFind any seam it already has, and add the smallest new ones for the date and for mail. Existing callers must work unchanged. Then write PHPUnit tests: nobody late, two late, and one without an email address. Don't improve anything else yet.",
+      "use": "code",
+      "asks": [
+        "function calls mail() directly, how do i try it safely",
+        "legacy php nobody dares to touch, where to begin",
+        "run the job as if today were february 29",
+        "pretend the database is down for one run"
+      ],
+      "source": "https://martinfowler.com/bliki/LegacySeam.html"
+    },
+    {
+      "title": "Business logic",
+      "aka": [
+        "business rules",
+        "domain logic"
+      ],
+      "plain": [
+        "the rules of how the company really works written in code",
+        "who gets a discount and when and why",
+        "the part that isn't screens or storage"
+      ],
+      "definition": "The code that holds the rules of the organization itself, such as who qualifies, what it costs and what happens next. It is separate from screens, databases and other technical plumbing.",
+      "sentence": "Keep the business logic out of the button handler, because the phone app needs the same refund rule.",
+      "method": "Put the rules of my organization in one clearly named place, away from screens and storage, and word each rule so a non-programmer could check it.",
+      "prompt": "Our accountant doesn't read code but has to confirm how the co-op's ordering app calculates money. Find the business logic, which is scattered over Django views, two templates and a database trigger. Make a table: the rule in plain English, where it lives, and whether two places disagree. Member discounts and late fees matter most. Don't move any code until the rules are confirmed.",
+      "use": "code",
+      "asks": [
+        "late fee after 14 days where does that go in my code",
+        "discount for members over 65",
+        "accountant's rules hidden inside button clicks",
+        "keep pricing decisions away from sql"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Glue code",
+      "aka": [
+        "plumbing code"
+      ],
+      "plain": [
+        "small bits that connect one service to another",
+        "pass the form entries on to the calendar and the chat",
+        "no real logic, just moving data between tools"
+      ],
+      "definition": "Code that only connects parts that were not made for each other: it passes data along, renames fields and converts formats. It holds no business rules, and it tends to break when either side changes.",
+      "sentence": "Eighty percent of that project is glue code between the scale, the label printer and the shop.",
+      "method": "Keep connecting code thin: convert, pass on, report failures. Put no business rules in it, and check the incoming data so that changes on either side are noticed.",
+      "prompt": "Write a small piece of glue code in Python with Flask. A vet's website form sends JSON to /hook, with owner, animal, phone and wish_date. Pass it on to our calendar's REST API, which wants title, start and note. A pet called \"Moss\" owned by Freya becomes the title \"Moss (Freya)\". No scheduling rules in here. If the calendar doesn't answer within five seconds, store the request in SQLite, try again every ten minutes, and still tell the owner that it arrived. Test a missing field and a calendar that is down.",
+      "use": "code",
+      "asks": [
+        "link our booking page with a spreadsheet",
+        "two programs that do not speak the same language",
+        "half my project only shuffles stuff around, normal or not",
+        "zapier is too expensive, can i write it"
+      ]
+    },
+    {
+      "title": "Separation of concerns",
+      "aka": [
+        "SoC"
+      ],
+      "plain": [
+        "keep the screen stuff away from the saving stuff",
+        "each layer minds its own job",
+        "don't mix looks and rules and storage in one file"
+      ],
+      "definition": "Dividing a program so that each part handles one kind of responsibility, such as showing data, applying rules or storing it. You can then change one part without reading or breaking the rest.",
+      "sentence": "For better separation of concerns, the page should ask for prices, not calculate them.",
+      "method": "Keep display, rules and storage in different parts of the code, and move anything that mixes two of them.",
+      "prompt": "MealForm.jsx is 600 lines long. It draws the tray order form for a hospital pastry cook, checks allergies against the menu, converts units, calls fetch and saves drafts to localStorage. Refactor it for separation of concerns: a component that only renders, a hook for form state, a plain module for the allergy check, and one file for network and storage. The allergy check must behave exactly as before, so write its tests before you move it. Four commits, please.",
+      "use": "code",
+      "asks": [
+        "my php file has html and sql and math together",
+        "css html js why three files",
+        "controller sends mail and formats dates",
+        "let the designer edit pages without touching calculations"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Cross-cutting concern",
+      "aka": [],
+      "plain": [
+        "things every part of the app needs, like logging and login checks",
+        "the same ten lines sit at the top of each handler",
+        "do it once for all pages"
+      ],
+      "definition": "Something many unrelated parts of a program need, such as logging, security checks or caching. It does not fit into any single feature, so it is usually handled once, in middleware, decorators or a framework hook.",
+      "sentence": "Treat rate limiting as a cross-cutting concern and put it in front of all routes.",
+      "method": "Move needs shared by all features into one central place, apply them automatically, and show how one feature can opt out in the open.",
+      "prompt": "Our FastAPI service has 31 endpoints. Three are public, and the other 28 should start with the same 12 lines: check the session, start a timer, write a log line, turn errors into JSON. The newest one forgot the session check. Move each cross-cutting concern out: login as a dependency on the router, the rest as middleware. The three public endpoints must say so in their own code. Remove the copies, and add a test that walks through all routes and fails if one is reachable without a session and not marked public.",
+      "use": "code",
+      "asks": [
+        "add timing to every endpoint without editing them all",
+        "forgot the permission test on one route",
+        "where should the audit trail live",
+        "switch the timestamp style in forty files"
+      ]
+    },
+    {
+      "title": "Sensible defaults",
+      "aka": [
+        "sane defaults"
+      ],
+      "plain": [
+        "it should work well even if i change nothing",
+        "too many questions before i can start",
+        "pick good settings for me"
+      ],
+      "definition": "Starting settings chosen so that most people get a good, safe result without touching anything. People with special needs can still change them, and each choice should be easy to find out.",
+      "sentence": "Ship it with sensible defaults, and let the two percent who care dig into the config file.",
+      "method": "Choose starting values that are safe and right for most users, require only what cannot be guessed, and document each default with its reason.",
+      "prompt": "To print one label, users of our Python tool must set eleven things: printer, paper size, margin, font, font size, copies, darkness, language, date format, barcode type and timeout. I want print_label(\"Bike lights, 2 pack\") to just work. Choose sensible defaults for a small shop, read language and date format from the system, and keep every setting changeable by name. Only fail if no printer is found, and then list the ones available. Put each default with its reason in a table in the README.",
+      "use": "code",
+      "asks": [
+        "tool wants 11 options before printing one label",
+        "most users never open the preferences",
+        "what timeout is normal for a web request",
+        "setup wizard scares people away"
+      ]
+    },
+    {
+      "title": "Opinionated design",
+      "aka": [
+        "opinionated framework",
+        "opinionated software"
+      ],
+      "plain": [
+        "a tool that has already decided how things are done",
+        "one right way instead of fifty options",
+        "less choosing and more building"
+      ],
+      "definition": "A tool that builds in its makers' view of the best way to work and makes most choices for you. You start fast and projects look alike, but doing things another way takes effort.",
+      "sentence": "Django is an opinionated framework, which is exactly why we had an admin page by lunch.",
+      "method": "Pick one recommended way for each common choice, apply it everywhere without asking, and say briefly when a project should not follow it.",
+      "prompt": "Two of us are building a booking site for a dance studio: classes, waiting lists, payments, an admin page. We have ten weeks of evenings, know Python and a little JavaScript, and we've lost the first two weeks arguing over tools. Would an opinionated framework suit us? Compare one such framework with one flexible setup in Python. For both, say what gets decided for us, what we'd write ourselves, and where we'd end up fighting it. Then pick one, and say what fact about our project would change your mind.",
+      "use": "chat",
+      "asks": [
+        "rails or a pile of small packages",
+        "why does the formatter have no settings",
+        "new team argues about folder structure every day",
+        "the generator put my files where i did not want them"
+      ]
+    },
+    {
+      "title": "Escape hatch",
+      "aka": [],
+      "plain": [
+        "an official way to step outside the rules when you really must",
+        "the tool covers most cases but let me do the odd one by hand",
+        "a side door for rare needs"
+      ],
+      "definition": "A deliberate way around a tool's normal rules for the rare case they do not cover, such as raw SQL in a query builder. Good ones are easy to spot, a little awkward, and still safe.",
+      "sentence": "The form builder is fine for us because it has an escape hatch: any field can be your own component.",
+      "method": "Offer one clearly named way around the normal rules for rare cases, keep safety checks in place, and make each use easy to find and count.",
+      "prompt": "Our small TypeScript query builder covers 95% of what we need, but reports for a tea plantation require window functions. People now glue strings together to get around it. Add an escape hatch, db.raw, as a tagged template, so that db.raw`SELECT ... WHERE id = ${id}` always sends id as a parameter, never as text. Test it with a value containing a quote mark.",
+      "use": "code",
+      "asks": [
+        "our orm chokes on one weird report",
+        "handwritten join in one place only",
+        "component library will not let me change this one style",
+        "no code app but i want to add a script"
+      ]
+    },
+    {
+      "title": "Footgun",
+      "aka": [],
+      "plain": [
+        "a feature that makes it far too easy to do damage by mistake",
+        "one forgotten word and everything is deleted",
+        "dangerous when used in the most obvious way"
+      ],
+      "definition": "Slang for a feature or design that invites its users to harm themselves: the easy or obvious way to use it causes damage. The fault lies in the design, not only in the person who slipped.",
+      "sentence": "That shared config file is a footgun; I've seen three people break the live site with it.",
+      "method": "Look for functions and settings where a small, likely mistake causes big damage. Suggest a safer shape for each, so the dangerous use must be spelled out.",
+      "prompt": "Before other teams get our Python module for swimming pool pumps, review it for footguns:\n\nstart_pump(speed=None)   # None means full speed\nset_timeout(30)          # milliseconds\nsave_settings(path)      # replaces the file, keeps no backup\n\nFor each, describe the likely slip, the damage, and a safer shape, such as a unit in the name, a required argument or a separate call. Then look for more in pumps.py. Keep the old names working for one release, with a warning that says what to use.",
+      "use": "code",
+      "asks": [
+        "cleaned one folder and wiped the whole server",
+        "this option looks harmless but is not",
+        "how do i make the risky button safer",
+        "which parts of c++ should beginners stay away from"
+      ]
+    },
+    {
+      "title": "Pit of success",
+      "aka": [
+        "make the right thing easy and the wrong thing hard",
+        "easy to use correctly, hard to use incorrectly"
+      ],
+      "plain": [
+        "make the lazy way also the safe way",
+        "people should get it right without reading the manual",
+        "design it so that mistakes take extra effort"
+      ],
+      "definition": "A design goal: arrange a tool so that users fall into doing the right thing by default, while mistakes take extra effort. Safe defaults and clear names do the work, not warnings in a manual.",
+      "sentence": "Turn timeouts on by default, because I want our library to be a pit of success, not a quiz.",
+      "method": "Make the shortest way to use this also the safe and correct way, and make risky options need a longer, clearly named step.",
+      "prompt": "On Tuesday somebody at our music school texted all 4,000 parents by accident, because send_message() with no recipient means everyone. Redesign this Python function as a pit of success. Normal use should be short and safe, sending to everyone should need a different function with an obvious name, and outside production nothing should really go out unless we ask. Show the old calls next to the new ones, and the error people see when they get it wrong.",
+      "use": "code",
+      "asks": [
+        "api where forgetting to close can't happen",
+        "new hires fall into the correct way automatically",
+        "usb plug that fits only one way but for code",
+        "dangerous option should be hard to type"
+      ],
+      "source": "https://learn.microsoft.com/en-us/archive/blogs/brada/the-pit-of-success",
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Dependency direction",
+      "aka": [
+        "direction of dependencies"
+      ],
+      "plain": [
+        "which file is allowed to import which",
+        "the price rules should not know about the web pages",
+        "two modules import each other and python refuses"
+      ],
+      "definition": "Which way the \"uses\" arrows between modules point. A common rule lets outer parts such as web pages and databases depend on the business core, never the reverse, so that the core survives changes around it.",
+      "sentence": "Check the dependency direction in that diagram: the invoice rules point at the email library.",
+      "method": "Make changeable parts such as screens, databases and outside services depend on the core rules, never the reverse, and add an automatic check for it.",
+      "prompt": "Python stops with \"ImportError: cannot import name 'PriceForm' from partially initialized module 'web.forms' (most likely due to a circular import)\". The cause: core/pricing.py imports a form class from web/forms.py, and web imports core. Fix the dependency direction. web may import core, and core may import only core and the standard library. Give pricing a small dataclass of its own instead of the form. Then set up import-linter so that CI fails if core ever imports web again, and list other violations without fixing them.",
+      "use": "code",
+      "asks": [
+        "partially initialized and circular, now what",
+        "may pricing talk to postgres directly",
+        "hexagon or onion, who knows whom",
+        "moving to a new framework means touching everything"
+      ]
+    },
+    {
+      "title": "Indirection",
+      "aka": [
+        "layer of indirection",
+        "level of indirection"
+      ],
+      "plain": [
+        "go through a middle step instead of straight to the thing",
+        "i click through six files to find where it really happens",
+        "a name that points to something you can swap"
+      ],
+      "definition": "Reaching something through a step in between, such as a name, a pointer or a wrapper, instead of directly. The thing behind it can then be swapped, but every extra step makes the code harder to follow.",
+      "sentence": "One level of indirection for the payment provider is fine, but three is a maze.",
+      "method": "Keep an in-between step only where something behind it really changes or must be swapped. Remove steps that merely pass calls along.",
+      "prompt": "To show opening hours, our Java app goes from HoursController to HoursFacade, HoursManager, HoursService, HoursServiceImpl and HoursRepository. Follow one call and tell me what each layer really does. Keep the indirection only where it does work or where we have two real versions behind it. Remove the rest in small commits, with tests green after each, and leave the URL and its JSON unchanged.",
+      "use": "code",
+      "asks": [
+        "every method just calls another one called the same",
+        "do we truly need an interface for a single class",
+        "feature flag rather than an if on the customer",
+        "cannot tell which class does the actual job"
+      ]
+    },
+    {
+      "title": "Design pattern",
+      "aka": [
+        "software design pattern"
+      ],
+      "plain": [
+        "a known recipe for a problem programmers keep meeting",
+        "is there a standard way to build this",
+        "someone must have solved this before me"
+      ],
+      "definition": "A named, reusable way to solve a design problem that appears again and again, such as undo or swappable rules. It is an idea you adapt to your own code, not code you copy.",
+      "sentence": "There's a design pattern for undo already, so let's not invent our own.",
+      "method": "Check whether a well-known solution fits this problem, name it, explain why it fits, and say so plainly if simple code would do.",
+      "prompt": "Which design pattern, if any, fits this? A storm shelter app calculates how many cots a room can hold. There are three official ways to count, each town picks one, and a fourth arrives next year. The code today is one function with a switch. Compare two patterns with a plain lookup table of functions. Sketch each in under 15 lines of TypeScript, say what adding the fourth rule would involve, and recommend the simplest that works.",
+      "use": "chat",
+      "asks": [
+        "gang of four book",
+        "factory singleton observer for my exam",
+        "undo in my drawing app how do others do it",
+        "vocabulary to describe a common code solution"
+      ],
+      "caution": "Do not add one just for its name. If plain code is clear, keep it plain.",
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Anti-pattern",
+      "aka": [
+        "antipattern"
+      ],
+      "plain": [
+        "a popular fix that makes things worse later",
+        "the habit everyone copies but shouldn't",
+        "looks smart at first and hurts later on"
+      ],
+      "definition": "A common solution that looks reasonable but causes more trouble than it solves. Giving it a name helps a team spot it early, and a good description also says what to do instead.",
+      "sentence": "Catching every exception and carrying on is an anti-pattern, because the real error disappears.",
+      "method": "Look for common habits that cause trouble later, name each one, show where it happens here, and give the better alternative.",
+      "prompt": "Hunt for anti-patterns in jobs/, the Python folder behind our neighborhood noise meter reports. The nightly job has been slow since spring, when the complaints started pouring in. I suspect queries inside loops and swallowed exceptions, but don't stop at my guesses. For each finding, give the file and line, the anti-pattern's name, the harm it does here and the usual cure. If something looks bad but is fine at our size, say that too.",
+      "use": "code",
+      "asks": [
+        "singleton everywhere is that bad",
+        "list of things not to do in sql",
+        "everyone on the team does it but the senior frowns",
+        "it seemed clever and now we pay for it"
+      ],
+      "listed": [
+        "https://www.scrum.org/resources/blog/gross-definitions-144-agile-terms-you-simply-have-know"
+      ]
+    },
+    {
+      "title": "Defensive programming",
+      "aka": [
+        "defensive coding"
+      ],
+      "plain": [
+        "expect bad input and deal with it clearly",
+        "write code that doesn't trust what it receives",
+        "stop early with a helpful message instead of crashing later"
+      ],
+      "definition": "Writing code that expects things to go wrong. It checks inputs and assumptions where data enters, and stops with a clear message instead of carrying bad data along.",
+      "sentence": "A little defensive programming in the file import would have caught that empty column before payday.",
+      "method": "Check inputs and assumptions where data enters, reject bad values with a message that says what to fix, and never hide an error.",
+      "prompt": "border_form.py reads customs forms that truck drivers fill in on a tablet at a border crossing. It crashes on blank weights, accepts February 31, and reads \"1,5\" as 15. Add defensive programming at the point where the form comes in: check each field, collect every problem, and return messages a tired driver can act on. Past that point, trust the checked data and don't repeat the checks. Use parametrized pytest cases, including a completely empty form.",
+      "use": "code",
+      "asks": [
+        "user typed letters in the age box and it crashed",
+        "check for null at the door",
+        "what if the file is missing",
+        "divide by zero guard",
+        "assume callers will send garbage"
+      ],
+      "caution": "Check at the edges. Repeating the same checks inside every function adds noise and hides real bugs.",
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://computer.org/education/bodies-of-knowledge/software-engineering/topics"
+      ]
+    },
+    {
+      "title": "Accidental complexity",
+      "aka": [
+        "incidental complexity"
+      ],
+      "plain": [
+        "hard because of our tools and not because of the problem",
+        "why does a simple change need nine files",
+        "difficulty that we created for ourselves"
+      ],
+      "definition": "Difficulty that comes from our own tools and choices, not from the problem being solved. The difficulty that belongs to the problem itself is called essential complexity, and no rewrite can remove it.",
+      "sentence": "Tax rules are hard, fine, but needing four config files to add one rule is accidental complexity.",
+      "method": "Separate the difficulty that belongs to the problem from the difficulty our own choices added, and suggest what could go without losing a feature.",
+      "prompt": "Adding one question to our library's sign-up form means editing eleven files. Follow that path through this repo for a new field, \"preferred branch\", and list every step. Mark each step as essential, because the problem demands it, or as accidental complexity, because of how we built things. Then suggest the two changes that would remove the most steps, with the risk of each. It's a Rails app with a React front end and a homemade form generator.",
+      "use": "code",
+      "asks": [
+        "kubernetes plus kafka for a blog why",
+        "seven config files to say hello world",
+        "we fight the build tool more than the actual task",
+        "self inflicted mess in our codebase"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Cognitive load",
+      "aka": [],
+      "plain": [
+        "how much I have to keep in my head to follow this code",
+        "this function makes my brain tired",
+        "too many things to remember at once"
+      ],
+      "definition": "The amount a reader must hold in mind to understand a piece of code: variables, special cases, hidden effects. Lower is better, because people can only juggle a few things at a time.",
+      "sentence": "Splitting that file into ten tiny ones raised the cognitive load, because now I have to jump around to follow it.",
+      "method": "Rewrite this so a reader has little to remember: early exits, clear names, few variables in play at once, and no hidden side effects.",
+      "prompt": "Read assignDriver() in Dispatch.kt the way a new teammate would. Mark every spot where they'd have to stop and remember something: a flag set 40 lines earlier, a double negative, an unexplained number, a condition inside a condition. Then rewrite the function to lower the cognitive load, with the same signature and behavior. Don't chop it into a dozen tiny helpers just to make it look short. Give a one-line reason for each change.",
+      "use": "code",
+      "asks": [
+        "seven nested ifs and I lose the thread",
+        "new hire is exhausted after reading one module",
+        "I juggle twelve variables while reading this",
+        "which version is easier on the brain"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Self-documenting code",
+      "aka": [
+        "self-explanatory code"
+      ],
+      "plain": [
+        "code you can understand without reading any comments",
+        "use names that explain themselves instead of numbers",
+        "what does type equals 3 even mean here"
+      ],
+      "definition": "Code whose names, types and structure tell the reader what it does, so few comments are needed for that. Comments are kept for what code cannot show, such as the reason behind a choice.",
+      "sentence": "I'd call it self-documenting code, except for the three lines where it talks to the old printer.",
+      "method": "Replace unclear numbers and names with ones that explain themselves, split long conditions into named parts, and keep comments only for reasons.",
+      "prompt": "Turn this JavaScript line into self-documenting code:\n\nif (u.t === 3 && Date.now() - u.d > 2592000000 && !u.x) lock(u);\n\nHere t is the plan, and 3 means trial. d is the start of the trial in milliseconds, and x is true if support extended it. The long number is 30 days. Behavior must stay the same, including at exactly 30 days. Keep a comment only for why the limit exists: the owner promised one free month in the ads.",
+      "use": "code",
+      "asks": [
+        "too many notes that no longer match the program",
+        "nobody remembers what 2592000000 stands for",
+        "is it fine to ship without remarks in the file",
+        "make this if readable for the next person"
+      ],
+      "caution": "Names show what the code does, not why. Reasons, limits and warnings still need a comment."
+    },
+    {
+      "title": "Single level of abstraction",
+      "aka": [
+        "SLAP",
+        "single level of abstraction principle"
+      ],
+      "plain": [
+        "do not mix big steps with tiny details in one function",
+        "it should read like a short table of contents",
+        "one line sends a report and the next one counts characters"
+      ],
+      "definition": "A guideline that all lines in one function should sit at the same level of detail. The main function lists the big steps, and each step's small details move into a function of their own.",
+      "sentence": "Keep a single level of abstraction in main, so a new person can read the whole job in ten seconds.",
+      "method": "Make each function either list steps or do one detailed job, not both. Move details into well-named helpers without changing what the code does.",
+      "prompt": "Refactor this Python function to a single level of abstraction:\n\ndef close_shift(shift):\n    report = load_report(shift)\n    total = 0\n    for line in report.lines:\n        if line[9:12] == \"CSH\":\n            total += int(line[12:20])\n    send_to_office(report, total)\n\nTwo of these steps are big ones, and the loop picks characters out of a line. I want three calls at one level, plus a test with an empty report.",
+      "use": "code",
+      "asks": [
+        "my run() jumps between the plan and the nitty gritty",
+        "how do i carve up a giant method",
+        "reviewers say my code feels like soup",
+        "when should a loop become its own helper"
+      ]
+    },
+    {
+      "title": "Intention-revealing name",
+      "aka": [
+        "meaningful name"
+      ],
+      "plain": [
+        "call it by what it is for, not how it works",
+        "what do flag2 and list1 stand for",
+        "rename things so that a stranger understands"
+      ],
+      "definition": "A name for a variable, function or class that says what it is for, so the reader need not open the code to find out: guestsWaiting instead of n, sendReceipt instead of doIt2.",
+      "sentence": "Give that boolean an intention-revealing name; \"check\" could mean twelve different things.",
+      "method": "Rename unclear variables and functions after their purpose in the user's or business's terms, include units where they matter, and change every use together.",
+      "prompt": "These names come from a JavaScript shop for dog raincoats. d is the number of days left to return a coat. flag2 is true when the size has already been swapped once. list1 holds orders waiting for a courier. chk(p) tells whether a parcel is over 20 kg. proc(o) cancels an order and pays the money back. Suggest an intention-revealing name for each, then rename them across src/ without touching the JSON fields that other systems read.",
+      "use": "code",
+      "asks": [
+        "teammate asked me what calc2 does and i had forgotten",
+        "is tmp ever okay to keep",
+        "better word than data or info",
+        "renaming without breaking the program"
+      ]
+    },
+    {
+      "title": "Clean code",
+      "aka": [],
+      "plain": [
+        "code the next person can read without asking me",
+        "tidy names and short functions and no mess",
+        "make my working script pleasant to read"
+      ],
+      "definition": "Code that is easy to read, understand and change, with honest names, small focused functions and no leftovers. People argue about the details, so teams usually settle on examples they like.",
+      "sentence": "It works, but it isn't clean code yet: I had to ask you what temp2 means.",
+      "method": "Make the code easy for the next reader: honest names, short functions, no dead parts, and comments only where the reason isn't obvious.",
+      "prompt": "I'm Otto, I repair clocks, and I taught myself Python to track spare parts. parts.py works, but I want to learn what clean code looks like. Pick the three changes that would help a reader most and teach them one at a time: my lines, your version, and why it reads better. Add no frameworks.",
+      "use": "code",
+      "asks": [
+        "teacher says my program works but is ugly",
+        "polish my script before I put it on my portfolio",
+        "rename a b c into something meaningful",
+        "what do seniors look for when they call a file nice"
+      ],
+      "listed": [
+        "https://realpython.com/ref/software-engineering-glossary/"
+      ]
+    },
+    {
+      "title": "Readability",
+      "aka": [
+        "readable code"
+      ],
+      "plain": [
+        "can someone else follow this without asking me",
+        "i cannot understand my own program from last year",
+        "i want clear code and not clever code"
+      ],
+      "definition": "How easily another person can follow the code and say what it does. It depends on names, order, function size, spacing and avoiding tricks, and it matters because code is read far more often than it is written.",
+      "sentence": "I gave up a little speed for readability here, and the benchmark barely moved.",
+      "method": "Rewrite for a reader who has never seen this code: plain names, short functions, one idea per line and no clever tricks, with the same results.",
+      "prompt": "This Python line finds a soil scientist's three wettest samples per plot, and nobody dares to touch it:\n\ntop = {k: sorted([r for r in rows if r[0] == k], key=lambda r: -r[2])[:3] for k in {r[0] for r in rows}}\n\nEach row is (plot, date, moisture). Improve its readability for a colleague in their first month of Python. Keep the results identical, even ties.",
+      "use": "code",
+      "asks": [
+        "rewrite this dense line for a junior colleague",
+        "is a long list comprehension bad style",
+        "reviewer needed two hours for 20 lines",
+        "how long may a method get"
+      ]
+    },
+    {
+      "title": "Locality of behavior",
+      "aka": [
+        "locality of behaviour"
+      ],
+      "plain": [
+        "see everything this button does in one place",
+        "stop making me open six files to follow one click",
+        "keep the parts I read together next to each other"
+      ],
+      "definition": "The idea that you should understand what a piece of code does by looking at that piece, without opening many other files. Keeping styles, tests or queries beside the code they serve is called colocation.",
+      "sentence": "For the sake of locality of behavior, put the click handler on the button instead of in a global script.",
+      "method": "Keep everything needed to understand one feature close together, and avoid effects that are triggered from distant files.",
+      "prompt": "To find out what the Reserve button on our small-town library's site does, I had to open a template, a CSS file, main.js, an events file and a config list. Rework this one button for locality of behavior. The page is plain HTML with htmx loaded, so put attributes on the button itself where you can. The result should fit on one screen. Be honest about what we give up, such as repeated attributes on similar buttons.",
+      "use": "code",
+      "asks": [
+        "tailwind or htmx argument about keeping it together",
+        "click handler lives far away from the html",
+        "I chase a function through nine folders",
+        "everything about the like button on one screen"
+      ],
+      "caution": "It can pull against separation of concerns, so decide case by case.",
+      "source": "https://htmx.org/essays/locality-of-behavior/",
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Package by feature",
+      "aka": [
+        "feature folder",
+        "feature-based structure"
+      ],
+      "plain": [
+        "put everything about invoices in one folder",
+        "stop jumping between controllers, services and models for one change",
+        "arrange the project by what it does"
+      ],
+      "definition": "Arranging a project so that each folder holds everything for one feature, such as invoices, instead of one folder per technical kind, such as controllers or models. Vertical slice architecture takes the same idea further.",
+      "sentence": "We package by feature, so everything about refunds lives in one folder, tests included.",
+      "method": "Group files by the feature they serve, keep truly shared code in one small common folder, and move files in small steps that keep the history.",
+      "prompt": "Our Spring Boot project has the folders controllers, services, repositories and dto, with about 80 classes. To change how van rentals work, I open files in all four. Plan a move to package by feature, with rentals, repairs, invoices and customers. First show the new tree with every class in its place. Mark classes used by more than one feature, and suggest an owner for each. Then move only invoices, using git mv, make everything package-private that can be, and run the tests.",
+      "use": "code",
+      "asks": [
+        "src has helpers, utils and views and i get lost",
+        "one small edit touches nine directories",
+        "how do big react apps sort their files",
+        "deleting an old function should mean deleting one directory"
+      ]
+    },
+    {
+      "title": "Extensibility",
+      "aka": [
+        "extendability"
+      ],
+      "plain": [
+        "can we add new features later without rewriting it",
+        "leave room for options we don't have yet",
+        "let others add their own parts"
+      ],
+      "definition": "How easily new behavior can be added to a program without rewriting what already works. It usually comes from a few planned places where new pieces fit in, not from guessing every future need.",
+      "sentence": "Extensibility matters for the import formats, because every new tire dealer sends a different file.",
+      "method": "Identify what is likely to change, offer one clear place to add new variants there, and keep everything else simple.",
+      "prompt": "A print shop needs a price calculator in Vue: paper, size, quantity, finish. New finishes such as folding or gold edges arrive every month, so extensibility matters there and nowhere else. A new finish should be one new file with a name and a price rule, and no other edits. Show the folder, the finish interface, two sample finishes, and the steps for adding a third.",
+      "use": "code",
+      "asks": [
+        "let outsiders write plugins for my note app",
+        "new payment providers will come later",
+        "add chess variants without touching the core",
+        "hooks and events for third parties"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Maintainability",
+      "aka": [
+        "code maintainability"
+      ],
+      "plain": [
+        "how easy will this be to fix in two years",
+        "code that somebody else can look after",
+        "will changes get slower and scarier over time"
+      ],
+      "definition": "How easily a program can be understood, fixed and changed over the years, often by people who did not write it. Clear structure, tests, current notes and few surprises all help.",
+      "sentence": "The contractor's version is faster, but its maintainability worries me: there are no tests, and nobody here knows the framework.",
+      "method": "Write this so a stranger could fix it in two years: common tools, clear names, tests for the important behavior, and a short note on how to run it.",
+      "prompt": "Volunteers run the trail-closure site for our park rangers, and they change every summer. Assess the maintainability of this repo as if you were next year's volunteer, who knows HTML and a little JavaScript. Work out how to start it, change a closure notice and publish it, and note where you got stuck. Then list the five fixes that would save the next person the most time, cheapest first, and write the README section that's missing.",
+      "use": "code",
+      "asks": [
+        "contractor left and his program costs us a fortune to update",
+        "every fix takes longer than the last",
+        "will my successor curse me",
+        "ten year old payroll system nobody wants"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary",
+        "https://computer.org/education/bodies-of-knowledge/software-engineering/topics"
+      ]
+    },
+    {
+      "title": "Production-ready code",
+      "aka": [
+        "production-grade code",
+        "production-quality code"
+      ],
+      "plain": [
+        "safe enough for real customers and not just a demo",
+        "it works on my laptop but can i let people use it",
+        "what is missing before we go live"
+      ],
+      "definition": "Code that can serve real users without someone watching it: it checks input, handles failures, protects data, keeps logs, has tests and can be updated or rolled back. How much is enough depends on the risk.",
+      "sentence": "It's a lovely prototype, but production-ready code would survive a customer pasting an emoji into the price.",
+      "method": "List what is missing before real users can rely on this, order it by risk, and fix the dangerous gaps first without adding features.",
+      "prompt": "I wrote a 300-line Flask app for 40 elevator technicians to log repairs. It runs with app.run(debug=True), the database password is in app.py, SQLite sits on one laptop, and there's no login. Next month it goes live. What would make this production-ready code for 40 people, not for millions? Give me a list in three groups: before launch, in the first month, not needed at this size. For each item name the risk in one sentence. Then do the first two items from the first group, with tests, and stop.",
+      "use": "code",
+      "asks": [
+        "ai built my app in a weekend, now what",
+        "checklist for launch next monday",
+        "what happens at 3 am when it falls over",
+        "is debug=true a problem on the public server"
+      ],
+      "caution": "Ask for concrete checks. The phrase alone often gets you more code, not safer code."
+    },
+    {
+      "title": "Reusability",
+      "aka": [
+        "code reuse"
+      ],
+      "plain": [
+        "write it once and use it in other places too",
+        "five copies of the same helper with small differences",
+        "can i take this piece into my next project"
+      ],
+      "definition": "How easily code can serve in places other than the one it was written for. It helps to have clear inputs, few outside needs and no hidden settings, but making things general too early adds clutter.",
+      "sentence": "Don't chase reusability yet; we have one customer for this function, and it's us.",
+      "method": "Look for real repeated uses first. Build one shared version from what they have in common, with clear inputs, and leave accidental look-alikes separate.",
+      "prompt": "We have five copies of formatPrice in our JavaScript project: shop, admin, emails, invoices, kiosk. I suspect that two of them treat zero or negative amounts differently. First show the differences in a table, and mark which look like mistakes. Then write one version with reusability in mind: amount in cents, currency and locale as inputs, no options that nobody uses today.",
+      "use": "code",
+      "asks": [
+        "turn my price formatter into something all pages share",
+        "is copy and paste ever fine",
+        "one for all version has 14 options and nobody likes it",
+        "share functions between the website and the phone app"
+      ]
+    },
+    {
+      "title": "Testability",
+      "aka": [
+        "design for testability"
+      ],
+      "plain": [
+        "can I check this part without starting the whole app",
+        "make my code easy to try with fake data",
+        "why is this function impossible to check"
+      ],
+      "definition": "How easily code can be run and checked on its own. Code that opens its own database connection or reads the clock directly scores badly; code that receives those things from outside scores well.",
+      "sentence": "Pass the clock in as a parameter, because it costs nothing and does wonders for testability.",
+      "method": "Make each important part checkable on its own: pass in the clock, network, files and randomness from outside instead of reaching for them inside.",
+      "prompt": "remind.go can't be tested without sending a real text to a real phone. It calls time.Now(), creates its own SMS client and picks a random greeting. Improve its testability with the smallest change you can: pass those three things in. Then write table tests for a dental clinic's reminders: the day before, the same day, a canceled visit, and the night the clocks change.",
+      "use": "code",
+      "asks": [
+        "function calls today's date so my check fails tomorrow",
+        "need to mock ten things for one tiny check",
+        "can't try the invoice math without a printer attached",
+        "pass in the clock"
+      ],
+      "listed": [
+        "https://computer.org/education/bodies-of-knowledge/software-engineering/topics"
+      ]
+    },
+    {
+      "title": "Drop-in replacement",
+      "aka": [],
+      "plain": [
+        "swap the old part for a new one without changing anything else",
+        "same functions and same answers, only a different company behind it",
+        "put it in and carry on"
+      ],
+      "definition": "A substitute with the same interface and behavior as the original, so the surrounding code needs no changes. In practice, small differences in errors, limits or edge cases decide whether it really is one.",
+      "sentence": "The new library is sold as a drop-in replacement, but it sorts accents differently, so test the customer list.",
+      "method": "Keep the same names, inputs, outputs and errors as the original, compare both on the same cases, and list every difference you find.",
+      "prompt": "Our text message provider is closing, so I need a drop-in replacement for its PHP class. Our code calls three methods: send($to, $text) returns a message ID or throws SmsException, status($id) returns \"queued\", \"sent\" or \"failed\", and balance() returns a float in USD. Write NewSmsClient with the same signatures on top of the new provider's REST API. [paste the new API's documentation] Run one set of PHPUnit tests against both classes, with no real messages. Then list what can't be matched, such as number formats or length limits.",
+      "use": "code",
+      "asks": [
+        "sms provider shuts down next month",
+        "library is abandoned, find something that fits the same calls",
+        "can i switch databases without rewriting queries",
+        "quicker json package with identical method names"
+      ]
+    },
+    {
+      "title": "Big design up front",
+      "aka": [
+        "BDUF"
+      ],
+      "plain": [
+        "plan the whole system on paper before writing any code",
+        "sixty pages of specification and nothing built yet",
+        "decide everything first and build later"
+      ],
+      "definition": "Finishing the complete design of a system before any coding starts. It can suit work that is costly to change later, but on uncertain projects much of the plan turns out wrong once real users appear.",
+      "sentence": "Nobody wants big design up front, but we do need to agree on the data format before two teams start.",
+      "method": "Sort design decisions into those that are hard to reverse, which get settled early, and those that can wait until something real has been tried.",
+      "prompt": "I've got a 60-page plan for a repair subscription app for household ladders and tools, and the budget was just cut by a third, to $80,000. My co-founder calls it big design up front. I think the plan saves us from mistakes. Sort these decisions into \"settle now\", \"decide after a trial\" and \"drop for now\", with a reason for each: payment provider, customer data, look of the app, route planning, loyalty points, cancellation. Then argue my side fairly, and describe a trial with 20 customers that tests the riskiest guess.",
+      "use": "chat",
+      "asks": [
+        "boss wants all screens approved before we begin",
+        "when does preparation become stalling",
+        "we drew diagrams for months and then the client wanted something different",
+        "which decisions really have to be made early"
+      ],
+      "caution": "Thinking ahead is still wise where changes are expensive, such as data formats, security and contracts."
+    },
+    {
+      "title": "High-level and low-level design",
+      "aka": [
+        "high-level design",
+        "HLD",
+        "low-level design",
+        "LLD"
+      ],
+      "plain": [
+        "first the big picture then the details inside each box",
+        "a map of the main parts and then a close plan of one",
+        "what to write down before coding a bigger feature"
+      ],
+      "definition": "Two levels of planning. High-level design shows the main parts, how they connect and why. Low-level design details one part: its data, functions, rules and error cases, close enough to code from.",
+      "sentence": "Nikhil wants the high-level design on one page today, and the low-level design for payments can wait until that's approved.",
+      "method": "First show the main parts and how they connect, get my agreement, then work out the data, functions and error cases inside one part.",
+      "prompt": "Let's do the high-level and low-level design for a noise log. Residents near a skate park record complaints on their phones, often with no signal, and the city reads a weekly summary. Start with the high-level design, one page: main parts, data flow, what happens offline, and two alternatives you rejected. Stop there for my comments. After that, do the low-level design of the sync part only: tables, conflict rules, retries, and the error messages a resident might see.",
+      "use": "chat",
+      "asks": [
+        "big boxes and arrows first or class details first in my interview",
+        "boss wants an overview and the devs want table columns",
+        "how deep do I go when they ask me to design uber",
+        "two documents for one feature what goes in each"
+      ],
+      "listed": [
+        "https://computer.org/education/bodies-of-knowledge/software-engineering/topics"
+      ]
+    }
+  ]
+}

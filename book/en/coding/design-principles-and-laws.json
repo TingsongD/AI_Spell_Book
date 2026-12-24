@@ -1,0 +1,834 @@
+{
+  "topic": "Design principles and laws",
+  "art": "scale",
+  "entries": [
+    {
+      "title": "SOLID principles",
+      "aka": [
+        "SOLID"
+      ],
+      "plain": [
+        "five well known rules for writing classes that are easy to change",
+        "check whether my class does too much or depends on the wrong things",
+        "good habits for object-oriented code"
+      ],
+      "definition": "Five guidelines for object-oriented code, collected by Robert C. Martin: single responsibility, open-closed, Liskov substitution, interface segregation and dependency inversion. They aim for classes that can be extended, replaced and tested without breaking the rest.",
+      "sentence": "He quoted all the SOLID principles in the interview and then showed us a class with 3,000 lines.",
+      "method": "Check my classes against the five object design rules, report only real violations with the line and the harm they cause, and suggest the smallest fix.",
+      "prompt": "Check this C# class against the SOLID principles and mention only the ones it really breaks:\nclass LaundryOrder {\n  decimal Total() { if (Type == \"wash\") ... else if (Type == \"dry\") ... }\n  void SaveToSql() { ... }\n  void PrintTicket(ReceiptPrinter p) { ... }\n}\nThe laundromat owner adds a service type about twice a year. Show the refactored code, then show what adding \"ironing\" would take before and after.",
+      "use": "code",
+      "asks": [
+        "interviewer wants five letters explained and i went blank",
+        "my invoice class saves prints and calculates all at once",
+        "adding a new product type means editing ten old files",
+        "mentor says my objects are badly structured"
+      ],
+      "caution": "These are guidelines, not laws. Splitting a small, stable class into six files can make it harder to read."
+    },
+    {
+      "title": "Single responsibility",
+      "aka": [
+        "single responsibility principle",
+        "SRP"
+      ],
+      "plain": [
+        "each class should have only one reason to change",
+        "this function has three jobs so split it up",
+        "two departments keep editing the same piece of code"
+      ],
+      "definition": "The rule that each class, function or module should do one job, and so have only one reason to change. If the tax office and the design team can both force edits to it, it has two jobs.",
+      "sentence": "This class breaks single responsibility: it checks the booking, prices it and prints the label.",
+      "method": "Give each class or function one job, name it after that job, and split any piece that would change for two unrelated reasons.",
+      "prompt": "VanRental.process() reads the web form, checks the driver's license date, works out the price, charges the card and sends the email. Prices went up twice this year, and both times we broke the email. Split it by single responsibility. Before you write code, list the reasons it could change and who would ask for each. Keep one short method that calls the pieces in order. Java 21, and the existing JUnit tests stay green.",
+      "use": "code",
+      "asks": [
+        "my user class also sends mail and prints pdf",
+        "changing the report broke the salary calculation",
+        "one file with 3000 lines that does everything",
+        "how do i know when a class is too big",
+        "what does the s in solid stand for"
+      ]
+    },
+    {
+      "title": "Open-closed principle",
+      "aka": [
+        "OCP",
+        "open/closed principle"
+      ],
+      "plain": [
+        "add new features by writing new code and not by editing old code",
+        "stop touching the tested part for every new case",
+        "let new types slot in without opening the old file"
+      ],
+      "definition": "The rule that code should be open to extension but closed to modification: you add a new case by writing new code, not by editing code that already works and is tested.",
+      "sentence": "Every new carrier means editing that switch again, so the open-closed principle would really pay off here.",
+      "method": "Arrange the code so that a new case is added by writing a new piece, without editing the parts that already work.",
+      "prompt": "shippingCost() in our TypeScript shop has a switch with one branch per carrier, and we've edited it nine times since January. Apply the open-closed principle, so that a new carrier is one new file plus one line in a list. Once all are moved, prove it: add a made-up carrier that charges camping stoves by volume, without touching shippingCost().",
+      "use": "code",
+      "asks": [
+        "each new payment type means changing the same old switch again",
+        "we break the csv export every time we add a format",
+        "how can i add a new shape without retesting the others",
+        "add discount kinds without opening the checkout file",
+        "what does the o in solid mean"
+      ],
+      "caution": "Use it where changes keep arriving. Guessing at future cases adds layers nobody needs.",
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Liskov substitution principle",
+      "aka": [
+        "Liskov substitution"
+      ],
+      "plain": [
+        "a child type must work anywhere its parent works",
+        "my special version breaks code written for the normal one",
+        "the child refuses something the parent promised"
+      ],
+      "definition": "The rule that an object of a child class must work anywhere its parent class is expected, without surprises. A child that rejects valid input, or throws an error on a promised method, breaks it.",
+      "sentence": "A read-only list that throws an error on add() breaks the Liskov substitution principle, because every caller expects add to work.",
+      "method": "Make sure every variant keeps all the promises of the general type: same accepted inputs, same kinds of results, no new errors.",
+      "prompt": "Is this a breach of the Liskov substitution principle? In our Kotlin rental app, Bike.start() promises that any free bike can be started. ElectricCargoBike extends Bike and throws BatteryTooLow below 20 percent, so the kiosk crashes. Answer yes or no with the reason. Then sketch two repairs: change what Bike promises, or stop treating the cargo bike as a plain Bike. Write one shared test that every kind of Bike must pass.",
+      "use": "code",
+      "asks": [
+        "penguin is a bird but it cannot fly and my code crashes",
+        "square extends rectangle and the area comes out wrong",
+        "the read only list throws when somebody calls add",
+        "my subclass raises an error the base never did",
+        "what does the l in solid mean"
+      ],
+      "caution": "People shorten it to LSP, which also means Language Server Protocol, so write it out in prompts.",
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Interface segregation principle",
+      "aka": [
+        "ISP"
+      ],
+      "plain": [
+        "give each user of a class only the functions they need",
+        "several small interfaces instead of one giant one",
+        "no more empty methods written only to satisfy the compiler"
+      ],
+      "definition": "The \"I\" in SOLID: code should not be forced to depend on methods it never calls. Split a wide interface into narrow ones by who uses it, and let one class implement several.",
+      "sentence": "By the interface segregation principle, the reporting job should get something read-only, not the whole account manager.",
+      "method": "Split any wide interface into small ones based on what each caller really uses, and make every caller depend only on the part it needs.",
+      "prompt": "TypeScript. The bidding screen, the auctioneer's console and the bookkeeper's export all receive this:\ninterface AuctionService { /* types left out */ placeBid(); watchLot(); openLot(); closeLot(); banBidder(); exportInvoices(); }\nEvery test has to fake all six, and the public bundle knows about banBidder. Apply the interface segregation principle: name the smaller interfaces after who uses them, keep one class behind them, and update the three callers. Compile with strict on. No behavior changes.",
+      "use": "code",
+      "asks": [
+        "my mock has to fake fourteen things to check a single call",
+        "half of these overrides just throw not supported",
+        "the public page can see admin only operations",
+        "why must my printer class pretend it can scan"
+      ]
+    },
+    {
+      "title": "Dependency inversion principle",
+      "aka": [
+        "DIP",
+        "dependency inversion",
+        "depend on abstractions, not concretions"
+      ],
+      "plain": [
+        "important code should not know which database it uses",
+        "swap the email provider without touching the main rules",
+        "the core sets the terms and the tools must fit them"
+      ],
+      "definition": "The rule that important, high-level code should not depend directly on low-level details such as a database. Both depend on an abstract interface, so the details can be swapped. Dependency injection is one way to put it into practice.",
+      "sentence": "By the dependency inversion principle, the rental rules say what storage they need, and Postgres has to fit in with that.",
+      "method": "Let the core logic define the interface it needs, and make databases, networks and outside services fit that interface.",
+      "prompt": "The rules that decide when a stone quarry must stop work for dust import our text-message vendor's client and the Postgres driver directly. Rework alerts/ by the dependency inversion principle in Python. The rules own two small Protocols, Notifier and ReadingStore; vendor code implements them in another folder; everything is connected in main.py only. When you're done, searching alerts/ for vendor imports must find nothing. Add in-memory versions of both, so the rules can be tested without a network.",
+      "use": "code",
+      "asks": [
+        "cannot test my order code without a real mysql running",
+        "we want to move from stripe to paypal and it touches everything",
+        "business logic imports the email library directly",
+        "which way should the arrows between my modules point",
+        "what does the d in solid stand for"
+      ],
+      "listed": [
+        "https://snarfed.org/software-engineering-quotes"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Don't repeat yourself",
+      "aka": [
+        "DRY",
+        "DRY principle"
+      ],
+      "plain": [
+        "the same rule is written in four places",
+        "change it once and have it change everywhere",
+        "stop copying and pasting the same formula around"
+      ],
+      "definition": "The rule that each piece of knowledge, such as a price formula or a limit, should live in exactly one place in the code. A change is then made once, and two copies can never disagree.",
+      "sentence": "The tax rate is typed into five files, so let's DRY that up before it changes again.",
+      "method": "Find facts and rules that are written in more than one place, move each to a single place, and have everything else use that.",
+      "prompt": "Where does this repo break \"don't repeat yourself\" in a way that could hurt us? The late-fee rule for rented swimming goggles seems to exist in the API, the admin page and an SQL report. Search for copies of the same knowledge: limits, rates, formulas, status names. Rank them by the damage if one copy changes and the others don't. Fix only the top one. If code merely looks alike but means something different, leave it and tell me which pieces those were.",
+      "use": "code",
+      "asks": [
+        "tax rate changed and we forgot to update two files",
+        "found the same phone number check in six forms",
+        "my css has the same color code 40 times",
+        "the website and the app calculate shipping differently",
+        "one bug fixed here but still alive over there"
+      ],
+      "caution": "It is about repeated knowledge, not lines that merely look alike.",
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://realpython.com/ref/software-engineering-glossary/"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Single source of truth",
+      "aka": [
+        "SSOT",
+        "source of truth",
+        "one source of truth",
+        "canonical source"
+      ],
+      "plain": [
+        "one place everyone trusts when two numbers disagree",
+        "which spreadsheet is the real one",
+        "stop keeping the same info in five files"
+      ],
+      "definition": "The one agreed place where a fact lives, such as a price, a brand color or a customer's address, and from which every other copy is taken. In business software it is often called the system of record.",
+      "sentence": "The signed price list is our single source of truth, so fix it there and let the website copy it.",
+      "method": "Choose one authoritative place for each fact, make every other copy come from it, and tell me where copies disagree instead of guessing.",
+      "prompt": "Facts about our storage crates live in four places: a supplier spreadsheet, the web shop, a printed flyer and Freya's notebook. At least three sizes disagree, and prices went up twice this year. Help us agree on a single source of truth. Ask me up to five questions first. Then propose where each kind of fact should live (size, price, photo, stock), who may change it, and how the other places get updated. Finish with one short rule I can pin on the wall.",
+      "use": "chat",
+      "asks": [
+        "the menu says 12 dollars and the website says 14",
+        "hr and payroll have different start dates for me",
+        "which file has the latest version of our logo",
+        "the family calendar on the fridge disagrees with the phone",
+        "sales and finance each bring other numbers to the meeting"
+      ],
+      "listed": [
+        "https://close.com/sales/glossary",
+        "https://designsystems.surf/glossary"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        },
+        {
+          "field": "design",
+          "topic": "Design systems"
+        },
+        {
+          "field": "gtm",
+          "topic": "ABM and revenue operations"
+        },
+        {
+          "field": "ai",
+          "topic": "Context and memory"
+        },
+        {
+          "field": "data",
+          "topic": "Data quality and checks"
+        },
+        {
+          "field": "productivity",
+          "topic": "Files, money and paperwork"
+        }
+      ]
+    },
+    {
+      "title": "Rule of three",
+      "aka": [
+        "three strikes and you refactor"
+      ],
+      "plain": [
+        "copy it once but clean up the third time",
+        "wait until I've seen it three times before sharing it",
+        "when should similar pieces become one"
+      ],
+      "definition": "A rule of thumb: put up with the same code twice, and pull it into one shared piece only when it appears a third time. By then you can see what really varies between the copies.",
+      "sentence": "Rule of three: this is only the second copy, so leave it alone until another one turns up.",
+      "method": "Leave a second similar piece as it is. When a third appears, compare all of them and share only what is truly the same.",
+      "prompt": "I've just written a third CSV export, this time for the museum guards' shift list. The other two are exports/visitors.py and exports/incidents.py. By the rule of three, it's time to share code. Line up all three in a table: what's identical, what differs on purpose, what differs by accident. Extract only the identical part, and stop if sharing would need more than two options.",
+      "use": "code",
+      "asks": [
+        "i pasted this block a second time and feel guilty",
+        "is two copies enough reason to make a helper function",
+        "my reviewer wants a shared function after just one repeat",
+        "when is it worth turning a snippet into a library",
+        "coworker abstracts everything on day one"
+      ],
+      "listed": [
+        "https://dev.to/ben/what-s-your-favorite-software-idiom-2cj9/comments",
+        "https://snarfed.org/software-engineering-quotes"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "AHA programming",
+      "aka": [
+        "avoid hasty abstractions",
+        "prefer duplication over the wrong abstraction",
+        "duplication is cheaper than the wrong abstraction"
+      ],
+      "plain": [
+        "copy the code for now until the real shape is clear",
+        "I merged two things too early and now it's full of switches",
+        "sharing code too soon makes a mess"
+      ],
+      "definition": "Short for \"avoid hasty abstractions\": live with some repeated code until you clearly see what the copies share. A wrong shared function, full of options and special cases, is harder to undo than duplication.",
+      "sentence": "That helper has six boolean options now, so in the spirit of AHA programming, let's copy it back out and start over.",
+      "method": "Keep similar code separate until its shared shape is obvious, and if a shared helper is full of options, copy it back and simplify.",
+      "prompt": "renderCard() in our React app is shared by the newsletter, the member page and the notice board of a tenant association. It has seven boolean props, and each fix for one page breaks another. Follow AHA programming: copy it back into three components, delete the branches each page never uses, then look at what's left. Suggest a shared piece only if something is plainly identical in all three. Show the line counts before and after.",
+      "use": "code",
+      "asks": [
+        "shared component now has fifteen options and nobody dares touch it",
+        "my helper function takes six true or false flags",
+        "two screens looked alike but are drifting apart",
+        "reviewer says i should merge these but they may change separately",
+        "undo a common function that made things worse"
+      ],
+      "listed": [
+        "https://dev.to/ben/what-s-your-favorite-software-idiom-2cj9/comments",
+        "https://grugbrain.dev/"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "KISS principle",
+      "aka": [
+        "KISS",
+        "keep it simple",
+        "keep it simple, stupid",
+        "keep it short and simple"
+      ],
+      "plain": [
+        "choose the easiest design that still works",
+        "this is too clever for such a small problem",
+        "stop adding layers we don't need"
+      ],
+      "definition": "A reminder, from \"keep it simple, stupid\", to choose the simplest design that does the job. Fewer parts mean fewer things to break, learn and explain.",
+      "sentence": "Following the KISS principle, a cron job and a text file will do; this doesn't need a message queue.",
+      "method": "Give me the simplest solution that meets the need, and name each part you left out and when I would want it back.",
+      "prompt": "Our monthly repair evening needs a way to tell visitors when their item is fixed. We have one laptop, a shared email address, about 30 repairs each time, and a volunteer list that keeps shrinking. Apply the KISS principle. What's the simplest thing that works this Saturday? What's the next step up, and when would it be worth it? If your answer needs hosting, logins or a monthly bill, explain why nothing simpler will do.",
+      "use": "chat",
+      "asks": [
+        "do i need kubernetes for my bakery website",
+        "my coworker made a framework for a contact form",
+        "the new guy cannot understand my smart one liner",
+        "three buttons would do but we have a wizard",
+        "instructions so long that nobody reads them"
+      ],
+      "caution": "Simple is not the same as quick or familiar; it can take more thought.",
+      "listed": [
+        "https://dev.to/devteam/whats-your-favorite-it-quote-or-rule-and-how-does-it-influence-your-work-26pa",
+        "https://gist.github.com/oaix/783b3e88b3ee62318c0ea6c1bfbc7325"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Make it work, make it right, make it fast",
+      "aka": [
+        "make it work, then make it beautiful, then make it fast"
+      ],
+      "plain": [
+        "first get it running then tidy it then speed it up",
+        "don't worry about speed before it even gives the right answer",
+        "what order should I improve my code in"
+      ],
+      "definition": "Advice on the order of work: first write code that gives the correct result, then clean up its structure, and only then improve speed, where measurements show it is needed.",
+      "sentence": "Make it work, make it right, make it fast, and we're still on step one, so stop tuning the query.",
+      "method": "Work in three separate rounds: first a correct result, then a clean structure with tests, then speed where a measurement shows it is needed.",
+      "prompt": "Three rounds, please: make it work, make it right, make it fast. The job is matching 40,000 luggage tags from an airport baggage belt against flight lists, in Rust. Round one is the plainest correct version, checked with a sample of 20 tags. In round two, tidy the names, errors and structure while the tests keep passing. In round three, measure with the full file and speed up only what the numbers point to. Stop after each round so I can look.",
+      "use": "code",
+      "asks": [
+        "i spend days tuning code that still has bugs",
+        "my prototype runs but the code is ugly what now",
+        "should i optimize or clean up before showing the client",
+        "kent beck advice about the order of steps",
+        "first version of my school project is slow but correct"
+      ],
+      "caution": "Usually credited to Kent Beck, though the idea is older. Don't stop after step one; that is how messy code ships.",
+      "listed": [
+        "https://dev.to/ben/what-s-your-favorite-software-idiom-2cj9/comments",
+        "https://snarfed.org/software-engineering-quotes"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "You aren't gonna need it",
+      "aka": [
+        "YAGNI",
+        "you ain't gonna need it"
+      ],
+      "plain": [
+        "don't build features just in case",
+        "leave out anything nobody has asked for yet",
+        "we can add that when someone really wants it"
+      ],
+      "definition": "Advice not to build something just because you might need it one day. Wait until the need is real, because guesses cost time now, leave extra code to look after, and are often wrong.",
+      "sentence": "Support for five currencies? You aren't gonna need it, we sell wool blankets in one town.",
+      "method": "Build only what is needed now. List the extras you were tempted to add in one line each, and leave them out of the code.",
+      "prompt": "Build one page where our locksmith can mark a key order as ready. PHP, one MySQL table, two users on the shop computer. For all of these, you aren't gonna need it: user roles, an audit log, dark mode, an API, more branches. Do include what I can't skip: a login, protection against SQL injection, one test.",
+      "use": "code",
+      "asks": [
+        "my partner wants support for ten languages and we have one customer",
+        "should i build an admin panel now or wait",
+        "we prepared for millions of users and got twelve",
+        "added a setting nobody ever used",
+        "a week spent on export to six formats that nobody uses"
+      ],
+      "caution": "It applies to features you only imagine, not to tests, security or readable code.",
+      "listed": [
+        "https://dev.to/ben/what-s-your-favorite-software-idiom-2cj9/comments",
+        "https://realpython.com/ref/software-engineering-glossary/"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Command-query separation",
+      "aka": [
+        "CQS",
+        "separate query from modifier"
+      ],
+      "plain": [
+        "a function should either do something or tell me something",
+        "looking at a value shouldn't change it",
+        "why does checking the status also update it"
+      ],
+      "definition": "The rule that a function should either change something (a command) or return information (a query), but not both. You can then ask any question as often as you like without side effects.",
+      "sentence": "getNextTicket() also marks the ticket as taken, which breaks command-query separation and explains the gaps in the numbers.",
+      "method": "Make each function either change something or answer a question. Where one does both, split it and name the two parts clearly.",
+      "prompt": "Refreshing our hospital corridor screen skips a patient, because getNextPatient() in queue.js returns the next number and also removes it. Apply command-query separation: peekNext() only looks, callNext() changes the queue. Fix the callers, then check every other function whose name starts with get, is or find for the same habit. One fair exception: two nurses may press the button at once, so inside callNext() taking and returning a patient must stay a single step. Explain that in a comment.",
+      "use": "code",
+      "asks": [
+        "calling getbalance twice gives two different answers",
+        "my get next id function changes the counter",
+        "reading the inbox marks everything as seen and i hate it",
+        "is it bad when a method saves and also returns data",
+        "printing a value while debugging changed the result"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://www.martinfowler.com/articles/refactoring-2nd-changes.html"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Tell, don't ask",
+      "aka": [],
+      "plain": [
+        "give the object the job instead of checking its details yourself",
+        "stop reading its values and deciding for it",
+        "let the thing that has the data make the decision"
+      ],
+      "definition": "A design rule: instead of pulling data out of an object, deciding something and pushing the result back, tell the object what you want and let it decide. The data and its rules stay together.",
+      "sentence": "Tell, don't ask: call account.withdraw(50) and let the account check its own balance.",
+      "method": "Move decisions into the object that owns the data, so callers request an action instead of reading its values and deciding.",
+      "prompt": "Three screens in our butcher's app repeat this Java line, each with slightly different numbers: if (cooler.getTemp() > 4 && cooler.getDoorOpenMinutes() > 10) cooler.setAlarm(true). Refactor by \"tell, don't ask\": the Cooler receives readings and decides about its own alarm. Ask me which numbers are right before you merge them, and leave the getters that screens need only for display.",
+      "use": "code",
+      "asks": [
+        "i pull out the balance and check it and then set it again everywhere",
+        "my code asks if the door is locked then unlocks it then opens it",
+        "where should the check for enough money live",
+        "other classes keep reading my fields with getters",
+        "same if about the thermostat in five places"
+      ],
+      "listed": [
+        "https://www.khoury.northeastern.edu/home/lieber/courses/csg110/sp08/Pragmatic%20Quick%20Reference.htm"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Law of Demeter",
+      "aka": [
+        "principle of least knowledge",
+        "don't talk to strangers"
+      ],
+      "plain": [
+        "too many dots in one line of code",
+        "don't reach through one object to get to another",
+        "only use the things you were handed directly"
+      ],
+      "definition": "The rule that an object should talk only to its close partners, not reach through them to others. A long line like order.customer.address.city, called a message chain or train wreck, is the usual warning sign.",
+      "sentence": "That line breaks the Law of Demeter: it knows about the order, the customer, the address and the country.",
+      "method": "Let each part use only what it was given directly, and replace long chains of lookups with one clearly named request.",
+      "prompt": "Search our C# rail yard system for chains such as train.Wagon.Load.Owner.Email, where one class walks through three others. Renaming one class last month broke 23 files. For the five most repeated chains, apply the Law of Demeter: give the nearest object a method that answers the real question, like train.NotifyLoadOwner(). Leave LINQ calls alone, since dots by themselves aren't the problem.",
+      "use": "code",
+      "asks": [
+        "null error in the middle of a.b.c.d",
+        "changing the address class broke the invoice printer",
+        "why does my linter complain about a train of getters",
+        "paperboy should not reach into the customer wallet",
+        "my test needs four nested fakes just to read a city"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://luzkan.github.io/smells"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Principle of least astonishment",
+      "aka": [
+        "principle of least surprise",
+        "POLA"
+      ],
+      "plain": [
+        "code should do what its name makes people expect",
+        "nobody should be shocked by what this button does",
+        "make it behave like everything else they know"
+      ],
+      "definition": "The rule that software should behave the way its users or readers already expect, judging by its name, its neighbors and common habits. When something keeps surprising people, change the design instead of blaming them.",
+      "sentence": "By the principle of least astonishment, a function called save() shouldn't also email the customer.",
+      "method": "Make every name, default and result match what a newcomer would expect, and list anything here that would surprise one.",
+      "prompt": "Imagine you're a developer seeing our camping gear API for the first time, and judge it by the principle of least astonishment. GET /carts/clear empties the cart. Prices are in cents, except on /sale. Deleting something twice returns an error. Lists start at page 0, but the docs say 1. For each, say what you'd have expected, how bad the surprise is, and the gentlest fix that won't break the two apps already using it.",
+      "use": "chat",
+      "asks": [
+        "the x closed my window but also deleted the draft",
+        "function called getuser also sends an email",
+        "pull handle on a door you must push",
+        "users press the back arrow and lose the form",
+        "our delete icon archives and everybody panics"
+      ],
+      "listed": [
+        "https://cscie26.dce.harvard.edu/hw/ch01s06.html"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Convention over configuration",
+      "aka": [
+        "coding by convention"
+      ],
+      "plain": [
+        "sensible defaults so I only set the unusual things",
+        "put the file in the right folder and it just works",
+        "less setup if everyone names things the same way"
+      ],
+      "definition": "A design choice in which a tool assumes sensible defaults, such as standard file names and folders, so you write settings only when you want something different. The Rails web framework made it popular.",
+      "sentence": "It's convention over configuration, so put the file in pages/ and the address exists, no routing table needed.",
+      "method": "Follow the framework's standard names, folders and defaults, and add a setting only where my project truly differs, with a comment saying why.",
+      "prompt": "Our small site generator in Python needs a 140-line settings file for each temple garden we make a website for, and most lines are the same. Redesign it around convention over configuration: a folder with index.md, photos/ and events/ should build with no settings at all. Work out the defaults from the four files in examples/, and drop options nobody uses. Differences go into an optional site.toml. Add a --show-config flag that prints every value in use, so nothing feels like magic.",
+      "use": "code",
+      "asks": [
+        "why does rails know which table to use without me telling it",
+        "next js makes a page just because i added a file",
+        "tired of writing hundreds of lines of xml settings",
+        "my test is not found because the filename is wrong",
+        "framework magic depends on plural names"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Design by contract",
+      "aka": [
+        "programming by contract",
+        "contract programming"
+      ],
+      "plain": [
+        "write down what a function needs and what it promises",
+        "who is at fault when a function gets bad input",
+        "rules that must be true before and after it runs"
+      ],
+      "definition": "A method where each function states its contract: what must be true before the call (preconditions), what it guarantees afterward (postconditions), and what always stays true (invariants). A broken contract shows whose bug it is.",
+      "sentence": "With design by contract, passing an empty list here is the caller's bug, not ours.",
+      "method": "For each important function, state what must be true before it runs, what it guarantees after, and what never changes, and check those in code.",
+      "prompt": "Add design by contract to transfer_stock() in warehouse.py, which moves wool blankets between two rooms. Before: the amount is positive, the rooms differ, the source has enough. After: the total across both rooms is unchanged. Always: a room never holds more than its capacity. Use plain asserts, and say what happens to them in production. Then attack it with Hypothesis. Which condition did I forget?",
+      "use": "code",
+      "asks": [
+        "should the square root function check for negative numbers or should i",
+        "my function got an empty list and nobody knows whose fault it is",
+        "what are requires and ensures in eiffel or dafny",
+        "balance must stay positive after every method",
+        "assert at the top and bottom of my function"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://computer.org/education/bodies-of-knowledge/software-engineering/topics"
+      ]
+    },
+    {
+      "title": "Explicit over implicit",
+      "aka": [
+        "explicit is better than implicit",
+        "no magic"
+      ],
+      "plain": [
+        "show me what's happening instead of hiding it",
+        "no secret behavior behind the scenes",
+        "write the defaults out so everyone can see them"
+      ],
+      "definition": "A preference for code that shows its inputs, defaults and effects openly, instead of hiding them behind global settings, automatic behavior or guesses. It costs a few more words and saves a lot of searching later.",
+      "sentence": "Explicit over implicit, please: pass the time zone in, don't let the server guess it.",
+      "method": "State every default, assumption and dependency openly, and point out anything that would otherwise happen silently.",
+      "prompt": "Something in our Python project sets the currency to euros, and nobody knows where. Track down every place where config.py, environment variables or module imports change behavior silently. Then rework the pricing functions to be explicit over implicit: currency, rounding and date come in as named arguments, and no default may hide a business decision. List the harmless defaults you kept.",
+      "use": "code",
+      "asks": [
+        "python import this line about being clear",
+        "where does this value come from i never set it",
+        "the framework does something at startup that i cannot find",
+        "function silently changes a global variable",
+        "new teammate cannot tell which time zone the code assumes"
+      ],
+      "listed": [
+        "https://dev.to/tbeijen/introducing-the-zen-of-devops-3khm",
+        "https://publish.obsidian.md/davidgasquez/Programming"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Program to an interface",
+      "aka": [
+        "coding to an interface",
+        "program to an interface, not an implementation"
+      ],
+      "plain": [
+        "depend on what it can do and not on which exact class it is",
+        "accept any kind of storage and not just this one",
+        "write code that works with anything offering the same functions"
+      ],
+      "definition": "Advice to write code against a list of promised operations, the interface, instead of one particular class. Any class that keeps the promise can then be used, including a fake one in tests.",
+      "sentence": "Program to an interface here, so the function accepts anything that can read lines, not only a file on disk.",
+      "method": "Make functions accept any type that offers the needed operations, keep that list short, and create the specific type in one place only.",
+      "prompt": "exportInvoices() takes an FtpClient, so we can't test it without a server, and our new customer, a plumber with six vans, wants the files in cloud storage. Program to an interface instead. Define what the export really needs (I think only put(name, bytes)), make the FTP class satisfy it, and add a cloud version plus an in-memory one for tests. TypeScript. If the interface ends up with more than two methods, tell me why.",
+      "use": "code",
+      "asks": [
+        "my function only takes arraylist and now i have a linkedlist",
+        "how do i use a fake mailer in tests",
+        "want to save to disk today and to s3 next year",
+        "why do people declare list and not arraylist in java",
+        "accept anything that can be sorted"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Conway's law",
+      "aka": [
+        "you ship your org chart"
+      ],
+      "plain": [
+        "the app looks like the company's departments",
+        "teams that don't talk build parts that don't fit",
+        "should we reorganize people before redesigning the system"
+      ],
+      "definition": "An observation by Melvin Conway: organizations design systems that copy their own communication structure. Teams that rarely talk build parts that fit badly, so changing how people work together can change the software.",
+      "sentence": "Three login screens for three departments, that's Conway's law in one picture.",
+      "method": "Compare the structure of the system with the structure of the teams, and show where a gap between teams has become a gap in the product.",
+      "prompt": "Use Conway's law to explain our mess. A van rental company has four teams in three buildings: website, depot tablets, billing, phone support. Customers type their address three times, billing and the depots use different booking numbers, and nobody owns cancellations. For each problem, say which missing conversation probably caused it, and mark guesses as guesses. Then suggest one change to the teams and one to the software that would help each other. What would you check first to prove yourself wrong?",
+      "use": "chat",
+      "asks": [
+        "we have four teams and ended up with four login systems",
+        "the website menu matches our departments and customers get lost",
+        "backend and frontend offices barely speak and the join is awful",
+        "if i split my staff in two will the product split too",
+        "why do big companies make such clumsy software"
+      ],
+      "listed": [
+        "https://dev.to/ben/what-s-your-favorite-software-idiom-2cj9/comments",
+        "https://snarfed.org/software-engineering-quotes"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Hyrum's law",
+      "aka": [],
+      "plain": [
+        "whatever your program happens to do, somebody will start to rely on it",
+        "people depend on behavior you never promised",
+        "even fixing a bug breaks some customer"
+      ],
+      "definition": "An observation named after Google engineer Hyrum Wright: once enough people use an API, someone will depend on every behavior they can observe, whatever the documentation promises. So almost any change can break somebody.",
+      "sentence": "Nobody was supposed to parse that error text, but Hyrum's law got us again.",
+      "method": "List every behavior users could observe, including order, timing and error text, and check which of them this change alters, even where nothing was documented.",
+      "prompt": "Our public API for truck stop parking returns stops in ID order. We never promised that. Now we want to return them by distance, and 140 partner apps call the endpoint. Take Hyrum's law seriously: list everything a caller could notice (order, response time, field order, page boundaries), how we'd find out who relies on each, and a rollout with an opt-in header first, a warning period, and a quick way back.",
+      "use": "code",
+      "asks": [
+        "we only reworded an error message and a client screamed",
+        "can i change the order of json results if docs never mention it",
+        "a partner parses our log lines with regex",
+        "making the api faster crashed someone's script"
+      ]
+    },
+    {
+      "title": "Gall's law",
+      "aka": [],
+      "plain": [
+        "big working things grow out of small working things",
+        "start with something simple that really runs",
+        "do not design the whole giant machine at once"
+      ],
+      "definition": "An observation by John Gall: a complex system that works has almost always grown from a simple system that worked. One designed complex from scratch tends to fail and can't be patched into working.",
+      "sentence": "Remember Gall's law and get one real sale through the system before anyone draws the export module.",
+      "method": "Find the smallest version that works from start to finish, build that first, then add one part at a time and keep everything working after each step.",
+      "prompt": "A small fish market wants an online auction with live bids, landing records, quality grades, invoices and export papers. Today they have a whiteboard and a calculator. Following Gall's law, describe the simplest version that carries one crate from boat to paid invoice on a real morning. Then order the other features so that each step leaves a working system.",
+      "use": "chat",
+      "asks": [
+        "should we launch with every module or one tiny piece",
+        "two years of planning and still no running product",
+        "our huge erp project never worked on day one",
+        "what is the smallest thing i can ship before adding more"
+      ],
+      "caution": "It is a rule of thumb drawn from experience, not a proven law of nature."
+    },
+    {
+      "title": "Chesterton's fence",
+      "aka": [
+        "don't tear down a fence until you know why it was put up"
+      ],
+      "plain": [
+        "find out why it's there before you delete it",
+        "this rule looks useless but maybe it had a reason",
+        "don't throw out old things you don't understand yet"
+      ],
+      "definition": "A rule of thumb from the writer G. K. Chesterton: don't remove something that seems pointless until you know why it was put there. Once you know, you can remove it safely or see that it still matters.",
+      "sentence": "Remember Chesterton's fence: before we drop the second signature, does anyone know why it was added?",
+      "method": "Before removing or changing anything that looks pointless, find out why it was added, tell me the reason, then recommend keeping or removing it.",
+      "prompt": "There's a line in payments.py that waits three seconds before every refund, with no comment, and I'd love to delete it. Treat it as Chesterton's fence. Search git blame, old commits, linked issues and tests for the reason, and tell me what you found and how sure you are. If the reason is gone, remove the line and say how we'd notice a mistake. If you find nothing, leave it in and propose a safe way to learn more.",
+      "use": "code",
+      "asks": [
+        "new manager wants to cancel a form nobody understands",
+        "weird line of code with no comment can i remove it",
+        "i took out a strange step and payroll broke",
+        "grandma always did it this way and i want to know why",
+        "inherited a business full of odd rules"
+      ],
+      "listed": [
+        "https://snarfed.org/software-engineering-quotes",
+        "https://grugbrain.dev/"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        },
+        {
+          "field": "business",
+          "topic": "Mental models"
+        }
+      ]
+    },
+    {
+      "title": "Kernighan's law",
+      "aka": [],
+      "plain": [
+        "code that is too clever is impossible to fix later",
+        "finding mistakes is harder than writing the thing",
+        "write it simpler than the smartest version you can manage"
+      ],
+      "definition": "Brian Kernighan's remark that debugging is twice as hard as writing the code. If you write code as cleverly as you can, you are, by that logic, not clever enough to debug it.",
+      "sentence": "I wrote it at my cleverest, so by Kernighan's law I'm the wrong person to debug it.",
+      "method": "Rewrite the clever parts in plain steps with named values, so that someone tired and new to the code could follow and debug them.",
+      "prompt": "Kernighan's law caught me. This Python line should give the longest run of days my clock repair shop was open, and it's wrong when a date is missing from the list:\nmax((len(list(g)) for k, g in groupby(days, key=lambda d: d.is_open) if k), default=0)\nRewrite it as a boring loop with named variables that I can step through, treat a missing date as closed, and test an empty list, one open day, and a gap in the dates.",
+      "use": "code",
+      "asks": [
+        "i wrote this one-liner last month and now i cannot follow it",
+        "my nested comprehension gives a bad result and i am lost",
+        "tricky regex nobody dares to touch",
+        "short smart version or long boring version"
+      ]
+    },
+    {
+      "title": "Second-system effect",
+      "aka": [
+        "second-system syndrome"
+      ],
+      "plain": [
+        "version two gets stuffed with every idea left out of version one",
+        "the follow-up is bloated and never finished",
+        "after a small success people overdo the next one"
+      ],
+      "definition": "The tendency to overload the successor of a small, successful system with every idea that was held back the first time. Fred Brooks described it in The Mythical Man-Month.",
+      "sentence": "A plugin system, themes and a new database, all before lunch? Sounds like second-system effect to me.",
+      "method": "Check the plan for the new version, keep only what users asked for or what fixes a known problem, and list everything else as postponed.",
+      "prompt": "Version 1 of my stock tool for a second-hand uniform shop took six weeks and works. My list for version 2: rewrite in Rust, plugin system, themes, AI size prediction, parent accounts, offline mode, faster search. Users have asked only for the last two. Check this for second-system effect, sort the seven into now, later and drop, and fit \"now\" into four weeks for one developer.",
+      "use": "chat",
+      "asks": [
+        "the rewrite list has thirty wishes and no release date",
+        "our first app was tiny and loved but the new one is a monster",
+        "how do i say no to all these postponed features",
+        "month nine of the relaunch and customers still use the old thing"
+      ]
+    }
+  ]
+}

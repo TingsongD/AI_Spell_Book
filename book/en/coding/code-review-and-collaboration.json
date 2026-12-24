@@ -1,0 +1,582 @@
+{
+  "topic": "Code review and collaboration",
+  "art": "speech",
+  "entries": [
+    {
+      "title": "Pull request",
+      "aka": [
+        "PR",
+        "merge request",
+        "MR"
+      ],
+      "plain": [
+        "ask the team to check my changes and add them",
+        "propose my edit to someone else's project",
+        "the page where people comment on new code before it goes in"
+      ],
+      "definition": "A proposal to merge the changes on your branch into another branch, shown on a page where others can read the diff, comment, run checks and approve. GitLab calls it a merge request.",
+      "sentence": "I opened a pull request for the offline map, so could you look at it before lunch?",
+      "method": "Describe the change for someone who wasn't there: what it does, why, how it was tested, and what a reviewer should look at closely.",
+      "prompt": "Write the pull request description for this branch, using its commits and the diff against main. Bridge inspectors use our app where there is no signal, and this change keeps their photos on the phone until they're online again. Cover what changed, why, how I tested it, and what to look at closely. Say plainly that I haven't tested on old phones.",
+      "use": "code",
+      "asks": [
+        "github green button how do I send my fix to an open source repo",
+        "base and compare branch what do I pick",
+        "my first contribution to a project",
+        "teammate asked me to open one for my branch"
+      ]
+    },
+    {
+      "title": "Draft pull request",
+      "aka": [
+        "draft PR",
+        "work-in-progress PR",
+        "WIP PR",
+        "draft merge request"
+      ],
+      "plain": [
+        "show my unfinished code to the team early",
+        "ask for opinions before the work is done",
+        "share changes that nobody should add yet"
+      ],
+      "definition": "A pull request opened before the work is finished, marked so that it can't be merged yet. It lets others comment on the direction early and lets the automatic checks run while you keep going.",
+      "sentence": "I'll open a draft pull request tonight, so you can tell me if the approach is wrong before I build the other half.",
+      "method": "Share the unfinished work as a draft, list what is done and what is missing, and ask one clear question about the direction.",
+      "prompt": "Push this branch and open a draft pull request with the gh command line tool. It's the offline mode for our soil sample app, half done: saving works, syncing doesn't exist yet. Separate what works from what's missing, and ask reviewers one thing only: is IndexedDB the right place for the photos? Don't request a review from anyone.",
+      "use": "code",
+      "asks": [
+        "not ready yet but I want ci to run",
+        "prefix wip in the title or is there a button",
+        "early look at my approach from the lead",
+        "stop colleagues from merging my half finished branch"
+      ],
+      "caution": "Say what kind of feedback you want, or people will polish details you were going to delete."
+    },
+    {
+      "title": "Pull request description",
+      "aka": [
+        "PR description",
+        "merge request description"
+      ],
+      "plain": [
+        "the text that explains my change to the people checking it",
+        "what do I write above the changed code",
+        "my summary only says fixed stuff"
+      ],
+      "definition": "The text at the top of a pull request that says what changed, why, how it was tested and where to look closely. Many teams keep a PR template, a ready-made form that fills in the headings.",
+      "sentence": "Your pull request description says \"fixes\", but it doesn't say what was broken or how you checked it.",
+      "method": "Write the summary for someone with no background: the problem, the change, how it was tested, the risks, and what was left out on purpose.",
+      "prompt": "All my pull request description says is \"fix refunds\". Rewrite it from these facts: refunds doubled in a month because the button could be pressed twice; it now locks after the first press, and the server ignores a repeated request id; tested on two phones plus four new tests; old double refunds are not repaired. Four short headings, under 120 words, the customer's problem first. End with the one file reviewers should read slowly.",
+      "use": "chat",
+      "asks": [
+        "template for github with what why how tested",
+        "reviewer asks what is this for every time",
+        "write a summary of my 12 commits",
+        "add before and after screenshots in the text"
+      ]
+    },
+    {
+      "title": "Code review",
+      "aka": [
+        "peer review",
+        "peer code review"
+      ],
+      "plain": [
+        "someone else reads my code before it goes live",
+        "a second pair of eyes on my changes",
+        "check this program for mistakes and tell me honestly"
+      ],
+      "definition": "Another person, or an AI, reads a change before it is merged. They look for mistakes, missing tests, security holes and code that will be hard to understand later.",
+      "sentence": "Nothing goes live without a code review, not even a one-line change from Magnus.",
+      "method": "Read my change as a careful reviewer. Report real problems first, with the file, line, why it matters and a fix, and skip matters of taste.",
+      "prompt": "Do a code review of branch fix/refunds against main. It's a Rails app for a caravan park, and this code returns deposits when guests cancel. Look hardest at money and dates: rounding, time zones, double refunds, a payment call that times out. For each finding give the file and line, an input that goes wrong, and how sure you are. Sort by damage. Leave style to the linter, and if the code is fine, say so instead of inventing problems.",
+      "use": "code",
+      "asks": [
+        "senior looked at my commit and left comments what now",
+        "how do I politely point out a bug in my colleague's change",
+        "two approvals before merge rule",
+        "I'm a solo dev who can look at my work"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary",
+        "https://www.scrum.org/resources/blog/gross-definitions-144-agile-terms-you-simply-have-know"
+      ]
+    },
+    {
+      "title": "Nitpick",
+      "aka": [
+        "nit"
+      ],
+      "plain": [
+        "a tiny remark that you may ignore",
+        "small matter of taste in someone's code",
+        "not wrong but I would write it differently"
+      ],
+      "definition": "A small, optional remark in a code review, about naming, spacing or wording, that should not hold up the merge. Reviewers often write \"nit:\" in front so the author knows it can be ignored.",
+      "sentence": "Only one nit from me: the variable is called data2, and I'd love a real name there.",
+      "method": "Mark every optional remark as optional, keep those to a handful, and put anything that could cause harm clearly above them.",
+      "prompt": "Review this diff for our ukulele shop's checkout. Label each remark either \"must fix\" or \"nit\". A must fix can lose an order, charge a wrong amount or leak data. Everything about names, spacing and style is a nitpick: give me three at most, one line each. If there is no must fix, say so in the first sentence.",
+      "use": "code",
+      "asks": [
+        "colleague prefers single quotes and blocks my merge",
+        "prefix for optional comments",
+        "picky about blank rows",
+        "should I act on minor style remarks before merging"
+      ]
+    },
+    {
+      "title": "LGTM",
+      "aka": [
+        "looks good to me"
+      ],
+      "plain": [
+        "thumbs up from the person who checked my code",
+        "four letters that mean go ahead",
+        "short way to say I approve your change"
+      ],
+      "definition": "Short for \"looks good to me\", the comment a reviewer leaves to say they agree that a change can be merged. On most code sites it goes together with pressing the Approve button.",
+      "sentence": "Katya wrote LGTM after two minutes on a 900-line change, so I asked her to look again.",
+      "method": "Give a clear verdict: either approve and say what you checked, or name exactly what must change before you would approve.",
+      "prompt": "Check this branch against main and finish with one of two verdicts: LGTM, or NOT YET with a numbered list of blockers. LGTM means you read every changed file and would be happy to be woken at 3 a.m. if it breaks. Below it, list what you ran and what you couldn't check from here, such as the real hearing aid scanner.",
+      "use": "code",
+      "asks": [
+        "boss replied with four capitals under my commit what does it mean",
+        "can I merge after this comment",
+        "reviewer wrote only four letters after two minutes",
+        "how do I tell a colleague their patch is fine"
+      ],
+      "caution": "On its own it proves nothing: ask what was actually read and tested."
+    },
+    {
+      "title": "Small pull request",
+      "aka": [
+        "small PRs",
+        "small CL",
+        "keep pull requests small",
+        "one PR, one thing"
+      ],
+      "plain": [
+        "split a giant change so people can actually check it",
+        "nobody wants to read two thousand changed lines",
+        "send one little piece for checking at a time"
+      ],
+      "definition": "A change kept small enough to read properly in one sitting, often under a few hundred lines, and limited to one purpose. Reviewers answer faster and miss less than with a huge one.",
+      "sentence": "Could you send this as three small PRs? I can't read 1,800 lines and say anything useful.",
+      "method": "Split this work into a series of changes that can each be reviewed in about fifteen minutes, work alone, and be merged in order.",
+      "prompt": "Keep pull requests small, please: this branch changes 46 files and nobody will read it. It adds hearing aid rentals to our Django shop, renames a table, upgrades a library and fixes two old bugs. Propose a series where each one has a single purpose and fewer than 300 changed lines. Give a title, the files, what it depends on, and whether it is safe to deploy alone. Put the risk-free ones first. Then create only the first branch.",
+      "use": "code",
+      "asks": [
+        "my branch has 60 files changed and nobody responds",
+        "how many lines is ok",
+        "split rename and feature into two",
+        "reviewer sighs when my name shows up"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Stacked pull requests",
+      "aka": [
+        "stacked PRs",
+        "stacked diffs"
+      ],
+      "plain": [
+        "a chain of small changes that build on each other",
+        "keep working while the first part waits for approval",
+        "send my big job as steps on top of steps"
+      ],
+      "definition": "A chain of small pull requests where each one builds on the one before it instead of on the main branch. Reviewers read one step at a time, and you don't have to wait for the first approval to continue.",
+      "sentence": "I split the booking change into four stacked pull requests, so please start at the bottom one.",
+      "method": "Order the work so each step builds on the previous one, passes its tests alone, and names the step below it.",
+      "prompt": "This branch adds repair subscriptions to our shoe repair shop in one lump of 1,400 lines. Turn it into stacked pull requests: first the database tables, then the billing service, then the API, then the screens. Create one branch per step, each based on the one below, with passing tests at every level. In each description, link the step before and after it. Show me your plan for which commit goes where before you touch any branch, and keep the original branch as a backup.",
+      "use": "code",
+      "asks": [
+        "part two depends on part one which isn't merged",
+        "reviewer is slow and I'm blocked on the next step",
+        "five branches that sit on top of each other are a pain to rebase",
+        "split a refactor and a feature so each gets its own approval"
+      ],
+      "caution": "When a lower step changes, every step above it needs a rebase, so keep the chain short."
+    },
+    {
+      "title": "Rubber stamping",
+      "aka": [
+        "rubber-stamp review",
+        "rubber-stamp approval"
+      ],
+      "plain": [
+        "saying yes to code nobody really read",
+        "clicking approve just to be nice or fast",
+        "I accept what the AI wrote without looking"
+      ],
+      "definition": "Approving a change without really reading it, because of time pressure, trust or boredom. The process looks healthy from outside, but nobody has looked for mistakes. It happens easily with long changes and with AI-written code.",
+      "sentence": "Let's be honest, on Fridays we're rubber stamping, and that's how the wrong prices went live.",
+      "method": "Before I approve this, make me prove I understood it: ask questions that can only be answered by reading the change.",
+      "prompt": "I've been rubber stamping your changes all week, and that has to stop. Before I accept this one, ask me four questions about the diff, one at a time, that I can't answer from your summary. Tell me honestly when I'm wrong and point to the lines. If I miss two, don't commit, and suggest how to split the change so I can really read it.",
+      "use": "code",
+      "asks": [
+        "approved in 20 seconds for 900 lines",
+        "everybody clicks ok on friday afternoon",
+        "boss signs forms without looking",
+        "auditors ask whether our reviews are real"
+      ]
+    },
+    {
+      "title": "Bikeshedding",
+      "aka": [
+        "law of triviality",
+        "Parkinson's law of triviality",
+        "don't bikeshed",
+        "stop bikeshedding"
+      ],
+      "plain": [
+        "we argue for an hour about the button color",
+        "everyone has opinions on the easy stuff and skips the hard part",
+        "wasting a meeting on tiny details"
+      ],
+      "definition": "Spending far too much time on small, easy details while the big, difficult decision gets almost none. The name comes from a story: anyone can argue about a bike shed's color, but few can judge a power plant.",
+      "sentence": "We're bikeshedding the icon, and nobody has asked yet what happens to the old customer data.",
+      "method": "Point out which open questions really matter and which are details. Settle the details with a sensible default, and spend the effort on the big decision.",
+      "prompt": "Stop us from bikeshedding. At this morning's meeting about a mobile clinic's appointment app we spent 35 minutes on whether the button says \"Book\" or \"Reserve\", 15 on the shade of green, 4 on who may see patient notes, and 1 on what happens without internet. Which topics got too much or too little time, and why does it matter? Choose defaults for the small ones, then write an agenda for the next 45 minutes that starts with the hard ones.",
+      "use": "chat",
+      "asks": [
+        "nuclear plant meeting about the bike garage",
+        "forty slack messages on naming a folder",
+        "committee discusses the coffee machine longer than the budget",
+        "get the team back to the important decision"
+      ],
+      "caution": "Different from Parkinson's law, which says that work grows to fill the time available.",
+      "listed": [
+        "https://teachthought.com/critical-thinking/cognitive-biases",
+        "https://thedecisionlab.com/biases"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        },
+        {
+          "field": "psychology",
+          "topic": "Groups and teams"
+        },
+        {
+          "field": "productivity",
+          "topic": "Project tracking and delivery"
+        }
+      ]
+    },
+    {
+      "title": "Code owner",
+      "aka": [
+        "code owners",
+        "CODEOWNERS",
+        "CODEOWNERS file"
+      ],
+      "plain": [
+        "who has to say yes before this file changes",
+        "automatically ask the right person to check",
+        "each folder has somebody responsible for it"
+      ],
+      "definition": "The person or team responsible for certain files, whose approval is asked for when those files change. On GitHub and GitLab a file called CODEOWNERS lists who owns what, and the site then asks them to review.",
+      "sentence": "Payments has its own code owner, so nothing in that folder goes in without Farid's approval.",
+      "method": "Name one responsible person or team for each part of the project, and require their approval when that part changes.",
+      "prompt": "Set up a CODEOWNERS file for our GitHub repository. The payments team owns everything in /billing and /refunds, Nadia owns the database migrations, the docs folder belongs to the writers, and the platform team gets whatever is left. Remember that the last matching line wins, so order matters. Use placeholder team names I can swap. Then list the branch settings I must switch on so their approval is required and not just requested, and name any folder that would depend on one person.",
+      "use": "code",
+      "asks": [
+        "github file that requests security team for auth folder",
+        "who maintains the billing directory",
+        "changes to css should ping the design folks",
+        "approve rule per path"
+      ]
+    },
+    {
+      "title": "Merge queue",
+      "aka": [
+        "merge train"
+      ],
+      "plain": [
+        "two changes worked alone but broke things together",
+        "let the computer add approved changes one by one in order",
+        "a waiting line before code goes into the main version"
+      ],
+      "definition": "An automatic waiting line for approved changes. Each one is tested together with the newest main branch and the changes ahead of it, and is merged only if that combination passes, so main stays working.",
+      "sentence": "Since we turned on the merge queue, nobody has broken main by merging two good changes at the same time.",
+      "method": "Test each approved change together with everything ahead of it, merge in order, and take out any change that fails without stopping the rest.",
+      "prompt": "Would a merge queue help us, or is it too much? We're nine developers on GitHub with about 25 merges a day. Tests take 14 minutes. Twice this month two pull requests each passed alone, then broke main together: one renamed a function, the other still called the old name. Explain how a queue would have caught that, what it would do to our waiting time, and what has to change in our GitHub Actions file. Then give the strongest argument against it at our size.",
+      "use": "chat",
+      "asks": [
+        "main broke although both branches were green",
+        "twenty people waiting to merge before lunch",
+        "github feature that rebases and tests in turn",
+        "bors bot what does it do"
+      ]
+    },
+    {
+      "title": "Status check",
+      "aka": [
+        "PR check",
+        "pull request check",
+        "required status check"
+      ],
+      "plain": [
+        "the green tick or red cross next to my change",
+        "stop anyone from adding code when the tests fail",
+        "automatic tests that must pass first"
+      ],
+      "definition": "An automatic result shown on a commit or pull request, such as tests passed or build failed. A team can mark some as required, and then the change can't be merged until they are green.",
+      "sentence": "The merge button stays gray until every required status check is green, even for me.",
+      "method": "Run the tests, the linter and the build on every proposed change, show each result separately, and block merging when one fails.",
+      "prompt": "On our GitHub project anyone can merge while the tests are red. Fix that. Write a GitHub Actions workflow for a pnpm and Vitest app that runs lint, type check, tests and build as four separate jobs on every pull request, each showing as its own status check with a clear name. Cache dependencies. Then tell me, click by click, how to make the first three required. Warn me about the case where a skipped workflow leaves a required one waiting forever.",
+      "use": "code",
+      "asks": [
+        "yellow circle spinning on my commit",
+        "merge button is gray because tests failed",
+        "make lint mandatory on github",
+        "what does pending mean next to my branch"
+      ]
+    },
+    {
+      "title": "Code freeze",
+      "aka": [
+        "merge freeze",
+        "change freeze"
+      ],
+      "plain": [
+        "nobody may change the program for now",
+        "stop adding things just before the big day",
+        "lock the code until the launch is over"
+      ],
+      "definition": "A set period when no new changes may be merged, usually just before a release or a busy season. A feature freeze still allows bug fixes, and a deployment freeze stops releases to the live system.",
+      "sentence": "The code freeze starts Thursday at noon, so anything not merged by then waits until January.",
+      "method": "List what may still change during the lock, what may not, who can grant an exception, and when normal work starts again.",
+      "prompt": "Draft the announcement for our code freeze. We run the bidding system for a cattle auction, and the biggest sale of the year is on 14 March. The freeze lasts from 10 March at 18:00 to 17 March at 09:00. Only fixes for lost bids or wrong prices may go in, and both Salma and Hector must approve. Tests and documents may still change. The team speaks three languages, so use short sentences, and explain how to ask for an exception.",
+      "use": "chat",
+      "asks": [
+        "no commits between december 15 and january 2",
+        "holiday shopping season don't touch the shop",
+        "only hotfixes allowed this week",
+        "how do we announce to devs that main is locked"
+      ],
+      "listed": [
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ]
+    },
+    {
+      "title": "Pair programming",
+      "aka": [
+        "pairing",
+        "pair coding"
+      ],
+      "plain": [
+        "two people sit at one computer and write code together",
+        "one types while the other thinks ahead",
+        "code with a partner instead of alone"
+      ],
+      "definition": "Two people writing one piece of code together. The driver types while the navigator checks each line and thinks ahead, and they swap often. With the whole team at one screen, it becomes mob or ensemble programming.",
+      "sentence": "Let's do an hour of pair programming on the sync code, you drive and I'll keep an eye on the edge cases.",
+      "method": "Work with me as the one who thinks ahead while I type. Comment on my next step, spot risks early, and don't write the code for me.",
+      "prompt": "We're pair programming, and I'm the driver. You navigate: tell me the next small step in words, let me type it, then react to what I wrote. We need a Kotlin function that works out when a clock is due for service. I'm new to Kotlin, so name the feature to look up instead of handing me the line.",
+      "use": "code",
+      "asks": [
+        "is it a waste to have two devs on one task",
+        "remote with screen sharing and swapping keyboard",
+        "teach the junior while building",
+        "driver and navigator like in a rally car but for programmers"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary",
+        "https://www.scrum.org/resources/blog/gross-definitions-144-agile-terms-you-simply-have-know"
+      ]
+    },
+    {
+      "title": "Design review",
+      "aka": [
+        "architecture review",
+        "technical design review"
+      ],
+      "plain": [
+        "have others question my plan before I build it",
+        "find the holes in the idea while it is still on paper",
+        "check the blueprint before writing code"
+      ],
+      "definition": "A discussion of a proposed design before it is built, where others look for weak points, missing cases and simpler options. Mistakes found here cost a conversation instead of a rewrite.",
+      "sentence": "Bring a two-page sketch to the design review on Wednesday, and expect questions about what happens offline.",
+      "method": "Question my plan before I build it. Find the weakest assumptions, the failures I haven't covered and a simpler option, then say whether I should go ahead.",
+      "prompt": "Hold a design review of my plan and don't be polite about it. Tablets in 12 storm shelters count people at the door. Each tablet sends every count to one central server, and a web page shows free places to the public. If the network drops, the tablet shows an error. One developer, six weeks, power cuts are likely. Ask me up to five questions first. After my answers, list the three biggest risks and the simplest version that would still help in a real storm.",
+      "use": "chat",
+      "asks": [
+        "show the plan to senior engineers before I begin",
+        "whiteboard session to poke holes in the architecture",
+        "is my database choice ok before we spend three months",
+        "what do I prepare when the team wants to grill my proposal"
+      ],
+      "listed": [
+        "https://computer.org/education/bodies-of-knowledge/software-engineering/topics"
+      ]
+    },
+    {
+      "title": "Walkthrough",
+      "aka": [
+        "code walkthrough",
+        "code tour"
+      ],
+      "plain": [
+        "explain this program to me one step at a time",
+        "sit next to me and show what each part does",
+        "take me from the button click to the database"
+      ],
+      "definition": "A guided tour through code in the order it runs, usually led by its author, with pauses for questions. The aim is shared understanding, though mistakes often come to light on the way.",
+      "sentence": "Can you give the new people a walkthrough of the login code on Monday, maybe thirty minutes?",
+      "method": "Take me through the code in the order it runs, one step at a time, with file and line, and pause for my questions.",
+      "prompt": "Give me a walkthrough of what happens when a customer presses \"Reserve\" in this app, from the click to the row in the database. I sell fish and can only read simple JavaScript, so explain each step in two sentences with the file and line number. Stop after every step and wait until I write \"next\". Skip styling. If you see something that looks like a bug, write it down and show me the list at the end.",
+      "use": "code",
+      "asks": [
+        "record a video of how the repo works",
+        "new colleague needs a tour of checkout module",
+        "explain the flow file by file",
+        "vs code extension with numbered stops"
+      ]
+    },
+    {
+      "title": "Bus factor",
+      "aka": [
+        "truck factor",
+        "lorry factor"
+      ],
+      "plain": [
+        "what happens if the one person who knows it leaves",
+        "only Tomasz understands this part",
+        "how many people can we lose before work stops"
+      ],
+      "definition": "The number of people who would have to disappear before a project gets stuck because nobody left understands it. A result of one means that a single illness or resignation can stop the work.",
+      "sentence": "Our invoicing code has a bus factor of one, and that one is on a boat until March.",
+      "method": "Find the parts that only one person understands, rank them by the damage if that person left, and suggest one step to share each.",
+      "prompt": "Work out the bus factor of this repository from its git history. For each top-level folder, count who wrote the lines that exist today and who changed it in the past 12 months. Flag folders where one person has more than 80 percent, and folders whose main author hasn't committed for six months. Give me a table sorted by risk. Then pick the worst three and suggest one cheap step for each, like pairing on the next bug there. Commit counts can mislead, so say where you're unsure.",
+      "use": "code",
+      "asks": [
+        "hit by a bus joke in our team",
+        "if anna wins the lottery we're doomed",
+        "one contractor holds all passwords",
+        "who else can run payroll when dave is sick"
+      ],
+      "also": [
+        {
+          "field": "productivity",
+          "topic": "Delegation and teamwork"
+        }
+      ]
+    },
+    {
+      "title": "Knowledge transfer",
+      "aka": [
+        "KT",
+        "knowledge handover",
+        "handover"
+      ],
+      "plain": [
+        "she leaves on Friday and only she knows how it works",
+        "pass on everything in my head to the next person",
+        "write down the tricks nobody ever wrote down"
+      ],
+      "definition": "Passing on what one person knows about a system to someone else, through documents, talks and working side by side. The valuable part is what isn't in the code: reasons, habits, contacts and known traps.",
+      "sentence": "We booked three afternoons for knowledge transfer before Halvard moves to the other team.",
+      "method": "Ask me one question at a time about what only I know, then turn my answers into notes that a newcomer could work from.",
+      "prompt": "I'm the only one who knows our solar panel installers' scheduling system, and I hand it over in eight working days. Run my knowledge transfer. Interview me one question at a time, starting with what breaks most often, what I do by hand every month, and who I call when it fails. After twelve questions, write a handover document with a daily, monthly and emergency section, and list what's still unclear. Never ask me to type a password, only where it is kept.",
+      "use": "chat",
+      "asks": [
+        "developer resigned two weeks left what do we ask",
+        "agency gives us the app back what must they hand over",
+        "record sessions with the retiring engineer",
+        "my replacement starts monday"
+      ],
+      "caution": "A document alone rarely works, so let the new person do the job once while you watch.",
+      "also": [
+        {
+          "field": "productivity",
+          "topic": "Delegation and teamwork"
+        }
+      ]
+    },
+    {
+      "title": "Onboarding guide",
+      "aka": [
+        "developer onboarding guide",
+        "developer onboarding"
+      ],
+      "plain": [
+        "what should a new programmer do in the first week",
+        "get the project running on a new laptop",
+        "help for people who just joined the team"
+      ],
+      "definition": "A document that takes a new developer from an empty laptop to a first useful change: accounts, setup, how the system fits together, team habits and who to ask. A good one is tested by each newcomer.",
+      "sentence": "Follow the onboarding guide, and whenever a step fails, fix the guide before you ask for help.",
+      "method": "Write the first-week path for a newcomer in order: access, setup, a check that it works, a small first task, and who to ask.",
+      "prompt": "Paulo starts Monday, and our setup notes are two years old. Write a new onboarding guide, ONBOARDING.md, by checking this repository instead of trusting those notes: read the package files, scripts and Docker setup, run each command in a clean container, and record what really works. Aim for the app running within an hour and a small fix merged on day one. Include the three errors a newcomer is most likely to hit, with the cure for each. Mark whatever you couldn't verify, such as accounts someone has to create.",
+      "use": "code",
+      "asks": [
+        "day one checklist for a junior dev",
+        "new hire sat idle for three days without accounts",
+        "readme for newcomers with who to ask",
+        "first task suggestions for an intern"
+      ]
+    },
+    {
+      "title": "Coding standard",
+      "aka": [
+        "coding conventions",
+        "code style guide",
+        "coding style"
+      ],
+      "plain": [
+        "rules so everyone's code looks the same",
+        "how we name and arrange things in this project",
+        "a page that settles arguments about tabs and names"
+      ],
+      "definition": "A team's agreed rules for writing code: naming, layout, error handling, comments and which patterns to avoid. They make a project read as if one person wrote it, and tools can enforce the simple ones.",
+      "sentence": "Our coding standard says no abbreviations in names, and I can't guess what qtyRm is supposed to mean.",
+      "method": "Follow the conventions already used in my project for naming, layout and error handling. If the code is inconsistent, ask which style to keep.",
+      "prompt": "Work out our coding standard from the C# code we already have. Read src/, a project that plans blasting at a stone quarry, and describe the habits really in use for naming, null checks, logging and test names. Where the code disagrees with itself, show two examples and ask me to choose. Write the result to CODING_STANDARD.md, one page.",
+      "use": "code",
+      "asks": [
+        "camelcase or snake_case for our team",
+        "pep8 airbnb google which one do we follow",
+        "everybody writes python differently",
+        "one page of dos and donts for new contributors"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Ticket",
+      "aka": [
+        "issue",
+        "work item"
+      ],
+      "plain": [
+        "one job on the team's to-do board",
+        "write down a problem so somebody picks it up",
+        "a card that says what needs doing and who has it"
+      ],
+      "definition": "One tracked piece of work or one reported problem, with a title, a description, a status and an owner. Tickets live in an issue tracker, where labels group them by type or area.",
+      "sentence": "If there's no ticket for it, nobody will remember it next week.",
+      "method": "Write this up as one piece of work that someone new could start: the problem, why it matters, what finished looks like, and links or files.",
+      "prompt": "One ticket or several? Sort out this voice note: \"Katya from the library says the borrowing page is slow in the mornings, and oh, the label printer cuts off long titles, and dark mode would be nice. Also nobody knows who owns the printer code.\" For each ticket, write a title of ten words at most, the problem as the user sees it, how we'll know it's finished, and what's still unknown. Don't guess technical causes.",
+      "use": "chat",
+      "asks": [
+        "jira card what do I write in it",
+        "customer reports a crash where do we log it",
+        "who is on this and what's its status",
+        "github issues for my hobby project"
+      ],
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding",
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    }
+  ]
+}

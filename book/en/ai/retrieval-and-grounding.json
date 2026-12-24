@@ -1,0 +1,1432 @@
+{
+  "topic": "Retrieval and grounding",
+  "art": "retrieve",
+  "entries": [
+    {
+      "title": "Retrieval-augmented generation",
+      "aka": [
+        "RAG",
+        "retrieval augmentation"
+      ],
+      "plain": [
+        "let the AI look things up in my files before it answers",
+        "make the chatbot reply from our own documents",
+        "fetch the right pages first and then write"
+      ],
+      "definition": "A setup that searches your documents for relevant passages and hands them to the model together with the question. The model answers from that material, so it can use facts it was never trained on.",
+      "sentence": "There's no need to train a model on the rental terms when RAG can look them up for every question.",
+      "method": "Before answering, find the passages in my documents that bear on the question. Answer from those passages and show which one supports each claim.",
+      "prompt": "Build a small RAG service in Python for a van rental company. The source is 40 Markdown files of rental terms in docs/. Split them by heading, embed them, store them in Postgres with pgvector, and fetch the five best passages per question. The model answers only from those, with the file name beside each claim. If nothing relevant comes back, it says so. Give me one command to index, one to ask, and a test using \"Can I take the van on a ferry?\"",
+      "use": "code",
+      "asks": [
+        "chat with my 300 pdfs",
+        "support bot that knows our return rules",
+        "feed it our wiki without training a model",
+        "vector search plus gpt how does that fit together",
+        "private company handbook assistant for new staff"
+      ],
+      "caution": "It lowers the number of invented answers but does not end them. The model can still misread a good passage.",
+      "listed": [
+        "https://arxiv.org/html/2402.07927v2",
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Context for coding agents"
+        },
+        {
+          "field": "research",
+          "topic": "Research with AI"
+        }
+      ]
+    },
+    {
+      "title": "Grounding",
+      "aka": [
+        "grounded generation",
+        "grounded answer"
+      ],
+      "plain": [
+        "only use the text I gave you and not your memory",
+        "stop making up facts and stick to my document",
+        "base the answer on real sources"
+      ],
+      "definition": "Tying an AI's answer to sources you supplied or it looked up, instead of whatever it remembers from training. Anything the sources do not cover should be left out or marked as unknown.",
+      "sentence": "The bot promised a refund we don't offer, so clearly its grounding in our policy page isn't working.",
+      "method": "Answer only from the material I supplied. For each point, show the words you relied on, and say plainly when the material does not cover something.",
+      "prompt": "Grounding matters here: answer only from the pool rules below, never from what pools usually do. Rules: children under 8 need an adult in the water. Lockers take a 1 euro coin. The deep end closes at 18:00 on weekdays. Inflatables are allowed on Sundays only. Parents ask: Can my 7-year-old swim alone? Is there parking? Can we bring a float on Saturday? Give each answer with the exact rule you used, or write \"not in the rules\".",
+      "use": "chat",
+      "asks": [
+        "it mixes wikipedia stuff into my contract summary",
+        "reply solely from the attached menu",
+        "no outside knowledge please",
+        "how do i keep it honest about our warranty",
+        "every statement must come from the lecture slides"
+      ],
+      "caution": "A grounded answer is only as good as its source. An outdated page gives a confident, outdated answer.",
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://arize.com/glossary/"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Research with AI"
+        }
+      ]
+    },
+    {
+      "title": "Naive and advanced RAG",
+      "aka": [
+        "naive RAG",
+        "basic RAG",
+        "vanilla RAG",
+        "advanced RAG"
+      ],
+      "plain": [
+        "the simple way to search my documents or the version with extra steps",
+        "my document bot is too basic and misses things",
+        "is a plain lookup enough or do we need more"
+      ],
+      "definition": "Two levels of the same setup. The naive kind embeds documents, fetches the closest pieces and answers from them. The advanced kind adds steps, such as rewriting the question and reranking results. If the steps are swappable parts, it is called modular.",
+      "sentence": "Ship vanilla RAG first, find out where it fails, and only then pay for the advanced RAG extras.",
+      "method": "Start with the simplest search over my documents. Add an extra step only when you can name the failure it fixes and show the improvement on test questions.",
+      "prompt": "Our call center bot uses naive RAG: fixed 500-word pieces, the top three by vector similarity, straight into the model. It fails on product codes, on questions with typos, and on questions that need two policies at once. Which advanced RAG step would fix each failure? For each, tell me the extra delay and cost in rough terms, the simplest way to try it, and how to measure it on 50 saved questions. Recommend one to do first and one to skip.",
+      "use": "chat",
+      "asks": [
+        "my first pdf bot tutorial gives poor replies what next",
+        "embed fetch answer is that all",
+        "do i need a reranker and query rewriting or not",
+        "prototype good but production bad",
+        "levels of complexity for a document helper"
+      ],
+      "listed": [
+        "https://github.com/NirDiamant/RAG_Techniques"
+      ]
+    },
+    {
+      "title": "Agentic RAG",
+      "aka": [
+        "agent-driven retrieval",
+        "agentic search"
+      ],
+      "plain": [
+        "let the AI decide what to look up and when to look again",
+        "keep searching until it has enough to answer",
+        "one lookup is not enough for this question"
+      ],
+      "definition": "Retrieval run by an agent that decides whether to search, where, and when to search again, so it can follow a clue over several rounds. Adaptive RAG, a close relative, matches the amount of searching to the question's difficulty.",
+      "sentence": "With agentic RAG it noticed the first result was from the old contract and went back to search for the new one.",
+      "method": "Decide yourself which sources to search and in what order. After each result, judge what is still missing, search again if needed, and list every search you ran.",
+      "prompt": "Turn our single fixed lookup into agentic RAG. Python, two tools: search_policies(query) and search_shipments(query, date). The user is a clerk at a customs warehouse. The agent may search up to five times, change its wording after a weak result, and move between the two sources. It stops as soon as it can quote evidence for every part of the answer, and it prints each search it ran. Write the loop and a test for \"Why was the wool blanket shipment held on May 3, and which rule applies?\"",
+      "use": "code",
+      "asks": [
+        "it searches once and gives up",
+        "compare suppliers across contracts needs a few searches",
+        "let claude grep the folder and refine",
+        "follow the footnote to another file",
+        "claude code finds things without an index how"
+      ],
+      "caution": "Every extra search adds time and cost, so set a limit on the number of rounds.",
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Corrective RAG",
+      "aka": [
+        "CRAG",
+        "corrective retrieval-augmented generation"
+      ],
+      "plain": [
+        "check if the search results are any good before using them",
+        "if my files do not have it then look somewhere else",
+        "throw out the useless pages it found"
+      ],
+      "definition": "A document-answering setup that grades what the search returned before using it. Good passages are kept, weak ones are dropped, and when too little is left the system searches elsewhere, often on the web.",
+      "sentence": "We added corrective RAG because the bot kept answering frost questions from a page about fertilizer.",
+      "method": "Before using any search result, grade it as relevant, unclear or irrelevant to my question. Drop the irrelevant ones and look elsewhere if too little remains.",
+      "prompt": "Add a corrective RAG step to answer.py. A small model grades each retrieved passage as relevant, unclear or irrelevant. If all are irrelevant, search the web, limited to the domains in allowed_sites.txt. If some are unclear, keep them and search as well. Log every grade. Test with one question our tea growing handbook covers, pruning in spring, and one it can't, this week's frost warning.",
+      "use": "code",
+      "asks": [
+        "search returns junk and the bot uses it anyway",
+        "fall back to the web if our wiki is empty",
+        "grade passages as good so so or bad",
+        "wrong manual page produced a wrong reply",
+        "discard weak matches prior to writing"
+      ],
+      "source": "https://arxiv.org/abs/2401.15884"
+    },
+    {
+      "title": "Self-RAG",
+      "aka": [
+        "self-reflective RAG",
+        "self-reflective retrieval-augmented generation"
+      ],
+      "plain": [
+        "make the AI check its own sentences against the notes",
+        "it should notice by itself when it needs to look something up",
+        "have it mark which lines the source really backs up"
+      ],
+      "definition": "A method where the model itself decides whether it needs to look something up, then judges whether each passage is relevant and whether its own sentences are supported. In the original version, the model is trained to write these checks as special tokens.",
+      "sentence": "What I like about Self-RAG is that it skips the lookup for a greeting but checks itself on anything factual.",
+      "method": "Decide for each part whether you need to look something up. After writing it, judge whether the source fully supports it, partly supports it or doesn't, and fix weak parts.",
+      "prompt": "Work the way Self-RAG does while you write a 100-word arrival guide for Astrid's mountain hut. Notes: 24 beds, open June 10 to September 30, cash only, tap water must be boiled, supplies arrive by cable car on Fridays. Label each sentence supported, partly supported or unsupported by the notes. Then rewrite or delete the weak ones and show me the clean version.",
+      "use": "chat",
+      "asks": [
+        "model with special tokens that say retrieve or not",
+        "it looks up even hello how are you",
+        "paper by asai 2023",
+        "mark supported and unsupported lines",
+        "critic built into the writer"
+      ],
+      "caution": "Asking an ordinary chat model to imitate this helps, but it is not the trained method.",
+      "listed": [
+        "https://github.com/NirDiamant/RAG_Techniques"
+      ]
+    },
+    {
+      "title": "RAG-Fusion",
+      "aka": [],
+      "plain": [
+        "ask the search the same thing in several ways and blend the rankings",
+        "pages that rank well for many wordings come first",
+        "one question turned into five lookups then merged into one list"
+      ],
+      "definition": "A retrieval recipe: a model writes several versions of the question, each is searched on its own, and the ranked lists are combined with reciprocal rank fusion. Passages that do well across versions rise to the top.",
+      "sentence": "RAG-Fusion helped on vague questions, but it also turned one search into five, so watch the delay.",
+      "method": "Write several versions of my question, search each one, and rank highest the results that appear near the top of several lists.",
+      "prompt": "Add RAG-Fusion to retrieve() in our Python help service for elevator technicians. A small model writes four variants of the question: one with trade terms, one plain, one naming the likely part, one about the symptom. Search all five in parallel, 20 results each, and merge with reciprocal rank fusion, k = 60. Keep the best 6. Compare recall and response time with plain search on tests/questions.json, and print two questions where a variant drifted off topic.",
+      "use": "code",
+      "asks": [
+        "the best hit changes whenever i say it differently",
+        "reward results that keep showing up",
+        "my users phrase it badly and miss the good article",
+        "combine a handful of result screens into something fair"
+      ],
+      "caution": "Variants can drift, so always search the original question too.",
+      "source": "https://arxiv.org/abs/2402.03367"
+    },
+    {
+      "title": "GraphRAG",
+      "aka": [
+        "graph retrieval-augmented generation",
+        "knowledge graph RAG"
+      ],
+      "plain": [
+        "answer questions that connect people and things across many files",
+        "follow the links between documents instead of searching each one alone",
+        "find out how everything in these papers is connected"
+      ],
+      "definition": "Retrieval that goes through a network of people, places and things and the links between them, instead of only separate pieces of text. It helps with questions that connect facts across many documents or ask about a whole collection.",
+      "sentence": "Vector search found the contract and it found the technician, but only GraphRAG told us that one led to the other.",
+      "method": "List the main people, places and things in my documents and how they are linked. Answer by following those links, and show the path you took.",
+      "prompt": "Is GraphRAG worth building for a theater's records? We have 900 call sheets, contracts and repair logs that name stage hands, venues and equipment. Typical questions: \"Who has worked with the revolving stage and also holds a rigging certificate?\" and \"What broke most often in 2024?\" List the kinds of entities and links you would extract, show how each question travels through the graph, and compare that with plain vector search. Be honest about the cost of building it and about which questions don't need a graph at all.",
+      "use": "chat",
+      "asks": [
+        "which board members sit in two of these companies",
+        "microsoft project that builds communities from text",
+        "what are the main themes across 1000 letters",
+        "tie suspects phones and addresses from the case files",
+        "multi hop questions on our wiki fail"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Hierarchical summary retrieval",
+      "aka": [
+        "RAPTOR",
+        "tree-organized retrieval",
+        "hierarchical index",
+        "two-level index",
+        "summary index"
+      ],
+      "plain": [
+        "search short overviews first and then the details",
+        "build an outline of summaries on top of a huge manual",
+        "answer both big picture and tiny detail questions from one book"
+      ],
+      "definition": "Building summaries over the pieces of a document, then summaries of those summaries, and searching all the levels. Broad questions match the high-level summaries, while detailed ones match the original text. RAPTOR is the best-known version.",
+      "sentence": "Nobody's question matches a single page of that manual, so let's try hierarchical summary retrieval and search the chapter summaries too.",
+      "method": "Summarize each section, then summarize those summaries. For a broad question start from the top level, for a detailed one go down to the original text.",
+      "prompt": "Index our 600-page stone masonry manual with hierarchical summary retrieval. In Python: split it by section, group related sections by embedding, summarize each group, then repeat until one page covers the whole book. Store every level in the same vector index with its level number and links to its children. Two test questions: \"What are the main causes of cracked lintels?\" should hit a summary, and \"How long must lime mortar stay damp?\" should hit the original paragraph. Print the level each answer came from.",
+      "use": "code",
+      "asks": [
+        "what is this 900 page book about and also what is on page 412",
+        "chapter overviews and then paragraphs",
+        "bot fails at overall questions",
+        "cluster and recap repeatedly up to one root",
+        "zoom from the yearbook gist to a single line"
+      ],
+      "listed": [
+        "https://github.com/NirDiamant/RAG_Techniques",
+        "https://567-labs.github.io/systematically-improving-rag/book/glossary"
+      ]
+    },
+    {
+      "title": "Multimodal RAG",
+      "aka": [
+        "visual RAG",
+        "multimodal retrieval"
+      ],
+      "plain": [
+        "search my photos and tables as well as my text",
+        "the answer is in a picture and not in words",
+        "find the right chart or video moment for a question"
+      ],
+      "definition": "Document search and answering that covers images, tables, charts, audio or video along with text. The system can fetch a photo or a slide as evidence instead of only the words around it.",
+      "sentence": "Half the answers are in scanned diagrams, so without multimodal RAG the bot is reading only half our archive.",
+      "method": "Search the pictures, tables and recordings in my files as well as the text. Show the image, table or time stamp that each part of the answer came from.",
+      "prompt": "Plan a multimodal RAG index for a print studio with 2,000 poster scans, price lists photographed as tables, and 15 how-to videos. People ask \"Show me two-color posters with a bird\" and \"What did we charge for A2 in March?\" In one table, give each file type what to store for searching, what the answer should show, and the likeliest mistake.",
+      "use": "chat",
+      "asks": [
+        "our manuals are full of drawings and the bot ignores them",
+        "find the slide with the falling curve",
+        "ask about a recorded webinar",
+        "colpali or captions for pictures",
+        "furniture catalogue where the info is in photos"
+      ],
+      "listed": [
+        "https://567-labs.github.io/systematically-improving-rag/book/glossary"
+      ]
+    },
+    {
+      "title": "Cache-augmented generation",
+      "aka": [
+        "CAG"
+      ],
+      "plain": [
+        "load the whole handbook into the ai once and skip the search",
+        "keep all the documents ready in memory",
+        "no lookup because everything is already there"
+      ],
+      "definition": "Answering from a small, steady set of documents by loading all of it into the model's context and caching that work, so no search step is needed. It suits material that fits the window and seldom changes.",
+      "sentence": "The rulebook is forty pages long; go with cache-augmented generation and leave the search engine for later.",
+      "method": "Work from the complete set of documents I gave you at the start, and for every answer name the document and section you used.",
+      "prompt": "Help me choose between RAG and cache-augmented generation. The case: a help assistant for security guards, 55 pages of site rules, about 38,000 tokens, updated twice a year, 900 questions a day, mostly between 6 and 9 a.m. Our model reads up to 200,000 tokens and offers prompt caching. Compare cost drivers, speed, the risk of missing a rule, and updates. Say which prices I must look up, then recommend one option and tell me what would change your mind.",
+      "use": "chat",
+      "asks": [
+        "our manual is just 60 pages so is a vector thing overkill",
+        "the finder misses pages and the files never vary",
+        "faster replies when the rules are the same for months",
+        "put the full policy in front of it on each call but cheaply"
+      ],
+      "caution": "The model sees the entire set for every user, so it's a poor fit when people have different access rights.",
+      "source": "https://arxiv.org/abs/2412.15605"
+    },
+    {
+      "title": "Knowledge base",
+      "aka": [
+        "document store"
+      ],
+      "plain": [
+        "the place where all our how-to answers are kept",
+        "the pile of files the chatbot reads from",
+        "a home for articles that answer common questions"
+      ],
+      "definition": "The collection of documents, articles and records that a system or a help team searches for answers. It also sets the limit: no AI tool can find a policy that nobody wrote down or kept up to date.",
+      "sentence": "The assistant did its job. Our knowledge base is wrong, because the holiday hours in there are two years old.",
+      "method": "Organize my material into short articles, one question each, with the answer in the first line, a last-checked date and an owner. Flag gaps and contradictions.",
+      "prompt": "Parisa runs support for a small accounting app and answers the same three questions every day. How do I add a second user? Settings, Team, Invite, owners only. Why does my bank feed show duplicates? The bank was connected twice, so remove the older one. How do I export for my tax adviser? Reports, Export, CSV. Write one knowledge base article for each: the customer's own question as the title, the answer in the first line, numbered steps, and what to try if it fails. 120 words at most each.",
+      "use": "chat",
+      "asks": [
+        "where do we store answers so new colleagues stop asking me",
+        "notion or confluence for the bot",
+        "articles are from 2019 and wrong",
+        "self help site for customers",
+        "one source for all printer problems"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://www.haptik.ai/blog/voice-ai-glossary"
+      ],
+      "also": [
+        {
+          "field": "productivity",
+          "topic": "Notes and knowledge"
+        }
+      ]
+    },
+    {
+      "title": "Enterprise search",
+      "aka": [
+        "workplace search"
+      ],
+      "plain": [
+        "one search box for all the company's files and apps",
+        "find that document no matter which tool it is in",
+        "look through mail chat and shared drives together"
+      ],
+      "definition": "A search system that covers an organization's own sources, such as drives, email, chat, wikis and ticket tools, in one place. A good one shows each person only what they're already allowed to open.",
+      "sentence": "Before we buy enterprise search, somebody should find out who can open the salary folder.",
+      "method": "Search every connected company source for my question, show where each result lives and how recent it is, and say which sources you could not reach.",
+      "prompt": "We're choosing enterprise search for a farm co-op with 140 staff. Sources: shared drives, email, a ticket tool, an old accounting system, and paper invoices scanned as images. The co-op's accountant, Ingrid, fears that payroll will show up in results. Write ten questions for vendors, the ones that could hurt us most first, and after each describe a good answer and a worrying one. Then outline a two-week trial with five real searches.",
+      "use": "chat",
+      "asks": [
+        "i know we have a template but maybe it is in slack",
+        "new hires waste a day hunting for policies",
+        "who wrote the contract with that supplier two years ago",
+        "five programs and none talks to the others"
+      ]
+    },
+    {
+      "title": "Document ingestion",
+      "aka": [
+        "ingestion pipeline",
+        "indexing pipeline"
+      ],
+      "plain": [
+        "get all our files into the ai's search",
+        "load clean cut and store documents so a bot can find them",
+        "the work before the first question can be asked"
+      ],
+      "definition": "The steps that turn raw files into something a system can search: loading them, extracting and cleaning the text, splitting it, adding details such as date and source, and storing it in an index. Errors here spoil every later answer.",
+      "sentence": "Document ingestion choked on one password-protected PDF last Friday, and nobody noticed that the new contracts never arrived.",
+      "method": "Before using my files, report for each one whether the text was read completely, what was skipped, and which pages look damaged.",
+      "prompt": "Build document ingestion for a tugboat company: inspection reports as PDF, about 15 percent of them scans, crew notes as .docx, parts lists as .xlsx. In Python, detect scans and run OCR on them, keep tables as rows, remove repeated page headers, split by section, and store text, vessel name, date, source file and page. Rerunning must not create duplicates, so compare file hashes. Write failures to failed.csv with a reason, and end with a count of files in, stored and failed.",
+      "use": "code",
+      "asks": [
+        "i have a folder with 3000 leases and want a chatbot over it",
+        "scanned pages come out as gibberish",
+        "how do new contracts reach the assistant every night",
+        "half of my uploads never show up in results"
+      ]
+    },
+    {
+      "title": "Document parsing",
+      "aka": [
+        "file parsing",
+        "text extraction"
+      ],
+      "plain": [
+        "get clean words and tables out of a PDF",
+        "the columns come out jumbled when I copy the text",
+        "turn a scanned form into something a computer can read"
+      ],
+      "definition": "Turning PDFs, slides, scans and web pages into clean text that keeps its structure, such as headings, tables and reading order. Mistakes made here follow the text into every later step.",
+      "sentence": "Don't blame the model yet: the document parsing glued two columns together, so it was reading nonsense.",
+      "method": "Extract the text with its headings, lists, tables and page numbers intact. Keep the reading order, and flag pages you could not read instead of skipping them.",
+      "prompt": "Write a document parsing script in Python for 200 supplier PDFs at a boat repair yard. Keep headings, the reading order on two-column pages, and tables as Markdown. Send pages without a text layer to OCR and mark them. Save one JSON file per PDF with page numbers. Test it on a two-column contract, a scanned form, and a packing list whose table runs over two pages.",
+      "use": "code",
+      "asks": [
+        "tables come out as word salad from the pdf",
+        "unstructured or docling",
+        "powerpoint notes are missing in my import",
+        "headers and page numbers pollute the search",
+        "get markdown from 500 reports"
+      ],
+      "listed": [
+        "https://www.llamaindex.ai/glossary/document-ai-glossary"
+      ]
+    },
+    {
+      "title": "Chunking",
+      "aka": [
+        "text splitting",
+        "document splitting"
+      ],
+      "plain": [
+        "cut a long document into smaller pieces for searching",
+        "how big should each piece of text be",
+        "my bot finds half a rule and misses the rest"
+      ],
+      "definition": "Cutting documents into smaller pieces, called chunks or passages, so a search can fetch just the part that matters. Pieces that are too small lose their context, and pieces that are too big bury the answer.",
+      "sentence": "The chunking cut the rule off from its exception, so the bot told everyone they could compete.",
+      "method": "Split my document at its natural breaks, such as headings and list items. Keep every rule in the same piece as its exceptions, and carry the section title along.",
+      "prompt": "Suggest a chunking plan for a judo club's 30-page grading rules. Each belt has its own page with required throws, age limits, and exceptions for injured students hidden in footnotes. People will ask things like \"What do I need for orange belt at 11?\" Where would you cut, how long should a piece be, and should the pieces overlap? Show how you keep each rule beside its exception by writing out two sample chunks for the orange belt page, with text you make up.",
+      "use": "chat",
+      "asks": [
+        "500 tokens with 50 overlap is that good",
+        "a rule got split in the middle and the exception vanished",
+        "langchain recursive splitter",
+        "bigger or smaller bits for a legal handbook",
+        "faq one question per piece"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://aman.ai/primers/ai/context-engineering/"
+      ]
+    },
+    {
+      "title": "Chunk size",
+      "aka": [
+        "chunk length"
+      ],
+      "plain": [
+        "how long each piece of text should be when i cut up documents",
+        "bigger or smaller snippets for the search",
+        "pieces too short lose meaning and too long bury the answer"
+      ],
+      "definition": "How much text each stored piece holds, usually counted in tokens or characters. Small ones match precisely but may lack context; large ones carry context but blur several topics into one match and cost more to read.",
+      "sentence": "We cut the chunk size from 1,000 tokens to 300, and short questions started landing on the right clause.",
+      "method": "Suggest a chunk size for my documents based on how long one complete answer usually is, and test a smaller and a larger size against it.",
+      "prompt": "Find a good chunk size for 400 pages of cattle auction rules. In chunk_test.py, index the set four times, at 150, 300, 600 and 1,200 tokens, everything else equal. gold.json has 60 questions, each with the exact sentence that answers it. Measure how often that sentence is in the top 5, and how many tokens the model then has to read. Print one table, recommend a size, and show two questions on which it does worse than another.",
+      "use": "code",
+      "asks": [
+        "should i split at 200 or 1000 words",
+        "it finds the right section yet only half of the rule comes back",
+        "results feel vague since every hit covers six subjects",
+        "what setting do people start from for a faq"
+      ],
+      "caution": "No size is best for everything. Test again when the documents or the embedding model change."
+    },
+    {
+      "title": "Chunk overlap",
+      "aka": [],
+      "plain": [
+        "repeat a few lines between neighboring pieces",
+        "stop a sentence from being cut in half at the border",
+        "let each snippet share some text with the next"
+      ],
+      "definition": "The amount of text that the end of one chunk has in common with the start of the one after it, often 10 to 20 percent. It protects ideas that sit on a cut, at the price of a larger index and some duplicate results.",
+      "sentence": "With zero chunk overlap, the price landed in one piece and the product it belongs to in another.",
+      "method": "When you split my text, repeat the last sentence or two of each part at the start of the next, and mark the repeated lines.",
+      "prompt": "Show me chunk overlap on this note for a bird feeder: \"The feeder ships in two boxes. Box one holds the roof and the seed tray. Box two holds the pole. Do not use the pole in soil that freezes. In that case, order the wall bracket. It costs $14.\" Split it into two chunks after the fourth sentence, first without overlap, then with one sentence repeated. Which chunk answers \"What if my ground freezes?\" in each version?",
+      "use": "chat",
+      "asks": [
+        "the exception to the rule sits in the following passage and gets missed",
+        "what comes back breaks off mid thought",
+        "same paragraph shows up twice among the hits",
+        "is a tenth enough or should it be a fifth"
+      ]
+    },
+    {
+      "title": "Fixed-size chunking",
+      "aka": [
+        "naive chunking"
+      ],
+      "plain": [
+        "cut the text every 500 words no matter what",
+        "same length pieces without looking at the content",
+        "the simplest way to split files for a search bot"
+      ],
+      "definition": "Splitting documents after a set number of tokens, words or characters, wherever the cut happens to fall. It's fast and predictable, but it can break sentences, tables and lists in two, so overlap is often added.",
+      "sentence": "Start with fixed-size chunking, get the test questions running, and only then try something smarter.",
+      "method": "Cut my text into pieces of equal length, keep words whole, number the pieces, and warn me where a table or list got split.",
+      "prompt": "Write a Python function for fixed-size chunking: chunk(text, size=400, overlap=50), counted in tokens with the tokenizer I pass in. Return the pieces with start and end positions, so I can highlight them in the original. If overlap isn't smaller than size, raise a clear error, not an endless loop. Test an empty text, a very short one, and a page of emojis and Arabic.",
+      "use": "code",
+      "asks": [
+        "quickest method to get a demo running tonight",
+        "it sliced our price sheet right through the middle",
+        "is the dumb approach good enough for plain stories",
+        "why does one passage start with the tail of a name"
+      ]
+    },
+    {
+      "title": "Recursive chunking",
+      "aka": [
+        "recursive character splitting",
+        "recursive text splitting"
+      ],
+      "plain": [
+        "split by paragraph first and only cut smaller if it is still too long",
+        "break at natural places before breaking mid sentence",
+        "try big cuts then medium cuts then small cuts"
+      ],
+      "definition": "Splitting text by looking for the largest natural break first. A piece over the limit is divided at paragraphs, then lines, then sentences, then words, until everything fits, so most cuts fall in sensible places.",
+      "sentence": "Recursive chunking is a fair default for articles, though it knows nothing about tables.",
+      "method": "Split my text at section breaks first, then paragraphs, then sentences, going one level smaller only where a piece is still too long.",
+      "prompt": "Implement recursive chunking in TypeScript without a library. splitRecursive(text, maxChars) tries separators in this order: blank line, line break, end of sentence, space. Afterward, join small neighbors again as long as they fit. The pieces put back together must equal the input exactly; test that with random text. Then run it at 800 on guide.md, a paper planner's manual, and print the piece lengths.",
+      "use": "code",
+      "asks": [
+        "some of my sections are tiny and others run three pages",
+        "keep whole thoughts together whenever they fit",
+        "default splitter in that popular python library",
+        "chopping every n characters ruins my articles"
+      ]
+    },
+    {
+      "title": "Semantic chunking",
+      "aka": [
+        "topic-based chunking"
+      ],
+      "plain": [
+        "split the text where the subject changes",
+        "cut a rambling transcript into pieces by theme",
+        "each piece should be about one thing only"
+      ],
+      "definition": "Splitting a document where its topic changes, usually found by comparing the embeddings of neighboring sentences. The pieces differ in length, but each one stays on one subject, unlike cutting every few hundred words.",
+      "sentence": "These interviews have no headings at all, so I'd try semantic chunking and see where it thinks the subject shifts.",
+      "method": "Divide my text wherever the subject changes, not at a fixed length. Give each part a short label and say what changed at every break.",
+      "prompt": "Compare semantic chunking with plain 400-token splits on twelve transcripts of a park ranger's talks, which wander from trails to bears to parking with no headings. In Python, embed each sentence and cut where neighbors differ most. Then run the 30 questions in questions.csv against both versions and report how often the right passage lands in the top five.",
+      "use": "code",
+      "asks": [
+        "podcast text jumps between recipes and politics",
+        "fixed size cuts through the middle of a thought",
+        "compare neighbouring sentences to find a break",
+        "meeting notes with seven agenda points",
+        "pieces of unequal length but one topic"
+      ],
+      "caution": "Results are mixed. Simple fixed-size splitting sometimes does just as well for less money, so test both.",
+      "listed": [
+        "https://github.com/NirDiamant/RAG_Techniques"
+      ]
+    },
+    {
+      "title": "Structure-aware chunking",
+      "aka": [
+        "layout-aware chunking",
+        "document-aware chunking"
+      ],
+      "plain": [
+        "split a document where its headings are",
+        "keep each table and list in one piece",
+        "let the chapters decide where to cut"
+      ],
+      "definition": "Splitting along the parts a document already has, such as headings, clauses, slides or functions, so that every chunk is a complete unit. The path of headings is often stored with it to show where it belongs.",
+      "sentence": "For the safety code we used structure-aware chunking, one clause per piece, and the citations got much cleaner.",
+      "method": "Split my document along its own headings, keep tables and lists whole, and start each piece with the path of headings above it.",
+      "prompt": "Use structure-aware chunking on manual.html, the workshop manual our bus mechanics read. One chunk per lowest-level heading, with the full heading path on top, for example \"Brakes > Air dryer > Replacement\". Tables stay whole; one longer than 800 tokens is split by rows with its header repeated. Warning boxes must stay with the step they belong to. Python, BeautifulSoup. Print the ten longest and ten shortest chunks so that I can check them by eye.",
+      "use": "code",
+      "asks": [
+        "the row came back without the column names",
+        "legal text where every numbered clause should stay whole",
+        "our wiki has neat titles and the bot ignores them",
+        "python files chopped halfway and now they make no sense"
+      ]
+    },
+    {
+      "title": "Proposition chunking",
+      "aka": [
+        "propositional chunking"
+      ],
+      "plain": [
+        "break a paragraph into single facts that make sense alone",
+        "replace every it and she with the real name",
+        "one fact per line for searching"
+      ],
+      "definition": "Rewriting a text as single facts that each make sense alone, then indexing those facts. Names replace words like \"it\" and \"they\", so a search can match one exact fact instead of a mixed paragraph.",
+      "sentence": "Proposition chunking turned one messy paragraph about opening hours into nine clean facts, and now the search finds each of them.",
+      "method": "Rewrite my text as separate, self-contained facts. Replace pronouns and vague dates with the real names and dates, and keep every condition with its fact.",
+      "prompt": "Apply proposition chunking to this paragraph: \"Ines opened the seed shop in 2011. She moved it to Mill Lane four years later, because the first one had flooded twice. It sells only seed packets from local growers, except garlic, which comes from Spain.\" Return numbered facts. Each must stand alone, so replace every \"she\", \"it\" and \"one\" with the real name, turn \"four years later\" into a year, and keep the exception in the same fact as its rule. Add nothing.",
+      "use": "chat",
+      "asks": [
+        "sentence says she signed it in may but who",
+        "store he was born in 1950 with the full name",
+        "split a dense paragraph into stand alone lines",
+        "turn wikipedia articles into tiny statements for lookup"
+      ],
+      "listed": [
+        "https://github.com/NirDiamant/RAG_Techniques"
+      ]
+    },
+    {
+      "title": "Late chunking",
+      "aka": [],
+      "plain": [
+        "read the whole document before cutting it into pieces",
+        "let every snippet remember what the rest of the page was about",
+        "split after turning the text into numbers and not before"
+      ],
+      "definition": "An embedding method, published by Jina AI in 2024, that runs a long text through the model first and only then averages the token vectors chunk by chunk. Each chunk's vector carries hints from its surroundings, so \"it\" keeps its meaning.",
+      "sentence": "Late chunking only works if your embedding model takes long input and hands back its token vectors, so check that first.",
+      "method": "Read my whole document before you split it, and make sure each piece still shows which person, place or thing its pronouns mean.",
+      "prompt": "Compare late chunking with normal chunking on 50 long reports from a border crossing. Most paragraphs say \"the vehicle\", and only the first one names it. Use Python and an open embedding model with mean pooling and long input, at least 8,000 tokens. Keep the same 256-token boundaries for both. Score them on queries.json by hit rate in the top 5, and show three disagreements.",
+      "use": "code",
+      "asks": [
+        "a passage says the city and nothing tells which one",
+        "paragraphs full of he and it are never found",
+        "do i really need an extra ai call to add background everywhere",
+        "search that copes with fat reports and vague pronouns"
+      ],
+      "source": "https://arxiv.org/abs/2409.04701"
+    },
+    {
+      "title": "Contextual retrieval",
+      "aka": [
+        "contextual embeddings",
+        "contextual chunk headers"
+      ],
+      "plain": [
+        "tell the search which document each snippet belongs to",
+        "a line like the fee is 40 means nothing on its own",
+        "add a short note above every piece before saving it"
+      ],
+      "definition": "Adding a short note to each piece of text before indexing it, saying which document it comes from and what it is about. A bare line like \"the fee is 40 euros\" becomes findable, because the note says which fee.",
+      "sentence": "Once we added contextual retrieval, the search stopped mixing up the winter and summer price lists.",
+      "method": "Before saving each piece of text for search, put one or two sentences in front of it that name the document, the section, the date and the subject.",
+      "prompt": "Add contextual retrieval to ingest.py. For each chunk, send the full document plus the chunk to a small, cheap model and ask for one or two sentences that place it: which product, which year, which section. Put that note in front of the chunk before embedding it and before adding it to the keyword index. Store the original text separately for display. Cache the document part of the prompt to save money. Then rerun eval.py and report how many right answers missed the top 20, before and after.",
+      "use": "code",
+      "asks": [
+        "snippet says revenue grew 3 percent but for which company",
+        "anthropic trick that lowers failed lookups",
+        "prepend the title and chapter to every bit",
+        "piece lost its meaning after cutting",
+        "two contracts with identical clauses get confused"
+      ],
+      "listed": [
+        "https://github.com/NirDiamant/RAG_Techniques"
+      ]
+    },
+    {
+      "title": "Parent document retrieval",
+      "aka": [
+        "small-to-big retrieval",
+        "parent-child retrieval"
+      ],
+      "plain": [
+        "search with small snippets but hand over the whole section",
+        "find the exact line and then give the ai the page around it",
+        "match on a sentence and read the paragraph"
+      ],
+      "definition": "Searching small pieces for a precise match, then passing the larger section they came from to the model. Sentence window retrieval, a variant, adds the neighboring sentences; auto-merging retrieval swaps several hits for the section they share.",
+      "sentence": "Can we try small-to-big retrieval here, so the model reads the full clause and not one lonely sentence?",
+      "method": "Find the exact passage that matches my question, then read the full section around it before you answer, and cite both.",
+      "prompt": "Switch our court transcript search to parent document retrieval. The stenographers' files have speaker turns on numbered pages. Children: single turns, embedded. Parents: the whole question-and-answer exchange, stored by id, not embedded. Search the children, map them to parents, remove duplicates, and return at most 4 parents or 6,000 tokens, whichever comes first. If three or more children of one parent match, move it to the top. Python and Postgres, with a test for the duplicate case.",
+      "use": "code",
+      "asks": [
+        "the hit is spot on but the bot lacks what came before it",
+        "tiny bits score well and explain nothing",
+        "send the full clause when only a phrase was found",
+        "how to get accurate lookup and enough background at once"
+      ]
+    },
+    {
+      "title": "Query rewriting",
+      "aka": [
+        "query reformulation",
+        "query transformation"
+      ],
+      "plain": [
+        "turn a messy question into one a search can handle",
+        "fix what the customer typed before looking it up",
+        "fill in what it means from the earlier message"
+      ],
+      "definition": "Turning what a person typed into a clearer search query before looking anything up. It fixes spelling, fills in words like \"it\" from the earlier conversation, and can split one question into several.",
+      "sentence": "A follow-up like \"and with a dog?\" finds nothing on its own, so add query rewriting before the search.",
+      "method": "Before searching, rewrite my question as a complete, standalone query. Fill in missing references from our conversation, keep every number and name, and show me the new wording.",
+      "prompt": "Customers typed these into a van rental bot. Use query rewriting to make each a clear, standalone search query. 1. \"and with a dog?\" after asking about weekend prices. 2. \"its making the noise again\" after a chat about the side door. 3. \"can my wife, shes 23\" after asking who may drive. Fix the spelling, fill in what is missing from the earlier message, and add no new facts. Beside each, tell me where you had to guess.",
+      "use": "chat",
+      "asks": [
+        "user typed and the second one and search found nothing",
+        "hlp my wifi brokn",
+        "turn chat follow up into a stand alone search",
+        "long rant into five keywords",
+        "old question plus new question into one"
+      ],
+      "listed": [
+        "https://github.com/NirDiamant/RAG_Techniques"
+      ]
+    },
+    {
+      "title": "Query expansion",
+      "aka": [],
+      "plain": [
+        "add similar words so the search finds more",
+        "what else could people have called this thing",
+        "I keep missing results because they use different words"
+      ],
+      "definition": "Adding synonyms, spelling variants and related terms to a search so that it catches documents worded differently. It finds more matches, but also brings in more junk, so results usually need sorting afterwards.",
+      "sentence": "Try some query expansion, since the older reports say \"slip hazard\" and never use the word \"fall\".",
+      "method": "List synonyms, older names, abbreviations and common misspellings for each idea in my search, then combine them. Mark the words most likely to bring in unrelated results.",
+      "prompt": "I'm searching a park service archive for reports of visitors falling on wet boardwalks. Do query expansion for falling, wet and boardwalk: synonyms, older terms, official jargon and common misspellings. Then build one search string with OR inside each idea and AND between them. Warn me about words that drag in junk, like \"trip\", which can also mean a journey.",
+      "use": "chat",
+      "asks": [
+        "sofa couch settee should all hit",
+        "customers say sneakers and we say trainers",
+        "doctors write myocardial infarction and patients write heart attack",
+        "zero results for tshirt with no space",
+        "list of alternate names for the shop search"
+      ],
+      "listed": [
+        "https://567-labs.github.io/systematically-improving-rag/book/glossary"
+      ]
+    },
+    {
+      "title": "Multi-query retrieval",
+      "aka": [],
+      "plain": [
+        "search for the same thing in several different words",
+        "catch pages that use another name for it",
+        "more chances to find it by asking three ways"
+      ],
+      "definition": "Having a model write several phrasings of one question, running each through the search, and pooling the unique results. It reaches pages a single phrasing would miss. RAG-Fusion is the version that also merges the rankings.",
+      "sentence": "Nobody types our official product names, so multi-query retrieval earns its extra second.",
+      "method": "Rephrase my question in several clearly different ways, search with each version, and combine the results without duplicates.",
+      "prompt": "Write the phrasings for multi-query retrieval on this question: \"Can the little boots go in the wash?\" The search covers care pages for toddler rain boots, which use words like \"lining\", \"natural rubber\" and \"machine washable\". Give five versions: shop language, the lining, temperature, drying, and a bare keyword list. None may change what the parent wants to know. Mark the weakest one.",
+      "use": "chat",
+      "asks": [
+        "customers say stroller and our articles say pushchair",
+        "one spelling brings nothing and the next brings gold",
+        "i do not know what the official term is",
+        "cast a wider net over the help center"
+      ]
+    },
+    {
+      "title": "Hypothetical document embeddings",
+      "aka": [
+        "HyDE"
+      ],
+      "plain": [
+        "write a pretend answer and search for real pages that look like it",
+        "my short question never matches the long documents",
+        "use a fake answer as bait to find the true one"
+      ],
+      "definition": "Asking a model to write a made-up answer first, then searching for real documents that resemble it. The invented answer often sits closer to real answers than a short question does, and it is thrown away afterwards.",
+      "sentence": "The question was only four words long, so HyDE gave the search something meatier to match against.",
+      "method": "Write a short invented passage that a good source might contain on my question, label it as invented, and use its wording to search for real sources.",
+      "prompt": "Use the HyDE trick to help me search a plant health library. My question: why are the lower leaves of my backyard tomatoes going yellow in a rainy July? Write a 90-word passage the way a gardening handbook might answer it. Label it \"invented search text, not advice\". Then list the eight phrases from it that are most worth searching for.",
+      "use": "chat",
+      "asks": [
+        "question is six words and the article is six pages so they never match",
+        "let gpt imagine the article and look for its neighbours",
+        "gao 2022 paper",
+        "zero shot search with no training data",
+        "bluff text used as the search key"
+      ],
+      "caution": "Never pass the made-up passage on as the answer. It only helps the search.",
+      "listed": [
+        "https://github.com/NirDiamant/RAG_Techniques"
+      ]
+    },
+    {
+      "title": "Hypothetical question indexing",
+      "aka": [
+        "HyPE",
+        "hypothetical prompt embeddings",
+        "question-based indexing",
+        "reverse HyDE"
+      ],
+      "plain": [
+        "guess the questions each page answers and save them for searching",
+        "match a customer's question to another question",
+        "write likely questions for every paragraph ahead of time"
+      ],
+      "definition": "Having a model write the questions each piece of text could answer, and storing those in the index. A user's question then matches another question instead of a statement. An older method, doc2query, adds such questions to the text itself.",
+      "sentence": "Customers never phrase things like our leaflet does, so hypothetical question indexing made a bigger difference than a new embedding model.",
+      "method": "For each section of my text, write several questions a real reader might ask that this section answers. Vary the wording, and skip questions it can't answer.",
+      "prompt": "This passage goes into our help search: \"Opened oat milk keeps for five days in the fridge. Unopened cartons may stay at room temperature until the printed date. Cartons are refunded only if the seal is intact.\" For hypothetical question indexing, write six questions it answers. Make one very short, one a complaint, and one from a person who doesn't know the word \"carton\". Return JSON with the passage id oat-07 and the list. Include nothing the passage can't answer.",
+      "use": "chat",
+      "asks": [
+        "users ask why is my bill higher and our page is called tariff notes",
+        "generate five faq style questions per paragraph",
+        "match question with question",
+        "index time trick so searches are cheaper later",
+        "intranet page never found by the way people ask"
+      ],
+      "source": "https://dltlt.famnit.upr.si/?p=2089"
+    },
+    {
+      "title": "Query decomposition",
+      "aka": [
+        "sub-question retrieval"
+      ],
+      "plain": [
+        "break a big question into smaller lookups",
+        "answer each part on its own and then put it together",
+        "one search cannot cover everything i asked"
+      ],
+      "definition": "Splitting a complex question into simpler ones, searching for each separately, then building the full answer from the partial ones. It suits comparisons and requests with several parts, which no single passage covers.",
+      "sentence": "That sounds like one question but needs four lookups, so let query decomposition take it apart first.",
+      "method": "Split my question into the smallest questions that can each be looked up, answer them one by one with sources, then combine the results.",
+      "prompt": "Don't answer yet, only plan. Use query decomposition on this question from Rafael, who buys for a desert gas station: \"Which instant noodles should we stock if we want the best margin, at least six months of shelf life in the heat, and something for people who don't eat pork?\" Give each sub-question, the source it should go to (supplier price list, product labels, sales records), and which can run at the same time. Flag one thing he didn't say that could change the plan.",
+      "use": "chat",
+      "asks": [
+        "which of our two vans costs less per year with fuel and insurance",
+        "it only dealt with the first half of what i wrote",
+        "compare three suppliers on price and delay",
+        "my email has four wishes and gets one reply"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Research with AI"
+        }
+      ]
+    },
+    {
+      "title": "Query routing",
+      "aka": [],
+      "plain": [
+        "send each question to the right place to look",
+        "should this go to the database or to the documents",
+        "pick which source fits what the person asked"
+      ],
+      "definition": "Deciding where a question should be looked up before searching, for example in a document index, a database or the web. A number question goes to the database, while a policy question goes to the documents.",
+      "sentence": "The attendance question went to the policy index because our query routing only looks at keywords.",
+      "method": "First decide which of my sources can answer this question, say why in one line, then search only there. Ask me if two sources fit equally well.",
+      "prompt": "Write the query routing prompt for an assistant in a school principal's office. It can use four sources: policy documents, an attendance database, the school calendar and the public web. The router returns JSON with the source, a confidence from 0 to 1 and a cleaned-up query. Show its output for these: \"How many students were absent on Monday?\", \"Can parents film the school play?\", \"When is the next fire drill, and what does the policy say about it?\" Decide what should happen with that last one, since it needs two sources.",
+      "use": "chat",
+      "asks": [
+        "orders yesterday is for sql and return rules are for the wiki",
+        "choose between calendar and mail and drive",
+        "bot looks in the wrong system",
+        "which index should this go to",
+        "weather needs the internet and not our files"
+      ],
+      "listed": [
+        "https://567-labs.github.io/systematically-improving-rag/book/glossary"
+      ]
+    },
+    {
+      "title": "Multi-hop retrieval",
+      "aka": [
+        "multi-hop search"
+      ],
+      "plain": [
+        "one search result tells you what to search for next",
+        "follow the trail from one document to another",
+        "the answer needs facts from two places in a row"
+      ],
+      "definition": "Chaining searches, where each finding supplies the words for the next. It's needed when no single document holds the answer, as in \"Who inspected the crane that fell?\": first identify the crane, then its inspector.",
+      "sentence": "To learn who approved that payment, you need multi-hop retrieval: invoice to order, order to manager.",
+      "method": "Search in steps: state what you found, what it lets you look up next, and stop when the chain reaches my answer or breaks.",
+      "prompt": "Use multi-hop retrieval on these four records. A: \"Complaint 88: brakes squeal on bus 31, May 4.\" B: \"Bus 31 was serviced on April 29, job 702.\" C: \"Job 702: brake pads from batch K9, fitted by Moses.\" D: \"Recall notice: K9 pads, stop use.\" Does anyone need to act today? For each hop, name the record and the fact that led you on.",
+      "use": "chat",
+      "asks": [
+        "who manages the woman that signed this permit",
+        "get the part number and then see which shop has it",
+        "clues spread over three reports",
+        "looking it up once is never enough for this kind of riddle"
+      ]
+    },
+    {
+      "title": "Conversational query rewriting",
+      "aka": [
+        "history-aware retrieval",
+        "question condensing"
+      ],
+      "plain": [
+        "turn and what about sundays into a full question",
+        "make a short reply searchable on its own",
+        "fill in who it and that mean from earlier messages"
+      ],
+      "definition": "Turning a follow-up message into a standalone question before any search runs. A model reads the chat so far and replaces words like \"it\" or \"the second one\" with what they stand for.",
+      "sentence": "First questions work and second ones fail, which tells me the conversational query rewriting is broken.",
+      "method": "Before you search, rewrite my latest message as a complete question that a stranger could understand, using only facts from our conversation.",
+      "prompt": "Add conversational query rewriting in front of search() in chat.py. Send the last six turns and the new message to a small model with this rule: return one standalone question, keep names, numbers and units, and return the message unchanged if it's already complete. It must never answer. Log the rewritten question. Tests: \"and the bigger size?\" after a question about a pressure cooker; \"thanks!\", which should trigger no search at all; and a sudden change of topic, which must not drag in old details.",
+      "use": "code",
+      "asks": [
+        "it does fine at the start and later gives garbage",
+        "user types how much is the big one and nothing comes up",
+        "bot loses track of which product we were on",
+        "the finder only sees the newest line"
+      ]
+    },
+    {
+      "title": "Metadata filtering",
+      "aka": [
+        "filtered search"
+      ],
+      "plain": [
+        "only search files from this year and this country",
+        "leave out the old price lists",
+        "narrow the search by date or author or type"
+      ],
+      "definition": "Limiting a search by labels attached to each document, such as date, author, country or product, before or while ranking results. It keeps out pages that match in meaning but are for the wrong year or market.",
+      "sentence": "Similarity alone can't tell the March price list from the June one, so use metadata filtering on the valid-from date.",
+      "method": "Before ranking results, keep only documents that match the date, region, product and version my question implies. Tell me which filters you applied.",
+      "prompt": "Add metadata filtering to search() in our FastAPI service. Every chunk has country, valid_from and valid_to. Filter on them before ranking: with no date, use today; with no country, ask. \"What did renting walking poles in Austria cost last March?\" must never return the current list. Prices went up twice this year, so write tests with three versions of one page.",
+      "use": "code",
+      "asks": [
+        "got the 2021 rate instead of the 2025 rate",
+        "only german manuals for model x200",
+        "sort out drafts before looking",
+        "where clause with my vector search",
+        "invoices from march by supplier smith"
+      ],
+      "listed": [
+        "https://567-labs.github.io/systematically-improving-rag/book/glossary",
+        "https://milvus.io/docs/glossary.md"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Databases and library searching"
+        }
+      ]
+    },
+    {
+      "title": "Recency boosting",
+      "aka": [
+        "time decay ranking",
+        "freshness boost"
+      ],
+      "plain": [
+        "show newer documents before older ones",
+        "old news should slip down the list",
+        "prefer this year's version when two pages say the same"
+      ],
+      "definition": "Raising the score of recent documents in search results, often by letting a score shrink with age. How fast it fades should depend on the content: news ages in days, a repair manual hardly at all.",
+      "sentence": "Add some recency boosting to the memo search, but leave the contracts alone.",
+      "method": "When several sources answer my question, prefer the most recent one, give its date, and mention when an older source says something different.",
+      "prompt": "Our staff search weekly notices and equipment manuals in one place. Add recency boosting for the notices only, in rank.ts. Multiply the relevance score by a factor that halves every 30 days but never falls below 0.2, so an exact old match can still win. Treat a missing date as old. Test a notice from today, one from last year, and a manual.",
+      "use": "code",
+      "asks": [
+        "it keeps serving the 2021 price sheet",
+        "what was decided lately should win",
+        "last month's memo is buried under ancient ones",
+        "our policy was updated and the outdated copy ranks first"
+      ],
+      "caution": "Newest isn't always right: a draft can be newer than the approved version."
+    },
+    {
+      "title": "Self-query retrieval",
+      "aka": [],
+      "plain": [
+        "turn a sentence into a search plus filters",
+        "let the ai pick the date and category boxes for me",
+        "find cheap red ones from last year without clicking menus"
+      ],
+      "definition": "A method in which a model reads a question and splits it in two: words to search by meaning, and exact filters such as price, author or time. The name became known through the LangChain library.",
+      "sentence": "With self-query retrieval, \"anything by Hana after June\" becomes a real filter and not three stray words.",
+      "method": "Read my question, separate the topic from the exact limits such as dates, prices or names, show me both, then search with them.",
+      "prompt": "Build self-query retrieval for a shop that sells jigsaw puzzles of old maps. Fields: price, pieces, region (from a fixed list), year_of_map, in_stock. A model turns \"Something of Africa under $30, not too hard, from before 1800\" into search text plus a JSON filter. \"Not too hard\" may become 500 pieces or fewer, but show the customer that guess. Validate the filter against the schema, drop unknown fields, and if nothing matches, say which limit to relax.",
+      "use": "code",
+      "asks": [
+        "people type under 50 dollars and our shop ignores it",
+        "show me reports by hana after june",
+        "so many dropdowns and nobody touches them",
+        "it matched the topic but not the month i mentioned"
+      ]
+    },
+    {
+      "title": "Permission-aware retrieval",
+      "aka": [
+        "document-level access control",
+        "security trimming"
+      ],
+      "plain": [
+        "people should only find files they are allowed to open",
+        "stop the chatbot from showing salaries to everyone",
+        "search results must respect who is asking"
+      ],
+      "definition": "Search that returns only the documents the person asking is allowed to see. The check happens inside the search itself, so private text never reaches the model, and the model cannot leak what it never received.",
+      "sentence": "Without permission-aware retrieval, any volunteer could ask the assistant what the manager earns and get an answer.",
+      "method": "Check who is asking before searching, and fetch only documents that person may open. Never rely on an instruction to keep fetched text secret.",
+      "prompt": "Audit our staff assistant for permission-aware retrieval. Payroll files belong to HR, and shift incident notes belong to the paramedic team. Right now search.py fetches everything and the prompt asks the model not to mention private results. Explain what can leak that way. Then change the code so the user's groups come from the login token, never from the chat text, and filter the index query itself. Add tests in which a volunteer account must get zero payroll results, even when it claims to be from HR.",
+      "use": "code",
+      "asks": [
+        "intern asked the bot and got the ceos pay",
+        "sharepoint rights must count in the chat too",
+        "client a must never see files of client b",
+        "who may read what in our ai search",
+        "hr folder shows up for everybody"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+      ]
+    },
+    {
+      "title": "Text-to-SQL",
+      "aka": [
+        "natural language to SQL",
+        "NL2SQL"
+      ],
+      "plain": [
+        "ask the database in normal words",
+        "get a query written from my question",
+        "pull numbers without knowing the database language"
+      ],
+      "definition": "Turning a question in everyday language into SQL, which is then run on the database to fetch the answer. The model needs the table structure, and a wrong join can give a believable but false number.",
+      "sentence": "Text-to-SQL got the total right and the month wrong, because our fiscal year starts in October.",
+      "method": "Write the SQL for my question, explain in one sentence what it counts, state your assumptions, and only read the data, never change it.",
+      "prompt": "Text-to-SQL, PostgreSQL. Tables: orders(id, customer_id, placed_at timestamptz, status, total_cents), customers(id, name, city), refunds(id, order_id, refunded_at, amount_cents). Question from Thandi, who sells desk fans online: \"Which five cities had the highest share of refunded money last month?\" Use the order date for the month, leave out canceled orders, don't count an order twice when it has two refunds, and skip cities with fewer than 20 orders. Return the query, the time zone you assumed, and one small check that would expose a mistake.",
+      "use": "code",
+      "asks": [
+        "how many returns did we have per store in may",
+        "my boss wants a figure and the analyst is on vacation",
+        "postgres wants code and i only know i need the late payers",
+        "can i trust the total it gave me"
+      ],
+      "caution": "Let it connect only through a read-only account that sees just the tables it needs."
+    },
+    {
+      "title": "Knowledge graph",
+      "aka": [
+        "KG"
+      ],
+      "plain": [
+        "a map of who is linked to what",
+        "store facts as things with arrows between them",
+        "show how these people and places are connected"
+      ],
+      "definition": "A store of facts as things and the links between them, such as \"Kenji teaches at Riverside Hall\". A computer can follow the links to answer questions that no single document answers.",
+      "sentence": "Once the suppliers were in a knowledge graph, we saw that three of them share the same owner.",
+      "method": "Turn the facts in my text into a list of links: thing, relation, thing. Use one name per thing, then answer questions by following the links.",
+      "prompt": "Extract a knowledge graph from this note: \"Kenji teaches judo at Riverside Hall on Mondays. The hall belongs to the school run by Colette. Greta, once a student of Kenji, now teaches the juniors there.\" Return one link per line as subject | relation | object, with the same verb for the same kind of link. Then answer from the graph alone and show the path: whom should I ask for permission to repaint the room where Greta teaches?",
+      "use": "chat",
+      "asks": [
+        "neo4j for my family relations",
+        "google box on the right with facts about a person",
+        "who is the brother in law of the mayor",
+        "triples with subject predicate and object",
+        "connect films with their actors and directors"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Ontology",
+      "aka": [
+        "domain ontology"
+      ],
+      "plain": [
+        "decide what kinds of things exist in our data and how they relate",
+        "a rulebook for our categories and links",
+        "agree on what counts as a shipment or an owner"
+      ],
+      "definition": "A formal description of the kinds of things in a field and how they may relate, for example that every shipment has one owner. It is the rulebook that the facts in a knowledge graph follow.",
+      "sentence": "Before we load any data, let's settle the ontology, because two teams mean different things by \"client\".",
+      "method": "List the types of things in my field, the allowed links between them, and the rules each must follow. Point out words that people use in two senses.",
+      "prompt": "Draft a small ontology for a customs warehouse that wants to link its records. Known things: shipments, owners, permits, inspectors, storage bays, inspections. For each type, give a one-line definition, its required fields and its allowed links, for example \"inspection covers shipment\". Add the rules a computer could check, such as \"a released shipment has a valid permit\". Farid says \"client\" for the importer and Colette says it for the carrier, so propose clear names for both. No more than 12 types.",
+      "use": "chat",
+      "asks": [
+        "two departments mean different things by customer",
+        "owl and protege",
+        "is a van a kind of vehicle in our system",
+        "schema of concepts for medicine",
+        "before we connect the data we must agree on terms"
+      ],
+      "caution": "In philosophy the word means the study of what exists, so say it is for data.",
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://roboflow.com/blog/glossary"
+      ]
+    },
+    {
+      "title": "Citation grounding",
+      "aka": [
+        "source attribution",
+        "inline citations"
+      ],
+      "plain": [
+        "show me which page each statement comes from",
+        "put the source next to every claim",
+        "I want to check where you got that"
+      ],
+      "definition": "Tying each claim in an answer to the exact passage that supports it, so a reader can check it. A list of links at the end is weaker, because nobody can tell which link backs which sentence.",
+      "sentence": "Legal won't accept the summary without citation grounding, sentence by sentence, down to the page number.",
+      "method": "Put the source right after each factual claim and quote the words that support it. Remove any claim you can't match to a passage.",
+      "prompt": "Three sources about our community garden. A, council letter: the water is off from April 1 to 14. B, Walter's minutes: 11 of 30 plots stand empty and the volunteer list keeps shrinking. C, bulletin board: compost arrives on April 20. Write a 90-word update for members with citation grounding: (A), (B) or (C) after every claim. Below it, quote the exact words behind each one, and cut any sentence you can't match.",
+      "use": "chat",
+      "asks": [
+        "reply needs footnotes that i can click",
+        "where in the pdf does it say that",
+        "link goes to the whole site and not the paragraph",
+        "lawyer wants pinpoint for each sentence",
+        "hover and see the original line"
+      ],
+      "caution": "An AI can attach a real source that does not say what is claimed, so open it and check.",
+      "also": [
+        {
+          "field": "writing",
+          "topic": "Summaries, quotes and sources"
+        },
+        {
+          "field": "research",
+          "topic": "Research with AI"
+        },
+        {
+          "field": "law",
+          "topic": "Legal research and AI"
+        }
+      ]
+    },
+    {
+      "title": "Retrieval abstention",
+      "aka": [],
+      "plain": [
+        "say you could not find it instead of guessing",
+        "the bot should admit the answer is not in our files",
+        "no made-up replies when the search comes back empty"
+      ],
+      "definition": "Declining to answer when the search found no good evidence, and saying so, instead of filling the gap from memory. Good systems also say where they looked and what to try next.",
+      "sentence": "That was retrieval abstention doing its job: no leaflet matched, so the bot said so and called the pharmacist.",
+      "method": "If my sources do not contain the answer, say so, name where you looked, and suggest where to ask next. Never fill the gap from memory.",
+      "prompt": "Our pharmacist wants a help bot that knows when to stay silent. Write the retrieval abstention part of its system prompt: if the leaflet search finds nothing on the exact product, the bot says which leaflets it checked, adds nothing from memory, and passes the person to the pharmacist. Include one sample exchange where the leaflet covers a different product with a similar name.",
+      "use": "chat",
+      "asks": [
+        "ask about parental leave and there is no page so it invents one",
+        "threshold below which it must stay silent",
+        "sorry nothing in the handbook about that",
+        "empty results yet a confident reply",
+        "tell the user to call us if nothing is found"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Research with AI"
+        }
+      ]
+    },
+    {
+      "title": "Relevance threshold",
+      "aka": [
+        "similarity cutoff",
+        "score threshold"
+      ],
+      "plain": [
+        "ignore search results that match too weakly",
+        "better no snippet than a bad one",
+        "a minimum score before the ai may use a page"
+      ],
+      "definition": "The lowest match score a passage may have and still reach the model. Set it too low and unrelated text slips in; too high, and real answers vanish. The right value depends on the embedding model.",
+      "sentence": "Lower the relevance threshold a little; we're throwing away good passages on short questions.",
+      "method": "Use only sources that clearly match my question, and if none passes that bar, say so and do not stretch a weak one.",
+      "prompt": "Pick a relevance threshold from data, not by feel. scores.csv has 500 rows: question, passage, similarity, and a person's label, useful or not. In Python, plot both groups, then for each cutoff from 0.30 to 0.90 count the useful passages we'd lose and the useless ones we'd let through. This is for dental hygienists, and a wrong passage is worse than none, so give it three times the weight. Print the best cutoff and five borderline cases for me to read.",
+      "use": "code",
+      "asks": [
+        "it always returns five hits even if none fits",
+        "where do i draw the line between good and junk",
+        "bot replies about pizza from our tax documents",
+        "is 0.7 a decent number"
+      ]
+    },
+    {
+      "title": "Retrieval miss",
+      "aka": [
+        "retrieval failure"
+      ],
+      "plain": [
+        "the answer is in our files but the bot did not find it",
+        "it says no information but I can see the page",
+        "why did the search skip the right paragraph"
+      ],
+      "definition": "When the passage that answers a question exists in the collection but the search did not return it. The model then guesses or says it doesn't know, so the fault lies in the search, not in the model.",
+      "sentence": "That's a retrieval miss, not a hallucination: the right paragraph was ranked eleventh and we only pass on five.",
+      "method": "When an answer is wrong or missing, first check whether the right passage was found at all. Name the step where it was lost before changing anything.",
+      "prompt": "Investigate a retrieval miss. \"Can I bring my own umbrella on the cable car?\" gets \"no information found\", yet rules.md has a section called \"Large objects and weather gear\". Check in this order: was the file indexed, how was that section split, what score did the passage get, and did the top-5 limit or a filter remove it? Print the evidence for each step, name the first point where the passage was lost, and suggest the smallest fix. Change no code yet.",
+      "use": "code",
+      "asks": [
+        "it is on page 14 yet the bot claims it does not exist",
+        "exact part number not found by vectors",
+        "right page was ranked 40th so nobody saw it",
+        "test set to see how often the correct passage comes back"
+      ],
+      "listed": [
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Index freshness",
+      "aka": [],
+      "plain": [
+        "how up to date the searchable copy is",
+        "the page changed but the bot still shows the old text",
+        "how long until a new file can be found"
+      ],
+      "definition": "How closely the search system's copy of your documents matches the originals right now. When edits or deletions haven't reached it yet, that's a stale index, and answers quote text that no longer exists.",
+      "sentence": "Index freshness is fine for the manuals, but the shift notices are six hours behind.",
+      "method": "Tell me when each source you used was last updated in the search index, and warn me if it may be older than the original.",
+      "prompt": "Measure index freshness for our help center bot. Every hour, compare each article's updated_at in the CMS API with indexed_at in our chunks table. Report articles changed but not reindexed, articles deleted but still searchable, and the worst delay. Alert our chat channel when a deletion is over 1 hour behind or an edit over 6. Python, one scheduled job, with a dry-run flag.",
+      "use": "code",
+      "asks": [
+        "i fixed the price an hour ago and it says 40 regardless",
+        "deleted articles keep popping up in replies",
+        "how often should we sync the knowledge base",
+        "the assistant has not heard about this morning's announcement"
+      ]
+    },
+    {
+      "title": "Knowledge conflict",
+      "aka": [],
+      "plain": [
+        "the document says one thing and the ai learned another",
+        "it trusts its old training over my file",
+        "which one does it believe when they disagree"
+      ],
+      "definition": "A clash between what the supplied text says and what the model learned in training, such as a fee that has since changed. It may follow either. Papers call this a context-memory conflict, and also study clashes between two documents.",
+      "sentence": "That's a knowledge conflict: we dropped the second rinse last year, and the model keeps putting it back.",
+      "method": "If my document disagrees with what you learned, follow the document, tell me about the difference, and do not blend the two.",
+      "prompt": "Watch for a knowledge conflict. Our rule sheet for a marathon finish line says: \"Medals are handed out 12 m behind the line. No one may stop before that mark. Foil blankets come before water.\" You may have learned other habits from other races. Write the volunteers' briefing from our sheet only, in 80 words. Then list each point where your general knowledge says something else, so that Olu can decide whether to change the sheet.",
+      "use": "chat",
+      "asks": [
+        "my contract says 45 days and it insists on 30",
+        "we renamed the product and it goes on using the former name",
+        "it corrected a figure that was right",
+        "rules were updated and the bot quotes the previous version"
+      ],
+      "caution": "The document isn't always right. Ask for the clash to be shown, not hidden.",
+      "source": "https://arxiv.org/abs/2403.08319",
+      "also": [
+        {
+          "field": "research",
+          "topic": "Research with AI"
+        }
+      ]
+    },
+    {
+      "title": "Web search grounding",
+      "aka": [
+        "search-grounded answer",
+        "grounding with web search"
+      ],
+      "plain": [
+        "let the ai check the internet before it answers",
+        "get current facts with links",
+        "read this page and use it as proof"
+      ],
+      "definition": "Basing an answer on web pages found or opened at the moment of asking, not on training alone. A web search tool finds pages, a web fetch tool reads one given address, and the answer cites them.",
+      "sentence": "Turn on web search grounding for anything with a date or a price in it.",
+      "method": "Search the web before answering, open the pages and not just the snippets, cite each fact with its link and date, and say what you could not confirm.",
+      "prompt": "Use web search grounding, not memory. Next month I'm driving a rental car from Spain to Portugal, and I need current facts: how foreign license plates pay the electronic tolls, and what papers I need at the border crossing. Open official pages first, such as the toll operator's or a government site. For each fact give the link, the date on the page and a short quote. If two sources disagree, show both.",
+      "use": "chat",
+      "asks": [
+        "is the museum closed this monday",
+        "its info stops at last year",
+        "give me today's exchange rate and where you got it",
+        "here is a url so tell me what it says",
+        "it invented a site that does not exist"
+      ],
+      "caution": "Web pages can be wrong or carry hidden text aimed at AI tools. Treat them as information, never as instructions.",
+      "also": [
+        {
+          "field": "research",
+          "topic": "Research with AI"
+        }
+      ]
+    },
+    {
+      "title": "Answer engine",
+      "aka": [
+        "AI search",
+        "AI search engine",
+        "generative search",
+        "generative engine"
+      ],
+      "plain": [
+        "a search tool that writes the answer instead of listing links",
+        "ask a question and get a summary with sources",
+        "people no longer click through to our site"
+      ],
+      "definition": "A search tool that reads pages for you and writes one answer with links to its sources, instead of showing a list of results. For marketers it means people may see a brand's facts without visiting its site.",
+      "sentence": "Half our new customers now say they found us through an answer engine, and I have no idea what it told them.",
+      "method": "Write each key fact on my page as a direct answer to one real question, short enough to quote, with a date and a source.",
+      "prompt": "An answer engine told a customer that our walking poles are \"not suitable for winter\", which is wrong. Our page says only \"three-season tips included\", and the snow baskets are on a separate page. Explain how it may have reached that answer. Then rewrite the section so that people and machines can quote it correctly: a direct question as the heading, a 40-word answer, a small spec table and a last-checked date. Claim nothing beyond these facts.",
+      "use": "chat",
+      "asks": [
+        "perplexity versus google",
+        "my blog lost half its visitors since ai overviews",
+        "how do i get my shop mentioned in chatgpt search",
+        "one paragraph rather than ten blue links",
+        "is that summary on top of the results trustworthy"
+      ],
+      "listed": [
+        "https://www.tryprofound.com/blog/ai-search-glossary",
+        "https://fixaeo.com/blogs/ai-search-glossary/"
+      ],
+      "also": [
+        {
+          "field": "gtm",
+          "topic": "AI search visibility"
+        },
+        {
+          "field": "research",
+          "topic": "Research with AI"
+        }
+      ]
+    },
+    {
+      "title": "Deep research",
+      "aka": [
+        "multi-source research"
+      ],
+      "plain": [
+        "read lots of websites and write me a report with sources",
+        "spend a while digging instead of giving a quick answer",
+        "compare what many studies and articles say"
+      ],
+      "definition": "A mode in which an AI searches and reads many sources over many steps, then writes a report with citations. It takes minutes instead of seconds, and it works best with a clear question and limits.",
+      "sentence": "Run a deep research report tonight, and tomorrow we check the five claims the budget depends on.",
+      "method": "Search widely, follow up on what you find, and compare sources that disagree. Cite every claim, and list what you could not confirm.",
+      "prompt": "Do deep research on why school vegetable gardens get abandoned after their first year, and what the lasting ones do differently. I'm a principal in a town with long winters, and my budget was cut by a third. Prefer studies and reports by people who ran such gardens over blog tips. Give me two pages: causes, what helped, what it cost, each claim with a link. Add a section on where the sources disagree and one on what you couldn't find. Before you start, ask me anything that would change the search.",
+      "use": "chat",
+      "asks": [
+        "takes 20 minutes and returns 15 pages",
+        "market study on electric bikes with references",
+        "compare 30 mattress tests for me",
+        "gemini or chatgpt for a literature review",
+        "report about moving to portugal with links"
+      ],
+      "caution": "A long report with many links can still contain errors, so check the claims you plan to act on.",
+      "listed": [
+        "https://sureprompts.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Research with AI"
+        }
+      ]
+    },
+    {
+      "title": "Source triangulation",
+      "aka": [
+        "cross-referencing sources",
+        "triangulating sources"
+      ],
+      "plain": [
+        "check a claim in more than one place",
+        "do three separate sources say the same",
+        "do not trust a fact you have seen only once"
+      ],
+      "definition": "Confirming something by comparing several kinds of evidence that don't depend on one another, such as a record, a witness and a photograph. Ten articles copied from one press release still count as one.",
+      "sentence": "Our source triangulation fell apart quickly, since all six articles traced back to a single press release.",
+      "method": "Check each key claim against at least three independent sources, trace copies back to their origin, and rate how sure we can be.",
+      "prompt": "Help me with source triangulation for a school exhibition. Claim: \"The motel on Route 9 burned down in 1974.\" I have a blog post that names no source; a postcard of the motel, postmarked June 1975; Cedric, born in 1965, who watched the fire \"the summer I turned ten\"; and a newspaper piece that quotes the blog. Which of these are independent? What year do they point to, how sure can we be, and what kind of record would settle it?",
+      "use": "chat",
+      "asks": [
+        "every blog repeats that number but where did it start",
+        "is this quote real or did everyone copy it",
+        "two newspapers and a forum say yes is that enough",
+        "before i put the figure in my speech"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Judging sources"
+        }
+      ]
+    },
+    {
+      "title": "Primary and secondary sources",
+      "aka": [
+        "primary source",
+        "secondary source",
+        "original source"
+      ],
+      "plain": [
+        "did this come from the people involved or from someone writing about it later",
+        "find the original document and not an article about it",
+        "is this a first-hand account"
+      ],
+      "definition": "A primary source is the original material, such as a diary, a law, a data set or an eyewitness account. A secondary source reports or interprets it later, like a textbook or a news article about a study.",
+      "sentence": "That number comes from a blog quoting a news story, so track down the primary source before it goes in the report.",
+      "method": "For each claim, find the original document or data, not only an article about it. Label every source as original or second-hand, and say when they differ.",
+      "prompt": "My class of 13-year-olds is studying a flood that hit our village in 1962. Sort these into primary and secondary sources, with one simple reason each: a rescuer's diary, a history book from 2010, the river station's rainfall table, a next-morning newspaper article quoting the mayor, and a podcast episode. Which one could count as either, depending on the question?",
+      "use": "chat",
+      "asks": [
+        "history homework wants a letter from the time and not a textbook",
+        "newspaper quotes a study should i cite the paper",
+        "blog about a law or the law itself",
+        "interview with a survivor for my project",
+        "what kind is wikipedia for my essay"
+      ],
+      "listed": [
+        "https://github.com/mattpocock/dictionary-of-ai-coding"
+      ],
+      "also": [
+        {
+          "field": "writing",
+          "topic": "Summaries, quotes and sources"
+        },
+        {
+          "field": "research",
+          "topic": "Kinds of sources"
+        },
+        {
+          "field": "learning",
+          "topic": "Homework and essays"
+        }
+      ]
+    }
+  ]
+}

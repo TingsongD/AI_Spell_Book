@@ -1,0 +1,877 @@
+{
+  "topic": "Embeddings and vector search",
+  "art": "nodes",
+  "entries": [
+    {
+      "title": "Embedding",
+      "aka": [
+        "vector embedding"
+      ],
+      "plain": [
+        "turn words into numbers so a computer can compare meaning",
+        "how does it know two sentences are about the same thing",
+        "put similar texts close together on a map"
+      ],
+      "definition": "A long list of numbers that stands for the meaning of a text, image or other item. Items with similar meaning get similar numbers, so a computer can find, group or compare them.",
+      "sentence": "Store an embedding for every support message, and we can find the older complaints that sound like this one.",
+      "method": "Turn each item into a numerical vector with the same model, compare the vectors to group similar items, and show me real examples from each group.",
+      "prompt": "Group 1,200 guest messages from a caravan park by topic, using embeddings. Python, messages.csv with columns id, date and text. Embed each message, cluster the vectors without fixing the number of groups in advance, and print for each group its size, a suggested name and the five messages closest to its center. Put odd ones out in their own list. The data has gaps in March, so don't draw any trend across that month.",
+      "use": "code",
+      "asks": [
+        "api returns 1536 decimals for my sentence what are they",
+        "king minus man plus woman gives queen",
+        "recommend songs that feel alike",
+        "group 10000 complaints by topic without reading them",
+        "how does search know that car and automobile match"
+      ],
+      "caution": "Vectors from two different models can't be compared. Change the model and you must embed everything again.",
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Embedding model",
+      "aka": [
+        "embedder"
+      ],
+      "plain": [
+        "the model that turns text or pictures into lists of numbers",
+        "what makes search by meaning possible",
+        "choose a tool to compare how similar two texts are"
+      ],
+      "definition": "A model that turns a text, image or sound into a vector, a list of numbers, placed so that things with similar meaning get similar numbers. Unlike a chat model, it writes nothing; it feeds search, grouping and matching.",
+      "sentence": "Don't change the embedding model on a Friday; every stored vector came from the current one.",
+      "method": "Compare embedding models on my own questions and documents, not on public rankings alone, and report accuracy, speed, cost and languages covered.",
+      "prompt": "Choose an embedding model for a mail-order seed seller. Customers write in English and Spanish, things like \"something purple that survives shade\". Write compare_models.py, which takes a list of model names, embeds our 2,400 product texts and the 80 test questions in questions.csv (each with the right product ids), and reports hit rate in the top 5 per language, time per 1,000 texts and vector size. Include at least one open model that runs on a laptop. Check each model's docs for limits and required prefixes.",
+      "use": "code",
+      "asks": [
+        "which engine should i use to pair help questions with articles",
+        "it does fine in english but our guests type polish",
+        "small and free enough to run on my laptop",
+        "do i need the big paid one to sort photos"
+      ]
+    },
+    {
+      "title": "Embedding dimension",
+      "aka": [
+        "vector dimensionality"
+      ],
+      "plain": [
+        "how many numbers describe each text",
+        "longer or shorter number lists for search",
+        "does a bigger vector find things better"
+      ],
+      "definition": "The count of values in every vector a model produces, commonly a few hundred to a few thousand. More can hold finer distinctions but takes more memory and time, and vectors of different lengths can't be compared.",
+      "sentence": "The column was created for 768, so the new embedding dimension breaks every insert.",
+      "method": "Estimate storage and speed for each vector size I am considering, and show the quality difference on my own data before recommending one.",
+      "prompt": "What does embedding dimension cost us? We store 5 million call center notes, one vector each, as 4-byte numbers. Give the raw size in gigabytes for 384, 768, 1,536 and 3,072 dimensions, and show the formula. Our server has 32 GB of memory, and the index needs extra room. Which sizes fit? Explain to Gustavo, who isn't technical, why the largest isn't automatically best.",
+      "use": "chat",
+      "asks": [
+        "my table refuses to save since it expects 1536 and got 768",
+        "storage bill doubled after switching to the large version",
+        "is 3072 worth it over 512",
+        "error about mismatched size when inserting"
+      ]
+    },
+    {
+      "title": "Matryoshka embedding",
+      "aka": [],
+      "plain": [
+        "a number list you can cut short and still use",
+        "keep just the first part of each vector to save space",
+        "fast rough search with short ones and then check with full ones"
+      ],
+      "definition": "A vector trained so that its opening values carry the most meaning. You can shorten it, say from 1,024 numbers to 256, and searches still come out nearly as good. The method, named after Russian nesting dolls, comes from a 2022 paper.",
+      "sentence": "Since it's a Matryoshka embedding, we search on 256 numbers and recheck the best hundred with all 1,024.",
+      "method": "Search with shortened vectors first, then rescore the best candidates with the full ones, and report how much accuracy the shortcut costs.",
+      "prompt": "Our model was trained for Matryoshka embedding at 1,024, 512, 256 and 128 dimensions. How far can we cut? In Python, truncate the vectors in vectors.npy to each length, normalize them again, and compare the top 10 for 300 queries with the full-length top 10. Then try two stages: the best 100 at 128 dimensions, rescored at full length. Print overlap and time.",
+      "use": "code",
+      "asks": [
+        "can i chop 3072 down to something like 500",
+        "our memory is maxed out but i do not want to recompute everything",
+        "what is the dimensions setting in that api for",
+        "is there a version that shrinks on demand"
+      ],
+      "caution": "It works only with models trained for it, and shortened vectors need normalizing again.",
+      "source": "https://arxiv.org/abs/2205.13147"
+    },
+    {
+      "title": "Semantic search",
+      "aka": [
+        "meaning-based search",
+        "vector search",
+        "similarity search"
+      ],
+      "plain": [
+        "find the right page even if I use different words",
+        "search by what I mean and not the exact word",
+        "customers type a description and still find the product"
+      ],
+      "definition": "Search that matches the meaning of a query rather than its exact words, usually by comparing embeddings. Someone who types \"glue for bathroom tiles\" can find \"water-resistant tile adhesive\".",
+      "sentence": "People search for \"boots for running in mud\" and get nothing, so our trail shoes need semantic search.",
+      "method": "Match my question by meaning, not only by shared words. Show why each result fits, and keep exact matches for codes and names at the top.",
+      "prompt": "Add semantic search to a hardware shop's site: Next.js, Postgres with pgvector. Someone who types \"stuff to stick tiles in a wet room\" finds nothing today, because the product is called \"flexible tile adhesive, water-resistant\". Embed the product names and descriptions, add GET /search?q=, and return ten results with their scores. Product codes such as TA-20 must still go to the old exact search first. Test with that phrase, a misspelled version and a code.",
+      "use": "code",
+      "asks": [
+        "customer types warm winter jacket but my product is called parka",
+        "policy search returns nothing unless i use the official term",
+        "find a movie by describing the plot",
+        "look up being tired in my notes and get insomnia",
+        "our site search does not know synonyms"
+      ],
+      "caution": "It is weak on exact codes, names and numbers, so keep a keyword search beside it.",
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://arize.com/glossary/"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "NoSQL, search and data stores"
+        },
+        {
+          "field": "research",
+          "topic": "Web searching"
+        },
+        {
+          "field": "productivity",
+          "topic": "Notes and knowledge"
+        }
+      ]
+    },
+    {
+      "title": "Keyword retrieval",
+      "aka": [
+        "lexical search",
+        "full-text search",
+        "keyword search"
+      ],
+      "plain": [
+        "find pages that contain exactly these words",
+        "look up a serial number or an error code",
+        "the old kind of search that matches spelling"
+      ],
+      "definition": "Finding documents by the words they share with the query. It is fast, easy to explain and strong on names, codes and exact phrases, but it misses pages that say the same thing in other words.",
+      "sentence": "For part numbers, plain keyword retrieval beats anything clever, because one wrong digit is a different part.",
+      "method": "Search for the exact words, codes and names I give, including plural forms and common misspellings. Show the matching line with the word marked.",
+      "prompt": "Use keyword retrieval, not vectors, for the engine manuals in our boat shed. Mechanics type fault codes such as \"E-47\", part numbers and short phrases. In Postgres full-text search, weight the code column highest and stop the tokenizer from splitting \"E-47\" in two. Return the matching line with the term highlighted. Test that \"E-47\" never returns the page for \"E-41\".",
+      "use": "code",
+      "asks": [
+        "ctrl f across all company files",
+        "part number ax4471 is not found by the ai search",
+        "lawyers need the literal clause",
+        "list every mail that mentions invoice 2231",
+        "type a surname and get only pages with that surname"
+      ]
+    },
+    {
+      "title": "BM25",
+      "aka": [
+        "Okapi BM25",
+        "Best Matching 25"
+      ],
+      "plain": [
+        "how does a normal search decide which page comes first",
+        "score pages by how rare and how frequent the words are",
+        "a ranking rule without any AI"
+      ],
+      "definition": "The standard formula for ranking documents by keywords. A page scores higher when it uses the query's words often, above all the rare ones, with limits so that endless repetition or sheer length doesn't win. It refined the older TF-IDF weighting.",
+      "sentence": "Before anyone buys a fancy search service, run plain BM25 as the baseline and see if we can beat it.",
+      "method": "Rank my documents by how well they match the query words, giving rare words more weight and limiting the effect of repetition and length.",
+      "prompt": "Show me why BM25 ranks these three pages the way it does for the search \"folding canoe paddle\". A: \"Folding canoe with two seats.\" B: \"Paddle paddle paddle, big paddle sale.\" C: a 400-word page on river trips that mentions a folding canoe paddle once. Explain word rarity, the limit on repetition and the length penalty in plain words. Then work out rough scores with k1 = 1.2 and b = 0.75, and state what you assume about the rest of the collection.",
+      "use": "chat",
+      "asks": [
+        "why is this short page listed above the long one",
+        "ranking for my blog search in plain python",
+        "search result shows a score of 14.2 what is that",
+        "word the counts for nothing and defibrillator counts a lot",
+        "default ordering in elasticsearch explain it"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://567-labs.github.io/systematically-improving-rag/book/glossary"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "NoSQL, search and data stores"
+        }
+      ]
+    },
+    {
+      "title": "TF-IDF",
+      "aka": [
+        "term frequency-inverse document frequency"
+      ],
+      "plain": [
+        "find the words that make one document stand out",
+        "common words count little and rare words count a lot",
+        "which words are typical for this page and not the others"
+      ],
+      "definition": "A score for how typical a word is of one document. It rises when the word appears often there and falls when many other documents contain it too, so filler ends up near zero.",
+      "sentence": "Before anyone reaches for a neural network, try TF-IDF and see how far plain counting gets you.",
+      "method": "For each of my documents, list the words that are frequent in it but rare in the others, and ignore words that appear everywhere.",
+      "prompt": "Work out TF-IDF by hand for three short show notes, so our radio host sees how it works. A: \"storm, roof, storm, insurance\". B: \"roof, garden, seeds\". C: \"garden, music, storm\". Use the word's count divided by the words in the note, times the natural log of 3 divided by the number of notes that contain the word. Show a table with three decimals, name the most typical word of each note, and explain why \"storm\" doesn't win in A although it appears twice.",
+      "use": "chat",
+      "asks": [
+        "quick way to tag 500 reports without any ai",
+        "things like and or but keep topping my chart",
+        "what is each speech about compared with the rest",
+        "keywords for every episode of my show"
+      ]
+    },
+    {
+      "title": "Dense retrieval",
+      "aka": [
+        "dense passage retrieval",
+        "DPR"
+      ],
+      "plain": [
+        "search with number lists instead of words",
+        "find passages that mean the same but share no words",
+        "what is the opposite of matching keywords"
+      ],
+      "definition": "Search that turns queries and passages into learned vectors in which almost every number is filled in, then returns the closest ones. It matches meaning, while sparse methods such as BM25 match the words themselves.",
+      "sentence": "Dense retrieval found \"key snapped in the lock\" when the customer wrote \"half of it is still inside the door\".",
+      "method": "Look for passages that match my question in meaning, even with no shared words. Tell me which results a plain word match would have missed.",
+      "prompt": "A locksmith's help site gets these searches: \"door wont open cold\", \"model KL-300 manual\", \"locked out at night price\", \"key goes in but won't turn\". For each, predict whether dense retrieval or BM25 would do better, with a one-line reason. Which one is likely to fail with both, and what page should the site add for it?",
+      "use": "chat",
+      "asks": [
+        "french question finds an english passage",
+        "ask how to stop a tap dripping and get the page about worn washers",
+        "facebook paper on question answering from 2020",
+        "store a vector per paragraph and fetch the nearest",
+        "old search needs shared words can we do without"
+      ],
+      "caution": "Trained on general text, it can do poorly on special vocabulary, so test it on your own questions.",
+      "listed": [
+        "https://aman.ai/primers/ai/context-engineering/"
+      ]
+    },
+    {
+      "title": "Sparse retrieval",
+      "aka": [
+        "sparse vector search"
+      ],
+      "plain": [
+        "search where each text is mostly zeros with a few important words marked",
+        "one slot for every word in the dictionary",
+        "matching weighted words rather than overall meaning"
+      ],
+      "definition": "Search with vectors that are mostly zeros, one slot per vocabulary term, such as BM25 weights. Learned versions like SPLADE let a model set the weights and add related terms, yet still run on an ordinary keyword index.",
+      "sentence": "Sparse retrieval shows you exactly which terms matched, and that made the auditors a lot calmer.",
+      "method": "Search by weighted terms, show which words in each result caused the match, and say which related words were added to my query.",
+      "prompt": "Compare classic and learned sparse retrieval on a rail yard's 8,000 repair notes. Baseline: BM25. Challenger: an open SPLADE-type model that runs on a CPU. Use Python, the 100 labeled queries in gold.json, and recall in the top 10. For five queries, print the strongest terms in the query and in the matching note, including words the model added. Report index size and time per query, and check the model's license before we ship it.",
+      "use": "code",
+      "asks": [
+        "rare part names vanish with our fancy semantic engine",
+        "i want to see what triggered the hit",
+        "does the old elasticsearch setup count as this",
+        "pages should show up for synonyms they never contain"
+      ]
+    },
+    {
+      "title": "Hybrid search",
+      "aka": [
+        "hybrid retrieval",
+        "keyword plus vector search"
+      ],
+      "plain": [
+        "search by exact words and by meaning at the same time",
+        "get product codes right and vague questions too",
+        "mix the old search with the AI one"
+      ],
+      "definition": "One search that runs keyword matching and meaning-based matching together, then merges the results. Exact codes and names are caught by the first, loosely worded questions by the second.",
+      "sentence": "Staff type form numbers one minute and half a sentence the next, so we went with hybrid search.",
+      "method": "Search by exact words and by meaning, merge both result lists without duplicates, and show which method found each result.",
+      "prompt": "Build hybrid search for a ward handbook that night nurses use. They type either an exact form number like \"F-212\" or something vague like \"patient can't sleep because of noise\". Use SQLite with FTS5 for keywords and a vector extension for meaning, since it has to run on one laptop. Merge the lists with reciprocal rank fusion and return eight results, each marked keyword, meaning or both. Then test ten queries of each kind and compare recall for keyword only, meaning only and merged.",
+      "use": "code",
+      "asks": [
+        "customer types an sku or a vague wish and both should work",
+        "vector results miss product names",
+        "legal search with article numbers and plain questions",
+        "ai search is great except for error codes",
+        "run two lookups and blend them for my help center"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://aman.ai/primers/ai/context-engineering/"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "NoSQL, search and data stores"
+        }
+      ]
+    },
+    {
+      "title": "Reciprocal rank fusion",
+      "aka": [
+        "RRF"
+      ],
+      "plain": [
+        "combine two ranked lists into one fair list",
+        "two searches give different scores and I need one order",
+        "reward items that rank high in both lists"
+      ],
+      "definition": "A simple way to merge several ranked lists. Each item earns one divided by its position plus a constant, often 60, in every list, and the sums set the final order. Scores on different scales don't matter.",
+      "sentence": "The two engines score on totally different scales, so skip the math headaches and use RRF.",
+      "method": "Merge my ranked lists by position, not by score: items near the top of several lists should rise. Show the sum behind each final position.",
+      "prompt": "Merge these two lists with reciprocal rank fusion, k = 60. Keyword list: 1 ladder hooks, 2 step ladder, 3 roof ladder. Vector list: 1 roof ladder, 2 step ladder, 3 scaffold tower. Show the sum for each item to five decimals and the final order. Then explain to a roof thatcher, in two sentences, why ladder hooks drops although it was first on one list. What changes if k = 1?",
+      "use": "chat",
+      "asks": [
+        "google list and bing list make one of them",
+        "three friends ranked films and we want a single chart",
+        "one score is 14 and the other is 0.8 so i cannot add them",
+        "item is third here and fifth there where does it end up",
+        "what is the 60 in the formula"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://567-labs.github.io/systematically-improving-rag/book/glossary"
+      ]
+    },
+    {
+      "title": "Reranking",
+      "aka": [
+        "second-stage ranking",
+        "two-stage retrieval",
+        "retrieve-then-rerank"
+      ],
+      "plain": [
+        "sort the search results again with a smarter check",
+        "the right answer is on the list but too far down",
+        "get a long list fast and then pick the best few"
+      ],
+      "definition": "Sorting search results a second time with a slower, more accurate scorer. A fast search first brings back, say, fifty candidates, then the reranker puts the few that really answer the question on top.",
+      "sentence": "The right page is always somewhere in the top forty, so add reranking and send only the best five to the model.",
+      "method": "Score every search result for how directly it answers my question, reorder the list by that score, and drop anything that only shares the topic.",
+      "prompt": "Do some reranking for me. Question: \"Which swimming goggles can I wear if I need reading glasses?\" Results in their current order: 1. Kids' goggles, ages 3 to 6. 2. How to stop goggles fogging. 3. Goggles with corrective lenses, plus and minus strengths. 4. Reading glasses with a floating cord. 5. Large swim mask that fits over small frames. 6. Swimwear returns. Score each from 0 to 3 for how directly it answers the question, give a short reason, and return the new order without the zeros.",
+      "use": "chat",
+      "asks": [
+        "right page sits at position 17 of 50",
+        "let a model choose the best 5 of 40 snippets",
+        "my document bot reads junk first",
+        "shop search order improved with a second look",
+        "is it worth paying for an extra sorting step"
+      ],
+      "caution": "It can only reorder what the first search found. A page missing from that list stays missing.",
+      "listed": [
+        "https://github.com/NirDiamant/RAG_Techniques",
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Cross-encoder",
+      "aka": [
+        "reranker model"
+      ],
+      "plain": [
+        "a model that reads the question and the page side by side",
+        "slow but accurate check of whether this text answers that question",
+        "score one pair at a time"
+      ],
+      "definition": "A model that reads a query and a document together and returns one relevance score. That makes it more accurate than comparing two ready-made vectors, but too slow to run over a whole collection.",
+      "sentence": "Run the cross-encoder on the top fifty only, because scoring all two million pages would take days.",
+      "method": "Read the question and each candidate text together, not separately, and give every pair its own relevance score before you choose the best ones.",
+      "prompt": "Benchmark two open cross-encoder models as the second stage of our tram company's lost-property search. The first stage returns 50 candidates, we only have a CPU server, and a search must finish in under 400 milliseconds. In Python, run both on the 120 labeled queries in labels.csv. Report NDCG@5 and 95th percentile delay, then recommend one.",
+      "use": "code",
+      "asks": [
+        "how do i judge if this email answers that ticket",
+        "too slow for a million documents but fine for fifty",
+        "feed question and paragraph in together and get one number",
+        "better final order for my help search",
+        "model that says 0.93 this passage fits"
+      ],
+      "listed": [
+        "https://567-labs.github.io/systematically-improving-rag/book/glossary"
+      ]
+    },
+    {
+      "title": "Bi-encoder",
+      "aka": [
+        "dual encoder",
+        "two-tower encoder",
+        "two-tower model"
+      ],
+      "plain": [
+        "turn questions and pages into numbers separately and compare later",
+        "prepare all the documents ahead of time so search is quick",
+        "the fast first pass in a big search"
+      ],
+      "definition": "A model design that turns the query and the document into vectors separately. All document vectors can be made in advance, so searching millions is fast, but fine details of how the two fit together are lost.",
+      "sentence": "A bi-encoder gets us from two million songs to fifty in no time, then something slower can be picky.",
+      "method": "Prepare a comparable vector for every item ahead of time, turn each new request into a vector alone, and shortlist the closest items for a closer check.",
+      "prompt": "Our dance studio wants to match 40,000 track descriptions to requests from teachers such as \"slow, three beats, no singing, not sad\". Explain why a bi-encoder suits the first pass: what is computed ahead of time, what happens when Mei-Ling adds a track, and which part of that request it will probably get wrong. Then sketch the whole pipeline in ten lines of pseudocode.",
+      "use": "chat",
+      "asks": [
+        "compute all product vectors at night so daytime is quick",
+        "one net for the user and one for the video",
+        "match cvs to jobs among two million",
+        "store the passages beforehand and only handle the question live",
+        "first round of a big recommender"
+      ],
+      "listed": [
+        "https://567-labs.github.io/systematically-improving-rag/book/glossary"
+      ]
+    },
+    {
+      "title": "Late interaction",
+      "aka": [
+        "multi-vector retrieval"
+      ],
+      "plain": [
+        "compare every word of the question with every word of the page",
+        "keep a vector for each word and not one for the whole text",
+        "more exact than a single summary vector but needs more space"
+      ],
+      "definition": "A matching method that stores a vector per token. At search time, each token of the query is paired with its best partner in the document, and those best scores are added up, a step called MaxSim. ColBERT is the best-known model.",
+      "sentence": "Late interaction gave us better hits on long reports, and an index several times larger.",
+      "method": "Compare my question with each document piece by piece, matching every part of the question to its best passage, and show which parts found no match.",
+      "prompt": "Is late interaction worth it for 30,000 surveyors' reports? Today each section has one vector, and a search like \"boundary stone missing near the old culvert\" returns pages about stones in general. Set up a trial in Python with a maintained library that supports ColBERT-type models. Index 3,000 sections, run our 40 hardest queries, and compare with the current search on hit rate in the top 5, index size and time per query. For two queries, show which query word matched which document word.",
+      "use": "code",
+      "asks": [
+        "long reports get a blurry score and the detail is lost",
+        "something between the quick finder and the slow accurate judge",
+        "one number per paragraph is too crude for our patents",
+        "catch a phrase hidden deep inside a contract"
+      ]
+    },
+    {
+      "title": "Top-k retrieval",
+      "aka": [
+        "top-k results"
+      ],
+      "plain": [
+        "how many search results to hand to the ai",
+        "take only the best five matches",
+        "more snippets or fewer"
+      ],
+      "definition": "Returning a fixed number, k, of the highest-scoring passages for a query. A small k can miss what you need; a large one adds cost and noise. It always hands back k items, even when none fits.",
+      "sentence": "Our top-k retrieval stops at five, and we never logged what sat in sixth place.",
+      "method": "Use only the few best-matching passages I ask for, rank them by how directly they answer, and say when fewer than that are useful.",
+      "prompt": "Tune k for top-k retrieval in a tutoring service's help bot. For k = 1, 3, 5, 10 and 20, run the 120 questions in eval.jsonl and record whether the right passage was among the k, whether the final answer was correct, and the input tokens per question. Plot all three against k with matplotlib. Mark the smallest k within one point of the best accuracy, and list the questions that get worse as k grows.",
+      "use": "code",
+      "asks": [
+        "the paragraph i was after sat just below the cutoff",
+        "twenty pages made it slower and dumber",
+        "how many hits do folks use for a help bot",
+        "it serves up junk since it must fill every slot"
+      ],
+      "caution": "Top-k sampling is a different setting: it limits which next words a model may choose from."
+    },
+    {
+      "title": "Maximal marginal relevance",
+      "aka": [
+        "MMR"
+      ],
+      "plain": [
+        "results that fit the question but do not repeat each other",
+        "stop showing five copies of the same page",
+        "a bit of variety among the best matches"
+      ],
+      "definition": "A way of choosing results one at a time: every new pick should match the query well and differ from those already chosen. A setting called lambda decides how much weight goes to relevance and how much to difference.",
+      "sentence": "Turn on MMR for the photo search; nobody needs nine shots of the same gate.",
+      "method": "Choose results that answer my question without repeating each other: after the best one, prefer the next that adds something new.",
+      "prompt": "Pick three of these five office chair reviews by maximal marginal relevance, lambda 0.6. Relevance to \"is it good for long days?\": A 0.90, B 0.88, C 0.70, D 0.65, E 0.30. Similarity: A-B 0.95, A-C 0.30, A-D 0.20, B-C 0.35, B-D 0.25, C-D 0.40, E with any other 0.10. Score = 0.6 x relevance - 0.4 x the highest similarity to a review already picked. The first pick has no penalty. Show each round, then say how this differs from simply taking the top three.",
+      "use": "chat",
+      "asks": [
+        "all of the hits are near duplicates of one paragraph",
+        "i want several angles on the topic and not identical news six times",
+        "recommend backpacks that are not clones of one another",
+        "where is the diversity knob in our search"
+      ]
+    },
+    {
+      "title": "Vector database",
+      "aka": [
+        "vector store",
+        "vector DB"
+      ],
+      "plain": [
+        "where do I keep all those number lists for searching",
+        "storage that finds the most similar items fast",
+        "do I need a special database for AI search"
+      ],
+      "definition": "A database built to store embeddings and quickly find the ones closest to a given vector, usually with filters on other fields. Many ordinary databases now offer this as an add-on.",
+      "sentence": "With sixty thousand rows you don't need a separate vector database, because the Postgres extension will do.",
+      "method": "Recommend where to store and search my vectors based on their number, my filters, my existing database and who will maintain it. Prefer the simplest option that works.",
+      "prompt": "Do we need a vector database at all? We run a parking app on Postgres, with 60,000 help notes and driver comments to search by meaning, about 200 searches an hour, and filters on city and date. Two people maintain everything. Compare adding pgvector to what we have with running a separate vector database: speed at our size, backups, cost, and what can go wrong at night. State your assumptions, pick one, and tell me what number would change your mind.",
+      "use": "chat",
+      "asks": [
+        "my numpy array of two million vectors is slow",
+        "is postgres enough for my chatbot",
+        "find photos that look alike in storage",
+        "filter by date and also get the closest ones",
+        "which service holds the memory of my document bot"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://sureprompts.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "NoSQL, search and data stores"
+        }
+      ]
+    },
+    {
+      "title": "Vector index",
+      "aka": [
+        "vector search index"
+      ],
+      "plain": [
+        "what makes searching millions of vectors quick",
+        "a shortcut map so it does not compare everything",
+        "set up my database for fast meaning based search"
+      ],
+      "definition": "A data structure that organizes stored vectors so that the closest ones can be found without checking them all. Most kinds give up a little accuracy for a lot of speed, and they need memory and time to build.",
+      "sentence": "Someone dropped the vector index during the migration, and now every search reads the whole table.",
+      "method": "Recommend a vector index only if my data size and speed target call for it, and state its memory cost, build time and expected accuracy.",
+      "prompt": "A map maker's archive holds 900,000 scanned map details in Postgres with pgvector: 512 dimensions, no vector index, about three seconds per search. We want under 200 milliseconds. The server has 16 GB of memory, and 2,000 new vectors arrive each week. Compare HNSW and IVF for speed, memory, build time and upkeep as the archive grows. Recommend one, name the settings to look up, and tell me how to measure the accuracy I lose.",
+      "use": "chat",
+      "asks": [
+        "lookup takes nine seconds since we passed 800 thousand rows",
+        "postgres reads the whole table for every question",
+        "hnsw or ivf or nothing",
+        "the overnight job filled the ram on our server"
+      ]
+    },
+    {
+      "title": "Semantic similarity",
+      "aka": [
+        "semantic textual similarity",
+        "STS",
+        "sentence similarity"
+      ],
+      "plain": [
+        "do these two sentences say the same thing",
+        "find questions that were already asked in other words",
+        "how close are these two texts in meaning"
+      ],
+      "definition": "How close two texts are in meaning, whatever words they use. Computers estimate it with a score, which helps to spot duplicate questions, match requests to answers or group feedback.",
+      "sentence": "Those two tickets share one word, but their semantic similarity is high enough to merge them.",
+      "method": "Compare the texts by meaning, not wording. Score each pair, and point out small words such as not, must or only that change the meaning.",
+      "prompt": "Rate the semantic similarity of each pair from 0, unrelated, to 5, same meaning. 1. \"The ferry leaves at six.\" / \"The boat departs at 6:00.\" 2. \"The deckhand may refuse dogs.\" / \"The deckhand must refuse dogs.\" 3. \"The pier is open.\" / \"The pier is not open.\" 4. \"The soup kit serves four.\" / \"Enough soup for a family of four.\" Explain each score in one line, then say which pair an embedding model would probably rate too high, and why.",
+      "use": "chat",
+      "asks": [
+        "has somebody already asked this on our forum",
+        "how old are you and what is your age count as equal",
+        "plagiarism where the student reworded each sentence",
+        "match a cv to a job advert",
+        "group feedback that complains about the same thing"
+      ],
+      "caution": "Opposite sentences often get high scores from software, because they share a topic and most words.",
+      "listed": [
+        "https://sureprompts.com/glossary",
+        "https://huggingface.co/tasks"
+      ]
+    },
+    {
+      "title": "Similarity metric",
+      "aka": [
+        "distance metric",
+        "similarity measure",
+        "distance function"
+      ],
+      "plain": [
+        "which formula should compare my number lists",
+        "cosine or dot product or straight distance",
+        "how do we measure how far apart two items are"
+      ],
+      "definition": "The formula used to say how close two vectors are, such as cosine similarity, dot product or Euclidean distance. The choice should match the one the embedding model was trained with, or rankings suffer.",
+      "sentence": "Check the similarity metric on that index, since the model card says cosine and someone set it to Euclidean.",
+      "method": "Before comparing vectors, check which formula the model was made for, use the same one everywhere, and say whether a higher or a lower number means closer.",
+      "prompt": "Search results got strange after we changed embedding models last week. Check whether the similarity metric is the cause. Read index.sql and embed.py, find the operator the index uses, compare it with what the new model's documentation recommends, and test whether our vectors have length one. Then run the 25 queries in golden.json with cosine, dot product and Euclidean distance, and show where the top five differ. Suggest the smallest migration, but don't run it.",
+      "use": "code",
+      "asks": [
+        "the setup screen asks for l2 or ip or cosine what do i choose",
+        "compare two customers by their habits how",
+        "blocks walked in a city against a straight flight",
+        "results got strange after i picked the wrong option in pgvector",
+        "how do i define near for songs"
+      ],
+      "listed": [
+        "https://machinelearning.wtf/"
+      ]
+    },
+    {
+      "title": "Cosine similarity",
+      "aka": [
+        "cosine score"
+      ],
+      "plain": [
+        "do these two arrows point the same way",
+        "compare direction and ignore size",
+        "the zero to one score next to my search results"
+      ],
+      "definition": "A score for how closely two vectors point in the same direction, from -1 to 1, ignoring their length. Closer to 1 means more alike. Cosine distance is usually one minus this score, so there lower is closer.",
+      "sentence": "Two notes scored 0.91 on cosine similarity, and it turned out Rocco had logged the same leak twice.",
+      "method": "Compare the two vectors by direction only and ignore their length. Show the calculation, and don't treat any fixed score as proof that the items match.",
+      "prompt": "Teach me cosine similarity with a tiny case. Three soup kits are scored on spice and sweetness: A = (3, 1), B = (6, 2), C = (1, 3). Work out A with B and A with C, one step at a time. Explain why A and B get a perfect 1.0 although B is twice as strong, and give one situation where that would mislead a shopper. Then let me try B with C and check my answer.",
+      "use": "chat",
+      "asks": [
+        "0.82 between two documents is that a lot",
+        "homework about the angle between vectors",
+        "long and short article on the same theme should match",
+        "plagiarism percent from word counts",
+        "why does doubling a vector not alter the result"
+      ],
+      "caution": "There is no universal cutoff. A 0.8 can be a strong match with one model and an ordinary one with another.",
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Nearest neighbor search",
+      "aka": [
+        "k-nearest-neighbor search",
+        "kNN search"
+      ],
+      "plain": [
+        "find the stored items most similar to this one",
+        "which points are closest to mine",
+        "look up the five best matches by distance"
+      ],
+      "definition": "Finding the items closest to a given one, measured by distance between points or vectors. Exact search, also called brute force or a flat index, checks every item; approximate versions skip most of them to save time.",
+      "sentence": "Is an exact nearest neighbor search fast enough here, or are we optimizing out of habit?",
+      "method": "Find the items closest to mine by the measure I choose, show each distance, and say whether the search was exact or approximate.",
+      "prompt": "Write nearest neighbor search from scratch in Python, for students who know loops but not linear algebra. Data: 10,000 random points with 64 numbers each. First, a brute-force version in NumPy that returns the k closest points with distances. Then a faster one that groups the points around 100 centers and checks only the 5 nearest groups. Compare time and recall for k = 10 over 200 queries, and add a test with five points whose answer I can check by hand.",
+      "use": "code",
+      "asks": [
+        "customers who resemble this customer",
+        "here is a photo of a screw now show me lookalikes",
+        "which depot should serve each address",
+        "compare with the whole list one by one or take a shortcut"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Algorithms"
+        }
+      ]
+    },
+    {
+      "title": "Approximate nearest neighbor",
+      "aka": [
+        "ANN",
+        "ANN search",
+        "approximate nearest neighbor search"
+      ],
+      "plain": [
+        "find the closest matches fast even if a few are missed",
+        "searching millions of vectors one by one is too slow",
+        "trade a little accuracy for a lot of speed"
+      ],
+      "definition": "A way to find the closest vectors without checking every one. It uses a clever index, such as the graph-based HNSW, and accepts missing a few true matches in return for answers that come many times faster.",
+      "sentence": "ANN is fine for product suggestions, but for the duplicate-invoice check I want an exact search.",
+      "method": "Use a fast approximate search, measure how many true top results it misses against an exact search, and report the speed gained for that loss.",
+      "prompt": "Tune the approximate nearest neighbor index on 2 million product photo vectors: Postgres, pgvector, HNSW. For 200 real queries, get the true top ten with an exact scan, then measure recall@10 and delay with ef_search at 40, 80, 160 and 320. Recommend the lowest setting that keeps 95 percent recall. Use the copy called vectors_test, never the live table.",
+      "use": "code",
+      "asks": [
+        "50 million images and the answer must come in 20 ms",
+        "checking each item takes three seconds per query",
+        "is it fine if it overlooks a few",
+        "song recognition app how is it so quick",
+        "settings called m and ef in my vector store"
+      ],
+      "caution": "ANN also stands for artificial neural network, so spell it out the first time.",
+      "listed": [
+        "https://567-labs.github.io/systematically-improving-rag/book/glossary"
+      ]
+    },
+    {
+      "title": "Hierarchical navigable small world",
+      "aka": [
+        "HNSW",
+        "HNSW graph"
+      ],
+      "plain": [
+        "a layered web of links for finding similar vectors fast",
+        "jump far on the top level and then take small steps below",
+        "like highways then streets then the front door"
+      ],
+      "definition": "An index that connects each vector to its near neighbors in a graph with several layers. A search starts on the sparse upper layer, takes long hops, then moves down for finer ones. It's fast and accurate but uses a lot of memory.",
+      "sentence": "HNSW got us to 97 percent recall in four milliseconds, and then the memory bill arrived.",
+      "method": "Suggest HNSW settings for links per node, build effort and search effort based on my data, and test search effort first, since it needs no rebuild.",
+      "prompt": "Our HNSW index build takes five hours every Sunday: 3 million bicycle helmet photos, 768 dimensions, Postgres with pgvector, 64 GB of memory, 16 cores. The log says the graph no longer fits into maintenance_work_mem. Estimate the memory it needs at m = 16 and show the math. Then propose settings for memory and parallel workers, and say whether loading all rows before building would help. Leave m and ef_construction alone for now. Check each setting name in the pgvector docs, and list what to time before and after.",
+      "use": "code",
+      "asks": [
+        "what do m and ef mean in my pgvector settings",
+        "raise accuracy without rebuilding everything",
+        "why does this thing eat so much ram",
+        "why is this the default pretty much everywhere"
+      ],
+      "source": "https://github.com/pgvector/pgvector"
+    },
+    {
+      "title": "Inverted file index",
+      "aka": [
+        "IVF"
+      ],
+      "plain": [
+        "sort vectors into groups and only search the nearest groups",
+        "skip the parts of the collection that are far away",
+        "like walking straight to the right aisle"
+      ],
+      "definition": "An index that places vectors in clusters, each with a center. A query is compared with the centers first, then only with the vectors in the few closest clusters. Checking more of them finds more but takes longer.",
+      "sentence": "We went with an inverted file index because the graph version wouldn't fit in 8 GB.",
+      "method": "Group my vectors into clusters, search only the nearest few for each query, and report how accuracy changes as more clusters are checked.",
+      "prompt": "Set up an IVF index in Faiss for 4 million farm vet notes, 384 dimensions, on a machine with 16 GB of memory. Train 2,000 clusters on a random 10 percent sample. Test nprobe = 1, 5, 10, 20 and 50 on 500 queries against exact results. Print recall at 10 and time per query, and comment on why notes near a border get missed.",
+      "use": "code",
+      "asks": [
+        "what should i set for lists and probes",
+        "it misses items that sit on the edge between two bins",
+        "new rows made things worse over the months",
+        "lighter on ram than the graph type"
+      ],
+      "caution": "The clusters are set when the index is built. If your data shifts a lot, rebuild it."
+    },
+    {
+      "title": "Product quantization",
+      "aka": [
+        "PQ"
+      ],
+      "plain": [
+        "squeeze vectors so they take far less memory",
+        "store a short code in place of a long list of numbers",
+        "split each vector into parts and round every part"
+      ],
+      "definition": "A way to compress vectors. Each one is cut into short sections, and every section is replaced by the number of its closest pattern in a small learned codebook. Memory use falls sharply, and distances become approximate.",
+      "sentence": "PQ took the index from 60 gigabytes to under 3, and rescoring the top 200 won back most of the accuracy.",
+      "method": "Compress my vectors section by section, keep the originals on disk for rescoring, and show memory saved next to accuracy lost.",
+      "prompt": "Explain product quantization with real arithmetic. A vector has 768 numbers of 4 bytes each. Cut it into 96 sections of 8 numbers, and give each section a codebook of 256 typical patterns. How many bytes does the original need, how many does the code need, and how many times smaller is it? Then do 10 million vectors. Compare it with something from a sewing room, such as naming a cloth by its number in a swatch book, and end with what gets lost.",
+      "use": "chat",
+      "asks": [
+        "a billion items will not fit in ram",
+        "ten times smaller and slightly blurry is fine with me",
+        "how do photo apps keep so many pictures searchable on one machine",
+        "matches got sloppy after compression"
+      ]
+    },
+    {
+      "title": "Scalar and binary quantization",
+      "aka": [
+        "scalar quantization",
+        "binary quantization"
+      ],
+      "plain": [
+        "store each number in one byte or even one bit",
+        "shrink stored vectors by rounding every value",
+        "yes or no bits in place of decimals"
+      ],
+      "definition": "Two ways to save memory by keeping vector values in fewer bits. Scalar quantization usually turns a 4-byte number into 1 byte; binary keeps a single bit, positive or negative. Both are faster to compare but less exact.",
+      "sentence": "Binary quantization was too rough for our short texts, so we settled for scalar.",
+      "method": "Store my vectors with fewer bits per value, fetch extra candidates, rescore them with the full values, and report the accuracy lost.",
+      "prompt": "Compare scalar and binary quantization on vectors.npy, 500,000 vectors of bag photos, mostly school backpacks, 1,024 dimensions, 32-bit floats. Use Python with Faiss. Versions: original, int8, binary, and binary with the best 200 rescored by the original vectors. For 300 queries, print recall at 10 against exact search, memory, and time per query. Say plainly if binary isn't good enough for this data.",
+      "use": "code",
+      "asks": [
+        "cut our database bill to a quarter without changing provider",
+        "is 32 times less storage too good to be true",
+        "there is an int8 option and i am scared to tick it",
+        "quick pass on tiny codes first and a proper check later"
+      ]
+    },
+    {
+      "title": "Pre-filtering and post-filtering",
+      "aka": [
+        "pre-filtering",
+        "post-filtering",
+        "filtered vector search"
+      ],
+      "plain": [
+        "apply the date or price limit before the search or after it",
+        "why do i get two results when i asked for ten",
+        "combine must have conditions with search by meaning"
+      ],
+      "definition": "Two moments to apply limits such as date, price or access rights. Pre-filtering narrows the items first, then ranks them by similarity. Post-filtering ranks first and then drops what doesn't qualify, which can leave too few.",
+      "sentence": "Half the pages look empty because we're post-filtering, and most of the top ten gets thrown out.",
+      "method": "Apply my must-have limits before ranking by similarity, fill the full number of results if enough items qualify, and say so when they don't.",
+      "prompt": "Search in our tool belt shop returns one item or none when people tick \"in stock\", because the filter runs after the vector search. Explain pre-filtering and post-filtering with our numbers: 12,000 products, 900 in stock, top 10 requested. Then change search.ts so that it filters first, or keeps searching until ten items qualify, whichever our pgvector version supports. Test a filter that matches nothing, one that matches 4 items, and one that matches everything.",
+      "use": "code",
+      "asks": [
+        "listings in my city under 900 but sorted by what i described",
+        "the in stock checkbox makes nearly everything disappear",
+        "each tenant may see nothing but their own files",
+        "choosing a country makes our finder crawl"
+      ],
+      "caution": "For access rights, never rely on hiding results afterward. Filter before the search runs.",
+      "source": "https://github.com/pgvector/pgvector"
+    },
+    {
+      "title": "Instruction-aware embedding",
+      "aka": [
+        "instruction-tuned embedding"
+      ],
+      "plain": [
+        "tell the model what the numbers will be used for",
+        "add a short note like query or document before each text",
+        "same sentence but different vectors for search and for grouping"
+      ],
+      "definition": "An embedding that takes the purpose into account. You add a task note or prefix, such as \"query:\" or \"passage:\", and an identical text gets a vector suited to searching, clustering or classifying.",
+      "sentence": "Read the model card first: with an instruction-aware embedding, a missing query prefix quietly ruins recall.",
+      "method": "Add the task note my embedding model expects to every query and document, keep it identical for all texts of one kind, and test without it for comparison.",
+      "prompt": "Our embedding model expects prefixes, and we never sent any. Make embed.py handle instruction-aware embedding: embed(texts, kind), where kind is \"query\", \"passage\" or \"cluster\", and each maps to the exact prefix in the model's documentation. Raise an error for an unknown kind. The accounting app's help pages were embedded bare, so write a script that redoes them into a new column, then compare hit rate in the top 5 before and after on queries.csv.",
+      "use": "code",
+      "asks": [
+        "the docs say to put a label in front and i skipped it",
+        "questions and their replies do not land near each other",
+        "i need one setup for finding and another for sorting into topics",
+        "recall jumped after adding three words at the start"
+      ]
+    },
+    {
+      "title": "Re-embedding",
+      "aka": [
+        "embedding migration"
+      ],
+      "plain": [
+        "make all the vectors again after switching models",
+        "move the search to a new model without downtime",
+        "old and new number lists do not mix"
+      ],
+      "definition": "Computing every stored vector afresh, usually because the embedding model or the text cleaning changed. Vectors from two models can't be compared, so the replacement set is built beside the current one and swapped in when ready.",
+      "sentence": "Nobody put re-embedding in the budget, and it's eleven million documents.",
+      "method": "Plan the switch so that old and new vectors are never mixed: build the new set beside the old one, compare results, then swap with a way back.",
+      "prompt": "Plan our re-embedding. We store 6 million vectors of radio transcripts, about 300 tokens each, and the provider shuts the old model down in ten weeks. Search must stay online, and around 5,000 new texts arrive a day. List the steps in order, with a check before each risky one and a way back, and say how many tokens to budget for.",
+      "use": "chat",
+      "asks": [
+        "provider is retiring the version we use in june",
+        "matches turned to nonsense after the upgrade",
+        "what will it cost to redo nine million records",
+        "replace it over a weekend with no outage"
+      ]
+    },
+    {
+      "title": "Dot product",
+      "aka": [
+        "inner product",
+        "scalar product",
+        "dot product similarity"
+      ],
+      "plain": [
+        "multiply two lists number by number and add it all up",
+        "one number that says how well two lists line up",
+        "the sum behind search scores"
+      ],
+      "definition": "One number made by multiplying two lists of numbers position by position and adding the results. It grows when the vectors point the same way and when they are longer. For vectors of length one it equals cosine similarity.",
+      "sentence": "Our vectors are already length one, so the plain dot product gives the same ranking and runs faster.",
+      "method": "Multiply the two lists position by position, add the results, and tell me how much of the score comes from direction and how much from length.",
+      "prompt": "Explain the dot product to me with a shopping bill first. I buy 3 packs of tent pegs at $4, 1 ladder at $25 and 2 pairs of goggles at $9: show how multiplying and adding gives the total. Then use the same sum for search: query (0.6, 0.8), page A (0.8, 0.6), page B (1.6, 1.2). Which page wins, is it really the better match, and what happens if we first scale every vector to length one?",
+      "use": "chat",
+      "asks": [
+        "quantity times price for each item and then the total",
+        "perpendicular gives zero homework",
+        "what is the at sign between two numpy arrays",
+        "ratings times my tastes summed to recommend a film",
+        "how do attention scores get computed"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,752 @@
+{
+  "topic": "Attribution and incrementality",
+  "art": "route",
+  "entries": [
+    {
+      "title": "Attribution",
+      "aka": [
+        "Marketing attribution"
+      ],
+      "plain": [
+        "work out which ad or post brought in the sale",
+        "decide who gets credit when a customer buys",
+        "where did this order really come from"
+      ],
+      "definition": "Deciding which marketing steps get credit for a sale, sign-up or other result. Every method is a chosen rule, so it tells you what came before the sale, not what caused it.",
+      "sentence": "Before we argue about attribution, can we agree that the same dumpling order shouldn't be counted by three teams?",
+      "method": "State which rule gives credit for each result, show how the picture changes under another rule, and do not call credit proof of cause.",
+      "prompt": "Explain attribution to Rocco, who sells frozen dumplings and thinks it is a computer problem. Use this one order of 38 dollars: Monday the buyer watches a short video ad, Wednesday they search for dumplings and click a search ad, Friday they click our newsletter and buy. In a small table, show how much of the 38 dollars each step gets under three different rules. Finish with the one question that no row in that table can answer.",
+      "use": "chat",
+      "asks": [
+        "facebook says 50 sales google says 60 but i only had 70",
+        "did the flyer or the podcast bring this client",
+        "which marketing should i cut",
+        "my boss wants to know what made people buy"
+      ],
+      "caution": "Credit is not cause. The sale might have happened without the ad that got the credit.",
+      "listed": [
+        "https://learn.microsoft.com/pt-pt/xandr/industry-reference/online-advertising-and-ad-tech-glossary",
+        "https://www.bentonow.com/terms"
+      ]
+    },
+    {
+      "title": "Attribution model",
+      "aka": [],
+      "plain": [
+        "the rule for splitting credit between all the ads someone saw",
+        "share the sale between first middle and last click",
+        "how to divide points among marketing steps"
+      ],
+      "definition": "The rule that divides credit for a sale among touchpoints. Linear splits it evenly, time-decay favors recent touches, position-based favors the first and last, and W-shaped favors the first touch and the ones that created the lead and the opportunity.",
+      "sentence": "Switch the attribution model from linear to time-decay and watch the podcast lose half its credit.",
+      "method": "Apply at least two credit-sharing rules to the same customer paths and show which channels gain or lose when the rule changes.",
+      "prompt": "Write a typed Python function `credit(path, model, lead=None, opportunity=None)` where path is a list of (channel, days_before_sale) pairs, oldest first. Support each attribution model by name: linear, time_decay with a 7-day half-life, position_based (40/20/40) and w_shaped (30 each to the first, lead and opportunity touches, 10 to the rest). Return a dict of channel to credit that always sums to 1.0, adding up channels that appear twice. Cover paths of one and two touches in pytest, and raise a clear error for an unknown model.",
+      "use": "code",
+      "asks": [
+        "should the podcast get 40 percent and the email 20",
+        "setting in google analytics that decides who gets the credit",
+        "linear or time decay which do i pick",
+        "two reports from the same data disagree"
+      ],
+      "source": "https://experienceleague.adobe.com/en/docs/marketo-measure/using/introduction-to-marketo-measure/attribution-models"
+    },
+    {
+      "title": "First-touch and last-click attribution",
+      "aka": [
+        "First-touch attribution",
+        "First-click attribution",
+        "Last-click attribution",
+        "Last-touch attribution",
+        "Last non-direct click"
+      ],
+      "plain": [
+        "give all the credit to how they first found us",
+        "count only the final click before buying",
+        "which matters more the first visit or the last one"
+      ],
+      "definition": "Two single-credit rules. First-touch gives the whole sale to the first recorded interaction; last-click gives it to the final click. Last non-direct click ignores visits where someone simply typed in your address.",
+      "sentence": "On last-click attribution the canoe videos look useless, yet they're the first thing half our buyers ever saw.",
+      "method": "Put the credit from the first interaction and from the last one side by side, and explain what each view hides.",
+      "prompt": "Hana sells folding canoes that cost 1,400 dollars and take people two months to choose. Same 60 sales, two reports. First-touch: video 31, search 14, boat show 11, email 4. Last-click: search 29, email 24, video 5, boat show 2. She is about to cancel the videos. Read the two together and tell her what job each channel seems to do, what first-touch and last-click attribution both leave out, and what she should check before cutting anything.",
+      "use": "chat",
+      "asks": [
+        "she found us through a blog but bought through a google search",
+        "does instagram deserve the sale since it introduced them",
+        "our branded search looks like a hero because it is always last",
+        "old report only shows the closing click"
+      ],
+      "listed": [
+        "https://haus.io/glossary"
+      ]
+    },
+    {
+      "title": "Data-driven attribution",
+      "aka": [
+        "DDA",
+        "Algorithmic attribution"
+      ],
+      "plain": [
+        "let the computer decide which ad gets credit",
+        "split the credit by what really changed the chance of a sale",
+        "learn from people who bought and people who did not"
+      ],
+      "definition": "A model that sets each ad's credit by comparing the paths of people who bought with those who didn't, instead of a fixed rule. Shapley value attribution averages what each channel adds; Markov chain attribution tests what is lost when one is removed.",
+      "sentence": "After we switched to data-driven attribution, email lost a third of its credit and nobody could say why.",
+      "method": "Compare the paths of buyers and non-buyers to share out credit, show how it differs from a simple rule, and list what the data cannot see.",
+      "prompt": "Write a Python module that runs two kinds of data-driven attribution on paths.csv (path such as \"search > email > video\", conversions, non_conversions). First, a first-order Markov chain with removal effects. Second, Shapley values over the set of channels in each path. NumPy and pandas only. Check that the credit from each method adds up to total conversions, print both beside last click, and test on a three-channel example small enough to verify by hand.",
+      "use": "code",
+      "asks": [
+        "somebody clicked an email then a banner then googled us who deserves the thanks",
+        "are fixed rules like 40 20 40 out of date",
+        "use machine learning on customer journeys",
+        "if we drop podcasts how many orders vanish",
+        "why did the ad tool change my numbers overnight"
+      ],
+      "caution": "It only sees tracked touches and finds patterns, not proof of cause. Check big decisions with an experiment.",
+      "source": "https://windsor.ai/shapley-value-vs-markov-model-in-marketing-attribution/"
+    },
+    {
+      "title": "Multi-touch attribution",
+      "aka": [
+        "MTA",
+        "Fractional attribution"
+      ],
+      "plain": [
+        "share the credit across every step before the purchase",
+        "the customer saw five things so give each one a part",
+        "follow the whole trail of ads and clicks"
+      ],
+      "definition": "Sharing credit for one sale across several tracked interactions instead of giving it all to one. It follows individual people from step to step, so it misses whatever cannot be tracked, such as word of mouth or blocked cookies.",
+      "sentence": "Our multi-touch attribution gives the webinar 18 percent, but it can't see the phone call that closed the deal.",
+      "method": "Split credit across every recorded step before the result, then list the steps that could not be recorded and may be missing.",
+      "prompt": "A vendor wants 1,900 dollars a month for multi-touch attribution software. We sell an accounting app to about 45 new customers a month, through search ads, a podcast, two trade fairs and recommendations between accountants. Browser tracking is refused by roughly half our visitors. Would the tool tell us anything we can act on? Argue for it, then against it, then recommend one option and a cheaper way to test the idea first.",
+      "use": "chat",
+      "asks": [
+        "he saw a reel then an email then a banner then bought",
+        "my buyers need ten visits before they order",
+        "show me the whole journey from tiktok to checkout",
+        "give each of the seven steps its fair slice"
+      ],
+      "listed": [
+        "https://www.bentonow.com/terms",
+        "https://haus.io/glossary"
+      ]
+    },
+    {
+      "title": "Attribution window",
+      "aka": [
+        "Lookback window",
+        "Conversion window"
+      ],
+      "plain": [
+        "how many days after an ad a sale still counts",
+        "why does a longer period make my ads look better",
+        "set the time limit for giving an ad credit"
+      ],
+      "definition": "The number of days after someone sees or clicks an ad during which a purchase is still credited to it. A longer window catches slow decisions but also claims sales the ad had little to do with.",
+      "sentence": "Nobody buys a mattress in a day, so a one-day attribution window makes the campaign look dead.",
+      "method": "Name the number of days used for credit, and compare results only when both reports use the same number.",
+      "prompt": "Same mattress campaign, same month, two numbers: the ad platform reports 120 sales, our own dashboard reports 71. The platform uses a 28-day click and 1-day view attribution window. Ours counts clicks for 7 days only. Most customers take about three weeks to decide. Explain the gap in plain words and tell me which window suits a purchase this slow.",
+      "use": "chat",
+      "asks": [
+        "someone tapped my ad three weeks ago and bought today",
+        "meta uses 7 days click and 1 day view what is that",
+        "switched from 30 to 7 and my sales dropped on paper",
+        "couch buyers think for a month before paying"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/pt-pt/xandr/industry-reference/online-advertising-and-ad-tech-glossary",
+        "https://www.lovesdata.com/blog/google-ads-glossary/"
+      ]
+    },
+    {
+      "title": "View-through and click-through conversions",
+      "aka": [
+        "VTC",
+        "View-through conversion",
+        "View-through attribution",
+        "Impression-based conversion",
+        "Click-through conversion",
+        "Engaged-view conversion"
+      ],
+      "plain": [
+        "sales from people who only saw the ad and never clicked",
+        "did they buy after clicking or just after looking",
+        "the ad claims buyers who never touched it"
+      ],
+      "definition": "A click-through conversion happens after someone clicks an ad. A view-through conversion happens after they only had it on screen. An engaged-view conversion sits between: they watched a set number of seconds, did not click, and bought later.",
+      "sentence": "Strip out the view-through conversions and that banner campaign goes from 240 sales to 25.",
+      "method": "Report results after a click, after a real watch and after a mere view on separate lines, never as one total.",
+      "prompt": "Audit this result for a camping stove campaign. The agency says it \"drove 240 conversions\" for 6,000 dollars. The breakdown on page nine: 25 click-through conversions, 35 engaged-view, and 180 view-through conversions with a one-day window, mostly people who were already on our site. Recalculate cost per sale for each group, say how much I should trust each number, and draft a polite question to the agency about why the total sat on page one.",
+      "use": "chat",
+      "asks": [
+        "facebook takes credit for a buyer who just scrolled past",
+        "does a banner count if nobody pressed it",
+        "remove the people who only looked from my report",
+        "is youtube inflating my numbers with viewers"
+      ],
+      "caution": "People who were about to buy anyway also see ads, so view-only sales are easy to overcount.",
+      "source": "https://support.google.com/google-ads/answer/10048752?hl=en"
+    },
+    {
+      "title": "Assisted conversion",
+      "aka": [],
+      "plain": [
+        "a channel that helped earlier but was not the final step",
+        "give credit to the pass before the goal",
+        "the newsletter warmed them up and search closed it"
+      ],
+      "definition": "A sale where a channel appeared somewhere on the customer's path but was not the last step before buying. It is like the pass before a goal: useful, yet missing from a last-click report.",
+      "sentence": "Pinned posts brought in only two sales, but they show up in 40 assisted conversions.",
+      "method": "Count how often each channel appeared earlier on the path to a result, separately from how often it was the final step.",
+      "prompt": "Here are eight paths to a standing desk sale: video > search; review site > email > search; search; video > email; review site > search; email; video > review site > search; search > email. Count last-step sales and assisted conversions for each channel in one table. Which channel mostly opens doors, and which mostly closes them?",
+      "use": "chat",
+      "asks": [
+        "pinterest never closes a sale but should i kill it",
+        "blog readers come back later through google and buy",
+        "which channels set up the shot",
+        "the podcast gets zero orders in the report yet customers mention it"
+      ],
+      "listed": [
+        "https://www.lovesdata.com/blog/google-ads-glossary/"
+      ]
+    },
+    {
+      "title": "Self-reported attribution",
+      "aka": [
+        "How did you hear about us",
+        "HDYHAU"
+      ],
+      "plain": [
+        "just ask buyers how they found us",
+        "a question at checkout about where they came from",
+        "customers say it was a friend but the data says search"
+      ],
+      "definition": "Asking customers directly what brought them, usually with a question at checkout or sign-up. It catches things tracking cannot see, such as friends, podcasts and events, but memories are short and imperfect.",
+      "sentence": "Self-reported attribution says a beekeeper's podcast sent us a third of the orders, and we never tracked it once.",
+      "method": "Ask one short question right after the purchase, offer answers in random order plus a free-text choice, and keep it optional.",
+      "prompt": "Design the \"How did you hear about us?\" question for a small seed packet shop. Customers come through a gardening podcast, seed swaps at county fairs, search and neighbors. I need the exact wording, no more than seven answers, the follow-up for \"a friend\" and for \"other\", and the best moment to show it on a phone. Then tell me how to read self-reported attribution next to our click data when the two disagree.",
+      "use": "chat",
+      "asks": [
+        "the new patient form should say who sent you",
+        "everyone types google in the box even when it was a radio show",
+        "add a dropdown to the order page with podcast friend or billboard",
+        "receptionist should find out what made them phone"
+      ],
+      "caution": "People often name the last or most famous channel they remember. Treat the answers as clues.",
+      "listed": [
+        "https://www.tryprofound.com/blog/ai-search-glossary"
+      ]
+    },
+    {
+      "title": "Platform-reported results",
+      "aka": [
+        "In-platform attribution",
+        "In-platform results",
+        "Platform-reported ROAS"
+      ],
+      "plain": [
+        "every ad account claims more sales than my shop really had",
+        "two ad companies both count the same order",
+        "numbers in the ad dashboard do not match my store"
+      ],
+      "definition": "The sales each ad platform claims for itself, measured by its own rules. Several platforms can claim the same order, so their totals often exceed what the store really sold. That overlap is called double counting.",
+      "sentence": "If I believed the platform-reported results, we'd have sold more tickets than the hall has seats.",
+      "method": "Compare what each platform claims with real store orders, show the overlap, and say what each platform's numbers are and are not good for.",
+      "prompt": "Our agency wants a bonus because platform-reported results for our trail shoes rose 25% in a month: 560 orders claimed, then 700. In our own shop, orders went from 400 to 410. Explain to Gustavo, who pays the bills, what could push the claims up while sales stand still, such as a longer attribution window, view-through counting or one order claimed twice. Nobody is a liar here. Which settings should we ask to see, and how would you word a bonus tied to real orders?",
+      "use": "chat",
+      "asks": [
+        "social says 80 and search says 70 but the till shows 100",
+        "who do i believe about last week's purchases",
+        "my agency's screenshot looks too good",
+        "totals add up to 140 percent",
+        "is the network grading its own homework"
+      ]
+    },
+    {
+      "title": "Walled garden",
+      "aka": [
+        "Closed platform"
+      ],
+      "plain": [
+        "big platform that will not share its detailed user data",
+        "each app only shows me its own numbers",
+        "I cannot follow a person from one ad network to another"
+      ],
+      "definition": "An advertising platform that keeps its detailed user data inside its own system. You can buy ads and see totals there, but you cannot take the person-level data out or check it against another platform.",
+      "sentence": "Every walled garden grades its own homework, so of course the three reports add up to more sales than we had.",
+      "method": "List what each closed platform reports, note that the numbers may overlap, and compare the sum with the total in your own order records.",
+      "prompt": "The board wants one page. Last month we sold 1,000 soup kits. Platform A claims 520 of them, platform B claims 410, platform C claims 330. Each is a walled garden, and none will show us who the buyers are. Write that page: why 1,260 claimed sales is possible, what we can and cannot conclude, and the two steps you'd take next month to get an honest number. No jargon, no blame, under 200 words.",
+      "use": "chat",
+      "asks": [
+        "amazon keeps the buyer emails to itself",
+        "tiktok and meta never let me export who saw my banner",
+        "why can i not match my facebook audience with google",
+        "no way to check their report from the outside"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/pt-pt/xandr/industry-reference/online-advertising-and-ad-tech-glossary"
+      ]
+    },
+    {
+      "title": "Incrementality",
+      "aka": [
+        "Incremental lift",
+        "Causal lift"
+      ],
+      "plain": [
+        "how many buyers would have come without the ads",
+        "what extra did this campaign really add",
+        "did the discount change anything or were they buying already"
+      ],
+      "definition": "The extra results that happened only because of the marketing. You find it by comparing people or places that got the ads with similar ones that did not, then subtracting what would have happened anyway.",
+      "sentence": "Ninety percent of those buyers already typed our name, so I doubt there's much incrementality in the brand ads.",
+      "method": "Compare a group that gets the marketing with a similar group that does not, and count only the difference as its effect.",
+      "prompt": "Beatriz pays 2,000 dollars a month for search ads on her own shop's name. The report says they return nine dollars for each dollar. Her suspicion: those people were coming anyway. Help her test the incrementality of these ads across 24 similar towns, half with the ads paused for four weeks. Describe how to pair the towns, what to measure, what could spoil the result, and how to turn the outcome into a yes, no or not sure.",
+      "use": "chat",
+      "asks": [
+        "they already had our site open and then a banner took the credit",
+        "would grandma have ordered anyway without the coupon",
+        "are my ads doing anything or just following regulars",
+        "does retargeting win new buyers or tax old ones"
+      ],
+      "listed": [
+        "https://motionapp.com/library/glossary/",
+        "https://haus.io/glossary"
+      ]
+    },
+    {
+      "title": "Incremental ROAS",
+      "aka": [
+        "iROAS",
+        "Incremental return on ad spend"
+      ],
+      "plain": [
+        "money the ads truly added for each dollar spent",
+        "return after removing sales we would have made anyway",
+        "the honest version of ad return"
+      ],
+      "definition": "The extra revenue that ads actually caused, divided by what they cost. It needs an experiment or a model to find the extra part. Incremental CPA is the matching cost: spend divided by the extra customers gained.",
+      "sentence": "The dashboard says 5.2, the holdout says our incremental ROAS is 1.5, and I believe the holdout.",
+      "method": "Subtract the results expected without the ads before dividing by the cost, and show how uncertain that expected number is.",
+      "prompt": "Check my math and my logic. We ran camping stove ads in ten regions for six weeks and spent 12,000 dollars. Those regions sold 96,000 dollars. Based on ten matched regions with no ads, we'd have expected 78,000. The extra came to about 360 orders. Work out incremental ROAS and incremental CPA step by step. We keep 45 cents of each sales dollar before ads: did this make money? Then show the answer if the expected figure were 5 percent higher or lower.",
+      "use": "chat",
+      "asks": [
+        "dashboard says 6x but turning the campaign off cost us almost nothing",
+        "true payback per buck once you subtract folks who were coming regardless",
+        "cfo wants proof of dollars created and not dollars claimed",
+        "compare two channels by what they really caused"
+      ],
+      "listed": [
+        "https://mhigrowthengine.com/blog/dtc-marketing-glossary/",
+        "https://haus.io/glossary"
+      ]
+    },
+    {
+      "title": "Conversion lift study",
+      "aka": [
+        "Lift test",
+        "Conversion lift",
+        "Incrementality test"
+      ],
+      "plain": [
+        "hide the ads from some people and compare how many buy",
+        "an experiment to prove that ads bring extra sales",
+        "test group sees the campaign and control group does not"
+      ],
+      "definition": "An experiment that randomly splits an audience: one part can see the ads, the other is held back. The difference in purchases between the two groups shows how many sales the ads really added.",
+      "sentence": "Leave the holdout alone until the conversion lift study ends, even if the control group looks painful on Black Friday.",
+      "method": "Split the audience at random before launch, hold one part back completely, fix the end date, and compare purchases per person.",
+      "prompt": "Read this conversion lift study like a skeptical statistician. Shown ads: 400,000 people, 2,400 bought. Held back: 100,000 people, 540 bought. Random split, 30 days, cost 45,000 dollars, average order 160 dollars. I need the relative lift with a 95 percent interval, the cost of each extra buyer, and a plain yes, no or unclear on whether it paid for itself if we keep half of each sale.",
+      "use": "chat",
+      "asks": [
+        "meta offered us an experiment where a slice of users sees nothing",
+        "prove to my cfo that instagram causes orders",
+        "how much would we lose if the campaign never ran",
+        "ghost ads or public service ads for the other half"
+      ],
+      "listed": [
+        "https://haus.io/glossary"
+      ]
+    },
+    {
+      "title": "Brand lift study",
+      "aka": [
+        "Brand lift",
+        "Brand lift survey"
+      ],
+      "plain": [
+        "ask people if they remember the ad and like us more",
+        "compare survey answers from people who saw the campaign and people who did not",
+        "did the video make our name more familiar"
+      ],
+      "definition": "A survey experiment that compares people who were shown a campaign with similar people who were not. It measures changes in ad recall, awareness, opinion or intent to buy, which clicks cannot show.",
+      "sentence": "The brand lift study found eight more points of recall and no change at all in purchase intent.",
+      "method": "Ask the same short, neutral questions to people who saw the campaign and people who did not, and report the difference between the groups.",
+      "prompt": "Fatima launches an olive oil with a video campaign and no online shop, so clicks mean little. Write the questionnaire for a brand lift study: one question each on ad recall, brand awareness, opinion and buying intent, all multiple choice, with three believable made-up competitors as options. Keep the wording neutral. Then describe who counts as exposed, who counts as control, and how big a difference would be too small to trust with 400 answers per group.",
+      "use": "chat",
+      "asks": [
+        "youtube poll asking which of these companies have you seen lately",
+        "did our tv sponsorship make folks remember us",
+        "no online orders to count so how do i judge a video campaign",
+        "questionnaire before the clip to see if opinion changed"
+      ],
+      "caution": "Remembering an ad is not the same as buying. Pair the survey with a sales measure when you can.",
+      "listed": [
+        "https://www.5wpr.com/glossary/pr-ai-communications/"
+      ]
+    },
+    {
+      "title": "Search lift",
+      "aka": [
+        "Brand search lift"
+      ],
+      "plain": [
+        "more people searched our name after the ad",
+        "did the radio spot make anyone look us up",
+        "searches for the brand went up during the campaign"
+      ],
+      "definition": "The rise in searches for a brand or product that advertising caused. It is measured by comparing people or regions that got the ads with similar ones that did not, and it can show interest before sales move.",
+      "sentence": "Did the agency measure search lift, or did they just send us a chart that goes up?",
+      "method": "Compare brand searches in places with and without the ads, before and during the campaign, and count only the difference the ads can explain.",
+      "prompt": "Estimate the search lift from a radio campaign for a cast-iron pan. Weekly searches for our name in cities with the ads: 1,000 before, 1,380 during. In similar cities without them: 900 before, 990 during. Work out how many extra searches a week the ads can claim, and show the formula in words. A radio host also praised the pan unpaid in week two. How should I treat that?",
+      "use": "chat",
+      "asks": [
+        "billboards don't have links so how do i see an effect",
+        "podcast mention last tuesday and curious folks typed our website",
+        "early sign that awareness spending works",
+        "compare google trends between two towns",
+        "tv flight ended was there any interest"
+      ]
+    },
+    {
+      "title": "Marketing mix modeling",
+      "aka": [
+        "MMM",
+        "Media mix modeling",
+        "Marketing mix model",
+        "Marketing econometrics"
+      ],
+      "plain": [
+        "use years of weekly sales to see what each channel adds",
+        "how much came from TV or price or the weather",
+        "statistics that split total sales between marketing and everything else"
+      ],
+      "definition": "A statistical model that uses history, such as weekly sales, spend, prices and seasons, to estimate what each channel contributes. It needs no personal data. When two channels always move together, called multicollinearity, it struggles to separate them.",
+      "sentence": "The marketing mix modeling gives radio a range of 4 to 19 percent, so please don't quote only the middle.",
+      "method": "Model total sales over time with spend, price, season and holidays, show a range for each effect, and check it against a real experiment.",
+      "prompt": "Build a small Bayesian marketing mix model in Python with PyMC. Input: weekly.csv with 156 rows and columns week, sales, tv, radio, search, avg_price, holiday. Apply adstock and saturation to each channel, add yearly seasonality, and set the prior for search from last spring's lift test (return 1.6, standard error 0.4). TV and radio rise together, so report how strongly they correlate and warn me if the model can't separate them. Output contribution per channel with 90 percent intervals and a holdout check on the last 13 weeks.",
+      "use": "code",
+      "asks": [
+        "we run radio posters and google together and cannot untangle them",
+        "how should i divide next year budget based on five years of data",
+        "regression on ice cream revenue and temperature and promos",
+        "iphone tracking is gone so what else can i use"
+      ],
+      "caution": "It shows patterns in past data. Calibrate it with lift tests before moving large budgets.",
+      "listed": [
+        "https://haus.io/glossary"
+      ]
+    },
+    {
+      "title": "Adstock",
+      "aka": [
+        "Advertising carryover",
+        "Carryover effect"
+      ],
+      "plain": [
+        "ads keep working for weeks after they stop",
+        "how fast do people forget our commercial",
+        "last week's ad still brings a few sales today"
+      ],
+      "definition": "The idea that an ad's effect carries over into later weeks and fades. In models, each week's value is that week's advertising plus a fixed share of the value from the week before. British researcher Simon Broadbent introduced the term.",
+      "sentence": "With adstock in the model, radio stops looking useless, because half of its sales arrive after the spots end.",
+      "method": "Carry a share of each week's advertising into the next weeks, compare several shares, and show how much of the effect arrives after the spending stops.",
+      "prompt": "Show me adstock with simple numbers. We run radio for a desk fan: 100 points in week 1, 100 in week 2, then nothing. Make a table for eight weeks with a carryover of 30%, 60% and 80%, and mark the weeks that fall under 10 points. Then explain why this matters for a product people buy on the first hot day, and how an analyst would pick the percentage from data.",
+      "use": "chat",
+      "asks": [
+        "we paused tv in may and orders held until june",
+        "should i advertise every month or in bursts",
+        "jingle stuck in heads long after the budget ran out",
+        "how long to wait before judging a radio flight",
+        "memory half life for posters"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Advertising_adstock"
+    },
+    {
+      "title": "Saturation curve",
+      "aka": [
+        "Response curve",
+        "Diminishing returns curve"
+      ],
+      "plain": [
+        "doubling the budget does not double the sales",
+        "at what point is more ad money wasted",
+        "graph that goes up and then flattens"
+      ],
+      "definition": "A chart of sales against ad spend that climbs and then levels off, because each extra dollar brings less than the one before. The slope at your current spend shows what the next dollar is likely to bring.",
+      "sentence": "We're on the flat part of the saturation curve, so another ten thousand would mostly buy us the same people again.",
+      "method": "Work out what each extra step of spending brings in, find where the next dollar stops paying for itself, and say how uncertain the curve is.",
+      "prompt": "Fit a saturation curve in Python from weekly.csv (week, spend, orders) for our paper planner ads. Use SciPy with a Hill function plus a constant for orders that come without ads. Plot the points, the curve and a 90% band from 500 bootstrap samples, and shade the spend levels we have never tried, since the curve is only a guess there. We earn $22 per order before ads: print the weekly spend at which one more order costs more than that, and where our current $2,000 sits.",
+      "use": "code",
+      "asks": [
+        "spent twice as much and got barely more orders",
+        "how high can i push before it stops paying",
+        "is there room to grow on this channel",
+        "same audience sees us nine times a week",
+        "which campaign has headroom left"
+      ]
+    },
+    {
+      "title": "Measurement triangulation",
+      "aka": [
+        "Unified measurement"
+      ],
+      "plain": [
+        "three reports disagree so which one do i believe",
+        "check the ads with more than one method",
+        "combine tests and models and tracking"
+      ],
+      "definition": "Judging marketing by combining methods with different weaknesses: attribution for daily steering, experiments for proof of cause, and marketing mix modeling for the whole budget. Where they agree, act; where they differ, you know what to test.",
+      "sentence": "Measurement triangulation sounds fancy, but for us it means no budget moves on a single number.",
+      "method": "Set the results of each method side by side, say what each can and cannot see, weigh them, and give one verdict with its uncertainty.",
+      "prompt": "One video channel, one quarter, three answers. Platform attribution: a return of 4.1. A regional holdout experiment: 1.6, likely range 0.9 to 2.3. The marketing mix model: 2.2. We break even at 1.8. Use measurement triangulation to write a one-paragraph verdict for Marguerite, who must decide on $120,000. Say how much weight you give each method and why, and which test would shrink the doubt most.",
+      "use": "chat",
+      "asks": [
+        "finance trusts nothing marketing shows them",
+        "agency says 4x and the experiment says barely 2",
+        "is one dashboard enough for a 2 million spend",
+        "blend evidence before we move money",
+        "how do grown up companies judge their advertising"
+      ]
+    },
+    {
+      "title": "Media halo effect",
+      "aka": [
+        "Cross-channel halo"
+      ],
+      "plain": [
+        "online ads ran and the store sold more too",
+        "advertising on one site raises sales somewhere else",
+        "ads for one product lift another"
+      ],
+      "definition": "Sales that an ad causes outside the place where it ran or the product it showed, such as social ads that raise marketplace or store sales. Reports that count only direct clicks miss them.",
+      "sentence": "Turn off social and watch the marketplace, because I think the media halo effect is bigger than anyone admits.",
+      "method": "Look for extra sales in other channels and products while the ads ran, compare with places that had no ads, and add them to the return.",
+      "prompt": "We advertised a kids' microscope on social media for four weeks, only in the north. Online orders there rose from 200 to 260 a week, and toy stores in the north went from 340 to 400. In the south, online orders and stores stayed flat. We spent $9,600 and earn $30 per microscope before ads. Estimate the media halo effect in the stores, then the profit after ads with and without it. What would make you doubt this result?",
+      "use": "chat",
+      "asks": [
+        "our marketplace orders jumped when we were on tiktok",
+        "shops call to restock whenever the podcast airs",
+        "the clicks look poor yet the whole business grew",
+        "did promoting the blender help the toaster",
+        "prove social helps our dealers"
+      ]
+    },
+    {
+      "title": "Return on ad spend",
+      "aka": [
+        "ROAS"
+      ],
+      "plain": [
+        "how many dollars come back for each dollar of ads",
+        "sales from advertising divided by its cost",
+        "is a return of three good or bad"
+      ],
+      "definition": "Revenue credited to ads divided by what the ads cost, so 4 means four dollars of sales per dollar spent. It counts sales, not profit, and it depends on which sales the platform chooses to credit.",
+      "sentence": "A return on ad spend of 3.5 sounded great until the returns came back in a van.",
+      "method": "State which sales are counted and how, subtract refunds, and show profit after ad costs on a separate line.",
+      "prompt": "In March we spent 4,000 dollars on ads for standing desks, and the platform credited them with 14,000 in sales. Since then 2,100 has been refunded. Each desk costs us 55 percent of its price to make and ship. Calculate return on ad spend before and after refunds, then the profit left after ads. List what you had to assume about the credited sales.",
+      "use": "chat",
+      "asks": [
+        "spent 500 on instagram and made 2000",
+        "my agency brags about a 5x",
+        "is 2.5 enough for a jewelry shop",
+        "what number do i look at to know if google shopping is worth it"
+      ],
+      "listed": [
+        "https://www.lovesdata.com/blog/google-ads-glossary/",
+        "https://motionapp.com/library/glossary/"
+      ]
+    },
+    {
+      "title": "Marginal ROAS",
+      "aka": [
+        "mROAS",
+        "Marginal return on ad spend"
+      ],
+      "plain": [
+        "what do I get back from the next dollar of ads",
+        "at what point does spending more stop paying",
+        "the last thousand dollars brought in much less than the first"
+      ],
+      "definition": "The revenue brought in by the next dollar of ad spend, not the average of all dollars. Because the best buyers come first, it usually falls as budgets grow. Marginal CPA is the cost of the next customer.",
+      "sentence": "Our average is still 2.9, but marginal ROAS dropped below one at four thousand a week, so stop there.",
+      "method": "Compare the added result with the added cost for each budget step, and stop where the next step no longer pays for itself.",
+      "prompt": "Weekly tests on a furniture restorer's online course gave these pairs of ad spend and revenue: 1,000 and 5,000; 2,000 and 8,500; 3,000 and 10,600; 4,000 and 11,500 dollars. For each step, show average ROAS and marginal ROAS. The course keeps 50 cents of each dollar before ads. Which weekly budget earns the most profit, and why would the average have fooled us?",
+      "use": "chat",
+      "asks": [
+        "doubled my facebook budget and orders only rose a little",
+        "should i add another thousand or stop here",
+        "first 50 a day was great and the rest is wasted",
+        "how high can i push spending before it turns bad"
+      ]
+    },
+    {
+      "title": "Cohort ROAS",
+      "aka": [
+        "Cohorted ROAS",
+        "ROAS by cohort"
+      ],
+      "plain": [
+        "money back so far from people who joined in march",
+        "do customers from this ad pay off after 30 days",
+        "compare each month's new buyers by what they have spent since"
+      ],
+      "definition": "Revenue from one group of customers, such as everyone an ad brought in during one week, divided by what they cost to win, followed as time passes. Day-7 ROAS counts their first seven days; day-90 ROAS shows whether they keep buying.",
+      "sentence": "Judge the campaign on cohort ROAS at 90 days, since most of our customers don't reorder in the first month.",
+      "method": "Group customers by when and how they were won, divide their revenue so far by their cost at fixed ages, and compare groups only at the same age.",
+      "prompt": "Crop diary app. March cohort: $5,000 of ads, revenue so far $1,500 by day 7, $3,200 by day 30, $5,600 by day 90. April cohort: $5,000 of ads, $2,100 by day 7, $3,400 by day 30. Build a cohort ROAS table. Then estimate April at day 90 in two ways: the same growth ratio as March after day 30, and the same dollar growth. How far can I trust this with only one older cohort?",
+      "use": "chat",
+      "asks": [
+        "i paid 40 bucks per subscriber at 9 dollars monthly when am i even",
+        "early return looks awful should i kill the campaign",
+        "do january signups keep purchasing",
+        "app installs that earn slowly over a quarter",
+        "is week one a good hint of the final figure"
+      ]
+    },
+    {
+      "title": "Break-even ROAS",
+      "aka": [
+        "Break-even return on ad spend",
+        "Breakeven ROAS"
+      ],
+      "plain": [
+        "lowest ad return where I do not lose money",
+        "how much must ads bring back to cover costs",
+        "the point where profit from ads is zero"
+      ],
+      "definition": "The revenue per ad dollar at which a sale's profit exactly pays for the ad that won it. Divide 1 by your contribution margin: keep 40 cents of each dollar before ads and it is 2.5.",
+      "sentence": "With shipping up again our break-even ROAS is 2.6, so a campaign at 2.2 loses money on every order.",
+      "method": "Subtract all costs that come with each sale before ads, divide one by the share that remains, and use that as the floor.",
+      "prompt": "One soup kit sells for 48 dollars. Ingredients cost 17, the box 3, shipping 8, card fees 1.70. What is my break-even ROAS? Show the steps, then redo it for two cases: a 10 percent discount code, and a customer who orders three more times without any new ads. Explain why the target I give the ad platform should sit above the first number.",
+      "use": "chat",
+      "asks": [
+        "my margin is 40 percent so what return do i need",
+        "i sell mugs for 20 that cost me 8 when does advertising hurt",
+        "minimum number to put into the google target field",
+        "sales look good but the bank account shrinks"
+      ]
+    },
+    {
+      "title": "Marketing efficiency ratio",
+      "aka": [
+        "MER",
+        "Blended ROAS",
+        "Media efficiency ratio"
+      ],
+      "plain": [
+        "all our sales divided by all our ad money",
+        "one number for the whole month that no platform can inflate",
+        "total revenue for every marketing dollar"
+      ],
+      "definition": "Total revenue divided by total marketing spend for the same period, with no attempt to credit channels. Acquisition MER uses revenue from new customers only, so loyal buyers cannot hide weak advertising.",
+      "sentence": "Platform numbers went up, the marketing efficiency ratio went down, so we're paying for the same buyers twice.",
+      "method": "Divide all revenue by all marketing cost for the same period, use one fixed definition of cost, and track the trend.",
+      "prompt": "Write a Postgres query for our weekly marketing efficiency ratio. Tables: orders(id, customer_id, created_at, net_revenue) and spend(day, channel, amount). Return one row per ISO week for the last 26 weeks with total revenue, total spend, MER, revenue from first-time customers, and acquisition MER. Weeks with no spend must show null, not an error. Join pre-aggregated weeks so rows don't multiply. Give me a tiny seed dataset with the expected output by hand, so I can check it.",
+      "use": "code",
+      "asks": [
+        "add up google meta and tiktok spend against the shopify total",
+        "every platform claims the same order so what is the truth",
+        "one simple ratio for my monday meeting",
+        "is my advertising as a whole healthy this month"
+      ],
+      "listed": [
+        "https://motionapp.com/library/glossary/",
+        "https://mhigrowthengine.com/blog/dtc-marketing-glossary/"
+      ]
+    },
+    {
+      "title": "Upper-funnel and lower-funnel metrics",
+      "aka": [
+        "Upper-funnel metrics",
+        "Lower-funnel metrics",
+        "Top-of-funnel metrics",
+        "Bottom-of-funnel metrics"
+      ],
+      "plain": [
+        "which numbers show attention and which show sales",
+        "are more people hearing about us or are more people buying",
+        "early signs versus final results"
+      ],
+      "definition": "Upper-funnel metrics show whether people notice and remember you: reach, video views, brand searches. Lower-funnel metrics show whether they act: leads, purchases, cost per sale. Each kind judges a different job.",
+      "sentence": "You're judging a radio spot by lower-funnel metrics after nine days, which is like weighing seeds and asking for tomatoes.",
+      "method": "Sort the measures into attention and action, and judge each piece of marketing only by the group that matches its job.",
+      "prompt": "Sort these for a community theater's monthly report: poster views, ticket sales, people who searched for the theater by name, group booking requests, trailer watch time, cost per ticket sold, newsletter sign-ups, full houses. Use two columns, upper-funnel metrics and lower-funnel metrics, and flag any that could sit in the middle. Then pick the three the director should see every month.",
+      "use": "chat",
+      "asks": [
+        "millions of views but nothing in the till",
+        "what do i report for a video meant to introduce us",
+        "my manager judges the tv spot by same day orders",
+        "which stats belong to strangers and which to buyers"
+      ],
+      "listed": [
+        "https://haus.io/glossary"
+      ]
+    },
+    {
+      "title": "Cost per acquisition",
+      "aka": [
+        "CPA",
+        "Cost per action",
+        "Cost per conversion",
+        "Cost per order"
+      ],
+      "plain": [
+        "how much ad money it takes to get one buyer",
+        "what am I paying for each sign-up",
+        "price of winning a single order"
+      ],
+      "definition": "Ad spend divided by the number of results it produced, where the result is an order, a sign-up or another action you define. Cost per inquiry is the same sum for people who only ask for information.",
+      "sentence": "Cost per acquisition looks lower on the second campaign because it counts a downloaded brochure as a customer.",
+      "method": "Define exactly which action counts as a result, divide the full cost by it, and compare only campaigns that use the same definition.",
+      "prompt": "Which campaign should a school bus driver training center keep? A: 1,800 dollars, 90 inquiries, 6 paid enrollments. B: 1,500 dollars, 25 inquiries, 10 paid enrollments. Compare cost per inquiry and cost per acquisition, where an acquisition is a paid enrollment worth 950 dollars. Explain the result to an owner who loves campaign A because \"the phone never stops\".",
+      "use": "chat",
+      "asks": [
+        "paid 300 for ads and got 12 orders",
+        "is 25 dollars to win a client too much",
+        "how much does each new gym member cost me",
+        "google charges me more for every booking than last year"
+      ],
+      "caution": "It counts results, not their quality or later value. Check what those customers do next.",
+      "listed": [
+        "https://learn.microsoft.com/pt-pt/xandr/industry-reference/online-advertising-and-ad-tech-glossary",
+        "https://wingify.com/glossary/"
+      ]
+    },
+    {
+      "title": "Profit on ad spend",
+      "aka": [
+        "POAS"
+      ],
+      "plain": [
+        "are the ads making money after product costs",
+        "revenue looks great but i earn nothing",
+        "profit for each dollar of advertising"
+      ],
+      "definition": "Gross profit from sales that ads brought in, divided by what the ads cost. Above 1, the ads earn more than they cost; below 1, they lose money. ROAS uses revenue instead, so it can hide thin margins.",
+      "sentence": "The ad with the best ROAS came last once we looked at profit on ad spend.",
+      "method": "Replace revenue with gross profit when judging ads, list the costs included, and rank campaigns by what they earn for each dollar spent.",
+      "prompt": "Two ads, $1,000 each. Ad A sold $5,000 of tile adhesive at a 15% gross margin. Ad B sold $2,800 of tile tools at 55%. Calculate ROAS and profit on ad spend for both, and say which one to cut and why the ad account recommends the opposite. Then recalculate with another 6% of revenue lost to shipping and card fees.",
+      "use": "chat",
+      "asks": [
+        "ad manager says 5x yet my bank balance shrinks",
+        "cheap glue sells loads and leaves pennies",
+        "which campaign should i cut if margins differ",
+        "tell the bidding system about my costs",
+        "what's left once the goods are paid for"
+      ]
+    }
+  ]
+}

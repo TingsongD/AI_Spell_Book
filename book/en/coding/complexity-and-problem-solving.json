@@ -1,0 +1,835 @@
+{
+  "topic": "Complexity and problem solving",
+  "art": "chart",
+  "entries": [
+    {
+      "title": "Algorithm",
+      "aka": [],
+      "plain": [
+        "exact steps that anyone could follow and get the same result",
+        "a recipe the computer follows to solve something",
+        "write down how to do it so there is no guessing"
+      ],
+      "definition": "A clear, finite list of steps that solves a problem, so exact that a machine or a stranger could follow it. A program is one or more of them written in a language computers understand.",
+      "sentence": "Before you write any code, explain your algorithm to me as if I had to do it with paper and a pencil.",
+      "method": "Write the solution as numbered steps with no gaps, turn every decision into a yes-or-no question, and check the steps on an awkward example.",
+      "prompt": "Turn the way our librarian shelves returned books into an algorithm a new helper can follow without thinking. Picture books go in the low bins, everything else goes by the label on the spine, very big books lie flat on the end shelf, and damaged ones go to Yara's desk. Number the steps and make each decision a yes-or-no question. Then try to break it with three awkward books, and repair the steps that fail.",
+      "use": "chat",
+      "asks": [
+        "how does tiktok choose the next clip in simple words",
+        "teacher asks for a flowchart of making tea",
+        "long division as instructions for a robot",
+        "what does the computer actually do to sort my mail"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://github.com/ephraimduncan/awesome-developer-dictionary"
+      ]
+    },
+    {
+      "title": "Big O notation",
+      "aka": [
+        "Big O"
+      ],
+      "plain": [
+        "how much slower does it get when I have ten times more data",
+        "what does O of n mean next to this function",
+        "will this still work with a million users"
+      ],
+      "definition": "A short way to say how the work grows as the input grows. O(1) stays the same, O(n) doubles when the data doubles, and O(n squared) becomes four times as much. It ignores exact seconds.",
+      "sentence": "In Big O terms you've gone from n squared to n, which is why the page doesn't freeze anymore.",
+      "method": "State how the time and memory of each function grow with the size of the input, explain it in one plain sentence, and point out the worst one.",
+      "prompt": "Above each function in reports.py, add a comment with its Big O and one plain sentence on why. Watch for hidden loops: \"in\" on a list, sorting, and strings built with += in a loop. Our van rental has 2,000 bookings today and expects 200,000. Tell me which two functions will hurt first, roughly how much slower they will get, and improve only those.",
+      "use": "code",
+      "asks": [
+        "interviewer asked about n squared and I froze",
+        "two nested loops over customers how bad",
+        "compare log n with n on a chart",
+        "does doubling my contacts double the wait"
+      ],
+      "caution": "It describes growth, not speed. For small inputs, a method with a worse Big O can still be faster.",
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Time complexity",
+      "aka": [
+        "runtime complexity"
+      ],
+      "plain": [
+        "how the waiting grows when the list gets longer",
+        "it was fine with 300 rows but hangs with 9,000",
+        "count the steps and not the seconds"
+      ],
+      "definition": "How the number of steps grows as the input gets bigger, usually written in Big O notation. It tells you whether code that is fine with a hundred rows will still be usable with a million.",
+      "sentence": "The time complexity is quadratic, so ten times more riders means a hundred times more work.",
+      "method": "Work out how the number of steps grows with the input size, name the slowest part, and suggest a version that grows more slowly.",
+      "prompt": "What is the time complexity of this, and can it be better?\n\nfor a in riders:\n    for b in riders:\n        if a.id != b.id and a.stop == b.stop:\n            pairs.append((a, b))\n\nriders holds everyone in our carpool app: 300 now, 9,000 next year. Compare the steps before and after your change, and time both versions with made-up riders.",
+      "use": "code",
+      "asks": [
+        "leetcode says limit exceeded",
+        "homework analyze this function with three loops",
+        "report took 2 seconds in june and 3 minutes now",
+        "which of these two methods grows slower"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/"
+      ]
+    },
+    {
+      "title": "Space complexity",
+      "aka": [
+        "memory complexity"
+      ],
+      "plain": [
+        "how much memory it needs when the data gets bigger",
+        "the program dies because it loads everything at once",
+        "can it run without keeping the whole file in memory"
+      ],
+      "definition": "How much memory a method needs as the input grows. Often people count only the extra memory, called auxiliary space, on top of the input itself. A fast method may be useless if it needs more memory than you have.",
+      "sentence": "Reading the file line by line brings the space complexity down to constant, so the small server can cope.",
+      "method": "Keep memory use flat however large the input gets: read in pieces, write as you go, and report the peak memory you measured.",
+      "prompt": "The nightly export dies at about 3 million rows of wind farm readings because it runs out of memory. Find where export.py holds everything at once and give the space complexity of each step. Then make memory stay flat: read in chunks, write as you go, no complete list anywhere. Show me the peak at 10,000 and 1 million rows.",
+      "use": "code",
+      "asks": [
+        "ram fills up when I open the 9 gb log",
+        "can this be done in place without another array",
+        "phone kills my app because it hoards pictures",
+        "recursion depth eats the stack how much"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/",
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Constant time",
+      "aka": [
+        "O(1)",
+        "constant-time"
+      ],
+      "plain": [
+        "takes just as long for ten items as for ten million",
+        "the size of the list makes no difference to the speed",
+        "answer right away without searching through anything"
+      ],
+      "definition": "The cost of an operation that does not grow with the amount of data. Reading an array element by index is the usual example; looking up a key in a hash map is constant on average.",
+      "sentence": "The lookup is constant time, so stop worrying about how many members we have and look at the network instead.",
+      "method": "Make this operation take the same time however much data there is, for example by direct lookup, and tell me if that holds always or on average.",
+      "prompt": "Java. At every door beep, isInside(String badgeId) loops through an ArrayList of about 40,000 badges. Make it constant time on average. The nightly report still needs the badges in the order people came in, so use a LinkedHashSet. Show the change, then time the old and new version with 1,000, 10,000 and 100,000 badges and print a small table.",
+      "use": "code",
+      "asks": [
+        "badge check at the door gets slower as we add employees",
+        "why is a dictionary faster than looping over a list",
+        "get the last element instantly",
+        "will this still be quick with a million users"
+      ],
+      "caution": "It means \"does not grow\", not \"fast\". A fixed cost of two seconds is constant too."
+    },
+    {
+      "title": "Logarithmic time",
+      "aka": [
+        "O(log n)"
+      ],
+      "plain": [
+        "twice the data costs only one more step",
+        "throw away half of what is left each time",
+        "still quick when the list is a thousand times longer"
+      ],
+      "definition": "Cost that rises by about one step each time the amount of data doubles, because every step rules out half or another fixed share of what remains. Binary search in sorted data works this way.",
+      "sentence": "The index answers in logarithmic time, so the table can keep growing without anyone noticing.",
+      "method": "Use the sorted order of the data to rule out a large share at every step, and count the steps at two sizes to prove it.",
+      "prompt": "Python. find_ticket(n) walks through 1.2 million repair ticket numbers from the first one every time, although the list is sorted. Rewrite it in logarithmic time with the bisect module. It returns the position, or None if the number isn't there, so watch for an index past the end. Test the first, the last, a missing one and an empty list. Also write the search by hand once and count its steps for 1,000 and 1,000,000 tickets, so I can see roughly 10 against 20.",
+      "use": "code",
+      "asks": [
+        "look up a name in a million-line phone book without reading it all",
+        "guess a number between 1 and 1000 in ten tries",
+        "next bus after 14:05 from a gigantic timetable",
+        "why do database indexes stay quick as tables grow"
+      ]
+    },
+    {
+      "title": "Linear time",
+      "aka": [
+        "O(n)"
+      ],
+      "plain": [
+        "double the list, double the wait",
+        "look at every item once and be done",
+        "one walk through the data from start to end"
+      ],
+      "definition": "Cost that grows in step with the amount of data: twice as many items take about twice as long. Reading through a list once is typical, and often the best possible when every item matters.",
+      "sentence": "Every reading has to be looked at once, so linear time is as good as it gets here.",
+      "method": "Solve this in one pass over the data, with no search through the list inside the loop, and explain why a single pass is enough.",
+      "prompt": "prices is a JavaScript array with one tea auction price per minute, in cents. I buy once and sell once later. My current code compares every pair of entries and needs half a minute for 200,000 of them. Rewrite it in linear time with one pass and no extra array. Return both positions and the gain, or null if prices only fall. Explain in two sentences why one pass can't miss the best pair.",
+      "use": "code",
+      "asks": [
+        "can this be solved with a single loop",
+        "biggest number in an unsorted array",
+        "ten times more customers means ten times longer, is that ok",
+        "get rid of the second loop inside my loop"
+      ]
+    },
+    {
+      "title": "Quadratic time",
+      "aka": [
+        "O(n²)",
+        "O(n^2)"
+      ],
+      "plain": [
+        "ten times more data takes a hundred times longer",
+        "a loop inside a loop over the same list",
+        "fine with fifty rows and hopeless with fifty thousand"
+      ],
+      "definition": "Cost that grows with the square of the input: twice as much data takes about four times as long. It usually comes from comparing every item with every other, as in nested loops.",
+      "sentence": "That's quadratic time hiding in an innocent little includes() call inside the map.",
+      "method": "Find loops that compare everything with everything, estimate the time at real data size, and replace them with a lookup table or a sort where possible.",
+      "prompt": "This Python takes 40 seconds for 20,000 payments and 20,000 refunds. Next month we'll have ten times as many of both.\nfor p in payments:\n    for r in refunds:\n        if r[\"payment_id\"] == p[\"id\"]:\n            pairs.append((p, r))\nExplain why quadratic time turns that into more than an hour. Rewrite it with a dictionary; one payment can have several refunds. Check that both versions give the same pairs, then time the new one at 200,000.",
+      "use": "code",
+      "asks": [
+        "comparing every customer with every other customer never finishes",
+        "worked in testing but froze with real data",
+        "for inside another for is killing my script",
+        "remove duplicates from a huge spreadsheet quickly"
+      ]
+    },
+    {
+      "title": "Exponential time",
+      "aka": [
+        "O(2^n)"
+      ],
+      "plain": [
+        "every extra item doubles the work",
+        "trying all combinations takes longer than a lifetime",
+        "a tiny bit more input and the program never ends"
+      ],
+      "definition": "Cost that is multiplied by a fixed factor, often two, with each extra item. Small inputs run quickly, but a few dozen items can mean years of computing. Trying every combination is the typical cause.",
+      "sentence": "Exponential time means the 30-item demo tells you nothing about the 60-item customer.",
+      "method": "Estimate how the running time grows with each extra item, and replace trying everything by a smarter exact method or a good approximation.",
+      "prompt": "My Python program picks spare parts for a bus depot truck: the highest value with a total under 900 kg. It tries every combination, and 25 parts take 3 seconds. How long would 40 take? Explain exponential time using my numbers. Then solve it with dynamic programming, since all weights are whole kilograms, and check both versions against each other on 50 random lists of 15 parts.",
+      "use": "code",
+      "asks": [
+        "my script tests all subsets and dies at 40 things",
+        "password with one more letter is so much harder to guess",
+        "recursive fibonacci stalls around 45",
+        "pack a truck in the best way out of many options"
+      ]
+    },
+    {
+      "title": "Combinatorial explosion",
+      "aka": [],
+      "plain": [
+        "too many combinations to check every one",
+        "add one more option and the total goes crazy",
+        "every size times every color times every lid"
+      ],
+      "definition": "What happens when each new option multiplies the number of combinations, so the total soon becomes far too large to check one by one. Ten yes-or-no settings already give 1,024 combinations.",
+      "sentence": "One more lid option sounds harmless, but with this combinatorial explosion it adds almost a thousand products to photograph.",
+      "method": "Count how many combinations my options create, warn me when checking them all is unrealistic, and suggest a smaller set that still covers the important mixes.",
+      "prompt": "Our insulated lunch box comes in 6 colors, 4 sizes, 3 lids, 5 straps and 8 name labels, and the school principal wants every version tested. Show the combinatorial explosion: multiply it out, then add one more option with 4 choices. After that, suggest a sensible test plan that covers every pair of options at least once, and estimate how many boxes it needs. Write it so the principal can follow.",
+      "use": "chat",
+      "asks": [
+        "password with 12 characters how many tries",
+        "test each browser with each language and each plan",
+        "chess positions after ten moves",
+        "menu builder with toppings gives billions of pizzas"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://luzkan.github.io/smells"
+      ]
+    },
+    {
+      "title": "Worst case",
+      "aka": [
+        "worst-case complexity"
+      ],
+      "plain": [
+        "how bad can it get on an unlucky day",
+        "the most steps it could ever need",
+        "plan for the slowest input and not the usual one"
+      ],
+      "definition": "The most work a method can ever need for a given input size. It is compared with the best case, when you are lucky, and the average case, what you can usually expect. Safety and response times are planned around it.",
+      "sentence": "On average it takes three steps, but in the worst case it walks the whole list, and that's what the alarm system has to survive.",
+      "method": "For each approach, give the best, average and worst amount of work, say what input causes the worst one, and how likely that is here.",
+      "prompt": "Compare three ways to find a customer: reading a list from the top, binary search in a sorted list, and a hash map. For each, give the best, average and worst case in plain words and in Big O. Use our 1 million hearing aid customers as the example, and turn each into a rough number of steps. Which worst case could really happen to us, and which is mostly theory?",
+      "use": "chat",
+      "asks": [
+        "ambulance app must answer within 1 second no matter what",
+        "quick method that sometimes takes ages",
+        "item is at the very end of the array",
+        "hacker sends data chosen to slow my server"
+      ],
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Amortized complexity",
+      "aka": [
+        "amortized analysis",
+        "amortized cost"
+      ],
+      "plain": [
+        "mostly cheap with one expensive step now and then",
+        "spread the cost of a rare slow operation over all the quick ones",
+        "what does each call cost on average in the long run"
+      ],
+      "definition": "The average cost per operation over a long run of operations, even if a few of them are slow. Adding to a growing array is cheap this way, because the rare big copies are spread over many quick additions.",
+      "sentence": "The push that resizes is slow, but the amortized cost is constant, so nobody notices over a million of them.",
+      "method": "Work out the average cost per operation over a long series, report the single worst operation separately, and explain where the rare expensive steps come from.",
+      "prompt": "Show me amortized complexity with an experiment in Python. Write class GrowingArray on top of a fixed-size list. Version one doubles its size when full; version two adds ten slots. Append 20,000 numbers to each and count the elements copied, in total and in the single worst append. Explain why doubling stays below two copies per append while the other one doesn't.",
+      "use": "code",
+      "asks": [
+        "why does push_back freeze once in a while",
+        "vector doubles its memory, is that not wasteful",
+        "one insert in a thousand takes forever",
+        "who pays when the hash table has to grow"
+      ],
+      "caution": "An average hides the slow moments. For real-time work such as audio or motor control, look at the worst single operation."
+    },
+    {
+      "title": "Space-time trade-off",
+      "aka": [
+        "time-space tradeoff",
+        "space-time tradeoff"
+      ],
+      "plain": [
+        "use more memory to get answers faster",
+        "save results so you do not work them out twice",
+        "smaller storage but slower, or bigger and quicker"
+      ],
+      "definition": "The choice between using more memory to save time and using more time to save memory. Caches, indexes and precomputed tables spend memory for speed; compression usually does the opposite.",
+      "sentence": "It's a plain space-time trade-off: two extra gigabytes, or everybody waits a second longer per search.",
+      "method": "Compare a version that stores more with one that calculates more, estimate memory and time for each, and recommend one under the given limits.",
+      "prompt": "A Go service answers \"how far is it from stop A to stop B\" for 300 bus stops. Each answer runs Dijkstra and takes 8 ms, and at rush hour we get 900 requests a second. The server has 128 MB of memory, and the network changes about once a week. Weigh the space-time trade-off between computing every time, caching pairs that were asked, and storing all 90,000 pairs. Then build the one you recommend, with a way to refresh it.",
+      "use": "code",
+      "asks": [
+        "keep thumbnails on disk or make them fresh on request",
+        "cache makes my app snappy but ram is full",
+        "zip the files or leave them quick to open",
+        "is an additional index worth the disk"
+      ]
+    },
+    {
+      "title": "NP-hard",
+      "aka": [],
+      "plain": [
+        "a puzzle so hard that nobody knows a fast perfect method",
+        "stop looking for the perfect schedule and take a good one",
+        "no quick way is known to be sure it is the best answer"
+      ],
+      "definition": "At least as hard as every problem in NP, the family of problems whose answers are quick to check. Nobody knows a method for these that is always both fast and exact. NP-complete means NP-hard and also in NP itself.",
+      "sentence": "Planning shifts with all these rules is NP-hard, so let's agree on what counts as good enough.",
+      "method": "Tell me honestly if no fast exact method is known for this problem. Then offer a good practical method and say how close to the best it gets.",
+      "prompt": "Before I promise my boss a perfect plan: 60 drivers, 140 van trips, rest breaks, license types and home towns. Is this NP-hard, and what does that mean for us in practice? Name the known problem it resembles. Then lay out three realistic paths: an exact solver with a time limit, a good shortcut method, or dropping one rule. What could I honestly promise with each, in quality and in waiting time?",
+      "use": "chat",
+      "asks": [
+        "timetable for 40 teachers won't finish computing",
+        "packing a truck perfectly takes forever",
+        "professor says prove it by reduction",
+        "p versus np million dollar prize",
+        "is there any use in searching for a quicker exact solver"
+      ],
+      "caution": "NP-hard does not mean hopeless. Small or well-behaved cases can often be solved exactly with a good solver.",
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Halting problem",
+      "aka": [],
+      "plain": [
+        "can a program tell whether another program will ever stop",
+        "why no tool can always spot an endless loop",
+        "is it stuck forever or just slow"
+      ],
+      "definition": "The proven fact that no program can look at every possible program and its input and always say whether it will finish or run forever. It is why no tool can catch every endless loop in advance.",
+      "sentence": "You're asking me to solve the halting problem, so let's settle for a ten-second time limit instead.",
+      "method": "Do not promise to detect every endless loop in advance. Add limits on time and steps, and report clearly when one is reached.",
+      "prompt": "Bogdan wants our clinic booking tool to read any customer script and say, before running it, whether it will ever finish. I think the halting problem rules that out. Help me reply. Give a short argument without symbols, a five-line script whose ending nobody can prove for every number (use the Collatz rule), and what we can do instead, such as time limits or a small language with only fixed loops. Friendly, under 220 words.",
+      "use": "chat",
+      "asks": [
+        "alan turing proof homework",
+        "my student wants to write a checker that detects infinite loops",
+        "will this while ever finish",
+        "antivirus can't be perfect is there a proof"
+      ],
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Brute force",
+      "aka": [
+        "exhaustive search"
+      ],
+      "plain": [
+        "just try every possibility until one works",
+        "check all the combinations instead of being smart",
+        "the simple slow way that never misses the answer"
+      ],
+      "definition": "Solving a problem by trying every possibility and keeping the ones that work. It is easy to write and never misses the best answer, but it becomes hopeless when the number of possibilities explodes.",
+      "sentence": "There are only twenty thousand options, so brute force will finish before you've poured your tea.",
+      "method": "Try every possible option and keep the best. First tell me how many there are and roughly how long that will take.",
+      "prompt": "Use brute force on this one, since the numbers are small. Three helpers at the village hall share nine jobs, lasting 25, 40, 15, 60, 35, 20, 45, 30 and 50 minutes. Try all 19,683 ways to hand them out, and print every split in which the busiest helper finishes as early as possible. Plain Python, nothing clever.",
+      "use": "code",
+      "asks": [
+        "forgot the 3 digit code of my suitcase",
+        "password cracker how long for 8 letters",
+        "solve the word scramble by testing each order",
+        "for small inputs just loop over all pairs"
+      ],
+      "caution": "In security, the same words mean guessing passwords or keys by trying them all.",
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Divide and conquer",
+      "aka": [
+        "Bisect it",
+        "Binary search the bug"
+      ],
+      "plain": [
+        "break a big problem into halves and solve each one",
+        "cut the search in half every time until I find the bad change",
+        "solve the small pieces and then put them together"
+      ],
+      "definition": "Splitting a problem into smaller ones of the same kind, solving each, then combining the results. When hunting a bug, people say \"bisect it\": test the middle point and keep only the half where the bug must be.",
+      "sentence": "It worked on the first and it's broken today, so divide and conquer: test the commit in the middle.",
+      "method": "Split the problem in half, find out which half contains the answer, and repeat. Or solve the parts separately and show how the results combine.",
+      "prompt": "Checkout worked on December 1 and is broken today, with 180 commits in between. Use divide and conquer: run git bisect with a script that builds the app, places one test order for work gloves and exits 0 if the total is right. Skip commits that don't build. When you find the bad one, show its diff, explain the cause in two sentences and propose a fix. If the test gives different answers on the same commit, stop and tell me.",
+      "use": "code",
+      "asks": [
+        "find which of 200 plugins crashes wordpress",
+        "count a huge pile of coins with five friends",
+        "which half of my prompt causes the weird answer",
+        "recursion homework splitting an array in the middle"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/",
+        "https://xlinux.nist.gov/dads/terms.html"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        },
+        {
+          "field": "tech",
+          "topic": "Troubleshooting method"
+        }
+      ]
+    },
+    {
+      "title": "Greedy algorithm",
+      "aka": [
+        "greedy",
+        "greedy approach"
+      ],
+      "plain": [
+        "always take the best looking option right now and never go back",
+        "grab the biggest piece first",
+        "quick choices one step at a time without planning ahead"
+      ],
+      "definition": "A method that takes the best-looking choice at each step and never goes back. It is fast and simple. For some problems it gives the perfect answer; for others it walks past a better one.",
+      "sentence": "Taking the shortest job first is a greedy algorithm, and for average waiting time it happens to be perfect.",
+      "method": "Build the answer by taking the best available choice at each step. Say whether that always gives the best result here, and show a case where it fails if it does not.",
+      "prompt": "One village hall, too many requests. Write a greedy algorithm in Ruby that accepts as many bookings as possible in a day: always take the one that ends earliest and doesn't overlap the last accepted one. Explain why that rule gives the highest count. Then show me a small example where being greedy fails, because bookings pay different prices. Test bookings that touch, such as 10 to 11 and 11 to 12.",
+      "use": "code",
+      "asks": [
+        "cashier gives change with largest coin first",
+        "book the most meetings in one room by earliest finish",
+        "fill my backpack by best value per kilo",
+        "why does picking the cheapest flight each leg cost more overall"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://www.knime.com/blog/data-science-glossary"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Planning and optimization"
+        }
+      ]
+    },
+    {
+      "title": "Dynamic programming",
+      "aka": [
+        "DP"
+      ],
+      "plain": [
+        "solve the small versions first and reuse their answers",
+        "stop working out the same thing again and again",
+        "fill in a table row by row until I reach the full answer"
+      ],
+      "definition": "Solving a problem by breaking it into smaller ones that repeat, solving each only once and reusing the answers. Filling a table from the smallest case up is called tabulation; starting from the top and caching is memoization.",
+      "sentence": "The slow version recalculates the four-kilo wheel a thousand times, so this is a job for dynamic programming.",
+      "method": "Break the problem into smaller versions of itself, solve each one once, store the answers in a table, and show how the final answer was built.",
+      "prompt": "Cheese maker Lucinda sells pieces at fixed prices: 1 kg for $9, 2 kg for $20, 3 kg for $32, 4 kg for $41 and 5 kg for $55. How should she cut a 12 kg wheel to earn the most? Solve it in Python with dynamic programming, from the smallest wheel up. Print the table row by row, say which smaller question each row answers, and give the actual cuts, not only the total. Then count how many repeated calls the plain recursive version would make.",
+      "use": "code",
+      "asks": [
+        "fewest coins for 63 cents with odd coin values",
+        "how many ways to climb ten stairs homework",
+        "my recursive fibonacci never finishes at 50",
+        "pack a suitcase for the most value with a weight limit using a grid"
+      ],
+      "caution": "The name says little about what it does. It has nothing to do with dynamic websites or dynamic typing.",
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Memoization",
+      "aka": [
+        "memoisation",
+        "memoize"
+      ],
+      "plain": [
+        "remember the answer so you don't work it out again",
+        "the same question should be instant the second time",
+        "save results by what was asked"
+      ],
+      "definition": "Saving the result of a function for each set of inputs, so that asking again returns the saved answer at once. It is safe only when the same inputs always give the same result, or when old results are cleared in time.",
+      "sentence": "Memoize the price lookup, since we ask for the same six products on every page.",
+      "method": "Save results by their inputs so repeated calls return at once. Limit how many are kept, and clear them when the underlying data changes.",
+      "prompt": "slotsFor(clinicId, date) takes 300 milliseconds, and our clinic booking tool calls it 40 times per page with the same few values. Memoize it in TypeScript, with both arguments in the key. A new booking makes old answers wrong, so add clear(clinicId). Keep 500 entries at most, never save an error, and test that both rules hold.",
+      "use": "code",
+      "asks": [
+        "function gets called with 5 a thousand times",
+        "expensive tax lookup with identical arguments",
+        "what does the lru_cache line above a python function do",
+        "is usememo the same idea"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Backtracking",
+      "aka": [],
+      "plain": [
+        "try something and undo it if it leads nowhere",
+        "go back to the last choice when I get stuck",
+        "fill in a puzzle and erase the wrong guesses"
+      ],
+      "definition": "Building a solution one choice at a time and undoing the last choice whenever it leads to a dead end. It is how many programs solve sudoku, seating plans and mazes.",
+      "sentence": "When a seat leads nowhere, backtracking lifts that child out and tries the next one.",
+      "method": "Build the answer one choice at a time, check the rules after each, and undo the last choice when nothing fits. Say clearly if no solution exists.",
+      "prompt": "Twelve children, six double seats, and a list of pairs who can't sit together. Write a backtracking solver in Python for our school bus driver. Seat the children one by one, and when nobody fits, undo the last choice and try the next. Check the rules as early as possible, so bad starts are dropped quickly. Print the first plan that works and how many choices were undone. If there's no plan, say which pair caused the most trouble.",
+      "use": "code",
+      "asks": [
+        "place eight queens on a chess board homework",
+        "sudoku program puts 7 then removes it",
+        "generate all seatings but drop bad ones early",
+        "word search in a letter grid with recursion"
+      ],
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Two pointers",
+      "aka": [
+        "two-pointer technique"
+      ],
+      "plain": [
+        "walk through a list from both ends at once",
+        "two markers that move toward each other",
+        "find a pair in a sorted list without a double loop"
+      ],
+      "definition": "A technique that keeps two positions in a sequence, moving toward each other or one after the other, depending on what is found. It often replaces a nested loop with a single pass.",
+      "sentence": "The list is already sorted, so use two pointers and skip the hash map.",
+      "method": "Scan the data with two positions that move by a clear rule, explain why each move can't skip the right answer, and avoid nested loops.",
+      "prompt": "Coach me on two pointers for a Java interview. Give me one problem at a time: first finding a pair with a given sum in a sorted array, then removing duplicates in place, then something harder of your choice. Let me answer before you show any code. When I'm stuck, hint at which position should move and why that's safe. After each solution, check empty input, equal values and the time it takes.",
+      "use": "chat",
+      "asks": [
+        "which two prices add up to exactly 50",
+        "check if a word reads the same backwards",
+        "combine my january and february logs in order",
+        "practice coding interview questions about arrays"
+      ]
+    },
+    {
+      "title": "Sliding window",
+      "aka": [
+        "moving window"
+      ],
+      "plain": [
+        "move a frame along the data and update only the edges",
+        "the busiest half hour of the day",
+        "add the new one and drop the old one"
+      ],
+      "definition": "A technique that keeps a range over consecutive items and moves it along, adding what enters and removing what leaves. The sum or count stays up to date without starting over at each position.",
+      "sentence": "The spam filter keeps a sliding window over the last minute of messages and adjusts its count as they come and go.",
+      "method": "Keep a running result for a range that moves along the data, and update it only with the items that enter and leave.",
+      "prompt": "A public pool counts the people entering each minute, so one day is a list of 1,440 numbers. Write a Rust function that finds the busiest 30 minutes with a sliding window: one running total, add the new minute, subtract the oldest. Return the start minute and the total. The earliest wins a tie. A list shorter than 30 returns None.",
+      "use": "code",
+      "asks": [
+        "longest stretch of text without a repeated letter",
+        "rolling seven day total of visitors",
+        "highest rainfall in any three days in a row",
+        "average of the last 100 readings without adding them all again"
+      ],
+      "caution": "In networking, the same name means a rule for how much data may be sent before a confirmation arrives."
+    },
+    {
+      "title": "Prefix sum",
+      "aka": [
+        "cumulative sum",
+        "running total"
+      ],
+      "plain": [
+        "add things up once so any range can be answered straight away",
+        "total between day forty and day seventy-five without adding it all again",
+        "each number holds the sum of everything before it"
+      ],
+      "definition": "A list in which each position holds the total of everything up to that point. The sum of any range is then one subtraction, instead of adding every item again.",
+      "sentence": "Build the prefix sums once at startup, and each \"how much snow fell between these dates\" is a single subtraction.",
+      "method": "Calculate running totals once, then answer each question about a range by subtracting two of them. Check the first item, the last item and an empty range.",
+      "prompt": "\"How much snow fell between day 40 and day 75?\" Ski patroller Viktor asks questions like that thousands of times over ten years of daily figures, and adding it up each time is slow. In C++, build a prefix sum array once and answer each question with one subtraction. Start the array with a zero, so the first day needs no special case. Test a single day, the full range, and a start later than the end.",
+      "use": "code",
+      "asks": [
+        "sum from index 3 to 9 a million times",
+        "subarray that adds to k",
+        "sales from march 5 to april 2 instantly",
+        "integral image for box blur",
+        "running balance trick for interviews"
+      ],
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Precomputation",
+      "aka": [
+        "precomputing"
+      ],
+      "plain": [
+        "do the hard work beforehand so answers are quick later",
+        "calculate it at night and only read it during the day",
+        "prepare totals in advance"
+      ],
+      "definition": "Calculating results or helper data before anyone asks, so later questions can be answered quickly from what is stored. It pays off when the data changes rarely but is read often.",
+      "sentence": "Moving that into a nightly precomputation took the page from six seconds to nothing you'd notice.",
+      "method": "Move heavy repeated calculation to a step that runs ahead of time, store the result, and say when and how it gets updated.",
+      "prompt": "Every book page in our library app shows \"people who borrowed this also borrowed\". Working that out takes four seconds, and we have 60,000 books. Use precomputation with TypeScript and PostgreSQL: a nightly job writes the top five for each book into its own table, and the page reads one row. New results replace old ones in a single step, so nobody sees a half-filled table. What should a book added this morning show, and what if the job fails one night?",
+      "use": "code",
+      "asks": [
+        "dashboard adds up ten years of rows for every visitor",
+        "build the search index before opening time",
+        "work out every delivery price the evening before",
+        "same heavy calculation runs on each page load"
+      ]
+    },
+    {
+      "title": "In-place algorithm",
+      "aka": [
+        "in-place"
+      ],
+      "plain": [
+        "change the list itself without making a second one",
+        "almost no extra memory needed",
+        "reuse the same space for the result"
+      ],
+      "definition": "A method that turns the input into the output within the same memory, using only a small extra amount that hardly depends on the size of the data. The original data is overwritten.",
+      "sentence": "Heapsort is in-place, which is why it fits on that little board and our merge sort didn't.",
+      "method": "Transform the data within its own memory with only a few extra variables, never overwrite something still needed, and warn callers that the original is lost.",
+      "prompt": "C99 on a controller with 2 KB of RAM. uint8_t buf[1024] holds ice temperature samples, and 0 means the sensor dropped out. Write an in-place algorithm, size_t drop_zeros(uint8_t *buf, size_t n), that removes the zeros, keeps the order and returns the new length. One pass, no malloc, no second array. Test all zeros, no zeros, n = 0, and a zero at each end.",
+      "use": "code",
+      "asks": [
+        "arduino has no room for another buffer",
+        "reverse an array without a copy",
+        "flip a photo without needing double the ram",
+        "my file is so big that duplicating it crashes"
+      ]
+    },
+    {
+      "title": "Heuristic",
+      "aka": [
+        "rule of thumb"
+      ],
+      "plain": [
+        "a good guess that is right most of the time",
+        "simple points to spot the urgent messages",
+        "quick way that usually works but no promises"
+      ],
+      "definition": "A practical shortcut that gives a good answer quickly, most of the time, without a guarantee. Rules such as \"two complaints in one day means urgent\" are easy to explain and to test before building anything smarter.",
+      "sentence": "Our heuristic is simple: a second message within a day means someone calls the customer back.",
+      "method": "Suggest a simple rule that works in most cases, say when it fails, and state what result would show that something better is needed.",
+      "prompt": "Before we pay for an AI model, give me a heuristic for spotting urgent messages from people who bought our hearing aids. Suggest five signals, such as \"no sound\" or a second message within a day, with points for each and a cutoff. Make up six short messages to try it on, including one false alarm and one urgent message that it misses. What would tell us that the simple rule is no longer good enough?",
+      "use": "chat",
+      "asks": [
+        "spam detector with a few handmade signs",
+        "estimate how far the exit is in my maze game",
+        "doctors use quick mental shortcuts",
+        "computer chess counts pieces to judge a position"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Planning and optimization"
+        }
+      ]
+    },
+    {
+      "title": "Approximation algorithm",
+      "aka": [],
+      "plain": [
+        "a fast answer that is proven to be close to the best",
+        "never more than twice the perfect cost",
+        "good enough with a promise about how far off it can be"
+      ],
+      "definition": "A fast method for a hard problem that comes with a proven limit on how far its answer can be from the best, such as never more than twice the lowest cost. A heuristic has no such promise.",
+      "sentence": "It's an approximation algorithm, so we may buy a few extra cameras, but never more than double what's needed.",
+      "method": "Use a fast method with a proven limit on how far it can be from the best answer, and state that limit in plain words.",
+      "prompt": "A rail yard has 40 junctions, and every track between two junctions must be seen by a camera at one of its ends. We want few cameras. Use the classic approximation algorithm in Python: pick a track nobody watches yet, put cameras at both ends, repeat. Explain in plain words why this never needs more than twice the minimum. Then compare it with the exact answer on 100 random yards of 12 junctions, and print the worst ratio you see.",
+      "use": "code",
+      "asks": [
+        "truck routing at most 1.5 times longer than ideal",
+        "vertex cover homework factor 2",
+        "exact solver takes years give me a guaranteed near miss",
+        "proof of the ratio"
+      ],
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Streaming algorithm",
+      "aka": [
+        "single-pass algorithm",
+        "one-pass algorithm"
+      ],
+      "plain": [
+        "handle data as it flows by without storing it",
+        "read everything once and remember only a little",
+        "averages over endless readings with hardly any memory"
+      ],
+      "definition": "A method that reads data once, in the order it arrives, and keeps only a small summary in memory. Totals and averages can be exact; other results, such as medians or unique counts, are usually close estimates.",
+      "sentence": "We can't store every reading, so a streaming algorithm keeps the mean and forgets the rest.",
+      "method": "Process each item once as it arrives, keep only a small summary in memory, and say which results are exact and which are estimates.",
+      "prompt": "A wind sensor on a pier sends 50 readings a second for months, and the device has 10 KB free. Try it on my laptop first: a Python class with add(x) that works as a streaming algorithm: exact count and maximum, mean and standard deviation with Welford's method, and an estimated 95th percentile. Compare it with NumPy on one million random values and report the difference for each figure.",
+      "use": "code",
+      "asks": [
+        "how many different visitors came by without a giant list",
+        "sensor never stops and my disk is full",
+        "standard deviation while numbers keep coming in",
+        "file of 200 gb and a laptop with 8 gb"
+      ]
+    },
+    {
+      "title": "Batch processing",
+      "aka": [
+        "batching",
+        "batch job"
+      ],
+      "plain": [
+        "handle five hundred at a time instead of one by one",
+        "do all the work at night in one go",
+        "send them in groups and carry on if one fails"
+      ],
+      "definition": "Handling many items together in groups, often on a schedule, instead of one at a time as they arrive. It is efficient for large amounts of work, but results come later and a failure in the middle needs a plan.",
+      "sentence": "Move the refunds to batch processing overnight, five hundred at a time, so the site stays quick during the day.",
+      "method": "Process the items in groups of a sensible size, save progress after each group, continue after a bad item, and list what failed and why.",
+      "prompt": "Refunds doubled this month, and sending 52,000 of them one request at a time takes all day. Rewrite the Laravel job as batch processing: 500 per batch, with a checkpoint saved after each, so a crash at row 31,000 continues there and nobody is refunded twice. One bad row goes to a failed list with its reason, and the batch carries on. Show progress in the console. Add a dry run that changes nothing, make it the default, and have the real run ask me to type the number of refunds before it starts.",
+      "use": "code",
+      "asks": [
+        "mail merge 40000 letters",
+        "bank posts payments at midnight why",
+        "openai half price if I wait 24 hours",
+        "resize the entire photo archive over the weekend",
+        "commit rows to mysql in chunks"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/",
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary"
+      ]
+    },
+    {
+      "title": "Local optimum",
+      "aka": [
+        "local maximum",
+        "local minimum"
+      ],
+      "plain": [
+        "small changes stopped helping but a better version may exist elsewhere",
+        "standing on a small hill and thinking it is the mountain",
+        "stuck with good when something great needs a big change"
+      ],
+      "definition": "The best answer among its close neighbors, but maybe not the best overall, which is the global optimum. Small improvements cannot get you out of one, because every small step looks worse at first.",
+      "sentence": "We've polished this page for a year, and I think we're sitting on a local optimum.",
+      "method": "Check whether small improvements have stopped helping, then suggest a few clearly different approaches to test, and compare them with the current best.",
+      "prompt": "We've been testing button colors on our bird feeder page for a year, and sales went from 2.0 to 2.1 percent of visitors. Are we stuck at a local optimum? Explain the idea as walking uphill in fog. Then suggest four bigger changes that two people could test within a month each, and say how we'd know when to drop one.",
+      "use": "chat",
+      "asks": [
+        "my ad tweaks only bring tiny gains now",
+        "hill climbing gets trapped homework",
+        "gradient descent stopped at a mediocre score",
+        "restaurant perfected its burger but should sell pizza"
+      ],
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Objective function",
+      "aka": [
+        "cost function",
+        "fitness function"
+      ],
+      "plain": [
+        "the formula that decides which plan is better",
+        "one score that adds up everything I care about",
+        "tell the computer what good means in numbers"
+      ],
+      "definition": "The formula that gives each possible solution a score, so a computer can search for the highest or the lowest one. It turns \"what we want\" into a number, so anything you leave out will be ignored.",
+      "sentence": "The objective function only counts fuel, so of course it leaves the drivers waiting for an hour.",
+      "method": "Turn my goals into one score with clear weights and units, keep hard limits separate from preferences, and show how two sample solutions would score.",
+      "prompt": "Help me write the objective function for a school bus route planner before anyone writes code. I want short rides for the children, few buses, and drivers home by five. Say it in words first, then as one formula with units and weights. Which wish should be a hard limit instead? Score two plans with it: A has 6 buses and 35-minute rides, B has 5 buses and 48-minute rides. Then warn me how a computer could cheat this score.",
+      "use": "chat",
+      "asks": [
+        "excel solver asks what to maximize",
+        "weigh price and distance and rating into a single number",
+        "my schedule program needs to know late shifts are bad",
+        "genetic simulation how do I rank the creatures"
+      ],
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Turing complete",
+      "aka": [
+        "Turing completeness",
+        "Turing-complete"
+      ],
+      "plain": [
+        "able to do any calculation a normal computer can",
+        "is this a real programming language or only a format",
+        "a tool powerful enough to run any program"
+      ],
+      "definition": "Able to compute anything a general-purpose computer could, given enough time and memory. Loops or recursion plus conditions are usually enough. The price is that no general check can tell whether every program will finish.",
+      "sentence": "The template language became Turing complete by accident, and now somebody has an endless loop in the invoice footer.",
+      "method": "Check whether this language or format can express unlimited loops or recursion, and what that means for safety, running time and checking it in advance.",
+      "prompt": "Users of my winter tire booking service should be able to write their own discount rules. I'm choosing between JavaScript in a sandbox, spreadsheet-like formulas without loops, and JSON conditions that I interpret. Tell me which of these are Turing complete and what that means here: can a rule run forever, can I check it before saving, how do I limit it? Recommend one for 200 small shops that have no programmers, with one example rule in that format.",
+      "use": "chat",
+      "asks": [
+        "could someone build tetris in excel",
+        "customers type their own formulas and one hung the server",
+        "my cousin says html is not real coding",
+        "choose a safe config syntax for customers"
+      ],
+      "caution": "It's about what can be computed, not about speed or comfort. More power isn't always wanted."
+    }
+  ]
+}

@@ -1,0 +1,687 @@
+{
+  "topic": "Mocks, fixtures and test code",
+  "art": "check",
+  "entries": [
+    {
+      "title": "Test double",
+      "aka": [],
+      "plain": [
+        "anything that stands in for the real part while i check my code",
+        "like a stunt performer but for software",
+        "pretend version of the payment or email part"
+      ],
+      "definition": "Any replacement for a real part of the system during a test. Dummies, stubs, spies, mocks and fakes are all kinds of it. Gerard Meszaros coined the umbrella name, after stunt doubles in films.",
+      "sentence": "You don't need the real scale on your desk; any test double that returns a weight will do.",
+      "method": "Replace only slow, costly or unpredictable parts during tests, choose the simplest kind of stand-in that works, and say which kind you picked.",
+      "prompt": "Which kind of test double fits each of these, and why? One: a text message gateway that charges per message. Two: the list of rides kept in memory. Three: the clock. Four: the ticket printer, where I need to know it was called exactly once. It's Python with pytest, for a county fair ticket booth. Answer in a table with a short example for each, and say where the real thing would do.",
+      "use": "code",
+      "asks": [
+        "cannot charge a card each time i press run",
+        "what is the difference between all these imitation objects",
+        "the weather service is down and my build goes red",
+        "need something in place of the printer"
+      ],
+      "source": "https://martinfowler.com/bliki/TestDouble.html"
+    },
+    {
+      "title": "Mock",
+      "aka": [
+        "mock object"
+      ],
+      "plain": [
+        "a pretend version of the email service for my checks",
+        "make sure the function called the other one exactly once",
+        "test without really sending anything"
+      ],
+      "definition": "A stand-in for a real dependency in a test, such as a payment service or email sender. It returns what you tell it to and records how it was called, so the test can check that conversation.",
+      "sentence": "Mock the text message sender, and check that it's called once when the payment goes through.",
+      "method": "Replace outside services with stand-ins in the tests, and check that each is called the right number of times with the right values.",
+      "prompt": "When a dog groomer cancels an appointment, cancel_booking() in bookings.py refunds the deposit and then texts the owner. Test it in pytest with a mock for the payment client and one for the text sender. Check three things: the refund is called once with the right amount, the text goes out only after it succeeds, and no text is sent if it fails.",
+      "use": "code",
+      "asks": [
+        "do not charge a real card while testing",
+        "jest fn and tohavebeencalled",
+        "unittest patch in python",
+        "weather service should answer sunny in my check",
+        "when is too much pretending bad"
+      ],
+      "caution": "Replace only slow or outside things. If you fake everything, the test passes while the real parts don't fit together.",
+      "source": "https://martinfowler.com/bliki/TestDouble.html"
+    },
+    {
+      "title": "Stub",
+      "aka": [
+        "test stub"
+      ],
+      "plain": [
+        "a fake part that always gives the same answer",
+        "make the weather service say rain every time i run my check",
+        "pretend reply so the rest of the code can continue"
+      ],
+      "definition": "A simple replacement that gives fixed answers during a test, such as always reporting that an item is sold out. Unlike a mock, it does not check how it was called.",
+      "sentence": "Give me a stub that always declines the card, and I'll see what the page does.",
+      "method": "Replace the outside service with fixed answers for each situation I need, including an error and an empty reply, and keep them easy to read.",
+      "prompt": "Our desert gas station app shows the price per gallon from a supplier's API. In Vitest, write a stub for getFuelPrice() with four fixed answers: 4.19, zero, an error, and a reply that never arrives. For each one, test what the customer sees on the screen. Don't assert how often it was called; only the screen matters here.",
+      "use": "code",
+      "asks": [
+        "exchange rate changes daily and my expected total is off",
+        "how do i force the server to return an error on purpose",
+        "need stock to read zero for this one scenario",
+        "frontend is ready but the backend is not"
+      ]
+    },
+    {
+      "title": "Mock server",
+      "aka": [
+        "stub server",
+        "mock API",
+        "API mocking"
+      ],
+      "plain": [
+        "a pretend server so I can build the screens before the real one exists",
+        "make the other company's service answer with whatever I need",
+        "practice against fake replies and not the live system"
+      ],
+      "definition": "A stand-in server that answers requests with prepared replies. Teams use it to build a front end before the real service is ready, or to trigger rare cases such as errors and slow replies. Large-scale versions are called service virtualization.",
+      "sentence": "The parking API won't be ready until May, so build the app against a mock server until then.",
+      "method": "Set up a local stand-in server that returns prepared replies for each request, including errors, empty results and slow answers.",
+      "prompt": "The city's parking API isn't ready, but our React Native app has to be demoed in two weeks. Create a small mock server in Express, based on parking-api.yaml. It needs three spots near a skate park, a full lot, a reply that takes eight seconds, and a 500 error. Let me switch between them with one setting. Make one line in the config enough to move to the real address later, and print a clear warning whenever the fake replies are on.",
+      "use": "code",
+      "asks": [
+        "frontend waits three weeks for the backend",
+        "json server or wiremock",
+        "supplier has no sandbox to try",
+        "answer with error 500 on purpose",
+        "msw in the browser for development"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Fake",
+      "aka": [
+        "fake object"
+      ],
+      "plain": [
+        "a simple working version of the database that lives in memory",
+        "a lightweight replacement that really does the job in tests",
+        "pretend storage that actually remembers what I saved"
+      ],
+      "definition": "A simplified stand-in that really works, such as a database kept in memory. Unlike a mock, which returns scripted answers and records calls, it has real behavior, only without the speed, safety or scale of the genuine thing.",
+      "sentence": "Swap the real file storage for an in-memory fake, and the whole test suite drops to four seconds.",
+      "method": "Write a small working replacement for the slow dependency that keeps data in memory and follows the same rules as the real one.",
+      "prompt": "Our accounting app's tests are slow because each one talks to real cloud storage. Write a fake for the ReceiptStore interface in TypeScript: save, load, list by month, delete. Keep everything in a Map, but copy the real rules: loading a missing receipt throws NotFoundError. Then run one shared set of tests against the fake and the real store, so they can't drift apart.",
+      "use": "code",
+      "asks": [
+        "dictionary instead of mysql for my checks",
+        "sqlite in memory good enough",
+        "stand in clock that i can move forward",
+        "mailbox that only keeps mails in a list",
+        "hand written little storage class for the checks"
+      ],
+      "source": "https://martinfowler.com/bliki/TestDouble.html"
+    },
+    {
+      "title": "Spy",
+      "aka": [
+        "test spy"
+      ],
+      "plain": [
+        "watch whether my function was called and with what",
+        "count how many times the email was sent during a test",
+        "let the real code run but take notes"
+      ],
+      "definition": "A wrapper or replacement that records each call made to a function during a test: how often, in what order and with which values. In many tools the real function still runs underneath.",
+      "sentence": "Put a spy on the analytics call and you'll see it goes off twice on every page load.",
+      "method": "Record every call to the function without changing what it does, then check the count, the order and the values that were passed.",
+      "prompt": "Parents got the same text twice when a school bus ran late. In notify.test.js, put a spy on sendText with vi.spyOn, but give it an empty body so nothing is really sent. Let the driver report the same 10-minute delay twice within a minute, and expect one message per family with the stop name in it. Write the failing test first, then fix notify.js, and restore the original after each test.",
+      "use": "code",
+      "asks": [
+        "did the save button fire twice",
+        "need proof that the logger got the customer's id",
+        "look at the arguments without swapping out the actual implementation",
+        "callback happened too early and i want evidence"
+      ],
+      "caution": "Some libraries run the real function as well, so a watched email may really go out."
+    },
+    {
+      "title": "Over-mocking",
+      "aka": [
+        "excessive mocking"
+      ],
+      "plain": [
+        "so many pretend parts that the test proves nothing",
+        "everything is faked so it always passes",
+        "tests are green and the real app is broken"
+      ],
+      "definition": "Replacing so many real parts in a test that it only shows the stand-ins agree with each other. The test keeps passing when the real parts no longer fit, and it breaks whenever the inside is reorganized.",
+      "sentence": "I'd call it over-mocking when the only real code left in the test is one if statement.",
+      "method": "Use the real parts of my code in tests, replace only outside services, and flag any test that would still pass if the real code were broken.",
+      "prompt": "Review invoice.test.ts for over-mocking. It belongs to an accounting app for upholsterers and replaces the tax calculator, the database, the date and the PDF writer in one test, yet a rounding bug got through last week. Which replacements hide real behavior, and which are reasonable? Rewrite the file to use the real tax code and a real Postgres in a container, and keep only the PDF writer and the date fake. Then put the old rounding bug back and show me a failing test.",
+      "use": "code",
+      "asks": [
+        "forty lines of preparation for a two line check",
+        "touched nothing that matters and 60 specs fell over",
+        "ai wrote checks that only talk to imitation objects",
+        "database query was wrong but ci said fine"
+      ]
+    },
+    {
+      "title": "Test fixture",
+      "aka": [
+        "fixture"
+      ],
+      "plain": [
+        "the ready-made data every check starts with",
+        "set the same starting point before each run",
+        "sample customers and orders I can reuse in my checks"
+      ],
+      "definition": "A fixed starting point for tests: sample data, files or a prepared environment that is set up the same way each time. It saves repeating the setup and makes results comparable. Some tools clean it up afterward too.",
+      "sentence": "Put the three sample invoices in a fixture, so nobody has to rebuild them in every test.",
+      "method": "Create the smallest reusable set of sample data that covers normal and odd cases, and reset it before each test.",
+      "prompt": "Six test files in our cattle auction app each build their own seller, animal and bid by hand, and they've started to disagree. Move this into one pytest fixture file, conftest.py. Offer a plain seller, an animal with no ear tag, and an auction with three bids where two are equal. Each test must get fresh copies. Keep the values visible and simple, then switch two of the six files over so I can judge the style before you do the rest.",
+      "use": "code",
+      "asks": [
+        "pytest conftest what goes there",
+        "each check creates the same user again",
+        "reset the tables after every check",
+        "sample invoice json in a folder",
+        "before each and after each"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Setup and teardown",
+      "aka": [
+        "setup",
+        "teardown",
+        "before and after hooks"
+      ],
+      "plain": [
+        "prepare things before each check and tidy up afterward",
+        "code that runs around every test",
+        "start with an empty table every time"
+      ],
+      "definition": "Code that runs before tests to prepare what they need, such as a database or a signed-in user, and code that runs after them to clean it up, even when a test fails.",
+      "sentence": "The teardown never closed the browser, which explains the forty Chrome windows on the build machine.",
+      "method": "Prepare exactly what each test needs just before it runs, clean up afterward even on failure, and keep the preparation short enough to read.",
+      "prompt": "Our pytest suite for a clinic booking tool leaves appointments in the test database, so the second run fails. Add setup and teardown as a fixture in conftest.py: create one physiotherapist with two free slots, hand them to the test, and remove them afterward even if the test crashes. Use yield. When is scope=\"function\" safer than scope=\"session\"? Run the suite twice in a row to prove it's clean.",
+      "use": "code",
+      "asks": [
+        "leftover records from yesterday make the count wrong",
+        "server stays up on port 3000 when i am finished",
+        "same ten lines copied at the top of each file",
+        "where do i delete the temp folder if something blows up"
+      ]
+    },
+    {
+      "title": "Test data builder",
+      "aka": [
+        "test data factory"
+      ],
+      "plain": [
+        "a helper that makes a valid customer and lets me change one thing",
+        "stop copying the same big block of made-up details",
+        "give me a normal order except for the country"
+      ],
+      "definition": "A helper that creates valid objects for tests with sensible defaults, so each test states only the detail it cares about. An object mother is related: it offers a few named, ready-made examples instead.",
+      "sentence": "With a test data builder that reads as one line: an order, from Norway, with no phone number.",
+      "method": "Create helpers that fill in valid default values, let each test override only what it checks, and update old tests to use them.",
+      "prompt": "One new required field, allergies, broke 63 tests, because each builds a full Patient by hand. Write a test data builder in TypeScript for Patient, Midwife and Appointment, with valid defaults, unique ids and overrides such as aPatient({ allergies: [\"latex\"] }). Convert five tests, then stop and show me how many lines each one lost.",
+      "use": "code",
+      "asks": [
+        "added a required field and everything went red",
+        "each spec needs a user with address phone plan and so on",
+        "faker in rails or django and where it belongs",
+        "only the expiry date matters here but i must fill in twenty others"
+      ]
+    },
+    {
+      "title": "Seed data",
+      "aka": [
+        "seeds",
+        "database seeding"
+      ],
+      "plain": [
+        "fill the empty app with example records so there is something to see",
+        "the starting rows loaded into a new database",
+        "fake customers and products for a demo"
+      ],
+      "definition": "Records loaded into a fresh database so that an app, test or demo starts from a known state. They may be made-up samples or lists the app always needs, such as countries and user roles.",
+      "sentence": "Run the migrations, load the seed data, and log in as Walter; he's the one with the overdue invoices.",
+      "method": "Create a script that fills an empty database with realistic made-up records, gives the same result every time, and can safely run twice.",
+      "prompt": "Write prisma/seed.ts so I can demo my app for clock repairers. Seed data: 3 staff, 12 customers and 30 repair jobs spread over every status, including one that's 90 days late and one customer with a very long name. Dates must be relative to today so the demo never looks stale. Use upsert so it can run twice, invent all names, and refuse to run when NODE_ENV is production.",
+      "use": "code",
+      "asks": [
+        "new developer opens the site and every page is blank",
+        "investor call tomorrow and the screens look dead",
+        "script that puts currencies in after install",
+        "same sample shop on everybody's laptop"
+      ],
+      "caution": "Many such scripts empty the tables first, so block them from ever reaching the live database."
+    },
+    {
+      "title": "Test data",
+      "aka": [
+        "dummy data",
+        "mock data"
+      ],
+      "plain": [
+        "made-up names and numbers to try my app with",
+        "realistic examples that are not real people",
+        "what should i type in to see if it breaks"
+      ],
+      "definition": "The values you feed a program to check it, from ordinary cases to odd ones. Good sets look realistic, include strange lengths and characters, and are invented rather than copied from real customers.",
+      "sentence": "Half our test data is called John Smith, so nobody noticed that accents break the label printer.",
+      "method": "Invent realistic values that cover normal, extreme, empty and wrong input, with varied names and formats, and never use details of real people.",
+      "prompt": "Make test data for a sign-up form: yoga classes in a high school gym. Give me 20 invented people as CSV with name, birth date, phone, email and emergency contact, using example.com addresses. Include accents, apostrophes, a one-letter name, a birthday on February 29, a missing phone, and three rows the form must reject, such as a birth date in the future. A last column says why each odd row is there.",
+      "use": "chat",
+      "asks": [
+        "can i copy our client table to my laptop",
+        "need 500 pretend addresses from several countries",
+        "credit card digits that do not charge anyone",
+        "lorem ipsum hides how ugly the long titles get"
+      ],
+      "caution": "Real customer records copied into tests can leak, and privacy laws in many places restrict it.",
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data types and files"
+        }
+      ]
+    },
+    {
+      "title": "Expected versus actual",
+      "aka": [
+        "expected vs actual",
+        "expected result and actual result"
+      ],
+      "plain": [
+        "what should have happened and what really happened",
+        "my check failed but doesn't say what it got",
+        "show both values side by side when something is wrong"
+      ],
+      "definition": "The two halves of any useful failure report: the result that should have appeared, and the one that did. Tests print both when they fail, and good bug reports state both, so the reader can see the gap.",
+      "sentence": "Just saying it's broken doesn't help me; give me expected versus actual and the steps you took.",
+      "method": "For every problem, state what should happen, what happens instead, and the exact input that shows the difference.",
+      "prompt": "Bug in our goggles shop's size filter. Steps: choose \"junior\", then check \"in stock\". Expected versus actual: it should show 4 items, all junior and in stock; instead it shows 11, including adult sizes. It only happens in that order. The code is in src/filters/useFilters.ts. Find the cause before you change anything, write a test whose failure message prints both numbers, and then fix it.",
+      "use": "code",
+      "asks": [
+        "customer says it does not work and nothing else",
+        "assertion error true is not false tells me nothing",
+        "two columns in our fault form",
+        "jest prints plus and minus lines",
+        "i wanted 20 and i got 19.99"
+      ],
+      "caution": "In many test tools the order of the two arguments matters. Swap them and the failure message misleads you.",
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Arrange, act, assert",
+      "aka": [
+        "AAA pattern",
+        "Triple A"
+      ],
+      "plain": [
+        "set things up and do one thing and check the result",
+        "a simple three part layout for every check",
+        "make my messy tests easier to read"
+      ],
+      "definition": "A layout that splits each test into three parts: prepare the data, do the one thing being tested, then check the result. Readers can see at a glance what is tested. A close cousin adds a fourth part, cleanup.",
+      "sentence": "I can't tell what this test is checking; split it into arrange, act, assert.",
+      "method": "Lay out every test in three blocks, setup, one action, checks, with a blank line between them and only one action per test.",
+      "prompt": "One Jest test for our mattress returns creates an order, submits a return, checks the status, submits a second return and checks again, all in 60 lines. Rewrite returns.test.js with arrange, act, assert. Give each behavior its own test with one action, and move the long setup into a small helper. List every existing check before and after, so I can see nothing got lost.",
+      "use": "code",
+      "asks": [
+        "my check has forty lines and nobody knows what it proves",
+        "blank lines between setup and call and result",
+        "how do i order the code in a junit method",
+        "several calls and checks mixed up",
+        "first test i ever write how should it look"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Given-when-then",
+      "aka": [
+        "Given/When/Then",
+        "GWT"
+      ],
+      "plain": [
+        "describe a situation and an action and the result in one sentence",
+        "write rules that both the customer and the programmer can read",
+        "starting point then what happens then what should follow"
+      ],
+      "definition": "A way to describe expected behavior in three steps: the starting situation, the action, and the result. Everyone on the project can read it. Tools such as Cucumber run it as a test when it is written in a format called Gherkin.",
+      "sentence": "Write that rule as given-when-then, so the client can tell us if we got it wrong.",
+      "method": "Describe each rule as a starting situation, one action and a visible result, in words a customer would understand.",
+      "prompt": "A funeral director wants families to be able to change the flower order online, but not on the last day. Turn that into given-when-then scenarios we can agree on before anyone writes code. The order closes at 5 pm on the day before the service, staff can still change it by phone, and a family may have two orders. Write five scenarios, at least two where the change is refused. Then list the questions this rule leaves open, such as what happens on public holidays.",
+      "use": "chat",
+      "asks": [
+        "cucumber file our accountant can read and correct",
+        "product owner writes rules in plain english",
+        "if a member has 3 books then he cannot borrow a fourth",
+        "gherkin syntax for our story",
+        "write the refund rule as an example story the client understands"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Test harness",
+      "aka": [],
+      "plain": [
+        "everything around the program that lets me run checks on it",
+        "a small setup that feeds inputs in and collects the results",
+        "a way to try one part without the whole machine"
+      ],
+      "definition": "The supporting code and tools that let you run tests on something: it starts the part under test, feeds it inputs, stands in for whatever is missing, and collects the results. For hardware it can include cables and simulators.",
+      "sentence": "Before you tune the crane code, build a test harness so we can replay a real shift on a laptop.",
+      "method": "Build a small runner that starts the part alone, feeds it recorded inputs, and saves each result next to the expected one.",
+      "prompt": "The ice level sensor code in resurfacer.c only runs on the machine itself, so we can only try it at night after the rink closes. Build a test harness that runs it on a laptop. It should replay sensor readings from a CSV file, replace read_adc() and set_blade() with stand-ins, and write every blade command with its time to a second CSV. Add a script that compares that file with a known good run and shows the first difference.",
+      "use": "code",
+      "asks": [
+        "evaluate twenty prompts with one command",
+        "run my c function on the desk without the car",
+        "feed 1000 files and collect scores",
+        "bench for the brake controller",
+        "script that starts the thing and shuts it down after"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://zetcode.com/terms-testing/istqb-glossary/"
+      ]
+    },
+    {
+      "title": "Test isolation",
+      "aka": [
+        "test independence"
+      ],
+      "plain": [
+        "each test must pass alone and in any order",
+        "one test should not mess up the next",
+        "no leftovers and no help from outside"
+      ],
+      "definition": "Keeping tests from affecting each other, so each passes alone, in any order and at the same time as the rest. A hermetic test goes further and uses nothing from outside, such as the network or clock.",
+      "sentence": "Our login test passes only if the signup test ran first, so test isolation is where I'd start.",
+      "method": "Make each test create what it needs and remove it afterward, share no state, and run them in random order to prove it.",
+      "prompt": "test_wool_blanket_price passes alone and fails in the full run. Find out why; I suspect poor test isolation. Candidates: a module-level dict called PRICES that some tests edit, an environment variable set without monkeypatch, and a shared SQLite file. Run in random order with a printed seed, get down to the smallest pair of tests that fails together, and fix the one that pollutes, not the victim.",
+      "use": "code",
+      "asks": [
+        "fine by itself but fails when i start the whole suite",
+        "works until someone shuffles them",
+        "result depends on my wifi",
+        "two specs fight over the same username"
+      ]
+    },
+    {
+      "title": "Test container",
+      "aka": [],
+      "plain": [
+        "a throwaway database that exists only while my tests run",
+        "try my code against the real thing without installing it",
+        "start a fresh service and delete it when done"
+      ],
+      "definition": "A real service, such as a database or message broker, started in a container just for a test run and deleted afterward. The open source Testcontainers libraries do this from inside your test code.",
+      "sentence": "Swap the fake repository for a test container, and we'll finally know whether that SQL works on Postgres.",
+      "method": "Start the real database in a disposable container for the tests, wait until it is ready, load the tables, and remove it at the end.",
+      "prompt": "Our Spring Boot tests use H2, but production is PostgreSQL 16, and a JSON query that passed on H2 failed live. Switch to a test container with the production version. Start it once for the whole suite, run the Flyway migrations, and clear the tables between tests. The app handles orders for cat scratching posts, so begin with OrderRepositoryTest. Tell me how many seconds this adds and what the CI machine needs.",
+      "use": "code",
+      "asks": [
+        "passes on sqlite but postgres in production behaves differently",
+        "need redis and kafka on the build server for five minutes",
+        "everyone's laptop has another mysql version",
+        "is docker any good for checking queries"
+      ]
+    },
+    {
+      "title": "Flaky test",
+      "aka": [
+        "flakiness",
+        "nondeterministic test"
+      ],
+      "plain": [
+        "a check that fails sometimes and passes when I run it again",
+        "red today and green tomorrow with no change in the code",
+        "it only breaks on the server and never on my laptop"
+      ],
+      "definition": "A test that passes and fails without any change to the code. Usual causes are timing, shared data, test order, random values or the clock. Teams soon stop trusting it, and then they miss real failures.",
+      "sentence": "Don't hit rerun again; that flaky test is hiding a real race between saving and reading.",
+      "method": "Run the unstable check many times, record time, order and random seed, find the cause, and fix that instead of adding retries.",
+      "prompt": "test_overnight_parking fails about one run in fifteen on CI and never on my machine. Treat it as a flaky test and find the cause; no retries, no longer sleeps. Run it 200 times with random order, and note the seed, the time of day and the test that ran just before each failure. My guess is that it uses today's date near midnight UTC. Prove or disprove that first, then fix it and show 200 clean runs.",
+      "use": "code",
+      "asks": [
+        "rerun until it passes is our habit",
+        "ci fails one time out of ten",
+        "the team ignores red builds now",
+        "sleep 5 seconds in my check",
+        "passes alone but not together with others"
+      ],
+      "caution": "Rerunning until it passes hides the problem. Sometimes the test is right and the product is the unstable part.",
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary",
+        "https://realpython.com/ref/software-engineering-glossary/"
+      ]
+    },
+    {
+      "title": "Brittle test",
+      "aka": [
+        "fragile test"
+      ],
+      "plain": [
+        "a test that breaks though the feature still works",
+        "every small cleanup turns the checks red",
+        "it complains about things no user would notice"
+      ],
+      "definition": "A test that fails after harmless changes, because it checks how the code works inside instead of what it does. Exact wording, internal calls, element positions and private functions are the usual triggers.",
+      "sentence": "That selector goes five divs deep, so you've written a brittle test before the page is even finished.",
+      "method": "Check what a user or caller can observe instead of internal steps, and loosen any check that would fail after a harmless cleanup.",
+      "prompt": "I moved one button and 17 Cypress tests failed, though the skate park booking page works fine. Sort the failures into real problem or brittle test. For the brittle ones, name the pattern behind each, such as nth-child selectors or exact marketing copy, and fix three as examples with role or label lookups. Don't delete any test, and don't touch the page.",
+      "use": "code",
+      "asks": [
+        "renamed a css class and nine specs died",
+        "redesign of the menu means a week of repairing scripts",
+        "wants the whole sentence and marketing moved one comma",
+        "why do i dread refactoring"
+      ],
+      "caution": "A flaky test fails at random; this kind fails every time after a harmless change."
+    },
+    {
+      "title": "Tautological test",
+      "aka": [
+        "self-fulfilling test"
+      ],
+      "plain": [
+        "a test that can never fail",
+        "it only repeats what the code already says",
+        "the check compares the answer with itself"
+      ],
+      "definition": "A test that cannot catch a mistake, because its expected answer comes from the code being tested or from a mock's own fixed reply. It always passes and gives false confidence.",
+      "sentence": "Write the expected 45 dollars by hand, because calling the discount function again makes it a tautological test.",
+      "method": "Write each expected result by hand from the rules, then break the code on purpose and confirm that the test fails.",
+      "prompt": "An AI wrote test_rent.py for me, and I don't trust it. Go through all 22 tests and mark every tautological test: expected values computed by the same function, asserts on what a mock was told to return, or no assert at all. For each, work out an expected number by hand from our rule: a crane costs $310 a day, and every seventh day is free. Then change 310 to 300 in the code and list which tests notice.",
+      "use": "code",
+      "asks": [
+        "ai wrote 40 specs and all were green on the first run",
+        "i work out the right total with the same formula",
+        "emptied the function body and nothing turned red",
+        "assert that the pretend object returns what i told it to"
+      ]
+    },
+    {
+      "title": "Skipped test",
+      "aka": [
+        "disabled test",
+        "ignored test"
+      ],
+      "plain": [
+        "a test someone switched off and forgot",
+        "the check is still in the file but never runs",
+        "turn off the failing one for now"
+      ],
+      "definition": "A test that is switched off, so the run reports it without checking anything. A quarantined test is slightly different: it still runs, but its failure blocks nobody. Both leave gaps if nobody returns to them.",
+      "sentence": "There's a skipped test for refunds from last spring, which might be why nobody saw this coming.",
+      "method": "List every switched-off test with its reason and age, run each one now, and suggest whether to fix it, delete it or set a deadline.",
+      "prompt": "List every skipped test in this repo: pytest.mark.skip, skipif, and test functions that are commented out. Put xfail tests in a second list, since those still run. I want a table with file, reason, author and age from git blame, and what happens when you run it today. Jamal says most of them concern an old label printer. Suggest fix, delete or keep for each, and propose a rule for new ones. Change nothing yet.",
+      "use": "code",
+      "asks": [
+        "what does the yellow s in pytest mean",
+        "ci is green yet 37 were not executed",
+        "xit and it.skip all over the project",
+        "commented out ages ago with a note to fix it later"
+      ]
+    },
+    {
+      "title": "Page object model",
+      "aka": [
+        "page object",
+        "page object pattern",
+        "POM"
+      ],
+      "plain": [
+        "keep all the button names of one screen in one place",
+        "my browser checks break in twenty files when one button changes",
+        "a class that stands for a page of the website"
+      ],
+      "definition": "A way to organize browser tests where each screen gets its own class that knows its fields and buttons and offers actions such as \"log in\". When the screen changes, you update one class instead of every test.",
+      "sentence": "The login button changed and forty tests broke, so it's time for a page object model.",
+      "method": "Wrap each screen in one class with methods named after user actions, and keep all element lookups out of the tests themselves.",
+      "prompt": "Refactor our Playwright tests for the insurance claims site to use the page object model. Three screens matter: sign-in, claim form and photo upload. Give each one a class in tests/pages with methods that sound like what an adjuster does, for example startClaim() and attachPhoto(). Tests should contain no selectors at all. Leave the checks in the tests, not in the classes, and change one test file first so that I can review the style.",
+      "use": "code",
+      "asks": [
+        "login button was renamed and forty scripts need fixing",
+        "selenium code full of copied xpaths",
+        "where do i put helpers like fill in the checkout form",
+        "playwright project structure for a big shop",
+        "loginpage dot submit instead of css strings everywhere"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Element locator",
+      "aka": [
+        "locator",
+        "test selector"
+      ],
+      "plain": [
+        "how the test finds the right button on the page",
+        "my script can't find the field after a redesign",
+        "point to a button in a way that doesn't break next week"
+      ],
+      "definition": "The rule a browser test uses to find an item on the page, such as its visible name, its label, or a special test ID. Good ones match what users see and survive design changes.",
+      "sentence": "That locator depends on the third div in a row, so it'll break the next time someone moves the banner.",
+      "method": "Find each item by its visible name, label or a dedicated test id, never by position or styling, and make sure only one item matches.",
+      "prompt": "Eleven of our Cypress tests failed after a redesign of the frozen dumpling order page, and nothing was really broken. The cause is lines like cy.get('.col-3 > div:nth-child(2) button'). Go through cypress/e2e/order.cy.js and replace each fragile element locator. Prefer the visible button text or the field label; add a data-testid only where neither exists. Give me a table of old, new and why, and flag any button that has no name for screen readers.",
+      "use": "code",
+      "asks": [
+        "no such element error in selenium",
+        "xpath or css or role which one lasts longest",
+        "data testid should developers add it",
+        "playwright finds two save links and complains",
+        "text on the button is translated and my script breaks"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Headless browser",
+      "aka": [
+        "headless mode"
+      ],
+      "plain": [
+        "open websites without showing a window",
+        "a hidden Chrome that a script controls",
+        "take screenshots of pages automatically on a server"
+      ],
+      "definition": "A normal web browser that runs without showing a window and is controlled by a program. It loads pages and runs their scripts like the visible kind, so it suits automated tests, screenshots, PDFs and AI agents that use websites.",
+      "sentence": "The tests run in a headless browser on the build server, so you won't see anything open.",
+      "method": "Run the page in a hidden browser controlled by a script, set a fixed window size, and save a screenshot whenever something fails.",
+      "prompt": "Every Friday I want PDFs of the 80 exhibitor pages on our own county fair website. Write a Node script with Playwright's headless browser: read the addresses from pages.txt, wait until the map on each page has loaded, and save a letter-size PDF named after the exhibitor. Three at a time. If a page fails, take a screenshot, carry on, and list the failures at the end.",
+      "use": "code",
+      "asks": [
+        "puppeteer on a machine with no monitor",
+        "make a pdf of my invoice page from a cron job",
+        "scrape a site that needs javascript",
+        "run cypress in github without a screen",
+        "how do i see what the invisible chrome is doing"
+      ],
+      "caution": "Before you use one on other people's sites, read their terms and robots.txt, and keep the request rate low.",
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Computer and browser use"
+        }
+      ]
+    },
+    {
+      "title": "Explicit wait",
+      "aka": [
+        "wait for condition"
+      ],
+      "plain": [
+        "wait until the button appears and not a fixed five seconds",
+        "my test clicks too early and fails",
+        "stop putting sleep in my browser checks"
+      ],
+      "definition": "Telling a test to pause until a particular thing happens, such as a button appearing, with a time limit. It replaces fixed sleeps, which are too short on slow days and wasteful on fast ones. Some tools do it automatically.",
+      "sentence": "Take out that five-second sleep and use an explicit wait for the \"Saved\" message.",
+      "method": "Replace every fixed pause with waiting for the exact thing that must be ready, with a time limit and a clear message if it never comes.",
+      "prompt": "Our Selenium tests in Python for a print shop's order page contain 34 calls to time.sleep(), and they still fail on slow mornings. Swap each one for an explicit wait on what the next step really needs: the price is shown, the upload bar is gone, the button can be clicked. Ten seconds at most, with a message that says what never appeared. If you find a sleep whose purpose isn't clear, leave it and mark it with a comment.",
+      "use": "code",
+      "asks": [
+        "element not interactable because the page is still loading",
+        "popup shows up late and my selenium script crashes",
+        "thread sleep everywhere makes our run last an hour",
+        "check only after the spinner is gone",
+        "selenium should hold on until the results table is there"
+      ],
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Test recorder",
+      "aka": [
+        "record and playback",
+        "capture and playback"
+      ],
+      "plain": [
+        "click through the site once and let it repeat the clicks",
+        "make browser checks without writing the code myself",
+        "a tool that watches what I do and saves it as a script"
+      ],
+      "definition": "A tool that watches you use an app and turns your clicks and typing into a script that can repeat them. It is a fast start, but the recording usually lacks real checks and needs tidying to last.",
+      "sentence": "Start with the test recorder to get the clicks down, then we'll clean up the script and add checks.",
+      "method": "Turn my recorded clicks into a clean test: remove accidental steps, use stable ways to find each item, and check the final result.",
+      "prompt": "I used Playwright's test recorder while I signed up a volunteer on our charity's website, and this is what it wrote: [paste the recorded script]. I'm not a programmer. Clean it up: delete clicks that did nothing, replace shaky ways of finding buttons, make up a new email address for each run, and add checks that the welcome message and the volunteer's name appear. Explain every change in one line, so I can do the next one myself.",
+      "use": "code",
+      "asks": [
+        "selenium ide or playwright codegen",
+        "our tester cannot program but wants automation",
+        "chrome add on that remembers my steps",
+        "generated script breaks after a small redesign",
+        "repeat this boring web task every morning"
+      ],
+      "listed": [
+        "https://zetcode.com/terms-testing/istqb-glossary/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,710 @@
+{
+  "topic": "CI/CD and releases",
+  "art": "loop",
+  "entries": [
+    {
+      "title": "CI/CD pipeline",
+      "aka": [
+        "CI/CD",
+        "Delivery pipeline",
+        "Deployment pipeline"
+      ],
+      "plain": [
+        "run all the checks and publish my site each time I save code",
+        "a conveyor belt from my laptop to the live website",
+        "stop the release when a test fails"
+      ],
+      "definition": "A chain of automatic steps that takes a code change through building, testing and release. It is usually described in a file in the repository, so every change follows the same road and a failed step stops it.",
+      "sentence": "The CI/CD pipeline stopped at the database step, so nothing broken reached the tram conductors.",
+      "method": "Automate the road from code change to release: build, test, publish, verify. Stop at the first failure and keep the steps in a file next to the code.",
+      "prompt": "Write a GitHub Actions workflow for the TypeScript app a print shop relies on all day. The CI/CD pipeline should install with a cache, lint and type-check in parallel, run unit tests, build one Docker image, deploy to staging, run three smoke tests, then wait for Tomasz to approve production. Pull requests stop after the tests. Staging in under eight minutes. Pin every action by commit hash, give the token read-only rights by default, and explain each job in a one-line comment.",
+      "use": "code",
+      "asks": [
+        "github actions yaml from scratch",
+        "push to main and it should go to netlify",
+        "jenkins what is it for",
+        "uploads by ftp are error prone automate them"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ]
+    },
+    {
+      "title": "Continuous integration",
+      "aka": [
+        "CI"
+      ],
+      "plain": [
+        "test every change as soon as someone shares it",
+        "find out today that our two versions clash",
+        "merge small pieces often instead of one huge one"
+      ],
+      "definition": "Merging everyone's work into the shared code often, at least daily, with automatic builds and tests on each change. Problems show up within minutes, while they are small and the author still remembers the change.",
+      "sentence": "We call it continuous integration, but Viktor's branch is three weeks old, so really it isn't.",
+      "method": "Combine changes into the main branch at least daily, build and test each one automatically, and fix a broken build before starting anything new.",
+      "prompt": "Does our team of five really do continuous integration? Judge from the facts. Branches live nine days on average. Tests run only on the main branch and take 38 minutes. A red build often stays red until Thursday. Say which habit hurts most, then suggest three changes, each small enough to try next week, with a number that would show it worked.",
+      "use": "chat",
+      "asks": [
+        "everybody codes for a month and then nothing fits",
+        "run jest on each push",
+        "who broke main and when",
+        "travis circleci what do they do"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Continuous delivery and deployment",
+      "aka": [
+        "Continuous delivery",
+        "Continuous deployment"
+      ],
+      "plain": [
+        "always be ready to publish with one click",
+        "every finished change goes live by itself",
+        "stop saving up months of work for one big release"
+      ],
+      "definition": "Continuous delivery keeps every tested change ready to release, and a person decides when to press the button. Continuous deployment removes the button: each change that passes all checks goes live by itself.",
+      "sentence": "We do continuous delivery, not continuous deployment: it's all ready by noon, but the hospital decides when it goes live.",
+      "method": "Keep the main version releasable at all times. Automate every step to release, and say clearly whether a person or the checks give the final go.",
+      "prompt": "Help us choose between continuous delivery and continuous deployment for two products. One is a website that sells umbrellas, changed ten times a day and easy to undo. The other is software in hospital elevators, where a technician must be on site during an update. For each, name the right choice, the checks we need before trusting it, and what would change your mind. Then give me two sentences for a board member who thinks the terms mean the same thing.",
+      "use": "chat",
+      "asks": [
+        "amazon releases thousands of times per day how",
+        "we publish twice a year and it's always chaos",
+        "should a human still approve before customers get it",
+        "push finished stuff to customers without waiting for release day"
+      ],
+      "listed": [
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "DevOps",
+      "aka": [
+        "Development and operations"
+      ],
+      "plain": [
+        "the people who write it also help run it",
+        "stop throwing finished code over the wall",
+        "developers and the server team blame each other"
+      ],
+      "definition": "A way of working in which the people who build software and the people who run it share goals, tools and responsibility when it breaks, with as much of the work automated as possible.",
+      "sentence": "We do DevOps here: Kwame wrote the feature, so Kwame also watches it on release day.",
+      "method": "Treat building and running as one job. For each change, include how it will be deployed, watched and undone, and who is called if it breaks.",
+      "prompt": "Two teams at our company make the software for a chain of car washes, and they blame each other. Developers say operations is slow. Operations says the code arrives with no instructions. Releases happen once a month, at night, by hand. Suggest a DevOps start without a reorganization or new tools: one shared ritual, one shared number, and one manual step to automate first.",
+      "use": "chat",
+      "asks": [
+        "job ad wants aws docker and jenkins what does that person do",
+        "you build it you run it",
+        "ops refuses our release again",
+        "culture where programmers carry the pager"
+      ],
+      "listed": [
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "CI runner",
+      "aka": [
+        "Build agent",
+        "Pipeline runner"
+      ],
+      "plain": [
+        "the computer that builds and tests my code after each push",
+        "where do my automated checks actually run",
+        "use our own machine for the pipeline instead of a rented one"
+      ],
+      "definition": "The machine or container that picks up pipeline jobs and carries out their steps, such as compile, test and deploy. It can be rented from the CI provider or run on your own hardware (a self-hosted runner).",
+      "sentence": "The CI runner still has last week's files on it, which explains why the tests pass there and nowhere else.",
+      "method": "Run every pipeline job on a clean, short-lived machine with only the access it needs, cache what is slow to download, and cap how long a job may take.",
+      "prompt": "Jobs wait up to 25 minutes on our only CI runner, a self-hosted machine under a desk, because six developers all push before lunch. Last month it ran 1,900 jobs at 7 minutes each. Compare a second machine, rented runners, and simply running fewer jobs. Show the arithmetic for a 22-day month and say which figures you had to assume.",
+      "use": "chat",
+      "asks": [
+        "my pull request sits there waiting for a free slot",
+        "no space left on device after an hour",
+        "we burned all our github minutes by the tenth",
+        "everything passes at home and fails in the cloud",
+        "can an old pc in the closet do this every night"
+      ],
+      "caution": "Do not attach your own machine to a public repository: a stranger's pull request could run code on it."
+    },
+    {
+      "title": "Build once, deploy many",
+      "aka": [
+        "Build once, deploy anywhere"
+      ],
+      "plain": [
+        "the version we tested must be the version we ship",
+        "do not make a fresh copy for each server",
+        "only the settings should change between test and live"
+      ],
+      "definition": "A rule that says: make the package one time, test it, and send that exact package to staging and production. Rebuilding for each stage can quietly change what you tested, so only the settings may differ.",
+      "sentence": "Build once, deploy many: staging got image 4f2a, so production gets image 4f2a, not a fresh build.",
+      "method": "Create one package, test it, and move that same package unchanged through every stage. Keep settings outside it and identify it by its hash.",
+      "prompt": "Our pipeline runs npm run build three times, once per environment, with the API address baked into the JavaScript. Last week staging was fine and production wasn't. Change it to build once, deploy many: one Docker image tagged with the commit hash, settings read at startup, including the ones the browser needs, and the same digest promoted from staging to production. Show me the Dockerfile, the workflow changes, and how to prove that both run the same bytes.",
+      "use": "code",
+      "asks": [
+        "qa approved one jar but prod got rebuilt",
+        "staging worked and live has other library numbers",
+        "put api url in at start and not at compile",
+        "same docker digest everywhere"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Deployment",
+      "aka": [
+        "Deploy",
+        "Software deployment"
+      ],
+      "plain": [
+        "put my finished app online",
+        "send the new version to the server",
+        "what do I do after it works on my laptop"
+      ],
+      "definition": "Putting a version of software where it runs, such as servers, an app store or customers' devices. It is not always the same as a release: code can be installed but still hidden from users behind a switch.",
+      "sentence": "The deployment takes four minutes, but the ferry crew won't notice anything until we switch the new schedule on.",
+      "method": "Put the new version live with one repeatable command, check that it is healthy afterward, and keep the previous version ready to return.",
+      "prompt": "It works on my laptop, now what? I built a booking page for a dance studio with SvelteKit and SQLite, and I've never done a deployment. First ask what matters most to me: price, simplicity or control. Then choose one way to put it online and walk me through it step by step, waiting for \"done\" after each. Cover the domain name, HTTPS, and where the database file must live so that an update doesn't wipe it.",
+      "use": "chat",
+      "asks": [
+        "how do I get my flask project from my laptop to the internet",
+        "vercel upload my react site",
+        "ship new version to customers on wednesday",
+        "my homework runs on localhost only"
+      ],
+      "listed": [
+        "https://clutch.co/resources/app-development-glossary-64-essential-terms",
+        "https://developers.cloudflare.com/glossary/index.md"
+      ]
+    },
+    {
+      "title": "Deployment environment",
+      "aka": [
+        "App environment",
+        "Environment tier"
+      ],
+      "plain": [
+        "a safe copy of the app where we can break things",
+        "separate places for trying and for real customers",
+        "where should the tester look at the new version"
+      ],
+      "definition": "A separate copy of a system with its own settings and data, used for one purpose, such as development, testing, staging or production. Changes move up from the lower ones, where mistakes are cheap, to the one customers use.",
+      "sentence": "Which deployment environment is this? The orange bar means staging, so click whatever you like.",
+      "method": "Keep separate copies of the system for building, testing and real use, each with its own data and keys, and make it obvious which one is open.",
+      "prompt": "Our environments are a mess, and I'd like your verdict. Development uses one shared database that everyone edits. Staging holds a copy of real customers' addresses. A third deployment environment, \"demo2\", runs last year's version and nobody knows who uses it. Which should we keep, what data belongs in each, and what do we delete first?",
+      "use": "chat",
+      "asks": [
+        "dev test staging prod what are they",
+        "I tested on real customers by accident",
+        "qa needs their own database",
+        "how many copies of our system should a small firm have"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ]
+    },
+    {
+      "title": "Staging environment",
+      "aka": [
+        "Staging",
+        "Pre-production",
+        "Preprod"
+      ],
+      "plain": [
+        "a private copy of the live site where we check things last",
+        "the rehearsal version of our app before customers get it",
+        "somewhere safe to click around with nearly real data"
+      ],
+      "definition": "A private copy of the production system, as close to the real one as you can afford, used for the final checks before a release. Real users never touch it.",
+      "sentence": "Philippa caught the wrong shipping price on staging, two hours before we were due to go live.",
+      "method": "Check the change in a production-like copy first, with the same versions and realistic masked data, and block real emails and payments there.",
+      "prompt": "Three slow pages reached customers of our parking app last month because the staging environment holds 40 fake cars and production holds 310,000 parking sessions. Write a weekly refresh script for Postgres: dump production, replace names, plates and emails with made-up ones, and load the result into staging. Before overwriting anything, print the target host and stop unless its name contains staging. Add a dry-run flag that only counts rows.",
+      "use": "code",
+      "asks": [
+        "my boss wants to try the new design tomorrow without breaking orders",
+        "does a small shop need a second server",
+        "the bug only appeared once shoppers had it",
+        "test emails went to actual buyers",
+        "how fresh should our practice database be"
+      ],
+      "caution": "Copied customer data is still personal data. Mask it before it leaves production."
+    },
+    {
+      "title": "Production environment",
+      "aka": [
+        "Production",
+        "Prod",
+        "Live environment"
+      ],
+      "plain": [
+        "the real site that customers are using right now",
+        "do not touch the version people depend on",
+        "where mistakes cost money"
+      ],
+      "definition": "The live system that real customers use, with real data and real money. Mistakes here have real effects, so changes should arrive tested, and access should be limited and recorded.",
+      "sentence": "That's prod, Rafael, not staging, so hands off the keyboard and tell me what you just ran.",
+      "method": "Treat the system real users depend on with care: read before you write, no experiments, back up first, and ask me before any change.",
+      "prompt": "We have a problem in production and I need a careful partner, not a fast one. Since 9:10, about one in five orders for cast-iron pans fails at payment. I can run read-only SQL and read logs, and I'll paste what I see. Rules: one step at a time, say what each command reads, and nothing that writes, restarts or deletes unless I type \"approved\". Begin with the two checks most likely to separate the payment company's fault from ours.",
+      "use": "chat",
+      "asks": [
+        "intern ran a delete on the real database",
+        "never experiment where shoppers pay with their cards",
+        "who is allowed to log into the machines that serve our clients",
+        "coworker says it's live now does that mean everybody sees it"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ]
+    },
+    {
+      "title": "Preview deployment",
+      "aka": [
+        "Preview environment",
+        "Review app",
+        "Ephemeral environment",
+        "Deploy preview"
+      ],
+      "plain": [
+        "a private link to try this change before it goes live",
+        "let the client click around the new page first",
+        "a throwaway copy of the site for each proposal"
+      ],
+      "definition": "A temporary, working copy of the app made automatically for one proposed change, with its own link. Reviewers can click through the change before it is merged, and the copy disappears afterward.",
+      "sentence": "Open the preview deployment on your phone, because the menu only breaks on small screens.",
+      "method": "Create a temporary working copy for each proposed change, post its link for reviewers, use invented data, and remove it when the change is closed.",
+      "prompt": "Our choir leader reviews design changes but can't run code. Add a preview deployment for each pull request to our Django project. All we have is one small server with Docker and Caddy. Give each pull request its own subdomain, such as pr-42.preview.example.org, a fresh database with invented songs and members, a password prompt and a noindex header. Post the link as a comment. Remove everything after seven days or when the pull request closes, and never let a preview reach the real email service.",
+      "use": "code",
+      "asks": [
+        "vercel gives a url per branch",
+        "my designer wants to see the page without installing anything",
+        "netlify link in the pull request",
+        "temporary website per ticket that vanishes after merge"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Dev/prod parity",
+      "aka": [
+        "Environment parity",
+        "Dev-prod parity"
+      ],
+      "plain": [
+        "make my laptop behave the same as the live server",
+        "same database and versions everywhere from coding to launch",
+        "fewer surprises when code moves from my machine to the real one"
+      ],
+      "definition": "Keeping development, staging and production as alike as possible: same database type, same versions, same settings, and a short time between writing code and releasing it. Fewer differences mean fewer bugs that appear only after release.",
+      "sentence": "Better dev/prod parity would have saved us that afternoon: the file name had a capital letter, and only Linux cared.",
+      "method": "List every difference between the development and production setups, rank them by the bugs they could hide, and remove the riskiest ones first.",
+      "prompt": "Look through this repository for breaks in dev/prod parity. Locally we use SQLite, a Mac and Python 3.11; production runs Postgres 16 on Linux with Python 3.12 and UTC. For each difference you find, give one bug it could hide in a booking tool for judo classes. Then write a compose.yaml that closes the gaps, and leave out anything that would need more than 4 GB of memory on a laptop.",
+      "use": "code",
+      "asks": [
+        "it works on my computer but not once uploaded",
+        "colleague has node 18 and hosting has 22",
+        "sorting looks different after we publish",
+        "images load on mac and vanish on linux",
+        "new starter spent two days installing everything"
+      ]
+    },
+    {
+      "title": "Rolling deployment",
+      "aka": [
+        "Rolling update"
+      ],
+      "plain": [
+        "swap the servers for the new version a few at a time",
+        "update one machine after another so the site stays up",
+        "replace old copies of the app gradually"
+      ],
+      "definition": "Releasing a new version by replacing the running copies in small batches, checking each batch before the next. The service keeps working throughout, but old and new versions serve users side by side for a while.",
+      "sentence": "Four of ten servers were done when the rolling update stopped itself, because the new version never became healthy.",
+      "method": "Replace running copies in small batches, wait until each new copy is healthy and serving, and stop and go back if errors rise.",
+      "prompt": "Write a Kubernetes Deployment for a ticket API with 6 replicas and a rolling update that never drops below 6 ready pods: maxSurge 1, maxUnavailable 0. Add a readiness probe on /ready, a preStop pause of 5 seconds and a progress deadline of 5 minutes. Then give me the commands to watch the update, pause it and undo it.",
+      "use": "code",
+      "asks": [
+        "we have six boxes and one launch tonight",
+        "half of our visitors got the previous page and half the fresh one",
+        "upgrade without paying for double hardware",
+        "what happens if the third box refuses to start",
+        "how many can i take out at once"
+      ],
+      "caution": "Both versions run at once, so database changes must work with the old code too."
+    },
+    {
+      "title": "Blue-green deployment",
+      "aka": [
+        "Blue/green",
+        "Blue-green release"
+      ],
+      "plain": [
+        "two identical setups and flip between them",
+        "switch everyone to the new version at once and back if it fails",
+        "update the site with no downtime"
+      ],
+      "definition": "Keeping two matching production setups, one live and one idle. The new version goes to the idle one, gets checked there, and then all traffic switches over at once. If something is wrong, you switch back.",
+      "sentence": "With a blue-green deployment the switch takes seconds, and the old version stays warm for an hour just in case.",
+      "method": "Run the new version beside the old one, test it there, move all traffic at once and keep the old one ready for a quick return.",
+      "prompt": "Write switch.sh for a blue-green deployment on one Linux server. Blue listens on port 3001, green on 3002, with nginx in front. The script finds out which is live, starts the new version on the other, calls /health ten times, points nginx at it and reloads. \"switch.sh back\" reverses everything. Both share one PostgreSQL database, so tell me which schema changes would block the way back.",
+      "use": "code",
+      "asks": [
+        "route traffic to the second set of servers at midnight",
+        "instant switch back if checkout fails",
+        "two twin clusters and a router",
+        "upgrade a hotel booking system without a maintenance page"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ]
+    },
+    {
+      "title": "Canary deployment",
+      "aka": [
+        "Canary release",
+        "Canary rollout"
+      ],
+      "plain": [
+        "let five percent of people try it first",
+        "start with a few users and stop if errors go up",
+        "release slowly so a mistake hurts only some customers"
+      ],
+      "definition": "Giving a new version to a small share of users first and watching errors and speed before widening it. The name comes from the canaries that once warned miners of bad air.",
+      "sentence": "The canary deployment went to two percent, errors doubled, and it pulled itself back before lunch.",
+      "method": "Release to a small share first, compare errors and speed with the old version, widen in steps, and go back automatically when limits are crossed.",
+      "prompt": "Set up a canary deployment with Argo Rollouts for the API behind an app for school bus drivers. Steps: 5 percent, 25, 50, then everyone, ten minutes each. Compare the new copies with the old ones at the same moment, not with yesterday, on error share and P95 latency from Prometheus, and abort when errors are more than one point higher. No rollouts between 6 and 9 in the morning. Besides the YAML, tell me whether 5 percent of our 300 drivers is enough to judge anything.",
+      "use": "code",
+      "asks": [
+        "coal mine bird and software",
+        "give the update to one country before the rest",
+        "watch error rate at 1 percent then 10 then all",
+        "new recommendation engine only for some shoppers"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ]
+    },
+    {
+      "title": "Shadow deployment",
+      "aka": [
+        "Shadow mode",
+        "Shadow traffic",
+        "Traffic mirroring",
+        "Shadow test"
+      ],
+      "plain": [
+        "let the new version practice on real requests in secret",
+        "compare both answers but show only the old one",
+        "try the new model without any customer noticing"
+      ],
+      "definition": "Running a new version beside the old one on a copy of real requests, while users still get only the old one's answers. You can compare the two safely before anyone depends on the new one.",
+      "sentence": "The new price model has been in shadow mode for two weeks, and it disagrees with the old one on 3 percent of quotes.",
+      "method": "Send a copy of real requests to the new version, ignore its answers, block its side effects such as emails and charges, and report every difference.",
+      "prompt": "Before we trust a new AI model to sort messages at a paramedic service's non-emergency desk, I want a shadow deployment. Extend our Python worker: the current model keeps deciding, the new one gets the same message in the background with its own timeout, and both answers land in one table with time and cost. A crash in the new path must never touch the old one. Each morning, report how often they agree per category and show the 20 most different cases for a person to read. No personal data in the logs.",
+      "use": "code",
+      "asks": [
+        "copy live requests to the rewritten service",
+        "can our new fraud model be judged without affecting payments",
+        "compare old and new search results silently",
+        "dark test of the pricing engine"
+      ],
+      "listed": [
+        "https://arize.com/glossary/"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Deployment and monitoring"
+        }
+      ]
+    },
+    {
+      "title": "Progressive delivery",
+      "aka": [
+        "Gradual rollout",
+        "Staged rollout",
+        "Phased release"
+      ],
+      "plain": [
+        "give the update to one percent of people first then more",
+        "release slowly and stop if something looks bad",
+        "let a small group have the new version before everybody"
+      ],
+      "definition": "Releasing a change to a small share of users, then widening that share in steps while errors and speed stay healthy. Canary releases, percentage rollouts and rings of users are common ways to do it.",
+      "sentence": "With a staged rollout we could stop at five percent and nobody outside Portugal would ever know.",
+      "method": "Release to a small share of users first, compare their errors and speed with everyone else's, and widen or stop by rules written beforehand.",
+      "prompt": "Plan the progressive delivery of a rewritten checkout for a shop selling swimming goggles: 60,000 visits a week, 2.1% of them buy, support closed on Sundays. Propose the steps, how long to stay at each, and exact rules for widening, holding and going back. At 1% of traffic we would see only about 13 orders a week, so say which signals are trustworthy that early and which are noise.",
+      "use": "chat",
+      "asks": [
+        "scared to launch the new checkout to all 80000 members on monday",
+        "why did only my sister's phone get the redesign",
+        "crash reports jumped after we shipped to everyone",
+        "try it in canada then the rest",
+        "when is it safe to go from ten to fifty"
+      ],
+      "caution": "Small groups produce few errors, so one quiet hour at one percent proves little."
+    },
+    {
+      "title": "Dark launch",
+      "aka": [
+        "Dark launching"
+      ],
+      "plain": [
+        "put the feature live but let nobody see it yet",
+        "run new code quietly behind the old screen",
+        "try it under real traffic without telling users"
+      ],
+      "definition": "Putting new code into production while users notice nothing, often by running it in the background on real requests and throwing its results away. The team learns about load and errors before the announcement.",
+      "sentence": "The route planner has been a dark launch for two weeks, and Farid already knows which query will hurt.",
+      "method": "Run the new code on real requests in the background, hide its results from users, record errors and timing, and keep an instant off switch.",
+      "prompt": "Next month every product page of our bike light shop gets a \"fits your handlebar\" box, and I want a dark launch first. On 20% of visits the Vue page already calls /api/fit in the background once it has loaded, draws nothing and throws the answer away. Record response time and errors on the server. The call must never slow or break the page, and a setting turns it off without a deploy. Then say which numbers should make us postpone the announcement.",
+      "use": "code",
+      "asks": [
+        "will our chat box survive if everyone gets it on friday",
+        "marketing announces tuesday but i want the program in place earlier",
+        "is there a way to rehearse with actual customers and no risk of complaints",
+        "competitors must not find out what we are building",
+        "warm up the servers ahead of the big day"
+      ],
+      "caution": "Hidden code that sends emails, charges cards or writes data still does it for real. Block those effects first.",
+      "source": "https://martinfowler.com/bliki/DarkLaunching.html"
+    },
+    {
+      "title": "Feature flag",
+      "aka": [
+        "Feature toggle",
+        "Feature switch"
+      ],
+      "plain": [
+        "hide the unfinished page until we are ready",
+        "switch a function on for testers only",
+        "turn the new menu off without publishing again"
+      ],
+      "definition": "A switch in the settings that turns a feature on or off without releasing new code, sometimes for certain users only. Code can go live while still hidden. Old switches should be removed, or they pile up.",
+      "sentence": "Merge it behind a feature flag today, and Ayesha can switch it on after the print deadline.",
+      "method": "Put the new behavior behind a switch that is off by default, test both positions, and add a date and an owner for removing it.",
+      "prompt": "Add a feature flag called new_delivery_picker to our Vue and Rails shop for mattresses. Off by default, on for staff, read in one helper and not in ten ifs. Test on, off, and a flag service that doesn't answer, which counts as off. Then write the ticket for removing the flag and the old picker in six weeks.",
+      "use": "code",
+      "asks": [
+        "launchdarkly what is it",
+        "beta testers see the redesign others don't",
+        "if statement around new checkout controlled from an admin page",
+        "hide the christmas banner until december"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Kill switch",
+      "aka": [
+        "Emergency stop",
+        "Off switch"
+      ],
+      "plain": [
+        "one button to stop everything right now",
+        "how do I shut the agent down if it goes wrong",
+        "turn off the broken part and leave the rest running"
+      ],
+      "definition": "A control that shuts off a feature, an integration or an AI agent at once, without a new release. It must be simple, work when other things are broken, and be known to the people on duty.",
+      "sentence": "The agent sent the same refund twice, so I hit the kill switch and nothing else went out.",
+      "method": "Build one simple control that stops the risky part at once, without a release, leaves data in a safe state and tells people it was used.",
+      "prompt": "An AI agent writes and sends up to 60 supplier emails a day for an oyster farmer. Build a kill switch into this Python project that works from a phone on a windy dock. One database row decides, and the worker reads it before each send, not once per batch. Switched off means: nothing more goes out, drafts are kept, a red banner shows, two people get a message. If the row can't be read, treat it as off. Test what happens when it flips in the middle of a batch.",
+      "use": "code",
+      "asks": [
+        "trading bot is losing money halt it",
+        "chatbot insults customers turn it off this minute",
+        "red emergency lever for the ai agent",
+        "disable the payment provider without redeploying"
+      ],
+      "listed": [
+        "https://purplesec.us/resources/ai-security-glossary/"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Reliability and safety"
+        }
+      ]
+    },
+    {
+      "title": "Rollback",
+      "aka": [
+        "Roll back",
+        "Revert deployment"
+      ],
+      "plain": [
+        "go back to yesterday's version",
+        "undo the update because something broke",
+        "put the old prompt back until we know what happened"
+      ],
+      "definition": "Returning to an earlier version that worked when a new one causes trouble. Going back is quick for code but hard for data, so database changes must still work with the older version.",
+      "sentence": "Do the rollback now and look for the cause later; nobody at the front desk can check a patient in.",
+      "method": "Keep the last good version ready, return to it with one command, confirm recovery with a real check, and make sure stored data still fits.",
+      "prompt": "Is a rollback still safe for us? Version 5.3 of our rice cooker recipe app has been live for 26 hours. It added a column \"servings\", renamed \"time\" to \"cook_minutes\", and changed how saved favorites are stored, from a list to an object. Go through the three changes one by one: would version 5.2 still run, what data would be lost or unreadable, and what must we do first? Then tell me how we should have split the release, so that going back stayed easy.",
+      "use": "chat",
+      "asks": [
+        "website broken after update how do I return to before",
+        "helm or git command to restore the last release",
+        "undo last night's release fast",
+        "app store update made everything crash"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md",
+        "https://incident.io/blog/the-complete-sre-terminology-guide-every-term-engineers-actually-need-to-know"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Workflows and approvals"
+        },
+        {
+          "field": "tech",
+          "topic": "Troubleshooting method"
+        }
+      ]
+    },
+    {
+      "title": "Roll forward",
+      "aka": [
+        "Fix forward"
+      ],
+      "plain": [
+        "fix it with a new version and do not go back",
+        "repair the problem now because undoing would lose orders",
+        "push a small correction straight away"
+      ],
+      "definition": "Answering a bad release with a quick new fix instead of going back to the old version. It suits small, clear faults, or cases where returning would lose data, but only if you can release fast.",
+      "sentence": "The database change can't be undone, so we roll forward: Ximena has a two-line fix, and it ships in ten minutes.",
+      "method": "Fix the live fault with the smallest possible new change, leave everything else out, run the full checks anyway, and set a time limit before changing plan.",
+      "prompt": "Roll forward or go back? Decide with me. Forty minutes ago we released a version that shows travel crib prices without tax. 212 orders came in, all charged correctly, and the release also changed the orders table. Our pipeline takes 12 minutes. The fault looks like one missing function call in price.ts. Weigh both options in five lines. If we go forward, give me the smallest fix, the test that should have caught it, and a time at which we stop trying.",
+      "use": "code",
+      "asks": [
+        "database already changed so we can't go back",
+        "hotfix tonight or revert",
+        "small patch forward because new orders use the new table",
+        "typo in the release just ship another one"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Zero-downtime deployment",
+      "aka": [
+        "Zero-downtime release",
+        "No-downtime deployment"
+      ],
+      "plain": [
+        "update the app while people are using it and nobody notices",
+        "publish a new version without closing the site",
+        "no more error page every time we release"
+      ],
+      "definition": "Releasing a new version so that no request fails and no user has to wait. It needs new copies ready before old ones stop, and database changes that both versions can live with.",
+      "sentence": "We've had zero-downtime deployments since spring, so nobody stays up until 3 a.m. anymore.",
+      "method": "Start new copies before stopping old ones, let running requests finish, and split each database change into steps that work with both versions.",
+      "prompt": "We want zero-downtime deployment, so find every moment in our release when a visitor could see an error. Today, on both servers behind nginx, deploy.sh does this: stop the app, pull the code, run npm ci, drop unused columns, delete the old JavaScript files, start the app (15 seconds). Rewrite it in a safe order, one server at a time. Keep last week's JavaScript for people with an old page open, and move column drops, after a backup, to a later release. Prove it on staging with ten requests a second.",
+      "use": "code",
+      "asks": [
+        "customers get kicked out whenever we ship",
+        "we always upload at 3 am because of the outage",
+        "renaming a table column froze our store for ten minutes",
+        "can i patch the server in the middle of a sale",
+        "visitors see bad gateway for a moment"
+      ]
+    },
+    {
+      "title": "Maintenance mode",
+      "aka": [
+        "Maintenance page"
+      ],
+      "plain": [
+        "show a be right back message while we fix the site",
+        "close the shop online for an hour to upgrade",
+        "stop people using the app during planned work"
+      ],
+      "definition": "A switch that replaces the normal site or app with a short notice while planned work is done. A good one answers with HTTP status 503, still lets the team in, and says when service returns.",
+      "sentence": "Put the site in maintenance mode at nine, and don't forget that the phone app needs a message too.",
+      "method": "Show a short notice with the expected return time, answer with status 503 and a Retry-After header, and let only the team through.",
+      "prompt": "Add a maintenance mode to our Nginx and Express shop for pickled vegetables. If the file /etc/shop/maintenance.on exists, every page answers 503 with Retry-After: 3600 and a small static page that needs no database. Requests from our office IP pass through, and payment webhooks are saved to disk for later instead of refused. Switching it on or off needs no restart.",
+      "use": "code",
+      "asks": [
+        "moving our store to another host on sunday night",
+        "what should visitors read when the database is being swapped",
+        "will google drop me from search if i am offline all morning",
+        "only staff should reach it until we finish",
+        "warn members ahead of the outage"
+      ],
+      "caution": "A normal 200 answer on the notice page can make search engines index the notice as your content.",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "IT support practice"
+        }
+      ]
+    },
+    {
+      "title": "GitOps",
+      "aka": [],
+      "plain": [
+        "change a file and the servers update themselves",
+        "no more typing commands on the live machines",
+        "the repository decides what is running"
+      ],
+      "definition": "Running systems from a Git repository that describes how everything should be. A tool compares that description with the real system and corrects any difference, so each change is a reviewed commit and undoing is a revert.",
+      "sentence": "Nobody runs kubectl by hand any more; with GitOps you open a pull request and the cluster follows.",
+      "method": "Describe the wanted state of the system in versioned files, let a tool apply it and repair differences, and make all changes through review.",
+      "prompt": "Four people run kubectl apply from their laptops, and nobody knows which version is live. Move our small cluster to GitOps with Flux: three apps, two environments. Propose the folder layout, start with the least important app, and show how encrypted secrets fit in. Then write the rule for changes made by hand in an emergency at night.",
+      "use": "code",
+      "asks": [
+        "argocd or flux what are they",
+        "merge to main and the cluster follows",
+        "someone used kubectl by hand and it was reset",
+        "audit who altered our servers through commits"
+      ],
+      "listed": [
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "DORA metrics",
+      "aka": [
+        "DORA four keys",
+        "Four key metrics"
+      ],
+      "plain": [
+        "are we getting faster at shipping software",
+        "how often do we release and how often does it break",
+        "numbers that show whether our team delivers well"
+      ],
+      "definition": "Four well-known measures of software delivery: how often you deploy, how long a change takes to go live, what share of changes fail, and how fast you recover. The DORA research group, which chose them, later added a fifth, rework.",
+      "sentence": "Our DORA metrics look great on speed, but one release in four needs a fix, so let's work on that.",
+      "method": "Measure how often we release, how long changes take to go live, how many cause trouble and how fast we recover. Show trends, not rankings.",
+      "prompt": "Work out our four DORA metrics for November and show the arithmetic. 22 working days, 31 deployments, 5 of which failed. Hours from commit to live for the last ten changes: 3, 5, 6, 8, 9, 20, 26, 30, 52, 140. Minutes to recover from the five failures: 12, 25, 40, 55, 190. Use medians, and explain why averages would mislead here. Then write three sentences for our board, who don't know the terms, and name our weakest number.",
+      "use": "chat",
+      "asks": [
+        "boss wants to measure developer productivity fairly",
+        "how many of our releases fail compared with elite teams",
+        "how fast do we recover after an outage",
+        "four numbers to show the board about our programmers"
+      ],
+      "caution": "Use them to follow one team over time, not to rank people or teams. Numbers that become targets get gamed.",
+      "source": "https://dora.dev/guides/dora-metrics/"
+    }
+  ]
+}

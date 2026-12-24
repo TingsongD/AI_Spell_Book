@@ -1,0 +1,413 @@
+{
+  "topic": "3D graphics",
+  "art": "cube",
+  "entries": [
+    {
+      "title": "3D scene",
+      "aka": [
+        "3D world",
+        "Scene graph"
+      ],
+      "plain": [
+        "the box that holds all my objects and lights and the camera",
+        "put a table and a lamp in a 3d page",
+        "when I move the cart its wheels should come along"
+      ],
+      "definition": "Everything a 3D program has to draw, kept as a tree of objects, lights and cameras. Children follow their parent, so moving a cart also moves its wheels, and the renderer walks the tree to build each frame.",
+      "sentence": "Put the scale and the fish crates under one group in the 3D scene, so we can move the whole stall at once.",
+      "method": "Organize the scene as a clear tree of named groups, put things that move together under one parent, and keep lights and cameras separate.",
+      "prompt": "Build a small 3D scene in three.js with Vite: one fish market stall made of simple boxes and cylinders, no downloaded models. Group it as Stall, with children Counter, IceBed (12 fish), Awning and Scale. Tilting IceBed must tilt all its fish. Add one sun, a soft fill light and a camera at eye height. Print the scene graph to the console as an indented tree. Split it into scene.js, stall.js and main.js.",
+      "use": "code",
+      "asks": [
+        "starting three.js and nothing shows up",
+        "parent the hat to the head so it follows",
+        "what do I need first to make a virtual room in the browser",
+        "organize hundreds of props in unity"
+      ]
+    },
+    {
+      "title": "3D material",
+      "aka": [
+        "Material",
+        "Surface material"
+      ],
+      "plain": [
+        "make my 3d object look like metal and not plastic",
+        "settings for shiny or rough or see-through",
+        "why does everything in my scene look like clay"
+      ],
+      "definition": "The settings that tell a renderer how a surface reacts to light: its color, how rough or shiny it is, whether it is metal, glass or cloth. The same shape looks completely different with another one.",
+      "sentence": "The shape is fine; it's the material that makes the brass look like yellow plastic.",
+      "method": "Give each part a physically based surface with believable roughness and metalness, and add an environment map so that shiny parts have something to reflect.",
+      "prompt": "Our React Three Fiber viewer shows a door lock, and every part looks like gray clay. Give each mesh its own 3D material with meshStandardMaterial: \"body\" brushed brass, \"keypad\" matte black plastic, \"screws\" polished steel. Load a small studio HDR as the environment, since metal with nothing to reflect turns black. Collect the values in materials.ts and comment what roughness and metalness do.",
+      "use": "code",
+      "asks": [
+        "my blender cup looks like cheap plastic",
+        "make the ring look like gold",
+        "car paint looks matte in the render",
+        "glass bottle shows up solid gray"
+      ]
+    },
+    {
+      "title": "Shader",
+      "aka": [
+        "Shader program"
+      ],
+      "plain": [
+        "tiny program that decides the color of every dot on the screen",
+        "make water ripple in my game",
+        "code that runs on the graphics card"
+      ],
+      "definition": "A small program that runs on the graphics processor. A vertex shader places the corner points of each shape, and a fragment shader, also called a pixel shader, works out the color of each covered pixel.",
+      "sentence": "Do the ripples in a shader; moving ten thousand points from JavaScript will never keep up.",
+      "method": "Do per-pixel and per-vertex effects on the graphics processor, pass changing values in as uniforms, and keep loops and texture lookups to a minimum.",
+      "prompt": "Write a GLSL fragment shader for the floor of a public swimming pool: pale tiles with moving bright lines, like sunlight through small waves. Use it in a three.js ShaderMaterial with uniforms for time, tile size, line brightness and water color. No image textures, only noise computed in the shader. It should run at 60 frames a second on a mid-range phone, so tell me the most expensive line. Comment each step for someone who has never written a shader.",
+      "use": "code",
+      "asks": [
+        "make a hologram effect in unity",
+        "screen turns pink or black in my game what broke",
+        "animated gradient background like stripe has",
+        "write glsl for flames"
+      ]
+    },
+    {
+      "title": "Ray tracing",
+      "aka": [
+        "Raytracing",
+        "Ray-traced rendering"
+      ],
+      "plain": [
+        "real looking mirrors and shadows in a 3d picture",
+        "follow the light as it bounces around a room",
+        "why do some games need such a strong graphics card"
+      ],
+      "definition": "Drawing a picture by following rays of light through the scene as they hit, reflect and pass through surfaces. It gives accurate reflections and shadows but costs far more than rasterization, the usual method of filling triangles with pixels.",
+      "sentence": "Turn on ray tracing for the still image in the brochure, but leave it off in the live viewer.",
+      "method": "Trace rays only where reflections, shadows or glass really gain from them, limit the number of bounces, and give a cheaper fallback for weaker machines.",
+      "prompt": "Teach me ray tracing by building the smallest version that works, in plain Python with NumPy and Pillow, one file under 150 lines. The scene: a checkered floor, one matte ball, one mirror ball, one light, a pale sky. Go in four steps and save a picture after each: hits only, light and shade, hard shadows, then reflections with at most three bounces. Before every step, explain the idea in two sentences. Render at 400 by 300 pixels.",
+      "use": "code",
+      "asks": [
+        "turn on rtx or leave it off",
+        "puddles should show neon lights correctly in my game",
+        "architecture render needs true light through windows",
+        "my homework is to code spheres that reflect each other"
+      ]
+    },
+    {
+      "title": "Draw call",
+      "aka": [
+        "Drawcall"
+      ],
+      "plain": [
+        "my 3d page slows down because there are too many separate things",
+        "each time the processor tells the graphics card to paint something",
+        "draw ten thousand plants in one go"
+      ],
+      "definition": "One command from the program telling the graphics processor to draw something. Thousands per frame slow things down even when shapes are simple. Instancing cuts them by drawing many copies of a mesh with one command.",
+      "sentence": "We're at 6,000 draw calls for one hillside, so merge the terrace walls and instance the rice.",
+      "method": "Measure the number of draw commands per frame first. Then share materials, merge things that never move and use instancing for repeated objects.",
+      "prompt": "Our three.js rice terrace has 40,000 plants, each its own Mesh, and renderer.info shows 40,212 draw calls. Change plants.js to one InstancedMesh for each of the four plant models, with slightly different size, turn and green per plant. Clicking a plant must still show its row number. Merge the stone walls, which never move. Show the count before and after.",
+      "use": "code",
+      "asks": [
+        "three.js forest drops to 10 fps",
+        "merge all my bolts and bricks into one thing",
+        "unity stats window shows 4000 batches is that bad",
+        "phone gets hot when my game shows many coins"
+      ]
+    },
+    {
+      "title": "Level of detail",
+      "aka": [
+        "LOD"
+      ],
+      "plain": [
+        "use a simpler model when something is far away",
+        "my 3d scene is slow with hundreds of trees",
+        "distant objects don't need every bolt"
+      ],
+      "definition": "Using a detailed version of a 3D model up close and simpler versions as it gets farther away. The computer has fewer shapes to draw, and distant objects are too small on screen for anyone to notice.",
+      "sentence": "Give the grain silos three levels of detail, because from the highway nobody sees the rivets.",
+      "method": "Give each repeated object several versions, from detailed to very simple, switch by its size on screen, and hide the moment of change.",
+      "prompt": "My three.js scene shows a recycling plant with 2,500 crates, and it drops to 14 frames a second on a laptop. Add level of detail with THREE.LOD: the full crate up close, a 300-triangle version from 15 meters, a plain textured box from 50. Use InstancedMesh for the far ones. Stop crates near a border from flickering between versions. Show frame rate and triangle count in a corner, and tell me the numbers before and after.",
+      "use": "code",
+      "asks": [
+        "buildings pop into a sharper look as I walk closer",
+        "far away soldiers lag my strategy game",
+        "make a cheap low poly copy for the horizon",
+        "vr headset stutters in my detailed city"
+      ],
+      "caution": "Hard switches are visible as popping. Fade between versions or switch where the object is small.",
+      "listed": [
+        "https://en.wikipedia.org/wiki/Lumel",
+        "https://magichour.ai/glossary"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "3D modeling and materials"
+        }
+      ]
+    },
+    {
+      "title": "Frustum culling",
+      "aka": [
+        "View frustum culling"
+      ],
+      "plain": [
+        "don't paint things that are behind the camera",
+        "skip objects that are out of the picture",
+        "my character disappears at the edge of the screen"
+      ],
+      "definition": "Skipping every object that lies outside the camera's view, which is a cut-off pyramid called the frustum. The program tests a simple box or sphere around each object, so hidden things cost almost nothing to draw.",
+      "sentence": "Frustum culling won't save us here, since from the hill the camera sees the whole park at once.",
+      "method": "Skip objects outside the camera's view by testing correct bounding volumes, and update those volumes whenever an object deforms, grows or moves in its shader.",
+      "prompt": "Swimmers in our three.js pool vanish while an arm is still on screen. They are SkinnedMesh objects, so I suspect frustum culling with a bounding sphere measured only once, before they move. Confirm that by drawing the spheres. Then update the bounds from the animated pose in swimmer.js, or pad them if that is much cheaper. Don't just switch frustumCulled off, since we have 300 swimmers.",
+      "use": "code",
+      "asks": [
+        "enemy vanishes while half of him is still visible",
+        "does unity render stuff I am not looking at",
+        "big level runs slow even when I face a wall",
+        "shadow pops off when the tree leaves the view"
+      ],
+      "caution": "It does not skip things hidden behind walls. That is occlusion culling."
+    },
+    {
+      "title": "Perspective and orthographic camera",
+      "aka": [
+        "Perspective camera",
+        "Orthographic camera"
+      ],
+      "plain": [
+        "far things look smaller or stay the same size",
+        "flat view for measuring like a building plan",
+        "make my game look like a board seen from above"
+      ],
+      "definition": "Two ways to see a 3D scene. A perspective camera makes distant things smaller, like an eye or a photo. An orthographic one keeps every object the same size at any distance, which suits plans, measuring and some strategy games.",
+      "sentence": "Give buyers the perspective camera for the room, then flip to orthographic when they want to check the width.",
+      "method": "Use a perspective view for realism and an orthographic view for measuring, and keep the subject the same size on screen when switching.",
+      "prompt": "A travel crib shop wants two views in its three.js viewer. \"Room\" uses a perspective camera with a 40 degree field of view. \"Plan\" uses an orthographic camera straight from above, with length and width in centimeters along the edges. Add a toggle. When switching, match the visible size of the crib so it doesn't jump, and handle window resizing for both cameras.",
+      "use": "code",
+      "asks": [
+        "isometric city builder look like simcity",
+        "my cube looks stretched near the corners",
+        "cad style front and side views",
+        "remove vanishing point from my 3d room"
+      ]
+    },
+    {
+      "title": "Orbit controls",
+      "aka": [
+        "OrbitControls",
+        "Orbit camera"
+      ],
+      "plain": [
+        "let people drag to look at the product from all sides",
+        "spin around a 3d thing with the mouse",
+        "zoom in and turn the model with my fingers"
+      ],
+      "definition": "Camera controls that let a person drag to circle around a fixed point, scroll or pinch to zoom, and sometimes slide sideways. The object stays still; the camera moves around it.",
+      "sentence": "Put limits on the orbit controls, or someone will spin under the floor and think the model is broken.",
+      "method": "Let users circle the subject by dragging, with smooth stopping, sensible zoom limits, no view from under the floor, and a reset button.",
+      "prompt": "Add orbit controls to our bird feeder page (three.js, viewer.js). Dragging turns, pinching or scrolling zooms between 0.4 and 2 meters, panning is off, and the camera never goes below the table. On phones, a vertical one-finger swipe must still scroll the page. Turn slowly until the first touch, but not for people who prefer reduced motion. Add a \"Reset view\" button.",
+      "use": "code",
+      "asks": [
+        "shoppers should turn the sneaker around on my product page",
+        "mouse drag rotates the whole planet",
+        "stop users from going under the floor when they look around the car",
+        "pinch to get closer to the statue on my phone"
+      ]
+    },
+    {
+      "title": "3D light types",
+      "aka": [
+        "Ambient light",
+        "Directional light",
+        "Point light",
+        "Spotlight"
+      ],
+      "plain": [
+        "which lamp do I use for the sun in a 3d scene",
+        "my room looks flat with no shadows",
+        "light that shines in a cone like a torch"
+      ],
+      "definition": "The basic lights of 3D scenes. Ambient light brightens everything evenly, a directional light sends parallel rays like the sun, a point light shines every way like a bulb, and a spotlight makes a cone.",
+      "sentence": "You've lit the whole corridor with ambient light, and that's why nothing seems to touch the floor.",
+      "method": "Start with one main light that casts shadows, add a weak fill, and limit the number of shadow-casting lights to what the scene truly needs.",
+      "prompt": "Light a hospital corridor at night in Godot 4, scene file corridor.tscn, 20 meters long. Use the right 3D light types: very low ambient light, three point lights (OmniLight3D) for ceiling panels with the middle one flickering, a spotlight from a half-open door, and a faint blue directional light through the end window. Only the door light and the moonlight cast shadows. Write the flicker in GDScript with exported strength and speed. Tell me what each light adds by turning them on one at a time.",
+      "use": "code",
+      "asks": [
+        "put a lamp bulb in my unity bedroom",
+        "stage show needs a beam on the singer",
+        "everything is pitch black in my blender world",
+        "outdoor level needs noon daylight",
+        "candle should fade with distance"
+      ]
+    },
+    {
+      "title": "Post-processing",
+      "aka": [
+        "Post effects",
+        "Postprocessing"
+      ],
+      "plain": [
+        "add blur and glow after the picture is drawn",
+        "a filter over the whole game screen",
+        "make my 3d scene feel more like a film"
+      ],
+      "definition": "Effects applied to the finished frame rather than to objects in the scene, such as glow, color grading, depth blur, darkened corners or edge smoothing. Each one is an extra pass over every pixel, so they add up.",
+      "sentence": "Take the post-processing off for a second; I want to see whether the lighting works without the glow.",
+      "method": "Get the lighting right first, then add few and subtle full-screen effects in a fixed order, with one switch that turns them all off.",
+      "prompt": "Our cable car ride (three.js with the postprocessing package) looks foggy, because someone added eight effects in effects.js. Rebuild the post-processing chain with four: ambient occlusion, a light bloom that touches only the cabin lamps, color grading toward cold blue, and SMAA at the end. Combine them into as few passes as possible. Add a P key that toggles everything, a low setting for phones that keeps only the grading, and the cost of each pass in milliseconds on screen.",
+      "use": "code",
+      "asks": [
+        "neon signs in my game don't glow",
+        "add vignette and film grain in unity",
+        "edges look like stairs and I want a cheap fix",
+        "everything outside focus should be soft in my racing game"
+      ]
+    },
+    {
+      "title": "Z-fighting",
+      "aka": [
+        "Depth fighting"
+      ],
+      "plain": [
+        "two flat things flicker when I move the camera",
+        "the label on my box flashes in and out",
+        "stripes appear where surfaces touch"
+      ],
+      "definition": "Flickering stripes where two surfaces lie at almost the same depth. The depth buffer, which stores how far away each pixel is, lacks the precision to decide which one is in front, so they swap from frame to frame.",
+      "sentence": "That shimmer on the stickers is z-fighting; pull them half a millimeter off the door.",
+      "method": "Separate overlapping surfaces slightly or use a depth offset, and bring the camera's near and far limits as close together as the scene allows.",
+      "prompt": "At a distance, the price stickers on the washing machines in our three.js laundromat flicker badly. It looks like z-fighting: the stickers sit exactly on the doors, and the camera has near 0.001 and far 10000 in a room 12 meters long. Fix the camera limits first and explain the effect on depth precision. Then use polygonOffset on the sticker material if it is still needed. Don't move the stickers by hand in the model file. Describe how to check it at 2, 8 and 12 meters.",
+      "use": "code",
+      "asks": [
+        "poster on the wall glitches in my game",
+        "road and grass fight each other when I walk",
+        "floor flashes with weird zebra patterns",
+        "decal shimmers from far away",
+        "sketchup faces keep blinking"
+      ]
+    },
+    {
+      "title": "Quaternion",
+      "aka": [
+        "Unit quaternion"
+      ],
+      "plain": [
+        "a way to store rotation that never gets stuck",
+        "turn smoothly from one angle to another",
+        "my 3d object flips when it points straight up"
+      ],
+      "definition": "Four numbers that store a rotation in 3D. Unlike three separate angles, they never lock two axes together, a fault called gimbal lock, and they blend smoothly from one orientation to another.",
+      "sentence": "Store the camera's rotation as a quaternion, and only convert to degrees when a person has to read it.",
+      "method": "Store and combine rotations as quaternions, blend between them with slerp, keep them normalized, and show plain angles only to people.",
+      "prompt": "In our Unity app for swim teachers, a 3D swimmer's arm twists wildly whenever it points straight up. ArmController.cs adds to transform.eulerAngles every frame. Rewrite it to use a Quaternion for the current and target rotation, with Quaternion.Slerp at a steady speed whatever the frame rate. Keep degrees in the Inspector, since the designers type those. In a comment of three lines, explain why the old version broke. Add a test that turns through vertical without a jump.",
+      "use": "code",
+      "asks": [
+        "camera locks up when I look straight at the sky",
+        "what are x y z w in unity rotation",
+        "drone spins weirdly when pitch hits 90",
+        "blend two head poses without wobbling"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "World and local space",
+      "aka": [
+        "World space",
+        "Local space",
+        "Object space"
+      ],
+      "plain": [
+        "position measured from the room or from the parent thing",
+        "my object jumps away when I attach it to something",
+        "why does the same number put it in a different place"
+      ],
+      "definition": "Two ways to state a position. World space measures from the origin of the whole scene, local space from the object's parent. The same point has different numbers in each, so code must say which it means.",
+      "sentence": "You're setting world space numbers as the local position, that's why the sofa lands outside the truck.",
+      "method": "Name for every position, direction and rotation whether it is relative to the scene or to its parent, and convert explicitly before combining them.",
+      "prompt": "Unity game for furniture movers: when a player loads a wardrobe onto the moving truck, it jumps three meters to the left. LoadItem.cs sets transform.parent and then copies the old transform.position values into localPosition. Fix the mix-up between world and local space, so the wardrobe stays where the player dropped it and then rides along. Explain with one small number example. Add a play mode test: load an item while the truck is turned 90 degrees and check its world position.",
+      "use": "code",
+      "asks": [
+        "gun flies to the middle of the map when the player picks it up",
+        "moon should go around earth while earth goes around the sun",
+        "0 0 0 is not where I expect",
+        "child object position reads differently in the inspector"
+      ]
+    },
+    {
+      "title": "3D model file",
+      "aka": [
+        "glTF file",
+        "GLB file"
+      ],
+      "plain": [
+        "the file I download to put a chair in my game",
+        "which format works for 3d things on a web page",
+        "my 3d object takes forever to load"
+      ],
+      "definition": "A file that stores a 3D object's shape and often its materials, textures, skeleton and animations. glTF and its single-file form GLB are made for the web; OBJ, FBX and USD are other common formats.",
+      "sentence": "Can you export the clinic desk as a GLB file with the textures inside? The FBX lost its colors.",
+      "method": "Deliver models in a format suited to the target, in real-world units, with textures included, sensible object names and the file size reported.",
+      "prompt": "Our bird feeder's 3D model file is a 48 MB GLB, and shoppers on phones leave before it appears. Write a Node script with glTF-Transform that prints what fills the file, removes unused parts, limits textures to 1024 pixels, compresses them to KTX2, and compresses the mesh with Meshopt. Goal: under 3 MB with no visible change at arm's length. Set up the loader in viewer.js to match, show a still picture while loading, and keep the original untouched.",
+      "use": "code",
+      "asks": [
+        "export from blender for my website",
+        "customer wants to view the sofa in ar on their phone",
+        "textures are missing after I import",
+        "obj or fbx or something else for three.js",
+        "shrink a 40 mb chair"
+      ]
+    },
+    {
+      "title": "Skeletal animation",
+      "aka": [
+        "Bone animation",
+        "Skinned animation"
+      ],
+      "plain": [
+        "make my 3d animal walk by moving bones inside it",
+        "arms and legs that bend properly at the elbow",
+        "switch from standing to walking without a jump"
+      ],
+      "definition": "Moving a 3D model with a hidden skeleton. Each point of the skin is tied to one or more bones by weights, so bending a few bones bends the whole body, and movements can be reused or blended.",
+      "sentence": "Skeletal animation is overkill for a cupboard door; just rotate the door around its hinge.",
+      "method": "Drive the model through its bones, blend between movements over a short time instead of snapping, and match step speed to ground speed.",
+      "prompt": "A training app for farm vets shows a cow, cow.glb, with the clips Idle, Walk, LieDown and Limp. In Cow.ts (three.js), write a small state machine for the skeletal animation with AnimationMixer: blend between clips in 0.3 seconds, play LieDown once and hold the last frame, and match Walk to the ground speed so the hooves don't slide. Expose setState and setSpeed. If a clip is missing, log its name and stay in Idle. Unit test the state changes without a renderer.",
+      "use": "code",
+      "asks": [
+        "rig my character so it can wave",
+        "mixamo dance onto my own model",
+        "shoulder collapses when he raises his hand",
+        "blend run and idle in unity",
+        "zombie needs to limp"
+      ]
+    },
+    {
+      "title": "Bounding volume hierarchy",
+      "aka": [
+        "BVH"
+      ],
+      "plain": [
+        "find out quickly what my mouse is pointing at in a huge 3d model",
+        "boxes inside bigger boxes to speed up a search",
+        "check for collisions without testing every triangle"
+      ],
+      "definition": "A tree of simple shapes, usually boxes, where each box encloses smaller ones and finally the triangles. If a ray or object misses a big box, everything inside is skipped, which speeds up collision tests and ray tracing.",
+      "sentence": "Hovering over the scan freezes for half a second, so build a BVH once and query that instead.",
+      "method": "Build a tree of bounding boxes once for geometry that stays still, query it for hits and collisions, and only refit it when shapes change.",
+      "prompt": "Surveyor Siobhan clicks points on a laser-scanned quarry, one mesh of 3 million triangles, and each click takes 700 milliseconds in our three.js viewer. Add a bounding volume hierarchy with three-mesh-bvh. Build it in a web worker while a progress bar shows, and use it for clicking and for keeping the camera above the ground. Measure build time, memory and the average of 100 clicks, before and after. Explain in five plain sentences why so few triangles get tested.",
+      "use": "code",
+      "asks": [
+        "raycast takes seconds on my scanned statue",
+        "clicking a part of the engine model freezes the browser",
+        "my homemade ray tracer is painfully slow",
+        "bullets versus a detailed mesh lags",
+        "find the nearest wall fast in a city scan"
+      ]
+    }
+  ]
+}

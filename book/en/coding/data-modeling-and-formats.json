@@ -1,0 +1,694 @@
+{
+  "topic": "Data modeling and formats",
+  "art": "data",
+  "entries": [
+    {
+      "title": "Struct",
+      "aka": [
+        "structure"
+      ],
+      "plain": [
+        "put several related values together under one name",
+        "one box with a name, a phone and a date inside",
+        "stop passing nine separate variables around"
+      ],
+      "definition": "A simple type that groups named fields into one value, such as a point with a latitude, a longitude and a depth. It mainly holds data, usually with little or no behavior of its own.",
+      "sentence": "Put all ten print settings in one struct, and that function drops from eleven inputs to two.",
+      "method": "Group values that always travel together into one named type with clear fields and units, and pass that instead of many separate values.",
+      "prompt": "My C program for a land surveyor keeps 50 points in four arrays: names[50][40], lat[50], lon[50] and depth_cm[50]. When I sort by depth, only depth_cm moves, so every name ends up on the wrong point. Put the four values into a struct, keep one array of it, and sort that with qsort. Change load_points and print_points to match. Then print the three deepest points as a check, and explain in one line why this mix-up can't happen again.",
+      "use": "code",
+      "asks": [
+        "c program has five arrays that must stay in the same order",
+        "what is the go version of a class",
+        "my function has to give back three things at once",
+        "sorting mixed up who has which score"
+      ]
+    },
+    {
+      "title": "Tuple",
+      "aka": [],
+      "plain": [
+        "a small fixed group of values like a pair of coordinates",
+        "return two things at once",
+        "values in round brackets where the order matters"
+      ],
+      "definition": "A fixed-length group of values in a set order, such as (latitude, longitude) or (name, age). The values may be of different types. Position gives each one its meaning, so it suits small, short-lived groups.",
+      "sentence": "Return a tuple of the price and the currency for now; if we add a third thing, make it a class.",
+      "method": "Group two or three related values in a fixed order when they travel together briefly. Switch to named fields when readers could mix up the positions.",
+      "prompt": "nearest_stop(position) in our bus depot app returns a tuple of five values, and callers write result[3], which nobody understands. Change it to a typing.NamedTuple with clear field names, so old code that unpacks it still works, and update the callers to use the names. Then tell me where a plain two-value tuple in this project is fine as it is.",
+      "use": "code",
+      "asks": [
+        "python function gives me x and y together",
+        "can't change an item after creating it",
+        "red green blue numbers as one unit",
+        "difference between square and round brackets for a list"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "Data transfer object",
+      "aka": [
+        "DTO"
+      ],
+      "plain": [
+        "a simple object that only carries information between two systems",
+        "send just the fields the app needs and not the whole record",
+        "private columns are leaking out of our web service"
+      ],
+      "definition": "A plain object that only carries data across a boundary, for example from a server to a mobile app. It has fields but no business rules, so your internal model can change without changing what others receive.",
+      "sentence": "Don't return the User record from the API; map it to a DTO so the password hash never leaves the server.",
+      "method": "Send outside callers a separate, simple object holding only the fields they need. Convert to and from the internal version in one place.",
+      "prompt": "Our Spring Boot endpoint GET /customers/{id} returns the whole database entity, and Rafael from the app team saw internalNotes and creditLimit in the browser. Create a data transfer object as a Java record, CustomerSummaryDto, with id, name, city and openOrders only. Write a small mapper with a unit test and change the endpoint. Then check the other controllers for the same leak. Show me the JSON before and after for a made-up customer, and don't add a mapping library for this.",
+      "use": "code",
+      "asks": [
+        "password hash went out with the user json",
+        "java spring class with only getters",
+        "mapper from entity to response",
+        "api sends 60 columns for a name badge",
+        "separate class per request"
+      ],
+      "listed": [
+        "https://realpython.com/ref/software-engineering-glossary/"
+      ]
+    },
+    {
+      "title": "Value object",
+      "aka": [],
+      "plain": [
+        "two of them are equal if their contents are equal",
+        "a small thing like an amount or a date range that never changes",
+        "stop using bare numbers for weights and prices"
+      ],
+      "definition": "A small object defined only by its contents, such as a weight, an address or an amount of money. It never changes after creation, and two with the same contents count as equal, unlike a customer, who has an identity.",
+      "sentence": "An address is a value object here: if the street changes, we swap in a new one and never edit the old.",
+      "method": "Wrap amounts, ranges and codes in small unchangeable types that check themselves on creation, compare by content and carry their own rules.",
+      "prompt": "A tea grower's stock app stores weights as plain numbers, some in grams and some in kilograms, and last month 250 kg became 250 g. Write a Kotlin value object, Weight. Weight.grams(250) must equal Weight.kilograms(0.25). Keep whole grams inside, refuse negative weights, and support plus and comparison. Nothing may change it after creation. Add tests.",
+      "use": "code",
+      "asks": [
+        "is 250 grams the same as a quarter kilo in my code",
+        "somebody added pounds to kilos",
+        "compare two addresses without an id",
+        "where do i forbid a minus price"
+      ],
+      "caution": "An object with an identity that lasts, like a customer, is an entity, not one of these.",
+      "source": "https://martinfowler.com/bliki/ValueObject.html"
+    },
+    {
+      "title": "Entity",
+      "aka": [
+        "domain entity"
+      ],
+      "plain": [
+        "the same customer even after the name and address change",
+        "a thing in the system with its own ID",
+        "which things do I need to track one by one"
+      ],
+      "definition": "Something in your system with an identity that lasts while its details change. A customer who moves and changes their name is still the same customer, tracked by an ID. Things that are equal by content alone are value objects.",
+      "sentence": "Each clock we repair is an entity, because we follow that exact clock for years; its color is just a detail.",
+      "method": "Decide which things need a lasting identity and give each a stable ID. Treat everything that is equal by content alone as a plain value.",
+      "prompt": "Sort these words from an auctioneer's daily work into entities and plain values: lot, bidder, bid, hammer price, paddle number, address, catalog, photo, sale day. For each entity, say what identifies it. Paddle numbers are handed out again every sale day, which has already caused wrong invoices, so what does that say about using them as an ID?",
+      "use": "chat",
+      "asks": [
+        "customer got married is that a new record",
+        "which nouns in my library app deserve a number",
+        "two people called smith are not equal",
+        "boxes in my database drawing for class"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Domain model",
+      "aka": [],
+      "plain": [
+        "write the rules of the business as code people would recognize",
+        "which things exist in this trade and what may happen to them",
+        "describe the shop itself before screens and tables"
+      ],
+      "definition": "The part of a program that represents the business itself: its things, their rules and what may happen to them, in the words the business uses. It is kept free of screens, databases and networks.",
+      "sentence": "If the domain model says a job can't be both paid and canceled, no button anywhere can make it so.",
+      "method": "Describe the business first: the main things, their states, and the rules that must always hold, in the users' own words, before any screen or table.",
+      "prompt": "Help me sketch a domain model for a laundromat with pickup and delivery, before anyone writes code. The facts: customers drop off bags; each bag is weighed and tagged; a bag is waiting, washing, drying, folded, or handed back; an order costs $2.10 a pound with a $15 minimum; a van run takes at most 30 bags; a lost bag freezes the order until the owner decides. List the things, their states, the rules that must always hold, and the events. Use the staff's words. Mark every rule you had to guess.",
+      "use": "chat",
+      "asks": [
+        "our app talks about records but the staff say jobs and tickets",
+        "where does the rule about late returns belong",
+        "explain a rental company to a developer",
+        "same rule is copied into five controllers"
+      ]
+    },
+    {
+      "title": "Data model",
+      "aka": [],
+      "plain": [
+        "decide what information to store and how it hangs together",
+        "which tables do i need and what links them",
+        "plan the records before building the app"
+      ],
+      "definition": "A description of what data a system keeps: the kinds of records, their fields and how they relate, such as one customer having many orders. It shapes the database and decides which questions are easy to answer.",
+      "sentence": "Fix the data model before the screens, because moving a field is cheap now and painful with ten thousand rows.",
+      "method": "List the kinds of records, their fields, how they relate, and the questions the data must answer. Point out anything stored twice before writing tables.",
+      "prompt": "Design a data model in PostgreSQL for a language exchange club. Members teach some languages and learn others, each with a level from A1 to C2. Sessions have a date, a place, a language and a limit of 12 people. We need to know who came, not just who signed up. The tables must answer three questions: who can teach Polish at B2 or above, who signed up but never came, and which languages have more learners than teachers. Show the relations as a short list first, then CREATE TABLE statements, then the three queries.",
+      "use": "code",
+      "asks": [
+        "one member speaks several tongues, how do i save that",
+        "should the address be its own table",
+        "spreadsheet has 40 columns and is falling apart",
+        "set up supabase for a club website"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Reshaping and pivot tables"
+        }
+      ]
+    },
+    {
+      "title": "Schema",
+      "aka": [
+        "data schema"
+      ],
+      "plain": [
+        "the rules for what fields the data must have",
+        "a blueprint of my table or file",
+        "which columns exist and what kind each one is"
+      ],
+      "definition": "A formal description of the shape data must have: which fields exist, their types, which are required and how they connect. Databases, APIs and file formats use one so that every side agrees.",
+      "sentence": "Send me the schema first, then I can build the import while you're still collecting the data.",
+      "method": "Describe every field, its type, whether it is required and what values are allowed, before writing code that reads or stores the data.",
+      "prompt": "Design a PostgreSQL schema for a swim teacher. The facts: nine groups of up to eight children, siblings in different groups, one parent paying for several children, lessons canceled for holidays, and children who change groups in the middle of a term. Give me CREATE TABLE statements with keys, required fields and sensible limits, plus three sample rows per table. Point out two choices a beginner would probably get wrong, and list anything you had to assume.",
+      "use": "code",
+      "asks": [
+        "draw the database for a pet clinic",
+        "what fields does an order need",
+        "plan the columns before I build the club app",
+        "school project asks for table names with types and links"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://computer.org/education/bodies-of-knowledge/software-engineering/topics"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data types and files"
+        }
+      ]
+    },
+    {
+      "title": "Metadata",
+      "aka": [],
+      "plain": [
+        "information about a file like who made it and when",
+        "tags and dates attached to a photo",
+        "details that describe a recording so people can find it"
+      ],
+      "definition": "Data that describes other data: a photo's date and camera, a document's author, a table's owner and update time. It helps people and programs find, sort, trust and manage the actual content.",
+      "sentence": "Strip the metadata before you publish those photos, because they still contain the GPS position of the house.",
+      "method": "Record who made each item, when, from what source and in which format. Keep these facts with the item, and check them for private details before sharing.",
+      "prompt": "An old radio host left 4,000 recordings on hard drives, all named like tape1.wav. The new hire starts Monday and will listen to them and fill in the metadata. Suggest twelve fields at most, split into what a script can read from the file and what a person must type. For each, give the type, an example, and why anyone would search by it. Then write a Python script that puts the first group into a CSV.",
+      "use": "code",
+      "asks": [
+        "do my pictures reveal where I live",
+        "song shows the wrong artist in my player",
+        "pdf gives away the author",
+        "preview is blank when I share my link",
+        "library index entry for a book"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://third-bit.com/sdxpy/glossary/"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data types and files"
+        },
+        {
+          "field": "tech",
+          "topic": "Files and formats"
+        }
+      ]
+    },
+    {
+      "title": "Schema validation",
+      "aka": [
+        "runtime validation"
+      ],
+      "plain": [
+        "check that incoming data has the right fields before using it",
+        "reject the answer if the shape is wrong",
+        "the AI sent back words where I needed a number"
+      ],
+      "definition": "Checking real data against a schema while the program runs, and rejecting what does not fit. It catches a missing field or wrong type from a form, an API or an AI model before it does damage.",
+      "sentence": "The model returned the price as a sentence, so add schema validation and retry when it fails.",
+      "method": "Check every piece of outside data, including AI output, against the expected shape before using it. Report each field that fails and what was expected.",
+      "prompt": "An LLM reads supplier emails and returns JSON for our stock system: supplier, item, quantity, unit_price, delivery_date. Twice this week, quantity came back as \"two crates\". Add schema validation with Pydantic v2: quantity is a whole number above 0, the date is not in the past, unknown fields are refused. If it fails, send the error text back to the model once; after that, leave the email for a person. Test a valid answer, \"two crates\", a missing date and broken JSON.",
+      "use": "code",
+      "asks": [
+        "zod parse or pydantic",
+        "llm output missing the price field",
+        "bad row crashed the import",
+        "typescript types don't protect me from the api",
+        "config file typo should be reported on start"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Tools and protocols"
+        }
+      ]
+    },
+    {
+      "title": "Parse, don't validate",
+      "aka": [],
+      "plain": [
+        "check the input once and turn it into something safe",
+        "stop checking the same email address in ten places",
+        "clean it at the door and trust it afterward"
+      ],
+      "definition": "Advice to turn loose input into a precise type once, at the edge of the program, instead of checking it and passing the loose version on. After that, the type itself proves that the check was done.",
+      "sentence": "Parse, don't validate: once it's an EmailAddress, nobody downstream has to check it again.",
+      "method": "Turn raw input into a strict type at the edge of the program, or refuse it there. Inner code should accept only the strict type.",
+      "prompt": "Parse, don't validate: apply that rule to our door lock service in TypeScript. At the moment isValidPin(pin) returns true or false, and seven functions call it again because they can't be sure. Replace it with parsePin(raw), which returns a Pin or an error. No other code may create a Pin. The seven functions then accept only that type and drop their checks.",
+      "use": "code",
+      "asks": [
+        "is this string already checked or not I never know",
+        "same null test sprinkled over all my functions",
+        "return a nonempty list instead of yes or no",
+        "turn the raw form into a proper order object right away"
+      ],
+      "listed": [
+        "https://gwern.net/doc/www/lexi-lambda.github.io/e953c78476ecb5508b0dc82eec19394e843ae1cb.html"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Make illegal states unrepresentable",
+      "aka": [
+        "Make impossible states impossible"
+      ],
+      "plain": [
+        "design the data so nonsense cannot be stored",
+        "no more being finished and failed at the same time",
+        "let the compiler refuse combinations that make no sense"
+      ],
+      "definition": "Design advice: choose types so that a wrong combination cannot even be written, such as a refund without a payment. The compiler then prevents the mistake, and you need fewer checks and tests for it.",
+      "sentence": "Make illegal states unrepresentable: give loading, failed and done their own cases, so the page can't be two at once.",
+      "method": "Shape the data so that invalid combinations cannot be written at all. Replace groups of flags and optional fields with one type per real situation.",
+      "prompt": "Rental in our Rust code has four optional fields: reserved_at, picked_up_at, returned_at and canceled_because. Last week a rice cooker was recorded as returned although nobody had ever picked it up. Make illegal states unrepresentable. First list the real situations in plain English, so I can tell you if one is missing. Then write an enum in which each case carries only its own data, let pick_up, give_back and cancel accept only the right case, and name the checks we can delete. What should happen to bad rows already in the database?",
+      "use": "code",
+      "asks": [
+        "loading and error are both true at once",
+        "order without an address shouldn't be possible",
+        "three yes no fields for one status",
+        "traffic light in my code can be red and green together"
+      ],
+      "listed": [
+        "https://buttondown.com/hillelwayne/archive/making-illegal-states-unrepresentable/"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Exhaustiveness checking",
+      "aka": [
+        "exhaustive check",
+        "exhaustive switch"
+      ],
+      "plain": [
+        "the compiler warns me when i forget one of the cases",
+        "i added a new status and half the screens ignored it",
+        "make sure every option is handled"
+      ],
+      "definition": "A compiler check that code choosing between the variants of a type covers all of them. If someone adds a variant later, every place that does not handle it fails to compile instead of misbehaving quietly.",
+      "sentence": "Delete that default branch, and exhaustiveness checking will list every screen that ignores refunds.",
+      "method": "Handle every variant by name, without a general default branch, so that adding a new one later causes an error wherever it is missing.",
+      "prompt": "We added the status \"lost\" to our picnic table rentals, and for two weeks the app showed those bookings as \"Ready\", because a switch had a default branch. The TypeScript type is \"booked\" | \"out\" | \"ready\" | \"lost\". Add exhaustiveness checking to every switch on this status, using a value of type never, and remove the defaults. If a fifth status appears tomorrow, tsc must fail in each place that needs a decision. Prove it by adding \"damaged\" briefly, showing the errors, then taking it out.",
+      "use": "code",
+      "asks": [
+        "fresh order state shows up blank in the app",
+        "is it smart to have an else at the end",
+        "rust complains about non-exhaustive patterns in match",
+        "find each spot to update once the enum grows"
+      ],
+      "source": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+    },
+    {
+      "title": "Structural and reference equality",
+      "aka": [
+        "structural equality",
+        "deep equality",
+        "reference equality",
+        "identity comparison"
+      ],
+      "plain": [
+        "two lists look the same but the computer says they differ",
+        "same contents or the very same object",
+        "comparing two identical addresses gives false"
+      ],
+      "definition": "Two meanings of \"the same.\" Structural equality asks whether two values have equal contents. Reference equality asks whether two names point to the very same object in memory, so identical copies count as different.",
+      "sentence": "Those two addresses match letter for letter, but === uses reference equality for objects, so it says false.",
+      "method": "State for each comparison whether equal contents or the very same object is meant, and use the matching operator. Check nested values too.",
+      "prompt": "Why does the last line print false?\n\nconst a = { street: \"Dock Road\", number: 4 };\nconst b = { street: \"Dock Road\", number: 4 };\nconsole.log(a === b);\n\nExplain structural and reference equality with two printed copies of the same bus timetable. Then make a small table for JavaScript, Python and Java: what checks contents, and what checks identity? End with one bug that mixing them up can cause.",
+      "use": "chat",
+      "asks": [
+        "comparing two empty arrays in javascript says no",
+        "is or two equal signs in python",
+        "java says my strings differ though they read identical",
+        "two receipts with equal text but separate papers"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Canonical form",
+      "aka": [
+        "canonicalization"
+      ],
+      "plain": [
+        "store every phone number written the same way",
+        "turn different spellings of one thing into a single standard version",
+        "two records that look different but mean the same"
+      ],
+      "definition": "The one agreed way to write a value that could be written several ways, such as a phone number with country code and no spaces. Once everything is converted to it, comparing and finding duplicates becomes simple.",
+      "sentence": "Store phone numbers in canonical form and let the screen add the spaces.",
+      "method": "Convert equivalent values to one agreed form when they enter, compare and store only that form, and keep the original text if it may matter.",
+      "prompt": "These are one customer in our Python app: \"(604) 555-0188\", \"604.555.0188\", \"+1 604 555 0188\". Pick a canonical form for phone numbers, E.164, and write to_e164(text, default_country=\"CA\") with the phonenumbers package. Return None if the number can't be valid. Then write a script that lists possible duplicates in customers.csv as pairs with both names, and merges nothing by itself.",
+      "use": "code",
+      "asks": [
+        "customer saved three times because of dashes and dots",
+        "is Bob@Mail.com the same person as bob@mail.com",
+        "12 Main St. and 12 main street, one house or two",
+        "two links open one page and google lists both"
+      ],
+      "caution": "Decide the rules for the data at hand: ignoring capitals is right for some values and wrong for others."
+    },
+    {
+      "title": "Deep and shallow copy",
+      "aka": [
+        "deep copy",
+        "deep clone",
+        "shallow copy"
+      ],
+      "plain": [
+        "I changed the copy and the original changed too",
+        "duplicate everything inside as well",
+        "only the outside layer got duplicated"
+      ],
+      "definition": "Two ways to duplicate data. A shallow copy makes a new outer object but still shares the nested ones, so editing those affects both. A deep copy duplicates everything, which is safer but slower.",
+      "sentence": "You made a shallow copy, so when you added a tag to the new product, the old one got it too.",
+      "method": "Before changing duplicated data, check which nested parts are still shared with the original. Duplicate only the parts that will change.",
+      "prompt": "When our staff duplicate the red pressure cooker and edit the size list of the new one, the red one changes as well. The code is const copy = { ...product }. Draw what this shallow copy shares, using a small text diagram, then fix it. Compare structuredClone with copying just the size list by hand, including what each does with dates and functions. Pick one, and add a test that edits the copy and checks the original.",
+      "use": "code",
+      "asks": [
+        "spread operator still shares my inner array",
+        "duplicate the chess board to try a move",
+        "editing the template invoice altered last month's",
+        "json parse and stringify trick is that ok"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Serialization",
+      "aka": [
+        "marshalling"
+      ],
+      "plain": [
+        "turn an object into text so it can be saved or sent",
+        "save the game and load it again later",
+        "pack data up on one side and unpack it on the other"
+      ],
+      "definition": "Turning data in memory into text or bytes that can be saved or sent, for example as JSON. The reverse step, which rebuilds the data on the other side, is called deserialization.",
+      "sentence": "The network is fine; it's the serialization that fails, because Python's JSON module doesn't know what to do with a date.",
+      "method": "Define exactly how each field is written out and read back, including dates, decimals and missing values. Prove it by converting there and back without loss.",
+      "prompt": "Write the serialization for a crop diary app that has to work offline. A tea grower's entry has a field name, a date, a weight in kg with two decimals, photo file names and an optional note. In Kotlin with kotlinx.serialization, save entries as JSON on the phone and read them back. Keep the weight exact and add a version number, so next year's app can open this year's files. Test the round trip, then load a version 1 file that has no note field.",
+      "use": "code",
+      "asks": [
+        "store the player's position to disk",
+        "send my order object to another program",
+        "error about circular structure",
+        "python pickle or something readable",
+        "phone app hands a basket to the server"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "JSON",
+      "aka": [
+        "JavaScript Object Notation"
+      ],
+      "plain": [
+        "text with curly brackets and quotes that programs send each other",
+        "give me the answer in a form my script can read",
+        "names on the left and values on the right after a colon"
+      ],
+      "definition": "A text format for structured data, made of objects in curly braces, lists in square brackets, text, numbers, true, false and null. Almost every language can read it, so apps and AI tools use it to exchange data.",
+      "sentence": "Ask for JSON, not a paragraph, because the next script has to read the answer without a human.",
+      "method": "Return the result only as structured data with fixed field names, using an empty value for anything unknown. Put no commentary before or after it.",
+      "prompt": "Read this customer message and return JSON only, with no text around it.\n\n\"Hi, it's Ngozi. The bike lights came today, but only one of the two, and the box was open. I'd rather have a replacement than my money back. Order was 2291, I think.\"\n\nKeys: name, order_number, item, problem, quantity_missing, wants (\"replacement\", \"refund\" or null), sure_about_order_number (true or false). Use null for anything not stated, and don't add keys.",
+      "use": "chat",
+      "asks": [
+        "api gave me { name: anna } what is this",
+        "unexpected token in position 0",
+        "may I leave a comma after the last item",
+        "make this one row blob readable",
+        "save my app settings to a file"
+      ],
+      "caution": "Standard JSON allows no comments and no comma after the last item.",
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://developer.mozilla.org/docs/Glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data types and files"
+        },
+        {
+          "field": "tech",
+          "topic": "Files and formats"
+        }
+      ]
+    },
+    {
+      "title": "YAML",
+      "aka": [
+        "YML"
+      ],
+      "plain": [
+        "settings file where spaces decide what belongs together",
+        "config file with dashes and colons",
+        "my build broke because of an indent"
+      ],
+      "definition": "A text format that shows structure through indentation, with dashes for lists and colons for values. It is easy for people to read, so it is common in settings files for servers, build tools and automation.",
+      "sentence": "The deploy failed because one key in the YAML sits two spaces too far to the right.",
+      "method": "Write the settings with consistent indentation and quotes around text that looks like a number, date or yes/no. Add a short comment to each unusual value.",
+      "prompt": "Check .github/workflows/test.yml before I push it. It should run our tests on every pull request and build the bus depot site on Fridays at 6 in the morning, Oslo time. Last time, the YAML turned Python version 3.10 into 3.1. For each problem you find, show the line, what the parser sees and what I meant.",
+      "use": "code",
+      "asks": [
+        "docker compose says mapping values are not allowed",
+        "my country code no became false",
+        "tab character broke the github workflow",
+        "home assistant file won't load after I edited it"
+      ],
+      "caution": "Put quotes around values like no, on and 3.10, or some parsers turn them into false, true and 3.1.",
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://third-bit.com/sdxjs/glossary/"
+      ]
+    },
+    {
+      "title": "TOML",
+      "aka": [],
+      "plain": [
+        "a settings file that people can read and edit",
+        "those square brackets and equals signs in the config",
+        "something simpler than json for options, with comments"
+      ],
+      "definition": "A plain text format for settings, made of key = value lines grouped under headings in square brackets. It allows comments and has real types for numbers, dates and true or false. Python and Rust projects use it.",
+      "sentence": "Move the paths out of the code and into a TOML file next to the program.",
+      "method": "Write the settings as a commented file with clear sections, typed values and units in the names, and check them for mistakes when the program starts.",
+      "prompt": "The settings for our lobby projector are buried in Python: SCREEN = \"north wall\", BRIGHTNESS = 80, START = \"19:30\", END = \"23:00\". Move them to projector.toml so that a security guard can edit them. Use two sections, a real TOML time without quotes, and a short comment on each line. Read it with tomllib on Python 3.12. For a missing or impossible value, such as a brightness of 300, stop and say in plain words what to fix.",
+      "use": "code",
+      "asks": [
+        "what goes into pyproject and why",
+        "cargo and ruff both want one, what is it",
+        "let staff change opening times without touching code",
+        "yaml spacing trips me up every time"
+      ],
+      "source": "https://toml.io/en/v1.1.0"
+    },
+    {
+      "title": "XML",
+      "aka": [
+        "Extensible Markup Language"
+      ],
+      "plain": [
+        "data wrapped in opening and closing tags like a web page",
+        "the old bank file with angle brackets",
+        "every value sits between two matching labels"
+      ],
+      "definition": "A text format that wraps data in named opening and closing tags, such as <price>12</price>. It is wordier than JSON, but still common in invoices, office files, banking and older systems.",
+      "sentence": "The customs office only accepts XML, so our export has to follow their file description to the letter.",
+      "method": "Wrap each value in a clearly named tag, close every tag, and escape special characters. Check the result against the official description if one exists.",
+      "prompt": "Our old supplier closed, and the new one sends its price list as XML instead of a spreadsheet. Write a Python script, standard library only, that turns it into a CSV. Each <product> has an sku attribute, a <name> in up to three languages marked with xml:lang, and several <price> tags with a currency. I want the English name, or the first one if there is no English, and the EUR price. The file is 300 MB, so read it piece by piece.",
+      "use": "code",
+      "asks": [
+        "what language is my rss feed written in",
+        "which format does google want for my sitemap",
+        "supplier sends products as <item> blocks",
+        "error about a missing closing slash",
+        "android screen layout files"
+      ],
+      "listed": [
+        "https://github.com/ephraimduncan/awesome-developer-dictionary",
+        "https://developer.mozilla.org/docs/Glossary"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Files and formats"
+        }
+      ]
+    },
+    {
+      "title": "CSV",
+      "aka": [
+        "comma-separated values"
+      ],
+      "plain": [
+        "a simple table file that opens in a spreadsheet",
+        "each line is a row with commas between the columns",
+        "export my list so another program can read it"
+      ],
+      "definition": "A plain text file that holds a table: one row per line, with commas between the values. Every spreadsheet and most databases can open it, but it stores no types, no formulas and no formatting.",
+      "sentence": "Export it as CSV, but check the first column, because the spreadsheet drops the zero in front of phone numbers.",
+      "method": "Produce one header row and one record per line with the same number of columns. Put quotes around values containing commas, quotes or line breaks.",
+      "prompt": "Two CSV files come from our second-hand uniform shop: stock.csv (code, school, size, price) and sold.csv (code, date). Write a small Python script that makes unsold.csv. Watch for codes with leading zeros like 00417, school names with commas in them, and a semicolon instead of a comma in one of the files. Print any sold code that isn't in stock.",
+      "use": "code",
+      "asks": [
+        "excel opens it with everything in one column",
+        "semicolon or comma for german excel",
+        "phone numbers lose the zero on import",
+        "export contacts from gmail",
+        "quotes around names with commas"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://github.com/ephraimduncan/awesome-developer-dictionary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data types and files"
+        },
+        {
+          "field": "tech",
+          "topic": "Files and formats"
+        }
+      ]
+    },
+    {
+      "title": "JSON Lines",
+      "aka": [
+        "JSONL",
+        "NDJSON",
+        "newline-delimited JSON"
+      ],
+      "plain": [
+        "a file with one small record on each line",
+        "add new entries at the end without rewriting the file",
+        "process a huge file bit by bit"
+      ],
+      "definition": "A text format in which every line is one complete JSON value, usually an object. Programs can add to it, read it bit by bit, or skip a bad line, so it suits logs, big exports and AI training data.",
+      "sentence": "Send the training examples as JSON Lines, one conversation per row, and don't wrap them in an array.",
+      "method": "Write one complete JSON object per line, with no surrounding list and no commas between lines. Read it line by line, and report bad lines by number.",
+      "prompt": "json.load fails on our tide log with \"Extra data: line 2 column 1 (char 33)\". The file starts like this:\n\n{\"depth_cm\": 212, \"at\": \"06:10\"}\n{\"depth_cm\": 208, \"at\": \"06:20\"}\n\nIs this JSON Lines? Write a Python generator that reads it one record at a time, so that ten years of readings never fill the memory. Broken lines go to bad_lines.txt with their line numbers, and reading continues. Stop with an error if more than 1% are broken.",
+      "use": "code",
+      "asks": [
+        "extra data line 2 column 1 when loading",
+        "fine tuning page rejects my normal spreadsheet",
+        "30 gb of events and my editor freezes",
+        "one stray comma in row 88000 ruins my whole download"
+      ],
+      "source": "https://jsonlines.org/",
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Training data and labeling"
+        }
+      ]
+    },
+    {
+      "title": "Protocol Buffers",
+      "aka": [
+        "protobuf"
+      ],
+      "plain": [
+        "a compact way for programs to send data that people cannot read directly",
+        "describe the message once and get code for several languages",
+        "smaller and stricter than json"
+      ],
+      "definition": "A format from Google for structured data. You describe each message in a .proto file with typed, numbered fields, and a tool generates code for many languages. The data travels as compact binary, not readable text.",
+      "sentence": "The tablets talk to the server in Protocol Buffers, so you can't just read the traffic with your eyes.",
+      "method": "Define each message with typed, numbered fields. Never reuse or renumber a field, reserve the numbers you retire, and keep old readers working.",
+      "prompt": "Tugboats send us this message, and some phones on board won't be updated for a year:\n\nmessage Position {\n  string vessel_id = 1;\n  double lat = 2;\n  double lon = 3;\n  int32 speed = 4;\n}\n\nWe need speed in knots with one decimal, and the time of the reading. Change the .proto the way Protocol Buffers expects, so that old and new phones both keep working. Explain why changing int32 to float on field 4 would go wrong, and what our Go server should do while both kinds arrive.",
+      "use": "code",
+      "asks": [
+        "what is proto3 and who needs it",
+        "phone app and server disagree after an update",
+        "boats report over a slow satellite link",
+        "can i remove something without breaking old phones"
+      ],
+      "source": "https://protobuf.dev/programming-guides/proto3/"
+    },
+    {
+      "title": "JSON Schema",
+      "aka": [],
+      "plain": [
+        "a rule file that says which fields the answer must contain",
+        "make the AI always reply with the same keys",
+        "a checklist a program can use to refuse bad data"
+      ],
+      "definition": "A standard way to describe what a piece of JSON must look like: its fields, types, allowed values and what is required. Programs use it to check data, and many AI tools use it to fix the format of answers.",
+      "sentence": "Give the model a JSON Schema with the five fields, and you won't have to repair its answers by hand.",
+      "method": "Describe the exact output format as a machine-checkable definition with types, required fields and allowed values. Refuse extra fields.",
+      "prompt": "Write a JSON Schema for repair tickets that an AI model fills in from a clock repairer's voice notes. Fields: clock_type (mantel, wall, tower, watch, other), fault in one sentence, parts_needed as a list that may be empty, estimated_hours from 0.5 to 80, and urgent, true or false. All are required, extra fields are refused, and each has a description the model can follow. Add one valid ticket and two broken ones, and say which rule each breaks.",
+      "use": "code",
+      "asks": [
+        "openai wants a structure for its replies",
+        "describe the arguments of my tool for claude",
+        "editor suggests keys in my settings file how does it know",
+        "only allow small medium or large as value"
+      ],
+      "listed": [
+        "https://aman.ai/primers/ai/context-engineering/",
+        "https://www.haptik.ai/blog/voice-ai-glossary"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Tools and protocols"
+        }
+      ]
+    }
+  ]
+}

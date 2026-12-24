@@ -1,0 +1,770 @@
+{
+  "topic": "Localization",
+  "art": "globe",
+  "entries": [
+    {
+      "title": "Locale code",
+      "aka": [
+        "Language tag",
+        "BCP 47 tag",
+        "Culture code"
+      ],
+      "plain": [
+        "the short label for a language and country like pt-br",
+        "which letters stand for canadian french in settings",
+        "the code that tells software which language and region to use"
+      ],
+      "definition": "A short standard label for a language, often with a script or region added, such as pt-BR for Brazilian Portuguese or zh-Hant for Chinese in traditional characters. Software uses it to choose texts, dates and number formats.",
+      "sentence": "Please rename the folder with the right locale code, because es alone doesn't tell us which Spanish.",
+      "method": "Label every language version with a standard language and region code, use the same spelling everywhere, and flag any code that is missing, invented or too vague.",
+      "prompt": "Our library catalog receives language settings in every shape: pt_br, PT-BR, zh-Hant-TW, en-UK, \"spanish\". Write normalizeLocale(input) in TypeScript that returns a proper locale code such as pt-BR, turns en-UK into en-GB with a logged warning, and returns null for anything that is not a code. Use the built-in Intl API where it helps, no new packages. Add tests for each example above.",
+      "use": "code",
+      "asks": [
+        "is it en-uk or en-gb in the config",
+        "what do i type for mexican spanish in the file name",
+        "people in lisbon get the text meant for brazil",
+        "taiwan and beijing need different folders, how do i call them"
+      ],
+      "caution": "The region code for the United Kingdom is GB, so British English is en-GB, not en-UK.",
+      "listed": [
+        "https://taia.io/resources/blog/localization-terminology-glossary/",
+        "https://phrase.com/blog/posts/glossary/"
+      ]
+    },
+    {
+      "title": "Translatable string",
+      "aka": [
+        "UI string",
+        "User-facing string"
+      ],
+      "plain": [
+        "any bit of app text a user can see and a translator can change",
+        "pull the button words out of the code",
+        "keep all labels and error messages in one language file"
+      ],
+      "definition": "One piece of text that people see in an app or website, such as a button label or error message, stored apart from the code under a name so that each language can supply its own version.",
+      "sentence": "We have 1,140 translatable strings, and nobody has opened the settings screen since 2023.",
+      "method": "Find every text that users can see, including error messages and screen-reader labels, and store each one outside the code under a clear name.",
+      "prompt": "In our React shop, turn every text that a shopper can see under src/checkout into a translatable string. Move it to locales/en.json and read it through t() from react-i18next. Include placeholders, alt text, aria-labels, error messages and the page title. Leave log messages and test ids alone. Name keys by purpose, such as checkout.helmet.sizeHint, not by wording, and do not change the wording. Run the existing tests, then list anything you were unsure about.",
+      "use": "code",
+      "asks": [
+        "what do i do first when my site needs spanish too",
+        "the menu titles are scattered all over the program",
+        "what exactly do i send the freelancer, the entire source",
+        "we forgot the pop-up warnings when we went french"
+      ],
+      "listed": [
+        "https://taia.io/resources/blog/localization-terminology-glossary/"
+      ]
+    },
+    {
+      "title": "String context",
+      "aka": [
+        "Context note",
+        "String description",
+        "Translator comment"
+      ],
+      "plain": [
+        "a note that tells the translator where a short word appears",
+        "explain if book is a thing or a button",
+        "tell them what the label does and who sees it"
+      ],
+      "definition": "A short note attached to a piece of app text that tells the translator where it appears, what it does, who sees it and whether a word is a noun or a verb.",
+      "sentence": "Half of the translators' questions disappear once each label has proper string context.",
+      "method": "Add a short note to each label or message saying where it appears, what happens there, whether it is a noun, verb or adjective, and any length limit.",
+      "prompt": "Write string context for a translator who sees only five single words from our repair subscription app. Open: status of a repair. Book: button that sets an appointment. Return: button that sends the item back. Right: which backpack strap is torn. Free: the price. For each, give place, part of speech and what happens on tap. Which one is most dangerous without a note?",
+      "use": "chat",
+      "asks": [
+        "she turned open into the wrong thing because that is all she saw",
+        "200 tiny menu items, how do i brief someone without a phone call",
+        "they keep asking me what does this mean",
+        "is right a direction or correct, nobody told them"
+      ]
+    },
+    {
+      "title": "String length limit",
+      "aka": [
+        "Maximum string length",
+        "Character limit for translation"
+      ],
+      "plain": [
+        "how many letters fit on the button before the text gets cut off",
+        "the german words are too long for the menu",
+        "keep each translation under a set number of characters"
+      ],
+      "definition": "The largest number of characters a translated label may have before it breaks its button, menu or ad. Many languages need more room than English, so translators have to know the number in advance.",
+      "sentence": "The string length limit is 18 characters, and the Greek is at 26, so let's find a shorter verb.",
+      "method": "Keep every translated label within the character limit I give, counting spaces, show the count for each, and warn me when shortening costs some of the meaning.",
+      "prompt": "Buttons in our kitchenware app have a string length limit of 12 characters, spaces included. These German labels are too long: \"In den Warenkorb legen\", \"Abmessungen anzeigen\", \"Benachrichtigen Sie mich\". Give three natural options for each that fit, with the character count. No abbreviations a shopper would have to guess. If nothing fits without losing meaning, say so and suggest an icon.",
+      "use": "chat",
+      "asks": [
+        "everything ends in dot dot dot on the finnish screens",
+        "our push message only holds 40 and polish always runs over",
+        "make this shorter but still polite in spanish",
+        "after switching to dutch everything runs out of the box"
+      ]
+    },
+    {
+      "title": "ICU message format",
+      "aka": [
+        "ICU MessageFormat"
+      ],
+      "plain": [
+        "one app message that changes for one item or many items in each language",
+        "write the text so numbers and gender come out right",
+        "curly brace rules for plurals in translations"
+      ],
+      "definition": "A standard way to write app text with variables, where one message holds several versions, for example for one, few or many items or for different genders. Each language fills in the forms it needs.",
+      "sentence": "Put that counter in ICU message format, or the Czech version will be wrong for two, three and four.",
+      "method": "Write each message with variables as whole sentences for every plural or gender form the language needs, and test it with zero, one, two and large numbers.",
+      "prompt": "Convert this to ICU message format with the variable count: \"No seats left on the morning ferry\", \"1 seat left on the morning ferry\", \"3 seats left on the morning ferry\". Then write the Polish version, with a full sentence in every branch. Print what Polish shows for 0, 1, 2, 5, 12 and 22, so a native speaker can check it.",
+      "use": "code",
+      "asks": [
+        "it says 1 seats left and looks silly",
+        "polish has three endings depending on the count, how do i code that",
+        "he liked or she liked in one single line",
+        "how do i handle an empty cart without a separate screen"
+      ]
+    },
+    {
+      "title": "Localization kit",
+      "aka": [
+        "Loc kit",
+        "Localization handoff package"
+      ],
+      "plain": [
+        "everything the translators need in one folder before they start",
+        "the package with files word list and screenshots",
+        "what should i send along with the text"
+      ],
+      "definition": "The package given to translators at the start of a project: the files, word list, style guide, screenshots, instructions, deadlines and a contact for questions. A good one prevents most of the questions later.",
+      "sentence": "The localization kit was a single spreadsheet and a cheerful email, so the first week was all questions.",
+      "method": "Collect everything translators need before they start, list what is missing or out of date, and turn my notes into clear instructions with a contact and dates.",
+      "prompt": "Bronwyn hands over a booking app for sheep shearers on Monday: 4,200 words into Spanish for Argentina and into Afrikaans. She has the text files and nothing else. Plan a localization kit she can build in one day. For each item, give its purpose in one line, how long it takes and what goes wrong without it. Then draft the two-paragraph instruction letter, with gaps marked where only she knows the answer.",
+      "use": "chat",
+      "asks": [
+        "agency asked for reference material and i only have an excel sheet",
+        "they begin monday, what should i prepare",
+        "last time we got forty emails in the first week",
+        "is taking pictures of every page really worth the effort"
+      ]
+    },
+    {
+      "title": "Continuous localization",
+      "aka": [
+        "Agile localization"
+      ],
+      "plain": [
+        "translate small changes every week and not everything at the end",
+        "new text goes to the translators automatically",
+        "keep all languages up to date while the app keeps changing"
+      ],
+      "definition": "Sending new or changed text for translation in small batches while a product is being developed, instead of in one big delivery at the end. Finished languages flow back in with the next update.",
+      "sentence": "Since we moved to continuous localization, nobody has pulled an all-nighter before a release.",
+      "method": "Plan translation in small, regular batches: detect new or changed text, send only that, bring finished versions back quickly, and say what happens when one is late.",
+      "prompt": "Our call center app ships every Friday, but its Tagalog and Spanish texts run three weeks behind. Design continuous localization for four developers and two freelance translators, with no new hires. When en.json changes, only new or changed texts should go out, and finished ones should come back as a pull request. Show the steps in order, who approves what, what users see when a text is late, and how to stop half-written English from being sent. End with the first thing to set up this week.",
+      "use": "chat",
+      "asks": [
+        "english ships on friday and spanish is always three weeks behind",
+        "can fresh lines go out by themselves when a developer adds them",
+        "we pile up 9000 words before each launch and panic",
+        "freelancers hate our giant yearly dump"
+      ],
+      "listed": [
+        "https://taia.io/resources/blog/localization-terminology-glossary/"
+      ]
+    },
+    {
+      "title": "String freeze",
+      "aka": [
+        "Text freeze"
+      ],
+      "plain": [
+        "the day after which nobody may change the words",
+        "stop editing the text so translators can finish",
+        "last date for wording changes before launch"
+      ],
+      "definition": "The date after which the original text of a release no longer changes, so translators and testers can finish. Later edits need special permission, because each one must be redone in every language.",
+      "sentence": "String freeze is Tuesday at noon, so any headline ideas after that go into the next version.",
+      "method": "Work out the last day for wording changes by counting back from the release, then list who must be told and what counts as a real exception.",
+      "prompt": "The deadline moved up by two weeks, and we now launch on Friday, May 14. We have 1,900 words going into seven languages at the same time. Translators need six working days, testing takes four and fixes three, one after the other, with no weekend work. What is the latest possible day for the string freeze? Show the count. Then write a message to the team, under 120 words: what is frozen, who can allow an exception, and what a late change costs.",
+      "use": "chat",
+      "asks": [
+        "marketing keeps rewriting the button while we translate it",
+        "how late can i still tinker with the english",
+        "each tiny correction costs us nine times the work",
+        "how do i tell my boss it is too late for a new headline"
+      ]
+    },
+    {
+      "title": "In-context review",
+      "aka": [
+        "Visual context review"
+      ],
+      "plain": [
+        "check the translation on the real screen and not in a spreadsheet",
+        "look at each translated page the way a user would see it",
+        "does the word fit the button where it appears"
+      ],
+      "definition": "Checking translations on the real page or screen, or on screenshots, instead of in a list. It catches wrong meanings, clumsy breaks and mismatched labels that look fine in a spreadsheet.",
+      "sentence": "We only noticed in the in-context review that Home had been translated as the building.",
+      "method": "Check each translation in the place where users see it: meaning for that spot, fit, cut-off words, and the same term used across all screens.",
+      "prompt": "You will get six screenshots of the Vietnamese ticket page for a night bus, with the English text file. Do an in-context review. For every visible text, ask: is this the right meaning in this spot, does it fit, does the same button have the same name on each screen? Table: screen, place, Vietnamese now, problem, suggested fix. Leave the design alone. Tuyet, who grew up in Hue, will confirm the fixes, so mark each one you are not sure about.",
+      "use": "chat",
+      "asks": [
+        "in the excel file it looked perfect but on the phone it is nonsense",
+        "can i send photos of the vietnamese site for a second opinion",
+        "the title says one thing and the picture under it another",
+        "how can freelancers judge an app they cannot install"
+      ]
+    },
+    {
+      "title": "Localization testing",
+      "aka": [
+        "Localization QA",
+        "L10n testing"
+      ],
+      "plain": [
+        "use the translated app and hunt for cut-off words and leftover english",
+        "try every screen in the new language before launch",
+        "find broken letters and wrong dates in the foreign version"
+      ],
+      "definition": "Using the translated product itself to find problems that a text check misses: cut-off words, broken letters, leftover source language, wrong dates, mixed-up screens and buttons that no longer work.",
+      "sentence": "Localization testing found eleven English error messages that nobody had ever triggered on purpose.",
+      "method": "Test the translated product screen by screen for cut-off text, broken letters, leftover source words, wrong formats and wrong meanings, and log each problem with steps and a fix.",
+      "prompt": "Two days, one tester, 14 screens: write a localization testing plan for the Arabic and Hungarian versions of a maintenance app used at a wind farm. Cover right-to-left layout, letters such as ő and ű, leftover English, dates, numbers with units, sorting, and labels that are correct but in the wrong place. Put the checks that could cause an accident first. Give 12 checks, each with steps and the expected result, and name three things we should skip.",
+      "use": "chat",
+      "asks": [
+        "customers in hungary see little squares in place of accents",
+        "what should i click through before the arabic site goes live",
+        "one tester and two days, where do we start",
+        "the spanish is fine but the page looks messed up"
+      ],
+      "listed": [
+        "https://taia.io/resources/blog/localization-terminology-glossary/"
+      ]
+    },
+    {
+      "title": "Locale fallback",
+      "aka": [
+        "Language fallback",
+        "Fallback language"
+      ],
+      "plain": [
+        "which language shows up when a translation is missing",
+        "show regular spanish if the mexican text does not exist yet",
+        "what the app falls back on so nobody sees a blank label"
+      ],
+      "definition": "The rule for what to show when a translation is missing, usually a chain from the exact variety to a wider one to a default, such as Mexican Spanish, then general Spanish, then English.",
+      "sentence": "Our locale fallback sent Portuguese readers to the Brazilian text, and they noticed within the hour.",
+      "method": "When a text is missing in one language variety, show the closest suitable one in a fixed order, never a blank or a code, and log every gap.",
+      "prompt": "Write resolve_text(key, locale) in Python with locale fallback. Texts live in locales/<code>.json. Keep the chains in one config: es-MX goes to es-419, then es, then en. zh-HK goes to zh-Hant, then en, and never to simplified Chinese. If a key exists nowhere, return the key itself and log an error. Log each gap once, not on every page view. Tests: a hit at every level of the chain, an unknown locale, a broken JSON file.",
+      "use": "code",
+      "asks": [
+        "some menu items are empty in swiss german",
+        "the site suddenly changes to english halfway down",
+        "we added lines yesterday, what will people in quebec get",
+        "hong kong users suddenly get mainland characters"
+      ]
+    },
+    {
+      "title": "Date format",
+      "aka": [
+        "Date order",
+        "Day-month order"
+      ],
+      "plain": [
+        "is 03/04 march or april",
+        "the way each country orders day month and year",
+        "write dates so nobody mixes them up"
+      ],
+      "definition": "The order and style in which a country writes day, month and year. 03/04 means March 4 in the United States and April 3 in most of Europe, so the same numbers can cost someone a month.",
+      "sentence": "Spell out the month on the visa letter, because their date format is the other way around from ours.",
+      "method": "Write every date with the month as a word, use the order my readers expect, and flag any date in my text that could be read two ways.",
+      "prompt": "Fix the dates in this volunteer list before I print it. Delphine, from France: 03/04/2027. Imani, from Ohio: 03/04/2027. Joaquin, from Chile: 5-3-27. Bronwyn, from Canada: 2027-04-03. Rewrite each with the month as a word. Say which date format you assumed and how sure you are, since a home country is only a hint. For any you would not bet on, write the text message that asks the person.",
+      "use": "chat",
+      "asks": [
+        "the spanish visitor came four weeks too late",
+        "form rejects 25/12 and i do not know why",
+        "what does 05.06.27 mean on this german invoice",
+        "how should i put birthdays on a form for ten nationalities"
+      ],
+      "caution": "Write the month as a word when readers come from several countries."
+    },
+    {
+      "title": "Time format",
+      "aka": [
+        "Clock format",
+        "12-hour and 24-hour clock"
+      ],
+      "plain": [
+        "write five in the afternoon as 17:00 or as 5 pm",
+        "how each country shows the hour",
+        "is 12 am midnight or noon"
+      ],
+      "definition": "How a country writes the hour: 5 p.m. in the United States, 17:00 in much of Europe. It also covers separators, words such as \"Uhr,\" and how a time zone is shown.",
+      "sentence": "Use the local time format on the boarding cards, so 6:40 p.m. here and 18:40 in the German version.",
+      "method": "Show every time the way my readers write it, add the time zone when people are in different places, and use midnight or noon in place of 12.",
+      "prompt": "Rewrite this night bus notice in the time format of three groups of readers: English for the United States, German for Germany, Spanish for Spain. \"Last bus Saturday 00:40. First bus Sunday 05:15.\" Many people will think the 00:40 bus leaves late on Saturday evening, when Saturday has in fact just begun. Make that impossible to misread in all three.",
+      "use": "chat",
+      "asks": [
+        "the poster says 7 and people showed up in the morning",
+        "turn this timetable into the european way",
+        "my cousin in germany turned up twelve hours early",
+        "friends in three cities, what do i put on the invite"
+      ],
+      "caution": "12 a.m. and 12 p.m. confuse many people. Write midnight or noon.",
+      "also": [
+        {
+          "field": "productivity",
+          "topic": "Calendar and scheduling"
+        }
+      ]
+    },
+    {
+      "title": "Decimal separator",
+      "aka": [
+        "Decimal comma",
+        "Decimal point",
+        "European number format"
+      ],
+      "plain": [
+        "is 1.500 one and a half or fifteen hundred",
+        "some countries use a comma where we use a point",
+        "the dot and the comma in numbers are swapped"
+      ],
+      "definition": "The mark between the whole number and its fraction: a point in the United States, a comma in much of Europe and Latin America. The mark that groups thousands is often the other one, so 1.500 can mean two very different amounts.",
+      "sentence": "Someone opened the Dutch file with the wrong decimal separator, and we nearly paid 4,875 for a box of screws.",
+      "method": "Use the number marks my readers expect, state which convention each source uses, and never guess whether an unclear number means thousands or decimals.",
+      "prompt": "Two stone quarry offices send us CSV files of truck weights: Brazil writes 1.500,75 and the United States writes 1,500.75. Write parse_amount(text, locale) in Python that returns a Decimal. Never detect the decimal separator from the number alone, because 1.500 is valid in both files with different values. Accept spaces as group marks for French and apostrophes for Swiss files. Raise a clear error when the marks do not fit the locale, such as 1,50,0. Include tests and a line that logs the file and row of every rejected value.",
+      "use": "code",
+      "asks": [
+        "the german price list says 2,50 and my sheet turned it into 250",
+        "import from the brazil office is off by a thousand",
+        "how do swiss people write a million",
+        "excel thinks my price is a date"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data types and files"
+        }
+      ]
+    },
+    {
+      "title": "Measurement conversion",
+      "aka": [
+        "Unit localization",
+        "Unit conversion"
+      ],
+      "plain": [
+        "change miles and ounces into kilometers and grams for local readers",
+        "turn fahrenheit into celsius with sensible rounding",
+        "use the sizes people know in that country"
+      ],
+      "definition": "Changing miles, ounces, degrees Fahrenheit or clothing sizes into the units local readers use, and rounding so the result reads naturally. \"About a mile\" becomes \"about a kilometer and a half,\" not 1.609344 km.",
+      "sentence": "The measurement conversion is correct, but nobody says a 7.62-centimeter nail, so round it.",
+      "method": "Convert every unit into the ones my readers use, round to a natural figure, round safety limits to the safe side, and list the exact values separately.",
+      "prompt": "Do the measurement conversion for Norwegian readers of this shoe leaflet, keeping the text in English: \"Each shoe weighs 10.5 oz. Tested on a 26-mile trail at 14°F. Dry them at least 3 ft from a stove.\" Round naturally, but keep the stove distance on the safe side. Under the text, list the original, exact and printed value of each.",
+      "use": "chat",
+      "asks": [
+        "my swedish customers have no idea how cold 14 f is",
+        "our marathon brochure now has four decimals, looks ridiculous",
+        "which european shoe number is a us 10",
+        "recipe has cups and my friend only owns a scale"
+      ]
+    },
+    {
+      "title": "Address format",
+      "aka": [
+        "Postal address format",
+        "Local address order"
+      ],
+      "plain": [
+        "the order of street city and zip code in each country",
+        "my form asks for a state but they do not have states",
+        "how do i write the envelope for japan"
+      ],
+      "definition": "The parts and order of a postal address in a given country. Some put the postal code before the city, some start with the region, and some have no states or no postal codes at all.",
+      "sentence": "Our address format assumed everyone has a state, so customers in Singapore picked Alabama to get through.",
+      "method": "Follow the postal conventions of the destination country for the parts, their order and the labels, and make a field required only where that country uses it.",
+      "prompt": "Redo the address form in our React and TypeScript store. Today it demands a state and a ZIP code from everyone, so buyers in the United Arab Emirates cannot order work gloves. Put the address format of each country in addressFormats.ts: which fields, their order, labels, required or not. Start with the United States, Brazil, Japan and the UAE. Switching the country must keep whatever still applies. Check each format against an official postal source and put the link in a comment. Add tests for all four.",
+      "use": "code",
+      "asks": [
+        "customer in dubai cannot check out, the page wants five digits",
+        "parcel came back, i think i mixed up the lines",
+        "where does the house number go in germany",
+        "what fields do i need for orders from ireland"
+      ]
+    },
+    {
+      "title": "Name order",
+      "aka": [
+        "Family name first",
+        "Surname-first order"
+      ],
+      "plain": [
+        "does the last name come first or last in this country",
+        "which part of the name is the family name",
+        "how do i greet someone when i cannot tell first from last"
+      ],
+      "definition": "Whether the family name comes before or after the given name, as it does in Hungary, China, Korea or Vietnam. It affects forms, sorting, badges and greetings, and people abroad sometimes switch the order themselves.",
+      "sentence": "Check the name order on the Budapest guest list, because their surnames come first.",
+      "method": "Work out which part of each name is the family name and which is the given name, never guess silently, and mark the ones I should ask about.",
+      "prompt": "Five visitors to our school science lab need badges: Nguyen Thi Tuyet, Kovács Bence, Mateo Ruiz Ortega, Kim Ji-ho, Thandi Dlamini. Work out the name order of each: family name, given name, how to print the badge, how to start a formal email. Explain the Vietnamese and Spanish ones. Where the name alone cannot settle it, write \"ask\".",
+      "use": "chat",
+      "asks": [
+        "i wrote dear ms nguyen and now i think it is wrong",
+        "the badge printer swapped our hungarian guests",
+        "our two boxes on the sign-up do not suit guests from iceland",
+        "is kim his surname or what friends use"
+      ],
+      "caution": "Letting people type their full name and the name they want to be called works better than forcing first and last."
+    },
+    {
+      "title": "Calendar system",
+      "aka": [],
+      "plain": [
+        "what year is it in the japanese or thai way of counting",
+        "turn an islamic date into our date",
+        "dates that follow the moon and move every year"
+      ],
+      "definition": "A way of counting years and dates. Besides the common Gregorian one there are others in daily use, such as Japanese era years, the Thai Buddhist year and the Islamic lunar calendar.",
+      "sentence": "The Thai office uses a different calendar system, so their 2570 is our 2027.",
+      "method": "Identify which way of counting years a date uses, convert it, show the calculation, and say how certain the result is before I rely on it.",
+      "prompt": "Help a librarian date three photos. A plaque on a clock tower reads 昭和52年. A school certificate reads พ.ศ. 2552. A wedding card reads 10 Shawwal 1445. For each, name the calendar system, convert the date to the Gregorian calendar and show the arithmetic. The Islamic date can differ by a day between countries, so give a range there.",
+      "use": "chat",
+      "asks": [
+        "my grandmother's papers say showa 23, how old is she",
+        "the certificate from bangkok says 2552 and that cannot be right",
+        "when does china close for the holidays next time, i plan shipping",
+        "the app crashed because someone typed 1445"
+      ]
+    },
+    {
+      "title": "Culturalization",
+      "aka": [
+        "Deep localization",
+        "Cultural localization"
+      ],
+      "plain": [
+        "change the pictures jokes and colors for another country and not only the words",
+        "make the product feel like it was made there",
+        "what else must change besides the language"
+      ],
+      "definition": "Adapting everything around the words to a culture: images, examples, humor, colors, music, holidays and features. It goes further than translation, which can be perfect while the product still feels foreign.",
+      "sentence": "The Turkish text was flawless, but without culturalization the app still celebrated the Fourth of July.",
+      "method": "Look past the words: check images, humor, symbols, colors, music, holidays and habits for my audience, and sort each into keep, change or ask a local.",
+      "prompt": "Our ukulele course was made for teenagers in Texas and opens in Morocco this fall, in French and Moroccan Arabic. The text is done. Now do a culturalization check of the rest: campfire songs, a piggy bank that fills with points, jokes about prom night, photos of a beach party, a Thanksgiving challenge. For each: keep, change or ask, with a reason. Moroccan teenagers are not all alike, so avoid sweeping claims. Then write five questions for our two local testers.",
+      "use": "chat",
+      "asks": [
+        "our app reads well and yet seems american to them",
+        "would a piggy bank picture work in morocco",
+        "christmas theme going live in thailand, is that wise",
+        "which songs and celebrations should we swap for this market"
+      ],
+      "listed": [
+        "https://taia.io/resources/blog/localization-terminology-glossary/"
+      ]
+    },
+    {
+      "title": "Localizing examples",
+      "aka": [
+        "Local examples",
+        "Localized references"
+      ],
+      "plain": [
+        "swap the names foods and prices in the example for ones people here know",
+        "my students have never seen a bagel change the story",
+        "use local money and places in the exercise"
+      ],
+      "definition": "Replacing the names, foods, sports, prices and places in examples with ones local readers recognize, while the point of the example, and any sums in it, still work.",
+      "sentence": "Localizing examples took an hour, and suddenly the whole class understood the percentage chapter.",
+      "method": "Replace unfamiliar names, foods, sports, places and prices in my examples with ones my readers know, and check that the lesson and the numbers still work.",
+      "prompt": "This word problem is for eleven-year-olds in Nairobi: \"Tyler buys 3 bagels at $1.25 each and a tub of cream cheese for $2.40. He pays with a ten-dollar bill. How much change does he get?\" I want localized references: a local name, snack and shop, prices in Kenyan shillings. Keep the same two steps. Solve your version and mark which prices are guesses.",
+      "use": "chat",
+      "asks": [
+        "math problem talks about yard sales and nobody in class gets it",
+        "replace the baseball comparison with something for an indian crowd",
+        "the training slides are full of american stores",
+        "dollars mean nothing to them, what should i use"
+      ]
+    },
+    {
+      "title": "Culturally sensitive content",
+      "aka": [
+        "Culturally sensitive material"
+      ],
+      "plain": [
+        "pictures gestures or maps that could offend people in another country",
+        "is this hand sign rude somewhere",
+        "check our packaging for things that cause trouble abroad"
+      ],
+      "definition": "Symbols, gestures, maps, colors, numbers or references to religion and history that may offend people or break rules in a market. What is harmless in one country can get a product pulled in another.",
+      "sentence": "Legal wants the map checked for culturally sensitive content before the game goes to Asia.",
+      "method": "Check my text and images for gestures, symbols, maps, numbers and religious or historical references that could offend my audience, and separate documented problems from rumors.",
+      "prompt": "Before we print 5,000 boxes of work gloves for Greece, India, Japan and Saudi Arabia, check the design for culturally sensitive content: an open palm facing the buyer, a left hand passing a card, an OK sign, sets of four pairs, a small world map with borders. For each, say in which of the four markets it could be a problem, why, and how solid the evidence is. Mark myths as myths. Suggest the smallest change that fixes it, and what a local person should confirm.",
+      "use": "chat",
+      "asks": [
+        "thumbs up on the box, is that a problem anywhere",
+        "the map on our page shows a border two countries fight over",
+        "is the number four unlucky for customers in korea",
+        "someone complained about the cow in our cartoon"
+      ],
+      "caution": "Lists of taboos online are full of old or invented claims. Ask people who live there."
+    },
+    {
+      "title": "Culture-neutral content",
+      "aka": [
+        "Globally neutral content",
+        "Global-ready content"
+      ],
+      "plain": [
+        "write it so it works in every country without changes",
+        "no baseball talk or local holidays in the text",
+        "one version that makes sense anywhere"
+      ],
+      "definition": "Text and images made from the start to work in many countries, without local holidays, sports talk, slang, seasons or laws. It costs less to translate, but it can feel a little plain.",
+      "sentence": "Send me culture-neutral content for the master version, and let each country add its own holidays.",
+      "method": "Remove local holidays, sports phrases, seasons, currencies and assumptions about one country from my text, and replace them with wording that works anywhere.",
+      "prompt": "Turn this into culture-neutral content before it goes to 14 countries: \"Black Friday is here! Slam-dunk deals on reading glasses, so Grandma can find her ZIP code without squinting. Call toll-free, 9 to 5 Eastern.\" Keep it warm and under 35 words. Then list each thing you removed and what a local team might put in its place.",
+      "use": "chat",
+      "asks": [
+        "we can only afford a single page for all markets, what should it avoid",
+        "my newsletter readers are in 30 places",
+        "is slam dunk ok in an international email",
+        "what do i take out of the photo so it fits any region"
+      ]
+    },
+    {
+      "title": "Keyword localization",
+      "aka": [
+        "Multilingual keyword research"
+      ],
+      "plain": [
+        "find the words people there really type into a search box",
+        "do not just translate my search terms",
+        "what do mexicans call this product when they look for it"
+      ],
+      "definition": "Finding the search words that local people really use for a thing, instead of translating the original list. The dictionary word is often correct but rarely typed, and it can differ between countries that share a language.",
+      "sentence": "Keyword localization showed that Austrians look for a completely different word than our German page used.",
+      "method": "Suggest the words people in each country are likely to type for my product, group them by what the searcher wants, and mark which ones need checking with real data.",
+      "prompt": "I sell a folding dish rack in Spain, Mexico and Argentina. The translator wrote \"rejilla para platos\" on all three pages, and nobody finds us. Do the keyword localization: for each country, the everyday words people likely type and one page title under 60 characters. You cannot see live search numbers, so call these guesses and tell me how to check them.",
+      "use": "chat",
+      "asks": [
+        "the spanish shop page gets zero visitors from google",
+        "the textbook name for dish rack is right but nobody uses it",
+        "what would a german put into google when they need this",
+        "spain, mexico and peru, do shoppers use other nouns"
+      ]
+    },
+    {
+      "title": "Language prioritization",
+      "aka": [
+        "Language tiering"
+      ],
+      "plain": [
+        "which languages should we translate into first",
+        "we cannot afford all of them so how do we choose",
+        "full version for some languages and a short one for others"
+      ],
+      "definition": "Deciding which languages to offer first and how fully, based on audience size, cost, need and legal duties. A common result is levels: everything in some languages, key pages in others, phone help for the rest.",
+      "sentence": "Language prioritization got easier once we asked who gets hurt if they can't read the page.",
+      "method": "Rank the languages for my project by audience, need, cost and legal duty, propose how complete each version should be, and show how the ranking was made.",
+      "prompt": "The budget was cut by a third, from 14,400 to 9,600 USD, and one full language costs 2,400. Our tenants' rights site in Florida gets these visitors: Spanish 31%, Haitian Creole 9%, Portuguese 6%, Vietnamese 5%, Russian 3%, Korean 2%. Our grant requires Spanish and Haitian Creole. Propose a language prioritization with three levels: full site, ten key pages (600 USD) and a one-page guide (100 USD). Show the math, say who loses out, and list the assumptions we should check.",
+      "use": "chat",
+      "asks": [
+        "board gave us money for four, visitors speak nine",
+        "is it fair to pick by number of speakers only",
+        "someone says we are obliged to have creole",
+        "our site gets hits from korea, worth it or not"
+      ]
+    },
+    {
+      "title": "FIGS and CJK languages",
+      "aka": [
+        "FIGS",
+        "CJK"
+      ],
+      "plain": [
+        "short codes in a translation quote for groups of languages",
+        "which languages do they mean by those four letters",
+        "french italian german and spanish as one package"
+      ],
+      "definition": "Industry shorthand for common language sets. FIGS means French, Italian, German and Spanish, and EFIGS adds English. CJK means Chinese, Japanese and Korean, while CCJK counts simplified and traditional Chinese separately.",
+      "sentence": "Start with FIGS and CJK languages at launch, and look at Turkish once we have some sales data.",
+      "method": "Spell out every language and regional variety behind a group abbreviation, and ask which variety is meant wherever the group leaves it open.",
+      "prompt": "A quote says: \"FIGS 0.14 USD per word, CJK 0.17 USD per word, 3,000 words.\" List the languages I would get and work out the total. The abbreviations leave some things open: which Chinese, which Spanish, which French. Write the email that asks the vendor about those three points, in a friendly tone and under 80 words.",
+      "use": "chat",
+      "asks": [
+        "the vendor rattles off letter combos and i nod but have no clue",
+        "does the asian bundle include taiwan and hong kong too",
+        "is portuguese in the european bundle",
+        "price list has weird capitals where i expected countries"
+      ]
+    },
+    {
+      "title": "Website localization",
+      "aka": [
+        "Web localization",
+        "Site localization"
+      ],
+      "plain": [
+        "make my website work for buyers in another country and not only translate it",
+        "change prices forms photos and legal pages for germany",
+        "what else does a foreign version of a site need"
+      ],
+      "definition": "Adapting a whole site for another market: text, images, forms, prices, payment methods, search terms, support and legal pages. Translation is one part, and often not the part that loses the sale.",
+      "sentence": "They called it website localization, but the checkout still wanted a US phone number.",
+      "method": "Check my site page by page for the new market: language, currency, payment, sizes, forms, search terms, support and legal pages, and sort the changes by urgency.",
+      "prompt": "Paulo sells trail shoes from Portugal and wants German customers. His site has 40 pages in English, prices in EUR, credit card payment only, US sizes and support by phone in Portuguese. He has 6,000 EUR. Plan the website localization: what must be ready on opening day, what can wait a month, what can wait a year. Go beyond the words to payment, sizes, forms, search terms, photos and returns. Mark the legal pages as work for a German lawyer. Put a rough cost range next to each item and say how you estimated it.",
+      "use": "chat",
+      "asks": [
+        "everything reads fine in german and still no orders",
+        "dutch visitors drop out right before paying",
+        "should i buy a .fr domain or keep the .com",
+        "what should be ready before we start selling to poland"
+      ]
+    },
+    {
+      "title": "Game localization",
+      "aka": [
+        "Video game localization"
+      ],
+      "plain": [
+        "translate the jokes menus and voices so players in another country enjoy it",
+        "make the puns work in spanish",
+        "the story and buttons of a game in another language"
+      ],
+      "definition": "Adapting a game for players of another language: story, menus, jokes, voices, item names, age rating and sometimes pictures. Lines may change freely as long as they are fun, fit the screen and the puzzles still work.",
+      "sentence": "Good game localization means the Polish players laugh at the same moment, not at the same words.",
+      "method": "Keep the fun, the character's voice and the clues players need, change jokes freely where they fail, and keep item names and screen limits consistent.",
+      "prompt": "In our small game, the player runs a river lock and talks to boats. Do the game localization of three lines into Mexican Spanish: \"Lock and behold!\", \"Mind the gate, not the weight.\" and \"You found a rusty key.\" The first two are puns and may become different jokes about water, boats or gates. The third is a clue: \"rusty key\" returns in a later puzzle, so it needs one fixed name. At most 38 characters each. Explain in English what each new line says.",
+      "use": "chat",
+      "asks": [
+        "the riddle in level three only works in english",
+        "fans in brazil say the characters talk like robots",
+        "do we need new voice actors for japan",
+        "the key is called two different things in french and people get stuck"
+      ]
+    },
+    {
+      "title": "Multilingual desktop publishing",
+      "aka": [
+        "Multilingual DTP",
+        "Foreign-language typesetting"
+      ],
+      "plain": [
+        "fix the brochure layout after the text was translated",
+        "the german text no longer fits the page",
+        "lay out the arabic version from right to left"
+      ],
+      "definition": "Rebuilding the layout of a brochure or manual after translation. Text gets longer or shorter, fonts may lack letters, lines break differently, and Arabic or Hebrew pages run from right to left.",
+      "sentence": "Leave a week for multilingual desktop publishing, because the Finnish safety page is already two lines too long.",
+      "method": "Adapt the layout to each language: allow for longer text, choose fonts with all needed letters, follow local line-break rules, and mirror pages for right-to-left scripts.",
+      "prompt": "The print shop needs three finished versions of our eight-page museum brochure by Thursday: German, Arabic and Thai. The English layout is full to the edge. Write a checklist for multilingual desktop publishing that our designer, who reads none of these languages, can follow. Cover text growth, fonts, line breaks in Thai, page order and arrows in Arabic, numbers and captions. For each language, name the mistake that a non-reader would never notice, and who should look at the final PDF.",
+      "use": "chat",
+      "asks": [
+        "print shop wants final pdfs in four languages by thursday",
+        "the thai marks are cut off at the top",
+        "my indesign file exploded after i pasted the russian",
+        "do the arrows also flip in urdu"
+      ]
+    },
+    {
+      "title": "Legal and regulatory localization",
+      "aka": [
+        "Regulatory localization"
+      ],
+      "plain": [
+        "replace the warnings and privacy text with what the law there asks for",
+        "a translated warranty may not be valid in france",
+        "which labels are required in that country"
+      ],
+      "definition": "Replacing privacy notices, warnings, warranties and required labels with what the law of the new market demands. The wording is not only translated but often written again, because the rules themselves differ.",
+      "sentence": "Regulatory localization held up the launch for a month, all over one missing safety label.",
+      "method": "Mark every legal notice, warning, warranty and label in my text that depends on local law, name the official source to check, and list questions for a local lawyer.",
+      "prompt": "A Canadian maker of bicycle helmets for children wants to sell online in France. Its current page says: \"All sales final. Store credit only. We are not responsible for any injury. One-year warranty.\" Do not translate this yet. Go through it for legal and regulatory localization: which sentences may clash with French or EU consumer and product safety rules, and which required information is missing? Name the official source to check for each point, say where you are unsure, and finish with six questions for a French lawyer.",
+      "use": "chat",
+      "asks": [
+        "can i just translate our return policy for the eu shop",
+        "customs held our boxes because of the label",
+        "do the terms need a local lawyer or is the app enough",
+        "our disclaimer says not responsible for anything, does that hold in germany"
+      ],
+      "caution": "A translated legal notice may still not meet local law. Have a local lawyer check it."
+    },
+    {
+      "title": "String concatenation problem",
+      "aka": [
+        "Concatenated string"
+      ],
+      "plain": [
+        "the sentence is glued together from pieces and sounds wrong in other languages",
+        "do not build a message out of word bits in code",
+        "the word order breaks when the parts are translated separately"
+      ],
+      "definition": "What goes wrong when code builds a sentence from separately translated pieces. Other languages need a different word order or different endings, so the result reads as broken. The cure is one full sentence with placeholders.",
+      "sentence": "That weird Turkish line is a string concatenation problem, so send them the full sentence with a placeholder.",
+      "method": "Replace every message built from joined pieces with one complete sentence containing named or numbered placeholders, so that translators can reorder it freely.",
+      "prompt": "Search our Kotlin Android app for concatenated strings: sentences built by joining getString() results with plus signs, and plurals made by adding \"s\". Replace each with one full resource string using numbered placeholders such as %1$s, or with a plurals resource where a count is involved. Show the first five before and after, then wait for my yes. For one of them, explain what would have gone wrong in Japanese and in Polish. Leave log messages alone.",
+      "use": "code",
+      "asks": [
+        "it says new 3 messages have you in german",
+        "our developer adds an s to make plurals and polish people laugh",
+        "the date lands in the middle of the japanese line",
+        "why does the translator complain about half phrases"
+      ]
+    },
+    {
+      "title": "Untranslated interface text",
+      "aka": [
+        "Hard-coded text",
+        "Hard-coded string"
+      ],
+      "plain": [
+        "english words that stay on the screen after the app was translated",
+        "text stuck inside the code or a picture",
+        "one button refuses to change language"
+      ],
+      "definition": "Words fixed inside the code or drawn into an image, so translators never receive them and they stay in the original language. They tend to hide in error messages, emails, charts and pictures.",
+      "sentence": "There's still untranslated interface text on the payment page, and it's the error everybody gets.",
+      "method": "Find every word users can see that is written directly in the code or drawn into an image, move it to the language files, and list what remains.",
+      "prompt": "Users of our Swahili version keep meeting hard-coded text in English. Write a Playwright test that opens the 12 routes in routes.json with the locale sw, collects visible text, alt text, titles and placeholders, and fails when a string is identical to its English value in en.json or missing from sw.json. Allow a short list of exceptions, such as OK. Report route, element and text. Images need a human, so list their file names separately.",
+      "use": "code",
+      "asks": [
+        "everything is in swahili except the word loading",
+        "our translator says she cannot find this sentence in her file",
+        "the banner is a jpg so the slogan is the same everywhere",
+        "how do i catch leftovers before customers do"
+      ]
+    },
+    {
+      "title": "Simship",
+      "aka": [
+        "Simultaneous shipping",
+        "Simultaneous release"
+      ],
+      "plain": [
+        "launch in all languages on the same day",
+        "everyone in every country gets it at once",
+        "do not make french players wait two months"
+      ],
+      "definition": "Releasing a product in all its languages on the same day. Everyone gets the news at once and nobody waits, but text must be finished early, and one late language can hold up the rest.",
+      "sentence": "Simship sounds great until Japanese testing slips and eleven other languages sit waiting.",
+      "method": "Plan one release day for all languages: find the slowest one, count back from the date, and show what must be cut, moved or dropped if it does not fit.",
+      "prompt": "Can we do a simship on October 1? The app has five languages. The English text is final on September 4. Danish, Italian, Turkish and Spanish need two weeks each, Japanese needs three, and all of them work in parallel. Testing takes one week per language after its translation, with a separate tester for each. Show the calendar and tell me which language misses the date and by how much. Then compare three ways out: a shorter text, an earlier finish for the English, or Japanese one update later. Recommend one.",
+      "use": "chat",
+      "asks": [
+        "fans in korea are angry that they always come last",
+        "can we open in six countries on october 1",
+        "what has to be ready sooner if nobody may come last",
+        "is it smarter to go english first and add others later"
+      ],
+      "listed": [
+        "https://taia.io/resources/blog/localization-terminology-glossary/",
+        "https://phrase.com/blog/posts/glossary/"
+      ]
+    }
+  ]
+}

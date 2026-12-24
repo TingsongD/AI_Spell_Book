@@ -1,0 +1,1500 @@
+{
+  "topic": "Neural networks and training",
+  "art": "nodes",
+  "entries": [
+    {
+      "title": "Model architecture",
+      "aka": [
+        "Network architecture"
+      ],
+      "plain": [
+        "the blueprint of a neural network",
+        "what layers does it have and how are they connected",
+        "same design but trained on different data"
+      ],
+      "definition": "The plan of a neural network: which layers it has, how wide they are and how they connect. Training fills in the weights, so two models can share one plan and still behave differently.",
+      "sentence": "They have the same model architecture and different training data, and you'd think two rivals had built them.",
+      "method": "Describe the layers, sizes and connections, count the parameters, and justify the design by the data and the device it must run on.",
+      "prompt": "Suggest a model architecture for telling scratched window panes from merely dirty ones. We're glaziers with 3,400 labeled phone photos, 224 by 224 pixels, 1 in 8 scratched, so 425. It must run on a midrange phone in under 100 ms. Compare a small convolutional network from scratch, a pretrained mobile backbone with a new last layer, and a small vision transformer: layers, rough parameter count, data hunger, speed. Pick one, justify it by our photo count, and sketch its layers in a table.",
+      "use": "chat",
+      "asks": [
+        "paper says 12 blocks 768 wide what am i looking at",
+        "choose between cnn and transformer for hearing cracks in glass",
+        "draw me the structure of this checkpoint",
+        "can i load these parameters into another shape",
+        "which one suits short sensor signals on a cheap chip"
+      ]
+    },
+    {
+      "title": "Backbone",
+      "aka": [
+        "backbone network",
+        "feature extractor"
+      ],
+      "plain": [
+        "the big shared part of a vision model",
+        "reuse a trained network and add my own top",
+        "the part that turns a picture into useful numbers"
+      ],
+      "definition": "The main part of a network, usually trained in advance, that turns raw input into useful features. Smaller parts called heads attach to it and do the actual task, such as labeling or finding objects.",
+      "sentence": "Keep the backbone frozen for now and train only the new head, since we have barely nine hundred photos.",
+      "method": "Reuse a pretrained network to extract the features, add a small task-specific part on top, and train that part first.",
+      "prompt": "Our fish market app must tell five species apart from phone photos, and we have only 900 labeled pictures. In PyTorch, take a pretrained image backbone, freeze it, and train a small new head. Then unfreeze its last stage and train again at a tenth of the learning rate. Report accuracy for both stages on 150 held-out photos, plus the file size, because it must run on a cheap phone.",
+      "use": "code",
+      "asks": [
+        "freeze the lower layers and train only my last one",
+        "resnet or vit as the start for my defect detector",
+        "several outputs share one trunk",
+        "take pretrained imagenet weights and attach my own classifier"
+      ],
+      "listed": [
+        "https://voxel51.com/glossary",
+        "https://roboflow.com/blog/glossary"
+      ]
+    },
+    {
+      "title": "Multilayer perceptron",
+      "aka": [
+        "MLP",
+        "feedforward neural network",
+        "fully connected network"
+      ],
+      "plain": [
+        "the simplest kind of deep network",
+        "every unit connected to every unit in the next layer",
+        "plain layers one after another with no loops"
+      ],
+      "definition": "A plain neural network made of layers in which every unit connects to every unit in the next layer, with a nonlinear function in between. Data flows one way, from input to output.",
+      "sentence": "Start with a two-layer MLP before you bring in anything fancy; it is twenty lines and trains in a minute.",
+      "method": "Use a small stack of fully connected layers as a first model, and compare it with a simple non-neural method on the same data.",
+      "prompt": "Predict the hourly output of a rooftop solar array from temperature, cloud cover, hour, month and panel angle. The data is solar.csv, two years of hourly rows. Build a multilayer perceptron with two hidden layers of 64 units in PyTorch, scale the inputs, and test on the last three months only. Train a gradient-boosted tree model too, because trees often win on tables, and tell me which to keep.",
+      "use": "code",
+      "asks": [
+        "hello world network for digits in pytorch",
+        "three dense layers for my tabular homework",
+        "hidden sizes 64 and 32 what do they mean",
+        "nothing fancy just inputs to outputs",
+        "draw circles in columns with lines between all of them"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ]
+    },
+    {
+      "title": "Recurrent neural network",
+      "aka": [
+        "RNN"
+      ],
+      "plain": [
+        "a network that reads one item at a time and keeps a memory",
+        "carry a short note from step to step",
+        "the older way to handle sentences and signals"
+      ],
+      "definition": "A network that reads a sequence one step at a time and carries a hidden state, a small memory, from each step to the next. A bidirectional version also reads the sequence backward.",
+      "sentence": "An RNN reads the log line by line, so by the end it has mostly forgotten how the day began.",
+      "method": "Process the sequence step by step, carry a compact memory forward, and update that memory with each new item.",
+      "prompt": "Explain a recurrent neural network to Winston, who has sorted mail for thirty years. Picture a carrier who walks one long street and may keep only a single small card of notes, rewriting it at every door. Show what the card says after houses 1, 2 and 40, and what has been lost by then. Finish by naming the two kinds of network that were invented to fix that loss.",
+      "use": "chat",
+      "asks": [
+        "predict the next word one after another before attention existed",
+        "feed a melody note by note",
+        "forgets the start of a long paragraph",
+        "loops back into itself diagram for my exam",
+        "stock ticks in sequence with a hidden memory"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "LSTM and GRU",
+      "aka": [
+        "long short-term memory",
+        "LSTM",
+        "gated recurrent unit",
+        "GRU"
+      ],
+      "plain": [
+        "networks that choose what to remember and what to forget",
+        "memory with little gates",
+        "predict the next hour from the past days"
+      ],
+      "definition": "Two kinds of recurrent network with gates that decide what to keep, forget and pass on, so they remember over longer sequences. LSTM keeps a separate memory cell; GRU is the simpler version with fewer gates.",
+      "sentence": "Try the GRU first; it trains faster than the LSTM and on data this small you won't see a difference.",
+      "method": "Use a gated recurrent model for the sequence, test the simpler version first, and keep the larger one only if it clearly wins.",
+      "prompt": "Forecast the next hour of power use at a rail yard from 14 months of hourly readings in power.csv. Train an LSTM and a GRU of the same hidden size on 72-hour windows, in PyTorch. Split by date, never at random. Compare both with the dullest rule possible: \"same hour last week\". If neither beats that rule by at least 5%, say so and stop.",
+      "use": "code",
+      "asks": [
+        "forget gate input gate output gate explain simply",
+        "electricity demand forecast from last week in keras",
+        "which of the two is lighter and trains faster",
+        "old translation systems before chatgpt",
+        "sequence network that no longer loses the early part"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Mixture of experts",
+      "aka": [
+        "MoE",
+        "sparse mixture of experts"
+      ],
+      "plain": [
+        "a big model that wakes up only a few parts for each word",
+        "many small specialists with a dispatcher",
+        "huge size but cheap to run per word"
+      ],
+      "definition": "A model split into many subnetworks, called experts, with a router that sends each token to only a few of them. The total size can be huge while the work per token stays small.",
+      "sentence": "It is a mixture of experts, so it needs the memory of a giant but runs at the speed of a small model.",
+      "method": "Route each input to only the few specialist parts that suit it, leave the rest idle, and report how evenly the work is shared.",
+      "prompt": "Help me choose between two open models for one server with 96 GB of graphics memory. Model A has 60 billion parameters, all used for every token. Model B is a mixture of experts with 120 billion parameters, of which 12 billion are active per token. Assume 4-bit weights. Show the memory each needs, estimate which writes faster and why, and leave room for 20 users at once.",
+      "use": "chat",
+      "asks": [
+        "mixtral says 8x7b what does it mean",
+        "400 billion in total but only 17 active",
+        "routes each word to a few subnetworks",
+        "why does it need so much memory though it answers quickly",
+        "is deepseek built from many small brains"
+      ],
+      "caution": "The experts are not neat subjects like law or cooking; the split is learned and hard to read.",
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf",
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/"
+      ]
+    },
+    {
+      "title": "State space model",
+      "aka": [
+        "SSM",
+        "selective state space model"
+      ],
+      "plain": [
+        "a rival to the usual chatbot design for very long inputs",
+        "keeps one compact summary that is updated each step",
+        "cost grows evenly with length"
+      ],
+      "definition": "A sequence model that keeps a compact internal state and updates it with each new item, so cost grows in step with length and not with its square. Mamba is the best-known family.",
+      "sentence": "For a million sensor readings we'd use a state space model, since full attention would never fit in memory.",
+      "method": "Process the long sequence with a fixed-size running state, so that memory stays flat, and test how well early details survive.",
+      "prompt": "A rock crusher at a stone quarry sends 200 vibration readings a second, and we want a warning before a bearing fails. Would a state space model suit this better than a transformer? Compare the two on memory, speed on a small computer beside the machine, and remembering something that happened an hour ago. Then name a simpler method I should try first, and what result would make me move on from it.",
+      "use": "chat",
+      "asks": [
+        "read an entire genome without running out of memory",
+        "alternative that does not get four times slower when text doubles",
+        "is mamba going to replace attention or not",
+        "hour long audio in a single pass"
+      ]
+    },
+    {
+      "title": "Graph neural network",
+      "aka": [
+        "GNN"
+      ],
+      "plain": [
+        "learn from things and the links between them",
+        "predict something about a point from its neighbors",
+        "ai for maps pipes and friend networks"
+      ],
+      "definition": "A network that learns from points and the links between them, such as pipes, roads or molecules. Each point gathers messages from its neighbors, so a prediction can depend on how things are connected.",
+      "sentence": "A leak shows up at the neighbors first, which is exactly what a graph neural network can pick up.",
+      "method": "Represent the items as points and their relations as links, let each point learn from its neighbors, and compare with a model that ignores links.",
+      "prompt": "A plumbing firm keeps a map of the town's water pipes: 3,100 junctions, 3,600 pipes, plus age, material and past leaks. With PyTorch Geometric, train a graph neural network that ranks pipes by leak risk for next year. Hold out the most recent year for testing. Compare it with a plain model that sees each pipe alone, and show whether knowing the neighbors helps at all.",
+      "use": "code",
+      "asks": [
+        "guess which atoms make a good drug from their bonds",
+        "predict traffic from connected streets",
+        "suggest friends from who knows whom",
+        "spot fraud rings by shared phones",
+        "messages passed along edges in pytorch geometric"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Contrastive language-image pretraining",
+      "aka": [
+        "CLIP",
+        "CLIP model"
+      ],
+      "plain": [
+        "match pictures with words that describe them",
+        "search my photos by typing what is in them",
+        "the part that links a prompt to a picture"
+      ],
+      "definition": "A way to train a model on pairs of pictures and captions until matching pairs sit close together in one shared space. It can search photos by words, sort images without extra training, or guide an image generator.",
+      "sentence": "We never tagged the photos; CLIP finds \"wet umbrella by the door\" straight from the pixels.",
+      "method": "Turn pictures and short descriptions into vectors in one shared space, and rank the pictures by closeness to the description.",
+      "prompt": "Build a small photo search for a tea plantation with 5,000 pictures in one folder. Use an open CLIP model to turn every image into a vector once and save the vectors to disk. A command such as search.py \"workers sorting leaves in rain\" should show the ten best matches with scores. Skip files that will not open, process only new photos on later runs, and add a test with three pictures whose best match is obvious.",
+      "use": "code",
+      "asks": [
+        "score how well a caption fits a photo",
+        "find the beach picture by typing beach without tags",
+        "what did openai train on 400 million captioned photos",
+        "label pictures by comparing with the words cat and dog",
+        "which part of stable diffusion understands my sentence"
+      ],
+      "caution": "It is weak at counting and at left versus right, so do not rely on it for those.",
+      "listed": [
+        "https://en.wikipedia.org/wiki/Lumel",
+        "https://developers.google.com/machine-learning/glossary/"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Image models and training"
+        }
+      ]
+    },
+    {
+      "title": "Convolutional neural network",
+      "aka": [
+        "CNN",
+        "ConvNet"
+      ],
+      "plain": [
+        "a network made for looking at pictures",
+        "finds edges first and then shapes and then things",
+        "small filters sliding over an image"
+      ],
+      "definition": "A network that slides small learned filters over its input, mainly images. Early layers find edges and spots; later layers combine them into shapes and objects, and the same filter works anywhere in the picture.",
+      "sentence": "A small CNN on the camera is plenty for this; it only has to say cracked or not cracked.",
+      "method": "Use layers of small sliding filters, shrink the picture step by step, and keep the model small enough for the device.",
+      "prompt": "Design a small convolutional neural network in Keras that looks at 64 by 64 gray photos of eggs and says cracked or sound. Stay under 100,000 parameters. First print a table with each layer, its output size and its number of parameters, and explain each choice in one line. Then write the training script, with random flips and small brightness changes, since we have only 700 photos.",
+      "use": "code",
+      "asks": [
+        "tutorial that sorts cats and dogs",
+        "read handwritten digits with python",
+        "detect cracks in concrete from photos",
+        "classic network with pooling and feature maps",
+        "why are pictures easier for this than for a normal dense network"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Convolution",
+      "aka": [
+        "convolutional layer",
+        "convolution operation"
+      ],
+      "plain": [
+        "slide a small grid over a picture and add up the matches",
+        "how a filter finds edges",
+        "multiply and sum a little window at a time"
+      ],
+      "definition": "Sliding a small grid of numbers, called a filter or kernel, over an input and adding up the products at each stop. High results show where the pattern in the filter appears, such as an edge.",
+      "sentence": "One convolution with a three by three filter is enough to make every edge in the photo light up.",
+      "method": "Slide a small filter across the input, compute one sum at each position, and show where its pattern matches most strongly.",
+      "prompt": "Do one convolution by hand. The picture is a 5 by 5 grid in which every row reads 0 0 0 9 9. The filter is 3 by 3, and every row reads -1 0 1. Slide it one step at a time with no padding, show the sum for the first position in full, then give the finished 3 by 3 result. Explain in one line what the large numbers reveal, and ask me to predict the result for a flat gray picture.",
+      "use": "chat",
+      "asks": [
+        "what does a 3 by 3 kernel do",
+        "blur or sharpen by moving a little window",
+        "stride and padding confuse me",
+        "calculate the output size of a 28 by 28 input",
+        "edge finder from my signal processing class"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Residual network",
+      "aka": [
+        "ResNet"
+      ],
+      "plain": [
+        "very deep picture network with shortcuts",
+        "add layers without making it worse",
+        "the classic starting model for image tasks"
+      ],
+      "definition": "A very deep convolutional network built from blocks whose input is added back to their output through a shortcut. The shortcuts let networks grow far deeper without becoming harder to train.",
+      "sentence": "Use a ResNet as the first baseline; if it already sorts the parts, we can go home early.",
+      "method": "Build the deep network from blocks that add their input back to their output, and compare it with a plain version of equal depth.",
+      "prompt": "My plain 30-layer image network does worse than my 12-layer one, even on the training photos. Turn the deep one into a residual network: group the layers in model.py into pairs, add each block's input to its output, and use a 1 by 1 convolution where the sizes differ. Train both deep versions for five epochs with the same seed and plot their training loss together.",
+      "use": "code",
+      "asks": [
+        "50 or 101 at the end of the name what is that",
+        "my 60 layer network does worse than 20 layers",
+        "transfer learning with a well known pretrained picture model",
+        "download imagenet weights for my flower photos"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Vision transformer",
+      "aka": [
+        "ViT"
+      ],
+      "plain": [
+        "cut a picture into squares and read them like words",
+        "chatbot style network for images",
+        "image model without sliding filters"
+      ],
+      "definition": "A transformer for pictures. It cuts an image into small square patches, treats each patch like a word in a sentence, and uses attention to compare every patch with all the others.",
+      "sentence": "The vision transformer lost to the older network until we gave it a hundred times more pictures.",
+      "method": "Split the image into equal patches, keep track of where each patch came from, and let every patch be compared with all others.",
+      "prompt": "How does a vision transformer see a photo of a skate park? Take a 224 by 224 image with patches of 16 by 16 and work out how many patches there are. Then do the same at 448 by 448, and say how many times more pairs attention has to compare. Finish by explaining what happens to a tiny loose screw that is only 5 pixels wide.",
+      "use": "chat",
+      "asks": [
+        "patch 16 224 in the model name",
+        "do pictures work with attention as text does",
+        "needs far more data than my old image classifier",
+        "swap my cnn for the newer kind",
+        "sentence of tiles instead of a sentence of words"
+      ],
+      "caution": "Trained from zero on a small photo set it usually does badly, so start from pretrained weights.",
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Autoencoder",
+      "aka": [
+        "auto-encoder"
+      ],
+      "plain": [
+        "squeeze the data small and then rebuild it",
+        "learn what normal looks like and flag the rest",
+        "a network that copies its input through a narrow gap"
+      ],
+      "definition": "A network that squeezes its input into a small code and then rebuilds the input from that code. What it rebuilds badly is unusual, so it is often used to spot faults or remove noise.",
+      "sentence": "The autoencoder has only ever seen healthy pumps, so a broken one comes back looking wrong.",
+      "method": "Learn to compress and rebuild normal examples only, then flag any new item whose rebuilt version differs too much from the original.",
+      "prompt": "The fuel pumps at our desert gas station hum in one steady way when healthy. In recordings/normal there are 600 ten-second sound clips, and in recordings/fault only 14. Train a small autoencoder in PyTorch on spectrograms of the normal clips alone. Choose an alarm level from normal clips it has not seen, then report how many faults it catches and how many false alarms it would raise per week.",
+      "use": "code",
+      "asks": [
+        "train on good screws only and catch the broken ones",
+        "bottleneck of 16 numbers for a picture",
+        "clean up scratchy scans by rebuilding them",
+        "reconstruction error as an alarm",
+        "encoder and decoder without any labels"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Latent variable",
+      "aka": [
+        "hidden variable",
+        "unobserved variable"
+      ],
+      "plain": [
+        "something out of sight that explains what we can measure",
+        "you can't see skill but you see the scores",
+        "guess the cause behind several numbers"
+      ],
+      "definition": "A quantity nobody measures directly but that a model assumes is behind the data, such as a student's ability behind test scores or a customer's mood behind clicks. The model infers it from what is observed.",
+      "sentence": "Motivation is a latent variable in that study; all they really have is attendance and three survey questions.",
+      "method": "Separate what was measured from what is only inferred, say which hidden quantity is assumed, and list other explanations for the same data.",
+      "prompt": "Nobody can measure how strict a referee is, but cards can be counted. Treat strictness as a latent variable. Yellow cards per game over 10 games each: Uma 2.1, Ismail 4.6, Desmond 3.3; league average 3.2. What else could cause these numbers, such as rough teams? Why should a referee with only 2 games be pulled toward the average? Then give the simplest model as one formula, every symbol defined.",
+      "use": "chat",
+      "asks": [
+        "intelligence isn't on any ruler how do they test it",
+        "exam results in math and physics rise together why",
+        "three survey items that really ask about one thing",
+        "what does z mean in a vae",
+        "soccer team strength from match results only"
+      ]
+    },
+    {
+      "title": "Neural network",
+      "aka": [
+        "artificial neural network",
+        "neural net"
+      ],
+      "plain": [
+        "a program that learns from examples instead of rules",
+        "layers of simple units that pass numbers along",
+        "the thing inside almost all modern ai"
+      ],
+      "definition": "A model made of layers of simple connected units, each with numbers called weights that are learned from examples. With many layers it is called a deep neural network (DNN), and it can learn patterns nobody wrote down as rules.",
+      "sentence": "You don't need a neural network to spot late deliveries; one line in the spreadsheet will do.",
+      "method": "Learn the pattern from my examples, test on examples kept aside, and compare with the simplest rule that could do the same job.",
+      "prompt": "Bookings at our summer camp drop every January, and a salesperson says a neural network can predict them. All I have is 36 monthly totals, the price list and school holiday dates. Is a neural network the right tool here? Say plainly how much data one would need, which simpler method fits 36 numbers, and which two facts I should start recording now so that the forecast is better in two years.",
+      "use": "chat",
+      "asks": [
+        "how does a computer brain work for my 12 year old",
+        "circles and arrows picture what is it",
+        "is it really like the cells in our heads",
+        "build one from scratch in python",
+        "what kind of math sits behind face unlock"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://developers.google.com/machine-learning/glossary/"
+      ]
+    },
+    {
+      "title": "Artificial neuron",
+      "aka": [
+        "neuron",
+        "neural unit"
+      ],
+      "plain": [
+        "one tiny decision maker inside the network",
+        "add up weighted inputs and give one number out",
+        "the smallest building block of ai"
+      ],
+      "definition": "The smallest part of a neural network. It multiplies each input by a weight, adds the results and a bias, and passes the sum through a simple function to give one number.",
+      "sentence": "One neuron is just a weighted vote, and the network is a few million of those votes stacked up.",
+      "method": "Multiply each factor by how much it matters, add them up with a starting offset, and turn the total into one clear signal.",
+      "prompt": "Teach my camp counselors one artificial neuron with the question \"Should I take an umbrella?\" Inputs: chance of rain 0.8, wind 0.5, long walk 1. Weights: 3, -1, 0.5. Bias: -1.5. Do the sum step by step, pass it through a sigmoid, and read the result as advice. Then change exactly one weight so that the answer flips, and let them guess which one before you tell.",
+      "use": "chat",
+      "asks": [
+        "write a perceptron in ten lines",
+        "what does a single cell in the brain diagram calculate",
+        "weights times inputs plus bias",
+        "when does it fire",
+        "compute the output by hand for my exam"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://arxiv.org/html/2404.14082v3"
+      ]
+    },
+    {
+      "title": "Neural network layer",
+      "aka": [
+        "network layer"
+      ],
+      "plain": [
+        "one row of units that work together",
+        "the steps between input and answer",
+        "how deep is this model and where are the numbers"
+      ],
+      "definition": "A group of units that transform data together before passing it on. The input layer receives the data, hidden layers work on it, and the output layer gives the answer; in a dense layer, all units connect.",
+      "sentence": "Ninety percent of the size sits in one network layer near the end, so start cutting there.",
+      "method": "List each stage of the model in order, with what goes in, what comes out and how many learned numbers it holds.",
+      "prompt": "Read model.py and print a table with every neural network layer in order: name, type, input shape, output shape, number of parameters, share of the total. Mark the three heaviest. Then suggest one change that would halve the model without touching its input or output, and explain what quality we might lose.",
+      "use": "code",
+      "asks": [
+        "what is hidden about the hidden ones",
+        "how many should i stack for my small project",
+        "the network has 12 of them which does what",
+        "look at the output halfway through",
+        "first middle and last part of the network"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://developers.google.com/machine-learning/glossary/"
+      ]
+    },
+    {
+      "title": "Activation function",
+      "aka": [
+        "nonlinearity"
+      ],
+      "plain": [
+        "the small bend after each layer",
+        "why stacked layers are more than one straight line",
+        "the rule that decides how strongly a unit fires"
+      ],
+      "definition": "A simple curved or bent function applied to each unit's output. Without it, any stack of layers collapses into one straight-line formula; with it, a network can learn curves, corners and exceptions.",
+      "sentence": "Somebody forgot the activation function between the layers, so our deep model is really a straight line.",
+      "method": "Put a simple nonlinear step between the layers, and check that removing it makes the model visibly worse.",
+      "prompt": "Prove to me with small numbers why a network needs an activation function. Layer one computes y = 2x + 1, layer two computes z = 3y - 4. Show that together they are only one straight line. Then put \"negative becomes zero\" after layer one, work out z for x = -3, -1, 0 and 2, and sketch both results as a text chart.",
+      "use": "chat",
+      "asks": [
+        "relu tanh or something else for my hidden units",
+        "my deep net acts like plain linear regression",
+        "what goes between two dense lines in keras",
+        "why do we need a curve at all",
+        "which one belongs at the output for a price"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Sigmoid function",
+      "aka": [
+        "logistic function",
+        "sigmoid"
+      ],
+      "plain": [
+        "squash any number into a value between zero and one",
+        "turn a score into a chance of yes",
+        "the s shaped curve"
+      ],
+      "definition": "An S-shaped curve that turns any number into a value between 0 and 1. Large negative numbers land near 0, zero lands on 0.5, and large positive numbers land near 1.",
+      "sentence": "Put a sigmoid function on the last unit, so we can read the output as the chance of a late return.",
+      "method": "Squash each raw score into a value between zero and one with an S-shaped curve, and treat it as the chance of a yes.",
+      "prompt": "Our library app gives every loan a raw score for \"will come back late\": -3, -1, 0, 2 and 5. Run each one through the sigmoid function, round to two decimals, and show the results next to the scores. Then explain why going from 0 to 2 changes the chance so much more than going from 3 to 5.",
+      "use": "chat",
+      "asks": [
+        "turn minus 4 into a probability",
+        "output for a yes or no question in my network",
+        "curve that starts flat rises and goes flat again",
+        "population growth that levels off",
+        "gets stuck because the ends are flat"
+      ],
+      "caution": "When exactly one of several classes must win, use softmax instead.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Rectified linear unit",
+      "aka": [
+        "ReLU",
+        "rectifier"
+      ],
+      "plain": [
+        "keep positive numbers and turn negatives into zero",
+        "the simple switch used in many networks",
+        "some units went silent and never wake up"
+      ],
+      "definition": "An activation function that leaves positive numbers unchanged and turns negative ones into zero. It is fast and works well; a variant, leaky ReLU, lets a little of the negative side through.",
+      "sentence": "Half the units output zero for every photo, so swap ReLU for the leaky kind and see if they recover.",
+      "method": "Pass positive values through unchanged and set negative values to zero, and check that not too many units stay silent.",
+      "prompt": "Check our trained image model for dead ReLU units. Run the 1,000 validation photos through it, and for every layer count the units that output zero on all of them. Print the share per layer. Where it is above 20%, retrain twice from the same seed, once with leaky ReLU and once with half the learning rate, and tell me which change helped more.",
+      "use": "code",
+      "asks": [
+        "max of zero and x",
+        "half of my units always output 0",
+        "which one is the default for hidden parts in pytorch",
+        "why is a bent line enough to learn curves",
+        "dead units after a high learning rate"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://arxiv.org/html/2404.14082v3"
+      ]
+    },
+    {
+      "title": "Gaussian error linear unit",
+      "aka": [
+        "GELU"
+      ],
+      "plain": [
+        "a softer version of the simple on off switch",
+        "the smooth curve inside most language models",
+        "lets small negative numbers through a little"
+      ],
+      "definition": "A smooth activation function that behaves like ReLU for large numbers but bends gently near zero and lets small negative values through. It is common in transformers.",
+      "sentence": "The original code uses GELU, so match that exactly or the loaded weights will give slightly wrong answers.",
+      "method": "Use a smooth activation that fades gently around zero, and match the exact version that the pretrained weights were trained with.",
+      "prompt": "Plot GELU and ReLU on one chart from -4 to 4 with matplotlib, and shade the area where they differ by more than 0.05. Add a third line for the fast tanh approximation of GELU. Print the largest gap between the exact and the fast version, and say in a comment whether it matters when you load someone else's weights.",
+      "use": "code",
+      "asks": [
+        "what does gpt 2 use rather than relu",
+        "curve that dips slightly below zero near the origin",
+        "swap the kinked function for a smooth one",
+        "formula with the bell curve inside a network",
+        "does it matter if i replace it with silu"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://neelnanda.io/mechanistic-interpretability/glossary"
+      ]
+    },
+    {
+      "title": "Softmax",
+      "aka": [
+        "softmax function"
+      ],
+      "plain": [
+        "turn a list of scores into shares that add up to one",
+        "make the best option stand out as a percentage",
+        "convert raw scores into chances"
+      ],
+      "definition": "A function that turns a list of scores into positive numbers that add up to 1, so they can be read as probabilities. Higher scores get much larger shares, because the gaps are stretched.",
+      "sentence": "Look at the scores before softmax as well, because 98 percent can come from a tiny lead.",
+      "method": "Convert the raw scores into shares that add up to one, and show the scores and the shares side by side.",
+      "prompt": "Three stalls at a food court get these scores from a recommendation model: noodles 2.0, soup 1.0, salad 0.1. Turn them into shares with softmax, showing each step to three decimals. Then double all three scores and do it again. Tell me why the order stays the same but the winner takes so much more.",
+      "use": "chat",
+      "asks": [
+        "my three outputs should sum to 100 percent",
+        "logits to probabilities in numpy",
+        "how does temperature change the odds of each word",
+        "last line for picking one of ten digits",
+        "nan after taking exp of a large value"
+      ],
+      "caution": "Shares that add up to one are not proof that the model is right that often.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Batch and layer normalization",
+      "aka": [
+        "batch normalization",
+        "batch norm",
+        "layer normalization",
+        "layer norm"
+      ],
+      "plain": [
+        "keep the numbers inside a network at a sensible size",
+        "rescale between layers so training stays steady",
+        "why the model behaves differently on a single photo"
+      ],
+      "definition": "Two ways to rescale the numbers inside a network so training stays steady. Batch normalization uses averages over a group of examples; layer normalization works within each example. RMSNorm is a simpler relative of the second.",
+      "sentence": "With batches of two, batch norm is just noise, so switch the whole model to layer normalization.",
+      "method": "Rescale the signals inside the network to a steady range, choose a kind that suits the batch size, and switch to evaluation mode for testing.",
+      "prompt": "Our crack detector reaches 94% in training, but on single photos from the quarry it gives random answers. I suspect batch norm. Check infer.py for a missing evaluation mode, and check whether the running averages were ever updated, since we trained with batches of 2. Fix the call first and measure again. Only if that is not enough, replace batch norm with layer or group normalization and explain the choice.",
+      "use": "code",
+      "asks": [
+        "model gives other results in eval mode than in train mode",
+        "which one do transformers use and why",
+        "training diverges unless i standardize inside",
+        "batch of two gives terrible results",
+        "running mean and variance explained"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Residual connection",
+      "aka": [
+        "skip connection",
+        "shortcut connection"
+      ],
+      "plain": [
+        "add the original back after each change",
+        "let the signal jump over a layer",
+        "do not lose the first version on the way through"
+      ],
+      "definition": "A shortcut that adds a layer's input to its output, so the layer only has to learn what to change. The original signal passes through deep networks intact, and training stays stable.",
+      "sentence": "Without the residual connection, the first layers learn almost nothing in a network this deep.",
+      "method": "Keep the original input and add only the change to it at each stage, so that nothing important is lost along the way.",
+      "prompt": "Compare two ways of improving a court transcript that passes through ten editors. In the first, each editor rewrites the whole text and throws the old one away. In the second, each adds only corrections to the original. Use this to explain a residual connection in a deep network, then say where the comparison breaks down. Under 150 words, for Katya, a stenographer who has never coded.",
+      "use": "chat",
+      "asks": [
+        "why does the diagram have an arrow going around the block",
+        "x plus f of x",
+        "100 layers will not train without this trick",
+        "unet copies details from the left side to the right",
+        "gradient has a highway to the beginning"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2404.14082v3",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Dropout",
+      "aka": [
+        "dropout regularization"
+      ],
+      "plain": [
+        "switch off random units while it learns",
+        "stop the model from learning the examples by heart",
+        "train with parts missing so no part is lazy"
+      ],
+      "definition": "Randomly switching off a share of the units at each training step, so the network cannot lean on any single one. It reduces overfitting, and it is turned off when the model is used.",
+      "sentence": "Add some dropout before the last layer, because it has clearly learned the training photos by heart.",
+      "method": "Switch off a random share of units during training only, compare a few rates on held-out data, and keep the best one.",
+      "prompt": "Our model that tells speech from background noise for a hearing aid scores 99% in training and 74% in validation. Add dropout before the last two dense layers. Try rates of 0.1, 0.3 and 0.5 with three seeds each, and print mean and spread. Make sure it is switched off during evaluation, and add a test showing that two evaluation runs give identical results.",
+      "use": "code",
+      "asks": [
+        "p equals 0.5 in my keras line what does that do",
+        "turn off half the network at random",
+        "forgot to call eval and predictions wobble",
+        "team training where each day someone is absent",
+        "which rate is good for a small dataset"
+      ],
+      "caution": "Too high a rate slows learning; if training accuracy is low as well, this is the wrong fix.",
+      "listed": [
+        "https://arxiv.org/html/2404.14082v3",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Shape mismatch",
+      "aka": [
+        "Dimension mismatch"
+      ],
+      "plain": [
+        "the sizes don't fit and the program stops",
+        "mat1 and mat2 cannot be multiplied",
+        "one layer expects a different size than it gets"
+      ],
+      "definition": "An error that occurs when arrays of numbers don't have sizes that fit together, such as multiplying a 32 by 128 table by a 64 by 10 one. It is among the most common bugs in model code.",
+      "sentence": "Nine times out of ten, a shape mismatch after the last convolution means you forgot to recalculate the flatten size.",
+      "method": "Track the size of the data after every step, show where sizes stop fitting, and add a check that fails early with a clear message.",
+      "prompt": "Fix this shape mismatch and teach me to find the next one: \"mat1 and mat2 shapes cannot be multiplied (16x4608 and 2304x2)\". The PyTorch network: Conv2d(3, 16, 3, padding=1), MaxPool2d(2), Conv2d(16, 32, 3, padding=1), MaxPool2d(2), Flatten, Linear(2304, 2). Images are 48 by 48. Show the size after every layer in a table, explain where 4,608 comes from, change one line, and add a test that runs a fake batch.",
+      "use": "code",
+      "asks": [
+        "runtimeerror 32x2048 and 512x10 help",
+        "worked with a single picture crashes with a batch",
+        "after i changed image resolution the last linear blows up",
+        "maybe i forgot to flatten something",
+        "valueerror operands could not be broadcast together"
+      ],
+      "caution": "Worse than the crash are sizes that fit by accident through broadcasting and silently give wrong numbers."
+    },
+    {
+      "title": "Training loop",
+      "aka": [],
+      "plain": [
+        "the code that repeats guess check and correct",
+        "how does a model learn step by step",
+        "go over the examples again and again until it improves"
+      ],
+      "definition": "The repeated cycle that teaches a model: take a batch of data, predict, measure the error, compute how each weight contributed to it, adjust the weights, and start over, often many thousands of times.",
+      "sentence": "Somebody left the evaluation inside the training loop, which explains why an epoch takes an hour.",
+      "method": "Repeat predict, measure error, compute gradients and update, print the loss regularly, and check performance on unseen data as you go.",
+      "prompt": "In plain Python, no libraries, write a training loop that learns y = w * x from (1, 3), (2, 6) and (3, 9). Start at w = 0, learning rate 0.05, mean squared error over all three points, 10 rounds. Print round, loss, gradient and new w, and comment the four steps. Check round 1 by hand: loss 42, gradient -28, new w 1.4. Which value should w approach, and why?",
+      "use": "code",
+      "asks": [
+        "optimizer.zero_grad where does it go",
+        "my loss prints the same value forever",
+        "write fit from scratch without a framework",
+        "when do i run validation and save",
+        "gpu sits idle half the time"
+      ]
+    },
+    {
+      "title": "End-to-end learning",
+      "aka": [
+        "end-to-end training"
+      ],
+      "plain": [
+        "one model from raw input straight to the final answer",
+        "skip the hand made steps in the middle",
+        "learn the whole job at once"
+      ],
+      "definition": "Training one model to go straight from raw input to final output, with no separate hand-built stages in between. It can find better solutions, but it needs more data and is harder to check.",
+      "sentence": "End-to-end learning sounds clean, but when it fails you can't tell which part went wrong.",
+      "method": "Compare one model trained on the whole job with a chain of separate stages, on accuracy, data needed and ease of finding errors.",
+      "prompt": "We build a hearing aid that must turn street noise into clear speech within 8 milliseconds. Today four separate stages do it: detect speech, estimate noise, subtract, sharpen. My engineer wants end-to-end learning instead. Argue both sides in a table: data needed, delay, battery, fixing a complaint from one customer, proving safety to a regulator. Then propose a middle way, and list what an audiologist must check.",
+      "use": "chat",
+      "asks": [
+        "camera picture in and steering angle out",
+        "speech to text without phoneme dictionaries",
+        "throw away our five stage pipeline for a single network",
+        "is it harder to debug if there are no steps between",
+        "train all pieces together with one loss"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Forward and backward pass",
+      "aka": [
+        "forward propagation",
+        "forward pass",
+        "backward pass"
+      ],
+      "plain": [
+        "first make a guess and then trace back the error",
+        "run the numbers through and then work out the blame",
+        "the two halves of every learning step"
+      ],
+      "definition": "The two halves of learning. In the forward pass, input runs through the network to give an output and an error; in the backward pass, that error is traced back to show how each weight should change.",
+      "sentence": "Turn off gradient tracking for testing, because you only need the forward pass there.",
+      "method": "Compute the output and the error first, then trace the error back through each step and show how much every part contributed.",
+      "prompt": "Show one forward and backward pass with the smallest network possible: a single weight w = 2, input x = 3, target 10, squared error. Give the prediction, the error, the gradient, and the new weight at a learning rate of 0.01. Run the forward half again to check that the error fell. Then hand me a second set of numbers to solve myself, and wait for my answer.",
+      "use": "chat",
+      "asks": [
+        "what happens when i call loss backward",
+        "input goes left to right and the error right to left",
+        "homework calculate both directions for a tiny net",
+        "why is training three times slower than predicting",
+        "no grad when only predicting"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Backpropagation",
+      "aka": [
+        "backprop"
+      ],
+      "plain": [
+        "how a network finds out which weights caused the mistake",
+        "send the error backward layer by layer",
+        "the math trick that makes learning possible"
+      ],
+      "definition": "The method that works out how much each weight contributed to the error, by moving backward through the network layer by layer with the chain rule. Applied to recurrent networks over time steps, it is called backpropagation through time.",
+      "sentence": "Backprop tells you which way to nudge every weight; the optimizer decides how big the nudge is.",
+      "method": "Work backward from the final error, one step at a time, and calculate how much each earlier step contributed to it.",
+      "prompt": "Write a teaching version of backpropagation in plain Python, with no libraries: a Value class that remembers how it was made and supports add, multiply and tanh. Calling backward() should fill in all gradients. Check every gradient against a small numerical nudge of 0.0001 and fail loudly if they disagree. Then train a tiny network with four hidden units on the four XOR examples, and print the error every 100 steps.",
+      "use": "code",
+      "asks": [
+        "chain rule in a network explained with numbers",
+        "who invented the way nets learn from errors",
+        "which weight is to blame for the wrong digit",
+        "micrograd video by karpathy",
+        "derivative at every node from the end to the start"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Gradient descent",
+      "aka": [],
+      "plain": [
+        "walk downhill step by step to the smallest error",
+        "keep nudging the numbers until the mistakes shrink",
+        "how a model learns from being wrong"
+      ],
+      "definition": "Improving a model by repeatedly moving its weights a small step in the direction that lowers the error, like walking downhill in fog. Stochastic gradient descent (SGD) uses a small random batch for each step.",
+      "sentence": "It is plain gradient descent: feel which way is down, take a step, and check again.",
+      "method": "Start from a rough guess, change it a little in the direction that reduces the error most, and repeat until it stops improving.",
+      "prompt": "Make one HTML file, with no libraries, that lets students play with gradient descent. Draw a curve with two valleys and a ball. A slider sets the step size and a button takes one step; show the slope and the height each time. With a large step the ball should visibly jump across the valley. Label everything in simple English, and make it usable on a phone.",
+      "use": "code",
+      "asks": [
+        "blind hiker looking for the valley floor",
+        "stuck in a local dip",
+        "w minus rate times slope in python",
+        "why do we take random samples and not all data for each move",
+        "fit a line without a formula by iterating"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Epoch",
+      "aka": [
+        "training epoch"
+      ],
+      "plain": [
+        "one full round through all the examples",
+        "how many times it sees every picture",
+        "once through the whole pile"
+      ],
+      "definition": "One complete pass through all the training examples. Training usually takes several; too few leave the model undertrained, while too many can make it memorize its examples, which is a common problem with small image sets.",
+      "sentence": "By the sixth epoch the blanket looked right, and by the twelfth every picture was the same picture.",
+      "method": "Pass over the full set of examples several times, check quality after each pass, and stop when held-out results no longer improve.",
+      "prompt": "I am training a small style model on 24 photos of our wool blankets, each repeated 10 times, with a batch size of 2. How many steps make one epoch? The guide I follow suggests about 1,500 steps in total, so how many epochs is that? Tell me when to save test images, and which signs in them show that the model has started to memorize the photos.",
+      "use": "chat",
+      "asks": [
+        "how often should my network see the 5000 photos",
+        "progress says 3 of 10 what is that",
+        "is 100 rounds too many",
+        "accuracy stops rising after the fourth time through",
+        "reading the same textbook five times"
+      ],
+      "caution": "Epoch counts do not transfer between projects, because they depend on how many examples you have.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Image models and training"
+        }
+      ]
+    },
+    {
+      "title": "Training step",
+      "aka": [
+        "training iteration",
+        "optimizer step"
+      ],
+      "plain": [
+        "one small update of the model",
+        "look at a few examples then adjust once",
+        "how many updates until it is done"
+      ],
+      "definition": "One update of the model's weights, made after looking at one batch of examples. The number of steps in an epoch is the number of examples divided by the batch size.",
+      "sentence": "Each training step takes half a second, so forty thousand of them will run most of the night.",
+      "method": "Perform one complete update: load a batch, compute the error, compute the gradients, change the weights, clear the gradients, and log the result.",
+      "prompt": "Write a single training step as train_step(model, batch, optimizer) in PyTorch. It returns the loss and the size of the gradient. Clip the gradient at 1.0, clear it afterward, and raise a clear error if the loss is not a finite number. Tests: the weights change exactly once per call, and gradients do not carry over into the next call.",
+      "use": "code",
+      "asks": [
+        "log says 12000 of 50000 what is being counted",
+        "zero grad then backward then update",
+        "how many updates do i get from 1000 photos with 32 each",
+        "warmup for the first 500",
+        "save every 200"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Batch size",
+      "aka": [
+        "mini-batch size",
+        "training batch size"
+      ],
+      "plain": [
+        "how many examples it looks at before each update",
+        "the memory runs out when i load too many at once",
+        "small groups or big groups of samples"
+      ],
+      "definition": "The number of examples a model looks at before each update of its weights. Larger batches give smoother updates and use the hardware better, but need more memory; smaller ones are noisier.",
+      "sentence": "Cut the batch size to eight; the card runs out of memory at sixteen.",
+      "method": "Find the largest group of examples that fits in memory with some room to spare, and note how speed and results change with it.",
+      "prompt": "Find the best batch size for train.py on our 12 GB graphics card. Start at 4, double until memory runs out, and catch that error cleanly. For each size that fits, time 100 steps and print examples per second and peak memory. Recommend one that leaves at least 10% of the memory free. Warn me if the learning rate should change with it.",
+      "use": "code",
+      "asks": [
+        "cuda out of memory what number do i lower",
+        "16 or 64 or 256 which is better",
+        "why does training get noisy with only two photos at once",
+        "bigger groups need another learning rate",
+        "powers of two or does it not matter"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Gradient accumulation",
+      "aka": [
+        "grad accumulation"
+      ],
+      "plain": [
+        "act like a big batch on a small graphics card",
+        "add up several small groups before updating",
+        "my card only fits two examples at once"
+      ],
+      "definition": "Adding up the gradients of several small batches before making one update. The result is close to training with one big batch, called the effective batch size, on a card that could never hold it.",
+      "sentence": "Only four examples fit on this card, so we use gradient accumulation over eight rounds to act like thirty-two.",
+      "method": "Add up the results of several small groups, average them, and make one update, as if they had been a single large group.",
+      "prompt": "Change train.py to use gradient accumulation: batches of 4, one update every 8 batches, so it behaves like a batch of 32. Divide the loss correctly, clip only just before the update, and move the learning-rate schedule once per update, not once per batch. Handle leftover batches at the end of an epoch. Prove it by comparing the gradients with one true batch of 32 on a tiny model.",
+      "use": "code",
+      "asks": [
+        "want 64 but my 8 gb gpu dies above 4",
+        "call backward four times before the update",
+        "simulate large groups on a laptop",
+        "does it slow things down compared with a larger card",
+        "effective size calculation"
+      ],
+      "caution": "Batch normalization still sees only the small batches, so results will not match exactly.",
+      "listed": [
+        "https://docs.nvidia.com/ai-enterprise/release-9/latest/reference/glossary.html"
+      ]
+    },
+    {
+      "title": "Optimizer",
+      "aka": [],
+      "plain": [
+        "the part that decides how to change the weights after each mistake",
+        "adam or sgd which one",
+        "what moves the model toward a smaller error"
+      ],
+      "definition": "The algorithm that turns gradients into weight updates during training: which way each weight moves and how far. Common choices are SGD, SGD with momentum, Adam and AdamW.",
+      "sentence": "Before blaming the data, try a different optimizer or at least a smaller learning rate.",
+      "method": "Explain which update rule you chose and why, list its settings, and compare it with a plain baseline on the same data.",
+      "prompt": "Compare one step of each optimizer by hand: weight 2.0, gradient 0.5, learning rate 0.1. Do plain SGD, SGD with momentum 0.9 starting from zero, and Adam with beta1 0.9, beta2 0.999 and bias correction. Show the arithmetic. Check: both SGD versions land on 1.95 and Adam on about 1.90. Then repeat with a gradient of 50 and explain why Adam's step hardly changes.",
+      "use": "chat",
+      "asks": [
+        "trainer config says adafactor should i touch it",
+        "would rmsprop do better with a small dataset",
+        "swapped one for another and accuracy fell two points",
+        "resumed from checkpoint but forgot its state",
+        "why does it need extra memory on top of the network"
+      ]
+    },
+    {
+      "title": "Adam optimizer",
+      "aka": [
+        "Adam",
+        "adaptive moment estimation"
+      ],
+      "plain": [
+        "the standard method for updating weights",
+        "gives every weight its own step size",
+        "which learning method should i choose first"
+      ],
+      "definition": "A popular method for updating weights that keeps running averages of past gradients and their squares, giving each weight its own step size. AdamW is a version that handles weight decay separately and is standard for transformers.",
+      "sentence": "Start with the Adam optimizer at its usual settings, and only shop around if training stalls.",
+      "method": "Start with the standard adaptive optimizer at its default settings, tune the learning rate first, and leave the other settings alone.",
+      "prompt": "Training of my small text model blows up after about 50 steps. I use the Adam optimizer with a learning rate of 0.1 and weight decay of 0.01. Explain in plain words what its two running averages do and why 0.1 is far too high here. Then change the three lines in train.py to AdamW with a sensible starting rate and a short warmup, and print the loss every 10 steps so I can see that it holds.",
+      "use": "code",
+      "asks": [
+        "what does 3e 4 with this optimizer mean",
+        "sgd or the one everyone uses",
+        "beta1 and beta2 explained",
+        "torch optim which class do i begin with",
+        "why the w version for transformers"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://machinelearning.wtf/"
+      ]
+    },
+    {
+      "title": "Learning rate",
+      "aka": [
+        "step size",
+        "LR"
+      ],
+      "plain": [
+        "how big a step to take after each mistake",
+        "learning too fast and falling over",
+        "the first dial to turn when training goes wrong"
+      ],
+      "definition": "The number that sets how far the weights move at each update. Too high and training jumps around or explodes; too low and it crawls or gets stuck. It is usually the first setting to tune.",
+      "sentence": "Loss is bouncing like a boxer on a jump rope, so cut the learning rate by ten.",
+      "method": "Try several step sizes spread over a wide range in short runs, plot the results, and pick one a little below the point of trouble.",
+      "prompt": "Sweep the learning rate for our punch counter, a model that reads wrist sensor data from boxing training. Try 1e-5, 1e-4, 1e-3, 1e-2 and 1e-1, 300 steps each, same seed and same batches. Draw all five loss curves on one chart with a log scale. In one line per curve, say too slow, healthy or unstable. Then suggest two values in between for a longer run.",
+      "use": "code",
+      "asks": [
+        "loss jumps up and down like crazy",
+        "training crawls and nothing improves for hours",
+        "0.01 or 0.0001 what is a normal value",
+        "loss becomes nan after ten updates",
+        "which knob do i turn first when it will not learn"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Learning-rate schedule",
+      "aka": [
+        "learning rate scheduler",
+        "LR schedule"
+      ],
+      "plain": [
+        "start gently then speed up then slow down",
+        "change the step size while it learns",
+        "warm up first and cool down at the end"
+      ],
+      "definition": "A plan for changing the learning rate while training runs. A common one starts with a short warmup, rising from near zero, then falls slowly along a cosine curve so the last steps are fine adjustments.",
+      "sentence": "The spike at the start went away once we put a warmup into the learning-rate schedule.",
+      "method": "Raise the step size gently at the start, lower it smoothly toward the end, and plot the plan before training begins.",
+      "prompt": "Write lr_at(step) for a learning-rate schedule: linear warmup from zero over the first 500 steps to a peak of 3e-4, then cosine decay to a tenth of the peak at step 10,000, and flat after that. Draw it as a text chart in the terminal. Test steps 0, 250, 500, 10,000 and 20,000. No framework, just Python and math.",
+      "use": "code",
+      "asks": [
+        "warmup then cosine explained",
+        "reduce on plateau in pytorch",
+        "loss falls and then gets stuck should i lower the rate halfway",
+        "big moves early and tiny ones at the finish",
+        "one cycle policy for my small model"
+      ]
+    },
+    {
+      "title": "Weight decay",
+      "aka": [
+        "decoupled weight decay"
+      ],
+      "plain": [
+        "pull the numbers a little toward zero each step",
+        "keep the model simple so it does not memorize",
+        "gentle pressure against huge weights"
+      ],
+      "definition": "Shrinking the weights slightly toward zero at every update, so that no weight grows large without a good reason. This keeps the model simpler and helps against overfitting.",
+      "sentence": "Add a little weight decay, but keep it off the bias terms and the normalization layers.",
+      "method": "Shrink the weights slightly at each update, leave out the parameters that should not shrink, and compare held-out results with and without it.",
+      "prompt": "Our optimizer applies weight decay to everything. Split the parameters in optim.py into two groups: 0.01 for weight matrices, 0 for biases, normalization and embeddings. Print how many parameters land in each group, and fail if any is in both or in neither. Then compare validation loss with 0, 0.01 and 0.1 on short runs.",
+      "use": "code",
+      "asks": [
+        "what is the 0.01 in adamw for",
+        "keep coefficients from getting too large",
+        "training is perfect but new photos fail and i already use dropout",
+        "should bias be excluded",
+        "tax on large numbers in the network"
+      ],
+      "caution": "With Adam, use the decoupled version (AdamW); adding a plain penalty to the loss behaves differently.",
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Gradient clipping",
+      "aka": [],
+      "plain": [
+        "cap the size of each update so training doesn't blow up",
+        "one bad batch ruins everything",
+        "limit how big a step the model can take"
+      ],
+      "definition": "Shrinking gradients that exceed a set limit before the weights are updated, so one odd batch can't throw the model off course. Clipping by norm scales them all together and keeps their direction.",
+      "sentence": "We set gradient clipping at one, and the spikes were gone the same night.",
+      "method": "Limit the total gradient size before each weight update, log how often the limit is hit, and warn when it happens constantly.",
+      "prompt": "Add gradient clipping to our PyTorch training script for a ukulele chord recognizer, whose loss spikes about once every 400 steps. Clip by total norm at 1.0, after the backward pass and before optimizer.step(); we use mixed precision, so unscale first. Log the norm before clipping and the share of steps clipped. Put a worked example in a comment: gradients (3, 4) have norm 5 and become (0.6, 0.8). Warn if more than half the steps are clipped.",
+      "use": "code",
+      "asks": [
+        "loss jumps to a thousand out of nowhere",
+        "rnn on long sequences goes nan",
+        "max_norm 1.0 where do people get that",
+        "put it before or after optimizer.step",
+        "mixed precision and unscale order"
+      ],
+      "caution": "It can hide the real cause. If most steps are clipped, check the learning rate and the data.",
+      "source": "https://docs.pytorch.org/docs/main/notes/amp_examples.html"
+    },
+    {
+      "title": "Vanishing and exploding gradients",
+      "aka": [
+        "vanishing gradient problem",
+        "exploding gradient problem"
+      ],
+      "plain": [
+        "early layers stop learning because the signal fades away",
+        "numbers blow up during training",
+        "the message gets lost on the way back"
+      ],
+      "definition": "Two failures in deep networks. Vanishing gradients shrink to almost nothing on the way back, so early layers stop learning; exploding gradients grow out of control, so the weights jump and training breaks.",
+      "sentence": "The first layers haven't moved in two days, which smells like the vanishing gradient problem to me.",
+      "method": "Record the gradient size of each layer during training, point out layers near zero or growing fast, and suggest a fix for each.",
+      "prompt": "Add a check for vanishing and exploding gradients to train.py. Every 100 steps, log the gradient norm of each layer next to the norm of its weights. Print a warning when a layer's gradient is a thousand times smaller than the last layer's, or when any norm grows tenfold in one interval. Below each warning, name the two fixes to try first, such as clipping, shortcuts, normalization or better starting weights.",
+      "use": "code",
+      "asks": [
+        "first layers do not change at all after 100 rounds",
+        "loss shows nan in my recurrent network",
+        "clip the norm at 1 why",
+        "whisper game where the message is gone after ten people",
+        "very deep network refuses to learn"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Convergence",
+      "aka": [
+        "model convergence"
+      ],
+      "plain": [
+        "the point where more training no longer helps",
+        "the error has settled down",
+        "when can i stop the training"
+      ],
+      "definition": "The point at which the loss settles and more training brings little change. It says the search has stopped moving, not that the result is good.",
+      "sentence": "It reached convergence around epoch six, so the last two nights of training bought us nothing.",
+      "method": "Judge from the trend over several checks, not a single value, whether results have settled, and say what would justify stopping or going on.",
+      "prompt": "Has this run reached convergence? Validation loss after each epoch: 2.10, 1.42, 1.08, 0.93, 0.88, 0.87, 0.87, 0.88. Training loss over the same epochs ends at 0.41 and is still falling. Tell me which epoch to keep, whether a longer run could help, and one cheap experiment to find out if the model is stuck for a different reason. Explain it for Rafael, who pays the server bill.",
+      "use": "chat",
+      "asks": [
+        "loss has been flat for two hours am i finished",
+        "how do i know that it is done",
+        "solver message says maximum iterations reached",
+        "keeps bouncing and never settles",
+        "line in the chart has become horizontal"
+      ],
+      "caution": "A flat curve can also mean a bad learning rate or a bug, so test before you stop.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Training divergence",
+      "aka": [
+        "Diverging loss"
+      ],
+      "plain": [
+        "the error keeps growing instead of shrinking",
+        "the loss turned into nan",
+        "training went fine and then exploded"
+      ],
+      "definition": "What happens when a model's loss climbs without recovering, or turns into NaN (not a number), instead of falling. Usual causes are a learning rate that is too high, broken data or numbers that overflow.",
+      "sentence": "One jump doesn't worry me, but two thousand steps of climbing loss is training divergence, so stop the run.",
+      "method": "Stop when the loss rises steadily or becomes invalid, go back to the last good checkpoint, and test one likely cause at a time.",
+      "prompt": "Help me find the cause of a training divergence. Our model sorts car damage photos for insurance adjusters. Loss by step: 0: 2.30, 500: 1.10, 1,000: 0.84, 1,100: 0.97, 1,200: 3.60, 1,300: NaN. Learning rate 0.003 without warmup, batch size 16, half precision, no gradient clipping; new photo files joined at step 1,050, and we save every 500 steps. Rank the four likeliest causes by how well they fit these numbers, with the quickest test for each. Which checkpoint do I restart from?",
+      "use": "chat",
+      "asks": [
+        "step 1200 curve shoots upward and never returns",
+        "all outputs became the same garbage",
+        "should i restart from the last save or begin again",
+        "it only happens when i use fp16",
+        "one corrupted row with infinity in it"
+      ]
+    },
+    {
+      "title": "Training and validation loss",
+      "aka": [
+        "loss curve",
+        "learning curve",
+        "training loss",
+        "validation loss"
+      ],
+      "plain": [
+        "two lines that show whether it learns or memorizes",
+        "error on seen examples against error on new ones",
+        "read the chart of my training run"
+      ],
+      "definition": "Training loss is the error on examples the model learns from; validation loss is the error on examples kept aside. Plotted together, they show learning, and a widening gap between them warns of overfitting.",
+      "sentence": "Training loss is still dropping but validation loss turned up at step nine thousand, so stop there.",
+      "method": "Track the error on both training data and held-out data, plot them together, and mark the point where the held-out error starts to rise.",
+      "prompt": "Plot training and validation loss from log.csv, which has the columns step, train_loss and val_loss. Smooth the training line lightly but keep the raw values faint behind it. Mark the lowest validation point with its step, and shade everything after it. Under the chart, print one sentence: still learning, about right, or overfitting, with the gap as a number.",
+      "use": "code",
+      "asks": [
+        "blue curve goes down and orange goes up what does it mean",
+        "tensorboard picture help me read it",
+        "gap between the two curves keeps widening",
+        "both curves are high and flat",
+        "is my run healthy"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Local minimum",
+      "aka": [
+        "local optimum"
+      ],
+      "plain": [
+        "stuck in a valley that isn't the deepest one",
+        "every small change makes it worse but better exists somewhere else",
+        "good enough but not the best"
+      ],
+      "definition": "A point where any small move raises the error, although a lower point exists farther away. A search that only takes downhill steps can settle there and miss the lowest one, called the global minimum.",
+      "sentence": "The route planner is sitting in a local minimum, so shake it up with a few random swaps.",
+      "method": "Try several different starting points or bigger changes before settling, and say whether a better solution might exist elsewhere.",
+      "prompt": "Make a local minimum visible in Python. Run gradient descent on f(x) = x^4 - 3x^2 + x from x = 2 and from x = -2, step size 0.01, 500 steps, and plot the curve with both paths. Check: one run should stop near x = 1.13 with f about -1.07, the other near x = -1.30 with f about -3.51. Which is only local? Then try ten random starts and count how many reach the lower point.",
+      "use": "code",
+      "asks": [
+        "restarted five times and got five different results",
+        "hill climbing route planner refuses to get shorter",
+        "does momentum roll over the bump",
+        "delivery schedule can't improve by swapping two stops",
+        "are deep nets really trapped or is it saddle points"
+      ],
+      "caution": "In very large networks, saddle points and flat areas seem to cause more trouble than poor local minima.",
+      "source": "https://d2l.ai/chapter_optimization/optimization-intro.html"
+    },
+    {
+      "title": "Grokking",
+      "aka": [
+        "delayed generalization"
+      ],
+      "plain": [
+        "it memorized first and understood much later",
+        "sudden jump after a long flat stretch",
+        "test results that wake up long after training looked finished"
+      ],
+      "definition": "A sudden jump in results on new examples that comes long after a model has memorized its training data. It has been studied mostly on small, tidy tasks such as arithmetic with remainders.",
+      "sentence": "Validation sat at chance for thirty thousand steps and then shot up, a textbook case of grokking.",
+      "method": "Keep training well past the point of memorizing, log held-out accuracy on a long time scale, and look for a late jump.",
+      "prompt": "Reproduce grokking on one graphics card. Task: (a + b) mod 97, training on 40% of all pairs and testing on the rest. Use a one-layer transformer, AdamW and strong weight decay of 1.0, for up to 50,000 steps. Plot training and test accuracy with a log scale for steps. Repeat with weight decay at zero, and write two sentences on what changed.",
+      "use": "code",
+      "asks": [
+        "openai modular addition paper where it suddenly gets it",
+        "accuracy stuck at chance and then 100 percent after a million steps",
+        "the penny dropped weeks after cramming",
+        "should i keep training long after it seems finished"
+      ],
+      "caution": "Do not count on it in ordinary projects; a long flat line is usually just a long flat line.",
+      "listed": [
+        "https://neelnanda.io/mechanistic-interpretability/glossary"
+      ]
+    },
+    {
+      "title": "Exponential moving average of weights",
+      "aka": [
+        "EMA",
+        "EMA weights"
+      ],
+      "plain": [
+        "keep a smooth average copy of the model",
+        "use the calm version for the final pictures",
+        "blend each update slowly into a second copy"
+      ],
+      "definition": "A second copy of a model's weights that follows the training weights slowly, as a running average. It evens out the jumps of single updates and often gives better results when used for testing or making images.",
+      "sentence": "Sample from the EMA copy, because the raw weights still wobble from step to step.",
+      "method": "Keep a slowly updated average copy of the weights beside the live ones, and use the average copy for testing and final output.",
+      "prompt": "Add an exponential moving average of weights to our image trainer. Update the copy after every optimizer step with a decay of 0.999, but ramp the decay up during the first 1,000 steps so early junk fades. Save the copy inside each checkpoint. Add a context manager that swaps it in for sampling and restores the live weights afterward, even if sampling crashes. Test the swap.",
+      "use": "code",
+      "asks": [
+        "which of the two files should i download the pruned one or this",
+        "samples look cleaner with the averaged copy",
+        "decay 0.9999 what is it",
+        "sd model has two sets inside",
+        "final weights wobble so take the smoothed ones"
+      ],
+      "listed": [
+        "https://roboflow.com/blog/glossary"
+      ]
+    },
+    {
+      "title": "Model checkpoint",
+      "aka": [
+        "checkpoint",
+        "training checkpoint",
+        "weight snapshot"
+      ],
+      "plain": [
+        "save the model while it is still learning",
+        "continue where it stopped after a crash",
+        "like saving your place in a long game"
+      ],
+      "definition": "A saved copy of a model's weights at one moment in training. To resume properly after a stop, the file must also hold the optimizer state, the step number and the learning-rate schedule.",
+      "sentence": "Power went out at four in the morning, and the last model checkpoint was from Tuesday.",
+      "method": "Save the full training state at regular intervals, keep the latest few and the best one, and prove that resuming gives the same results.",
+      "prompt": "Our training computer sits in a print shop where the power fails twice a month. Make train.py save a model checkpoint every 20 minutes: weights, optimizer, schedule, step, random state. Write to a temporary file first and rename it, so a power cut never leaves half a file. Keep the last three and the best one. Add a --resume flag, and test that stopping at step 50 and resuming matches a run without a break.",
+      "use": "code",
+      "asks": [
+        "power went out at hour 30 is my training lost",
+        "pt and safetensors files in my folder",
+        "go back to the version from yesterday evening",
+        "how often should i write to disk",
+        "load it and carry on from step 8000"
+      ],
+      "listed": [
+        "https://developers.telnyx.com/docs/glossary/ai-glossary"
+      ]
+    },
+    {
+      "title": "Mixed precision training",
+      "aka": [
+        "automatic mixed precision",
+        "AMP",
+        "mixed precision"
+      ],
+      "plain": [
+        "use smaller numbers to train faster",
+        "half the memory with almost the same result",
+        "round off where it is safe and stay exact where it matters"
+      ],
+      "definition": "Training that uses 16-bit numbers for most of the math and 32-bit numbers where rounding would hurt. It saves memory and runs faster on modern hardware, usually with no loss in quality.",
+      "sentence": "Mixed precision training cut each epoch from fifty minutes to twenty-eight, with the same accuracy at the end.",
+      "method": "Use lower precision for the heavy math and full precision for sensitive sums, then compare speed, memory and results with a full-precision run.",
+      "prompt": "Turn on mixed precision training in our PyTorch script. Use bfloat16 if the card supports it; otherwise float16 with loss scaling. Keep the loss and the normalization layers in 32-bit. Run 500 steps before and after with the same seed, and show time per step, peak memory and final loss in a table. Stop with a clear message if any loss is not a number.",
+      "use": "code",
+      "asks": [
+        "fp16 or bf16 switch in the trainer",
+        "training takes 14 hours can i halve it without new hardware",
+        "what is loss scaling good for in pytorch",
+        "it runs out of memory at 32 bit"
+      ],
+      "listed": [
+        "https://roboflow.com/blog/glossary",
+        "https://sebastianraschka.com/glossary.md"
+      ]
+    },
+    {
+      "title": "Gradient checkpointing",
+      "aka": [
+        "activation checkpointing",
+        "activation recomputation"
+      ],
+      "plain": [
+        "save memory by redoing some of the math",
+        "train a bigger model on the same card but slower",
+        "throw away middle results and compute them again later"
+      ],
+      "definition": "A way to save memory in training: most in-between results are thrown away in the forward pass and computed again when the backward pass needs them. Training gets slower, but larger models or longer inputs fit.",
+      "sentence": "Switch on gradient checkpointing; it'll run about a third slower, but the long transcripts will finally fit.",
+      "method": "Discard intermediate results and recompute them when needed, only for the heaviest parts, and measure the memory saved against the time lost.",
+      "prompt": "We run out of memory when we train on court transcripts longer than 4,000 tokens. Add gradient checkpointing to the transformer blocks in model.py, but not to the embedding or the output layer. Print peak memory and seconds per step with it on and off, at 2,000, 4,000 and 8,000 tokens, and note where a run does not fit instead of crashing. Make sure dropout gives the same pattern when a block is recomputed.",
+      "use": "code",
+      "asks": [
+        "fine tune a 7b on 12 gb of vram",
+        "swap speed for memory during training",
+        "trainer option that made it 30 percent slower but fit",
+        "recompute rather than store",
+        "keep only every fourth layers output"
+      ],
+      "caution": "This has nothing to do with saving a model checkpoint; no file is written.",
+      "listed": [
+        "https://docs.nvidia.com/ai-enterprise/release-9/latest/reference/glossary.html"
+      ]
+    },
+    {
+      "title": "Overfit a single batch",
+      "aka": [
+        "single-batch overfit test",
+        "overfit one batch"
+      ],
+      "plain": [
+        "check that the model can learn just a few examples by heart",
+        "quick test for bugs before the long run",
+        "if it cannot memorize ten samples something is broken"
+      ],
+      "definition": "A quick debugging test: train on one small batch over and over and see whether the loss falls close to zero. A healthy setup can memorize a handful of examples; one that cannot has a bug.",
+      "sentence": "Before you book the big machine, overfit a single batch and show me the loss hitting zero.",
+      "method": "Train on one small fixed set of examples until the error is close to zero. If that fails, look for the bug before going on.",
+      "prompt": "Before our three-day run, add a --sanity option to train.py that tries to overfit a single batch: the same 8 examples, 300 steps, dropout and data changes switched off. Pass if the loss drops below 0.01. If it does not, print what to check in this order: labels matched to the right inputs, loss given raw scores or probabilities, gradients reaching every layer, learning rate.",
+      "use": "code",
+      "asks": [
+        "about to rent a gpu for a week so sanity check my code",
+        "loss will not reach zero on only 8 pictures",
+        "is my bug in the labels or the model",
+        "tiny dataset should give perfect score"
+      ],
+      "caution": "If it cannot, there is a bug; if it can, that proves only that learning works.",
+      "listed": [
+        "https://zhangtemplar.github.io/tip"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Numerical instability",
+      "aka": [],
+      "plain": [
+        "small rounding mistakes that grow until the numbers are useless",
+        "the result suddenly says not a number",
+        "too big or too tiny for the computer to store"
+      ],
+      "definition": "Trouble that starts when tiny rounding errors grow, or numbers become too large or too small to store (overflow and underflow). In training it often shows up as a loss that suddenly turns into NaN, \"not a number\". Code that avoids it is numerically stable.",
+      "sentence": "Taking the log of a softmax by hand is asking for numerical instability; use the built-in version.",
+      "method": "Rewrite the risky steps so that very large, very small and nearly equal numbers are safe, and stop at the first invalid value.",
+      "prompt": "The loss in train.py becomes NaN at around step 1,200, always in 16-bit mode and never in 32-bit. Hunt for numerical instability: logs of values near zero, exponentials of large scores, division by a standard deviation that can be zero, sums that overflow. Add a check that names the first layer and operation with an invalid number. Fix the cause; do not just hide it by replacing NaN with zero.",
+      "use": "code",
+      "asks": [
+        "0.1 plus 0.2 is not 0.3 in python",
+        "nan shows up after an hour",
+        "dividing by a number close to zero",
+        "probability product becomes 0 use logs",
+        "inf in my matrix"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_probability_and_statistics",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Distributed training",
+      "aka": [
+        "multi-node training",
+        "multi-GPU training"
+      ],
+      "plain": [
+        "train one model on many machines at once",
+        "the model is too big for one graphics card",
+        "split the work between several computers"
+      ],
+      "definition": "Training one model on several devices or machines at once. Data parallelism gives each device different examples; model parallelism, including its tensor and pipeline forms, splits the model itself between devices.",
+      "sentence": "Get it running well on one card first, because distributed training multiplies every bug by eight.",
+      "method": "Split the work across the available devices, say what each one holds, and compare the real speedup with the ideal one.",
+      "prompt": "I have four graphics cards with 24 GB each, in one machine, and want to fine-tune a model with 13 billion parameters. Explain which kind of distributed training fits: copying the whole model to each card, splitting layers across cards, or splitting inside layers. Do the memory math for 16-bit weights first, since that rules out one option. Then tell me whether training only small adapter layers would spare me the whole problem.",
+      "use": "chat",
+      "asks": [
+        "four gpus and only the first one is busy",
+        "torchrun and ddp setup",
+        "70b does not fit on a single card for tuning",
+        "how do they use 10000 chips together",
+        "two pcs at home sharing one job"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/"
+      ]
+    }
+  ]
+}

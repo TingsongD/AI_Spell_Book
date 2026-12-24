@@ -1,0 +1,1224 @@
+{
+  "topic": "Running models and hardware",
+  "art": "server",
+  "entries": [
+    {
+      "title": "Model compression",
+      "aka": [
+        "Compressing a model"
+      ],
+      "plain": [
+        "make the AI smaller so it fits on a phone",
+        "shrink a big model but keep it smart",
+        "same answers from a lighter program"
+      ],
+      "definition": "Making a trained model smaller and faster while keeping most of its quality. The three main routes are using fewer bits per weight, removing weights that matter little, and training a small model to copy a large one.",
+      "sentence": "Without model compression the choir rehearsal app would be a two-gigabyte download, and nobody waits for that.",
+      "method": "Shrink the model to fit the target device, try one method at a time, and report size, speed and quality after every step.",
+      "prompt": "Our choir rehearsal app hears wrong notes with a 310 MB model, but it must fit in 40 MB and run on five-year-old phones without internet. Plan the model compression. Put lower-precision weights, removing weights and training a smaller copy in the order you would try them, and say what each usually saves and usually breaks. Finish with a stop rule: the point at which singers would notice that it got worse, and how to measure that with 50 recordings.",
+      "use": "chat",
+      "asks": [
+        "put our model on a raspberry pi",
+        "app download is 2 gb because of the network",
+        "prune distill or round which first",
+        "battery drains when it runs",
+        "keep accuracy but reduce the file"
+      ],
+      "caution": "Test on the hard cases too. The average can look fine while rare cases fall apart."
+    },
+    {
+      "title": "Quantization",
+      "aka": [
+        "Weight quantization",
+        "Model quantization",
+        "Quantized model"
+      ],
+      "plain": [
+        "round the model's numbers so it takes less memory",
+        "use a lighter version of the model on a normal computer",
+        "squeeze a big AI onto a small graphics card"
+      ],
+      "definition": "Storing a model's weights with fewer bits, for example 4 instead of 16, so that it needs less memory and often runs faster. Heavy rounding costs quality, in text as well as in pictures.",
+      "sentence": "Take the quantized model; it fits on your laptop and I can't tell the pictures apart anyway.",
+      "method": "Pick the highest precision that still fits the device, then compare its answers with the original model on the same inputs.",
+      "prompt": "I want to run a language model and an image model on a print shop computer with 12 GB of graphics memory. Explain quantization to me using these two cases: the language model has 14 billion weights, the image model 12 billion. For 16, 8 and 4 bits, work out the size of the weights and say what fits. Then tell me which kinds of mistakes to look for in text and in pictures when the rounding went too far.",
+      "use": "chat",
+      "asks": [
+        "gguf q5 or q8 which file",
+        "70b on two 24 gb cards",
+        "model got dumber after converting",
+        "int instead of float",
+        "llama on my macbook with 16 gb"
+      ],
+      "caution": "A smaller file is not always faster. Speed depends on whether the hardware supports that number format.",
+      "listed": [
+        "https://github.com/willwulfken/MidJourney-Styles-and-Keywords-Reference/blob/main/Pages/MJ_V4/Style_Pages/Just_The_Style/SFX_and_Shaders.md",
+        "https://voxel51.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Image models and training"
+        }
+      ]
+    },
+    {
+      "title": "Post-training quantization",
+      "aka": [
+        "PTQ"
+      ],
+      "plain": [
+        "shrink a finished model without teaching it again",
+        "round the numbers after training is done",
+        "quick way to make a downloaded model lighter"
+      ],
+      "definition": "Lowering a trained model's precision, for example from 32-bit to 8-bit numbers, with no further training. Dynamic versions need no data; static ones run a small calibration set through the model first to find good number ranges.",
+      "sentence": "Try post-training quantization this afternoon, and only talk about retraining if the numbers disappoint us.",
+      "method": "Convert the finished model to lower precision using a small set of realistic calibration inputs, then compare size, speed and accuracy with the original on the same test set.",
+      "prompt": "Our PyTorch speech model turns a court stenographer's recordings into draft text, but at 420 MB it is too slow on the office laptop. Apply post-training quantization from 32-bit to 8-bit, so expect about 105 MB. Calibrate on 300 real clips, not silence. Compare word error rate on the same 200 test clips; I accept a rise of 1 point at most. If it is worse, find the layers that hurt the most and leave those in 16-bit.",
+      "use": "code",
+      "asks": [
+        "the old team left us just the weights and no notes",
+        "the vendor's file is 8 gigs and my board takes 2",
+        "will converting to int8 wreck the accuracy",
+        "does it want example inputs from me before converting",
+        "no budget for another week of gpu rental"
+      ],
+      "source": "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html"
+    },
+    {
+      "title": "Quantization-aware training",
+      "aka": [
+        "QAT"
+      ],
+      "plain": [
+        "practice with rounded numbers so the small version stays good",
+        "train the model while pretending it is already compressed",
+        "teach it to live with less precision"
+      ],
+      "definition": "Training or further training a model while imitating the rounding it will meet later in low precision. The weights learn to cope, so quality holds better than when a finished model is simply rounded.",
+      "sentence": "Plain rounding cost us six points on children's voices, and quantization-aware training won back five.",
+      "method": "Imitate the target precision during the last part of training, then test the truly converted model on the device, not just the simulation.",
+      "prompt": "Our PyTorch model spots cracked shells on a conveyor camera and drops from 94% to 87% after 8-bit conversion. Add quantization-aware training: load the finished weights, insert fake quantization, train eight more epochs at a tenth of the old learning rate, freeze the observers for the last two, then convert. Compare three versions on test/: original, plainly converted, trained this way. Measure the converted model itself, since the simulation can look better than the real thing.",
+      "use": "code",
+      "asks": [
+        "accuracy dropped after i converted to 8 bit how do i win it back",
+        "fake rounding nodes in the training graph",
+        "phone chip only does integers and my network must cope",
+        "fine tune gemma with rounding simulated"
+      ],
+      "listed": [
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/",
+        "https://uppmax.github.io/LLM-workshop/glossary"
+      ]
+    },
+    {
+      "title": "Numeric precision",
+      "aka": [
+        "Data type",
+        "dtype",
+        "Floating-point precision"
+      ],
+      "plain": [
+        "how many digits the computer keeps for each number",
+        "16 bit or 32 bit numbers",
+        "more exact numbers need more memory"
+      ],
+      "definition": "The number format used for weights and calculations, such as FP32 (single), FP16 or BF16 (half) or 8-bit integers. More bits mean finer values and a wider range but also more memory and slower math.",
+      "sentence": "Change the dtype to BF16 and the same model takes half the memory, with no difference you'd ever see.",
+      "method": "State the number format of every step, use half precision where it is safe, and keep sums and other sensitive steps in higher precision.",
+      "prompt": "Training in FP16 gives NaN losses after about 900 steps, while FP32 works but does not fit on our card. Check train.py for numeric precision problems: which tensors have which dtype, where values may overflow, and whether loss scaling is on. Propose the smallest fix, probably BF16 with autocast, and add an assert that names the first layer with a non-finite value.",
+      "use": "code",
+      "asks": [
+        "float32 bfloat16 what to choose",
+        "expected float but got double error in torch",
+        "0.1 is not exactly 0.1",
+        "how many bytes does each weight need",
+        "overflow above 65504"
+      ],
+      "caution": "FP16 overflows above 65,504. BF16 covers a much wider range but with fewer digits.",
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "8-bit and 4-bit quantization",
+      "aka": [
+        "4-bit quantization",
+        "8-bit quantization",
+        "INT8",
+        "Q4"
+      ],
+      "plain": [
+        "load the model at half or a quarter of its size",
+        "fit a big language model on a gaming computer",
+        "choose between slightly rounded and strongly rounded"
+      ],
+      "definition": "Storing each weight in 8 or 4 bits instead of 16, cutting the memory for weights to about a half or a quarter. Eight bits rarely shows; four usually costs a little quality. NF4 (4-bit NormalFloat) is a format shaped for neural networks.",
+      "sentence": "With 4-bit quantization the big model just fits, but for code I'd rather run the smaller one in 8-bit.",
+      "method": "Load the model at both precisions, compare memory, speed and errors on my own examples, and recommend one with a reason.",
+      "prompt": "Write compare_bits.py with transformers and bitsandbytes. Load the same 8-billion-weight model three times, one after the other: half precision, 8-bit, and 4-bit NF4 with double quantization. For each, print peak graphics memory and tokens per second, and score the 80 first-aid kit questions in quiz.jsonl. Free the memory between runs. I expect 8-bit and 4-bit quantization to save memory, so show me what they cost: list every question that only the half-precision version got right.",
+      "use": "code",
+      "asks": [
+        "load in 4bit true in transformers what happens",
+        "can i run a 13b on 8 gb vram",
+        "how much smarter is the bigger file than the tiny file",
+        "get a 40 gb download down to 10"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://inferencex.semianalysis.com/glossary"
+      ]
+    },
+    {
+      "title": "GPTQ and AWQ",
+      "aka": [
+        "GPTQ",
+        "AWQ",
+        "Activation-aware weight quantization"
+      ],
+      "plain": [
+        "smart ways to shrink a finished model without ruining it",
+        "which compressed download should I choose",
+        "rounding that protects the most important numbers"
+      ],
+      "definition": "Two methods for shrinking a finished model to about 4 bits using a small set of sample texts. GPTQ rounds the weights layer by layer and corrects the error as it goes; AWQ protects the weights that matter most for typical inputs.",
+      "sentence": "Both GPTQ and AWQ need sample text, so feed them your own support chats and not random web pages.",
+      "method": "Shrink the finished model with sample inputs that look like real use, and compare it with the original on tasks that matter to me.",
+      "prompt": "I have to choose between GPTQ and AWQ files of the same 32-billion-weight model for a server with one 24 GB graphics card and about 20 people using it at once. Explain the difference in how each decides what to protect, without formulas. Then list what decides the matter for us: support in the serving software, speed with many users, languages other than English, and whether we can make the file from our own sample texts. Say which claims change quickly and must be checked in current documentation.",
+      "use": "chat",
+      "asks": [
+        "thebloke page lists three versions of the same llama which do i take",
+        "compress mistral with a calibration text",
+        "vllm needs which file kind",
+        "paper about protecting salient channels",
+        "4 bit gpu file that stays accurate"
+      ],
+      "listed": [
+        "https://uppmax.github.io/LLM-workshop/glossary"
+      ]
+    },
+    {
+      "title": "GGUF format",
+      "aka": [
+        "GGUF",
+        "GGUF file"
+      ],
+      "plain": [
+        "the single file you download to run an AI at home",
+        "model file for local chat programs",
+        "those download names with Q4 and Q5 in them"
+      ],
+      "definition": "A single-file format that holds a model's weights, tokenizer and settings, used by llama.cpp and many desktop apps. Names such as Q4_K_M give the quant level: about four to five bits per weight, method K, medium size.",
+      "sentence": "Grab the GGUF, the Q4_K_M one, and drop it into the models folder; nothing else to install.",
+      "method": "Choose the largest file that leaves room for the conversation in memory, and explain what the letters in its name mean.",
+      "prompt": "I drive a school bus and want an offline assistant on my laptop: 16 GB of memory, no graphics card, Windows. The download page lists one 8-billion-weight model in GGUF format as Q2_K, Q4_K_M, Q5_K_M, Q8_0 and F16. Decode the names in plain words, estimate each file size, and pick one that leaves enough memory for my browser. Then give the steps to load it in a desktop app and one test question that shows whether it works.",
+      "use": "chat",
+      "asks": [
+        "which file for ollama or lm studio",
+        "k m or k s what do these endings mean",
+        "convert my hugging face folder for my macbook",
+        "no python just double click and chat",
+        "where do i put the 5 gb thing i got from hugging face"
+      ],
+      "caution": "Download from the original publisher or a well-known converter, and check the license of the model inside.",
+      "source": "https://www.huggingface.co/docs/hub/en/gguf"
+    },
+    {
+      "title": "Safetensors",
+      "aka": [
+        "Safe tensors",
+        ".safetensors file"
+      ],
+      "plain": [
+        "the model file type that cannot hide a virus",
+        "safer download than the old pickle files",
+        "file that only contains numbers and no code"
+      ],
+      "definition": "A file format that stores only a model's numbers and a short description, never program code. Older pickle-based files can run hidden commands when opened. It also loads quickly, because the data can be read straight from disk.",
+      "sentence": "If there's a safetensors version of that checkpoint, take it, and don't open the .ckpt from a stranger.",
+      "method": "Prefer model files that contain only data and no code, refuse formats that can run commands on loading, and check the source.",
+      "prompt": "Our ./models folder mixes .ckpt, .bin, .pt and .safetensors files from different websites. Write a Python script that converts the PyTorch files to safetensors, loading with weights_only=True, and checks that every tensor is identical afterward. Move anything that fails to load that way into ./quarantine unopened. Dry run by default, a --write flag, and a readable log.",
+      "use": "code",
+      "asks": [
+        "is it risky to open a ckpt from a stranger",
+        "civitai offers two endings which do i pick",
+        "warning about pickle when loading weights",
+        "loads quicker and is harmless",
+        "virus scanner complains about my pt file"
+      ],
+      "caution": "Safe format does not mean safe behavior. The model itself can still be poor or biased.",
+      "listed": [
+        "https://education.civitai.com/generative-ai-glossary/"
+      ]
+    },
+    {
+      "title": "Open neural network exchange",
+      "aka": [
+        "ONNX",
+        "ONNX format"
+      ],
+      "plain": [
+        "move a trained model from one program to another",
+        "train in Python and run it in a phone app",
+        "common file type that many AI tools can read"
+      ],
+      "definition": "An open file format that describes a trained model in a way many tools understand, so you can train it in one framework and run it in another, in a browser, a phone or a small device.",
+      "sentence": "Export it to ONNX and the C# team can run it without installing Python on the museum kiosks.",
+      "method": "Export the model to an open exchange format, run the same inputs through both versions, and confirm that the outputs match closely.",
+      "prompt": "Export our PyTorch image classifier to ONNX, so that a map maker can use it in a web page on a salt flat with no signal. Batch size must stay flexible. Add a test that sends 100 images through both versions and fails if any output differs by more than 0.0001, plus a minimal page that uses onnxruntime-web and caches the model for offline use.",
+      "use": "code",
+      "asks": [
+        "pytorch model inside a c sharp program",
+        "run it in the browser with javascript",
+        "opset version error on export",
+        "one file for windows iphone and raspberry",
+        "hand over the network without my training code"
+      ],
+      "caution": "Unusual or custom layers may not export. Compare outputs before you ship.",
+      "listed": [
+        "https://roboflow.com/blog/glossary",
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/"
+      ]
+    },
+    {
+      "title": "Pruning",
+      "aka": [
+        "Weight pruning",
+        "Model pruning"
+      ],
+      "plain": [
+        "cut away the parts of the network that do nothing",
+        "remove connections that hardly matter",
+        "trim the model like a hedge"
+      ],
+      "definition": "Removing weights that matter little from a trained network. Unstructured pruning sets single weights to zero and leaves a sparse model; structured pruning removes whole channels or layers, which makes ordinary hardware faster.",
+      "sentence": "We got rid of 30% of the channels by pruning and the bird counter is still right 19 times out of 20.",
+      "method": "Remove the least useful parts in small steps, retrain briefly after each step, and stop when quality drops below the limit I set.",
+      "prompt": "Prune our PyTorch model that recognizes zoo animals on a feeding camera. It must get at least twice as fast on a small ARM computer, so setting single weights to zero will not help: use structured pruning that removes whole channels. Go in steps of 10%, train two epochs after each, and measure real milliseconds on the device. Plot accuracy against speed, and stop when any single species falls below 85%, not when the average does.",
+      "use": "code",
+      "asks": [
+        "throw away 40 percent of the connections and retrain",
+        "lottery ticket paper",
+        "do zeros make it any faster",
+        "whole heads or channels removed",
+        "my network is too fat for the watch"
+      ],
+      "caution": "Zeros alone do not save time. You need whole parts removed or software that skips zeros.",
+      "listed": [
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/",
+        "https://neelnanda.io/mechanistic-interpretability/glossary"
+      ]
+    },
+    {
+      "title": "Model serving",
+      "aka": [
+        "Inference serving"
+      ],
+      "plain": [
+        "put the trained model online so apps can use it",
+        "run the AI behind a web address",
+        "keep it answering many people at once"
+      ],
+      "definition": "Running a trained model as a service that other programs can call, usually through an API. It covers loading, queuing, scaling, updating and watching the model, not just getting one answer.",
+      "sentence": "The model was done in March; model serving, with queues and updates, took us until June.",
+      "method": "Expose the model through an API with time limits, a health check, logging and a plan for overload and for switching versions.",
+      "prompt": "Wrap our demand model in a small FastAPI app for model serving. POST /predict takes a product id and a date and answers in under 200 ms. Load the model once at startup, limit the queue to 50 requests, and return 503 with a retry time when it is full. Add /health and /version, plus a load test with 30 parallel callers.",
+      "use": "code",
+      "asks": [
+        "my notebook works now how do my colleagues call it",
+        "fastapi wrapper around a torch model",
+        "new version live without downtime",
+        "vllm behind a load balancer",
+        "host our classifier for the mobile app"
+      ],
+      "listed": [
+        "https://developers.telnyx.com/docs/glossary/ai-glossary"
+      ]
+    },
+    {
+      "title": "Inference engine",
+      "aka": [
+        "Inference runtime",
+        "Inference server"
+      ],
+      "plain": [
+        "the program that actually runs the AI model",
+        "software that loads the weights and makes the words come out",
+        "pick what to run a model with"
+      ],
+      "definition": "The software that loads a model's weights and turns requests into answers as fast as the hardware allows, handling memory and grouping requests. The same model can run several times faster in one than in another.",
+      "sentence": "Same card, same model, new inference engine, and suddenly we serve three times as many people.",
+      "method": "Choose the software for running the model by hardware, number of users and file format, and measure it with realistic requests.",
+      "prompt": "Help me pick an inference engine for two places. One: a desert gas station with a small PC, no graphics card, one person asking at a time, no internet for days. Two: our office server with two 48 GB cards and 60 people chatting. Compare llama.cpp, vLLM and one other option on installation, file formats, many users at once and offline updates. Give one choice per place with a reason, and note what I should verify in the current documentation, since these projects change monthly.",
+      "use": "chat",
+      "asks": [
+        "vllm or llama cpp or tensorrt which one",
+        "ollama uses what under the hood",
+        "what do i install to run weights on my box",
+        "tokens come faster with a different backend",
+        "python transformers is slow in production"
+      ],
+      "listed": [
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence",
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/"
+      ]
+    },
+    {
+      "title": "Local inference",
+      "aka": [
+        "Running models locally",
+        "Local LLM"
+      ],
+      "plain": [
+        "use ai on my own computer without the internet",
+        "chat with a model that never sends my files anywhere",
+        "run it at home instead of paying a service"
+      ],
+      "definition": "Running a trained model on your own machine instead of sending each request to a company's servers. Your data stays with you and it works offline, but your memory and graphics card decide how big a model you can use.",
+      "sentence": "Legal won't approve the cloud tool, but local inference on one workstation in our office is fine with them.",
+      "method": "Suggest a setup that runs entirely on my own hardware, check that the model fits my memory, and list any step that would still send data out.",
+      "prompt": "A farm vet wants to turn dictated visit notes into tidy records in barns with no signal. Laptop: 16 GB of memory, no separate graphics card. Plan local inference: a model of about 8 billion weights at 4 bits, the memory it needs including room for the text, a rough speed range, and how to prove that nothing leaves the machine.",
+      "use": "chat",
+      "asks": [
+        "patient notes can't leave the building",
+        "the wifi dies every time it rains",
+        "what laptop do i buy for ollama",
+        "tired of a monthly fee for a chatbot",
+        "is there something like that for my basement server"
+      ],
+      "caution": "Local doesn't automatically mean private. Check the app's logging, updates and cloud features."
+    },
+    {
+      "title": "In-browser inference",
+      "aka": [
+        "Browser-based inference",
+        "Client-side inference"
+      ],
+      "plain": [
+        "run the ai inside a web page with no server",
+        "the visitor's own computer does the thinking",
+        "a site that works on your photo without uploading it"
+      ],
+      "definition": "Running a model inside the web page itself, on the visitor's device, using browser features such as WebGPU or WebAssembly. Nothing is uploaded and there is no server to pay for, but the model has to be downloaded first.",
+      "sentence": "Because it's in-browser inference, the page still worked when our server was down all morning.",
+      "method": "Load the model in the web page, cache it after the first visit, show download progress, fall back to a slower path on older devices, and send no input to a server.",
+      "prompt": "Parents selling to our second-hand uniform shop photograph the label, and the page should read the size and brand itself. Build it with in-browser inference: ONNX Runtime Web, a 45 MB text-reading model, WebGPU when available and WebAssembly when not. Cache the model, show progress on the first load, and let people type the size if it fails. The photo must never leave the phone, so add a test that fails on any network request after loading.",
+      "use": "code",
+      "asks": [
+        "hosting bill for my little demo is out of control",
+        "school blocks installing programs but the kids can open chrome",
+        "will safari on an iphone handle it",
+        "background remover that keeps files on the device",
+        "opening it takes forever on hotel wifi"
+      ]
+    },
+    {
+      "title": "Prefill and decode",
+      "aka": [
+        "Prefill phase",
+        "Decode phase",
+        "Prompt processing"
+      ],
+      "plain": [
+        "first it reads everything then it writes word by word",
+        "why the first word takes long and the rest comes quickly",
+        "reading time and writing time of a chatbot"
+      ],
+      "definition": "The two phases of answering. In prefill the model reads the whole prompt in one go, which sets the wait for the first word; in decode it produces the answer one token at a time.",
+      "sentence": "Look at prefill and decode separately: the first word takes four seconds because we send a 90-page manual every time.",
+      "method": "Measure the wait for the first word and the speed of the rest separately, then fix the slower phase first.",
+      "prompt": "Our clinic booking assistant feels slow. Prompt 18,000 tokens, first word after 5.2 seconds, then 70 tokens a second, answers about 60 tokens long. Use prefill and decode to show where the time goes. Next, rank these fixes with your sums: shorter answers, caching the fixed part of the prompt, a second graphics card, sending only the relevant pages.",
+      "use": "chat",
+      "asks": [
+        "pasting a book makes it wait 20 seconds and then it flows",
+        "two gpu pools one for reading and one for typing",
+        "long input short output costs what",
+        "two stages of an llm request",
+        "interference when a big document arrives while others are typing"
+      ],
+      "listed": [
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/",
+        "https://web.stanford.edu/~jurafsky/slp3/ed3book"
+      ]
+    },
+    {
+      "title": "Batching and continuous batching",
+      "aka": [
+        "Batching",
+        "Continuous batching",
+        "In-flight batching",
+        "Iteration-level scheduling",
+        "Request batching"
+      ],
+      "plain": [
+        "answer many people in one go",
+        "let new requests jump on while others are still running",
+        "like a cable car that picks up riders without stopping"
+      ],
+      "definition": "Batching runs several requests through the model together, which uses the chip far better. Continuous batching lets new requests join and finished ones leave after every token, so short answers need not wait for long ones.",
+      "sentence": "With static batches everyone waited for the longest answer; continuous batching cut the typical wait by half.",
+      "method": "Group requests that arrive together, let finished ones leave early, set a longest allowed wait, and report both speed per user and total throughput.",
+      "prompt": "Write a small simulation in Python that explains batching and continuous batching to my team. 200 requests arrive at random over 60 seconds, with answers of 20 to 800 tokens. The model handles 16 requests at once, one token each per step of 25 ms. Compare one at a time, fixed groups of 16, and joining at every step. Print average wait, 95th percentile and tokens per second, and draw a timeline of the first 30 requests.",
+      "use": "code",
+      "asks": [
+        "gpu sits at 20 percent though 50 folks wait",
+        "short replies are stuck behind a long one",
+        "vllm throughput secret",
+        "group the calls to save money on our server",
+        "bus versus taxi for requests"
+      ],
+      "caution": "Bigger groups raise total output but can slow each single user. Watch both numbers.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Speculative decoding",
+      "aka": [
+        "Speculative sampling",
+        "Assisted generation"
+      ],
+      "plain": [
+        "a small fast model guesses and the big one checks",
+        "write several words at once if the guess was right",
+        "speed trick that does not change the answer"
+      ],
+      "definition": "A speed-up in which a small draft model proposes several tokens and the large model checks them in one pass, keeping the ones it agrees with. Done properly, the output follows the large model's own choices.",
+      "sentence": "Speculative decoding doubles the speed on forms and boilerplate, but barely helps with poems.",
+      "method": "Let a small model propose the next few tokens and the main model verify them, and report how many proposals are accepted.",
+      "prompt": "Turn on speculative decoding in our vLLM server: main model ./umbra-32b, draft model ./umbra-1b, both our own, with the same tokenizer. Give me the launch command for the installed version, and check its --help first, because the options have changed between releases. Then benchmark 100 requests from two sets, invoice texts and free conversation, with 1 and with 16 users at once. Report tokens per second and the acceptance rate, and tell me when it is better switched off.",
+      "use": "code",
+      "asks": [
+        "draft of 5 words then approve or reject",
+        "llama 1b helping llama 70b",
+        "double the pace with identical wording",
+        "medusa and eagle heads",
+        "accept rate too low so no gain"
+      ],
+      "caution": "Under heavy load the gain can vanish, since the chip has no idle time left for guesses.",
+      "listed": [
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/",
+        "https://inferencex.semianalysis.com/glossary"
+      ]
+    },
+    {
+      "title": "Throughput-latency tradeoff",
+      "aka": [
+        "Latency-throughput tradeoff"
+      ],
+      "plain": [
+        "serving more people at once makes each one wait longer",
+        "fast for one person or cheap for everybody",
+        "how big should the groups be when many requests come in"
+      ],
+      "definition": "The tension between how much total work a system finishes per second and how long one request takes. Handling requests in bigger batches uses the hardware better, but each request waits for the batch to fill and finish.",
+      "sentence": "The nightly report can sit at the far end of the throughput-latency tradeoff, but the live captions can't.",
+      "method": "Set the longest acceptable wait first, then find the batch size that gives the most work per second within it, counting the time spent waiting for a batch to fill.",
+      "prompt": "One GPU answers homework questions. A batch of 1 takes 0.2 seconds, 8 takes 0.5 and 32 takes 1.6. At peak, 14 questions arrive every second, and nobody should wait more than 1.5 seconds. Walk me through the throughput-latency tradeoff: questions per second for each size, how long the first question waits for its batch to fill, and which size works.",
+      "use": "chat",
+      "asks": [
+        "our chatbot feels quick at 7 am and sluggish at noon",
+        "should the gpu pause a moment to collect more jobs",
+        "the vendor brags about tokens but customers complain about the first word",
+        "one bus every hour or a taxi for everyone"
+      ]
+    },
+    {
+      "title": "Model offloading",
+      "aka": [
+        "Layer offloading",
+        "CPU offloading"
+      ],
+      "plain": [
+        "split a model between the graphics card and normal memory",
+        "the model is too big for my card so put part of it elsewhere",
+        "how many layers should go on the gpu"
+      ],
+      "definition": "Keeping only some of a model's layers on the graphics card and the rest in ordinary system memory or even on disk. It lets a model run that would not fit otherwise, at a clear cost in speed.",
+      "sentence": "Sure, model offloading gets it running on your machine, if you don't mind waiting a minute per paragraph.",
+      "method": "Put as many layers as safely fit on the graphics card, leave room for the context, keep the rest in system memory, and measure speed at several splits.",
+      "prompt": "My model file is 19 GB with 48 layers of equal size, and my graphics card has 12 GB. I want to keep 2 GB free for context. With model offloading, how many layers can stay on the card, and how much lands in system memory? Show the arithmetic, then give me three layer counts to try and the sign that I went too far.",
+      "use": "chat",
+      "asks": [
+        "12 gigs of vram and the file is 19",
+        "it loads but crawls at two words a second",
+        "what should i put for ngl in llama.cpp",
+        "llama 70b on a gaming laptop somehow",
+        "can my regular ram help out the video board"
+      ]
+    },
+    {
+      "title": "Model compilation",
+      "aka": [
+        "Graph compilation",
+        "Model compiler"
+      ],
+      "plain": [
+        "turn the model into faster machine code before running it",
+        "the first run is slow and then it flies",
+        "let the computer optimize the math steps"
+      ],
+      "definition": "Converting a model from flexible Python steps into optimized low-level code for one kind of chip, for example by fusing several operations into one. Just-in-time (JIT) versions do this during the first run, which is therefore slow.",
+      "sentence": "Don't time the first request, that's model compilation; time the tenth.",
+      "method": "Compile the model for the target chip, warm it up before measuring, and keep input shapes fixed to avoid compiling again.",
+      "prompt": "Speed up our PyTorch image generator with torch.compile. Users ask for three sizes: 768 by 768, 1024 by 768, 768 by 1024. Do the model compilation for all three at startup, log every later recompilation with its cause, and remove the graph breaks in attention.py. Benchmark 50 images per size before and after, without counting the warm-up.",
+      "use": "code",
+      "asks": [
+        "torch compile gives me a 40 percent boost",
+        "xla or tensorrt",
+        "warmup of a minute on the first call",
+        "fuse operations for my chip",
+        "python overhead slows my network"
+      ],
+      "listed": [
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/",
+        "https://inferencex.semianalysis.com/glossary"
+      ]
+    },
+    {
+      "title": "Inference profiling",
+      "aka": [
+        "Model profiling"
+      ],
+      "plain": [
+        "find out which part of the ai app is slow",
+        "measure where the time and memory go for each answer",
+        "is it the model or everything around it"
+      ],
+      "definition": "Measuring how much time and memory each step of a running model uses, from loading and preparing the input to every layer and the output. It shows what to fix first, which is often not the model at all.",
+      "sentence": "Inference profiling showed the model was idle most of the time, waiting for images to be resized.",
+      "method": "Measure each step's time and memory on realistic inputs, after warm-up, before changing anything, then rank the steps by how much time fixing them could save.",
+      "prompt": "Don't optimize anything yet. Add inference profiling to our PyTorch image service, which takes 480 ms per picture: 210 ms decoding and resizing, 190 ms in the model, 60 ms drawing boxes and 20 ms unexplained. Check those numbers with the PyTorch profiler over 200 requests after a 20-request warm-up, and synchronize the GPU before reading the clock. Report the median and 95th percentile per step, and what we would save by making the model twice as fast.",
+      "use": "code",
+      "asks": [
+        "bought a faster gpu and the page still takes four seconds",
+        "where do i start if i want to cut the wait",
+        "the opening request drags and the rest are fine",
+        "our service eats 30 gigs and no one knows why",
+        "engineers keep guessing about the bottleneck"
+      ]
+    },
+    {
+      "title": "Out-of-memory error",
+      "aka": [
+        "OOM",
+        "CUDA out of memory"
+      ],
+      "plain": [
+        "the graphics card is full and the program stops",
+        "it crashes when I make the picture bigger",
+        "not enough room to load the model"
+      ],
+      "definition": "A crash that happens when a program asks for more memory than the graphics card or computer has left. Usual causes are a model, batch, image or text that is too large, or old data that was never released.",
+      "sentence": "It runs for ten images and then dies with an OOM, so something isn't being freed.",
+      "method": "Find what fills the memory, then try the cheapest fixes first: smaller batch, lower precision, shorter input, and releasing data no longer needed.",
+      "prompt": "Training stops at step 412 with \"CUDA out of memory. Tried to allocate 1.20 GiB\" on a 16 GB card, although the first 400 steps used only 11 GB. So this out-of-memory error is probably a leak or one very long sample. Look through train.py, add memory logging every 50 steps, and find the cause before you suggest a smaller batch.",
+      "use": "code",
+      "asks": [
+        "tried to allocate 2 gb error",
+        "kernel died while loading",
+        "killed with no message on linux",
+        "batch of 8 works and 16 crashes",
+        "stable diffusion at 2048 stops halfway"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/"
+      ]
+    },
+    {
+      "title": "Compute",
+      "aka": [
+        "Computing power",
+        "Compute capacity"
+      ],
+      "plain": [
+        "how much machine power you need for AI",
+        "renting big machines by the hour",
+        "the horsepower behind the model"
+      ],
+      "definition": "The processing capacity available for training or running models, usually counted in chip-hours or total calculations. Along with data and skilled people, it limits what a team can build.",
+      "sentence": "We have the data and the people; what we don't have is the compute to train it twice.",
+      "method": "Estimate the chip-hours each step needs, show the assumptions, and suggest what to cut first if the budget is only half as large.",
+      "prompt": "Two researchers and $4,000 in funding: how much compute can we afford, and what should we do with it? We want to teach a speech model a regional dialect with 300 hours of recordings. A rented card costs about $2.20 an hour. Estimate card-hours for one training run, for ten small trial runs and for testing, and keep 25% in reserve for mistakes. Show the calculation in a table, mark guesses as guesses, and tell me which two experiments you would drop first.",
+      "use": "chat",
+      "asks": [
+        "how much hardware did gpt 4 take",
+        "startup asks for a million in gpu credits",
+        "who has the most chips wins",
+        "h100 hours budget for our research",
+        "export limits on china because of this"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/"
+      ]
+    },
+    {
+      "title": "Graphics processing unit",
+      "aka": [
+        "GPU",
+        "Graphics card"
+      ],
+      "plain": [
+        "the chip that games use and AI needs",
+        "why my laptop is slow with AI",
+        "card that does thousands of small sums at once"
+      ],
+      "definition": "A processor that does thousands of simple calculations at the same time. It was built for drawing images and suits the math inside AI models. For local use, its memory often matters more than its speed.",
+      "sentence": "Don't buy the newer GPU with 8 GB; the older one with 24 GB will run far bigger models.",
+      "method": "Match the hardware to the largest model I need, check memory before speed, and compare the cost of buying with renting.",
+      "prompt": "Greta runs a print shop and wants to make images and run a mid-sized language model at home, budget $1,300. Explain what to look for in a graphics processing unit: memory size, memory speed, power supply, noise, support in the common AI programs. Do not name a best buy, because your prices may be old. Finish with a checklist to take to the shop, and the number of rented hours at $0.60 an hour that would cost the same.",
+      "use": "chat",
+      "asks": [
+        "rtx 4090 or a used 3090 for local chat",
+        "why is nvidia worth trillions",
+        "do i need one for photo generation",
+        "task manager shows it at 3 percent",
+        "can i use the one in my gaming pc for learning"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://www.kdnuggets.com/?p=142134"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Computer hardware and power"
+        }
+      ]
+    },
+    {
+      "title": "Tensor processing unit",
+      "aka": [
+        "TPU"
+      ],
+      "plain": [
+        "special AI chip you rent in the cloud instead of a graphics card",
+        "processor made only for neural network math",
+        "the chip that works best with JAX"
+      ],
+      "definition": "A chip that Google designed for the large matrix calculations in neural networks, rented through its cloud. It is very efficient at big, regular workloads, but less flexible than a graphics card and tied to certain software.",
+      "sentence": "Our model compiles cleanly in JAX, so let's price a TPU slice before we book more graphics cards.",
+      "method": "Check whether the model uses only operations the chip supports, keep shapes fixed and batches large, and compare the cost per finished job.",
+      "prompt": "Port the training loop in train_torch.py to JAX so that it runs on one TPU host with eight cores. Pad every sentence to one of three fixed lengths, since changing shapes trigger a new compilation each time. Shard the batch across the cores, use BF16, and print steps per second after the first 20 steps. Keep the loss function in a file of its own, and test in FP32 that both versions give the same loss for one saved batch, to three decimals.",
+      "use": "code",
+      "asks": [
+        "colab offers three hardware types what is the third",
+        "google chips versus nvidia for training",
+        "how do i train jax code on a pod",
+        "does gemini run on nvidia or something else"
+      ],
+      "listed": [
+        "https://roboflow.com/blog/glossary",
+        "https://inferencex.semianalysis.com/glossary"
+      ]
+    },
+    {
+      "title": "Neural processing unit",
+      "aka": [
+        "NPU",
+        "Neural processor"
+      ],
+      "plain": [
+        "the small ai chip inside a new phone or laptop",
+        "the part that runs smart features without draining the battery",
+        "is the ai pc sticker worth paying for"
+      ],
+      "definition": "A processor block built for the math in neural networks, using little power. Phones and laptops use it for speech, camera and video call features; some makers call it a neural engine. An app gains only if it was written for it.",
+      "sentence": "Live translation runs on the phone's NPU, so it even works in airplane mode.",
+      "method": "Check whether the apps I use really run on this chip, compare it with the graphics processor for the same job, and ignore peak numbers without a real test.",
+      "prompt": "A window cleaner needs a new laptop for quotes, video calls and dictating notes in the van. One model has a neural processing unit rated at 45 TOPS and costs $220 more than the same machine without it. Which of those three jobs would really use it today, which wouldn't, and what should I look up for each app before paying extra?",
+      "use": "chat",
+      "asks": [
+        "salesman kept repeating 45 tops",
+        "blurring my background in meetings makes the fan scream",
+        "what handles face unlock on my mobile",
+        "does copilot plus mean i can run a chatbot offline",
+        "will photoshop even touch it"
+      ]
+    },
+    {
+      "title": "AI accelerator",
+      "aka": [
+        "AI chip",
+        "Accelerator chip"
+      ],
+      "plain": [
+        "any chip built to run AI faster",
+        "the little AI processor inside new phones",
+        "hardware made for neural networks"
+      ],
+      "definition": "Any processor specialized for machine learning, from server cards to the small neural unit (NPU) in a phone. Some are chips built for this one job, called ASICs, which trade flexibility for speed and low power use.",
+      "sentence": "The camera has its own AI accelerator, so the video never has to leave the building.",
+      "method": "List the operations and number formats the chip supports, check that the model uses only those, and measure real speed on the device.",
+      "prompt": "We want to count visitors inside a freight elevator with a camera that has no internet connection. The makers of three small AI accelerator boards promise 4, 13 and 26 \"TOPS\". Explain what that number measures, why it says little about our model, and which five questions to put to each maker: supported layers, number format, memory, software support in three years, power draw. Turn them into an email of at most 120 words, friendly but precise.",
+      "use": "chat",
+      "asks": [
+        "apple neural engine what does it do",
+        "npu in my new laptop is it useful",
+        "which chip for a camera that spots birds without internet",
+        "groq cerebras and trainium what are they",
+        "sticker on the copilot pc says 40 tops"
+      ],
+      "caution": "Peak TOPS figures are measured under ideal conditions. Ask for speed on a model like yours.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ]
+    },
+    {
+      "title": "CUDA",
+      "aka": [
+        "Compute Unified Device Architecture"
+      ],
+      "plain": [
+        "the software that lets programs use an NVIDIA card",
+        "why the program says no GPU found",
+        "driver stuff you need for AI on a graphics card"
+      ],
+      "definition": "NVIDIA's platform for running general calculations on its graphics cards. Most AI software was built on it first, which is why other makers' cards sometimes need extra steps or special versions.",
+      "sentence": "The card is fine; you installed the CPU build of PyTorch, so it can't see CUDA.",
+      "method": "Check that the driver, the toolkit and the library versions fit together, print what the program actually detects, and change one thing at a time.",
+      "prompt": "torch.cuda.is_available() returns False on my Linux machine, although nvidia-smi shows the card, driver 550 and \"CUDA Version: 12.4\". Walk me through it one step at a time and wait for my output after each command. Start with which PyTorch build is installed, then the Python environment, then the container settings. Explain what the version number in nvidia-smi really means, because I think I am reading it wrong. Do not tell me to reinstall everything.",
+      "use": "code",
+      "asks": [
+        "torch says is available false on my new pc",
+        "which toolkit version fits my driver",
+        "can i use an amd card instead",
+        "nvidia smi shows 12 and pytorch wants 11",
+        "library not found error when i start whisper"
+      ],
+      "caution": "The version shown by nvidia-smi is the newest one the driver supports, not what is installed.",
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://roboflow.com/blog/glossary"
+      ]
+    },
+    {
+      "title": "Video memory",
+      "aka": [
+        "VRAM",
+        "GPU memory",
+        "Video RAM"
+      ],
+      "plain": [
+        "the memory on the graphics card",
+        "why a big model does not fit",
+        "how many gigabytes the card needs for AI"
+      ],
+      "definition": "The memory on a graphics card, separate from the computer's main memory. The model, the conversation and the working data must all fit there; if some of it spills into main memory, everything becomes much slower.",
+      "sentence": "Twelve gigabytes of VRAM sounds like plenty until you add a long conversation on top of the model.",
+      "method": "Add up the model, the context and the working space before loading anything, and leave a safety margin of free memory.",
+      "prompt": "My card has 12 GB of video memory. The desktop takes 1.1 GB and my language model file is 8.4 GB. With an empty chat everything is fine, but after about 40 long messages the answers crawl at two words a second. What is probably happening, how can I confirm it on Windows, and which setting should I change first?",
+      "use": "chat",
+      "asks": [
+        "8 gb or 16 gb card for flux",
+        "32 gb of ram but the model still will not load",
+        "how do i see what is filling my card",
+        "does shared memory count",
+        "browser tabs eat the space on my card"
+      ],
+      "listed": [
+        "https://roboflow.com/blog/glossary",
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Computer hardware and power"
+        }
+      ]
+    },
+    {
+      "title": "High-bandwidth memory",
+      "aka": [
+        "HBM"
+      ],
+      "plain": [
+        "super fast memory stacked right next to the AI chip",
+        "the expensive memory in server cards",
+        "why big AI chips are in short supply"
+      ],
+      "definition": "Memory chips stacked in layers and placed right beside the processor, linked by thousands of short wires. It feeds an AI chip many times faster than ordinary memory, and its limited supply holds back chip production.",
+      "sentence": "The chip itself is ready, but everyone is waiting for HBM, so delivery slipped to autumn.",
+      "method": "Explain how fast the data reaches the chip and how much fits beside it, and separate those two figures when comparing products.",
+      "prompt": "Explain high-bandwidth memory to Desmond, who sells storage crates and invests a little on the side. Use a warehouse as the picture: the workers are the chip, the shelf beside the workbench is this memory, the hall across the road is ordinary memory. Cover why it is stacked, why it is hard to make, and why it limits how many AI chips are built. No forecasts and no advice on shares. Close with three facts to check independently, and the type of source for each.",
+      "use": "chat",
+      "asks": [
+        "hynix and samsung stocks go up why",
+        "what makes an h100 so pricey",
+        "stacked chips with tiny wires through them",
+        "80 gb at 3 terabytes a second",
+        "gaming cards have gddr and servers have what"
+      ],
+      "listed": [
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/",
+        "https://inferencex.semianalysis.com/glossary"
+      ]
+    },
+    {
+      "title": "Unified memory",
+      "aka": [
+        "Unified memory architecture",
+        "UMA"
+      ],
+      "plain": [
+        "the processor and graphics share one pool of memory",
+        "computers where all the ram can be used for ai",
+        "no separate memory on the graphics card"
+      ],
+      "definition": "A design in which the CPU and GPU use the same physical memory, so nothing has to be copied between them. It lets a small computer hold large models, though its bandwidth is often lower than a big graphics card's.",
+      "sentence": "I bought it for the unified memory, since no single card at that price holds a model this big.",
+      "method": "Count the whole shared pool minus what the system needs, then estimate speed from memory bandwidth, and compare it with a separate graphics card on the same model.",
+      "prompt": "I want to run a dense 40 GB model at home. Machine A has 64 GB of unified memory at 270 GB per second. Machine B has a 16 GB graphics card at 900 GB per second plus 64 GB of ordinary memory at 80. Assume that every weight is read once per token. Estimate the top speed in tokens per second for each machine, with 16 GB of the model on B's card and 24 GB outside it, and explain why B doesn't win.",
+      "use": "chat",
+      "asks": [
+        "why can a mac mini load something my gaming pc refuses",
+        "128 gig desktop box or two big nvidia boards",
+        "is it slower than a proper gaming rig",
+        "how much of the 64 gigs do i actually get",
+        "copying tensors back and forth wastes time"
+      ],
+      "caution": "NVIDIA's CUDA software has a feature with the same name. It moves data between two separate memories, so it isn't this design."
+    },
+    {
+      "title": "Memory bandwidth",
+      "aka": [
+        "Memory throughput"
+      ],
+      "plain": [
+        "how quickly data gets from memory to the chip",
+        "why more cores do not make the chatbot faster",
+        "the width of the pipe between storage and processor"
+      ],
+      "definition": "How much data can move between memory and processor each second. When a language model writes, nearly all of its weights are read for every token, so this often limits speed more than the chip's math power does.",
+      "sentence": "You doubled the cores and nothing changed, because the limit is memory bandwidth.",
+      "method": "Find out whether calculation or data transfer is the bottleneck, estimate the highest possible speed from both, and compare it with the measured speed.",
+      "prompt": "Three machines, one user each, all running the same 5 GB language model. Laptop: memory bandwidth 60 GB/s. Desktop with fast unified memory: 400 GB/s. Graphics card: 1,000 GB/s. Estimate the highest possible tokens per second for each by assuming that the whole model is read once per token. My laptop reaches 9 and the card 120: are those results plausible, and what eats up the rest? What would change with a file half the size?",
+      "use": "chat",
+      "asks": [
+        "mac studio beats my pc at chat although it has fewer cores why",
+        "ddr5 dual channel tokens per second",
+        "400 gb per second is that good",
+        "my cpu is idle and yet slow",
+        "calculate the highest writing pace from file size"
+      ],
+      "listed": [
+        "https://inferencex.semianalysis.com/glossary"
+      ]
+    },
+    {
+      "title": "Memory footprint",
+      "aka": [
+        "VRAM requirement",
+        "Memory requirement"
+      ],
+      "plain": [
+        "how much memory will this model take in total",
+        "will it fit on my computer",
+        "add up everything the program needs to run"
+      ],
+      "definition": "All the memory a model occupies while running: weights, the stored context of each conversation, and working space. The download size is only the first part, and long texts or many users can add as much again.",
+      "sentence": "The file is 9 GB, but with 20 people chatting its memory footprint is closer to 22.",
+      "method": "Calculate the total from weights, context length, number of users and overhead, show each part, and add a margin.",
+      "prompt": "Work out the memory footprint before I order hardware. 8 billion weights in 8-bit, 32 layers, 8 key-value heads per layer with 128 numbers each, cache in 16-bit, 12 conversations at once, up to 16,000 tokens each. Show weights, cache and 10% overhead as separate lines with the formula in words. What changes if we cap conversations at 8,000 tokens?",
+      "use": "chat",
+      "asks": [
+        "7b file is 4 gb but uses 7 in practice",
+        "calculator for kv cache plus weights",
+        "how big a server for 20 users at once",
+        "what eats the rest of the space",
+        "does a longer chat take more room"
+      ],
+      "listed": [
+        "https://roboflow.com/blog/glossary"
+      ]
+    },
+    {
+      "title": "Multi-GPU setup",
+      "aka": [
+        "Multi-GPU"
+      ],
+      "plain": [
+        "use two or more graphics cards together on one job",
+        "will a second card make it twice as fast",
+        "split the training across several cards"
+      ],
+      "definition": "Several graphics cards working on one job, either by copying the model to each card and sharing out the data, or by splitting a model too big for one card. The cards must exchange results, so two seldom give double the speed.",
+      "sentence": "Our multi-GPU rig in the boat shed heats the place all winter.",
+      "method": "Say whether the data or the model is being split, keep the total batch size and learning rate consistent, and report the real speedup against one card.",
+      "prompt": "Convert train.py from one card to a multi-GPU setup with PyTorch DistributedDataParallel. It teaches a model to find footpaths on a map maker's aerial photos. One card needs 100 minutes per epoch; a colleague's first try with two needed 64, a speedup of 1.56 or 78 percent efficiency. Give each process its own data shard, keep the total batch at 32, save checkpoints from one process only, and log time spent waiting for data so we can see where the other 22 percent goes.",
+      "use": "code",
+      "asks": [
+        "found a used 3090 to put next to mine",
+        "the new one sits at zero percent the whole time",
+        "do i need nvlink or is pcie enough",
+        "my power supply is 850 watts",
+        "the loss went weird after i went from one to four"
+      ]
+    },
+    {
+      "title": "GPU cluster",
+      "aka": [
+        "AI cluster",
+        "Accelerator cluster"
+      ],
+      "plain": [
+        "hundreds of ai machines wired together to act as one",
+        "the giant computer that trains chatbots",
+        "rooms full of graphics cards linked by fast cables"
+      ],
+      "definition": "Many servers with GPUs or similar chips, joined by a very fast network so they can share one job. Vendors sell whole racks as one system, and Google calls its version with TPUs a pod. The network matters as much as the chips.",
+      "sentence": "Your quote for the GPU cluster covers the GPUs, so where are the switches, the cooling and the power?",
+      "method": "Work out the number of chips, the power including cooling, the network needed and the cost of failures, and show each assumption separately.",
+      "prompt": "A company wants to build a GPU cluster of 512 servers with 8 GPUs each in our county, and residents will ask questions at the fair. Each server draws about 10.2 kW and cooling adds 30 percent. Work out the number of GPUs, the total power in megawatts, the energy per day, and how many homes at 30 kWh a day that equals. Show each step in plain words, and list five things to ask the company about water, noise, grid costs and jobs.",
+      "use": "chat",
+      "asks": [
+        "what are they building behind that fence with all the transformers",
+        "how much electricity will the new data center take from our grid",
+        "one node died and the whole run stopped",
+        "slurm says my job is pending",
+        "lease 256 h100s for two weeks or buy"
+      ]
+    },
+    {
+      "title": "AI data center",
+      "aka": [
+        "AI factory",
+        "AI datacenter"
+      ],
+      "plain": [
+        "huge building full of AI computers",
+        "where the chatbot actually runs",
+        "warehouse of chips that needs its own power line"
+      ],
+      "definition": "A building filled with thousands of AI chips plus the power supply, cooling and fast network they need. It draws far more electricity per rack than an ordinary server hall, so location depends on power and water.",
+      "sentence": "They want to put an AI data center next to the substation, and the town is asking who pays for the new line.",
+      "method": "Compare the plan's demand for power, water, land and staff with what the site offers, and separate promises from signed commitments.",
+      "prompt": "A company wants to build an AI data center on a salt flat outside our town: 80 megawatts at first, 300 later, \"up to 150 jobs\". I sit on the council. Write 12 questions for the public hearing, grouped under electricity, water, noise, jobs and what happens if they leave. For each, add what a solid answer would contain and what a dodge would sound like. Do not take a side, and flag any figure that an independent engineer should check.",
+      "use": "chat",
+      "asks": [
+        "new one near our town uses how much water",
+        "why are electricity prices rising in virginia",
+        "what is inside the grey hall with fans",
+        "how many jobs does a server farm bring",
+        "microsoft restarts a nuclear plant what for"
+      ],
+      "listed": [
+        "https://www.ultralytics.com/glossary",
+        "https://ziash.github.io/nvidia-nca-aiio-study-guide/practice/glossary/"
+      ]
+    },
+    {
+      "title": "Hyperscaler",
+      "aka": [
+        "Hyperscale cloud provider"
+      ],
+      "plain": [
+        "the giant cloud companies",
+        "the few firms that run data centers all over the world",
+        "the biggest places to rent computers"
+      ],
+      "definition": "One of the few cloud companies that run enormous data centers around the world and rent out almost any computing service. They offer breadth and reliability, often at higher prices and with ties that make leaving hard.",
+      "sentence": "The hyperscaler gave us free credits for a year, and now moving our data out would cost more than staying.",
+      "method": "Compare the large provider with a smaller one on total cost, data location, exit fees and the services we would really use.",
+      "prompt": "Compare staying with a hyperscaler to moving to a regional host for our clinic booking tool: 3 small servers, 400 GB of patient bookings, one AI feature that reads referral letters. Bill now: 1,900 euros a month, of which 700 is the AI feature. Make a table on cost, data location, backups, exit fees, night support and compliance. State your assumptions, mark which points our data protection officer must decide, and suggest a trial that we could undo within a week.",
+      "use": "chat",
+      "asks": [
+        "aws or azure or google cloud",
+        "big three spending billions this year",
+        "is oracle one of them",
+        "startup credits from amazon",
+        "too dependent on a few american server giants"
+      ],
+      "listed": [
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/"
+      ]
+    },
+    {
+      "title": "GPU utilization",
+      "aka": [
+        "GPU usage",
+        "GPU load"
+      ],
+      "plain": [
+        "is the expensive card working or just waiting",
+        "percent of the time the graphics chip is busy",
+        "why am I paying for a machine that sits idle"
+      ],
+      "definition": "The share of time, or of its capacity, that a graphics chip is really working. The common tool reading only says that something was running, so a card can show 100% while doing a fraction of what it could.",
+      "sentence": "GPU utilization sits at 35% because the card spends most of its day waiting for images to be unzipped.",
+      "method": "Measure how busy the chip is over a full day, find out what it waits for, and fix that before buying more hardware.",
+      "prompt": "We rent four cards, and GPU utilization shows 30 to 40% during training. Find out why before anyone orders a fifth. Run the PyTorch profiler on train.py for 50 steps and split each step into loading data, copying to the card, computing and waiting. Then try one fix per run and report images per second, since that is what we pay for.",
+      "use": "code",
+      "asks": [
+        "nvidia smi says 100 percent and it is still slow",
+        "data loader is the bottleneck",
+        "we pay 30 dollars an hour for a card that naps",
+        "share one card between teams",
+        "graph of the card goes up and down like a saw"
+      ],
+      "listed": [
+        "https://inferencex.semianalysis.com/glossary"
+      ]
+    },
+    {
+      "title": "Floating-point operation count",
+      "aka": [
+        "FLOPs",
+        "Floating-point operations"
+      ],
+      "plain": [
+        "how many sums the model has to do for one answer",
+        "count of all multiplications and additions",
+        "the amount of math work inside a model"
+      ],
+      "definition": "The total number of additions and multiplications with decimal numbers that a model needs for one input or for its training. FLOPs with a small s is an amount of work; FLOPS or FLOP/s is a speed, work per second.",
+      "sentence": "It has a third of the FLOPs, yet it's slower on the phone, because it keeps jumping around in memory.",
+      "method": "Count the arithmetic for one input, state the input size, and report measured time next to it instead of using the count as speed.",
+      "prompt": "Check this sentence from our grant application: \"Our model needs 5 teraflops per image, so on a 10 teraflops card it will process two images per second.\" Explain the difference between a floating-point operation count and a speed, rewrite the sentence correctly, and say why real speed usually falls well below the figure on the box.",
+      "use": "chat",
+      "asks": [
+        "how many calculations does resnet need per picture",
+        "will it run in real time on a phone before i build it",
+        "giga or tera what do the prefixes mean",
+        "which network is lighter on paper",
+        "compare training runs by total arithmetic"
+      ],
+      "caution": "Writers mix up FLOPs and FLOPS all the time. Look for \"per second\" before comparing.",
+      "listed": [
+        "https://roboflow.com/blog/glossary",
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/"
+      ]
+    },
+    {
+      "title": "Training compute",
+      "aka": [
+        "Training FLOPs",
+        "Training FLOP"
+      ],
+      "plain": [
+        "how much total calculating it took to build an ai model",
+        "compare how big two training runs were",
+        "the amount of math spent before the model was finished"
+      ],
+      "definition": "The total number of arithmetic operations used to train a model, counted in FLOP. For a language model it is roughly 6 times the parameters times the training tokens. Laws and researchers use it as a rough stand-in for a model's scale.",
+      "sentence": "Training compute tells you what they spent, and next to nothing about whether the thing is any good.",
+      "method": "Estimate the total operations from model size and training tokens, show the formula and assumptions, convert it to chip time, and give a range instead of one exact number.",
+      "prompt": "Estimate the training compute of a language model with 7 billion parameters trained on 2 trillion tokens, using the rule of 6 x parameters x tokens. Then assume that each GPU really delivers 4 x 10^14 operations per second: how many GPU hours is that, and how many days on 512 GPUs? Compare the total with the EU AI Act's 10^25 mark for general-purpose models with systemic risk, and tell me to check whether that number is still current.",
+      "use": "chat",
+      "asks": [
+        "news says the new system crossed ten to the 25",
+        "how do regulators decide which ai is large enough to report",
+        "could a university afford a run like that",
+        "does spending ten times more give a smarter bot",
+        "why can only a few giant firms afford to make these"
+      ],
+      "source": "https://digital-strategy.ec.europa.eu/en/faqs/guidelines-obligations-gpai-providers"
+    },
+    {
+      "title": "GPU hour",
+      "aka": [
+        "GPU-hour",
+        "Card-hour"
+      ],
+      "plain": [
+        "one graphics card rented for sixty minutes",
+        "what does it cost to use a cloud card for a while",
+        "how to add up the bill for training"
+      ],
+      "definition": "One graphics card used or reserved for one hour, the unit in which AI computing is priced and planned. Eight cards for three hours is 24 of them, and idle time usually counts too.",
+      "sentence": "We burned forty GPU hours on a run with a typo in the data path.",
+      "method": "Multiply cards by hours, add failed runs, testing and idle time, multiply by the price, and show which assumption changes the total most.",
+      "prompt": "Training takes 8 cards for 14 hours. On-demand costs $2.40 per GPU hour. Interruptible cards cost $0.95, but restarts make the run 25 percent longer. Compare both bills, then add 30 percent to each for failed tries. At what restart overhead would the cheaper option stop being cheaper?",
+      "use": "chat",
+      "asks": [
+        "the invoice says 112 units and i only ran it since breakfast",
+        "is $2 fair for an h100",
+        "the grant form wants an estimate for our cloud spending",
+        "forgot to shut the instance down over the weekend",
+        "cheaper to buy my own or keep leasing"
+      ]
+    },
+    {
+      "title": "Neocloud",
+      "aka": [
+        "GPU cloud",
+        "AI cloud provider"
+      ],
+      "plain": [
+        "newer company that only rents out AI graphics cards",
+        "cheaper place to get GPUs by the hour",
+        "small cloud made just for training models"
+      ],
+      "definition": "A cloud company that concentrates on renting AI chips, unlike the giants that sell every kind of service. Prices for the same card are often lower, but there are fewer extra services and the firms are younger.",
+      "sentence": "The neocloud was 40% cheaper per hour, but we had to bring our own backups and monitoring.",
+      "method": "Compare price per finished job rather than per hour, and check contract length, data handling, support and what happens if the provider fails.",
+      "prompt": "We need 8 cards for six weeks. Quote A, a neocloud: $1.95 per card-hour, paid up front, no storage backup, support by chat. Quote B, a large cloud: $3.40, pay as you go, backups included. Work out both totals for round-the-clock use and for 60% use. Then list the risks of A that the price hides, five questions to ask before paying six weeks in advance, and a simple exit plan if the machines disappear in week three.",
+      "use": "chat",
+      "asks": [
+        "coreweave lambda runpod which is good",
+        "h100 for 2 dollars instead of 6",
+        "aws has no cards left",
+        "rent eight cards for a weekend",
+        "is a young supplier safe for our data"
+      ],
+      "listed": [
+        "https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/"
+      ]
+    },
+    {
+      "title": "Energy per token",
+      "aka": [
+        "Joules per token"
+      ],
+      "plain": [
+        "how much electricity one AI answer uses",
+        "power cost of every word it writes",
+        "is a small model better for the planet"
+      ],
+      "definition": "The electricity needed to produce one token of output, usually given in joules. Its mirror image, tokens per second per watt, rises as efficiency improves. Small models, full batches and newer chips bring the energy down.",
+      "sentence": "Energy per token dropped by half when we stopped running the card with one user at a time.",
+      "method": "Divide measured power by tokens per second, include cooling and idle time, and state every assumption with the result.",
+      "prompt": "Estimate the energy per token for our own server. The card draws 320 watts while it writes 1,600 tokens per second with many users, and still 250 watts at 45 tokens per second with only one. Work out joules per token in both cases and the electricity for an answer of 400 tokens. Compare that with boiling a liter of water, showing the formula. Say what my numbers leave out, such as the rest of the machine, cooling and the energy used to train the model.",
+      "use": "chat",
+      "asks": [
+        "does chatgpt use a bottle of water per question",
+        "watt hours for a chat",
+        "carbon footprint of our bot for the yearly report",
+        "phone battery with a local model",
+        "performance per watt between two chips"
+      ],
+      "caution": "Published figures vary widely, because they count different things. Compare only figures measured the same way.",
+      "listed": [
+        "https://inferencex.semianalysis.com/glossary"
+      ]
+    },
+    {
+      "title": "Tiny machine learning",
+      "aka": [
+        "TinyML"
+      ],
+      "plain": [
+        "ai that runs on a chip the size of a coin",
+        "a sensor smart enough to notice things without the internet",
+        "run a model on a battery for months"
+      ],
+      "definition": "Running very small models directly on microcontrollers, chips with kilobytes of memory and almost no power use. The device reacts at once and sends only results, but the model must be tiny and do one narrow job.",
+      "sentence": "The trap camera uses tiny machine learning, so it stops sending us four thousand pictures of moving grass.",
+      "method": "Keep the model and its working memory within the chip's limits, use 8-bit numbers, sleep between readings, and count battery life as a requirement next to accuracy.",
+      "prompt": "Design a tiny machine learning project for an irrigation engineer: detect a clogged pump from vibration. Chip: 256 KB RAM, 1 MB flash, no network, one battery for a season. The sensor gives 1,000 readings a second. Record one second every ten minutes, classify it as normal, clogged or off, then sleep. Keep the 8-bit model under 100 KB and its working memory under 60 KB. Give me the data collection plan, the TensorFlow Lite for Microcontrollers sketch, and a test for false alarms while a tractor passes.",
+      "use": "code",
+      "asks": [
+        "my arduino should recognize a cough",
+        "only 256 kilobytes of ram to work with",
+        "the hearing aid needs to know speech from traffic",
+        "wake up the alarm when it hears glass break",
+        "no cell coverage at the pump and changing batteries is a pain"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,659 @@
+{
+  "topic": "Data pipelines and quality",
+  "art": "route",
+  "entries": [
+    {
+      "title": "Data engineering",
+      "aka": [],
+      "plain": [
+        "the plumbing that gets numbers from our systems into reports",
+        "build the machinery that collects and cleans company data",
+        "the job of making data ready before analysts use it"
+      ],
+      "definition": "Building and running the systems that collect data from its sources, clean it, store it and deliver it on time to people and programs. Analysts and machine learning teams depend on what it produces.",
+      "sentence": "Before we hire a second analyst, let's put money into data engineering, so the first one can stop fixing files.",
+      "method": "Map where the data comes from and who needs it, then design the simplest reliable path between them, with checks and alerts at each step.",
+      "prompt": "We sell hot sauce at county fairs and online: orders in our web shop, fair sales in a card reader export, stock in a spreadsheet, about 4,000 rows a month in total. Plan our first data engineering setup for one part-time person with $100 a month. Which data comes first, where do we keep it, how do we notice a broken load, and what can we happily skip at this size?",
+      "use": "chat",
+      "asks": [
+        "sales sits in one tool and stock in another and nobody can join them",
+        "do we need to hire someone for this or will zapier do",
+        "our finance guy spends monday to wednesday copying csv files",
+        "the morning report is empty when a script breaks",
+        "what skills should i learn after sql and python"
+      ]
+    },
+    {
+      "title": "Data pipeline",
+      "aka": [],
+      "plain": [
+        "move information from one system to another every night by itself",
+        "stop copying numbers between spreadsheets by hand",
+        "steps that collect and clean and deliver data"
+      ],
+      "definition": "A series of automated steps that collects data from sources, checks and changes it, and delivers it where it is needed, such as a report, a database or a training set for an AI model.",
+      "sentence": "The data pipeline ran at six, but one gas station sent its file late, so Tuesday's total is short.",
+      "method": "Lay out each step from source to destination, with its input, its output, its checks, and what happens when it fails or runs twice.",
+      "prompt": "Eleven bus depots each email a CSV of yesterday's trips before 5 a.m. Build a small data pipeline in Python: fetch the files from the mailbox, check the columns, reject impossible rows into a separate file, load the rest into PostgreSQL, and send me one summary line per depot. Running it twice for the same day must not double the trips. If a depot's file is missing at 6 a.m., load the others and say which one is missing.",
+      "use": "code",
+      "asks": [
+        "shopify orders should land in bigquery every day",
+        "analyst spends mornings pasting exports",
+        "which step failed last night",
+        "temperature sensor to chart without anyone clicking"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://www.modern-datatools.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Data preparation and features"
+        }
+      ]
+    },
+    {
+      "title": "ETL and ELT",
+      "aka": [
+        "ETL",
+        "ELT",
+        "Extract, transform, load"
+      ],
+      "plain": [
+        "clean the data before or after storing it",
+        "which order should I load and tidy my data",
+        "get it out and reshape it and put it in"
+      ],
+      "definition": "Two orders of the same work. ETL extracts data, transforms it, then loads the cleaned result. ELT loads the raw data first and transforms it inside the warehouse, so the original stays available for later questions.",
+      "sentence": "We moved from ETL to ELT because every new question meant pulling six months of raw files again.",
+      "method": "Say whether data is cleaned before or after loading, give the reason, and keep the raw copy unless privacy rules forbid it.",
+      "prompt": "ETL or ELT? Nine vet clinics want one reporting database. The booking software exports 40,000 rows a day, the lab sends messy text files, and owners' phone numbers must never reach the analysts. We have one data person and a small cloud warehouse. Recommend one, or a mix, list the steps in order, and say what we might regret in a year.",
+      "use": "chat",
+      "asks": [
+        "tidy the old sales tables inside snowflake or before",
+        "interview question on the order of steps",
+        "get erp tables into reporting",
+        "raw first and sql cleaning after or the reverse"
+      ],
+      "listed": [
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary",
+        "https://www.modern-datatools.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Dashboards and reports"
+        }
+      ]
+    },
+    {
+      "title": "Reverse ETL",
+      "aka": [],
+      "plain": [
+        "send results from our big database back into everyday tools",
+        "show sales staff the score inside the program they already use",
+        "push the clean customer list to the email tool"
+      ],
+      "definition": "Copying cleaned or calculated data from the warehouse back into everyday tools, such as the CRM or the email system. People can then act on it where they work, without opening a report. The wider idea is called data activation.",
+      "sentence": "Nobody opens the churn dashboard, so use reverse ETL and put the risk flag on the customer's card.",
+      "method": "Sync chosen warehouse fields into the tool people use, send only changed records, and make clear which system owns each field.",
+      "prompt": "Build a reverse ETL job for a tenant association. Every morning, copy last visit and the \"may leave soon\" flag from our BigQuery table members_scored to the matching contacts in our CRM, through its REST API. Send only changed rows, stay under 100 calls a minute, and never overwrite notes typed by volunteers. Add a dry-run option that prints the changes.",
+      "use": "code",
+      "asks": [
+        "hubspot should know who is likely to cancel",
+        "lifetime value visible to support agents",
+        "from snowflake to salesforce without csv",
+        "keep our facebook audience in line with bigquery"
+      ],
+      "source": "https://docs.airbyte.com/platform/move-data/elt-data-activation.md"
+    },
+    {
+      "title": "Data ingestion",
+      "aka": [],
+      "plain": [
+        "bring information in from all the places it lives",
+        "get files and feeds into one spot",
+        "connect to the source and pull the records"
+      ],
+      "definition": "Bringing data in from its sources, such as files, databases, sensors or other companies' services, either in batches or continuously. A ready-made piece of software for one source is called a connector.",
+      "sentence": "Data ingestion is the easy part until a supplier renames a column on a Friday night.",
+      "method": "Connect to each source, save the data exactly as received with its arrival time and origin, and report anything missing or badly formed.",
+      "prompt": "At our fish market, 60 stalls report prices in three ways: a web form, a shared spreadsheet, and voice notes that a helper types into text files. Write the data ingestion layer in Python, with one connector per source behind a common interface. Save every raw record untouched, with source, stall and arrival time, before any cleaning. Skip duplicates. Start with the spreadsheet connector and its tests, then show me the empty shape of the other two.",
+      "use": "code",
+      "asks": [
+        "collect machine logs from 40 factories",
+        "partner drops a zip every day where does it go",
+        "first step before any cleaning",
+        "pull tickets from zendesk and rows from mysql together"
+      ],
+      "listed": [
+        "https://docs.databricks.com/aws/en/resources/glossary.md"
+      ]
+    },
+    {
+      "title": "Stream processing",
+      "aka": [
+        "Real-time processing",
+        "Streaming pipeline",
+        "Streaming analytics"
+      ],
+      "plain": [
+        "handle each event the second it happens",
+        "don't wait for the nightly job",
+        "spot a problem while it is still going on"
+      ],
+      "definition": "Handling each event moments after it arrives, instead of collecting a day's worth and running one big job. Micro-batching is a middle way that processes tiny groups every few seconds.",
+      "sentence": "Does the cable car alarm really need stream processing, or would every five minutes do?",
+      "method": "Process each event as it arrives, group events into time windows, and say how late or repeated events are treated.",
+      "prompt": "Write a stream processing job with Kafka Streams in Java for a cable car. Twice a second, each cabin sends its speed, the wind and the nearest support tower to the topic cabin-readings. Every 10 seconds, compute the average wind per support tower over the last minute, and write an alert when it stays above 60 km/h for three windows in a row. Handle readings that arrive up to 20 seconds late. Test it with a recorded storm in which some messages come out of order.",
+      "use": "code",
+      "asks": [
+        "fraud must be caught while the card is in the reader",
+        "alarm if the fridge gets warm now",
+        "live taxi map with moving cars",
+        "which hashtags are trending this second"
+      ],
+      "caution": "Live systems cost more to run than nightly jobs. Ask what decision really needs the speed.",
+      "listed": [
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary",
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "Data mapping",
+      "aka": [
+        "Field mapping",
+        "Source-to-target mapping"
+      ],
+      "plain": [
+        "decide which old column goes into which new one",
+        "match up the names two programs use for the same information",
+        "a table showing where each piece of information should go"
+      ],
+      "definition": "Matching the fields of one system to those of another and writing down how each value must change on the way, such as splitting a name or converting a date format or code.",
+      "sentence": "Half the project was data mapping, because their file had three different columns called date.",
+      "method": "List each source field, its target, the conversion rule and an example value, and flag every field with no clear match instead of guessing.",
+      "prompt": "Make a data mapping from a vet's old program to our new one. Source columns: PETNM, SPEC (D, C, O), DOB as 23/04/19, WT in pounds, OWNR as \"Lopez, Rocco\", PH, LASTVIS. Target fields: pet_name, species, birth_date (ISO), weight_kg, owner_first, owner_last, phone_e164, last_visit_at. Give a table with rule, example result and what to do with blanks, then list what you'd ask the vet first.",
+      "use": "chat",
+      "asks": [
+        "their export says cust_nm and ours says full name",
+        "dates arrive day first and our crm wants month first",
+        "status is 1 2 3 there but words here",
+        "which of these 60 headings do we even need",
+        "phone and extension are squeezed into one cell"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Cleaning data"
+        }
+      ]
+    },
+    {
+      "title": "Master data management",
+      "aka": [
+        "MDM"
+      ],
+      "plain": [
+        "one correct record for each customer instead of five versions",
+        "decide which system is right about a client's address",
+        "keep a single trusted list of products and suppliers for the whole company"
+      ],
+      "definition": "The rules, roles and tools that keep one agreed version of a company's key data, such as customers, products and suppliers, across all its systems. The merged, trusted version of one item is called its golden record.",
+      "sentence": "MDM sounds like software, but most of it is getting sales and billing to agree on who owns a customer's address.",
+      "method": "Find records that describe the same thing, set which source wins for each field, name an owner, and keep a link from the merged record to every original.",
+      "prompt": "We distribute wall paint and hold customers in three systems: billing (6,100), the sales tool (8,400) and the delivery app (5,900). Jamal's store appears as \"J&N Paint LLC\", \"JN Paints\" and \"Jamal Paint Shop.\" Propose a light master data management setup without new software: matching rules, which system wins for legal name, address and phone, and who approves unclear matches.",
+      "use": "chat",
+      "asks": [
+        "the same buyer is in our books as three different companies",
+        "billing and shipping disagree about where someone lives",
+        "who is allowed to rename a product",
+        "merge duplicates from two shops after we bought the other one",
+        "reports count more shoppers than we really have"
+      ],
+      "caution": "MDM can also mean mobile device management, which is something different."
+    },
+    {
+      "title": "Incremental load",
+      "aka": [
+        "Delta load",
+        "Incremental processing",
+        "Incremental refresh"
+      ],
+      "plain": [
+        "only copy what changed since yesterday",
+        "stop reloading the entire table each night",
+        "add the new rows and update the edited ones"
+      ],
+      "definition": "Loading only the data that is new or changed since the last run, instead of a full refresh, which rebuilds everything. It saves time and money, but it can miss deletions and late changes.",
+      "sentence": "The incremental load takes six minutes, and on Sundays we still rebuild the lot to catch what it missed.",
+      "method": "Process only new and changed rows, overlap a little with the previous run, make repeated runs harmless, and schedule an occasional full rebuild.",
+      "prompt": "Our orders table has 80 million rows, about 60,000 change per day, and the nightly full reload takes five hours. Turn it into an incremental load in dbt on Postgres: merge on order_id, use updated_at, and look back three days to catch late edits. Rows deleted at the source must be marked deleted, not left behind. Add a weekly full refresh and a test that running the job twice gives identical results.",
+      "use": "code",
+      "asks": [
+        "the nightly job now drags on until lunch",
+        "eighty million orders and only a few thousand differ",
+        "warehouse bill doubled because we redo the lot",
+        "deleted customers still show up in the reports",
+        "can the import skip what it already has"
+      ]
+    },
+    {
+      "title": "High-water mark",
+      "aka": [
+        "Last processed timestamp"
+      ],
+      "plain": [
+        "remember where we stopped so next time we only take new rows",
+        "load just what changed since the last run",
+        "a saved bookmark for the import"
+      ],
+      "definition": "The saved position of the last record already processed, usually a time or an ID. The next run starts there and takes only newer records, instead of reading everything again.",
+      "sentence": "Somebody reset the high-water mark, and the job happily imported four years of loans again.",
+      "method": "Save the position of the last record handled, move it forward only after a successful write, and read a small overlap to catch late records.",
+      "prompt": "sync_loans.py rereads all 9 million library loans every night and no longer finishes by morning. Give it a high-water mark on updated_at: store the mark in a small table, move it only after the load commits, and reread the last 15 minutes with an upsert. Test a crash halfway through. How should we catch deleted loans?",
+      "use": "code",
+      "asks": [
+        "daily sync loads the full table again and takes hours",
+        "import skipped rows added during the run",
+        "use updated_at to fetch only fresh orders",
+        "continue the email download from the previous message"
+      ],
+      "source": "https://techcommunity.microsoft.com/blog/fasttrackforazureblog/robust-data-ingestion-with-high-watermarking/3707480"
+    },
+    {
+      "title": "Late-arriving data",
+      "aka": [
+        "Late data",
+        "Late-arriving events"
+      ],
+      "plain": [
+        "records that come in after the daily report was already made",
+        "yesterday's numbers change because some phones were offline",
+        "what to do with information that shows up hours too late"
+      ],
+      "definition": "Records that arrive after the period they belong to was processed. Event time is when something happened, processing time when it was handled. Streaming systems use a watermark, an estimate of how complete the data is so far, to decide when to stop waiting.",
+      "sentence": "Late-arriving data is why Tuesday's total keeps creeping up until Thursday.",
+      "method": "Group records by when they happened, not when they arrived, wait a stated time, then correct earlier results and show that they changed.",
+      "prompt": "Trucks send their mileage by phone, and those crossing the mountains upload up to 9 hours late. Our daily totals run at 1:00 a.m. in Python and Postgres, so about 2% of trips never get counted. Change the job to handle late-arriving data: store both event time and arrival time, recompute any day that received new trips in the last three days, and log what changed. After three days, write late trips to a review table instead.",
+      "use": "code",
+      "asks": [
+        "drivers lose signal in the mountains and upload that evening",
+        "total for tuesday was 410 and now it says 432",
+        "should we reopen a month that finance has closed",
+        "sensors send everything at once when power returns",
+        "when is it safe to publish the sum"
+      ],
+      "source": "https://beam.apache.org/documentation/basics/"
+    },
+    {
+      "title": "Windowing",
+      "aka": [
+        "Stream windowing",
+        "Time windowing"
+      ],
+      "plain": [
+        "count things per five minutes while the data keeps flowing",
+        "cut an endless stream into slices of time",
+        "group clicks that belong to one visit"
+      ],
+      "definition": "Cutting an endless stream of events into groups that can be counted. Tumbling windows are fixed and never overlap, sliding windows overlap, and session windows close after a quiet gap, which suits visits.",
+      "sentence": "Switch the windowing from hourly to five minutes, or the alert will always be an hour behind.",
+      "method": "Group the incoming events into time slices that fit the question, use the time each event happened, and state how late events are treated.",
+      "prompt": "Entry gates at a public swimming pool send one event per person with gate_id, card_id and event_time. In PySpark Structured Streaming, use windowing twice: a tumbling window of 15 minutes to count entries per gate, and a session window with a 30-minute gap to group each card's scans into visits. Accept events up to 10 minutes late. Include sample events that fall exactly on a boundary, and the output you expect for them.",
+      "use": "code",
+      "asks": [
+        "how many people came through the gate each quarter hour",
+        "show a moving average of the last ten readings that updates by itself",
+        "when did this shopper leave and return",
+        "live dashboard needs totals but the feed never ends",
+        "alert if fifty errors happen inside sixty seconds"
+      ],
+      "source": "https://beam.apache.org/documentation/basics/"
+    },
+    {
+      "title": "Data freshness",
+      "aka": [
+        "Data latency",
+        "Data recency"
+      ],
+      "plain": [
+        "how old are the numbers on this screen",
+        "is this report from today or last week",
+        "warn me when the figures stop updating"
+      ],
+      "definition": "How up to date data is, measured as the age of its newest record or the time since the last load. A freshness SLA promises a limit, such as never more than two hours old.",
+      "sentence": "The dashboard looks healthy, but check the data freshness: those numbers stopped on Sunday.",
+      "method": "Show when the data was last updated, set an acceptable age for each table, and send an alert when it is exceeded.",
+      "prompt": "Add data freshness checks to our dbt project. orders and payments must be under 2 hours old, stock under 24 hours, and the holiday calendar under a year. Warn at the limit and fail at double the limit. Then write the SQL for a \"last updated\" line on every dashboard, in the reader's own time zone. During a public holiday no orders is normal, so suggest how to avoid a false alarm.",
+      "use": "code",
+      "asks": [
+        "dashboard still shows friday on monday",
+        "stock count lags the shop by hours",
+        "ceo quoted outdated figures",
+        "when was this table refreshed",
+        "alert if no rows arrive by 6 am"
+      ],
+      "listed": [
+        "https://www.modern-datatools.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data quality and checks"
+        }
+      ]
+    },
+    {
+      "title": "Data reconciliation",
+      "aka": [
+        "Source-to-target reconciliation"
+      ],
+      "plain": [
+        "check that two systems show the same totals",
+        "make sure nothing got lost when we copied the data",
+        "find out why the shop and the books do not agree"
+      ],
+      "definition": "Comparing the same data in two places to confirm that they agree, first with counts and totals, then row by row where they differ. It is common after a migration and between payment and accounting records.",
+      "sentence": "The row counts matched, but data reconciliation showed that every refund had lost its minus sign.",
+      "method": "Compare counts and sums first, narrow the gap by day and type, then list the exact records that are missing, extra or different, with a likely cause.",
+      "prompt": "Write SQL for a data reconciliation between legacy.orders and new.orders after our move. The old table has 412,306 rows and the new one 412,291, and revenue differs by $1,870.40. Compare counts and sums per month first, then list the orders found on only one side, then the ones whose amount, currency or status differ. Postgres, read only.",
+      "use": "code",
+      "asks": [
+        "stripe says 1204 charges and our database says 1198",
+        "finance will not trust the new dashboard",
+        "which 15 orders are missing after the import",
+        "monthly sum is off by a few cents",
+        "prove to the auditor that both lists match"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data quality and checks"
+        }
+      ]
+    },
+    {
+      "title": "Data contract",
+      "aka": [],
+      "plain": [
+        "a written promise about what a table will look like",
+        "stop other teams changing columns without telling us",
+        "who fixes it when the shared data is wrong"
+      ],
+      "definition": "An agreement between the team that produces data and the teams that use it. It fixes the fields, their meaning, quality rules, freshness and owner, and how changes are announced. Automatic checks can enforce it.",
+      "sentence": "They dropped the discount column without a word, so now we want a data contract, not another apology.",
+      "method": "Write down the fields, types, meaning, quality rules, update times and owner of shared data, plus how much notice a change needs.",
+      "prompt": "Draft a data contract for a table called repairs. Kwame's workshop team fills it; Astrid's finance team bills from it. Fields: repair ID, clock type, start and end time, parts cost, labor minutes, status. Last month a status was renamed from \"done\" to \"closed\", and 140 repairs were never billed. Write it in YAML with types, allowed values, freshness, an owner for each side, and 14 days' notice for breaking changes. Below it, add five automatic checks in plain English.",
+      "use": "chat",
+      "asks": [
+        "backend devs renamed a column and our report died",
+        "who promises the orders table is right by 8",
+        "agree with the app team on types and owners",
+        "yaml describing guarantees of a dataset"
+      ],
+      "listed": [
+        "https://www.modern-datatools.com/glossary"
+      ]
+    },
+    {
+      "title": "Schema evolution",
+      "aka": [],
+      "plain": [
+        "change the shape of the data without breaking old programs",
+        "add a new field while old readers keep working",
+        "two versions of the message at the same time"
+      ],
+      "definition": "Changing a data format over time without breaking programs that still use the older version, for example by adding optional fields and never reusing a removed one. A schema registry stores each version and can refuse a breaking change.",
+      "sentence": "Adding a field with a default is safe schema evolution; renaming the old one is how you get paged.",
+      "method": "Make only changes that old readers can survive: add optional fields with defaults, never rename or reuse one, and remove fields in stages.",
+      "prompt": "Our Avro message ParkingStarted has a field price, a float in euros. We need price_cents as an integer, plus currency. Three teams read this topic, and one deploys once a month. Plan the schema evolution in steps that never break them, write each version of schemas/parking.avsc, and say how we can tell when nobody reads the old field.",
+      "use": "code",
+      "asks": [
+        "rename a column in steps without an outage",
+        "old mobile versions still send old events",
+        "reader broke after we introduced a new attribute",
+        "may I reuse the number of a deleted field"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "Data lineage",
+      "aka": [
+        "Data provenance"
+      ],
+      "plain": [
+        "where did this number come from",
+        "what breaks if I change this column",
+        "follow a figure back to the original source"
+      ],
+      "definition": "A record of where data came from, every step that changed it, and what depends on it now. It lets you trace a strange figure to its source, or check which documents trained or informed an AI answer.",
+      "sentence": "Pull up the data lineage before you touch that column; the payroll report might be sitting on it.",
+      "method": "Trace each output back through every step to its original source, and list what else depends on the same data.",
+      "prompt": "The figure \"average inspection delay\" on our bridge safety report jumped from 9 to 23 days, and no one can explain it. Trace its data lineage through this repo: start at reports/safety.sql and follow each table back to the raw files, through the dbt models and the two Python scripts. Give me a text diagram with the file and line of every change to that number. Point out steps that filter rows or fill in blanks. Don't fix anything yet.",
+      "use": "code",
+      "asks": [
+        "auditor asks how we computed revenue",
+        "ceo doubts the 4.2 million",
+        "which report uses this column",
+        "where did this customer's email end up in our systems"
+      ],
+      "listed": [
+        "https://voxel51.com/glossary",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Copyright and provenance"
+        },
+        {
+          "field": "data",
+          "topic": "Data quality and checks"
+        }
+      ]
+    },
+    {
+      "title": "Quarantine table",
+      "aka": [
+        "Bad records table",
+        "Error table",
+        "Dead-letter table"
+      ],
+      "plain": [
+        "a side place for rows that did not pass the checks",
+        "keep the broken lines and load the rest",
+        "do not let ten bad rows stop the whole import"
+      ],
+      "definition": "A separate table where a pipeline puts rows that fail its checks, along with the reason, while good rows carry on. Someone can then repair and reload them instead of losing them silently.",
+      "sentence": "Has anybody looked at the quarantine table lately? It has eleven thousand rows and no owner.",
+      "method": "Send rows that fail a check to a separate table with the original content and the reason, let good rows continue, and stop everything if too many fail.",
+      "prompt": "Add a quarantine table to our Python import of supplier price lists for dish racks and tent pegs. A row fails when the price is missing or negative, the currency is not USD or CAD, or the SKU is unknown. Store the raw line, file name, line number, reason and time. Abort the whole file if more than 5% fails. Write a small command that retries repaired rows, and a daily count by supplier.",
+      "use": "code",
+      "asks": [
+        "one typo in a supplier's spreadsheet kills the nightly job",
+        "prices of minus four dollars ended up in our store",
+        "where did the 212 skipped items go",
+        "somebody should fix these and send them through again",
+        "import says done but some products never appear"
+      ]
+    },
+    {
+      "title": "Data migration",
+      "aka": [],
+      "plain": [
+        "move everything from the old system into the new one",
+        "bring years of customer records along when we change software",
+        "switch programs without losing our history"
+      ],
+      "definition": "Moving data from one system, format or storage place to another, including cleaning and converting it on the way. A careful one is rehearsed on a copy, checked against the source and planned with a way back.",
+      "sentence": "Is anybody free the whole of next Sunday for the data migration?",
+      "method": "Rehearse the move on a copy, back up first, compare source and target afterward, and keep the old system readable until the new one is accepted.",
+      "prompt": "Plan the data migration for a furniture restorer who is leaving a 9-year-old Access database for a new web app: 3,200 customers, 11,000 jobs, 26,000 photos in dated folders, and notes in English and Portuguese. The shop can stop for one Sunday. Give the rehearsal steps, what to clean first, the checks that decide go or no-go at 5 p.m., how to return to the old system, and how long to keep it.",
+      "use": "chat",
+      "asks": [
+        "leaving our crm for a cheaper one",
+        "can we do it over a weekend while the shop is shut",
+        "accents turned into question marks after the import",
+        "what if we discover on tuesday that something is missing",
+        "the former vendor only offers a giant csv"
+      ],
+      "caution": "Changing the structure of a database with scripts is also called a migration. Say which one you mean."
+    },
+    {
+      "title": "Cutover",
+      "aka": [
+        "Switchover"
+      ],
+      "plain": [
+        "the day everyone moves to the new system",
+        "when do we turn the old one off",
+        "the final jump during a migration"
+      ],
+      "definition": "The planned moment when users and data move from an old system to its replacement. It can happen all at once, a flash cut, or group by group, and needs a point of no return and a way back.",
+      "sentence": "The cutover is Saturday at midnight, and until 3 a.m. we can still go back.",
+      "method": "List the steps in order with owners and times, the checks before going live, the last moment to turn back, and how to return.",
+      "prompt": "Help me plan a cutover. A parking app moves from an old MySQL database to PostgreSQL, with 80,000 drivers. Quietest time: Sunday 02:00 to 05:00. A test copy took 70 minutes. Hector runs the database, Mirela the app, Olu answers customers. Give me a minute-by-minute table with owner, action, check and fallback. Put in a clear go or no-go moment, say what drivers will see, and what to watch on Monday morning. The deadline just moved up by two weeks, so mark what could safely be skipped.",
+      "use": "chat",
+      "asks": [
+        "move from old payroll to new on january 1",
+        "plan for the migration weekend",
+        "hospital switching record software hour by hour",
+        "both systems parallel or one big jump",
+        "point of no return"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ]
+    },
+    {
+      "title": "Web scraping",
+      "aka": [
+        "Web scraper",
+        "Web data extraction"
+      ],
+      "plain": [
+        "collect information from many websites automatically",
+        "have a program copy prices or dates off web pages into a table",
+        "pull a list from a site that has no download button"
+      ],
+      "definition": "Using a program to fetch web pages and pull out chosen facts, such as dates or prices, as structured data. It is a fallback for when a site offers no API or download, and it breaks when pages change.",
+      "sentence": "Check whether they have an API before you spend a week on web scraping.",
+      "method": "Look for an official feed or API first. If pages must be read, go slowly, respect robots.txt and the site's terms, keep the source address, and collect no personal data.",
+      "prompt": "Write a polite web scraper in Python that collects county fair dates from 30 public county websites once a week. For each site, first check for a calendar feed. Otherwise fetch the page with httpx, one request every five seconds, honoring robots.txt and naming our bot in the user agent. Save name, start date, end date, place, source URL and fetch time to SQLite. When a page's layout no longer matches, report it instead of saving guesses.",
+      "use": "code",
+      "asks": [
+        "typing out opening hours by hand takes me every friday",
+        "put these search results in excel for me",
+        "my python script gets blocked after a hundred requests",
+        "is it legal to grab listings from another company",
+        "my script died after they redesigned the homepage"
+      ],
+      "caution": "Whether it is allowed depends on the country, the site's terms and the data, especially personal data. Get legal advice before commercial use.",
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Computer and browser use"
+        },
+        {
+          "field": "data",
+          "topic": "Data types and files"
+        },
+        {
+          "field": "research",
+          "topic": "Web searching"
+        }
+      ]
+    },
+    {
+      "title": "Apache Parquet",
+      "aka": [
+        "Parquet"
+      ],
+      "plain": [
+        "a smaller faster file than csv for big tables",
+        "save millions of rows without a giant spreadsheet file",
+        "read only the columns I need"
+      ],
+      "definition": "A compressed file format that stores a table column by column, so an analysis reads only the columns it needs. Avro, a related format, stores whole rows and suits messages and data that is written constantly.",
+      "sentence": "Export it as Parquet; the CSV is 11 gigabytes and thinks every zip code is a number.",
+      "method": "Save large tables in a compressed, column-based file with proper types, split by a field that is often filtered, such as date.",
+      "prompt": "Convert five years of water filter readings from 1,800 CSV files to Apache Parquet with pyarrow. Set the types yourself: device_id is text with leading zeros, reading_time is UTC, flow is a float. Partition by year and month, aim for files of roughly 200 MB, and use zstd compression. Then compare the old and new versions: size on disk, and the time to average flow per month in DuckDB. Check that row counts match before I delete anything.",
+      "use": "code",
+      "asks": [
+        "csv of 12 gigabytes crawls in pandas",
+        "colleague sent a file that notepad can't show",
+        "cheaper scans in athena",
+        "what is this snappy file from spark"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data types and files"
+        }
+      ]
+    },
+    {
+      "title": "DataFrame",
+      "aka": [],
+      "plain": [
+        "a spreadsheet inside my python code",
+        "a table I can filter and group with code",
+        "rows and named columns in memory"
+      ],
+      "definition": "A table held in code, with rows and named columns, that you can filter, sort, join and summarize with short commands. It is the main object in pandas, Polars, Spark and R.",
+      "sentence": "Load the sheep counts into a DataFrame first, then we can group them by farm in one line.",
+      "method": "Load the data into a table with named, correctly typed columns, check its size and missing values, then filter, group or join it in clear steps.",
+      "prompt": "Teach me the pandas DataFrame with 12 made-up chess lessons: student, date, minutes, topic, homework done or not. Show, one short cell at a time, how to check size and types, keep lessons over 45 minutes, count missed homework per student, and find each student's last lesson. Include one missing value and one date stored as text, because my real file has both.",
+      "use": "code",
+      "asks": [
+        "what does df mean in python tutorials",
+        "merge two sheets in python by customer id",
+        "drop people with missing age",
+        "excel is too slow so I want to do it in a notebook"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://third-bit.com/sdxpy/glossary/"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data types and files"
+        }
+      ]
+    },
+    {
+      "title": "Distributed processing",
+      "aka": [
+        "Distributed data processing",
+        "Cluster computing"
+      ],
+      "plain": [
+        "split one huge job over many computers",
+        "my file is too big for one machine",
+        "make a slow data job run in pieces at once"
+      ],
+      "definition": "Running one data job across many machines, each handling a share of the data, then combining the results. MapReduce was an early model for it; Spark is a common tool today. Moving data between machines is usually the slow part.",
+      "sentence": "You don't need distributed processing for 20 gigabytes; my laptop will do that before the cluster starts.",
+      "method": "Split the data so each machine can work alone as long as possible, avoid uneven shares, and move little data between machines.",
+      "prompt": "This PySpark job joins 3 billion toll records to 40,000 vehicles and has started to take five hours. 199 tasks finish in minutes and one runs for four hours. Read jobs/join_tolls.py and explain why the distributed processing is stuck on that one task. Then fix it: try a broadcast join first, and handle the single \"unknown vehicle\" ID separately. Tell me what to look for in the Spark UI to confirm it, and check that totals stay the same.",
+      "use": "code",
+      "asks": [
+        "count words in all of wikipedia",
+        "laptop runs out of ram with a billion rows",
+        "rent ten machines for an hour to crunch logs",
+        "spark or something lighter"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    }
+  ]
+}

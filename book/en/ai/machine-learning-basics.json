@@ -1,0 +1,1431 @@
+{
+  "topic": "Machine learning basics",
+  "art": "mind",
+  "entries": [
+    {
+      "title": "Supervised learning",
+      "aka": [],
+      "plain": [
+        "teach a computer with examples that already have the right answers",
+        "show it past cases and what happened so it can guess new ones",
+        "learning from an answer key"
+      ],
+      "definition": "Machine learning from examples that come with the right answer, such as past orders marked late or on time. The model learns to link the inputs to the answer, then predicts it for new cases.",
+      "sentence": "We have six years of loads marked late or on time, so this is a supervised learning problem.",
+      "method": "Learn from past examples that already have the correct answer, then predict the answer for new cases and show how often that was right on examples held back.",
+      "prompt": "trips.csv holds 3,200 long-haul trips: departure hour, distance, weather forecast, and whether the load arrived late. Treat it as supervised learning with \"late\" as the answer. Train a small scikit-learn model on the older trips, test it on the newest 20 percent, and compare it with always guessing \"on time\".",
+      "use": "code",
+      "asks": [
+        "i have 5000 old house sales with prices and must guess the next",
+        "train on emails i already sorted into junk and fine",
+        "teach it with x rays that a doctor has marked",
+        "history of loans and who paid back"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Unsupervised learning",
+      "aka": [],
+      "plain": [
+        "find patterns in data when nobody has marked the answers",
+        "let the computer group things without telling it the groups",
+        "what natural types hide in my records"
+      ],
+      "definition": "Machine learning from data with no answers attached. The model looks for structure by itself, such as natural groups, unusual items or a simpler summary, and a person then decides what the patterns mean.",
+      "sentence": "Nobody has tagged these 900 recordings, so start with unsupervised learning and see what groups fall out.",
+      "method": "Look for natural groups or patterns in the data without using any predefined answers, then describe each one in plain words and say how sure you are.",
+      "prompt": "I run a mobile clinic for pets and have a sheet of 1,100 visits: animal, age, reason in my own words, minutes spent, and fee. Nothing is sorted into types. Suggest an unsupervised learning approach to find natural groups of visits. Explain which columns to use, how to turn my notes into something a computer can compare, how many groups to try, and how I, a vet and not a programmer, can check that the groups are real and not random.",
+      "use": "chat",
+      "asks": [
+        "a million receipts and no idea what to look for",
+        "what kinds of shoppers visit us nobody has named them yet",
+        "dig through the logs and tell me what stands out",
+        "explore survey data without a goal in mind"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Semi-supervised learning",
+      "aka": [],
+      "plain": [
+        "use a few marked examples plus a huge pile of unmarked ones",
+        "I only have time to check some of the photos by hand",
+        "stretch a small answer key over lots of raw data"
+      ],
+      "definition": "Training on a small set of examples with answers plus a much larger set without them. The raw examples show the model what the data looks like, so fewer have to be marked by hand.",
+      "sentence": "Ngozi could only label 300 of the 20,000 tray photos, so we went with semi-supervised learning.",
+      "method": "Start from the few labeled examples, use the unlabeled ones to improve, accept only high-confidence guesses as new labels, and measure on hand-checked data.",
+      "prompt": "A mushroom farmer photographed 20,000 growing trays but marked only 300 as healthy or moldy. Write a PyTorch script for semi-supervised learning with pseudo-labels: train on 200 marked photos, predict the unmarked ones, add only predictions above 0.95 confidence, retrain, and repeat three times. Use the other 100 marked photos only for checking, and report accuracy on them after every round. Stop if the score drops, because wrong guesses can feed themselves.",
+      "use": "code",
+      "asks": [
+        "a radiologist had time for 200 scans and we own 90000",
+        "tagging is expensive so tag a bit and let the rest help",
+        "use my few sorted emails to learn from the whole mailbox",
+        "most of my bird recordings have no species name"
+      ],
+      "caution": "If the first model is wrong, it teaches itself its own mistakes. Always keep a small hand-checked set to catch that.",
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Self-supervised learning",
+      "aka": [
+        "SSL"
+      ],
+      "plain": [
+        "let the computer make its own quiz from raw data",
+        "hide a word and have the model guess it",
+        "learn from huge piles of text or audio nobody has marked"
+      ],
+      "definition": "Training where the data supplies its own answers: hide a word, an image patch or the next sound, and have the model predict it. It lets models learn from huge amounts of unmarked data.",
+      "sentence": "We used self-supervised learning on two years of harbor audio before anyone labeled a single clip.",
+      "method": "Create the training task from the raw data itself, by hiding a part and predicting it, then adapt the result with the few labeled examples available.",
+      "prompt": "Explain self-supervised learning to a tugboat captain using ship radio: 4,000 hours of recordings and nobody to write down what was said. Show three puzzles a computer could make from that audio by itself, say what it would learn from each, and then say where a few labeled clips would still be needed. No formulas, under 200 words.",
+      "use": "chat",
+      "asks": [
+        "how did gpt learn without humans writing answers",
+        "cover part of a photo and have it filled in as practice",
+        "train on ten years of radio recordings with no transcripts",
+        "fill in the blank exercises made from wikipedia"
+      ],
+      "caution": "The short form SSL also means the old security layer behind https, so write the full name in prompts.",
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Online and batch learning",
+      "aka": [
+        "Online learning",
+        "Incremental learning",
+        "Batch learning",
+        "Offline learning"
+      ],
+      "plain": [
+        "keep updating the model every time new data comes in",
+        "train once on everything or learn a little each day",
+        "should my model learn live or be rebuilt every month"
+      ],
+      "definition": "Two ways to keep a model up to date. Online learning adjusts it a little with each new example as it arrives; batch learning trains it on a whole fixed dataset, then replaces it at the next retraining.",
+      "sentence": "Fish prices move by the hour, so we compared online and batch learning before picking one.",
+      "method": "Compare updating the model with every new example against retraining it on the full data at set times, and recommend one for how fast my data changes.",
+      "prompt": "Fish market prices change all morning, but our price model is rebuilt once a month. Compare online and batch learning for us: 600 sales a day, one laptop, nobody on duty at night, and now and then somebody types 900 instead of 9. Cover speed of reaction, bad entries and undoing a mistake, then recommend one.",
+      "use": "chat",
+      "asks": [
+        "retrain every sunday night or adjust after each sale",
+        "prices move every hour and the predictor is stale by lunch",
+        "news recommender should pick up todays clicks today",
+        "full rebuild takes six hours is there a gentler way"
+      ],
+      "caution": "\"Online\" here means learning as data arrives, not learning over the internet.",
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ]
+    },
+    {
+      "title": "Multi-task learning",
+      "aka": [],
+      "plain": [
+        "one model that learns several related jobs at the same time",
+        "train it to spot the type and the damage together",
+        "share what is learned between similar tasks"
+      ],
+      "definition": "Training one model on several related tasks at once, so that what it learns for one helps the others. The tasks usually share most of the model, and each has its own small output part.",
+      "sentence": "Multi-task learning helped, because learning the clock type also taught the model where damage usually hides.",
+      "method": "Train one shared model on the related tasks together, give each task its own output, and compare every task with a model trained for it alone.",
+      "prompt": "From one photo of a clock movement I want three answers: country of origin, likely decade, and whether the mainspring looks damaged. Build a multi-task learning model in PyTorch with a shared pretrained ResNet-18 and three small output heads. Some photos lack a decade, so skip that loss for them. Let me set a weight per task in config.yaml. Report each task's validation score next to a single-task version, so I can see whether sharing helps or hurts.",
+      "use": "code",
+      "asks": [
+        "one network that reads age and mood from the same face photo",
+        "should i build three separate predictors or a single shared one",
+        "car camera must find lanes signs and people together",
+        "second goal helped my first goal improve"
+      ],
+      "caution": "Tasks that have little in common can make each other worse, so always compare with separate models.",
+      "listed": [
+        "https://www.lightly.ai/glossary/optimization-algorithms"
+      ]
+    },
+    {
+      "title": "Meta-learning",
+      "aka": [
+        "Learning to learn"
+      ],
+      "plain": [
+        "train it so it picks up new jobs fast",
+        "practice on many small tasks to get good at starting fresh",
+        "teach the model how to pick things up quickly"
+      ],
+      "definition": "Training a model across many small tasks so that it gets better at learning itself, and can adapt to a new task from only a few examples. The practice is in adapting, not in one job.",
+      "sentence": "Every quarry has different rock, so we tried meta-learning across forty sites instead of one big model.",
+      "method": "Practice on many small related tasks, measure how well it adapts to a new one from a few examples, and test only on tasks it has never seen.",
+      "prompt": "We cut stone at 40 quarries, and each new site needs its own sound model to hear when a saw blade is wearing out. A new site gives us about 15 labeled clips. Would meta-learning help here, compared with one shared model that is fine-tuned per site? Explain both in plain words, list what data each one needs, and tell me the cheapest experiment that would settle the question in a week.",
+      "use": "chat",
+      "asks": [
+        "robot should master a new screwdriver after two tries",
+        "student who has studied many languages learns the next one quickly",
+        "paper about maml explained simply",
+        "adapt to each new patient after minutes of data"
+      ],
+      "caution": "Plain fine-tuning of a large pretrained model often does as well, so test that first.",
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Few-shot learning",
+      "aka": [],
+      "plain": [
+        "learn something new from only three or four examples",
+        "I just have a handful of samples to show it",
+        "copy the pattern from a couple of cases"
+      ],
+      "definition": "Learning a new class or task from only a handful of examples; with a single example it is called one-shot learning. With chat models, the examples usually sit in the prompt and the model itself does not change.",
+      "sentence": "We only have four photos of that fish, so this has to be few-shot learning.",
+      "method": "Learn the pattern from the few examples given, apply it to new cases, and say when a case differs too much from the examples.",
+      "prompt": "This is few-shot learning, so study the three examples and then do the rest the same way. \"Dish rack, chrome, slightly bent\" becomes \"Chrome dish rack, small bend, works fine.\" \"Noise meter no battery\" becomes \"Noise meter, battery not included.\" \"Yoga mat used twice blue\" becomes \"Blue yoga mat, used twice.\" Now rewrite: \"reading glasses scratch left +2\", \"picnic table one leg new\", \"swimming goggles kid size strap missing\". If something is unclear, ask instead of inventing.",
+      "use": "chat",
+      "asks": [
+        "i only own two photos of this rare orchid",
+        "show chatgpt three finished rows and have it do the rest",
+        "recognise a new employee from a single badge picture",
+        "new product code and barely any past sales to go on"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Contrastive learning",
+      "aka": [
+        "Contrastive pretraining"
+      ],
+      "plain": [
+        "teach it which two things belong together and which do not",
+        "make similar pictures sit close and different ones far apart",
+        "learn by comparing pairs"
+      ],
+      "definition": "Training on pairs: examples that belong together are pulled close inside the model, and unrelated ones are pushed apart. Many search and photo-matching models are built this way, with losses such as triplet loss or InfoNCE.",
+      "sentence": "Two photos of the same boat should land close together, so contrastive learning fits better than fixed classes.",
+      "method": "Train on pairs, pulling matching examples together and pushing unrelated ones apart, then check that the nearest neighbors of new items really match.",
+      "prompt": "Hana has 9,000 photos of harbor boats, three to ten per boat, and wants to upload a new photo and find the same boat. Write a PyTorch training script that uses contrastive learning with triplet loss: two photos of one boat as the match, another boat of a similar color as the hard mismatch. Save 128-number embeddings, keep 200 boats out of training entirely, and report how often the right boat is in the top five.",
+      "use": "code",
+      "asks": [
+        "how did clip learn that a caption fits a photo",
+        "same shoe from two angles should match and other shoes should not",
+        "train a search engine with question and right answer and wrong answer",
+        "push strangers away and pull twins together"
+      ],
+      "listed": [
+        "https://www.lightly.ai/glossary/optimization-algorithms",
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Representation learning",
+      "aka": [
+        "Feature learning"
+      ],
+      "plain": [
+        "let the model work out which details matter by itself",
+        "stop hand picking measurements and learn them from raw data",
+        "turn photos or sounds into useful numbers"
+      ],
+      "definition": "Letting a model discover useful ways to describe raw data, such as photos, sound or text, instead of having people design the measurements by hand. The learned descriptions can then be reused for other tasks.",
+      "sentence": "Nobody could write rules for how a ripe melon sounds, so representation learning did that part for us.",
+      "method": "Learn a compact description of the raw data first, then reuse it for my task, and compare the result with hand-made measurements.",
+      "prompt": "I describe crane noises with three hand-made numbers: loudness, pitch, length. Would representation learning find better ones in 500 hours of raw sound? Explain what the computer would learn, what I would lose in clarity, and one fair test against my three numbers on 50 recorded faults. I operate cranes and read a little Python.",
+      "use": "chat",
+      "asks": [
+        "why did deep learning beat hand made edge detectors",
+        "i am tired of designing columns for engine sounds",
+        "use the inner layer of a network as input for my own project",
+        "get a compact code for each song that captures its style"
+      ],
+      "listed": [
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence",
+        "https://www.lightly.ai/glossary/optimization-algorithms"
+      ]
+    },
+    {
+      "title": "Federated learning",
+      "aka": [],
+      "plain": [
+        "train together without sharing our private records",
+        "the data stays on each phone and only the lessons travel",
+        "several clinics learn one model but keep their files at home"
+      ],
+      "definition": "Training one model across many devices or organizations while the raw data stays where it is. Each site trains locally and sends back only model updates, which a server combines into a shared model.",
+      "sentence": "None of the twelve practices may hand over X-rays, so federated learning was the only plan the lawyers accepted.",
+      "method": "Keep the raw data where it is, train at each site, share only model updates, and state what those updates could still reveal.",
+      "prompt": "Twelve dental practices want one model that spots early gum disease on X-rays, but none may share patient images. Sketch a federated learning setup for them. Cover what runs at each practice, what is sent to the center and how often, what happens when two practices drop out for a day, and how older X-ray machines affect the result. Then list the privacy risks that remain even though the images never leave, what reduces each one, and which points need a privacy lawyer or a medical device expert before anyone starts.",
+      "use": "chat",
+      "asks": [
+        "hospitals may not send patient files to us but want a joint model",
+        "how does my keyboard improve without google reading my texts",
+        "banks want to catch fraud as a group and keep customer lists secret",
+        "send updates and never the raw photos"
+      ],
+      "caution": "Keeping data local is not full privacy: model updates can still leak details unless extra protection is added.",
+      "listed": [
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ]
+    },
+    {
+      "title": "Curriculum learning",
+      "aka": [],
+      "plain": [
+        "teach the model with easy examples before the hard ones",
+        "start simple and raise the difficulty bit by bit",
+        "like school grades but for a computer"
+      ],
+      "definition": "Training that shows examples in a chosen order, from easy to difficult, instead of shuffling them at random. The aim is steadier or faster learning, especially when time is short or many labels are wrong.",
+      "sentence": "We tried curriculum learning on the noisy transcripts, and it only paid off when the training budget was small.",
+      "method": "Order the examples from easy to hard, bring in harder ones in stages, and compare the result with plain random order.",
+      "prompt": "Add curriculum learning to our PyTorch script for a model that reads handwritten place names on old maps. We have 24,000 labeled images. Use name length as the difficulty. Epochs 1 to 3 see the easiest 8,000 images, epochs 4 to 6 the easiest 16,000, epochs 7 to 10 all of them. Shuffle inside each stage. Also train a baseline on shuffled data with the same total number of steps: 168,000 images shown in each run. Report validation accuracy for both over three seeds.",
+      "use": "code",
+      "asks": [
+        "my net gives up on messy handwriting from the start",
+        "does the sequence i feed the samples matter",
+        "should beginners' puzzles come ahead of expert ones for my bot",
+        "loss jumps around in the first epochs"
+      ],
+      "caution": "Gains are mixed: in many ordinary setups random order does just as well, so always run the comparison."
+    },
+    {
+      "title": "Classification",
+      "aka": [
+        "Classifier",
+        "Classification model"
+      ],
+      "plain": [
+        "sort things into boxes automatically",
+        "decide if it is a yes or a no",
+        "which of these types does this item belong to"
+      ],
+      "definition": "Predicting which category something belongs to. With two choices it is binary, with several choices where only one is right it is multiclass, and when several tags can apply at once it is multi-label.",
+      "sentence": "This is plain binary classification: either the hoof in the photo is cracked or it isn't.",
+      "method": "Sort each item into exactly one of the given categories, add a confidence level, and put unclear items in a separate pile for a person.",
+      "prompt": "Do multiclass classification on six messages to a yoga mat shop. Classes: delivery, defect, question before buying, other. One class each, plus high, medium or low confidence, and a four-word reason. 1) Mat smells of rubber after a week. 2) Is the 6 mm one OK for bad knees? 3) Tracking has not moved since Friday. 4) Corners curl up. 5) Can I collect it myself? 6) You spelled my name wrong on the card. Show a table and tell me which message fits badly.",
+      "use": "chat",
+      "asks": [
+        "is this mushroom safe or poisonous from a photo",
+        "mark a loan as risky or fine",
+        "which of ten dog breeds is mine",
+        "tell ripe tomatoes from green ones on the belt",
+        "pass or fail for each part from the factory"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Label",
+      "aka": [
+        "Target",
+        "Target variable",
+        "Dependent variable",
+        "Response variable",
+        "Outcome variable",
+        "Class label"
+      ],
+      "plain": [
+        "the answer we want the computer to predict",
+        "the column that holds the right result",
+        "the tag that says what each example really is"
+      ],
+      "definition": "The answer attached to an example, which a model is trained to predict: spam or not spam, a price, a type of fish. The other columns are inputs. In statistics it is called the dependent or outcome variable.",
+      "sentence": "Before we train anything, agree on the label: is a load late after one minute or after thirty?",
+      "method": "State exactly what is being predicted, define each possible value in one sentence, and settle borderline cases before any example is marked.",
+      "prompt": "Help me define the label for a model that warns when a family is about to leave our tutoring service. \"Left\" could mean canceled in writing, no booking for 30 days, or no booking for 60. Lessons stop every summer. Pick one, show which families it counts wrongly, and write the rule in two sentences.",
+      "use": "chat",
+      "asks": [
+        "which field in my sheet is the thing to forecast",
+        "what goes in y when the tutorial says x and y",
+        "two people wrote different answers for the same photo",
+        "do i use sale price or days on market as the outcome"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_probability_and_statistics",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Labeled and unlabeled data",
+      "aka": [
+        "Labeled data",
+        "Labelled data",
+        "Labeled example",
+        "Unlabeled data",
+        "Unlabeled example"
+      ],
+      "plain": [
+        "records with the right answer filled in and records without it",
+        "which of my files already have answers",
+        "raw examples nobody has checked yet"
+      ],
+      "definition": "Labeled data comes with the right answer attached, such as a photo marked \"ripe\". Unlabeled data is the raw material alone: cheaper and more plentiful, but with no answer to learn from directly.",
+      "sentence": "Count the labeled and unlabeled data separately, because 40,000 photos mean little if only 200 have answers.",
+      "method": "Separate the examples that have confirmed answers from those that do not, count both, and suggest which unanswered ones a person should mark first.",
+      "prompt": "Our crop diary app holds 52,000 leaf photos. Farmers tagged 1,900 with a disease name, 400 of those have two tags that contradict each other, and the rest have no tag. Take stock of my labeled and unlabeled data: what counts as labeled, what should be treated as unlabeled, and which 500 photos should go to a plant expert first? Explain the order, and fit the plan on one page.",
+      "use": "chat",
+      "asks": [
+        "do i need someone to tag these 3000 photos before i start",
+        "half of my sheet has an empty outcome field",
+        "cheapest way to get humans to mark up audio clips",
+        "folder of pictures with no names on them can i still use it"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Noise",
+      "aka": [
+        "Random noise",
+        "Noisy data"
+      ],
+      "plain": [
+        "random ups and downs that mean nothing",
+        "is this a real change or just luck",
+        "measurement errors that hide the pattern"
+      ],
+      "definition": "Random variation in data that carries no useful pattern, such as faulty sensors, typing mistakes or plain chance. A good model learns the signal under it; a bad one learns the random part too.",
+      "sentence": "That dip on Tuesday is noise, so let's not redesign the stall because of one rainy morning.",
+      "method": "Separate the real pattern from random ups and downs, say how large normal variation is, and point out only the changes bigger than that.",
+      "prompt": "Sales at my pretzel stall for two weeks, starting on a Monday: 41, 38, 44, 40, 36, 71, 69, 39, 42, 37, 43, 40, 74, 66. My partner wants to change the display because of the drop from 44 to 36. Noise or a real change? Show the normal range for weekdays and weekends separately.",
+      "use": "chat",
+      "asks": [
+        "thermometer jumps by two degrees every second",
+        "sales went up tuesday and down wednesday does it mean anything",
+        "typos and wrong clicks in our survey",
+        "wobbly line on my heart rate chart",
+        "graph is too jittery to read"
+      ],
+      "listed": [
+        "https://www.lightly.ai/glossary/optimization-algorithms",
+        "https://encord.com/blog/the-ultimate-computer-vision-glossary-39-terms-and-definitions-you-need-to-know"
+      ]
+    },
+    {
+      "title": "Training",
+      "aka": [
+        "Model training"
+      ],
+      "plain": [
+        "let the computer practice on examples until it gets better",
+        "how the model learns in the first place",
+        "adjust it again and again until the mistakes shrink"
+      ],
+      "definition": "The stage where a model learns. It makes predictions on examples, measures how wrong they are, and adjusts its internal numbers a little, many thousands of times. Using the finished model afterward is called inference.",
+      "sentence": "Training took nine hours, but answering a question with the finished model takes half a second.",
+      "method": "Show each step of how the model learns: predict, measure the error, adjust, repeat, and plot the error so progress is visible.",
+      "prompt": "Write the smallest honest example of model training in plain Python, no libraries: learn the line that links picnic table length to weight from ten made-up pairs. Print slope, intercept and average error every 50 steps, so I can watch them settle. Then show me what breaks when the step size is ten times too big.",
+      "use": "code",
+      "asks": [
+        "what happens during those weeks on thousands of gpus",
+        "how do i make it smarter with my own examples",
+        "why does the loss number fall every hour",
+        "is my chat changing the ai while i talk to it"
+      ],
+      "caution": "Chatting with an assistant does not retrain it on the spot. It only uses what is in the conversation.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "State of the art",
+      "aka": [
+        "SOTA"
+      ],
+      "plain": [
+        "the best result anyone has published so far",
+        "who holds the record on this test",
+        "what is the top method right now"
+      ],
+      "definition": "The best published result on a given task or test at a given time. It describes a record, not a promise: the winner on a public test can still be a poor fit for your data or budget.",
+      "sentence": "Their speech model is state of the art on clean audio, but our recordings come from a tugboat engine room.",
+      "method": "Compare my approach with the best published results on the same task, cite the source and date of each, and flag comparisons that are not like for like.",
+      "prompt": "A supplier says its model is \"state of the art\" at reading handwriting. Write eight questions I can send back before we pay for it. I want to know which test, which date, who measured it, how many attempts, and how it does on pages like ours: a dental hygienist's quick notes, blue pen, half of them abbreviations. One polite sentence per question.",
+      "use": "chat",
+      "asks": [
+        "which model tops the leaderboard for reading handwriting",
+        "my thesis needs the number to beat",
+        "has anybody done better than 95 percent on this dataset",
+        "does the winner of last month still lead"
+      ],
+      "listed": [
+        "https://roboflow.com/blog/glossary"
+      ]
+    },
+    {
+      "title": "Inductive bias",
+      "aka": [],
+      "plain": [
+        "the assumptions a model starts with before it sees any data",
+        "why some models guess straight lines and others guess steps",
+        "give it the right instincts for this kind of problem"
+      ],
+      "definition": "The built-in assumptions that make a learning method prefer some answers over others before it sees any data. A linear model expects straight lines; an image network expects nearby pixels to belong together.",
+      "sentence": "Tides repeat, so pick a model with that inductive bias instead of hoping it discovers the cycle.",
+      "method": "Say what each candidate model assumes about the data before training, and choose the one whose assumptions match what is already known about the problem.",
+      "prompt": "Harbor pilot here. I want to predict water depth at the ferry terminal from 14 months of readings taken every ten minutes. For a straight line, a decision tree, a neural network, and a sum of waves with known tide periods, tell me the inductive bias of each: what shape does it expect before seeing my data? Which would still behave sensibly next month, beyond the readings I have? One plain paragraph per model.",
+      "use": "chat",
+      "asks": [
+        "why do image networks assume nearby pixels go together",
+        "two methods and same data yet opposite guesses in the empty area",
+        "which model naturally suits time series",
+        "a child expects round things to roll before trying"
+      ],
+      "caution": "This has nothing to do with unfair treatment of people. It only means a built-in preference.",
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Curse of dimensionality",
+      "aka": [],
+      "plain": [
+        "too many columns and not enough rows",
+        "everything looks equally far apart when there are too many measurements",
+        "adding more details made the model worse"
+      ],
+      "definition": "The trouble that comes with too many features: the data spreads so thin that every example is far from every other, distances stop meaning much, and a model needs far more rows to learn from.",
+      "sentence": "You have 90 dogs and 2,000 measurements per dog, so the curse of dimensionality will bite you.",
+      "method": "Compare the number of columns with the number of rows, drop or combine columns that add little, and show whether performance improves with fewer.",
+      "prompt": "Show me the curse of dimensionality instead of telling me about it. In a Python notebook, scatter 500 random points in 2, 10, 100 and 1,000 dimensions. For each case, plot a histogram of the distances between pairs and print the nearest distance divided by the farthest. Then train a k-nearest neighbors model on data with five useful columns while adding useless ones, and plot how accuracy falls. One short comment under each chart.",
+      "use": "code",
+      "asks": [
+        "30 patients and 2000 genes what can i do",
+        "nearest match search gets silly with 500 fields",
+        "added every column we had and the forecast collapsed",
+        "why does my data feel empty in high dimensions"
+      ],
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf",
+        "https://neelnanda.io/mechanistic-interpretability/glossary"
+      ]
+    },
+    {
+      "title": "No free lunch theorem",
+      "aka": [
+        "There's no free lunch",
+        "No free lunch"
+      ],
+      "plain": [
+        "no single method wins at everything",
+        "why the best tool depends on the problem",
+        "stop asking which algorithm is always best"
+      ],
+      "definition": "A mathematical result: averaged over all possible problems, no learning method beats any other. In practice, a method wins only because it suits your kind of problem, so test several.",
+      "sentence": "There's no free lunch here, so try three simple models on our own data before you fall in love with one.",
+      "method": "Do not assume one method is best. Try a few different kinds on my data, compare them fairly, and explain why the winner suits this problem.",
+      "prompt": "My cousin Fergus insists that one famous algorithm is always the right choice. Write a friendly reply for our family chat, under 120 words, based on the no free lunch theorem. Include what it does not claim, one case where a simple rule beats a big model, and one where the big model wins. No formulas.",
+      "use": "chat",
+      "asks": [
+        "is xgboost the champion for every dataset",
+        "friend swears by neural nets for everything",
+        "why does the fancy method lose on my tiny table",
+        "there must be one model that beats all the others right"
+      ],
+      "caution": "It does not say that all methods are equal on real problems, only that none is best everywhere.",
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Shortcut learning",
+      "aka": [
+        "Clever Hans effect"
+      ],
+      "plain": [
+        "the model found a lazy trick and not the real thing",
+        "right answers for the wrong reason",
+        "it looks at the background and not at the object"
+      ],
+      "definition": "What happens when a model scores well by using an easy side clue, such as a backdrop, a logo or a camera type, that happens to match the labels. It fails as soon as that clue is missing or changes.",
+      "sentence": "I suspect shortcut learning, because accuracy dropped by half the day they moved the camera.",
+      "method": "Look for easy side clues that could give away the label, and design tests that remove or swap each clue.",
+      "prompt": "A camera model at a recycling plant spots glass bottles with 96% accuracy. We just learned that nearly all glass photos were taken on the blue belt and all plastic photos on the black one. Is this shortcut learning? Design four cheap tests using belts, lighting and cropped pictures, and say what result would clear the model and what would convict it.",
+      "use": "chat",
+      "asks": [
+        "great score in the lab and useless in the field",
+        "it calls every snowy picture a wolf",
+        "my photo sorter breaks when i switch the table",
+        "is it reading the watermark or the xray"
+      ]
+    },
+    {
+      "title": "Class imbalance",
+      "aka": [
+        "Imbalanced data",
+        "Imbalanced classes"
+      ],
+      "plain": [
+        "almost all my examples are the same kind",
+        "the thing I want to catch hardly ever happens",
+        "the model just says no every time and still scores high"
+      ],
+      "definition": "A dataset where some categories have far more examples than others, such as 5 faults in 1,000 checks. A model can ignore the small group, the minority class, and still look accurate, so overall accuracy misleads.",
+      "sentence": "With a class imbalance like this, a model that always says \"no crack\" is 99 percent right and useless.",
+      "method": "Report precision and recall for each category instead of overall accuracy, and check that the rare category is learned and not ignored.",
+      "prompt": "Our classifier for ski lift cable checks is 99.5 percent accurate and has never found a broken strand: inspections.csv has 92 faults in 18,400 rows. Fix the class imbalance in scikit-learn, class weights first, then a lower alarm threshold. Report precision and recall for the faulty class, and how many extra inspections each caught fault costs us.",
+      "use": "code",
+      "asks": [
+        "only 12 frauds in 10000 payments and it finds none",
+        "99 percent correct yet it misses every sick patient",
+        "should i duplicate the rare rows",
+        "machine breakdowns happen twice a year how do i train on that"
+      ],
+      "caution": "Copy or invent extra rare examples only inside the training part, after splitting, or the test becomes too easy.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.lightly.ai/glossary/optimization-algorithms"
+      ]
+    },
+    {
+      "title": "Distribution shift",
+      "aka": [
+        "Dataset shift"
+      ],
+      "plain": [
+        "the real world changed and the model still believes last year",
+        "new data does not look like what it learned from",
+        "it worked fine until the customers changed"
+      ],
+      "definition": "When the data a model meets in use differs from the data it learned from. Covariate shift means the inputs changed; label shift means the mix of answers changed. Either way, old test scores stop being reliable.",
+      "sentence": "Prices went up twice this year, so check for distribution shift before you blame the code.",
+      "method": "Compare recent data with the training data column by column, list what has changed, and estimate how far the old test score can still be trusted.",
+      "prompt": "Our model predicts how many reading glasses each shop will sell. It was trained on 2023 to 2025. Since then prices went up twice, we added two shops inside pharmacies, and online orders doubled. Walk me through checking for distribution shift: which columns to compare, what a worrying difference looks like, and whether each change calls for retraining, a new input, or just watching. Put the checks in the order you would do them on a busy Monday.",
+      "use": "chat",
+      "asks": [
+        "demand forecast broke during the pandemic",
+        "camera filter trained in summer fails in snow",
+        "young users joined and our recommendations became odd",
+        "accuracy slides a little every month and nobody touched the code"
+      ],
+      "listed": [
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf",
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Training-serving skew",
+      "aka": [],
+      "plain": [
+        "the live app calculates the numbers differently from the training script",
+        "great in testing and wrong in the real app",
+        "same input but two different pieces of code"
+      ],
+      "definition": "A gap between how inputs are prepared when a model is trained and how they are prepared when it is used live. The model is fine, but it receives numbers it was never taught to read.",
+      "sentence": "It scored 91 in the lab and 74 live, and the cause was training-serving skew: one side used miles, the other kilometers.",
+      "method": "Prepare inputs with the same code in training and in live use, and add a test that sends identical records through both and compares the results.",
+      "prompt": "Our delivery-time model works in the notebook and fails in the app. Training features come from build_features.py (pandas); the app computes them again in features.ts. Hunt for training-serving skew: list every feature, compare both versions line by line, and check units, time zones, rounding, missing values and defaults. Then write a test that runs 200 saved orders through both and fails if any value differs by more than 0.001. Do not touch the model itself.",
+      "use": "code",
+      "asks": [
+        "python notebook rounds prices and the java service does not",
+        "model is brilliant offline and dumb after launch",
+        "feature is computed at midnight for learning but at noon on the site",
+        "missing values turned into zero only on the server"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Out-of-distribution input",
+      "aka": [
+        "OOD",
+        "Out-of-distribution data"
+      ],
+      "plain": [
+        "someone shows the model something it has never seen",
+        "a photo of a cat sent to a fish sorter",
+        "make it say I do not know when the input is strange"
+      ],
+      "definition": "An input unlike anything the model saw in training, such as a photo of a boot sent to a model that only knows fish. Models often answer such inputs confidently and wrongly, so they need a way to decline.",
+      "sentence": "The crab was an out-of-distribution input, and the model still called it a mackerel with 97 percent confidence.",
+      "method": "Detect inputs unlike the training examples, answer \"not sure\" for those instead of guessing, and log them for a person to review.",
+      "prompt": "Add an \"I don't know this\" answer to our fish sorter (PyTorch, six species, camera over a belt). Gloves, ice and crabs keep landing on the belt, and each one is called a species. Write a check for out-of-distribution input based on distance to the training embeddings, choose the threshold so that at most 2 percent of real fish are rejected, and test it on the folder odd_things/. Save every rejected photo with its score.",
+      "use": "code",
+      "asks": [
+        "self driving car meets a horse carriage for the first time",
+        "plant app names my shoe a cactus with 98 percent",
+        "how can i make it admit that this picture is nothing it knows",
+        "someone typed klingon into our support form"
+      ],
+      "listed": [
+        "https://neelnanda.io/mechanistic-interpretability/glossary"
+      ]
+    },
+    {
+      "title": "Domain adaptation",
+      "aka": [],
+      "plain": [
+        "make a model trained on one kind of data work on a similar kind",
+        "it learned from studio photos but mine are from a phone",
+        "move it from quiet office calls to noisy outdoor ones"
+      ],
+      "definition": "Adjusting a model that learned from one kind of data so that it works on a related kind, such as from quiet studio speech to noisy street recordings, often with few labeled examples from the new setting.",
+      "sentence": "The model learned from hospital X-rays, so it needs domain adaptation before it reads images from our mobile clinic.",
+      "method": "Name how the new data differs from the data the model learned from, adapt the model to the new setting, and report scores for both settings.",
+      "prompt": "A speech-to-text model trained on quiet office calls gets 6 percent of words wrong there and 31 percent wrong on our snowplow crews' radio. We have 60 hours of radio audio, of which 2 hours are typed out. Propose a domain adaptation plan in three steps, cheapest first. For each step say what we do with the typed and the untyped hours, what improvement would count as success, and how we make sure that office calls do not get worse.",
+      "use": "chat",
+      "asks": [
+        "american accent recognizer struggles with scottish callers",
+        "trained on amazon reviews and i need it for medical notes",
+        "video game streets to real streets for a car",
+        "reuse last years factory camera model in the new plant"
+      ],
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Decision boundary",
+      "aka": [],
+      "plain": [
+        "the line where the model changes its mind",
+        "where does it switch from yes to no",
+        "draw a map of which answer it gives where"
+      ],
+      "definition": "The line or surface where a classifier switches from one answer to another. A simple model draws a straight one, a flexible model a curved one. Data that a straight line can split is called linearly separable.",
+      "sentence": "Plot the decision boundary, because I want to see why a 12 kilo dog falls on the wrong side.",
+      "method": "Draw the region where each answer wins using two inputs, mark the examples near the dividing line, and explain what would tip each one over.",
+      "prompt": "Plot the decision boundary of logistic regression, a depth-4 decision tree and k-nearest neighbors (k=5), side by side with the same axes. Data: eggs.csv with length_mm, weight_g and species (duck or goose). Color the background by predicted species, draw the real eggs as dots, circle the wrong ones. scikit-learn and matplotlib.",
+      "use": "code",
+      "asks": [
+        "plot the regions colored by predicted class",
+        "why do two nearly identical applicants get opposite outcomes",
+        "my border is wiggly like a coastline is that bad",
+        "at which weight does it stop saying cat and start saying dog"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Model pipeline",
+      "aka": [
+        "Machine learning pipeline",
+        "ML pipeline"
+      ],
+      "plain": [
+        "put cleaning and training and predicting into one chain",
+        "run all the steps in the right order with one command",
+        "same steps for new data as for old data"
+      ],
+      "definition": "A fixed chain of steps, such as filling gaps, scaling, encoding and the model itself, that is trained, tested and used as one unit. People also use the name for the whole workflow, from raw data to a running service.",
+      "sentence": "Put the scaler inside the model pipeline, otherwise it peeks at the test folds.",
+      "method": "Bundle every preparation step and the model into one object, fit it only on training data, and apply the same object to new data.",
+      "prompt": "My notebook predicts canceled van rentals with scikit-learn. It scales all rows, picks the 20 best of 300 columns on all rows, and only then cross-validates a logistic regression: accuracy 0.93. Rebuild it as one model pipeline (StandardScaler, SelectKBest, classifier), so that every step is refitted inside each of the 5 folds. Print the old and the new score, and explain the gap in two sentences. Then tune the number of columns with GridSearchCV over the whole pipeline.",
+      "use": "code",
+      "asks": [
+        "my notebook has forty cells and i forget which to run first",
+        "predictions crash on a column the scaler never saw",
+        "save everything as a single file for the web app",
+        "scaling before cross validation gives me weirdly high scores"
+      ]
+    },
+    {
+      "title": "Retraining",
+      "aka": [
+        "Model refresh"
+      ],
+      "plain": [
+        "teach the model again with fresh data",
+        "the old predictions got worse so update it",
+        "train it once more on what happened lately"
+      ],
+      "definition": "Training an existing model again, usually with more recent examples, so that it catches up with a world that has changed. It can follow a calendar, or start when measured quality falls below an agreed limit.",
+      "sentence": "The last retraining made things worse, because a week of duplicated orders had slipped into the new data.",
+      "method": "Update the model on recent, checked data, compare it with the current one on the same recent test period, and keep whichever does better.",
+      "prompt": "Our demand model for instant noodles missed by 8% on average in spring. For the last six weeks the miss has been 9, 9, 11, 12, 14 and 14%. A new spicy flavor launched in week three. Should we schedule a retraining now, wait, or fix something else first? Give a decision rule with a number in it, the check on the new data, and how we go back if the new model is worse.",
+      "use": "chat",
+      "asks": [
+        "our sales predictor was fine in spring and keeps missing now",
+        "how often should i refit this thing, monthly or when it slips",
+        "new products came out and the ai has never heard of them",
+        "swap the current version for a newer one safely"
+      ]
+    },
+    {
+      "title": "Training set",
+      "aka": [
+        "Training data"
+      ],
+      "plain": [
+        "the examples the computer learns from",
+        "the pile of past cases used for teaching",
+        "what data did this model study"
+      ],
+      "definition": "The part of the data a model actually learns from. Its gaps and mistakes become the model's gaps and mistakes, and a good score on it proves little, because the model has already seen the answers.",
+      "sentence": "There isn't one photo taken at night in the training set, so of course it fails after sunset.",
+      "method": "Describe what the examples used for learning contain, what is missing or overrepresented, and which situations the model will therefore handle badly.",
+      "prompt": "Here is our training set for spotting loose rock in a stone quarry: 6,200 photos, 95 percent taken between 10 a.m. and 3 p.m., all of the north wall, two cameras, no rain, 310 showing loose rock. What will the model be blind to? Rank the gaps by danger, say which 300 photos to collect next month, and name any gap that extra photos cannot fix. A safety engineer makes the final call, so mark what must go to them.",
+      "use": "chat",
+      "asks": [
+        "which photos should i feed it first",
+        "does it know about 2025 or is that missing from what it read",
+        "our model never saw a wheelchair because no picture had one",
+        "how many rows do i need to teach it"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.lightly.ai/glossary/optimization-algorithms"
+      ]
+    },
+    {
+      "title": "Validation set",
+      "aka": [
+        "Dev set",
+        "Development set"
+      ],
+      "plain": [
+        "practice exam used while we are still making changes",
+        "data for comparing versions before the final check",
+        "examples for choosing which settings to keep"
+      ],
+      "definition": "Data kept out of training and used during development to compare versions and choose settings. Because you look at it again and again, its score slowly becomes too hopeful, so a separate test set is needed at the end.",
+      "sentence": "Pick the threshold on the validation set, and keep your hands off the test set until Friday.",
+      "method": "Make every choice of setting and version on data held apart from training, and save a separate untouched part for the final score.",
+      "prompt": "Look at train.py. I suspect that we choose the best epoch and the alarm threshold on the test data. Move both choices to a validation set: split 70/15/15 by vessel, so no ship appears in two parts, and save the lists of ship IDs to splits.json. Evaluate the test part once, at the end, behind a --final flag. Show me the old and the new final score, and explain in two sentences why the new one may be lower.",
+      "use": "code",
+      "asks": [
+        "i keep checking the same 500 rows to pick the best version okay",
+        "how do i choose the learning rate without touching the final exam",
+        "rehearsal before opening night for my model",
+        "score to watch while i adjust things"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Test set",
+      "aka": [
+        "Held-out test set",
+        "Out-of-sample data"
+      ],
+      "plain": [
+        "the final exam the model never studied for",
+        "data locked away until the very end",
+        "one honest check on examples it has not seen"
+      ],
+      "definition": "Data kept apart until the very end and used once to estimate how a finished model will do on new cases. If you tune the model after seeing this score, it stops being an honest measurement.",
+      "sentence": "Nobody opens the test set until the model is frozen, and that includes me.",
+      "method": "Keep one part of the data untouched until every choice is made, measure on it once, and report that number even if it disappoints.",
+      "prompt": "Six people keep trying new models on all 2,400 of our clock movement recordings. Write house rules for a test set of 400: how to choose them fairly, where to keep them, who may run the final check, how often, and what happens when someone peeks. One line per rule, with the reason, for volunteers who have never trained a model.",
+      "use": "chat",
+      "asks": [
+        "i peeked at the last batch and adjusted twice did i ruin it",
+        "what number do i put in the paper",
+        "surprise quiz with rows the model never met",
+        "how do i prove to my client that it works on fresh orders"
+      ]
+    },
+    {
+      "title": "Train-test split",
+      "aka": [
+        "Data split",
+        "Train-validation-test split"
+      ],
+      "plain": [
+        "keep some examples back to check it later",
+        "divide my rows into learning rows and checking rows",
+        "how much data should I hold back"
+      ],
+      "definition": "Dividing data into separate parts: one for learning, one for checking, and often a third for choosing settings. Keep related rows in the same part, and put the latest dates in the checking part when you forecast.",
+      "sentence": "Do the train-test split by animal, not by visit, or the same dog ends up on both sides.",
+      "method": "Divide the data into separate learning and checking parts, keep related records in the same part, respect time order, and report the size of each.",
+      "prompt": "visits.csv has 7,300 vet visits for 1,900 animals over four years, and the goal is to predict next month's no-shows. Write split.py with pandas: a train-test split by date (last six months as test), plus a second version grouped by animal_id. Fix the random seed, print rows, animals and no-show rate per part, and fail loudly if an animal crosses sides in the grouped version. Which version matches the goal better? Answer in the docstring.",
+      "use": "code",
+      "asks": [
+        "is 80 20 a good rule",
+        "same patient ended up on both sides",
+        "should i shuffle or cut by date for sales data",
+        "scikit command to slice my table in two",
+        "how much do i set aside from 1000 rows"
+      ]
+    },
+    {
+      "title": "Stratified split",
+      "aka": [
+        "Stratified train-test split"
+      ],
+      "plain": [
+        "keep the same mix of yes and no in both parts",
+        "make sure the rare cases end up in the test too",
+        "divide the data fairly by group share"
+      ],
+      "definition": "Dividing data into training and test parts so that each part has the same share of every class. It matters most when one class is rare, since a purely random cut can leave almost none of it for testing.",
+      "sentence": "Use a stratified split here; the last random one left us two positives in the whole test set.",
+      "method": "Divide the data so that every part keeps the same class shares as the whole, then print the counts to prove it.",
+      "prompt": "In pandas and scikit-learn, make a stratified split of 1,000 security guard shift reports, of which 40 are marked \"incident\". 80% for training, 20% for testing, fixed random seed. Print a small table of counts and raise an error unless it shows 32 incidents in 800 rows and 8 in 200.",
+      "use": "code",
+      "asks": [
+        "only 4 percent of my rows are fraud and my holdout got none",
+        "each fold gives me a wildly different recall",
+        "cut my records 80 20 without messing up the balance",
+        "one disease type vanished from my validation file"
+      ],
+      "source": "https://scikit-learn.org/stable/modules/cross_validation.html"
+    },
+    {
+      "title": "Group split",
+      "aka": [
+        "Grouped split",
+        "Group k-fold"
+      ],
+      "plain": [
+        "do not put the same customer in training and in the test",
+        "keep all rows from one person together",
+        "test it on people it has never met"
+      ],
+      "definition": "Dividing data so that all rows from one customer, patient, site or device land on the same side. This shows how the model does on new ones. In cross-validation the same idea is called group k-fold.",
+      "sentence": "Do the group split by household first, or half the families will sit on both sides.",
+      "method": "Keep all rows that belong to the same person, place or device on one side of the split, and confirm that no group appears twice.",
+      "prompt": "An oyster farmer has 6,000 photos from 75 cages, 80 per cage, labeled healthy or damaged. A random split gave 97% accuracy, a group split by cage gave 81%. Which figure should we expect on a new cage, and why? How many cages and photos go to each side at 80/20?",
+      "use": "chat",
+      "asks": [
+        "ten scans per patient and my score looks too good",
+        "same house appears on both sides of my divide",
+        "photos from one camera leak into the evaluation",
+        "it memorizes individual shoppers and flops on newcomers"
+      ],
+      "source": "https://scikit-learn.org/stable/modules/cross_validation.html"
+    },
+    {
+      "title": "Time-based split",
+      "aka": [
+        "Temporal split",
+        "Chronological split",
+        "Out-of-time validation"
+      ],
+      "plain": [
+        "train on the past and test on the later months",
+        "never let it learn from the future",
+        "hold back the most recent weeks for checking"
+      ],
+      "definition": "Dividing dated data at a point in time, so the model learns from earlier records and is tested on newer ones. That copies real use, where tomorrow is unknown, and exposes models that age badly.",
+      "sentence": "Random folds gave us 0.90, a time-based split gave 0.74, and live results came in at 0.73.",
+      "method": "Put older records in training and the newest in the test, leave a gap as long as the prediction window, and never shuffle across the cut.",
+      "prompt": "Write a pandas function split(df, cutoff, gap_days=7) for a tea grower who predicts frost seven days ahead from daily weather records covering 36 months. It makes a time-based split at the cutoff date, here after month 30, and drops the final 7 training days, because their labels already look into the test period. Assert that the latest label date in training falls before the first test day. Unit test it on a made-up table of 40 days with its own cutoff.",
+      "use": "code",
+      "asks": [
+        "random shuffling of my sales history feels like cheating",
+        "how would this have done last winter if i had it then",
+        "my churn model looks amazing offline and poor live",
+        "which months do i lock away before i build"
+      ]
+    },
+    {
+      "title": "Cross-validation",
+      "aka": [
+        "k-fold cross-validation"
+      ],
+      "plain": [
+        "check the model several times on different parts of the data",
+        "I have too few rows to waste any on testing",
+        "take turns holding out each slice"
+      ],
+      "definition": "Checking a model several times, each time holding out a different slice of the data, then averaging the scores. With k equal slices it is k-fold; holding out one example at a time is leave-one-out (LOOCV).",
+      "sentence": "With only 140 plots, use cross-validation, because one lucky split could fool us.",
+      "method": "Check the model several times, holding out a different slice each time, and report the average score together with how much it varies.",
+      "prompt": "I only have 140 rows (soil.csv, one per garden plot, 28 community gardens) and a ridge model that predicts potato yield. Use 5-fold cross-validation in scikit-learn with GroupKFold, so plots from one garden stay together. Put the scaling step inside the pipeline. Report the mean error in kilos, the spread across folds, and the worst fold with its gardens. Then tell me honestly whether 140 rows are enough to trust the difference between this and simply predicting the average.",
+      "use": "code",
+      "asks": [
+        "score jumps from 70 to 85 depending on which rows i hide",
+        "only 120 patients so every row counts",
+        "do five rounds and take the mean",
+        "my result was lucky how do i get a steadier number"
+      ],
+      "caution": "If you also tune settings, do it inside each round (nested cross-validation), or the score comes out too hopeful.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Overfitting",
+      "aka": [],
+      "plain": [
+        "it memorized the examples instead of learning the idea",
+        "perfect on old data and terrible on new data",
+        "like a student who learned the practice test by heart"
+      ],
+      "definition": "When a model learns the quirks and accidents of its training examples instead of the general pattern. It scores very well on data it has seen and much worse on data it has not.",
+      "sentence": "It knows every photo we trained it on and fumbles every new one, which is overfitting, not talent.",
+      "method": "Compare scores on seen and unseen data after each change, and if the gap grows, simplify the model, add data or stop training sooner.",
+      "prompt": "99 percent on training photos, 63 percent on validation photos: my PyTorch roof tile grader smells of overfitting. First check for near-duplicate photos across the two folders. Then try one remedy at a time, flips and brightness changes, weight decay, a smaller network, and give me a table of both scores after each.",
+      "use": "code",
+      "asks": [
+        "100 percent on homework and 60 on the exam",
+        "my curve goes through every single dot and looks crazy",
+        "model remembers customer names and fails on new customers",
+        "training loss falls while the other one climbs",
+        "how do i stop it from cramming"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.knime.com/blog/data-science-glossary"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Analysis mistakes"
+        }
+      ]
+    },
+    {
+      "title": "Underfitting",
+      "aka": [],
+      "plain": [
+        "the model is too simple to get it",
+        "bad on old data and new data alike",
+        "it has not learned enough yet"
+      ],
+      "definition": "When a model is too simple, or has trained too little, to catch the real pattern. It does badly even on the examples it learned from, which is how you tell it apart from overfitting.",
+      "sentence": "It can't even predict last month's loads, so this is underfitting, and more data won't save it.",
+      "method": "If the score is poor on the training examples too, give the model better inputs, more capacity or more training before collecting extra data.",
+      "prompt": "Underfitting or something else? My straight-line model predicts noise levels in a stadium tunnel from crowd size. Average error is 9 decibels on the data it learned from and 9.4 on new matches. The noise shoots up in the ten minutes before kickoff, and the model has no idea what time it is. Tell me what the two error numbers say, three fixes in the order you would try them, and how I will know when I have gone too far the other way.",
+      "use": "chat",
+      "asks": [
+        "straight line through data that is clearly curved",
+        "even on the practice rows it gets half wrong",
+        "both scores are stuck at 55 percent",
+        "do i need a bigger network or more epochs",
+        "my forecast is basically the average every time"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Generalization",
+      "aka": [],
+      "plain": [
+        "will it still work on things it has not seen before",
+        "works for new customers and not just the old ones",
+        "does the lesson carry over to fresh cases"
+      ],
+      "definition": "How well a model performs on new data rather than on the examples it learned from. The difference between the two scores is the generalization gap; a small one suggests real learning, not memorizing.",
+      "sentence": "I don't care about the training score; show me generalization to a clinic it has never seen.",
+      "method": "Test on new cases that differ in the ways real use will differ, and report how much worse the result is than on familiar data.",
+      "prompt": "A model that reads water meters from photos was built in one apartment block and scores 96 percent on other photos from that same block. Beatriz wants to use it across the whole city. Design a cheap test of its generalization with 300 new photos. Say how to pick buildings, light, meter types and phones, what drop in score to expect, and at which score we should not launch. Flag anything that 300 photos cannot tell us.",
+      "use": "chat",
+      "asks": [
+        "trained in berlin will it be any good in madrid",
+        "my kid can do the worksheet but not the same sum in a story",
+        "passes on our data and i am nervous about launch",
+        "how far can i trust it with people it never met"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Bias-variance tradeoff",
+      "aka": [
+        "Bias-variance dilemma"
+      ],
+      "plain": [
+        "too stubborn or too jumpy",
+        "find the middle between ignoring the data and chasing every dot",
+        "why a fancier model sometimes does worse"
+      ],
+      "definition": "The balance between two kinds of error. High bias means a model too rigid to follow the pattern; high variance means one so sensitive that it changes with every new sample. Reducing one often increases the other.",
+      "sentence": "The bias-variance tradeoff is why the wiggly curve loses to the boring one on next month's data.",
+      "method": "Try a simple, a medium and a flexible version, compare their errors on seen and new data, and choose the one with the lowest error on new data.",
+      "prompt": "Teach me the bias-variance tradeoff with something I can drag. One HTML page, no libraries: 30 noisy points along a gentle curve, a slider for polynomial degree from 1 to 15, and a \"new sample\" button that draws fresh points. Keep the last ten fitted curves as faint lines, so I can see the straight line barely move while the degree 12 curve jumps around. Show the error on these points and on hidden points as two numbers.",
+      "use": "code",
+      "asks": [
+        "simple model misses the same way each time and the complex one scatters everywhere",
+        "dart throws that are tight but left versus scattered around the middle",
+        "how flexible should my curve be",
+        "each retrain gives wildly different forecasts"
+      ],
+      "caution": "Very large neural networks do not always follow this simple picture, so measure instead of assuming.",
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf",
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ]
+    },
+    {
+      "title": "Regularization",
+      "aka": [],
+      "plain": [
+        "punish the model for being too complicated",
+        "keep it simple so it does not memorize",
+        "put a brake on wild guesses"
+      ],
+      "definition": "Any technique that holds a model back from becoming too complex, such as penalizing large weights or randomly switching off parts during training (dropout). It gives up a little accuracy on known data to do better on new data.",
+      "sentence": "Add some regularization before you add more layers, because it is already memorizing serial numbers.",
+      "method": "Add a penalty or limit that keeps the model simple, try several strengths, and keep the one that scores best on unseen data.",
+      "prompt": "Explain what each kind of regularization in this training script does, then test whether we need it: weight decay 0.1, dropout 0.5 and label smoothing 0.1, all copied from a blog. Our data is small: 3,100 sonar clips, eight classes. Run four versions, one with nothing and one for each setting alone, same seed and same epochs. Report training and validation accuracy for each, then suggest one combined setting with your reasoning. Script: [paste train.py]",
+      "use": "code",
+      "asks": [
+        "weights are exploding into the thousands",
+        "dropout or weight decay which one",
+        "my model is showing off with too many wiggles",
+        "how do i make it prefer an easy explanation",
+        "add a fine for complexity to the loss"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Early stopping",
+      "aka": [],
+      "plain": [
+        "quit training when it stops getting better",
+        "it was best at round twelve and then got worse",
+        "do not let it practice too long"
+      ],
+      "definition": "Ending training once the score on held-out data stops improving, and keeping the best version seen so far. It saves time and prevents the model from starting to memorize the training examples.",
+      "sentence": "Turn on early stopping with a patience of five, so we don't pay for thirty useless epochs.",
+      "method": "Check the score on held-out data after every round, stop when it has not improved for several rounds, and restore the best version.",
+      "prompt": "Add early stopping to trainer.py: watch validation loss, wait 5 epochs without an improvement of at least 0.001, then reload the best weights. Log the epoch and the reason. Write two pytest cases with fake loss lists, one that should stop early and one that should run to the end.",
+      "use": "code",
+      "asks": [
+        "should i run all 100 epochs or stop at 30",
+        "patience setting in keras what does it do",
+        "val loss went down then up",
+        "wasting gpu hours after it peaked",
+        "keep the checkpoint from the best epoch"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://developers.google.com/machine-learning/glossary/fundamentals"
+      ]
+    },
+    {
+      "title": "Data leakage",
+      "aka": [],
+      "plain": [
+        "the answers slipped into the practice material",
+        "the score is too good to be true",
+        "the model saw information it would not have in real life"
+      ],
+      "definition": "When information that should be unavailable slips into training or testing, such as copies of the same item on both sides or facts from the future. Scores look excellent, then collapse in real use.",
+      "sentence": "A 98 percent score on day one means data leakage until you prove otherwise.",
+      "method": "Remove duplicates across the splits, use only information known at prediction time, fit all preparation steps on training data alone, and recheck the score.",
+      "prompt": "My model predicts which ferry crossings will be canceled and scores 0.99 AUC, which I don't believe. Go through pipeline.ipynb looking for data leakage. Check: rows for the same crossing in both splits, columns filled in after the decision (refund_total, crew_sent_home), scaling fitted before the split, and a random split of time-ordered data. For each problem, show the line, why it leaks, and the fix. Then rerun and print the old and new scores.",
+      "use": "code",
+      "asks": [
+        "99.8 percent accuracy on the first try smells fishy",
+        "same photo appears in both folders",
+        "i scaled the whole table before dividing it",
+        "model used tomorrows price to guess todays",
+        "amazing in the lab and useless in the clinic"
+      ],
+      "caution": "The same words also mean private data escaping from an organization, so say which one you mean.",
+      "listed": [
+        "https://scikit-learn.org/1.7/glossary.html"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Analysis mistakes"
+        }
+      ]
+    },
+    {
+      "title": "Target leakage",
+      "aka": [
+        "Label leakage"
+      ],
+      "plain": [
+        "one column quietly gives away the answer",
+        "a clue that is only filled in after the fact",
+        "the model is cheating with a giveaway field"
+      ],
+      "definition": "A kind of data leakage where one input secretly contains the answer, often because it is filled in after the outcome is known. A \"refund issued\" column, for example, gives away which orders were returned.",
+      "sentence": "The \"final invoice\" column is target leakage, because it only exists once the job is done.",
+      "method": "For every input, ask when its value becomes known, and drop any that is filled in or changed after the outcome.",
+      "prompt": "I want to predict, on the day of booking, which rented picnic tables will come back damaged. Check my columns for target leakage: booking date, event type, guests, delivery distance, deposit, deposit returned, cleaning hours, driver notes, past bookings. For each one: when is it known, and should I keep, drop or fix it?",
+      "use": "chat",
+      "asks": [
+        "predicting who will cancel and there is a column called cancellation fee",
+        "discharge date tells it who survived",
+        "one field has all the importance and it seems too easy",
+        "account closed flag sits in my inputs"
+      ],
+      "listed": [
+        "https://alignlist.com/glossary"
+      ]
+    },
+    {
+      "title": "Hyperparameter",
+      "aka": [],
+      "plain": [
+        "a setting you choose before the training starts",
+        "the knobs on the outside of the model",
+        "how deep or how fast or how long should it learn"
+      ],
+      "definition": "A setting that people choose before training, such as how fast the model learns or how deep a tree may grow. The model's own parameters, in contrast, are learned from the data.",
+      "sentence": "Tree depth is a hyperparameter, so you decide it; the split points are what the model learns.",
+      "method": "List every setting that is chosen by hand before training, give its current value and a sensible range, and name the few that matter most.",
+      "prompt": "Find every hyperparameter that is typed straight into train.py (learning rate, batch size, depth, dropout, thresholds) and move it into config.yaml, with a short comment on what happens if it is too high or too low. Keep today's values as defaults, and let me override any of them on the command line. Behavior must not change.",
+      "use": "code",
+      "asks": [
+        "how many trees and how deep should i pick",
+        "what is a sensible learning rate or batch size",
+        "numbers i have to type in before pressing run",
+        "which values does the network learn and which do i decide"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/fundamentals",
+        "https://www.knime.com/blog/data-science-glossary"
+      ]
+    },
+    {
+      "title": "Hyperparameter tuning",
+      "aka": [
+        "Hyperparameter optimization",
+        "Hyperparameter sweep"
+      ],
+      "plain": [
+        "try many settings and keep the best ones",
+        "find the right knobs for my model",
+        "run it over and over with different options until it improves"
+      ],
+      "definition": "Searching for the settings that make a model perform best, by training many versions with different values and comparing them on validation data. Each extra trial also raises the chance that the winner was merely lucky.",
+      "sentence": "Save the hyperparameter tuning for last, because better labels will buy us more than a better learning rate.",
+      "method": "Try a limited number of setting combinations, compare them on validation data only, record every trial, and confirm the winner with a different random seed.",
+      "prompt": "Set up hyperparameter tuning for our LightGBM model with Optuna. Budget: 60 trials or two hours, whichever comes first, on one laptop. Tune only learning rate, number of leaves, and minimum rows per leaf. Score by mean absolute error with time-ordered folds. Save trials to SQLite so we can resume, stop hopeless trials early, then retrain the best three with five seeds each. If they beat the defaults by less than 1 percent, say so and keep the defaults.",
+      "use": "code",
+      "asks": [
+        "i change the depth by hand and it takes all day",
+        "optuna or wandb to hunt for better values",
+        "improve my score without new data",
+        "leave it overnight testing 200 configurations",
+        "which options matter most for my forest"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://assets.cambridge.org/97810093/89433/index/9781009389433_index.pdf"
+      ]
+    },
+    {
+      "title": "Grid search and random search",
+      "aka": [
+        "Grid search",
+        "Random search"
+      ],
+      "plain": [
+        "try every mix of settings or just pick some by chance",
+        "test all the combinations on my list",
+        "cheapest way to find good settings"
+      ],
+      "definition": "Two ways to look for good settings. Grid search tries every combination from a fixed list; random search samples combinations by chance, which usually finds good values sooner when only a few settings matter.",
+      "sentence": "Grid search with five values for each of five settings means 3,125 runs, so use random search with sixty.",
+      "method": "Compare trying every listed combination with sampling the same number of combinations at random, keep the computing budget equal, and report which found better settings.",
+      "prompt": "Compare grid search and random search on the same budget of 36 runs. Model: scikit-learn's random forest; data: deliveries.csv, predicting minutes late. Tune max_depth, min_samples_leaf and max_features. The grid uses fixed values, the random version uses ranges. Plot the best score so far against the number of runs, both lines on one chart. Finish with the winning settings and one sentence on where the loser wasted its runs.",
+      "use": "code",
+      "asks": [
+        "five learning rates times six depths times four sizes is too many runs",
+        "should i roll dice instead of checking every box",
+        "two for loops over all the parameters",
+        "my table of settings takes three days to finish"
+      ]
+    },
+    {
+      "title": "Bayesian optimization",
+      "aka": [],
+      "plain": [
+        "use past tries to guess the smartest next try",
+        "each test is expensive so choose it carefully",
+        "find the best recipe in very few attempts"
+      ],
+      "definition": "A way to find the best settings when every trial is slow or costly. It builds a model of past results, then picks the next trial where a better result looks likely or the uncertainty is greatest.",
+      "sentence": "Each growing cycle takes three weeks, so Bayesian optimization picks the next recipe, not me.",
+      "method": "Use the results so far to choose the next trial, balance promising areas with unexplored ones, and stop when the expected gain becomes small.",
+      "prompt": "Hiroshi grows oyster mushrooms and can test one growing recipe at a time. Three dials: straw moisture (55 to 75 percent), room temperature (14 to 24 C), and fresh air changes per hour (2 to 8). Results so far are in trials.csv, nine rows with yield in kilos. Write a small Python script using Bayesian optimization with a Gaussian process from scikit-learn. It should suggest the next recipe, show the expected yield with its uncertainty, and say whether it is exploring or refining.",
+      "use": "code",
+      "asks": [
+        "each run costs 200 dollars so i get only 15",
+        "baking cookies and choosing the next temperature smartly",
+        "optuna suggests the next setting how does it know",
+        "tune the coffee roaster with a dozen test roasts"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/"
+      ]
+    },
+    {
+      "title": "Automated machine learning",
+      "aka": [
+        "AutoML"
+      ],
+      "plain": [
+        "let software choose and tune the model for me",
+        "I have a spreadsheet and no data scientist",
+        "try lots of models by itself and keep the winner"
+      ],
+      "definition": "Tools that try many models, input preparations and settings automatically and keep the best scorer. They save expert time, but a person still has to define the goal, supply clean data and check the result.",
+      "sentence": "Run AutoML overnight as a baseline, and we'll see whether our hand-built model even beats it.",
+      "method": "Try several model types and settings automatically within a time limit, compare them fairly on held-out data, and explain the winner in plain words.",
+      "prompt": "Use AutoML to get a baseline before I spend weeks on this. Data: bookings.csv, 11,000 tutoring lessons, predict canceled (yes or no). Use AutoGluon with a 20-minute limit, hold out the most recent two months, and exclude the columns refund and cancel_reason. Show the leaderboard, the score of a simple logistic regression beside it, and the size and speed of the winner. Then list the five columns the winner leans on most, so I can check that they make sense.",
+      "use": "code",
+      "asks": [
+        "upload a csv and get a predictor without coding",
+        "small charity wants forecasts and has no budget for experts",
+        "google tool that tries everything while i sleep",
+        "is there a button that builds the whole pipeline"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ]
+    },
+    {
+      "title": "Model selection",
+      "aka": [],
+      "plain": [
+        "which of these models should we go with",
+        "compare the candidates and pick one fairly",
+        "choose between a simple one and a complicated one"
+      ],
+      "definition": "Choosing between candidate models using evidence from validation data, together with practical needs such as speed, cost and how easily the decisions can be explained. The highest score does not always win.",
+      "sentence": "For model selection I'd take the slightly weaker one, because the crew can read its rules on a card.",
+      "method": "Compare the candidates on the same held-out data, add speed, cost and ease of explanation, and recommend one with the reasons and tradeoffs.",
+      "prompt": "Model selection for a device that warns a crane operator of dangerous gusts. A: catches 94 of 100, 30 false alarms a week, needs internet. B: catches 91, 6 false alarms, runs on the crane. C: catches 96, 45 false alarms, runs on the crane, nobody can explain it. Which would you pick, and what single extra fact could change your mind? Put the comparison in a table and list what a safety engineer must approve first.",
+      "use": "chat",
+      "asks": [
+        "random forest got 91 and the plain formula got 90 which do i ship",
+        "three candidates and one must go live on monday",
+        "is the slower more accurate one worth it",
+        "how do statisticians decide with aic or bic"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://www.kdnuggets.com/?p=142134"
+      ]
+    },
+    {
+      "title": "Ablation study",
+      "aka": [
+        "Ablation",
+        "Ablation test",
+        "Run an ablation",
+        "Ablate it"
+      ],
+      "plain": [
+        "take one piece out and see if it still works",
+        "which part is actually doing the work",
+        "remove things one by one to find out what matters"
+      ],
+      "definition": "An experiment that removes or switches off one part at a time and measures the change. It shows which parts really help and which only add cost or complexity, in a model, a prompt or a product.",
+      "sentence": "Run an ablation on that prompt, because I bet half of those twelve rules do nothing.",
+      "method": "Remove one part at a time, keep everything else the same, measure the effect, and report which parts can go without harm.",
+      "prompt": "My system prompt for a homework helper has grown to nine rules, and the last version was too long. Plan an ablation study: 40 fixed test questions, the full prompt as the baseline, then nine versions with one rule removed each time. Tell me how to score answers without knowing which version wrote them, how big a drop counts as real with only 40 questions, and what to do about rules that matter only together. End with a table that I can fill in. The rules: [paste your nine rules]",
+      "use": "chat",
+      "asks": [
+        "we added four tricks and have no idea which one helped",
+        "reviewer asks for a table without each component",
+        "drop the examples from my prompt and see if quality falls",
+        "bake the cake without vanilla to learn if anyone notices"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Experiment tracking",
+      "aka": [
+        "Run tracking"
+      ],
+      "plain": [
+        "write down every training try with its settings and score",
+        "a lab notebook for models",
+        "remember which version gave the good result"
+      ],
+      "definition": "Keeping a record of each training run: its settings, data version, code version, random seed and results. Later you can compare runs fairly, repeat a good one and see what actually changed.",
+      "sentence": "Without experiment tracking we argued for an hour about which run used the cleaned labels.",
+      "method": "Log the settings, data version, code version, seed and scores of every run in one table, and mark anything unknown instead of guessing.",
+      "prompt": "Turn my messy notes into an experiment tracking table.\n\"mon: lr 0.001, batch 32, old file, 81.0. mon late: batch 64, 79.2, think it was the old file. wed: lr 0.0003, batch 32, cleaned file, 83.5. thu: same as wed but 82.1??\"\nColumns: run, learning rate, batch, data, seed, accuracy, open question. Write \"not recorded\" where I left something out. Then tell me which pairs of runs differ in only one thing, and what Thursday suggests about luck.",
+      "use": "chat",
+      "asks": [
+        "i got 83 percent on tuesday and cannot get it again",
+        "twelve folders called final and no idea which is which",
+        "what did we change between those two attempts",
+        "my teammate wants to repeat what i did last month"
+      ]
+    },
+    {
+      "title": "Reproducibility",
+      "aka": [
+        "Computational reproducibility"
+      ],
+      "plain": [
+        "get the same result again from the same files",
+        "why does my chart change every time I run it",
+        "make sure someone else can repeat this analysis"
+      ],
+      "definition": "Getting the same result again from the same data, code and settings, so that others can check the work. It differs from replicability, which means getting a similar result from a new study with new data.",
+      "sentence": "Check reproducibility first: can Hana run your folder on a clean laptop and get the same table?",
+      "method": "Fix the random seeds, record versions, data files and settings, and write the exact steps, so that another person gets the same numbers.",
+      "prompt": "A reviewer could not get the numbers in our sleep study paper from the files we sent. Improve its reproducibility without changing the analysis: pin the R package versions, set every random seed, replace paths like C:/Users/Desmond with relative ones, and add a single command that goes from raw CSV to all four tables. Then compare each table with the published one and list any cell that differs. Write the README for a psychologist who has never opened this project.",
+      "use": "code",
+      "asks": [
+        "my colleague runs my notebook and gets other numbers",
+        "set the random seed or it never matches",
+        "my professor wants code and data so she can check",
+        "versions of packages changed and the figure is different",
+        "paper results nobody can get again"
+      ],
+      "listed": [
+        "https://forrt.org/glossary/english/",
+        "https://masakhanehubnlp.github.io/MasakhanePlaybook/playbook/glossary"
+      ],
+      "also": [
+        {
+          "field": "psychology",
+          "topic": "Evidence and statistics"
+        },
+        {
+          "field": "data",
+          "topic": "Sharing and documenting"
+        },
+        {
+          "field": "research",
+          "topic": "Papers, journals and publishing"
+        }
+      ]
+    }
+  ]
+}

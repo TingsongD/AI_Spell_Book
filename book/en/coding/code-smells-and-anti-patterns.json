@@ -1,0 +1,852 @@
+{
+  "topic": "Code smells and anti-patterns",
+  "art": "grid",
+  "entries": [
+    {
+      "title": "Code smell",
+      "aka": [
+        "bad smell"
+      ],
+      "plain": [
+        "something in this program feels wrong even though it runs",
+        "early hints that a program will be painful to change",
+        "show me the messy spots worth a closer look"
+      ],
+      "definition": "A sign in working code that hints at a deeper design problem, such as a very long function or a rule copied into three files. It is a reason to look closer, not proof of a bug.",
+      "sentence": "That seven-level if statement is a code smell, so let's see what it's hiding before we add another case.",
+      "method": "Point out the parts of my code that hint at deeper design problems, rank them by the trouble they could cause, and change nothing yet.",
+      "prompt": "Review bidding.py for code smells. It is 600 lines of Python that run live sales for an auctioneer, and every new bidding rule takes us a week. Name the five worst. For each, give the lines, the trouble it could cause and the smallest fix. Edit nothing. If something looks odd but is fine, say that too.",
+      "use": "code",
+      "asks": [
+        "list of bad signs in a program",
+        "it works but makes me uneasy",
+        "which parts of this class should be cleaned",
+        "what do reviewers mean when they say something reeks"
+      ],
+      "caution": "A smell is a hint, not a rule. Do not rewrite working code only to make a list shorter.",
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary"
+      ]
+    },
+    {
+      "title": "Duplicated code",
+      "aka": [
+        "copy-paste programming",
+        "code clone",
+        "Remove duplication",
+        "deduplicate code"
+      ],
+      "plain": [
+        "the same lines pasted in several places",
+        "I fixed it here but the bug lives on in another file",
+        "write it once and use it everywhere"
+      ],
+      "definition": "The same logic written in more than one place, often by copying and pasting. When the rule changes, someone must find and fix every copy, and the one they miss becomes a bug.",
+      "sentence": "We found the late fee bug again because of duplicated code: Kwame fixed one copy and nobody knew about the other two.",
+      "method": "Find logic that is written more than once, show me where the copies differ, then move the correct version into one place that everything else calls.",
+      "prompt": "The late fee for rented boats is worked out in three places: invoices.js, reminders.js and LateFeeRow.jsx. I believe they began as one copy. Before you remove the duplicated code, put the three versions side by side and show me where they already disagree, since one may be right and the others stale. Wait for me to choose the correct rule. Then move it into lateFee(daysOverdue, boatSize), call that everywhere, and test 0, 1 and 30 days.",
+      "use": "code",
+      "asks": [
+        "same tax formula in four screens",
+        "copied a function from the other page and tweaked it",
+        "changed the phone format and forgot two spots",
+        "sonar says 12 percent repeated"
+      ],
+      "caution": "Code that looks alike today may change for different reasons tomorrow. Merge it only when it is truly the same rule.",
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://luzkan.github.io/smells"
+      ]
+    },
+    {
+      "title": "Long function",
+      "aka": [
+        "long method"
+      ],
+      "plain": [
+        "one block of instructions that goes on for pages",
+        "I have to scroll forever to see what this part does",
+        "break this giant piece into small named steps"
+      ],
+      "definition": "A function that has grown too big to understand at a glance, usually because it does several jobs in a row. The common cure is to move each job into a small function with a clear name.",
+      "sentence": "Nobody wants to touch that long function, because you have to hold all 340 lines in your head at once.",
+      "method": "Split any function that does several jobs into smaller ones with names that say what each step does. Keep the behavior exactly the same.",
+      "prompt": "checkout() in rentals.php runs 340 lines. It checks the return date of the camping stove, charges the deposit, prints a label and emails the customer. Our newest developer, Shirin, is afraid of this long function. Capture the current output in a few tests before you move a line. Then extract one step at a time, commit after each, and pause so she can read along.",
+      "use": "code",
+      "asks": [
+        "800 lines between the curly braces",
+        "main does load and check and print and mail",
+        "what is a healthy number of lines",
+        "extract pieces out of my checkout routine"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://luzkan.github.io/smells"
+      ]
+    },
+    {
+      "title": "Long parameter list",
+      "aka": [
+        "too many parameters"
+      ],
+      "plain": [
+        "I have to pass eight things in the right order",
+        "so many inputs that I always mix two of them up",
+        "group the inputs that belong together"
+      ],
+      "definition": "A function that needs so many inputs that calls become hard to read and easy to get wrong. Related values can often be grouped into one object, and optional ones given defaults.",
+      "sentence": "This long parameter list is why Eamon passed the price where the duration should go.",
+      "method": "Reduce the number of inputs my functions take by grouping related values into one object, and make any call readable without opening the function.",
+      "prompt": "Every call to this looks like a guessing game:\n\nbook_lesson(\"Eamon\", \"ukulele\", 45, True, None, \"Tue\", False, 30)\n\nIt comes from a tutoring service written in Python 3.12. Fix the long parameter list: group values that belong together in a dataclass, make the rest keyword-only, and give defaults to the two that rarely change. Update every caller, run pytest, and show me the same booking written the new way.",
+      "use": "code",
+      "asks": [
+        "createUser with name email age city zip plan ref",
+        "swapped width and height by mistake",
+        "pass an options object instead",
+        "function call is wider than my monitor"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://luzkan.github.io/smells"
+      ]
+    },
+    {
+      "title": "God object",
+      "aka": [
+        "god class",
+        "blob",
+        "large class",
+        "bloated class"
+      ],
+      "plain": [
+        "one giant piece that knows and controls everything",
+        "every part of the program goes through this one file",
+        "split the thing that does all the jobs"
+      ],
+      "definition": "One object that knows too much or does nearly everything, so most of the program depends on it. Any change is risky, because unrelated jobs are tangled together inside it.",
+      "sentence": "ClinicManager has turned into a god object, and every new feature makes it a little fatter.",
+      "method": "Find the class that does too many unrelated jobs, propose smaller ones with a single job each, and say which piece is safest to move first.",
+      "prompt": "ClinicManager in our C# scheduling app is a god object. In 2,900 lines it holds patient records, the dental hygienists' calendars, text reminders, billing and even the print layout. Plan a split, but don't edit today. I need a table with each proposed class, its one job, the methods and fields that move there, and who would call it. Then choose the piece we should pull out first and defend the choice.",
+      "use": "code",
+      "asks": [
+        "manager class with 5000 lines",
+        "appcontroller does login and pdf and tax",
+        "everybody has merge conflicts in the same class",
+        "where do I begin carving up this monster"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://luzkan.github.io/smells"
+      ]
+    },
+    {
+      "title": "Anemic domain model",
+      "aka": [],
+      "plain": [
+        "classes that only store data and never decide anything",
+        "all the rules sit in giant manager files",
+        "an object full of getters and setters and nothing else"
+      ],
+      "definition": "Martin Fowler's name for a design in which business objects contain only fields with getters and setters, while every rule sits in separate service classes. Nothing stops other code from putting an object into an invalid condition.",
+      "sentence": "Look at Invoice: thirty setters and not one decision, a textbook anemic domain model.",
+      "method": "Move each rule next to the data it protects, replace public setters with methods named after real actions, and refuse changes that break a rule.",
+      "prompt": "Java. IrrigationZone has 22 getters and setters, and ZoneManager holds every rule in 1,200 lines. That's how zone.setValveOpen(true) ran last night with the tank at 6 percent. Fix this anemic domain model for one rule: replace the setter with openValve(), which refuses when the tank is below 20 percent, and update all callers. Then list which other rules belong inside the zone.",
+      "use": "code",
+      "asks": [
+        "anyone can set status to paid without paying",
+        "my Customer file is only properties and CustomerHelper does the thinking",
+        "same check on the balance is repeated in six services",
+        "should the account itself refuse a negative amount"
+      ],
+      "caution": "Plain data with separate functions is fine for simple record keeping and in functional code. It hurts where there are real rules.",
+      "source": "https://www.martinfowler.com/bliki/AnemicDomainModel.html"
+    },
+    {
+      "title": "Data clump",
+      "aka": [],
+      "plain": [
+        "these four values always travel around together",
+        "I keep passing the same little group of numbers",
+        "make one thing out of details that belong together"
+      ],
+      "definition": "A small group of values that keeps showing up together, such as street, city and postal code passed separately to many functions. It usually means a missing type that should hold them as one thing.",
+      "sentence": "Start date, end date and time zone show up in nine functions, so that's a data clump asking for its own type.",
+      "method": "Look for groups of values that are always passed together, give each group its own small type, and put its checks there.",
+      "prompt": "Lat, lng, depthMeters and zoneCode travel together through this whole Go service for a stone quarry. Eleven functions take them one by one, a classic data clump. Create a DrillSite type, put the range checks in its constructor, and change one package at a time, running go test ./... after each. The JSON our API sends must not change.",
+      "use": "code",
+      "asks": [
+        "street city zip country in every function",
+        "start date and end date always come as a pair",
+        "x y z passed around separately",
+        "should latitude and longitude become one object"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://luzkan.github.io/smells"
+      ]
+    },
+    {
+      "title": "Primitive obsession",
+      "aka": [],
+      "plain": [
+        "everything is plain text or a bare number",
+        "I mixed up grams and cents and got no warning",
+        "give prices and dates their own proper kind of value"
+      ],
+      "definition": "Using raw strings and numbers for ideas that deserve their own small type, such as money, an email address or a weight. The computer then cannot stop you from mixing them up. When strings do all the work, people call the code stringly typed.",
+      "sentence": "We had grams added to cents last week, which is exactly what primitive obsession gets you.",
+      "method": "Give important values such as money, dates, units and identifiers their own small types, checked once on entry, instead of passing raw strings and numbers around.",
+      "prompt": "Somebody added a shipping weight in grams to a price in cents last week, and TypeScript said nothing, because both are plain numbers. Cure the worst of our primitive obsession: small types for Money, Grams and OrderId, with one place that checks each value as it enters the system. Start in src/shipping only. Show me last week's mistake failing to compile.",
+      "use": "code",
+      "asks": [
+        "price is just a float and rounding hurts",
+        "passed user id where order id goes",
+        "phone number as a plain string everywhere",
+        "wrap email in its own class",
+        "dollars added to euros"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://luzkan.github.io/smells"
+      ]
+    },
+    {
+      "title": "Mysterious name",
+      "aka": [
+        "poor naming",
+        "misleading name"
+      ],
+      "plain": [
+        "I can't tell what this variable is supposed to be",
+        "it is called x2 and nobody remembers why",
+        "pick words that tell me what the thing does"
+      ],
+      "definition": "A name that does not tell you what the thing is or does, or worse, tells you something false. Readers must study the code around it, and mistakes follow when they guess wrong.",
+      "sentence": "Can we fix the mysterious names first? I spent an hour learning that tmp2 is the list of missing singers.",
+      "method": "Rename anything whose name hides or misstates its purpose. Use full everyday words, keep the behavior unchanged, and list the old and new names.",
+      "prompt": "No mysterious names, please. Rename what you find here so a new colleague can read it without asking me:\n\ndef proc(d, f2, x=7):\n    tmp = [r for r in d if (f2 - r[\"lv\"]).days > x]\n    return tmp\n\nd holds choir members, lv is the date of their last rehearsal, and the result decides who gets a \"we miss you\" message. Keep the behavior the same. Offer two names for the function and say which you'd pick.",
+      "use": "code",
+      "asks": [
+        "variable called data2 tmp and foo",
+        "function named getUser also deletes stuff",
+        "what better word is there for this list",
+        "I named it final_new and now I'm lost"
+      ],
+      "listed": [
+        "https://luzkan.github.io/smells"
+      ]
+    },
+    {
+      "title": "Inconsistent naming",
+      "aka": [
+        "inconsistent terminology"
+      ],
+      "plain": [
+        "the same thing has three different words in my files",
+        "sometimes it says client and sometimes customer",
+        "use one word for each idea from start to finish"
+      ],
+      "definition": "Using several words or spelling styles for the same idea, such as customer, client and patron in one project. Readers waste time wondering whether the difference means something, and searches miss half the results.",
+      "sentence": "Because of our inconsistent naming, I searched for \"customer\" and missed every file that says \"client\".",
+      "method": "Use one word for each idea throughout. List every case where several words mean the same thing, and suggest which one to keep.",
+      "prompt": "Search this Rails project for inconsistent naming. I already know that customer, client and patron all mean the person who rents a bicycle helmet. Build a table: the idea, every word used for it, how often, and where. Suggest one word per idea, favoring what our desk staff say, which is \"renter\". Rename nothing until I approve the list. Mark names that appear in database columns or the public API, since those need extra care.",
+      "use": "code",
+      "asks": [
+        "user account member all the same in our database",
+        "is it order or booking make up your mind",
+        "camelcase here and underscores there",
+        "docs say workspace while the app says project"
+      ],
+      "listed": [
+        "https://luzkan.github.io/smells"
+      ]
+    },
+    {
+      "title": "Magic number",
+      "aka": [
+        "magic string",
+        "hard-coded constant",
+        "Replace magic literal",
+        "replace magic number with symbolic constant"
+      ],
+      "plain": [
+        "there is a 14 in the middle of this and nobody knows why",
+        "give this strange value a name that explains it",
+        "stop hiding rates and limits inside the formulas"
+      ],
+      "definition": "A bare value buried in code with no explanation, such as 0.0825 or \"X7\". Giving it a name, such as SALES_TAX_RATE, tells readers what it means and leaves one place to change it.",
+      "sentence": "What's this magic number 14, is it days, items or the size of someone's shoe?",
+      "method": "Replace unexplained numbers and text values with named constants that state the meaning. Ask me about any value whose purpose you cannot tell.",
+      "prompt": "What do 0.0825, 14 and \"X7\" mean in loyalty.js? The laundromat owner who wrote it has forgotten. Replace every magic number and magic string with a named constant. The name must give the meaning, not the value: SALES_TAX_RATE, never POINT_ZERO_EIGHT. Leave obvious ones like 0, 1 and array positions. If you can't work out what a value is for, don't guess: collect it in a list of questions for me.",
+      "use": "code",
+      "asks": [
+        "if status == 7 what is seven",
+        "86400 all over my script",
+        "multiply by 1.2 is that tax or margin",
+        "teacher took points off for raw digits"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://luzkan.github.io/smells"
+      ]
+    },
+    {
+      "title": "Hard-coding",
+      "aka": [
+        "hardcoding",
+        "hardcoded value",
+        "hard-coded value"
+      ],
+      "plain": [
+        "a value typed straight into the code that should be a setting",
+        "the server address is written inside the program",
+        "to change the price you have to edit the source"
+      ],
+      "definition": "Writing a specific value, such as an address, price or password, directly in the source code when it should come from settings, data or input. Changing it then means editing and releasing the program again.",
+      "sentence": "Who put a hardcoded path to their own desktop into the build script?",
+      "method": "Find fixed values in my code, sort them into secrets, settings, business data and true constants, and move all but the last group out of the source.",
+      "prompt": "Clean up the hard-coding in our print shop's Node server. So far I've seen a tax rate of 0.07, the folder C:\\jobs, a support email and an API key in upload.js. Search for more and sort everything into four groups: secrets, settings per machine, business values, constants that may stay. Move secrets and settings to environment variables that are checked at startup. The key has been in git for a year, so tell me what else has to happen to it.",
+      "use": "code",
+      "asks": [
+        "tax went up and we need a developer to update it",
+        "app points at my own laptop when others run it",
+        "password is sitting in the script",
+        "deposit amount shows up in eight places and i missed one"
+      ],
+      "caution": "A leaked secret stays in the git history. Moving it to a setting is not enough, it must be replaced."
+    },
+    {
+      "title": "Feature envy",
+      "aka": [],
+      "plain": [
+        "this function only cares about another part's information",
+        "it keeps reaching into someone else's fields",
+        "move the calculation to where the numbers live"
+      ],
+      "definition": "A method that uses another class's data far more than its own. It is often a hint that the method sits in the wrong place and should move to the class whose data it needs.",
+      "sentence": "This method has a bad case of feature envy: it reads seven fields from Job and none of its own.",
+      "method": "Find functions that mostly use another part's data, and move each one next to the data it depends on unless there is a good reason not to.",
+      "prompt": "InvoicePrinter.totalFor(job) reads seven fields from Job and not one from InvoicePrinter. Smells like feature envy to me. If you agree, move the calculation into Job, leave a one-line call in the printer and move its JUnit tests along. If you disagree, argue your case in three sentences instead and change nothing.",
+      "use": "code",
+      "asks": [
+        "invoice method calls customer getter ten times",
+        "this calculation belongs to the order class I think",
+        "jealous of another class",
+        "too many dots into some other object"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://luzkan.github.io/smells"
+      ]
+    },
+    {
+      "title": "Divergent change",
+      "aka": [],
+      "plain": [
+        "every team keeps editing the same file for different reasons",
+        "tax and emails and layout all live in one place",
+        "split a file by who asks for changes to it"
+      ],
+      "definition": "One module that must be changed for many unrelated reasons: a tax rule today, an email text tomorrow, a new report next week. Splitting it by reason keeps each change small and separate.",
+      "sentence": "Tax, stock and email edits all land in orders.py, so we've got a clear case of divergent change.",
+      "method": "Check whether one file changes for several unrelated reasons, and if so, propose a split where each part has a single reason to change.",
+      "prompt": "Run git log on src/orders.py for the past year and sort the commits by reason: tax rules, stock, emails, design, other. I suspect divergent change, because three teams seem to edit that file every week. Show the count per reason with two sample commit messages each. If three or more unrelated reasons come up often, propose how to split the file, in under 200 words. If not, tell me to leave it alone.",
+      "use": "code",
+      "asks": [
+        "finance and marketing both edit user.py",
+        "one class touched by each request",
+        "merge conflicts because unrelated work meets there",
+        "it changes for seven different bosses"
+      ],
+      "caution": "The mirror image is shotgun surgery, where one change touches many files.",
+      "source": "https://refactoring.guru/smells/divergent-change"
+    },
+    {
+      "title": "Shotgun surgery",
+      "aka": [],
+      "plain": [
+        "one small change makes me edit fourteen files",
+        "I always forget one of the places to update",
+        "make a new option need only one edit"
+      ],
+      "definition": "A design problem where one change in the rules forces many small edits spread over many files. It is easy to miss one, so the cure is to gather the scattered pieces in one place.",
+      "sentence": "Adding a language is shotgun surgery right now: fourteen files, and last time we still missed two.",
+      "method": "Find changes that force small edits in many files, and gather the scattered pieces so the same kind of change touches one place.",
+      "prompt": "Adding one language to our kitchen safety site took edits in 14 files, and we still missed two. The crew speaks three languages and two more are coming, so this shotgun surgery has to stop. Read commit 9f3c2ab, which added Tagalog, and list every spot it touched. Then restructure the Astro project so that a new language means adding a single file. Prove it with Portuguese placeholder text, and tell me how many files changed.",
+      "use": "code",
+      "asks": [
+        "add a new country and touch 23 places",
+        "forgot the switch in the report after adding a status",
+        "one new field means editing model form api mail and pdf",
+        "scattered changes for a small wish"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://luzkan.github.io/smells"
+      ]
+    },
+    {
+      "title": "Redundant comment",
+      "aka": [
+        "obvious comment",
+        "what comment"
+      ],
+      "plain": [
+        "the note only repeats what the line already says",
+        "delete notes that tell me nothing new",
+        "I want the reason and not a description of each step"
+      ],
+      "definition": "A comment that only repeats what the code already says, such as \"add one to count\" above a line that adds one. It adds noise and goes stale. Useful comments explain why.",
+      "sentence": "Take out the redundant comments, but keep the one about the badge reader, since nobody would guess that.",
+      "method": "Delete comments that only restate the code. Keep or add the ones that explain why something is done in a surprising way.",
+      "prompt": "Clean up scheduler.rb, which plans the night cleaning of a hospital corridor. Delete every redundant comment, the kind that says \"loop over shifts\" right above a loop over shifts. Keep the ones that explain why, such as the odd 15-minute overlap. Where the code only makes sense with its comment, rename things until it stands alone.",
+      "use": "code",
+      "asks": [
+        "student writes a remark above each line of homework",
+        "chatgpt sprinkles explanations everywhere in my script",
+        "note says set name right over a function called setName",
+        "is it ok to erase annotations that state the obvious"
+      ],
+      "listed": [
+        "https://luzkan.github.io/smells"
+      ]
+    },
+    {
+      "title": "Flag argument",
+      "aka": [
+        "boolean trap",
+        "boolean flag parameter",
+        "Remove flag argument",
+        "replace parameter with explicit methods"
+      ],
+      "plain": [
+        "what does the true in the brackets even mean",
+        "one function secretly does two different things",
+        "make two clear functions instead of an on or off switch"
+      ],
+      "definition": "A true or false input that switches what a function does. At the call you see only send(member, true), which explains nothing, so two clearly named functions or a named option usually read better.",
+      "sentence": "I'd drop the flag argument and write sendNow and sendLater, so nobody has to look up what true means.",
+      "method": "Replace true or false inputs that change what a function does with separate, clearly named functions or named options.",
+      "prompt": "sendNotice(member, true, false)\n\nCan you tell what that does? In our Kotlin app for a boat shed, the first flag means urgent and the second means \"also send by post\". Get rid of the flag arguments, using separate functions or a small enum, whichever reads better at the call. Update all 23 calls, keep the old version for one release marked as deprecated, and show me three calls before and after.",
+      "use": "code",
+      "asks": [
+        "render(true, false, true) is unreadable",
+        "checkbox parameter changes everything the method does",
+        "isAdmin input splits my function in half",
+        "what should I write in place of a yes no input"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://luzkan.github.io/smells"
+      ]
+    },
+    {
+      "title": "Deep nesting",
+      "aka": [
+        "arrow anti-pattern",
+        "arrow code"
+      ],
+      "plain": [
+        "ifs inside ifs inside loops until the code runs off the right side",
+        "the text is shaped like an arrowhead",
+        "six closing brackets in a row at the end"
+      ],
+      "definition": "Code with many levels of conditions and loops inside each other, so readers must remember every outer condition to understand the inner line. Early returns, combined conditions and small functions flatten it.",
+      "sentence": "I turned the arrow code into five early returns, and suddenly the bug was sitting there in plain sight.",
+      "method": "Flatten the code: handle special cases first with early returns, move inner loops into named functions, and keep the main path at the lowest indentation.",
+      "prompt": "Nobody at the hotel can follow the deep nesting in this Python check-in function:\ndef can_check_in(guest):\n    if guest.booking:\n        if guest.booking.paid:\n            if guest.booking.date <= today():\n                if guest.id_seen:\n                    return \"ok\"\n                else: return \"ask for ID\"\n            else: return \"too early\"\n        else: return \"payment missing\"\n    else: return \"no booking\"\nFlatten it with guard clauses, same strings, same order of checks. Then write one test for each of the five results.",
+      "use": "code",
+      "asks": [
+        "i lose track of which else belongs to what",
+        "indentation is so big i have to scroll sideways",
+        "my login check looks like a staircase",
+        "is there a cleaner way to write eight checks in a row"
+      ]
+    },
+    {
+      "title": "Callback hell",
+      "aka": [
+        "pyramid of doom"
+      ],
+      "plain": [
+        "functions inside functions inside functions sliding to the right",
+        "I can't follow what happens after the file loads",
+        "flatten this pile of nested steps"
+      ],
+      "definition": "Code where each step waits for the last one inside another nested function, so the lines drift to the right and errors are hard to follow. Promises and async functions let the same steps read from top to bottom.",
+      "sentence": "The upload code is six levels of callback hell, and the error from level four just disappears.",
+      "method": "Flatten deeply nested steps so they read from top to bottom, keep their order, and handle errors in one clear place.",
+      "prompt": "Untangle upload.js, Node 20 code from a crop diary app. It nests six levels deep: read the photo, shrink it, store it, save the row, notify the farmer, log the result. Turn this callback hell into async functions with await, one per step. Same order, same error messages, and a failed resize must never leave a half-saved row. Add a note on any steps that could now run at the same time.",
+      "use": "code",
+      "asks": [
+        "javascript triangle of closing brackets",
+        "promises or await to clean up nested ajax",
+        "node readfile inside mysql inside http",
+        "arrow shaped code in my school project"
+      ],
+      "listed": [
+        "https://luzkan.github.io/smells"
+      ]
+    },
+    {
+      "title": "Spaghetti code",
+      "aka": [],
+      "plain": [
+        "everything is tangled and jumps all over the place",
+        "pull on one line and something far away moves",
+        "no way to follow what happens after what"
+      ],
+      "definition": "Code whose flow is so tangled that it is hard to follow, with jumps, shared variables and functions that depend on each other in no clear order. Small edits cause surprises far away.",
+      "sentence": "It's spaghetti code, but it's our spaghetti code, and it has printed every invoice since 2011.",
+      "method": "Map which functions call each other and who changes each shared variable, find the easiest places to separate, and untangle one piece at a time under test.",
+      "prompt": "results.js runs the live board at a marathon finish line: 1,700 lines of spaghetti code, 41 global variables, timers starting other timers. Don't rewrite it. First make a map: which functions call which, and who writes each global. Then name the three places where it could be cut most safely, and do only the safest one, with a test that records today's behavior beforehand. The next race is in three weeks.",
+      "use": "code",
+      "asks": [
+        "twenty places write to the same global",
+        "i inherited a jquery file as long as a novel",
+        "clicking save also moves the clock and i cannot trace why",
+        "where on earth does this value get set"
+      ]
+    },
+    {
+      "title": "Big ball of mud",
+      "aka": [],
+      "plain": [
+        "a system with no recognizable structure at all",
+        "everything is connected to everything",
+        "it grew for years without any plan"
+      ],
+      "definition": "A whole system without a visible design, in which any part may use any other and data is shared everywhere. Brian Foote and Joseph Yoder described it in 1997, noting how common it is and why.",
+      "sentence": "Calling it a big ball of mud is fair, but it also pays all our salaries, so let's be careful.",
+      "method": "Examine the system before proposing anything: map its parts, shared data and most changed files, then suggest where a first clear boundary would help most.",
+      "prompt": "I've inherited a 14-year-old PHP system for elevator maintenance: 600 files that include each other freely, 180 database tables, one remaining developer, who leaves in five weeks. Everyone calls it a big ball of mud. Give me a one-week investigation plan: which commands map the files and tables, what to ask that developer while we can, and which findings should lead us to leave it alone, carve pieces out, or replace it. No verdict before the evidence.",
+      "use": "code",
+      "asks": [
+        "our warehouse software grew since 2009 and nobody can draw it",
+        "where do we even start with this mess of includes",
+        "every table is read by every screen",
+        "new joiners need six months to be useful here"
+      ],
+      "source": "https://www.laputan.org/mud/"
+    },
+    {
+      "title": "Dead code",
+      "aka": [
+        "zombie code",
+        "unreachable code",
+        "Remove dead code",
+        "dead code removal",
+        "Delete dead code",
+        "When you see commented-out code, delete it"
+      ],
+      "plain": [
+        "old parts that nothing uses anymore",
+        "lines that can never run",
+        "clear out the leftovers without breaking anything"
+      ],
+      "definition": "Code that never runs or whose result nobody uses: functions with no callers, lines after a return, old blocks left commented out. It costs reading time and hides what matters. Version control keeps the history, so it can safely go.",
+      "sentence": "Half of that folder is dead code from the old booking system, so don't waste your morning understanding it.",
+      "method": "List code that is never run or never used, say how you checked each item, and wait for my approval before deleting anything.",
+      "prompt": "Hunt for dead code in this Django project, a nine-year-old booking site. I want a list, not a cleanup. Look for functions nobody calls, templates no view renders, settings nobody reads, commented-out blocks and feature switches that are always off. Some things only look unused, such as management commands, signal handlers and anything loaded by name, so check those twice. Sort what you find into three groups: safe to remove, probably safe, ask a human. For each item add the file, the last commit date and how you checked.",
+      "use": "code",
+      "asks": [
+        "commented out blocks from 2019 can I trash them",
+        "editor greys out some functions",
+        "feature was removed but its files remain",
+        "is this method called by anyone"
+      ],
+      "caution": "Ask for a list before any deletion, because some code only looks unused.",
+      "listed": [
+        "https://softwaretestpilot.com/istqb/glossary",
+        "https://refactoring.guru/catalog"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Commented-out code",
+      "aka": [],
+      "plain": [
+        "old lines left in the file but switched off",
+        "dead pieces of program sitting between slashes",
+        "somebody kept the previous version just in case"
+      ],
+      "definition": "Old code that has been turned into comments instead of being deleted. It confuses readers, is never tested and goes out of date, while version control already keeps every earlier version.",
+      "sentence": "Please delete the commented-out code before merging; git remembers it better than we do.",
+      "method": "Remove old code that sits in comments, keep comments that explain something, and list any block with a warning note for me to decide.",
+      "prompt": "Remove the commented-out code from src/ in our C firmware for water pumps. Keep license headers, explanations, and usage examples in documentation comments. If a block carries a note like \"temporary\" or \"do not remove\", leave it and list it with its age from git blame. One commit, no other edits. The compiled program must be the same apart from line numbers.",
+      "use": "code",
+      "asks": [
+        "can i delete these gray blocks or are they needed",
+        "two hundred inactive lines above every function",
+        "found a routine with a note saying do not remove",
+        "how do i get back something i erased last month"
+      ]
+    },
+    {
+      "title": "Cargo cult programming",
+      "aka": [
+        "cargo cult coding"
+      ],
+      "plain": [
+        "copying code because it worked somewhere else without knowing why",
+        "doing a step only because everyone does it",
+        "magic lines nobody can explain"
+      ],
+      "definition": "Using code, tools or rules by imitation, without understanding what they do or whether they are needed here. The ritual stays, and so do bugs, slowness and lines nobody dares to remove.",
+      "sentence": "We had retries around a function that can't fail, pure cargo cult programming, and I'm the one who pasted it.",
+      "method": "Explain what each copied or unexplained piece does and when it is needed, test whether removing it changes anything, and drop what has no purpose here.",
+      "prompt": "Three habits show up all over our React code: setTimeout(fn, 0), JSON.parse(JSON.stringify(x)), and new Promise() wrapped around functions that are already async. I suspect cargo cult programming, my own included. For each one, explain what it does and when it's truly needed, then check every use in src/. Remove those without a reason, one habit per commit.",
+      "use": "code",
+      "asks": [
+        "every script starts with a sleep 5 and nobody can tell me why",
+        "pasted from a forum and it runs so i left it",
+        "do we need these flags or are they superstition",
+        "team insists on a rule but cannot give a reason"
+      ],
+      "caution": "The name comes from colonial stories about Pacific islanders, and some people find it insulting. \"Copied without understanding\" says the same thing."
+    },
+    {
+      "title": "Over-engineering",
+      "aka": [
+        "overengineering",
+        "overbuilding"
+      ],
+      "plain": [
+        "a rocket built for a trip to the corner store",
+        "far more parts than the problem needs",
+        "complicated setup for a tiny app"
+      ],
+      "definition": "Building more structure, options or capacity than the problem calls for, often for needs that may never come. It costs time now and makes every later change slower.",
+      "sentence": "The plugin system was over-engineering, and in three years nobody has written a second plugin.",
+      "method": "Question every part of the plan: which present need does it serve, and what is the simplest thing that would do? Remove whatever only serves a maybe.",
+      "prompt": "I teach judo to 60 kids and want an attendance app for one tablet. Another assistant proposed Kubernetes, Kafka, five microservices, GraphQL and event sourcing. Point out the over-engineering: what does each piece solve, do I have that problem, and what simple thing replaces it? Then give me a plan I can build alone in two weekends, including the one or two precautions I shouldn't skip.",
+      "use": "chat",
+      "asks": [
+        "consultant drew eleven boxes for my recipe blog",
+        "do i really need a login server and a queue for a guest list",
+        "twelve interfaces and each has one class",
+        "how simple can this be and still work"
+      ],
+      "caution": "Backups, tests and basic security are not extras. Cutting those is a different mistake."
+    },
+    {
+      "title": "Premature abstraction",
+      "aka": [
+        "speculative generality",
+        "premature generalization"
+      ],
+      "plain": [
+        "building a flexible system for things we might never need",
+        "making it fit every future case when we only have one",
+        "keep it simple until a second example shows up"
+      ],
+      "definition": "Building a general, flexible solution before you know the real pattern, often from only one example. The guess is usually wrong, and a wrong abstraction is harder to undo than a little repetition.",
+      "sentence": "Let's copy it once and wait, because a plugin system for one plugin is premature abstraction.",
+      "method": "Solve only the case I have now, in the plainest way. Suggest a general version only when several real examples share the same pattern.",
+      "prompt": "Stop me if this is premature abstraction. I sell one product online, a cat scratching post, and I'm about to build a ProductFactory, a PricingStrategy interface and a plugin system in case we add more. No second product is planned. Argue against each layer honestly, then describe the simplest version in plain PHP.",
+      "use": "chat",
+      "asks": [
+        "I made a plugin framework for a single report",
+        "generic base class with one child",
+        "planning for customers we don't have",
+        "config options nobody asked for"
+      ],
+      "listed": [
+        "https://refactoring.guru/catalog",
+        "https://luzkan.github.io/smells"
+      ]
+    },
+    {
+      "title": "Premature optimization",
+      "aka": [
+        "Premature optimization is the root of all evil",
+        "Don't optimize yet"
+      ],
+      "plain": [
+        "making it faster before anyone says it is slow",
+        "guessing which part is slow instead of timing it",
+        "get it working first and worry about speed later"
+      ],
+      "definition": "Making code faster and more complicated before you have measured where the time goes. The advice is to get it right and clear first, then measure, then speed up only the part that is slow.",
+      "sentence": "Rewriting the date parser is premature optimization, since the page spends most of its time waiting for images.",
+      "method": "Keep the code simple and correct first. Before suggesting any speedup, show a measurement that proves which part is slow.",
+      "prompt": "My friend Zoltan wants to rewrite our trail shoe finder in Rust before launch because \"Python is slow\". Today it has 40 test users, 300 products and pages that load in about 400 milliseconds. Is that premature optimization? Tell me what to measure first in a FastAPI and PostgreSQL setup, what result would justify tuning, and which design choices are worth getting right now because they are expensive to change later.",
+      "use": "chat",
+      "asks": [
+        "rewriting my loop in c before launch",
+        "friend says use bit shifts for speed",
+        "spent two days saving 3 milliseconds",
+        "should I tune the search now or when customers complain"
+      ],
+      "caution": "Donald Knuth's full line also says not to pass up the critical 3 percent. It is no excuse for careless design.",
+      "listed": [
+        "https://snarfed.org/software-engineering-quotes",
+        "https://publish.obsidian.md/davidgasquez/Programming"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Reinventing the wheel",
+      "aka": [],
+      "plain": [
+        "writing something yourself that already exists and works",
+        "our homemade version of a standard function",
+        "spending weeks on what a free library does"
+      ],
+      "definition": "Rebuilding a solution that already exists and is well tested, such as a date library or sign-in system. When the reason is distrust of anything from outside, people call it \"not invented here\" syndrome.",
+      "sentence": "Before we reinvent the wheel, can somebody check whether the standard library already does this?",
+      "method": "Before writing new code, check whether the standard library or a well-maintained package already does this, and compare it with a custom version on fit, size and risk.",
+      "prompt": "Our Python code for a language exchange club includes a homemade date parser, retry loop, CSV reader and phone number checker, 1,900 lines in total. Find out where we're reinventing the wheel. For each one, name the standard module or maintained package that does the job, what ours does differently, and whether a swap is worth it. Ten clear lines of our own can beat a new dependency, so say when that's the case. Replace only the CSV reader for now.",
+      "use": "code",
+      "asks": [
+        "should i code my own calendar picker",
+        "intern wrote a zip program from scratch",
+        "is there a package for this",
+        "when does making it ourselves pay off"
+      ],
+      "caution": "Rebuilding is a fine way to learn. Just don't put your own encryption or password code into production."
+    },
+    {
+      "title": "Circular dependency",
+      "aka": [
+        "cyclic dependency",
+        "circular import"
+      ],
+      "plain": [
+        "file A needs file B and file B needs file A",
+        "the program won't start because two files wait for each other",
+        "break the loop between these two parts"
+      ],
+      "definition": "Two or more modules that need each other, directly or through a chain. Neither can be loaded, tested or changed alone, and some languages crash or hand you an empty value at startup.",
+      "sentence": "We've got a circular dependency between students and lessons, so one of them has to stop importing the other.",
+      "method": "Check for modules that depend on each other in a loop, draw the loop, and break it with the smallest change.",
+      "prompt": "\"Cannot access 'Lesson' before initialization\" is all I get when I start the server. I think student.ts imports lesson.ts, which imports student.ts. Trace the imports and draw the circular dependency as text arrows. Break it in the least invasive way: a third file for the shared types, or passing the value in. Tell me why you chose it, and add a lint rule so new loops fail in CI.",
+      "use": "code",
+      "asks": [
+        "cannot access before initialization javascript",
+        "python partially initialized module error",
+        "user imports order and order imports user",
+        "madge shows a ring in my project"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxjs/glossary/",
+        "https://nesbitt.io/2026/01/13/package-manager-glossary"
+      ]
+    },
+    {
+      "title": "Shared mutable state",
+      "aka": [],
+      "plain": [
+        "several parts of the program can change the same data",
+        "one user's basket shows up for someone else",
+        "a value changes behind my back"
+      ],
+      "definition": "Data that more than one part of a program can both reach and change. Any of them can alter it at any moment, which causes surprises, order-dependent tests and, with threads, race conditions.",
+      "sentence": "Get rid of the shared mutable state first, and half of these flaky tests will calm down.",
+      "method": "Find data that several parts can change, give each request or component its own copy or a single owner, and pass changes as new values.",
+      "prompt": "At our community kitchen, one person's tablet showed another person's order. The server module looks like this:\nlet currentOrder = [];\nexport function addDish(dish) { currentOrder.push(dish); return currentOrder; }\nExplain how shared mutable state causes the mix-up, step by step with two customers. Then rework the module so each order belongs to one session and callers can't change it from outside. Write a test in which two customers add dishes in turns.",
+      "use": "code",
+      "asks": [
+        "my cart had somebody's shoes in it",
+        "test passes alone and fails with the others",
+        "global list keeps growing on the server",
+        "who overwrote my settings object"
+      ]
+    },
+    {
+      "title": "Hidden dependency",
+      "aka": [
+        "implicit dependency"
+      ],
+      "plain": [
+        "it works on her laptop but not on mine",
+        "the function secretly reads something I never gave it",
+        "show me everything this code quietly relies on"
+      ],
+      "definition": "Something code needs that its inputs do not show, such as the current time, a global setting, a file on disk or an environment variable. It makes results change for reasons a reader cannot see.",
+      "sentence": "The report has a hidden dependency on the server's time zone, which is why it breaks every October.",
+      "method": "List everything the code relies on that its inputs do not show, such as time, settings, files and network, and pass the important ones in openly.",
+      "prompt": "Tests for make_receipt() pass on Philippa's laptop and fail on mine. It takes one argument, an order, so I suspect a hidden dependency. Read receipts.py and everything it calls, and list whatever it uses that the signature doesn't show: clock, time zone, environment variables, settings, files. Which one best explains the failure? Turn that one into a visible parameter.",
+      "use": "code",
+      "asks": [
+        "test fails on tuesdays only",
+        "script needs ffmpeg and doesn't say so",
+        "function uses a global config I never saw",
+        "breaks in ci because of time zone"
+      ],
+      "listed": [
+        "https://luzkan.github.io/smells"
+      ]
+    },
+    {
+      "title": "Workaround",
+      "aka": [
+        "kludge",
+        "hack",
+        "band-aid fix",
+        "stopgap"
+      ],
+      "plain": [
+        "get past the problem for now without really solving it",
+        "a trick to keep things running until the real repair",
+        "avoid the bug instead of removing it"
+      ],
+      "definition": "A way to get the wanted result despite a problem, without removing its cause. It buys time, but it should be marked, kept in one place and taken out once the real fix arrives.",
+      "sentence": "The workaround is to export twice, which is ridiculous, but it gets payroll out tonight.",
+      "method": "Suggest a temporary way around the problem, keep it in one clearly marked place, explain why it exists, and say what should trigger its removal.",
+      "prompt": "Our soil moisture sensor sends one garbage reading of 4095 every time it wakes up. The maker has confirmed the bug but gives no date for a fix. Write a workaround in Arduino C++: throw away the first reading after waking, only on sensor firmware older than 2.4. Keep it in one function, with a comment on why it exists and when to delete it. Count the discarded readings, so we notice if the problem changes.",
+      "use": "code",
+      "asks": [
+        "vendor will not patch the driver before summer and we need it working today",
+        "restart every night because memory leaks",
+        "is there another way to export if this button crashes",
+        "temporary patch that everyone forgot about"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Troubleshooting method"
+        },
+        {
+          "field": "productivity",
+          "topic": "Checklists and procedures"
+        }
+      ]
+    },
+    {
+      "title": "Clever code",
+      "aka": [
+        "write-only code"
+      ],
+      "plain": [
+        "one line that does ten things and nobody can read it",
+        "I wrote it last month and can't understand it now",
+        "write it the boring way so anyone can follow"
+      ],
+      "definition": "Code so dense or full of tricks that even its author struggles to read it later. It may be short and correct, but it is slow to check, hard to fix and risky to change.",
+      "sentence": "It's clever code, and I mean that as a complaint: please write the version you could explain on the phone.",
+      "method": "Write the plain, obvious version: ordinary loops, full names, one idea per line, and no tricks that need a second look.",
+      "prompt": "This one line took me half an hour to understand:\n\nr = {k: [*map(itemgetter(1), g)] for k, g in groupby(sorted(((s[:3], n) for s, n in t), key=itemgetter(0)), itemgetter(0))}\n\nIt's clever code, and I want boring code. Rewrite it in Python that a school nurse with one programming course could follow. The first three letters are the classroom code, so say that in a comment. Check that both versions agree on an empty list and on repeated codes.",
+      "use": "code",
+      "asks": [
+        "regex monster from hell and the author is gone",
+        "five question marks nested in one statement",
+        "coworker shows off with bit tricks in our shop",
+        "shortest possible solution won the contest but should it go into our app"
+      ],
+      "listed": [
+        "https://luzkan.github.io/smells"
+      ]
+    }
+  ]
+}

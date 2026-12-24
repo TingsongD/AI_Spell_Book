@@ -1,0 +1,856 @@
+{
+  "topic": "Dates and times",
+  "art": "clock",
+  "entries": [
+    {
+      "title": "Date serial number",
+      "aka": [
+        "Serial date",
+        "Excel date number"
+      ],
+      "plain": [
+        "my dates turned into big numbers like 45000",
+        "why can I subtract one day from another in a sheet",
+        "the hidden day count behind every calendar cell"
+      ],
+      "definition": "The number a spreadsheet really stores for a date: a count of days from a fixed starting point. That is why 45000 can be shown as March 15, 2023, and why subtracting two dates gives days.",
+      "sentence": "When a delivery day turns into 45981, that's the date serial number showing; change the cell format and the day comes back.",
+      "method": "Treat five-digit numbers in date columns as day counts: convert them to real dates, show both forms in a small check table, and leave the original column untouched.",
+      "prompt": "In my dog grooming sheet, three bookings suddenly show as 46082, 46113.5 and 46127. I think these are date serial numbers. Tell me which day each one is, assuming the normal 1900 system, and what the .5 means. Then show how to make the column look like dates again in Excel and in Google Sheets without retyping anything.",
+      "use": "chat",
+      "asks": [
+        "column shows 46082 where the booking should say march first",
+        "five digit figure came out of my export instead of a birthday",
+        "how does excel know how many nights lie in between",
+        "everything changed to digits after i pasted from another file"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/date-systems-in-excel"
+      ]
+    },
+    {
+      "title": "1900 and 1904 date systems",
+      "aka": [
+        "1904 date system"
+      ],
+      "plain": [
+        "every date moved by four years after I copied it",
+        "why two workbooks count days from different starting points",
+        "old Mac file shows the wrong year"
+      ],
+      "definition": "Two starting points Excel can use for counting days, one in 1900 and one in 1904. When cells move between workbooks with different settings, dates can shift by 1,462 days, four years and a day, unless Excel converts them.",
+      "sentence": "Check whether his file uses the 1904 date system before you blame the intern for those years.",
+      "method": "Compare a few known dates in both files, look for a constant shift, and correct it once in a new column with a note explaining the change.",
+      "prompt": "A furniture restorer sent me a workbook made years ago on a Mac. When I copy its repair dates into my file, June 10, 2026 turns into June 9, 2022. Is this the 1900 and 1904 date systems problem? Tell me where to check the setting in each workbook, whether I should change it or add a fixed number of days, and which choice is safer when other sheets link to the file. I have 860 rows, so give me one formula and two rows to test first.",
+      "use": "chat",
+      "asks": [
+        "pasted the rental contracts and they all say 2022 instead of 2026",
+        "colleague with an apple computer sent birthdays that are off",
+        "each calendar entry is 1462 too early",
+        "which excel setting makes my january 2030 become december 2025"
+      ],
+      "caution": "Dates in 1900, 1904, 1969 or 1970 often mean a blank or zero was read as a date.",
+      "source": "https://support.microsoft.com/en-us/excel/date-systems-in-excel"
+    },
+    {
+      "title": "Date stored as text",
+      "aka": [
+        "Text date",
+        "Unrecognized date"
+      ],
+      "plain": [
+        "my sheet thinks the date is just words",
+        "the days will not sort in the right order",
+        "why can't I subtract these two days"
+      ],
+      "definition": "A date that a spreadsheet holds as ordinary words, often because of dots, stray spaces or another country's order. It looks right, but it will not sort, group by month or calculate until converted.",
+      "sentence": "Half of your column is dates stored as text, which is why April sorts in front of January.",
+      "method": "Test every date cell for whether it is a real date, convert the ones that are only text in a new column, and list any that cannot be read safely.",
+      "prompt": "Excel file from a customs warehouse, 1,140 rows. Arrival dates come in as 14.02.2026, always day, month, year with dots, and ISNUMBER returns FALSE on all of them, so I have a whole column of dates stored as text. My computer uses US settings. Give me one formula that builds real dates in column F from the text in column B, a way to count any row that failed, and the safe order of steps before I delete the old column.",
+      "use": "chat",
+      "asks": [
+        "january and october mixed up when i order the column",
+        "pivot refuses to bundle deliveries into quarters",
+        "half the cells lean to the left and half to the right",
+        "b2 minus a2 gives me a value error",
+        "changing the format in the menu does nothing"
+      ]
+    },
+    {
+      "title": "Ambiguous date",
+      "aka": [
+        "DD/MM versus MM/DD",
+        "Day-month swap"
+      ],
+      "plain": [
+        "is 03/04 in March or in April",
+        "Americans and Europeans read the same day differently",
+        "day and month got switched in half my rows"
+      ],
+      "definition": "A date such as 03/04/2026 that means March 4 in the United States and April 3 in most other countries. Nothing in the cell shows which one was meant, so wrong guesses go unnoticed.",
+      "sentence": "The permit says 06/07/2026, which is an ambiguous date, so call the office before you book the crane.",
+      "method": "Look for dates whose day and month could be swapped, infer the order from values above twelve, list the doubtful ones, and write results as year-month-day.",
+      "prompt": "Members of our language exchange club typed their join dates by hand, so any row could be an ambiguous date: 03/04/2026, 17/04/2026, 05/21/2026, 09/02/2026, 2026-03-11, 12/12/2026, 25/01/2026, 04/30/2026. Split them into two groups, certain and impossible to tell. Write the certain ones as year-month-day. Don't guess the rest: write me a short message to send to those members.",
+      "use": "chat",
+      "asks": [
+        "canadian and british staff filled in one form and i cannot trust it",
+        "some entries have 17 in the middle and others have it first",
+        "parcel comes 05/06 and nobody knows when to be home",
+        "how to tell which style this export uses",
+        "computer flipped the first twelve of each month"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data"
+      ]
+    },
+    {
+      "title": "DATE and DATEVALUE",
+      "aka": [
+        "DATE function",
+        "DATEVALUE"
+      ],
+      "plain": [
+        "year month and day sit in three columns and I want one",
+        "turn words like 5 May 2026 into a real calendar day",
+        "put a day together from separate numbers"
+      ],
+      "definition": "Two spreadsheet functions that produce real dates. DATE builds one from a year, a month and a day; DATEVALUE reads one from text, using the date order set on that computer or sheet.",
+      "sentence": "Use the DATE function instead of gluing the pieces together with slashes, then it won't break on Ingrid's Norwegian laptop.",
+      "method": "Build dates from separate year, month and day values and not from text, so the result does not depend on one computer's regional settings.",
+      "prompt": "Boat shed repair log, Google Sheets. Column A holds codes such as BR-20260718-04, where the middle part is the day the boat came in. Write one formula with the DATE function that pulls out a real date and copes with blank rows. Then show the DATEVALUE version and explain in two sentences why the first is safer when my partner opens the sheet with Danish settings. Finish with the results for BR-20260718-04 and BR-20261301-02, so I see what a bad month does.",
+      "use": "chat",
+      "asks": [
+        "survey has 1987 in one cell and april in another",
+        "glue 2026 and 3 and 14 into something i can sort",
+        "april 9 2026 typed by hand will not add up",
+        "invoice code starts with 20260718 and i need when it was issued"
+      ],
+      "caution": "DATE accepts month 13 without an error and rolls into the next year, so test for impossible months.",
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category",
+        "https://support.google.com/docs/table/25273?hl=en"
+      ]
+    },
+    {
+      "title": "Date part",
+      "aka": [
+        "YEAR, MONTH and DAY functions",
+        "DATEPART",
+        "DATE_PART"
+      ],
+      "plain": [
+        "get only the month out of a full day and time",
+        "which hour did each sale happen",
+        "make a column with just the year"
+      ],
+      "definition": "One piece of a date or time, such as the year, month, day or hour, pulled out by functions like YEAR, MONTH and HOUR. It lets you group rows that share that piece.",
+      "sentence": "Group by the date part you care about; for heating bills that's the month, not the exact day.",
+      "method": "Pull the needed piece, such as year, month, weekday or hour, out of each date into its own column, and keep the full date beside it.",
+      "prompt": "Our clinic booking tool stores visits in PostgreSQL: table appointments, column starts_at, a timestamp in local time. Write a query that counts appointments by two date parts, hour of day and month, for 2025 only, using EXTRACT. One row per hour from 8 to 17, twelve month columns, and 0 where nothing happened. Put a comment above each step. Then tell me how the query must change if starts_at turns out to be in UTC.",
+      "use": "code",
+      "asks": [
+        "count how many people walked in at 3 pm",
+        "put all july receipts together no matter when",
+        "i want 2024 2025 2026 as labels from order times",
+        "who on the team has a birthday in october"
+      ],
+      "caution": "A month number alone mixes January 2025 with January 2026, so keep the year beside it.",
+      "listed": [
+        "https://www.coursera.org/collections/excel-terms",
+        "https://support.google.com/docs/table/25273?hl=en"
+      ]
+    },
+    {
+      "title": "TODAY and NOW",
+      "aka": [
+        "TODAY function",
+        "NOW function"
+      ],
+      "plain": [
+        "a cell that always shows the current day",
+        "count the days left until a deadline by itself",
+        "a clock value that updates whenever the sheet does"
+      ],
+      "definition": "Two functions that return the current date, or the current date and time. Both change whenever the sheet recalculates, so they suit countdowns and ages but not records of when something happened.",
+      "sentence": "Put the TODAY function in one cell at the top and point every countdown at it.",
+      "method": "Put the current date in one labeled cell that every other formula points to, so the whole sheet can be checked against a fixed day when needed.",
+      "prompt": "A bookbinder tracks 40 jobs in Google Sheets: promised date in C, finished date in D, empty while the job is open. Using TODAY and NOW only where each one fits, write a formula for column E that shows days left, \"late by 3 days\" when overdue, and nothing once D is filled. Why should neither function record when a book was finished?",
+      "use": "chat",
+      "asks": [
+        "how many weeks before my passport runs out",
+        "warn me in red when a library loan is late",
+        "age of each unpaid invoice this morning",
+        "number keeps being different every time i open the file"
+      ],
+      "listed": [
+        "https://support.google.com/docs/table/25273?hl=en",
+        "https://assets.datacamp.com/production/repositories/6317/datasets/2cfd3e0b6dcc39fc26f0f7823173d6e082e56031/Data%20Preparation%20in%20Excel%20-%20Course%20Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Static timestamp",
+      "aka": [
+        "Fixed timestamp",
+        "Hard-coded date"
+      ],
+      "plain": [
+        "save the moment something was entered and never change it",
+        "the date keeps moving to today and I want it frozen",
+        "record when a row was filled in"
+      ],
+      "definition": "A date or time of entry kept as a plain value: typed, added with a keyboard shortcut or written by a script. Unlike a live formula, it stays the same when the file is opened tomorrow.",
+      "sentence": "Use a static timestamp in the sign-in sheet; with a live formula, everybody arrived this morning.",
+      "method": "Write the entry date and time as a fixed value at the moment the row is completed, and never overwrite a value that is already there.",
+      "prompt": "Google Apps Script bound to a spreadsheet. When someone ticks the checkbox in column F of the sheet \"Repairs\", write a static timestamp in column G, in the spreadsheet's own time zone, as yyyy-mm-dd hh:mm. If G already has a value, leave it alone. If the box is unticked, keep the old time and write \"reopened\" in column H. Ignore the header row and all other sheets. Use a simple onEdit trigger, handle several boxes changed at once, and list three quick tests I can do by hand.",
+      "use": "code",
+      "asks": [
+        "who signed out the van key and at what minute",
+        "all my delivery logs say this morning because i used a formula",
+        "keyboard trick to put in the present hour in excel",
+        "when someone ticks done write down the clock next to it"
+      ],
+      "caution": "On Windows, Ctrl and ; types today's date as a fixed value in both Excel and Google Sheets."
+    },
+    {
+      "title": "DATEDIF",
+      "aka": [
+        "Date difference formula"
+      ],
+      "plain": [
+        "how many full years old is someone",
+        "count whole months between two days",
+        "how long has this person worked here"
+      ],
+      "definition": "A spreadsheet function that counts the complete years, months or days between two dates, with a letter code for the unit. It gives whole units; YEARFRAC gives part of a year instead.",
+      "sentence": "I used DATEDIF for the service awards, so Hana gets her ten-year pin in June and not in January.",
+      "method": "Count only completed years or months between the two dates, based on the exact day, and show how an unfinished last year is handled.",
+      "prompt": "Our choir gives a youth rate to singers who are under 18 on September 1, 2026. Birth dates are in column B. Write a DATEDIF formula that gives each person's age in full years on that exact day. Show the results for people born on August 31, 2008, September 1, 2008 and September 2, 2008, so I can check the edge cases.",
+      "use": "chat",
+      "asks": [
+        "my daughter turns eleven in may and the sheet says eleven already",
+        "tenant moved in march 2021 so what notice applies",
+        "need seniority of 60 employees for a bonus",
+        "warranty lasts 18 is it over"
+      ],
+      "caution": "Excel does not suggest DATEDIF as you type, and Microsoft warns that its \"MD\" unit can give wrong results.",
+      "source": "https://support.microsoft.com/en-us/excel/functions/datedif-function"
+    },
+    {
+      "title": "EDATE and EOMONTH",
+      "aka": [
+        "EDATE",
+        "EOMONTH"
+      ],
+      "plain": [
+        "move a day forward by three months",
+        "find the last day of any month",
+        "when is the next payment if it repeats monthly"
+      ],
+      "definition": "Two spreadsheet functions that move a date by whole months. EDATE keeps the same day of the month where it exists; EOMONTH lands on the last day, whether that is the 28th, 30th or 31st.",
+      "sentence": "Don't add 30 for each installment, use EDATE, or by December you'll be billing her on the wrong day.",
+      "method": "Move dates by whole calendar months and not by a fixed number of days, and show what happens at the end of short months.",
+      "prompt": "Payment plan for a driving instructor's new car: twelve monthly installments of $410, the first on January 31, 2027. Use EDATE and EOMONTH to make three date columns in Google Sheets: EDATE counted from the first date, EDATE counted from the row above, and EOMONTH. Explain why the second column gets stuck on the 28th after February, and which one I should use.",
+      "use": "chat",
+      "asks": [
+        "rent is due every 31st but february is shorter",
+        "subscription renews half a year after signup",
+        "invoice must be settled at the close of the following month",
+        "adding 30 keeps drifting away from the first"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category",
+        "https://support.google.com/docs/table/25273?hl=en"
+      ]
+    },
+    {
+      "title": "NETWORKDAYS and WORKDAY",
+      "aka": [
+        "NETWORKDAYS",
+        "WORKDAY"
+      ],
+      "plain": [
+        "how many business days between two dates",
+        "when is the deadline if I get ten office days",
+        "leave out Saturdays and Sundays when counting"
+      ],
+      "definition": "Two spreadsheet functions that skip weekends and any holidays you list. NETWORKDAYS counts the working days from one date to another, including both ends; WORKDAY finds the date a set number of working days away.",
+      "sentence": "The contract says ten working days, so use WORKDAY with the holiday range, not plus fourteen.",
+      "method": "Count only working days, leave out weekends and the listed holidays, and state whether the first and last day are included.",
+      "prompt": "Pen repairs in Excel: received date in A, returned date in B, holidays in a range named Holidays. I promise 12 working days, and the workshop is closed on Sunday and Monday, not on Saturday. Start from NETWORKDAYS and WORKDAY and move to their INTL versions for my weekend. I need the latest allowed return date and the working days actually used. Say whether the day of receipt counts in each. Work through one pen received on Thursday, March 5, 2026, with no holidays.",
+      "use": "chat",
+      "asks": [
+        "supplier promised it in three business weeks so when is that",
+        "how much time did the team really have from monday to next thursday",
+        "employee took leave from the 3rd to the 18th what comes off the balance",
+        "we are closed on fridays not at the usual time"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category",
+        "https://support.google.com/docs/table/25273?hl=en"
+      ]
+    },
+    {
+      "title": "Holiday list",
+      "aka": [
+        "Holiday calendar",
+        "Non-working days list",
+        "Holiday table"
+      ],
+      "plain": [
+        "a table of days when we are closed",
+        "tell the deadline formula about public days off",
+        "each country has different days off"
+      ],
+      "definition": "A table of dates on which no work is done, kept for each country, region or company. Working-day formulas and comparisons read it, because a spreadsheet does not know any public holidays by itself.",
+      "sentence": "Nobody added next year's dates to the holiday list, so every deadline in early January is a day short.",
+      "method": "Keep non-working dates in one separate table with country, date and name, point every working-day calculation at it, and warn when a needed year is missing.",
+      "prompt": "Design a holiday list for a Google Sheet that plans deliveries from Mexico, Norway and Japan, one row per country and day. Give me the columns and a formula that finds the date 8 working days after the date in B2 for the country in C2. Don't fill in public holidays from memory: say what kind of official page to copy them from and add a source column. Add a check that turns red when a country has no dates for the current year.",
+      "use": "chat",
+      "asks": [
+        "delivery estimate ignored labor day again",
+        "office in chile and office in japan shut at different times",
+        "where do i tell excel that we do not open on christmas eve",
+        "who fills in next year's closures"
+      ]
+    },
+    {
+      "title": "WEEKDAY function",
+      "aka": [
+        "WEEKDAY"
+      ],
+      "plain": [
+        "find out whether a day was a Monday or a Saturday",
+        "mark the weekend rows in my list",
+        "turn a calendar day into a number from one to seven"
+      ],
+      "definition": "A spreadsheet function that returns a number from 1 to 7 for the day of the week a date falls on. A second setting decides whether the count starts on Sunday or Monday.",
+      "sentence": "The weekend shading hits Fridays and Saturdays because WEEKDAY starts from Sunday unless you tell it otherwise.",
+      "method": "Work out the day of the week for each date, state which day counts as the first, and mark weekends in their own column.",
+      "prompt": "A food truck charges a $45 weekend fee for private events. Dates are in column B of my Excel sheet. Using the WEEKDAY function with Monday as day 1, write a formula for column D that returns 45 on Saturday and Sunday and 0 otherwise, plus a conditional formatting rule that shades those rows. Show me the value for June 5, 6, 7 and 8, 2026. Then explain what goes wrong if I leave out the second argument.",
+      "use": "chat",
+      "asks": [
+        "color every saturday shift gray",
+        "are tuesdays slower than fridays for us",
+        "was may 9 2026 a school day",
+        "surcharge applies only when we deliver on sundays"
+      ],
+      "listed": [
+        "https://support.google.com/docs/table/25273?hl=en",
+        "https://assets.datacamp.com/production/repositories/6317/datasets/2cfd3e0b6dcc39fc26f0f7823173d6e082e56031/Data%20Preparation%20in%20Excel%20-%20Course%20Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Week number",
+      "aka": [
+        "WEEKNUM",
+        "ISOWEEKNUM",
+        "Calendar week"
+      ],
+      "plain": [
+        "which week of the year is this",
+        "why does my colleague's week 1 start later than mine",
+        "number the weeks from 1 to 52"
+      ],
+      "definition": "A number given to each week of the year for planning and reports. Systems differ: ISO weeks start on Monday and week 1 holds the first Thursday, while WEEKNUM calls the week containing January 1 week 1.",
+      "sentence": "When the factory quotes a week number, ask which system they use before you book the truck.",
+      "method": "State which week system is used, show the first and last date next to every week, and handle the days around New Year explicitly.",
+      "prompt": "Tuyet in Hanoi and Freya in Oslo both report sales by week number, and their figures for early January never agree. Compare ISO weeks (ISOWEEKNUM) with the Excel default (WEEKNUM with no second argument). Make a table for December 28, 2026 to January 10, 2027, one row per day, with the weekday, both numbers and the ISO year. Then recommend one system and give me a label format that still sorts correctly across New Year.",
+      "use": "chat",
+      "asks": [
+        "german supplier says delivery in kw 14 what is that",
+        "new year's day shows up as 53 in the report",
+        "two branches send plans and they are seven days apart",
+        "school planner says 36 but my phone says 37"
+      ],
+      "caution": "Week 1 and the first day of the week differ between systems, so state which one is used.",
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category",
+        "https://support.google.com/docs/table/25273?hl=en"
+      ],
+      "also": [
+        {
+          "field": "productivity",
+          "topic": "Calendar and scheduling"
+        }
+      ]
+    },
+    {
+      "title": "Week-ending date",
+      "aka": [
+        "W/E date"
+      ],
+      "plain": [
+        "name each week by its last day instead of a number",
+        "put every sale under the Sunday it belongs to",
+        "clear labels for weeks around New Year"
+      ],
+      "definition": "The last day of a week, used as that week's label. Some teams use the first day instead, called week commencing or week start. Either way nobody has to guess which week 1 is meant.",
+      "sentence": "Put the week-ending date on the payroll report; half the crew thinks week 40 is next week.",
+      "method": "Label every week with the date of its last day, use the same closing weekday throughout, and say in the heading which weekday that is.",
+      "prompt": "Timesheets for a tugboat crew run Monday to Sunday. In Google Sheets, column A has the shift date and column C the hours. Write a formula that gives the week-ending date, always the Sunday, and returns the same date when the shift is on a Sunday. Test it with August 31, September 6 and September 7, 2026, then add up the hours per week.",
+      "use": "chat",
+      "asks": [
+        "boss keeps asking which days 37 covers",
+        "timesheets go to payroll every friday and i need one heading for each",
+        "add up daily tips into seven day blocks",
+        "chart axis says 1 2 3 and nobody understands"
+      ]
+    },
+    {
+      "title": "4-4-5 calendar",
+      "aka": [
+        "445 calendar",
+        "4-4-5 accounting calendar"
+      ],
+      "plain": [
+        "divide each quarter into four and four and five weeks",
+        "accounting months that always end on the same weekday",
+        "split the business year into equal quarters of 13 weeks"
+      ],
+      "definition": "An accounting calendar that splits each 13-week quarter into periods of four, four and five weeks, so periods always end on the same weekday. US retailers often use the 4-5-4 version instead.",
+      "sentence": "We're on a 4-4-5 calendar, so period three is always a week longer; don't line it up against period two.",
+      "method": "Compare periods by average per week, because periods can hold different numbers of weeks, and flag any year that has an extra week.",
+      "prompt": "Explain our new 4-4-5 calendar to shop managers who have always thought in normal months. The fiscal year starts on Sunday, February 1, 2026 and has 52 weeks. Give a table of the 12 periods with first day, last day and number of weeks. Then show why sales of $250,000 in period 3 are not better than $212,000 in period 2 by working out sales per week. End with two sentences on what happens in a 53-week year.",
+      "use": "chat",
+      "asks": [
+        "our bookkeeper closes on saturdays and march has 35 days",
+        "store figures do not line up with real january",
+        "what is the 53rd one and where do i put it",
+        "finance says p3 and i only know march"
+      ],
+      "caution": "52 weeks are only 364 days, so a 53rd week is added every five or six years.",
+      "source": "https://nrf.com/resources/4-5-4-calendar"
+    },
+    {
+      "title": "Date truncation",
+      "aka": [
+        "DATE_TRUNC",
+        "Rounding dates down"
+      ],
+      "plain": [
+        "turn every day into the first of its month",
+        "bundle daily rows into weeks or months",
+        "make all days in March count as March 1"
+      ],
+      "definition": "Cutting a date back to the start of its week, month or quarter, so March 4 and March 29 both become March 1. Rows then group by period, in order, without mixing different years.",
+      "sentence": "Use date truncation here, or the chart gives you one dot for every single order.",
+      "method": "Replace each date with the first day of its week, month or quarter in a new column, then group and sort by that column.",
+      "prompt": "PostgreSQL 16, table lunchbox_orders with ordered_at (timestamp) and total_cents (integer). Write a query using DATE_TRUNC that returns orders and revenue in dollars per month for the last 12 full months, leaving out the current one. Months with no orders must appear with 0, so join to generate_series. Then show the same date truncation as one Excel formula for a date in A2.",
+      "use": "code",
+      "asks": [
+        "three years of receipts and i want a line with 36 points",
+        "sql report prints a row for every second",
+        "combine the visitor counts by season",
+        "sorting by name puts april before january"
+      ],
+      "caution": "Weeks start on Monday in some databases and on Sunday in others, so check before you group by week."
+    },
+    {
+      "title": "Date hierarchy",
+      "aka": [
+        "Date drill-down",
+        "Year-quarter-month-day hierarchy"
+      ],
+      "plain": [
+        "click a year to open its months and then its days",
+        "let people zoom from years down to single days in a chart",
+        "fold and unfold time levels in a report"
+      ],
+      "definition": "Date levels nested inside each other, such as year, quarter, month and day, in a report or pivot table. Readers can open one level at a time instead of scrolling through every day.",
+      "sentence": "Turn on the date hierarchy, so the board sees three years and can open the one they want to argue about.",
+      "method": "Arrange time in levels from year to quarter to month to day, start with the top level open only, and let the reader open the rest.",
+      "prompt": "Grain silo temperatures, one reading a day since January 1, 2023, about 1,400 rows, and my Power BI line chart looks like a hairbrush. Walk me through setting up a date hierarchy with year, quarter, month and day, so that the farm manager first sees one point per month and can open single days. Say which summary suits temperature at each level, because a sum makes no sense here. Also explain when I should switch the automatic hierarchy off and use my own date table.",
+      "use": "chat",
+      "asks": [
+        "chart squeezes 900 readings onto one axis",
+        "manager wants the annual number first and the details on request",
+        "power bi added plus signs next to 2025",
+        "how do i stop it from jumping to q1 q2 q3"
+      ]
+    },
+    {
+      "title": "Duration over 24 hours",
+      "aka": [
+        "[h]:mm format",
+        "Elapsed time format"
+      ],
+      "plain": [
+        "my weekly hours add up to 40 but the sheet shows 16",
+        "total time starts again at zero after a day",
+        "show 52 hours instead of 2 days and 4 hours"
+      ],
+      "definition": "A length of time longer than one day. Normal clock formats roll back to zero after 24 hours, so 40 hours shows as 16:00; the format [h]:mm keeps counting instead.",
+      "sentence": "Format that cell for a duration over 24 hours, or a whole weekend of rehearsals shows up as two.",
+      "method": "Show totals of time as elapsed hours and minutes that keep counting past a full day, and check the total against the sum of the separate entries.",
+      "prompt": "Marisol's volunteer shifts at the storm shelter this week were 9:30, 11:15, 8:45, 12:00 and 6:30 hours, and Excel shows the sum as 0:00. I guess that is a duration over 24 hours. Work out the real total by hand, explain in two sentences what the zero means, and give me the exact custom format for Excel and for Google Sheets.",
+      "use": "chat",
+      "asks": [
+        "timesheet says i worked half a morning all month",
+        "all my podcast episodes together come to less than one of them",
+        "sum of flights is smaller than the longest flight",
+        "google prints 1/1/1900 under my swimming practice"
+      ],
+      "listed": [
+        "https://support.google.com/docs/table/25273?hl=en"
+      ]
+    },
+    {
+      "title": "Decimal hours",
+      "aka": [
+        "Hours as a decimal",
+        "Time in decimal hours"
+      ],
+      "plain": [
+        "change 7:30 into 7.5 so I can multiply by pay",
+        "why is my wage total far too small when I use clock times",
+        "turn minutes into a fraction of an hour"
+      ],
+      "definition": "Time written as an ordinary number, so 7 hours 45 minutes becomes 7.75. Spreadsheets store a time as part of a day, so multiply it by 24 before you multiply by an hourly rate.",
+      "sentence": "Send payroll decimal hours, please, because their upload rejects anything with a colon in it.",
+      "method": "Convert times to hours as plain numbers before multiplying by a rate, round only at the end, and show one example worked out by hand.",
+      "prompt": "Tile setter here, three jobs this week: 7:30 hours, 5:20 hours and 9:10 hours, at $38 an hour. My sheet multiplies the times directly and says I earned $34.83. Convert each job to decimal hours, show the correct pay per job and in total, and tell me where the formula went wrong. Then give me the corrected formula for a time in B2 and a rate in C2, rounded to cents only at the end.",
+      "use": "chat",
+      "asks": [
+        "8:00 times $20 gives me 6 dollars and something",
+        "payroll program only accepts 6.25 not 6:15",
+        "what do i bill for two and three quarters",
+        "bookkeeper sent back my sheet because of the colon"
+      ],
+      "caution": "5:20 is 5.33 hours, not 5.20. Minutes are sixtieths, not hundredths."
+    },
+    {
+      "title": "Time past midnight",
+      "aka": [
+        "Overnight hours formula",
+        "Crossing midnight"
+      ],
+      "plain": [
+        "my night shift gives a negative number of hours",
+        "start at ten in the evening and finish at six",
+        "the end is earlier than the beginning because it is tomorrow"
+      ],
+      "definition": "The problem of timing something that ends the next day. From 22:00 to 06:00, plain subtraction gives a negative result; MOD(end-start,1), or adding one day to the end, gives the right eight hours.",
+      "sentence": "Whoever wrote this sheet forgot about time past midnight, so the night crew worked minus sixteen hours.",
+      "method": "Handle periods that end on the next day so that the length is never negative, and flag any result that looks too long to be real.",
+      "prompt": "Night fishing trips from a windy pier: start times in B, end times in C, no dates. Examples: 21:40 to 02:10, 18:00 to 23:30, 23:55 to 00:05. Give me one Google Sheets formula that handles time past midnight as well as ordinary evenings, and show its result for the three examples. Then tell me its weak spot: what does it return for a trip of exactly 24 hours, or when start and end are typed the wrong way round, and which extra column would solve that?",
+      "use": "chat",
+      "asks": [
+        "security guard sheet shows ######## for the late crew",
+        "party began 8 pm and closed at 1 30",
+        "baby slept from 23 15 until 5 how long was that",
+        "hours come out as minus 16"
+      ]
+    },
+    {
+      "title": "Same period last year",
+      "aka": [
+        "Prior-year comparison",
+        "Year-ago period",
+        "SAMEPERIODLASTYEAR"
+      ],
+      "plain": [
+        "compare this March with the March before",
+        "is the rise real or is it always busy now",
+        "put last year's number beside this year's"
+      ],
+      "definition": "The matching dates one year earlier, used as the yardstick for a current figure. Because both fall in the same season, the comparison shows real change better than looking at the month before.",
+      "sentence": "Against August we're down 30 percent, but against the same period last year we're up four, so relax.",
+      "method": "Set each figure beside the matching dates a year earlier, show both values and the percent change, and note anything unusual about the earlier period.",
+      "prompt": "Reading glasses, weekly revenue. March 2 to 8, 2026: $4,180. The week before: $4,900. March 3 to 9, 2025: $3,800, matched weekday for weekday, 364 days back. Write two sentences for the owner that use the same period last year correctly, and say which comparison tells more and why. List two things to check in the 2025 week before anyone celebrates.",
+      "use": "chat",
+      "asks": [
+        "december always beats november so did we actually improve",
+        "ice orders fell in september should i worry",
+        "report needs a column with 2025 next to 2026",
+        "snow came later this winter how do i judge bookings"
+      ],
+      "caution": "One odd year makes a bad yardstick, so glance at the year before that as well."
+    },
+    {
+      "title": "Rolling period",
+      "aka": [
+        "Trailing period",
+        "Rolling window"
+      ],
+      "plain": [
+        "always look at the latest thirty days, whatever the date is",
+        "a window of fixed length that slides along with time",
+        "last twelve months instead of the calendar year"
+      ],
+      "definition": "A stretch of fixed length, such as the last 7 days or 12 months, that moves forward each day. It always covers the same amount of time, so there is no drop when a new month starts.",
+      "sentence": "Switch the target to a rolling period of 12 months, so nobody games the end of December.",
+      "method": "Use a window of fixed length ending on the last complete day, move it forward daily, and compare it with the window just before it.",
+      "prompt": "Choir rehearsal app, daily check-ins. Rehearsals are on Tuesdays and Thursdays, so any single day is useless. Suggest a rolling period to report: compare the last 7, 28 and 30 days, and explain why 30 makes the number wobble when one of the two extra days is a rehearsal day. Then write the Google Sheets formula for the one you recommend, with dates in A and check-ins in B, ending yesterday, plus the matching formula for the period just before it.",
+      "use": "chat",
+      "asks": [
+        "numbers fall to zero on the first of every month",
+        "boss wants the most recent year up to yesterday",
+        "how many complaints in the past four weeks at any moment",
+        "january looks tiny because it just began"
+      ]
+    },
+    {
+      "title": "Partial period",
+      "aka": [
+        "Incomplete period",
+        "In-progress period"
+      ],
+      "plain": [
+        "the last month on my chart looks like a crash",
+        "this week is not over yet",
+        "today's number is too early to compare"
+      ],
+      "definition": "A week, month or other period that still has days to come. Beside finished periods it looks like a sudden drop, although the missing part has simply not happened yet.",
+      "sentence": "Relax, that cliff on the right is just a partial period; it's only the ninth.",
+      "method": "Find any period that is not finished, leave it out of trends or mark it clearly, and compare it only with the same number of days.",
+      "prompt": "Car seat sales by month: March 342, April 330, May 118. It is the evening of May 11, and a colleague already wrote \"sales down 64 percent in May\" on a slide. Treat May as a partial period. Compare its 11 days with the daily rate in April, project the full month, say why that is rough, and rewrite the slide title.",
+      "use": "chat",
+      "asks": [
+        "line goes straight down at the end and everyone panics",
+        "it is the 9th and we have sold a third of april",
+        "investor saw a collapse in the newest bar",
+        "should i show july when it is only the 12th"
+      ],
+      "caution": "Leave it off trend charts, mark it clearly, or compare the same number of days."
+    },
+    {
+      "title": "Relative date filter",
+      "aka": [
+        "Dynamic date range",
+        "Rolling date filter"
+      ],
+      "plain": [
+        "make the report always show the latest weeks by itself",
+        "stop changing the start and end dates by hand",
+        "show only rows from the past thirty days"
+      ],
+      "definition": "A filter defined from today, such as the last 30 days or this quarter, instead of fixed start and end dates. The report moves forward by itself each time it is opened or refreshed.",
+      "sentence": "Put a relative date filter on that page, or you'll be typing new dates every Monday until you retire.",
+      "method": "Define the time range from the current date instead of fixed dates, state whether today is included, and show the actual start and end dates on the report.",
+      "prompt": "Google Sheets, tab Deliveries: date in A, route in B, minutes late in C, headers in row 1. Write one FILTER formula with a relative date filter that shows the last 14 complete days, not today, for the route chosen in F1. If nothing matches, show \"No deliveries\". In H1, print the real range, like \"Nov 3 to Nov 16\".",
+      "use": "chat",
+      "asks": [
+        "every monday i edit the same two boxes on the dashboard",
+        "sheet still says october and it is december",
+        "hide orders older than a month automatically",
+        "view that opens on the current week"
+      ],
+      "caution": "Two people opening it on different days see different numbers, so print the real dates on the report."
+    },
+    {
+      "title": "Overlapping date ranges",
+      "aka": [
+        "Date overlap",
+        "Overlapping periods"
+      ],
+      "plain": [
+        "check whether two bookings clash",
+        "did both contracts run at the same time",
+        "is somebody already using it on those days"
+      ],
+      "definition": "Two periods that have at least one day in common. The test is short: the first starts on or before the second ends, and the second starts on or before the first ends.",
+      "sentence": "Search the list for overlapping date ranges before you confirm, since the hall was promised twice last August.",
+      "method": "Compare every pair of periods for the same item, list those that share time, and state whether ending and starting on the same day counts as a clash.",
+      "prompt": "Hay barn rentals in Excel: barn in A, first day in B, last day in C, 230 rows from row 2. Both days are used, so a rental ending June 14 clashes with one starting June 14. Write a COUNTIFS formula for column D that says \"clash\" when a row has an overlapping date range with any other row for the same barn, without counting itself. Then show the small change needed if guests could leave and arrive on the same day.",
+      "use": "chat",
+      "asks": [
+        "room 4 was given to two families for easter",
+        "can my aunt and my cousin both have the cabin in july",
+        "driver has two jobs at once how do i catch that",
+        "did she pay double insurance in the spring",
+        "projector lent out twice for the same evening"
+      ]
+    },
+    {
+      "title": "Event date versus entry date",
+      "aka": [
+        "Transaction date versus posting date"
+      ],
+      "plain": [
+        "when it happened or when somebody typed it in",
+        "a December sale that shows up in January",
+        "two dates for the same thing in different months"
+      ],
+      "definition": "Two dates one record can carry: the day something happened and the day it was written into the system. They can fall in different months, so a report must say which one it uses.",
+      "sentence": "Before you hunt for lost jobs, think event date versus entry date: the crew logs Friday's work on Monday.",
+      "method": "Keep the day it happened and the day it was recorded in separate columns, say which one each total uses, and show how late entries change past periods.",
+      "prompt": "Catch records from a fishmonger's suppliers carry two dates. By landing day, December has 412 crates and January 388. By the day they were typed in, December has 361 and January 439. Use these numbers to explain event date versus entry date to a new clerk, work out how many crates moved from one month to the other, and tell me which date to use for stock, for the yearly report and for spotting slow data entry. Mark anything our accountant should decide.",
+      "use": "chat",
+      "asks": [
+        "bank app puts friday's purchase on monday",
+        "accident was on the 30th but the claim says february",
+        "monthly totals changed after we already sent them",
+        "staff enter a whole pile of paper slips every friday"
+      ]
+    },
+    {
+      "title": "Time intelligence",
+      "aka": [
+        "Time intelligence functions",
+        "Time intelligence calculations"
+      ],
+      "plain": [
+        "ready formulas for year to date and last year in a report tool",
+        "make the dashboard work out month so far by itself",
+        "compare with earlier months without writing it each time"
+      ],
+      "definition": "Ready-made date calculations in reporting tools such as Power BI, for totals to date, earlier periods and moving windows. They recalculate for the dates on screen and need a complete calendar table behind them.",
+      "sentence": "Don't hand-write the year-to-date totals; time intelligence does it in one line once the calendar table is right.",
+      "method": "Use the tool's built-in date calculations for to-date and earlier-period figures, based on a calendar table with every day present, and check one month by hand.",
+      "prompt": "Power BI model: a fact table Sales (OrderDate, Amount) and a table Dates, marked as a date table, with every day from 2024 to 2027. Write DAX time intelligence measures for sales year to date, the same dates last year, and percent growth, using TOTALYTD and SAMEPERIODLASTYEAR. Growth must be blank, not an error, when last year is empty. Our fiscal year ends June 30, so add a fiscal version of the first measure and a small test for July 2026 that shows the reset works.",
+      "use": "code",
+      "asks": [
+        "power bi measure for sales since january 1",
+        "dax gives blanks for february",
+        "want one card with this quarter and the previous one",
+        "total resets in april because our fiscal books start then"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/DAX/dax-glossary"
+      ]
+    },
+    {
+      "title": "Missing dates",
+      "aka": [
+        "Gaps in dates",
+        "Skipped dates",
+        "Date gaps"
+      ],
+      "plain": [
+        "some days are not in the list at all",
+        "days with no sales just vanish",
+        "my daily average is too high because quiet days are left out"
+      ],
+      "definition": "Calendar days that have no row in the data, often because nothing happened. Until they are added with zeros, averages come out too high and charts jump straight from one busy day to the next.",
+      "sentence": "Fill in the missing dates first; right now the average only counts the days somebody actually bought something.",
+      "method": "List every day in the period, add the ones without records, decide for each gap whether it means zero or unknown, and then calculate averages.",
+      "prompt": "Our March file for insulated lunch boxes has 372 units in 24 rows, because days without a sale are not written out. Freya reports an average of 15.5 a day. Show how the missing dates change that over all 31 days. Then give me the Google Sheets steps: a SEQUENCE formula that lists every day of March 2026, a SUMIFS that brings in the sales or 0, and a check that the total is still 372. Ask me what could make an empty day something other than a true zero.",
+      "use": "chat",
+      "asks": [
+        "shop was shut on sundays and the export skips them",
+        "sensor log goes from the 8th to the 13th",
+        "how often did no one call us",
+        "line graph connects two far apart points as if all was normal"
+      ],
+      "caution": "A blank can mean \"nothing happened\" or \"nobody recorded it\". Only the first one is a zero."
+    },
+    {
+      "title": "Calendar effect",
+      "aka": [
+        "Calendar variation"
+      ],
+      "plain": [
+        "March beats February only because it is longer",
+        "this month had five Saturdays",
+        "the total changed but nothing about the business did"
+      ],
+      "definition": "A change caused only by how the days fall, not by anything people did. Months differ in length and in their number of weekends, trading days or leap days, so totals move on their own.",
+      "sentence": "Before you thank the new menu, check the calendar effect: this May had an extra weekend.",
+      "method": "Adjust for the number of days, weekends and working days in each period before comparing totals, and show the figure per day beside the total.",
+      "prompt": "My food truck sold $19,600 in February 2026 and $21,390 in March, and I want to tell my partner that the new menu works. Check for a calendar effect first: February had 28 days with 8 weekend days, March 31 days with 9. Compare sales per day, then finish with one honest sentence I can use at dinner.",
+      "use": "chat",
+      "asks": [
+        "electricity bill went up 10 percent after a short billing cycle",
+        "february always looks like our worst",
+        "one more friday payday and overtime doubled",
+        "compare 2024 to 2025 when one of them had 366"
+      ]
+    },
+    {
+      "title": "Moving holiday",
+      "aka": [
+        "Movable holiday",
+        "Moving-holiday effect"
+      ],
+      "plain": [
+        "Easter was in March one year and April the next",
+        "a festival that changes its date ruins my yearly comparison",
+        "sales jumped early because the feast came sooner"
+      ],
+      "definition": "A holiday whose date changes from year to year, such as Easter, Lunar New Year or Eid. When it slips into another week or month, comparisons with last year show jumps and drops that mean nothing.",
+      "sentence": "Easter is a moving holiday, so compare the two weeks before it, not the first half of April.",
+      "method": "Line up years by distance from the holiday, such as weeks before and after it, instead of by calendar date, and show both versions.",
+      "prompt": "Orders at Hiroshi's fish shop peak just before Lunar New Year, a moving holiday: January 29 in 2025, February 17 in 2026. January sales fell from $61,000 to $44,000, and February rose from $33,000 to $52,000. Explain why neither month tells the truth, compare both months together, and tell me which weeks to line up in 2027, when the holiday is on February 6.",
+      "use": "chat",
+      "asks": [
+        "ramadan started earlier and evening orders look strange",
+        "chocolate eggs went crazy in march 2024 but not in march 2025",
+        "diwali was october now november",
+        "spring break is not when it was before"
+      ]
+    },
+    {
+      "title": "Time-of-day pattern",
+      "aka": [
+        "Peak hours analysis",
+        "Hourly pattern"
+      ],
+      "plain": [
+        "when during the day are we busiest",
+        "which hours need more staff",
+        "do people order at lunch or late at night"
+      ],
+      "definition": "How activity rises and falls through the hours of the day, usually split by weekday. A grid of hours against weekdays shows it at a glance and helps set staffing, opening times and sending times.",
+      "sentence": "Show me the time-of-day pattern before we cut the evening shift; I think Thursdays are different.",
+      "method": "Group activity by hour and weekday, show averages per open day and not plain totals, and point out the busiest and quietest blocks.",
+      "prompt": "Python with pandas and matplotlib. The file calls.csv holds about 2,100 phone calls to a driving school over eight full weeks, one row per call, with called_at in local time. Show the time-of-day pattern as a heatmap: weekdays as rows, Monday first, hours 7 to 20 as columns, each cell the average number of calls per week. Hours with no calls count as 0. Print the value in each cell, list the three busiest and three quietest cells, and save the picture as calls_heatmap.png.",
+      "use": "code",
+      "asks": [
+        "should we open at 7 or is nobody there",
+        "what moment to send the newsletter so it gets read",
+        "phones ring nonstop after noon on mondays",
+        "i pay two people and they stand around until 11"
+      ]
+    },
+    {
+      "title": "Timing flag",
+      "aka": [
+        "Period flag",
+        "1/0 period row"
+      ],
+      "plain": [
+        "a row of ones and zeros that switches costs on and off",
+        "mark the months when the loan is active",
+        "turn rent on in the month we move in"
+      ],
+      "definition": "A row in a model holding 1 in periods when something is active and 0 when it is not. Other formulas multiply by it, so the date logic is written once and is easy to check.",
+      "sentence": "Pull that date test out into a timing flag, so when the opening slips you change one cell, not ninety.",
+      "method": "Put each start and end date in an input cell, make one row of ones and zeros from them, and multiply amounts by that row.",
+      "prompt": "Cash plan in Excel, one column per month from D, month-end dates in row 3. A stand at the county fairground costs $1,250 a month from May to September 2027; the start date, May 1, is in B6 and the end date, September 30, in B7. Build a timing flag in row 8 and a cost row that uses it, with no dates typed inside formulas. Show both formulas for column D, what they return for April, May, September and October, and the yearly total so I can check it.",
+      "use": "chat",
+      "asks": [
+        "grant money only arrives from april to september",
+        "new hire starts in june how do i put her salary in the plan",
+        "my if has five dates nested inside and nobody can read it",
+        "lease stops halfway through 2027"
+      ],
+      "listed": [
+        "https://www.stl-training.co.uk/download/forum/40296_FAST-Standard-02c-July-2019.pdf"
+      ]
+    },
+    {
+      "title": "Day boundary shift",
+      "aka": [
+        "Midnight cut-off problem",
+        "Time zone date shift"
+      ],
+      "plain": [
+        "evening orders show up on the next day",
+        "our day starts at the wrong hour in the report",
+        "the server's midnight is not our midnight"
+      ],
+      "definition": "Records landing on the wrong date because the system splits days at midnight in another time zone, often UTC. Evening sales in Denver then count as tomorrow's, so daily totals do not match the store's.",
+      "sentence": "It's a day boundary shift: the database closes its day at five in the afternoon our time.",
+      "method": "Convert every timestamp to the local time zone before cutting it into days, and state in the report which zone and which midnight the days follow.",
+      "prompt": "Our BigQuery table tickets has sold_at, a TIMESTAMP in UTC, for a night market in Phoenix, Arizona. The daily report uses DATE(sold_at), so anything sold after 5 p.m. local time lands on the next date: a classic day boundary shift. Rewrite the query to count tickets per local day for June 2026, filter the month in local time as well, and show old and new counts side by side. Explain why the monthly total may also change a little.",
+      "use": "code",
+      "asks": [
+        "register closed with 84 tickets but the website says 71",
+        "late customers from saturday counted on sunday",
+        "app says i walked zero steps after 5 pm",
+        "export for california does not equal the paper receipts"
+      ],
+      "caution": "Daylight saving time moves the boundary by an hour twice a year, so use a named zone, not a fixed offset."
+    }
+  ]
+}

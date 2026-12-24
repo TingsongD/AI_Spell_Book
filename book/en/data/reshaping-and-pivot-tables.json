@@ -1,0 +1,783 @@
+{
+  "topic": "Reshaping and pivot tables",
+  "art": "loop",
+  "entries": [
+    {
+      "title": "Wide and long format",
+      "aka": [
+        "Wide data",
+        "Long data",
+        "Tall data"
+      ],
+      "plain": [
+        "months across the top or months down the side",
+        "should each month have its own column or its own row",
+        "my chart tool wants one row per number"
+      ],
+      "definition": "Two layouts for the same numbers. Wide data spreads a category such as months across many columns; long data gives each reading its own row. People read wide tables easily, while charts and pivots usually want long.",
+      "sentence": "Print the wide version for the wall, but send me long data, because the chart tool chokes on twelve month columns.",
+      "method": "Say whether the table is wide or long, convert it to one row per reading for analysis, and check that the number of values stays the same.",
+      "prompt": "The file greenhouse.csv has one row per bed (18 beds) and a column for each week, w1 to w26, holding the night temperature in Celsius. Show me wide and long format with it in pandas: the first three rows as they are, then melted into bed, week and temp_c, with week as a number. Assert that the long table has 468 rows. Then pivot it back and prove that nothing changed.",
+      "use": "code",
+      "asks": [
+        "table with jan feb mar headers will not plot",
+        "survey export has 40 question fields side by side",
+        "tableau tells me to unpivot my file first",
+        "where do i put the year if every city has ten of them"
+      ],
+      "listed": [
+        "https://tidyr.tidyverse.org/articles/tidy-data.html"
+      ]
+    },
+    {
+      "title": "Observation, variable and value",
+      "aka": [
+        "Rows are observations, columns are variables",
+        "Cases and variables"
+      ],
+      "plain": [
+        "what belongs in a row and what belongs in a column",
+        "one line per thing and one fact per column",
+        "how to lay out my notes so a computer can use them"
+      ],
+      "definition": "The three parts of a tidy table. Each row is an observation, one case such as a visit; each column is a variable, one fact about it; each cell holds a single value.",
+      "sentence": "Rows are observations, columns are variables, so why is there a column called March?",
+      "method": "Lay the data out with one case per row, one kind of fact per column and a single value per cell, and say what one row stands for.",
+      "prompt": "Field notes from a park ranger: \"June 3, north trail, 2 deer and 1 coyote, foggy. June 3, lake trail, nothing, foggy. June 5, north trail, 4 deer, sunny, broken sign.\" Turn them into a table by thinking in observation, variable and value. First tell me what one observation should be here, and why there is more than one reasonable answer. Then give the table, show how you recorded \"nothing\", and name one thing that belongs in a second table.",
+      "use": "chat",
+      "asks": [
+        "starting a spreadsheet for bird counts how do i set it up",
+        "is age a heading or an entry",
+        "two pieces of information squeezed into one box",
+        "how many do i really have when every patient came three times"
+      ],
+      "listed": [
+        "https://healthdatalab.usc.edu/data-terms-glossary/",
+        "https://tidyr.tidyverse.org/articles/tidy-data.html"
+      ]
+    },
+    {
+      "title": "Report-shaped data",
+      "aka": [
+        "Presentation-style table",
+        "Report-style table"
+      ],
+      "plain": [
+        "a pretty table with headings and totals that a pivot cannot use",
+        "nested titles and blank cells in an exported report",
+        "turn a printed-looking sheet into plain rows"
+      ],
+      "definition": "A table laid out for people to read, with nested headings, blank repeats and totals between the rows. It has to be flattened into plain rows and columns before it can be sorted, joined or summarized.",
+      "sentence": "That's report-shaped data, so half a day goes to flattening it before anyone gets a chart.",
+      "method": "Flatten the layout: one header row, group names repeated on every line, no subtotal lines, and one number per row, then check the new total against the printed one.",
+      "prompt": "This is report-shaped data from a cattle auction, copied as text: \"Barn A / Heifers / Mon 14 / Tue 9 / Steers / Mon 22 / Tue 17 / Total Barn A 62 / Barn B / Heifers / Mon 6 / Tue 11 / Steers / Mon 8 / Tue 13 / Total Barn B 38\". Flatten it to the columns barn, type, day and head, one row per number, without totals. Check your rows against both printed totals.",
+      "use": "chat",
+      "asks": [
+        "ministry file has merged titles and a sum after each province",
+        "branch name only appears once and then ten empty lines",
+        "excel complains a field name is missing",
+        "nicely colored sheet but i cannot filter it"
+      ]
+    },
+    {
+      "title": "Pivot table fields",
+      "aka": [
+        "Rows, columns, values and filters",
+        "Pivot table areas"
+      ],
+      "plain": [
+        "which box do I drag each column into",
+        "what goes down the side and what goes across the top",
+        "set up a summary table by dragging"
+      ],
+      "definition": "The four slots of a pivot table. Rows and columns decide the groups down the side and across the top, values holds the numbers to add or count, and filters limit what is included.",
+      "sentence": "Get the pivot table fields right first: region down the side, quarter across, revenue in the middle.",
+      "method": "Say which field goes in rows, columns, values and filters, how each value is summarized, and what question the resulting table answers.",
+      "prompt": "A furniture mover has a table of 640 jobs: date, crew, truck, start zip, end zip, hours, price, damage (yes or no), payment type. Tell me how to fill the pivot table fields, meaning rows, columns, values and filters, for three questions. Which crew earns most per month? Do long jobs have more damage? How do weekend customers pay? Warn me where I need an extra column in the table before the pivot can answer.",
+      "use": "chat",
+      "asks": [
+        "four empty squares in excel and i have no idea what to put where",
+        "want trucks on the left and months above with kilos inside",
+        "my summary is 300 wide because i put dates in the wrong spot",
+        "show only one branch with a picker on top"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary"
+      ]
+    },
+    {
+      "title": "Pivot value setting",
+      "aka": [
+        "Summarize values by",
+        "Value field settings"
+      ],
+      "plain": [
+        "my pivot counts things instead of adding them up",
+        "switch the numbers from sum to average",
+        "why does it say Count of price"
+      ],
+      "definition": "The choice of how a pivot table boils its numbers down: sum, count, average, maximum and so on. Excel starts with count when the column contains text, or in older versions blanks, which surprises many people.",
+      "sentence": "Check the value field settings, because nobody earns 38 dollars in a year; that's the number of invoices.",
+      "method": "State for every number in the summary whether it is a sum, count, average or maximum, and switch it if it does not answer the question.",
+      "prompt": "Bus repair costs, 214 rows, and my Excel pivot shows \"Count of Cost: 211\" instead of dollars. Explain the pivot value setting, why it chose count, and how to find the few cells in the cost column that hold text or nothing. After switching to sum, I also want the average and the highest cost per bus side by side.",
+      "use": "chat",
+      "asks": [
+        "dragged amount in and got 214 where i expected 31000 dollars",
+        "want the highest bid for each lot not all bids together",
+        "one stray word in the cost list ruins my totals",
+        "mean rating per teacher instead of all stars piled up"
+      ],
+      "source": "https://mrexcel.com/excel-tips/empty-cells-in-pivot-table-values-column"
+    },
+    {
+      "title": "Show values as",
+      "aka": [
+        "Show as",
+        "Show data as"
+      ],
+      "plain": [
+        "turn pivot totals into percentages",
+        "compare each store with last month inside the pivot",
+        "a ranking instead of dollar amounts in my summary"
+      ],
+      "definition": "A pivot table option that displays the same totals in another form, such as percent of the row or column, rank, running total or difference from another item. The data itself does not change.",
+      "sentence": "Right-click a total, choose Show Values As, and you've got shares without writing one formula.",
+      "method": "Show each total a second time as a share, rank or change, name the base it is compared with, and keep the original number beside it.",
+      "prompt": "County fair ticket sales sit in an Excel pivot: five gates down the side, four days across, dollars in the middle. Using Show Values As, give me the steps for three views: each gate's share of the day, each gate's change from the day before, and a running total over the days. For each one, name the exact option, the base field and base item to pick, and one sentence a gate manager could read from it.",
+      "use": "chat",
+      "asks": [
+        "boss wants shares not euros",
+        "each city should add to 100",
+        "how much more than january in the same grid",
+        "build up the sum month after month without writing anything"
+      ],
+      "listed": [
+        "https://passingbi.com/glossary"
+      ]
+    },
+    {
+      "title": "Pivot grouping",
+      "aka": [
+        "Grouping in a pivot table",
+        "Group Field"
+      ],
+      "plain": [
+        "roll the days in my pivot up into months",
+        "put ages into ranges like 20 to 29",
+        "combine several small items under one name in the summary"
+      ],
+      "definition": "Bundling the items of a pivot table into larger ones, such as days into months, prices into ranges, or a few small products under one name. The source rows stay as they are.",
+      "sentence": "Pivot grouping fixed it: ages in tens instead of seventy separate lines.",
+      "method": "Bundle detailed items into sensible groups, such as months or equal ranges, list which items went into each group, and keep years apart.",
+      "prompt": "Dance studio pivot table with 410 class visits: dates from September 2025 to August 2026, ages from 6 to 71. I need pivot grouping by month with the year shown, and ages in bands of ten starting at 0. Excel answers \"Cannot group that selection\". Give me the usual reasons for that message in the order I should check them, with the fix for each, then the steps for both groupings.",
+      "use": "chat",
+      "asks": [
+        "excel says cannot group that selection",
+        "365 lines one for each date and i only need 4 quarters",
+        "amounts in steps of 50 dollars",
+        "january 2025 and january 2026 landed on one line"
+      ]
+    },
+    {
+      "title": "Pivot calculated field",
+      "aka": [
+        "Calculated field"
+      ],
+      "plain": [
+        "add profit margin inside the pivot table",
+        "make a new pivot column from two totals",
+        "divide one summed number by another in the summary"
+      ],
+      "definition": "An extra column in a pivot table computed from other fields after they are summed, such as total profit divided by total sales. A calculated item, by contrast, combines items within one field.",
+      "sentence": "Make margin a calculated field, so each region gets total profit over total sales, not an average of averages.",
+      "method": "Compute ratios from the summed numbers of each group, not by averaging row percentages, and show the numerator and denominator beside the result.",
+      "prompt": "Instant noodle orders in an Excel table: region, units, sales, cost. I want gross margin percent per region, so I need a pivot calculated field. Give me the formula and the clicks. Then use two orders to show why it beats averaging a margin column: order 1 has sales of $1,000 and cost of $900, order 2 sales of $100 and cost of $40. Finish with one thing a calculated field can't do.",
+      "use": "chat",
+      "asks": [
+        "have cost and price in there and need the percentage for each branch",
+        "averaging the margins gave nonsense",
+        "pay per hour for each crew from money paid and time worked",
+        "do i have to go back to the source to add it"
+      ],
+      "caution": "Don't use it for price times quantity: it multiplies the two sums, which gives a wrong total.",
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary",
+        "https://passingbi.com/glossary"
+      ]
+    },
+    {
+      "title": "Pivot refresh",
+      "aka": [
+        "Refresh the pivot",
+        "Refreshing a pivot table"
+      ],
+      "plain": [
+        "my pivot does not show the new rows",
+        "make the summary table catch up with the data",
+        "old numbers stay after I changed the source"
+      ],
+      "definition": "Reloading a pivot table after its source has changed. Excel pivots work from a saved copy of the data, so changes stay invisible until the next refresh, which newer versions can do automatically. Google Sheets pivots usually update by themselves.",
+      "sentence": "Did you refresh the pivot after you fixed those prices, or am I looking at Friday's mistake?",
+      "method": "Reload every summary after the source data changes, make sure the source range includes the new rows, and compare the grand total with the source.",
+      "prompt": "Our new hire, Basil, starts Monday and takes over an Excel file with six pivot tables built on one table. Write half a page about pivot refresh: how to refresh one and all of them, how to make it happen when the file opens, how to check that new rows are inside the source, and how to clear old names from the filter lists. Include a quick test with a fake row of $99,999, and the reminder to delete it.",
+      "use": "chat",
+      "asks": [
+        "fixed a typo and the report still has it",
+        "added may but it stops at april",
+        "why is excel still listing a salesperson who left",
+        "do i need to build it again each month"
+      ],
+      "source": "https://support.microsoft.com/en-us/excel/refresh-pivottable-data"
+    },
+    {
+      "title": "Tabular pivot layout",
+      "aka": [
+        "Tabular form",
+        "Flat pivot layout"
+      ],
+      "plain": [
+        "each field in its own column instead of indented",
+        "repeat the region name on every line",
+        "make the pivot look like a plain sheet I can copy"
+      ],
+      "definition": "A pivot table view with one column per field instead of everything indented in the first column. With labels repeated on each line and subtotals off, it can be filtered, copied or exported like a normal table.",
+      "sentence": "Switch it to a tabular pivot layout before you send it, or their system can't read the indents.",
+      "method": "Put each field in its own column, repeat group names on every row, remove subtotals, and return a plain table without blank label cells.",
+      "prompt": "Stock pivot from a pharmacy's shop floor in Excel: shelf, product group and product are all indented in column A, and our ordering program only imports plain tables. List the clicks for a tabular pivot layout with repeated labels and no subtotals, then the safest way to export just the values as CSV. Show five sample rows with mosquito nets and bandages.",
+      "use": "chat",
+      "asks": [
+        "everything is squeezed into column a with steps",
+        "empty spots under each country when i paste it elsewhere",
+        "accountant wants to filter my summary",
+        "lookups fail because the city is only written at the top of its block"
+      ]
+    },
+    {
+      "title": "Pivot chart",
+      "aka": [
+        "PivotChart",
+        "Chart from a pivot table"
+      ],
+      "plain": [
+        "a graph that changes when I filter the summary",
+        "chart linked to my pivot",
+        "let people click buttons and see the picture update"
+      ],
+      "definition": "A chart tied to a pivot table. When the pivot is filtered, regrouped or refreshed, the chart changes with it, and moving fields in the chart rearranges the pivot too.",
+      "sentence": "Use a pivot chart, then the regional managers can click through their own branches.",
+      "method": "Build the chart from the grouped summary so that filters change both together, and keep it readable when categories are added or removed.",
+      "prompt": "A shop for electric cargo bikes wants to see repairs by month and type, and click through its four branches. Explain how to build a pivot chart in Excel with a slicer for the branch: which fields go where, and which chart type suits 12 months and 5 repair types. Google Sheets has no pivot chart of its own, so add the nearest workaround.",
+      "use": "chat",
+      "asks": [
+        "made a normal bar graph and it ignores the slicer",
+        "something for the boss with one button per branch",
+        "one picture that can show any of 12 products",
+        "bars jump around when i move a heading"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary"
+      ]
+    },
+    {
+      "title": "Report-level measure",
+      "aka": [
+        "Calculated measure",
+        "Explicit measure",
+        "Reusable measure"
+      ],
+      "plain": [
+        "one named formula that works for any filter on the page",
+        "a total that recalculates when I click a region",
+        "define revenue once and use it in every chart"
+      ],
+      "definition": "A named calculation in a reporting tool that is worked out fresh for whatever rows, filters and dates are on screen. You define it once and reuse it everywhere, so totals and ratios stay correct.",
+      "sentence": "Don't add a column for margin; write it as a calculated measure, and it'll be right for every store and every month.",
+      "method": "Define each key figure once as a named formula that recalculates for the current filters, and use that definition in every chart and table.",
+      "prompt": "Power BI, table Jobs from a chain of tattoo studios: JobID, Artist, Studio, Date, Hours, Price. Write DAX for these report-level measures: revenue, number of jobs, average price per hour (total price divided by total hours), and each studio's share of revenue that still works when one studio is selected. Use DIVIDE, give each a clear name and format, and explain in two lines why price per hour must not be a calculated column that gets averaged.",
+      "use": "code",
+      "asks": [
+        "margin agrees in all my power bi cards except one",
+        "should i add a new column or something else for average price",
+        "five colleagues each wrote their own profit sum",
+        "percent is right at the bottom but wrong for each shop"
+      ],
+      "caution": "In Power BI, a report measure can also mean one saved only in that report and not in the shared data model.",
+      "listed": [
+        "https://learn.microsoft.com/en-us/DAX/dax-glossary",
+        "https://www.coursera.org/resources/power-bi-terms"
+      ]
+    },
+    {
+      "title": "Dimension and measure",
+      "aka": [
+        "Dimensions and measures",
+        "Dimensions and metrics"
+      ],
+      "plain": [
+        "fields I group by versus numbers I add up",
+        "is this column a label or an amount",
+        "what can I split my sales by"
+      ],
+      "definition": "The two kinds of fields in an analysis. Dimensions are what you group or filter by, such as region or product; measures are the numbers you add up or average, such as sales or hours.",
+      "sentence": "Sort the fields into dimensions and measures first, and please don't let it add up zip codes.",
+      "method": "Sort the fields into labels to group by and numbers to calculate with, and say for each number whether to sum, average or count it.",
+      "prompt": "A river lock logs every passing boat: date, time, direction, boat type, registration, length in meters, crew on board, waiting minutes, fee in euros, weather. Sort these into dimensions and measures, and for each measure say whether to sum it, average it or never sum it. One field could serve as either: say which and when. Then propose four useful questions that combine one measure with one or two dimensions.",
+      "use": "chat",
+      "asks": [
+        "tableau shows blue pills and green pills",
+        "the year gets summed to 12150 and that is silly",
+        "looker studio wants two kinds of things from me",
+        "should a zip code be treated as math"
+      ],
+      "listed": [
+        "https://passingbi.com/glossary",
+        "https://openbook.ums.edu.my/essentialsofdatavisualizationwithtableau/back-matter/glossary/"
+      ]
+    },
+    {
+      "title": "Level of detail",
+      "aka": [
+        "LOD",
+        "Level of aggregation"
+      ],
+      "plain": [
+        "is this number per order or per customer",
+        "at which level is the average worked out",
+        "mix a customer total into a table of single orders"
+      ],
+      "definition": "The grouping at which a number is worked out, such as per order, per customer or per region. The same data gives different averages at different levels, and tools like Tableau let you fix the level.",
+      "sentence": "Your average is per visit and mine is per member, so we're both right, just at a different level of detail.",
+      "method": "State the level each number is calculated at, such as per order or per customer, and never compare averages worked out at different levels.",
+      "prompt": "Meal plans for shift workers, four customers and their orders: A $20, $20, $20, $20; B $50; C $30, $30; D $90. Show how the average spend changes with the level of detail, per order and per customer. Which one should I use for packing costs, and which for deciding what I can spend to win a customer? Then write the Tableau FIXED expression for average spend per customer, using the fields Customer and Amount.",
+      "use": "chat",
+      "asks": [
+        "average is 35 or 70 depending on who does the math",
+        "tableau curly brackets with the word fixed",
+        "need each client's first purchase next to every purchase",
+        "figure changes as soon as i add city to the view"
+      ],
+      "listed": [
+        "https://passingbi.com/glossary"
+      ]
+    },
+    {
+      "title": "Subtotals and grand totals",
+      "aka": [
+        "Totals and subtotals"
+      ],
+      "plain": [
+        "add a total after each group and one at the end",
+        "sum per department and for everything",
+        "totals in the report but not in the raw list"
+      ],
+      "definition": "Sums for each group and one for everything together. They belong in a report or pivot, not typed between the raw rows, where they get counted again or break sorting.",
+      "sentence": "Leave the subtotals and grand totals to the pivot; last year someone typed them in and we counted the kitchen twice.",
+      "method": "Add a total for each group and one overall total to the report only, keep the raw rows free of sums, and check that the group totals add up.",
+      "prompt": "Choir tour budget in CAD. Travel: bus 2,400, ferry 380. Lodging: hostel 3,150. Food: dinners 1,260, snacks 145, water 60. Printing: programs 210. Set it out as a table with subtotals and grand totals, biggest group first, and each group's share of the whole. Then give me the same items as a plain list without any sums, ready to paste into a spreadsheet.",
+      "use": "chat",
+      "asks": [
+        "someone added everything twice because of the lines in between",
+        "insert a sum whenever the supplier changes",
+        "bill with food drinks and rentals added separately",
+        "excel outline with little plus and minus signs on the left"
+      ]
+    },
+    {
+      "title": "Row and column percentages",
+      "aka": [
+        "Row percentages",
+        "Column percentages",
+        "Percent across or down"
+      ],
+      "plain": [
+        "should the shares add to 100 across or down",
+        "percent of women who smoke or percent of smokers who are women",
+        "which total do I divide by"
+      ],
+      "definition": "Two ways to turn a cross-table into shares. Row percentages add to 100 across each row, column percentages down each column, and they answer different questions about the same counts.",
+      "sentence": "Those are column percentages: 60 percent of the complaints came from new tenants, not 60 percent of new tenants complained.",
+      "method": "Calculate shares both across and down, label which way they add to 100, and write one sentence for each direction that a reader cannot misread.",
+      "prompt": "Beach lifeguard log. Pier: 48 rescues, 36 tourists and 12 locals. Main beach: 72 rescues, 24 tourists and 48 locals. Make two small tables with row and column percentages, places as rows. Write one correct sentence from each table and one wrong sentence that people often write by mixing them up. Why does none of this show that tourists take more risks?",
+      "use": "chat",
+      "asks": [
+        "70 of 100 managers are men so what may i write",
+        "crosstab from the survey and my two charts contradict each other",
+        "of those who quit how many were new",
+        "pivot offers two kinds of percent and i do not get the difference"
+      ],
+      "caution": "Say which way the percentages add up; swapping them reverses the meaning."
+    },
+    {
+      "title": "Split-apply-combine",
+      "aka": [
+        "Group and summarize",
+        "Group by and aggregate"
+      ],
+      "plain": [
+        "do the same calculation for every group",
+        "break the table into pieces, work on each, glue the answers together",
+        "one result line per store"
+      ],
+      "definition": "A pattern for group work on data: split the rows into groups, apply the same calculation to each, and combine the results into one table. SQL's GROUP BY and pandas groupby work this way.",
+      "sentence": "Stop filtering one mechanic at a time; it's a plain split-apply-combine job.",
+      "method": "Split the rows into groups, run the same calculation on each, and return one table with a row per group and its number of records.",
+      "prompt": "Python with pandas. The folder tuning/ has one CSV per piano tuner, with the columns tuner, date, town, minutes and fee. Read all files, then work in split-apply-combine style, groupby and agg only, no loops over groups: one row per tuner and town with number of visits, median minutes, total fee and fee per hour. Use transform to add each town's share of that tuner's income. Check that the total fee equals the sum in the raw files.",
+      "use": "code",
+      "asks": [
+        "need the best day for each of 40 drivers",
+        "copied the same formula under each department by hand",
+        "my loop over cities is slow and ugly",
+        "typical score and spread by class in one go"
+      ]
+    },
+    {
+      "title": "GROUPBY and PIVOTBY",
+      "aka": [
+        "GROUPBY",
+        "PIVOTBY"
+      ],
+      "plain": [
+        "a summary table from one formula that updates itself",
+        "totals per category without building a pivot",
+        "cross-table formula with months across"
+      ],
+      "definition": "Two Excel functions that build a summary with one formula. GROUPBY totals values for each group down the side; PIVOTBY also spreads a second field across the top. Both update as soon as the data changes.",
+      "sentence": "Replace that pivot with GROUPBY, so nobody has to remember to refresh it before the meeting.",
+      "method": "Build the grouped summary as a live formula that updates with the data, sorted by size, with a total line and clear headings.",
+      "prompt": "Excel for Microsoft 365. The table Tires has the columns Date, Size, Fitter and Price for winter tires fitted since October. Write one GROUPBY formula for revenue per size, highest first, with a grand total, and one PIVOTBY formula with sizes down and months across. Explain each argument in half a line. What will a colleague with Excel 2019 see?",
+      "use": "chat",
+      "asks": [
+        "hate clicking refresh every morning",
+        "sum of hours by project in a single cell that fills the rest",
+        "can excel do sql style totals now",
+        "want region down and quarter over the top but always live"
+      ],
+      "caution": "They need a current Microsoft 365 version; older Excel shows a #NAME? error.",
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category"
+      ]
+    },
+    {
+      "title": "QUERY function",
+      "aka": [
+        "QUERY",
+        "Google Sheets QUERY"
+      ],
+      "plain": [
+        "one formula that filters, groups and sorts at once",
+        "ask my Google sheet questions in a short command language",
+        "select only some columns where a condition is true"
+      ],
+      "definition": "A Google Sheets function that selects, filters, groups and sorts a range with one short command written much like SQL. The result fills the cells below and updates when the data changes.",
+      "sentence": "One QUERY function replaced that whole tab of helper columns.",
+      "method": "Write one formula that picks the columns, filters the rows, groups, sorts and labels the result, and explain each part in plain words.",
+      "prompt": "Google Sheets, tab Orders, columns A to F: date, customer, city, product, quantity, amount, headers in row 1. Write a QUERY function that shows total amount and number of orders per city for 2026, only cities with more than $500, biggest first, with the headings City, Revenue and Orders. If the $500 limit needs a second QUERY around the first, do that and say why. Then explain how dates must be written and what goes wrong when a column mixes text and numbers.",
+      "use": "chat",
+      "asks": [
+        "formula with select and where inside quotes",
+        "show the 10 biggest orders from vancouver newest on top",
+        "sumif plus sort plus filter is getting out of hand",
+        "says unable to parse and i do not see why"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary",
+        "https://www.coursera.org/resources/data-analysis-terms"
+      ]
+    },
+    {
+      "title": "Transpose",
+      "aka": [
+        "Swap rows and columns",
+        "TRANSPOSE function"
+      ],
+      "plain": [
+        "turn the table on its side",
+        "the headings down the left should go across the top",
+        "switch what goes across with what goes down"
+      ],
+      "definition": "Turning a table's rows into columns and its columns into rows, without changing any value. It helps when a table is too wide to read or a tool expects the other direction.",
+      "sentence": "Transpose it before you print, or the last eleven columns end up on page four.",
+      "method": "Turn rows into columns and columns into rows, keep every value and heading, and check that the table's size has swapped.",
+      "prompt": "Transpose this table so that products go down the side and months across the top: \"Month, rice cooker, ladder, water filter; April, 12, 5, 30; May, 9, 8, 44; June, 15, 4, 61\". Then show me two ways to do it in Excel, Paste Special and the TRANSPOSE function, and say which one keeps following the original when a number changes.",
+      "use": "chat",
+      "asks": [
+        "sheet is 3 tall and 60 wide and will not print",
+        "survey came lying the wrong way round",
+        "months are listed in column a but the template needs them in line 1",
+        "paste option that rotates everything"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category"
+      ]
+    },
+    {
+      "title": "VSTACK and HSTACK",
+      "aka": [
+        "VSTACK",
+        "HSTACK"
+      ],
+      "plain": [
+        "put several ranges under each other with a formula",
+        "place two lists side by side as one",
+        "combine the monthly tabs without copying"
+      ],
+      "definition": "Two spreadsheet functions that join ranges into one live range. VSTACK puts them one under another, for the same columns; HSTACK puts them side by side, for the same rows.",
+      "sentence": "Use VSTACK over the branch tabs, then build the report on that one long list.",
+      "method": "Combine the ranges into one live list, add a column that says where each row came from, and leave out blank rows.",
+      "prompt": "The tabs Jan, Feb and Mar each hold sales of pickled vegetables in A2:D500 (date, jar size, shop, amount), with many blank rows at the bottom. Using VSTACK and HSTACK, write one formula that stacks all three tabs, drops the blank rows and adds a fifth column with the month name. It should work in Excel for Microsoft 365 and in Google Sheets; tell me if the syntax has to differ.",
+      "use": "chat",
+      "asks": [
+        "twelve tabs into one long sheet that grows by itself",
+        "three classes on three pages and one attendance check",
+        "copy paste of each branch every friday is driving me mad",
+        "names from here next to scores from there"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category"
+      ]
+    },
+    {
+      "title": "Reshape one column into a grid",
+      "aka": [
+        "WRAPROWS",
+        "WRAPCOLS",
+        "Stacked list to table"
+      ],
+      "plain": [
+        "name, phone and email are all under each other in one column",
+        "turn one long list into a proper table",
+        "every fourth line starts a new person"
+      ],
+      "definition": "Turning one long list, such as name, phone, email, name, phone, email, into proper columns. WRAPROWS and WRAPCOLS do it with a formula, and TOCOL goes the other way, from a block back to one column.",
+      "sentence": "Paste it raw, then we'll reshape one column into a grid, since every record takes exactly four lines.",
+      "method": "Find how many lines each record takes, turn the single list into a table with one record per row, and flag records with missing or extra lines.",
+      "prompt": "A club directory gave me 612 lines in column A: name, street, town, phone, then the next person, always four lines. Help me reshape one column into a grid with WRAPROWS in Google Sheets, four columns wide, with headings. How many people should I get? If one person had no phone, everybody after them would shift, so give me a test that finds the first row where the phone column holds no digits.",
+      "use": "chat",
+      "asks": [
+        "copied contacts from a website and got 900 single lines",
+        "address labels pasted as one endless strip",
+        "three cells belong to each guest",
+        "calendar numbers into rows of seven"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category"
+      ]
+    },
+    {
+      "title": "Split to rows",
+      "aka": [
+        "Explode",
+        "Unnest"
+      ],
+      "plain": [
+        "one cell holds five names and I want five lines",
+        "several tags in a box separated by commas",
+        "give every item its own line and keep the order number"
+      ],
+      "definition": "Turning a cell that holds several items into several rows, one for each item, with the other columns repeated. Counting, filtering and matching by item then become possible.",
+      "sentence": "Do a split to rows on the skills column, then we can count who can weld.",
+      "method": "Give each item in a multi-item cell its own row, repeat the other columns, trim stray spaces, and note that amounts are now repeated and must not be summed.",
+      "prompt": "Workshop sign-ups from a print studio, signups.csv: person_id, name, workshops, paid. The workshops column looks like \"linocut; screen print;etching;\" with uneven spaces and sometimes a semicolon at the end. In pandas, split to rows with str.split and explode, trim the text and drop empty pieces, then count people per workshop. The paid column is one total per person, so show me a safe way to keep the money right after splitting. Add a test for one messy row.",
+      "use": "code",
+      "asks": [
+        "field says monday, wednesday, friday and i need to count days",
+        "each parent typed all kids into one answer",
+        "recipe lists ingredients with slashes between them",
+        "how many people picked option c when answers are lumped together"
+      ]
+    },
+    {
+      "title": "Collapse rows into a list",
+      "aka": [
+        "String aggregation",
+        "Combine values by group"
+      ],
+      "plain": [
+        "all products of one order in a single cell",
+        "turn many lines per customer into one line",
+        "names separated by commas for each team"
+      ],
+      "definition": "Joining all the items that belong to one group into a single cell, such as every product in an order. It suits labels, letters and reports, but the result is hard to count or filter.",
+      "sentence": "For the packing slip, collapse the rows into a list, so the driver sees one line per stop.",
+      "method": "Return one row per group with all its items joined in one cell, sorted, without repeats, separated by commas, and add the number of items.",
+      "prompt": "Clock repair shop, Google Sheets. Column A has the ticket number, B the part used, one row per part. For invoices I need one line per ticket, like \"glass, hands, mainspring\". Help me collapse rows into a list: UNIQUE for the tickets, then TEXTJOIN with FILTER for the parts, sorted and without repeats. When should I go back to the long list instead?",
+      "use": "chat",
+      "asks": [
+        "each guest has three entries for allergies and the kitchen wants one",
+        "sticker needs every part number together",
+        "textjoin but only where the ticket id agrees",
+        "group by in sql but keep the words"
+      ]
+    },
+    {
+      "title": "Reporting hierarchy",
+      "aka": [
+        "Roll-up hierarchy",
+        "Dimension hierarchy",
+        "Category tree"
+      ],
+      "plain": [
+        "product belongs to a category and the category to a department",
+        "totals that add up level by level",
+        "show big groups first and open the smaller ones"
+      ],
+      "definition": "Nested levels such as product, category and department that totals can be added up through. Each item has one parent at every level, so the lower totals always sum to the one above.",
+      "sentence": "Fix the reporting hierarchy first; half the wipes sit under cleaning and half under baby care.",
+      "method": "Arrange items in nested levels where each has exactly one parent, show totals at each level, and check that the lower ones add up.",
+      "prompt": "Sort these 14 items from a desert gas station into a reporting hierarchy with three levels, department, category and item: diesel, regular gas, engine oil, windshield fluid, ice bags, water bottles, sodas, instant coffee, jerky, sunscreen, hats, phone chargers, maps, tow rope. No more than four departments, every item in exactly one place. Mark two items that could sit elsewhere and say what that would change in the totals. Return a three-column table that I can join to a sales list.",
+      "use": "chat",
+      "asks": [
+        "store then town then province with sums for each",
+        "how do i organize 900 articles so managers do not drown",
+        "expand button next to food then drinks then juice",
+        "soap listed in two sections and now it counts double"
+      ],
+      "listed": [
+        "https://education.nsw.gov.au/about-us/educational-data/scout/glossary",
+        "https://openbook.ums.edu.my/essentialsofdatavisualizationwithtableau/back-matter/glossary/"
+      ]
+    },
+    {
+      "title": "Implicit missing rows",
+      "aka": [
+        "Missing combinations",
+        "Implicit missing values"
+      ],
+      "plain": [
+        "shops that sold nothing are not in the summary at all",
+        "a month with no accidents just disappears",
+        "show every pair even when the answer is zero"
+      ],
+      "definition": "Groups with no records, which simply vanish from a summary instead of showing as zero. To see them, list every combination that should exist and fill the empty ones with zero.",
+      "sentence": "The report shows nine branches and we have eleven; those are implicit missing rows, not closed shops.",
+      "method": "Build the full list of expected combinations first, join the counts to it, show zero where nothing was recorded, and flag combinations that cannot exist.",
+      "prompt": "R with dplyr and tidyr. The data frame breakdowns has one row per bus breakdown: depot, month, type. With 6 depots, 12 months and 4 types I expect 288 combinations, but count(depot, month, type) returns only 171 rows. Use complete() to bring back the implicit missing rows with 0. One depot opened in May, so its earlier months must be NA, not 0. Check for 288 rows, then compare the average per combination before and after.",
+      "use": "code",
+      "asks": [
+        "report lists 9 of our 11 branches",
+        "average per technician ignores the one who had no calls",
+        "chart skips november for the small village",
+        "table by class and gender leaves out empty boxes"
+      ],
+      "source": "https://r4ds.hadley.nz/missing-values"
+    },
+    {
+      "title": "Data cube",
+      "aka": [
+        "OLAP cube",
+        "Multidimensional cube"
+      ],
+      "plain": [
+        "sales already added up by place, product and time",
+        "a store of ready totals that can be cut any way",
+        "fast answers because the sums were done overnight"
+      ],
+      "definition": "A set of numbers already totaled across several dimensions, such as product, place and time, so that reports can cut it any way quickly. It answers fast but may not hold the single records.",
+      "sentence": "Ask finance for the data cube; it has every product by region by month already added up.",
+      "method": "Calculate totals in advance for the useful combinations of the main dimensions, list those dimensions and levels, and say which questions need the detailed records.",
+      "prompt": "Explain a data cube to a farmer who only knows Excel. Use three dimensions, 5 grain silos, 4 crops and 12 months, with tons delivered as the measure. How many cells does the cube hold, and how many if each dimension also gets an \"all\" line? Show with tiny tables what slicing one month, dicing two silos by two crops, and rolling months up to quarters mean. Finish with one question this cube can't answer.",
+      "use": "chat",
+      "asks": [
+        "excel connects to a server called analysis services",
+        "company report needs one second for five years of numbers",
+        "can i see the single receipts behind it",
+        "old finance system talks about slice and dice"
+      ]
+    },
+    {
+      "title": "Event log table",
+      "aka": [
+        "Event table",
+        "Activity log table"
+      ],
+      "plain": [
+        "one line for each thing somebody did",
+        "who did what and when",
+        "a list of clicks and actions with times"
+      ],
+      "definition": "A table with one row for each action, holding who did it, what it was and when. Nothing is added up yet, so visits, funnels and habits can be worked out from it later.",
+      "sentence": "Don't store just the last login; keep an event log table, and we can answer next year's questions too.",
+      "method": "Record one row per action with who, what, when and a few details, never overwrite old rows, and derive summaries from them afterwards.",
+      "prompt": "People sign up for our accounting app and never come back. Plan an event log table to find out where they stop. Give me the columns, the 10 events worth recording from sign-up to the first invoice sent, named in one consistent style, and five sample rows for a made-up user, Colette. Then describe in words how to get from the table to \"percent of new users who sent an invoice within 7 days\". Say what we should not store, such as invoice contents.",
+      "use": "chat",
+      "asks": [
+        "door badge system spits out 40000 lines",
+        "people sign up and never come back how do i see where they stop",
+        "app developer asks what we should track",
+        "each user has hundreds of entries how do i boil that down"
+      ]
+    },
+    {
+      "title": "Order header and order lines",
+      "aka": [
+        "Header and detail tables",
+        "Order header and line items"
+      ],
+      "plain": [
+        "one row per order or one row per product in it",
+        "shipping cost got added five times",
+        "two sales tables that belong together"
+      ],
+      "definition": "Two levels of sales data. The header table has one row per order, with customer, date and shipping; the lines table has one row per product in it. Adding header amounts across lines counts them several times.",
+      "sentence": "You've mixed up order header and order lines: delivery is charged once per order, not once per product.",
+      "method": "Keep order-level amounts apart from product-level amounts, count each order once, and show the number of orders and the number of lines beside every total.",
+      "prompt": "Order 1: 2 rice cookers at $60, 1 ladder at $85, shipping $15. Order 2: 3 mosquito nets at $14, shipping $6. Write these as two tables, order header and order lines. Then join them and show how a careless sum gives $36 for shipping instead of $21. Work out product revenue, average order value before shipping, and items per order.",
+      "use": "chat",
+      "asks": [
+        "invoice total repeats on each item",
+        "average basket looks tiny since the new export",
+        "1000 purchases but the export has 2640 entries",
+        "discount on the whole cart how do i share it over the things bought"
+      ]
+    },
+    {
+      "title": "Data verbs",
+      "aka": [
+        "Grammar of data manipulation",
+        "Select, filter, mutate, arrange, summarize"
+      ],
+      "plain": [
+        "pick columns, keep rows, add a column, sort, total",
+        "a handful of simple steps for working on tables",
+        "describe my table work as a chain of small actions"
+      ],
+      "definition": "A small set of named actions that cover most table work: select columns, filter rows, mutate to add columns, arrange to sort, summarize to total by group. The names come from the R package dplyr.",
+      "sentence": "Write it as data verbs, filter, then group, then summarize, and anybody on the team can read it.",
+      "method": "Write the work as a numbered chain of simple table actions, pick, keep, add, sort, summarize, each with the number of rows left after it.",
+      "prompt": "Translate this request into data verbs before you write any code: \"Leave out the test accounts, find each student's latest score, mark everyone under 50 points as behind, and tell me per class how many are behind, worst class first.\" Use select, filter, mutate, arrange and summarize, one numbered line per step, and point out what is unclear, for example students without a score. Then write it in dplyr. Columns: student, class, account_type, taken_on, score.",
+      "use": "chat",
+      "asks": [
+        "r code with pipes between the lines",
+        "how do i explain to the robot what to do with my spreadsheet",
+        "learning dplyr which five words matter",
+        "my instructions are so long that the ai mixes them up"
+      ]
+    },
+    {
+      "title": "Iterator function",
+      "aka": [
+        "DAX iterator",
+        "X functions"
+      ],
+      "plain": [
+        "multiply price by quantity on each line and then add it all",
+        "calculate row by row before the total",
+        "total is wrong because it multiplies the sums"
+      ],
+      "definition": "A report formula that first works something out for each row and then adds or averages the results. In DAX, SUMX does this for price times quantity, which plain sums cannot get right.",
+      "sentence": "Use an iterator function there; total hours times total wages is not what we paid.",
+      "method": "Calculate the result for each single row first, then total or average those results, and compare it with the shortcut of multiplying the totals.",
+      "prompt": "My DAX measure SUM(Lines[Quantity]) * SUM(Lines[UnitPrice]) is far too high. Replace it with an iterator function, SUMX, that also takes off Lines[Discount], where 0.1 means 10 percent, and add AVERAGEX for the average line. Work out the right and the wrong total by hand for three rows: 2 at $50 with no discount, 10 at $4 with 0.1, and 1 at $200 with 0.2.",
+      "use": "code",
+      "asks": [
+        "power bi says revenue is 9 million and we are a tiny shop",
+        "need hours times wage for each worker and then the whole",
+        "typical receipt value without building a helper field first",
+        "adding a, adding b and then multiplying comes out way too big"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/DAX/dax-glossary"
+      ]
+    }
+  ]
+}

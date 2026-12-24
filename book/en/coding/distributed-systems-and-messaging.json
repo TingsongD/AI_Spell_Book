@@ -1,0 +1,1138 @@
+{
+  "topic": "Distributed systems and messaging",
+  "art": "nodes",
+  "entries": [
+    {
+      "title": "Distributed system",
+      "aka": [
+        "Distributed computing"
+      ],
+      "plain": [
+        "many computers working together as if they were one",
+        "my app now runs on several machines and strange things happen",
+        "parts of the program live in different places and talk over the network"
+      ],
+      "definition": "Several computers that work together over a network and look like one system to the user. They can share heavy work and survive a failure, but messages between them may be late, lost or repeated.",
+      "sentence": "The moment we added a second server this became a distributed system, and the two clocks stopped agreeing.",
+      "method": "Assume any message between machines can arrive late, twice or never, and say for each step what happens in those cases.",
+      "prompt": "Is our library app already a distributed system? It has one web server, a database at a cloud provider, a separate search service, and phones that keep loans offline and sync later. For each connection, name one thing that can go wrong that never happened when everything ran on one computer, and what a librarian at the desk would notice. Rank them by urgency.",
+      "use": "chat",
+      "asks": [
+        "my homework is about how google runs on thousands of pcs",
+        "since we split the program into services orders sometimes vanish",
+        "clocks on our two servers do not agree",
+        "one laptop is not enough to process all this data",
+        "what can go wrong when programs only talk by network"
+      ],
+      "listed": [
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Cluster",
+      "aka": [
+        "Server cluster"
+      ],
+      "plain": [
+        "a team of servers that acts like a single one",
+        "if one machine dies the rest carry on",
+        "group a few computers to run the same service"
+      ],
+      "definition": "A group of machines, called nodes, that work together and appear as one service. If one node fails, the others take over its share, and more can be added when the load grows.",
+      "sentence": "We can patch the cluster one node at a time, so nobody will notice the update.",
+      "method": "Run the service on at least three machines that share the work, and show what happens to running tasks when one of them disappears.",
+      "prompt": "I want to see a cluster survive a failure on my own laptop. Use k3d to create three Kubernetes nodes and run two copies of a small Flask app on them. Give me the commands and the YAML, then one command that kills a node. Tell me what kubectl should show right away, after one minute and after six minutes, so I can compare.",
+      "use": "code",
+      "asks": [
+        "what does a kubernetes node mean",
+        "our website must stay up when one box breaks",
+        "join four old pcs to share the work",
+        "how many machines do i need so one can fail",
+        "university supercomputer made of many small machines"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Fallacies of distributed computing",
+      "aka": [
+        "Eight fallacies of distributed computing"
+      ],
+      "plain": [
+        "wrong beliefs about networks that break apps later",
+        "why my app fails when the internet is slow or drops",
+        "a list of things programmers assume that turn out false"
+      ],
+      "definition": "Eight false assumptions that catch people who build software across several machines, for example that the network is reliable, fast, secure and free. Peter Deutsch and colleagues at Sun Microsystems collected them in the 1990s as a warning.",
+      "sentence": "Before we split the app, everyone should read the fallacies of distributed computing once.",
+      "method": "Check the design for places that assume the network is fast, reliable, safe or never changing, and for each one say what breaks and how to handle it.",
+      "prompt": "Review this plan against the eight fallacies of distributed computing. A wind farm's control app calls a weather service, a parts service and a crew calendar, one after another, each time a technician opens a page. No call has a timeout, addresses are typed into the code, and traffic inside our network is unencrypted. For each fallacy that applies, name the failure a technician would see and the smallest fix.",
+      "use": "code",
+      "asks": [
+        "perfect in the office and falls apart at customer sites",
+        "partner api went quiet and our whole checkout froze",
+        "cutting one program into six services, what will bite us",
+        "code never checks if the call came back",
+        "people in tunnels lose what they typed"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fallacies_of_distributed_computing"
+    },
+    {
+      "title": "Network partition",
+      "aka": [
+        "Netsplit",
+        "Network split"
+      ],
+      "plain": [
+        "the machines are fine but can't reach each other",
+        "half of the servers lost contact with the other half",
+        "a cut cable splits our system in two"
+      ],
+      "definition": "A failure where machines keep running but some of them cannot reach the others, so the system is cut into groups. From inside, a cut-off machine looks the same as a dead one.",
+      "sentence": "Both data centers were healthy; it was a network partition, so each side thought the other had crashed.",
+      "method": "Describe what each side should do when machines can't reach each other: what still works, what is refused, and how differences are repaired later.",
+      "prompt": "Cause a network partition in a test. Two copies of our stock service, warehouse-a and warehouse-b, tell each other about sales over HTTP. With Docker Compose and Toxiproxy, cut the link for 60 seconds while both sell the last five insulated lunch boxes, then restore it. Print what each side believed and how many were oversold. Don't fix the service yet.",
+      "use": "code",
+      "asks": [
+        "the office in paris cannot see the one in tokyo but both work",
+        "a switch failed and some servers became unreachable",
+        "nodes report each other as dead although all are running",
+        "firewall change separated our database copies",
+        "what happens when two data centers lose their link"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "CAP theorem",
+      "aka": [
+        "Brewer's theorem"
+      ],
+      "plain": [
+        "when the connection breaks do we stop or risk wrong answers",
+        "you can't always be both up to date and always open",
+        "choose between an error message and possibly old information"
+      ],
+      "definition": "The rule that when the network splits, a system with copies of data must either refuse some requests or risk giving old answers. PACELC extends it: even without a split, you trade speed against consistency.",
+      "sentence": "By the CAP theorem we have to choose, and for ticket sales I'd rather show an error than sell a seat twice.",
+      "method": "For each feature, decide what happens while machines can't reach each other: refuse the request or answer with possibly old data, and say why.",
+      "prompt": "Apply the CAP theorem to a chain of desert gas stations whose satellite link drops for hours. Features: card payments, loyalty points, fuel price updates, drink stock, staff shifts. For each, should the station carry on with local data or refuse until it reconnects? Use a table with your choice, what could go wrong, and how to repair it afterward. Two sentences of theory at most.",
+      "use": "chat",
+      "asks": [
+        "interview question about consistency and availability and partitions",
+        "should the cash machine still pay out when it cannot reach the bank",
+        "pick two out of three in databases",
+        "is cassandra ap or cp",
+        "the shop is offline so do we sell or refuse"
+      ],
+      "caution": "It is not a free choice of two out of three: networks do fail, so decide what to give up when that happens.",
+      "source": "https://en.wikipedia.org/wiki/PACELC_design_principle"
+    },
+    {
+      "title": "Strong consistency",
+      "aka": [
+        "Linearizability"
+      ],
+      "plain": [
+        "everyone sees the newest value the moment it is saved",
+        "no one may ever read an old number",
+        "all copies must act like a single one"
+      ],
+      "definition": "A guarantee that once a write is finished, every later read sees it, no matter which copy answers. The system behaves as if there were only one copy, at the cost of slower replies.",
+      "sentence": "Bids need strong consistency, because nobody should see an old highest price in the last ten seconds.",
+      "method": "Make every read return the latest finished change, even if it is slower, and list the few places where this is truly required.",
+      "prompt": "An auctioneer runs online bidding in three countries with a database copy in each. Which reads need strong consistency, and which may be a second old? Go through the highest bid, the time left, a bidder's spending limit, item photos, the number of watchers and the final winner. For the strict ones, show the simplest setup with one PostgreSQL primary and two replicas, and the extra wait for a bidder 180 ms away from the primary.",
+      "use": "chat",
+      "asks": [
+        "bank balance must be right on every screen instantly",
+        "i cannot risk selling the last concert seat twice across two servers",
+        "read from any node and get the latest answer",
+        "what does google spanner promise",
+        "seat map must never show a taken seat as free"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary",
+        "https://dagster.io/glossary"
+      ]
+    },
+    {
+      "title": "Eventual consistency",
+      "aka": [
+        "Eventually consistent"
+      ],
+      "plain": [
+        "the copies will match after a little while",
+        "it's fine if two phones show different numbers for a moment",
+        "let everyone keep working and sync up later"
+      ],
+      "definition": "A guarantee that copies of data may differ for a short time but will end up the same once changes stop arriving. It keeps systems fast and available where brief differences do no harm.",
+      "sentence": "Eventual consistency is fine for like counts; nobody minds if one phone says 318 and another says 320.",
+      "method": "Accept that copies may disagree briefly, say for how long, show people what is still pending, and define how conflicting edits are settled.",
+      "prompt": "Two section leaders can edit the same song list offline in our choir rehearsal app and sync later, so we accept eventual consistency. Suggest a rule for each conflict: a song renamed twice, a song deleted on one phone and edited on the other, the order changed by both. Show what to store with each change, write the merge function in TypeScript, and prove with tests that both phones end up equal whichever one syncs first.",
+      "use": "code",
+      "asks": [
+        "like count on my post is different on my laptop and my phone",
+        "dns change takes hours to show up everywhere",
+        "shopping cart that works offline and catches up afterwards",
+        "is it ok if the view counter is a bit behind",
+        "my friend sees the new photo later than i do"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "Read-your-own-writes",
+      "aka": [
+        "Read-your-writes consistency",
+        "Read-after-write consistency"
+      ],
+      "plain": [
+        "I saved my address and the page still shows the old one",
+        "people must see their own change right after saving",
+        "others may see it later but I should see it now"
+      ],
+      "definition": "A guarantee that after you save something, you always see your own change, even if other people see it a moment later. It prevents the complaint that an edit disappeared.",
+      "sentence": "Parents save the form, refresh and see the old address, so that page needs read-your-own-writes.",
+      "method": "After a person saves something, make sure their next screens show that change, even if other users see it a little later.",
+      "prompt": "Soraya changes a shop's address, lands on the profile page and sees the old one; a second later it's right. Page reads go to a MySQL replica about 800 ms behind. Give that page read-your-own-writes without sending all traffic to the primary. Compare reading from the primary for a few seconds, waiting until the replica has caught up, and showing the values that were just saved. Implement your pick in Laravel, with a test.",
+      "use": "code",
+      "asks": [
+        "i posted a comment and it disappeared until i refreshed",
+        "changed my profile picture and the old face came back",
+        "customer edits the order and thinks it failed because nothing changed",
+        "new user signs up and login says no such account",
+        "after submit the list does not contain my item"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "Replication",
+      "aka": [
+        "Data replication",
+        "Database replication"
+      ],
+      "plain": [
+        "keep the same data on more than one machine",
+        "a spare copy that is always up to date",
+        "so a flood in this building doesn't wipe out our records"
+      ],
+      "definition": "Keeping copies of the same data on several machines, so reads are quicker and one failure loses little. Usually one leader takes the writes and sends them to followers; some systems allow several leaders or none.",
+      "sentence": "We set up replication to a second city, so a flood in this building won't take the accounts with it.",
+      "method": "Keep at least one current copy of the data on another machine, state how far behind it may be, and test switching over to it.",
+      "prompt": "Compare single-leader, multi-leader and leaderless replication for a food co-op with offices in Lagos, Lisbon and Lima. Accountants in all three post entries all day, the links between offices sometimes fail for ten minutes, and the same month must never be closed twice. For each type: where do writes go, what happens during an outage, and how do conflicts appear? Recommend one, and ask me the single question that could change your answer.",
+      "use": "chat",
+      "asks": [
+        "how do i set up a standby mysql in another city",
+        "if the main disk burns we need a live twin",
+        "have a copy near our customers in asia",
+        "postgres streaming to a second box",
+        "what happens to writes when the leader server dies"
+      ],
+      "caution": "A replica is not a backup: a wrong delete is copied within seconds.",
+      "listed": [
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary",
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "Replication lag",
+      "aka": [
+        "Replica lag"
+      ],
+      "plain": [
+        "how far behind is the second copy",
+        "reports show yesterday's numbers after a big import",
+        "the delay before a change reaches the other database"
+      ],
+      "definition": "The delay between a change on the main database and its arrival on a copy. While it lasts, reads from the copy return old data, and heavy load can stretch it from milliseconds to minutes.",
+      "sentence": "Replication lag hit four minutes during the import, so the support team kept seeing orders as unpaid.",
+      "method": "Measure how far each copy is behind, alert above a set limit, and stop reading from any copy that exceeds it.",
+      "prompt": "Every night at 1 a.m. our PostgreSQL replica falls eleven minutes behind and recovers by 1:40. At that time a cleanup job deletes 4 million rows in one statement, and reports run on the replica. Rank the likely causes of this replication lag, give me the query that shows it in seconds and in bytes, and rewrite the cleanup in small batches.",
+      "use": "code",
+      "asks": [
+        "seconds behind master keeps growing",
+        "the follower database is ten minutes late",
+        "our copy cannot keep pace during the nightly job",
+        "user deleted a file but the other server still lists it",
+        "alert me when the standby falls behind"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "Quorum",
+      "aka": [
+        "Quorum reads and writes"
+      ],
+      "plain": [
+        "how many machines must say yes before it counts",
+        "more than half have to agree",
+        "can we still save things with two servers down"
+      ],
+      "definition": "The smallest number of machines that must agree before a read or write counts, usually more than half. With five copies and a quorum of three, two can fail and the system still works.",
+      "sentence": "Two of the five nodes are down, but we still have a quorum, so it can wait until morning.",
+      "method": "Require more than half of the copies to confirm each change, and show how many can fail before the system stops accepting changes.",
+      "prompt": "I'm a chess coach learning about databases. There are N copies, a write needs W confirmations and a read asks R copies. With N=5, show in a small drawing of five boxes why a quorum of W=3 and R=3 always finds the newest value, while W=2 and R=2 may not. Then give me four settings to judge: is each one safe, and how many machines may fail? Hold back the answers until I reply.",
+      "use": "chat",
+      "asks": [
+        "why do people always run three or five nodes and not two",
+        "mongodb says not enough members are up",
+        "club rules say 7 of 12 must be present to vote",
+        "how many votes to confirm a write in cassandra",
+        "cluster became read only after losing two boxes"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "Consensus",
+      "aka": [
+        "Consensus algorithm",
+        "Distributed consensus"
+      ],
+      "plain": [
+        "get all the servers to agree on one answer",
+        "how machines decide together when some of them crash",
+        "everybody must accept the same order of events"
+      ],
+      "definition": "A way for several machines to agree on one value or one order of events, even if some crash or messages get lost. Raft and Paxos are the best-known methods.",
+      "sentence": "Don't write your own consensus algorithm; let etcd decide who holds the lock and get on with the product.",
+      "method": "Use a proven, existing agreement system for decisions that all machines must share, and explain what happens when too few machines can be reached.",
+      "prompt": "Tell the Raft consensus algorithm as a short play. Five clerks in a rail yard must agree on the order of departing trains over bad radios. Show them choosing a leader, Bogdan's radio going dead, and the old leader coming back. After each scene, add one line with the real term. At the end, say what the story gets wrong about real Raft.",
+      "use": "chat",
+      "asks": [
+        "how does raft work in simple words",
+        "what are etcd and zookeeper doing",
+        "five computers must settle on the same next step",
+        "paxos for a university exam",
+        "blockchain nodes agreeing which block is next"
+      ],
+      "listed": [
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary",
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "Leader election",
+      "aka": [],
+      "plain": [
+        "pick one server to be in charge",
+        "all three copies send the same email and only one should",
+        "who takes over when the boss machine stops"
+      ],
+      "definition": "The way a group of machines picks one of them to be in charge of a task, and picks a new one when it fails. It keeps several machines from doing the same job at once.",
+      "sentence": "The report went out three times because every copy of the app sent it, so we need leader election.",
+      "method": "Let only one running copy do the scheduled work, hand over automatically within a set time if it stops, and log every change of hands.",
+      "prompt": "Three copies of our Go service run on Kubernetes, and members get the weekly email three times. Add leader election with a Lease from client-go so that only the leader runs the scheduler. Use a 15-second lease and stop the scheduler at once when it is lost. For a short moment two copies could still both think they lead, so explain when, and guard against it with a \"sent\" record in the database.",
+      "use": "code",
+      "asks": [
+        "my nightly job runs three times because there are three servers",
+        "choose a captain among the machines automatically",
+        "new primary picked after the old one died",
+        "only one worker should send the newsletter",
+        "kubernetes scheduler keeps one active and others waiting"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns"
+      ]
+    },
+    {
+      "title": "Split brain",
+      "aka": [
+        "Split-brain syndrome"
+      ],
+      "plain": [
+        "two servers both think they are the boss",
+        "after the outage we had two different versions of the truth",
+        "both sides kept taking orders without knowing about each other"
+      ],
+      "definition": "A failure where two machines both believe they are in charge, usually after losing contact with each other. Both accept changes, and afterward two different versions of the data must be merged.",
+      "sentence": "When the switch failed we had split brain for nine minutes, and both sides issued the same invoice numbers.",
+      "method": "Make sure a machine that loses contact with the majority stops accepting changes at once, and show how the old one is shut out.",
+      "prompt": "Our failover plan has two MySQL servers. If the standby can't ping the primary for 10 seconds, it promotes itself. There is no third machine, and nothing checks that the old primary is really off. Walk me through how this ends in split brain when only the cable between them breaks. Then suggest a safer design for a small budget, and tell me which data we'd have to compare by hand after such an accident.",
+      "use": "chat",
+      "asks": [
+        "both database servers became primary after the cable was fixed",
+        "two nodes accepted writes and now the data conflicts",
+        "how do i stop the old master from coming back and writing",
+        "heartbeat link failed and the backup took over while the first still ran",
+        "elasticsearch shows two masters"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "Distributed lock",
+      "aka": [
+        "Distributed mutex"
+      ],
+      "plain": [
+        "make sure only one of my servers does the job at a time",
+        "two servers grabbed the same task and did it twice",
+        "hold a task so another copy of the program waits"
+      ],
+      "definition": "A lock shared by several machines, so that only one does a certain job at a time. It is usually a lease, which expires if the holder dies. A fencing token, a number that rises with each holder, blocks late writes from an old one.",
+      "sentence": "We put a distributed lock around the payout run after customers got paid twice in one night.",
+      "method": "Let only one machine run the task at a time, make the claim expire by itself, renew it during long work, and reject writes from a holder whose claim has run out.",
+      "prompt": "Our Node service runs on four servers, and each one starts the 2 a.m. job that charges motel guests for late checkout. Use PostgreSQL, which we already have, for a distributed lock so only one server runs it. Show what happens if that server dies halfway. Make the job itself safe to run twice, and test it by starting four copies at once.",
+      "use": "code",
+      "asks": [
+        "cron fires on all four pods and invoices go out four times",
+        "redis setnx with a timeout, is it enough",
+        "worker froze for a minute and then overwrote newer data",
+        "two instances import the same file",
+        "both label printers spat out ticket 88 in the same second"
+      ],
+      "caution": "When a lease expires, two machines can both believe they hold the lock, so protect the data itself as well.",
+      "source": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html"
+    },
+    {
+      "title": "Heartbeat",
+      "aka": [
+        "Heartbeat message",
+        "Heartbeat signal"
+      ],
+      "plain": [
+        "a small regular message that says i am still alive",
+        "how to know a machine died when it has no way to tell us",
+        "get warned when a device goes silent"
+      ],
+      "definition": "A short message that a machine or program sends at regular intervals to show it is still running. If several in a row are missing, the others treat it as dead and restart it, replace it or warn someone.",
+      "sentence": "The pump at the end of the pier missed three heartbeats, so somebody should drive out and look.",
+      "method": "Have each machine report at a steady interval, raise an alarm only after several missed reports, and show when each one was last seen.",
+      "prompt": "Forty noise meters along a rail yard report over a weak mobile network. Add a heartbeat: every 60 seconds each meter posts its ID, battery level and software version. Write the Flask endpoint, the table, and a check that marks a meter late after 3 missed beats and offline after 15. Send one alert per outage and one when the meter returns.",
+      "use": "code",
+      "asks": [
+        "freezer controller hung on sunday and we saw it on wednesday",
+        "how long to wait before calling a server gone",
+        "players keep being sent to a game host that froze",
+        "false alarms each time the wifi hiccups",
+        "websocket closes after 60 seconds of nothing"
+      ]
+    },
+    {
+      "title": "Clock skew",
+      "aka": [],
+      "plain": [
+        "two computers disagree about what time it is",
+        "the reply has an earlier time than the question",
+        "login fails since the phone's clock is wrong"
+      ],
+      "definition": "The difference between the clocks of two machines at the same moment. It grows through clock drift, as each one runs slightly fast or slow, and it can put events in the wrong order or make valid tokens look expired.",
+      "sentence": "Allow a minute of clock skew when you check the token, or a few phones will be locked out.",
+      "method": "Don't trust timestamps from different machines to decide order: synchronize the clocks, allow a small margin in expiry checks, and use sequence numbers where order matters.",
+      "prompt": "Our records show a repair finished four seconds before it started, because the mechanic's tablet and the server each stamp their own time. Explain how clock skew did this, then fix the design in TypeScript and PostgreSQL: keep both times, order the steps by a counter the tablet sends, and store the measured offset at each sync. The tablet may be offline all day.",
+      "use": "code",
+      "asks": [
+        "login ticket rejected as not yet active on one laptop only",
+        "log lines show delivery before dispatch",
+        "two factor codes never match on my old tablet",
+        "aws refuses my signed call and mentions request time",
+        "ntp on a raspberry pi that has no internet"
+      ]
+    },
+    {
+      "title": "Last write wins",
+      "aka": [
+        "LWW"
+      ],
+      "plain": [
+        "when two people edit the same thing the newest save replaces the other",
+        "my change vanished because someone saved after me",
+        "the simple rule for choosing between two versions"
+      ],
+      "definition": "A rule for conflicting changes: the version with the latest timestamp is kept and the others are silently thrown away. It is simple and always gives an answer, but someone's work can disappear, and wrong clocks can pick the wrong version.",
+      "sentence": "Last write wins is okay for a profile photo, but please don't use it for the medical notes.",
+      "method": "Find where two people could change the same record at once, choose for each field whether the newest version may simply replace the older one, and warn users where it may not.",
+      "prompt": "A vet and an assistant edit the same pet's record on sometimes offline tablets, and the app uses last write wins. Give one example, with times, of how this could cause harm. Then go field by field: phone number, weight, allergies, visit notes, next appointment. Where is the rule fine, where should entries be added instead of replaced, and where should the app ask?",
+      "use": "chat",
+      "asks": [
+        "my coworker and i both updated the customer note and only hers is left",
+        "two phones offline, then both sync",
+        "dynamodb global tables, what if both regions modify an item",
+        "should my app warn or just overwrite",
+        "cart lost an item after i used my laptop and my tablet"
+      ]
+    },
+    {
+      "title": "CRDT",
+      "aka": [
+        "Conflict-free replicated data type"
+      ],
+      "plain": [
+        "two people edit offline and their changes merge by themselves",
+        "a shared list that never needs a winner when copies differ",
+        "how live documents combine everyone's typing"
+      ],
+      "definition": "A data type designed so that copies changed separately can always be merged automatically and end up the same, without a central referee. It suits shared documents and offline apps, though the merged result may still surprise people.",
+      "sentence": "Sigrid wants a CRDT behind the checklist so the tablets can sync in any order.",
+      "method": "Use a structure whose copies merge automatically in any order, show how each kind of simultaneous edit turns out, and point out merges that would be correct but unwanted.",
+      "prompt": "Build a shared supply list for a storm shelter that works with no internet. Volunteers add items, tick them off and change quantities on several phones, which sync later in any order. Use Yjs, a CRDT library, in a small React app that saves locally. Test three cases and tell me each result: one item ticked on two phones, a quantity changed on both, an item deleted on one while edited on the other.",
+      "use": "code",
+      "asks": [
+        "build something like google docs that survives a flight",
+        "yjs or automerge, which for a notes app",
+        "two phones each counted visitors and the sum came out wrong",
+        "sync vacation packing between my husband and me",
+        "can phones do this with no cloud in the middle"
+      ],
+      "source": "https://crdt.tech/"
+    },
+    {
+      "title": "Sharding",
+      "aka": [
+        "Database sharding"
+      ],
+      "plain": [
+        "spread one huge database over several machines",
+        "customers A to M here and N to Z there",
+        "the data no longer fits on a single server"
+      ],
+      "definition": "Splitting one large data set across several machines, each holding its own part. A shard key, such as customer ID, decides where each row lives, and a poor choice leaves one machine with most of the work.",
+      "sentence": "Before anyone says sharding, check the indexes, because 200 gigabytes still fits on one good machine.",
+      "method": "Choose the key that spreads data and traffic evenly, keep rows that are used together on the same machine, and explain how to add machines later.",
+      "prompt": "Do we need sharding at all? Our frozen dumpling orders take 1.2 TB in PostgreSQL, with 6,000 writes a second at peak and 40 regions, one of which makes 35 percent of all orders. First list what to try before splitting anything. Then assume we must, and compare region, customer ID and order ID as the shard key: balance, queries that touch every machine, and what happens when we add one. Table first, recommendation last.",
+      "use": "chat",
+      "asks": [
+        "our table is 6 terabytes and one machine cannot hold it",
+        "put european users on one server and americans on another",
+        "one celebrity account overloads a single box",
+        "how does instagram store billions of rows",
+        "pick a key to split mongodb across hosts"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns",
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary"
+      ]
+    },
+    {
+      "title": "Consistent hashing",
+      "aka": [
+        "Hash ring",
+        "Ring hashing"
+      ],
+      "plain": [
+        "add a server without moving everything around",
+        "decide which machine keeps which item and keep most in place later",
+        "one new cache computer should not empty all the others"
+      ],
+      "definition": "A way to assign keys to machines by placing both on an imaginary ring, so only a small share of keys moves when a machine joins or leaves. Virtual nodes give each machine many spots to even out the load.",
+      "sentence": "With plain modulo, adding a tenth cache server emptied nearly everything; with consistent hashing we lost about a tenth.",
+      "method": "Assign keys to machines so that adding or removing one moves only a small share of them, and measure how evenly the load is spread.",
+      "prompt": "Write consistent hashing in Python so I can watch it work. I need a HashRing class with add_node, remove_node and get_node, and 100 virtual nodes per server. In a demo, place 10,000 parking permit numbers on four servers, add a fifth, and print how many moved, next to the same test with hash(key) % n. Which numbers should I expect? Standard library only.",
+      "use": "code",
+      "asks": [
+        "when a memcached box died every page became slow",
+        "hash modulo n breaks when n changes",
+        "imaginary circle with servers placed around it",
+        "virtual nodes to share the load evenly",
+        "how does dynamodb know where a key lives"
+      ],
+      "listed": [
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary",
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "Distributed transaction",
+      "aka": [
+        "Cross-service transaction"
+      ],
+      "plain": [
+        "save in two different systems or in neither",
+        "one all-or-nothing change that involves several databases",
+        "ask every system if it is ready and then tell them all to go"
+      ],
+      "definition": "One all-or-nothing change that spans several databases or services. The classic method, two-phase commit, asks everyone to prepare and then tells everyone to commit; it is safe but slow, and can get stuck.",
+      "sentence": "A distributed transaction across billing and shipping sounds tidy, until one of them hangs and locks both.",
+      "method": "Avoid one all-or-nothing change across several systems where you can. If it is needed, say what happens when one system stops answering midway.",
+      "prompt": "A tax preparer's app must save each return in PostgreSQL and its PDF in an archive system, both or neither. Nikhil suggests a distributed transaction with two-phase commit. Explain what prepare and commit each do, which locks are held, and what happens if our server dies in between. The archive only offers upload and delete, so is the plan even possible? Suggest a simpler way that never leaves a return without its file.",
+      "use": "chat",
+      "asks": [
+        "take money in one service and create the shipment in another without mismatch",
+        "two phase commit blocks when the coordinator dies",
+        "move a row from postgres to oracle safely",
+        "what if the second system fails after the first already saved",
+        "inventory and payment databases must change as one"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "Saga",
+      "aka": [
+        "Saga pattern"
+      ],
+      "plain": [
+        "a long process where each step has its own undo",
+        "if the last booking fails cancel the earlier ones",
+        "refund the payment when the delivery can't happen"
+      ],
+      "definition": "A long process split into steps, each saved separately in its own service. If a later step fails, earlier ones are undone by compensating actions, such as a refund for a payment already taken.",
+      "sentence": "Booking the hall, the lights and the insurance is a saga, so every step needs its own undo.",
+      "method": "Split the process into steps that are saved separately, write an undo action for each one, and run the undos in reverse order after a failure.",
+      "prompt": "A community theater director books a touring show with one click: reserve the hall, hire lights, charge the deposit, print posters. Four services, and printing can't be undone. Design this as a saga: the order of steps, the undo for each, and what to do when an undo itself fails. Put the step that can't be reversed where it does the least harm. Show the normal path and one failure as numbered lists.",
+      "use": "chat",
+      "asks": [
+        "trip needs flight and hotel and car and the car is sold out",
+        "how do microservices roll back an order",
+        "customer paid but the item is gone so give the cash back automatically",
+        "compensating steps when step four of six breaks",
+        "release the reserved seat if payment times out"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns",
+        "https://microservices.io/patterns/"
+      ]
+    },
+    {
+      "title": "Orchestration and choreography",
+      "aka": [
+        "Service orchestration",
+        "Service choreography"
+      ],
+      "plain": [
+        "one boss service gives the orders or everyone reacts to news",
+        "who decides what happens next in the process",
+        "a conductor compared with dancers who follow each other"
+      ],
+      "definition": "Two ways to run a process across services. In orchestration, one coordinator tells each service what to do next; in choreography there is no coordinator, and each service reacts to events from the others.",
+      "sentence": "Service choreography felt simple with three services, but with nine nobody can say why an order got stuck.",
+      "method": "Decide whether one coordinator directs the steps or each part reacts to events, and show how someone can see where a stuck process stopped.",
+      "prompt": "Order placed, stock reserved, payment taken, label printed, customer told. Show this olive oil shop's flow twice, once with service orchestration and once with service choreography, as short text sequences that include a failed payment. Then compare them: who knows the whole process, how hard is it to add gift wrapping, how do we debug a stuck order, and what breaks when one service is down? We are four developers. Which one suits us?",
+      "use": "chat",
+      "asks": [
+        "should each microservice listen for news or be told what to do",
+        "nobody can see the full checkout process anymore",
+        "central workflow engine or events between teams",
+        "when a parcel is late which service was responsible",
+        "is temporal or step functions better than loose events"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns"
+      ]
+    },
+    {
+      "title": "Dual write problem",
+      "aka": [
+        "Dual write"
+      ],
+      "plain": [
+        "one click updates two programs and sometimes only the first one gets it",
+        "two systems that should match slowly drift apart",
+        "save to the database and the search index without one being missed"
+      ],
+      "definition": "The risk in updating two separate systems, such as a database and a message broker, one after the other. If the second step fails, they disagree, and no shared transaction can undo the first. A common fix is the transactional outbox.",
+      "sentence": "Saving the booking and then calling Kafka is a dual write, and a crash between the two loses the event.",
+      "method": "Find every place where one action updates two systems separately, show what happens if the process stops in between, then write to one system first and let the other follow from it.",
+      "prompt": "Look for the dual write problem in a dance studio's booking app: it inserts the booking in PostgreSQL, publishes \"booking.created\" to RabbitMQ, then updates the search index. About one in 5,000 bookings never reaches the calendar. Show each point where a crash leaves the systems disagreeing. Rewrite it in Java with an outbox table and a small publisher, and test it by killing the process right after the commit.",
+      "use": "code",
+      "asks": [
+        "customer paid but the confirmation email never left",
+        "elasticsearch still lists products we removed from postgres",
+        "crash between commit and publish",
+        "crm has 40 contacts fewer than our app",
+        "stripe charged them and our insert blew up"
+      ]
+    },
+    {
+      "title": "Distributed ID",
+      "aka": [
+        "Distributed unique ID"
+      ],
+      "plain": [
+        "many servers hand out numbers without giving the same one twice",
+        "an id that sorts by time but needs no central counter",
+        "create record numbers on phones with no connection"
+      ],
+      "definition": "An identifier that many machines can create on their own, in practice without clashes and without asking a central counter. Some kinds, such as Snowflake IDs and UUID version 7, begin with the time, so they also sort by age.",
+      "sentence": "Can we print labels offline if every scanner makes its own distributed ID?",
+      "method": "Let every server create identifiers by itself without a shared counter, make them sort by creation time, and check that they fit the database type and survive JavaScript's number limits.",
+      "prompt": "We're splitting one MySQL database into four, so auto-increment order numbers will collide. Compare three kinds of distributed ID for our tailor marketplace: UUIDv4, UUIDv7 and a Snowflake-style 64-bit number. Cover size, index speed, what an outsider can learn from it, and what happens if a server's clock jumps back. We make about 30 orders a second. Recommend one and write the Go function with a test for a million IDs.",
+      "use": "code",
+      "asks": [
+        "after splitting our database both halves have an order 10482",
+        "uuid makes my index slow and huge",
+        "app must print a ticket before it gets online",
+        "javascript rounds the last digits of my long values",
+        "can customers guess our sales from the invoice"
+      ],
+      "caution": "A time-based ID reveals when the record was made. Never let knowing an ID be enough to open the record.",
+      "source": "https://datatracker.ietf.org/doc/html/rfc9562"
+    },
+    {
+      "title": "Message queue",
+      "aka": [
+        "MQ"
+      ],
+      "plain": [
+        "leave a note and the other program picks it up when it's ready",
+        "orders should not fail while the other system restarts",
+        "hold the work until someone can handle it"
+      ],
+      "definition": "A buffer that holds messages from one program until another is ready to handle them. The sender doesn't have to wait, and each message is normally processed by just one receiver.",
+      "sentence": "Put the order on the message queue, and the warehouse will pick it up even if its system is restarting right now.",
+      "method": "Let the sender drop a message and move on. Keep messages safe until the receiver confirms them, and set failed ones aside for a person to check.",
+      "prompt": "The checkout of our walking pole shop calls the invoice program directly, so orders fail whenever that restarts. Put a message queue between them with Amazon SQS and Node. Show the message body, the sender, and a receiver that deletes a message only after the invoice is saved. After five failed attempts, move it to a dead-letter queue. Expect some messages to arrive twice.",
+      "use": "code",
+      "asks": [
+        "sending emails makes my sign up page slow",
+        "black friday burst should wait in line and not crash the server",
+        "resize uploaded photos in the background",
+        "what is amazon sqs for",
+        "print jobs pile up until the printer is free"
+      ],
+      "listed": [
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary",
+        "https://algomaster.io/roadmaps/backend"
+      ]
+    },
+    {
+      "title": "Message broker",
+      "aka": [
+        "Broker"
+      ],
+      "plain": [
+        "the post office between my programs",
+        "a server in the middle that passes notes to the right place",
+        "my sensors and screens should not have to know about each other"
+      ],
+      "definition": "A server in the middle that receives messages from some programs, stores them and passes them on to the right ones, such as RabbitMQ. Senders and receivers never need to know each other's address.",
+      "sentence": "If the message broker goes down, nothing talks to anything, so that one gets three machines.",
+      "method": "Route messages between programs through one central server, define who may send and read what, and plan for that server being unavailable.",
+      "prompt": "Choose a message broker for a school science lab: 25 sensor boxes, two dashboards and one alarm script. Messages are tiny, the Wi-Fi drops often, and a teacher looks after it on a Raspberry Pi. Compare Mosquitto (MQTT), RabbitMQ and Redis on setup effort, memory, and what a dashboard misses while offline. Write the smallest safe config for your choice.",
+      "use": "chat",
+      "asks": [
+        "do i need rabbitmq or kafka for a small project",
+        "six programs all call each other and it is spaghetti",
+        "mosquitto on my raspberry pi",
+        "which software routes notes from the web shop to the warehouse",
+        "if the middle server dies does everything stop"
+      ],
+      "listed": [
+        "https://www.enterpriseintegrationpatterns.com/toc.html"
+      ]
+    },
+    {
+      "title": "Consumer group",
+      "aka": [
+        "Competing consumers"
+      ],
+      "plain": [
+        "several workers share one stream so nothing is done twice",
+        "why are two of my six readers doing nothing",
+        "billing and statistics each get their own copy of the events"
+      ],
+      "definition": "Several copies of a program that share the reading of one stream, so each message is handled by only one of them. Another group can read the same stream separately, at its own pace.",
+      "sentence": "Billing and analytics each have their own consumer group, so neither one steals the other's events.",
+      "method": "Let several workers share one stream so each message is handled once per group, and check that there are enough partitions for all of them.",
+      "prompt": "I started six workers in one Kafka consumer group, but two do nothing and the backlog keeps growing. The topic rail-scans has four partitions and gets 2,000 messages a second; one worker manages 300. Why are two idle, and how many partitions and workers do we need? Warn me what adding partitions does to the order of messages for one rail car. Then give me the commands to change it and watch the backlog.",
+      "use": "code",
+      "asks": [
+        "kafka has 4 partitions and i started 6 workers",
+        "both teams want to read all sales but each at their own pace",
+        "add more machines to eat through the backlog",
+        "same event processed by two instances",
+        "rebalancing happens every time i deploy"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns",
+        "https://www.enterpriseintegrationpatterns.com/toc.html"
+      ]
+    },
+    {
+      "title": "Append-only log",
+      "aka": [
+        "Immutable log"
+      ],
+      "plain": [
+        "write new lines at the end and never change old ones",
+        "keep every event in order so we can replay it",
+        "a history that nobody can edit afterward"
+      ],
+      "definition": "A record to which new entries are only added at the end, never changed or removed. Because the order is kept, programs can replay it to rebuild the current state, and people can see exactly what happened.",
+      "sentence": "Nobody can quietly fix a number in an append-only log; you add a correction underneath.",
+      "method": "Record each change as a new entry at the end with a sequence number and time, never edit or delete past entries, and rebuild current values by replaying them.",
+      "prompt": "Create an append-only log in PostgreSQL for the key cabinet at a campground: key, person, taken or returned, time. The app's database role may insert and read but never update or delete. Each row stores the hash of the row before it, so tampering shows. Write a view of who holds which key now and a function that checks the chain. How should staff correct a wrong entry?",
+      "use": "code",
+      "asks": [
+        "who opened gate 4, and could staff alter that note",
+        "recalculate stock from all movements since january",
+        "kafka topic versus a normal table",
+        "auditor wants something the team cannot tamper with",
+        "new service needs all earlier messages, not just today's"
+      ]
+    },
+    {
+      "title": "Event streaming",
+      "aka": [
+        "Data streaming"
+      ],
+      "plain": [
+        "a never-ending list of things that happened that many programs can read",
+        "rewind and read last week's activity again",
+        "send every click and sale out the moment it happens"
+      ],
+      "definition": "Publishing events to a lasting, ordered log as they happen, so many programs can read them now or later. Each reader keeps its own position, called an offset, and can go back and read again.",
+      "sentence": "With event streaming, the new fraud check can start by reading last month again instead of waiting for fresh data.",
+      "method": "Record events in an ordered log that several readers follow at their own pace, keep them for a set time, and make reading them twice safe.",
+      "prompt": "Explain event streaming to a radio station crew. The show is the stream, latecomers can rewind, and every listener has a bookmark. Match that picture to Kafka's topic, partition, offset, consumer group and retention, one line each, and say where the comparison stops working. Then name one job for our song play logs where a nightly CSV file would be wiser.",
+      "use": "chat",
+      "asks": [
+        "what is kafka actually used for",
+        "fraud check should see card payments within a second",
+        "new service needs to replay events since january",
+        "track every bus position live",
+        "batch job at night is too late for us"
+      ],
+      "listed": [
+        "https://glossary.cncf.io/"
+      ]
+    },
+    {
+      "title": "Consumer lag",
+      "aka": [
+        "Consumer offset lag"
+      ],
+      "plain": [
+        "how far behind the workers are compared with the newest message",
+        "messages arrive faster than we can handle them",
+        "the waiting line of tasks keeps growing"
+      ],
+      "definition": "How many messages, or how much time, a consumer is behind the newest one in a stream. Steady growth means messages arrive faster than they are handled. For a plain queue, people watch queue depth, the number still waiting.",
+      "sentence": "Consumer lag peaks at about six minutes on Mondays and is back to zero before lunch.",
+      "method": "Measure how far behind processing is in both messages and time, alert on steady growth rather than short peaks, and find the slowest step before adding more workers.",
+      "prompt": "Every evening our consumer lag in Kafka climbs to about 860,000 messages and clears before midnight. The topic has 6 partitions, and one group runs 10 consumers. Each message takes 40 ms because it calls an address-check API. From 5 to 9 p.m. about 210 messages arrive per second. Do the math, explain why 10 consumers don't help, and give three fixes in order of effort.",
+      "use": "code",
+      "asks": [
+        "kafka dashboard shows 2 million and climbing",
+        "sms codes reach people 20 minutes after they sign in",
+        "should i add more pods or is one partition stuck",
+        "night batch floods us and we only catch up at noon",
+        "when should the pager go off"
+      ]
+    },
+    {
+      "title": "At-least-once delivery",
+      "aka": [
+        "At-least-once"
+      ],
+      "plain": [
+        "every message will get there even if some come twice",
+        "keep sending until someone says they got it",
+        "better a duplicate than a lost order"
+      ],
+      "definition": "A promise that every message will arrive, though sometimes more than once, because the sender repeats it when no confirmation comes back. At-most-once is the opposite choice: no repeats, but some messages may be lost.",
+      "sentence": "The queue promises at-least-once delivery, so your code has to cope with the same payment showing up twice.",
+      "method": "Repeat a message until it is confirmed, expect duplicates on the receiving side, and state which messages may be lost and which never.",
+      "prompt": "Choose between at-least-once delivery and at-most-once for each message a public swimming pool's system sends: water quality alarm, visitor count every 5 seconds, locker paid, weekly report ready. What would a duplicate or a lost message mean for the staff? Joaquin says we can just buy exactly-once. What does that usually mean in practice, and what must our own code still do?",
+      "use": "chat",
+      "asks": [
+        "customer got the same sms three times",
+        "webhook from stripe arrives again and again",
+        "losing a payment notice is worse than getting it double",
+        "exactly once is it even possible",
+        "courier rings the bell until somebody signs"
+      ],
+      "listed": [
+        "https://www.enterpriseintegrationpatterns.com/toc.html"
+      ]
+    },
+    {
+      "title": "Exactly-once processing",
+      "aka": [
+        "Exactly-once semantics"
+      ],
+      "plain": [
+        "make sure a payment message is counted one time even if it arrives twice",
+        "no customer charged double and none skipped",
+        "the same event came again and must not do anything"
+      ],
+      "definition": "A guarantee that each message affects the result once, even if it is sent or received several times. Systems usually get there by allowing repeats and ignoring the extras, or by saving the result and the reading position together.",
+      "sentence": "Kafka gives us exactly-once processing inside its own streams, but the email step can still repeat.",
+      "method": "Assume every message can arrive twice, record which ones were handled in the same transaction as their effect, and test by sending duplicates and by crashing at the worst moment.",
+      "prompt": "A toll bridge sends every truck crossing through Kafka, and our Python consumer adds $12 to the trucking company's monthly bill. After a crash some crossings were billed at $24. Aim for exactly-once processing: store the event ID and the charge in one PostgreSQL transaction, then commit the offset. Show why a crash at each step leaves the bill right, and test with the same crossing sent three times.",
+      "use": "code",
+      "asks": [
+        "bonus points doubled for some members after a restart",
+        "kafka transactions, do they cover my postgres insert",
+        "webhook provider retries for three days",
+        "dashboard total is higher than real sales after a crash",
+        "can i trust sqs to never send again"
+      ],
+      "caution": "Exactly-once delivery is a different promise, and no network can truly keep it. What you can promise is that the effect counts once."
+    },
+    {
+      "title": "Acknowledgement",
+      "aka": [
+        "Ack",
+        "Message acknowledgement"
+      ],
+      "plain": [
+        "tell the queue I am done with this one",
+        "orders vanish if the program crashes at the wrong moment",
+        "the receipt that says the work was finished"
+      ],
+      "definition": "The signal a receiver sends to say a message was handled and can be removed. If none arrives in time, or the receiver sends a negative one, the message is usually delivered again.",
+      "sentence": "You send the ack before saving to the database, so a crash right there loses the order for good.",
+      "method": "Confirm a message only after its work is safely saved. If the work fails, hand the message back, and after several failures set it aside.",
+      "prompt": "Look at this RabbitMQ consumer in Python: [paste the consumer]. Some second-hand uniform orders vanish when we deploy, and others get processed three times. Check when the acknowledgement is sent, what happens if save_order raises an error, and what auto_ack and prefetch_count are set to. Explain the two symptoms separately. Then fix it: ack after the commit, a limit on repeats, and a clean stop that finishes the current message.",
+      "use": "code",
+      "asks": [
+        "rabbitmq shows many unacked items",
+        "job was removed from the line although my worker died halfway",
+        "when should i confirm that the photo was resized",
+        "the same task returns after 30 seconds",
+        "nack and requeue what is the difference"
+      ],
+      "listed": [
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Dead letter queue",
+      "aka": [
+        "DLQ",
+        "Dead-letter topic"
+      ],
+      "plain": [
+        "a place to put messages that keep failing so the rest can move on",
+        "one broken order blocks everything behind it",
+        "keep failed tasks to look at later instead of losing them"
+      ],
+      "definition": "A separate queue for messages that still fail after several tries. It stops one bad message, often called a poison message, from blocking the others, and saves it so someone can study, repair and resend it.",
+      "sentence": "There are nine messages in the dead letter queue this morning, all from the same supplier.",
+      "method": "After a few failed tries, move the message aside with its error and history, keep the rest flowing, alert someone, and provide a safe way to fix and resend it.",
+      "prompt": "Add a dead letter queue to our RabbitMQ setup (Node, amqplib). Orders for shower grab rails sometimes arrive without a mounting type and crash the worker again and again. Try each message 4 times with growing waits, then park it with the error, the time and the original body. Alert us when more than 10 are parked, and write a small command that resends chosen messages after a fix.",
+      "use": "code",
+      "asks": [
+        "same json crashes my worker over and over since monday",
+        "sqs max receive count, what should i set",
+        "312 stuck jobs nobody has opened since spring",
+        "how do i replay them once the bug is fixed",
+        "supplier sends a blank date and the import halts"
+      ]
+    },
+    {
+      "title": "Message ordering",
+      "aka": [
+        "Ordering guarantee",
+        "Message order"
+      ],
+      "plain": [
+        "the canceled notice came before the order itself",
+        "updates must be handled in the same sequence they were sent",
+        "the status jumps back from ready to cooking"
+      ],
+      "definition": "Whether messages are handled in the order they were sent. Many systems promise it only within one group, such as all messages for one order, because strict order for everything means one at a time.",
+      "sentence": "We lost message ordering when we added the second worker, so a cancellation sometimes arrives before the order.",
+      "method": "Keep messages in order for each item, not for everything at once, and decide what to do when one arrives early, late or never.",
+      "prompt": "Phones at a wet market's noodle stall show an order as ready and then jump back to cooking, because two workers handle the updates. We need message ordering per order number, not overall. We use Amazon SQS and TypeScript. Compare a FIFO queue grouped by order number with keeping the current queue and ignoring any update that has an older version number. What happens in each when one message keeps failing? Then write the second option.",
+      "use": "code",
+      "asks": [
+        "chat replies show up above the question",
+        "parcel delivered came before parcel shipped",
+        "bank deposit and withdrawal processed the wrong way round",
+        "how do i keep events of one customer first in first out",
+        "two workers finish at different times and mix things up"
+      ],
+      "listed": [
+        "https://www.enterpriseintegrationpatterns.com/toc.html"
+      ]
+    },
+    {
+      "title": "Idempotent consumer",
+      "aka": [
+        "Idempotent receiver",
+        "Idempotent handler"
+      ],
+      "plain": [
+        "getting the same message twice must not charge twice",
+        "remember which ones were already done and skip them",
+        "make it safe to run the whole day again"
+      ],
+      "definition": "A message handler that gives the same result whether a message arrives once or five times. It usually remembers the IDs it has already handled, or writes in a way that can be safely repeated.",
+      "sentence": "Make it an idempotent consumer first; then we can replay the whole day without charging anyone twice.",
+      "method": "Give each message a unique ID, store it in the same save as the result, and skip any ID that was already handled.",
+      "prompt": "Lesson credits were added twice for 60 chess students after our queue sent some messages again. Turn CreditConsumer.java into an idempotent consumer: Spring Boot, RabbitMQ, PostgreSQL. Save the message ID in processed_messages in the same transaction as the credit, and let a unique key refuse repeats. Test the same message twice, two copies at the same instant, and a crash before the acknowledgement. Also write a query that finds the 60 students.",
+      "use": "code",
+      "asks": [
+        "webhook fires twice and the customer gets two parcels",
+        "we rerun the import and stock doubles",
+        "my email worker sent the welcome mail five times after a restart",
+        "store processed event ids in a table",
+        "double click on pay should count once"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns",
+        "https://microservices.io/patterns/"
+      ]
+    },
+    {
+      "title": "Fan-out",
+      "aka": [
+        "Fanout"
+      ],
+      "plain": [
+        "ask nine places at the same time and combine the answers",
+        "one new post notifies thousands of people",
+        "split a big job into parts that run side by side"
+      ],
+      "definition": "One message or request that starts many pieces of work at the same time. Gathering the results back into one answer is called fan-in, and the two together are also known as scatter-gather.",
+      "sentence": "Each new listing has a fan-out of about 4,000 notifications, so don't send them inside the request.",
+      "method": "Split the request into parallel parts with a limit on how many run at once, wait for them with a time limit, and report which parts failed.",
+      "prompt": "One search in our directory of violin makers should ask nine regional APIs at the same time and merge the answers. Write this fan-out in Python with asyncio and httpx: at most four calls at once and two seconds per call. After three seconds, show what has arrived and name the regions that are missing. Remove makers listed twice, matching on phone number. In the tests, fake one slow region, one broken one and one empty one.",
+      "use": "code",
+      "asks": [
+        "compare prices from twelve airlines at once",
+        "when a star posts a photo all followers need it in their feed",
+        "one upload starts thumbnails and virus scan and captions",
+        "aws sns to several sqs",
+        "cut a video into chunks and encode them together"
+      ],
+      "listed": [
+        "https://third-bit.com/sdxpy/glossary/",
+        "https://dagster.io/glossary"
+      ]
+    },
+    {
+      "title": "Claim check",
+      "aka": [
+        "Claim-check pattern"
+      ],
+      "plain": [
+        "send a ticket instead of the huge file",
+        "the video is too big to put in the message",
+        "keep the large thing elsewhere and pass along where to find it"
+      ],
+      "definition": "A pattern for large data: store the big file somewhere else and send only a small ticket that says where it is, as with coats at a theater. The receiver uses the ticket to fetch it.",
+      "sentence": "Use a claim check for the scans, because the queue refuses anything bigger than a megabyte.",
+      "method": "Store large files separately, send only a short reference with a checksum, and delete the stored file once everyone has finished with it.",
+      "prompt": "Drywall installers send us 30 MB site videos, and our queue rejects messages that big. Use the claim-check pattern: the video goes to S3, the message carries only key, size and checksum, and a worker downloads and converts it. TypeScript, AWS SDK v3, SQS. Handle an upload whose message never gets sent and files nobody collects. Show the message JSON first.",
+      "use": "code",
+      "asks": [
+        "message size limit 256 kb exceeded in sqs",
+        "kafka is choking on pdf attachments",
+        "put the scan in s3 and only pass the key",
+        "coat check at the theater but for data",
+        "email a link rather than a 2 gb zip"
+      ],
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/patterns/claim-check"
+    },
+    {
+      "title": "Transactional outbox",
+      "aka": [
+        "Outbox pattern"
+      ],
+      "plain": [
+        "the order was saved but the warehouse was never told",
+        "save the notice together with the data and send it afterward",
+        "never announce something that did not really happen"
+      ],
+      "definition": "A pattern that saves an event in the same database transaction as the data it describes, in an outbox table. A separate process then publishes it, so no event is lost or sent for a change that never happened.",
+      "sentence": "We need a transactional outbox, because twice this week an order was saved and the warehouse never heard about it.",
+      "method": "Save the outgoing message in the same step as the data change, send it from a separate process, and mark it sent only after confirmation.",
+      "prompt": "OrderService.cs saves an order and then publishes OrderPlaced to RabbitMQ. When the second step fails, the warehouse never packs the desk fan. Replace this with a transactional outbox: .NET 10, EF Core, PostgreSQL. I need the outbox table, both writes in one transaction, a background service that sends unsent rows every second using FOR UPDATE SKIP LOCKED, and a test with the broker switched off. Why can receivers still see duplicates?",
+      "use": "code",
+      "asks": [
+        "database commit worked but kafka was down at that moment",
+        "customers got a confirmation mail for an order that rolled back",
+        "how do i write to postgres and publish an event together",
+        "relay process reads unsent rows from a table",
+        "dual write problem between shop and stock service"
+      ],
+      "listed": [
+        "https://microservices.io/patterns/"
+      ]
+    },
+    {
+      "title": "Change data capture",
+      "aka": [
+        "CDC"
+      ],
+      "plain": [
+        "copy each database change to another system right away",
+        "the search page is always a day behind",
+        "get told about every insert and delete without touching the app"
+      ],
+      "definition": "Watching a database for every insert, update and delete, often by reading its transaction log, and turning each one into an event. Other systems stay up to date without the app having to tell them.",
+      "sentence": "The search page is always a day behind, so let's use change data capture instead of the nightly export.",
+      "method": "Copy each row change to the other system as it happens, start with a full snapshot, and handle deletes and column changes too.",
+      "prompt": "A library app's search must follow its MySQL catalog of 400,000 titles. Should our code update both, or should we use change data capture with Debezium? There are 9,000 changes a day, two developers, and an old desktop program that also edits the catalog. Cover the first full copy, how deletes arrive, what a new column does, and what must run around the clock. Recommend one, and say which fact would flip your answer.",
+      "use": "chat",
+      "asks": [
+        "debezium reads my mysql binlog",
+        "keep elasticsearch in step with postgres",
+        "warehouse copy should refresh within seconds not nightly",
+        "old software cannot be modified but we need to know when rows change",
+        "trigger my own code whenever a record is deleted"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "Event sourcing",
+      "aka": [],
+      "plain": [
+        "keep every single change instead of only the final number",
+        "rebuild the balance by going through everything that happened",
+        "show how we got to this total step by step"
+      ],
+      "definition": "Storing every change as an event, such as \"seat reserved\", instead of only the latest state. The current state is rebuilt by replaying the events, and read-friendly copies made from them are called projections.",
+      "sentence": "With event sourcing we can show the auditor exactly how that balance got to 412, one step at a time.",
+      "method": "Record each change as a fact that is never edited, work out the current state from those facts, and save snapshots when replaying gets slow.",
+      "prompt": "The accountant at a food co-op must be able to explain any member's balance on any past day. Build a small event sourcing example in TypeScript and PostgreSQL with the events ShareBought, DividendPaid, ShareSold and CorrectionMade. Append only, with a version number per member so two clerks can't overwrite each other. Include a function that rebuilds a balance for a given date and one projection for the member list. Then be honest: what does this cost compared with a normal table plus a history table?",
+      "use": "code",
+      "asks": [
+        "bookkeeper never erases but adds a correcting entry",
+        "chess game stored as a list of moves",
+        "why is this account at 340 dollars",
+        "go back to how the cart looked at noon",
+        "stock level disagrees and i want to see each movement"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns",
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "CQRS",
+      "aka": [
+        "Command Query Responsibility Segregation"
+      ],
+      "plain": [
+        "one design for saving and another for looking things up",
+        "the overview screen is slow because the tables are built for editing",
+        "split the code that changes things from the code that shows them"
+      ],
+      "definition": "Using one model for changing data and a separate one for reading it, each shaped for its job. The read side may be a simple, fast copy that lags a little behind the write side.",
+      "sentence": "CQRS made sense for the timetable, which is edited ten times a day and read two million times.",
+      "method": "Separate the code that changes data from the code that reads it, give each its own shape, and state how quickly reads catch up.",
+      "prompt": "Would CQRS help us, or just add work? A theater's booking app has complicated rules for changing a booking, plus an overview screen that joins eight tables and takes 4 seconds. Two developers, 500 bookings a week. Describe three levels: separate classes on the same tables, a read table updated in the same transaction, and a read database fed by events. What does each solve, what can go wrong, and where should we stop?",
+      "use": "chat",
+      "asks": [
+        "our dashboard needs ten joins while saving needs only one table",
+        "reads are a thousand times more common than writes",
+        "give the search page its own copy shaped for the screen",
+        "one giant class both edits orders and lists them",
+        "is it overkill for a small crud program"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/azure/architecture/patterns",
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    }
+  ]
+}

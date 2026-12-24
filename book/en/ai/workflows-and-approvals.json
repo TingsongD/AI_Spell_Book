@@ -1,0 +1,652 @@
+{
+  "topic": "Workflows and approvals",
+  "art": "route",
+  "entries": [
+    {
+      "title": "Workflow orchestration",
+      "aka": [
+        "pipeline orchestration",
+        "data orchestration"
+      ],
+      "plain": [
+        "decide which step runs first and what has to wait",
+        "run many jobs in the right order and deal with failed ones",
+        "one boss program that starts each step and passes results along"
+      ],
+      "definition": "Coordinating the steps of a larger job: which task runs first, which ones wait, what gets passed along and what happens when one fails. The software that does it, an orchestrator, works from a task graph, a map of steps and their dependencies.",
+      "sentence": "Without workflow orchestration the invoice step ran before the address check, so forty solar customers got blank bills.",
+      "method": "Run the steps in dependency order, pass each result to the next step, run independent steps at the same time, and stop with a clear message when one fails.",
+      "prompt": "Build the workflow orchestration for our solar quote pipeline in Python 3.12 with asyncio, no external framework. Steps: check_roof_photos and fetch_tariff can run together; size_system needs both; write_quote needs size_system; email_quote comes last. Describe the steps as a task graph in one dict. Retry fetch_tariff twice, never retry email_quote, and skip everything downstream of a failed step. Log start, end and status per step. Add pytest tests for the order, a failed roof check and a tariff that works on the second try.",
+      "use": "code",
+      "asks": [
+        "extract then clean then train each night",
+        "step 3 failed so do not run step 4",
+        "airflow or prefect or n8n for a small team",
+        "email me when the nightly chain breaks"
+      ],
+      "listed": [
+        "https://www.modern-datatools.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Data pipelines and quality"
+        }
+      ]
+    },
+    {
+      "title": "Workflow automation",
+      "aka": [
+        "process automation",
+        "business process automation",
+        "BPA"
+      ],
+      "plain": [
+        "make the computer do my boring repeated office steps",
+        "when a form comes in everything else happens by itself",
+        "stop copying the same details into three places by hand"
+      ],
+      "definition": "Software that carries out a repeated job of several steps by itself, such as saving a form, updating a list and sending a confirmation. A trigger starts it, and rules decide what happens next.",
+      "sentence": "Since the workflow automation went live, Ama no longer retypes every lesson booking into the calendar and the invoice sheet.",
+      "method": "Set out the repeated job as a trigger, the steps, the rules for each choice, and the cases that should stop and go to a person.",
+      "prompt": "I'm a driving instructor with 34 students, and booking eats my evenings. A student texts, I check my calendar, reply with two slots, write the lesson in a spreadsheet, then invoice on Sunday. Design a workflow automation using only a booking form, a shared calendar, a spreadsheet and email. Table: trigger, step, tool, what stays manual. Mark the two steps to automate first.",
+      "use": "chat",
+      "asks": [
+        "new order writes an invoice and pings slack",
+        "i copy leads by hand every friday",
+        "vacation request without paper",
+        "zapier or make for a yoga studio",
+        "welcome mail when someone signs up"
+      ],
+      "caution": "Fix a messy process before you automate it, or you only make the mess faster.",
+      "listed": [
+        "https://www.scmr.com/glossary",
+        "https://www.soundverse.ai/glossary"
+      ],
+      "also": [
+        {
+          "field": "business",
+          "topic": "Operations"
+        },
+        {
+          "field": "productivity",
+          "topic": "Assistants and automation"
+        }
+      ]
+    },
+    {
+      "title": "Conditional branch",
+      "aka": [
+        "if-else step",
+        "conditional edge"
+      ],
+      "plain": [
+        "if it is urgent go this way otherwise go that way",
+        "different next steps for different answers",
+        "the process splits depending on what comes back"
+      ],
+      "definition": "A point in a workflow where the next step depends on a result, such as an amount, a category or an error. Every possible result needs a path, including the one nobody expected.",
+      "sentence": "There's a conditional branch for paid and one for unpaid, but nothing for \"the bank didn't answer\".",
+      "method": "Write the splitting rule as a clear test, give every outcome its own next step, and add a default path for anything unexpected.",
+      "prompt": "Write the conditional branch for hearing aid repairs as if/else lines, in the order they should be tested. Facts: water damage is never covered; under two years old means a free repair; older ones cost $85 and the customer must agree first; without a receipt, we check the serial number. Then run three cases through it: 14 months old with water damage, 3 years old and the customer agreed, no receipt and an unreadable serial number. Name any case that falls through.",
+      "use": "chat",
+      "asks": [
+        "big orders should get a phone call and small ones an email",
+        "send german letters to noor and the rest to me",
+        "what if neither rule fits",
+        "refunds over 100 euros need another route"
+      ],
+      "also": [
+        {
+          "field": "productivity",
+          "topic": "Assistants and automation"
+        }
+      ]
+    },
+    {
+      "title": "Gate check",
+      "aka": [
+        "quality gate"
+      ],
+      "plain": [
+        "do not let bad work move on to the next stage",
+        "a test it has to pass before going further",
+        "stop here until this is right"
+      ],
+      "definition": "A test placed between two steps that lets work continue only if it meets set conditions. Failed work goes back, to a person, or nowhere, so errors don't grow down the line.",
+      "sentence": "Put a quality gate before translation, since any mistake that slips through gets copied into six languages.",
+      "method": "Check the result against the listed conditions before moving on, show pass or fail for each, and stop at the first serious failure.",
+      "prompt": "Add a gate check to our Python product pipeline, between \"write description\" and \"publish\". A trail shoe page passes only if the title is under 70 characters, price and sizes match the database, it has at least one photo, and it makes no claim such as \"injury-proof\". On the first failure, send the reasons back to the writing step. On the second, put the page on Nadia's list and go on with the next product. Write one test per rule.",
+      "use": "code",
+      "asks": [
+        "a page went live with the price missing",
+        "block the newsletter if any link is dead",
+        "how strict should i be before printing 2000 flyers",
+        "catch nonsense early so nobody polishes it for an hour"
+      ]
+    },
+    {
+      "title": "Trigger",
+      "aka": [
+        "workflow trigger"
+      ],
+      "plain": [
+        "the thing that makes the automation start",
+        "when a new email comes in do this",
+        "what sets it off"
+      ],
+      "definition": "The event that starts a workflow, such as a new form entry, an incoming message, a time of day or a button press. A loose one starts it too often, and a narrow one misses cases.",
+      "sentence": "What's the trigger here, the order being placed or the payment arriving?",
+      "method": "Define the exact event that starts the process, which similar events must not start it, and how to avoid starting twice.",
+      "prompt": "Help me choose the trigger for a review request. We rent out portable projectors. The possible events: order paid, parcel delivered, event date passed, projector returned undamaged. Customers get annoyed if we ask before they've used it. Compare the four, pick one, and write the rule exactly, including how to stop it from running twice for one rental.",
+      "use": "chat",
+      "asks": [
+        "run it whenever somebody pays",
+        "why did my robot go twice for one order",
+        "it woke up in the middle of the night for no reason",
+        "begin when a photo lands in the folder"
+      ],
+      "also": [
+        {
+          "field": "productivity",
+          "topic": "Assistants and automation"
+        }
+      ]
+    },
+    {
+      "title": "Scheduled run",
+      "aka": [
+        "cron job",
+        "recurring task",
+        "scheduled task"
+      ],
+      "plain": [
+        "make it do this every monday at eight by itself",
+        "a job that repeats at fixed times",
+        "have the report ready each morning"
+      ],
+      "definition": "A workflow that starts by the clock, such as every weekday at 7 a.m., with nobody asking. It needs a time zone, a plan for missed runs and a message when it fails.",
+      "sentence": "The scheduled run fired at 3 a.m. because the server lives in another time zone.",
+      "method": "Set the exact times with a time zone, avoid overlapping runs, handle a missed run once, and report failures instead of staying silent.",
+      "prompt": "Set up a scheduled run, weekdays at 5:15 a.m. Halifax time: look up today's tides and wind for my oyster beds near Lunenburg and send me three lines: best hours to work, wind, anything unusual. Name the source and when it was published. If the source is down, try once more after ten minutes, then tell me it failed instead of guessing. Before you start, repeat the schedule back, and say what happens to a missed run and when the clocks change.",
+      "use": "chat",
+      "asks": [
+        "i always forget to back up my photos",
+        "wake up to a list of overdue bills",
+        "what about holidays and daylight saving",
+        "last night it skipped and nobody noticed"
+      ],
+      "also": [
+        {
+          "field": "productivity",
+          "topic": "Assistants and automation"
+        }
+      ]
+    },
+    {
+      "title": "Event-driven workflow",
+      "aka": [
+        "event-based automation"
+      ],
+      "plain": [
+        "things happen as soon as something changes and not at a set time",
+        "one thing occurs and the next reacts to it",
+        "respond to a new order right away"
+      ],
+      "definition": "A workflow whose steps begin when events arrive, such as a payment or a sensor alarm, and not at fixed hours. It is quick, but events can come twice, late or out of order.",
+      "sentence": "We moved to an event-driven workflow, so the tires are reserved the moment the payment clears.",
+      "method": "Let each step react to one named event, make it safe to receive the same event twice, and log what arrived and when.",
+      "prompt": "Replace our nightly stock job with an event-driven workflow in Node, using our message broker. Events: order_paid, order_canceled, supplier_delivery. Each updates the count of insulated lunch boxes. Below 20, Ignacio gets one reorder message, not one per sale. Events may arrive twice or out of order, so use event IDs and timestamps. Test a duplicate payment.",
+      "use": "code",
+      "asks": [
+        "checking the mailbox every ten minutes feels wasteful",
+        "sold out online but the shelf sign still says yes",
+        "tell the driver the second the gate opens",
+        "three apps should hear about each sale"
+      ]
+    },
+    {
+      "title": "Durable execution",
+      "aka": [
+        "durable workflow",
+        "resumable run"
+      ],
+      "plain": [
+        "if the server crashes it carries on where it stopped",
+        "a long job that does not start over after a restart",
+        "remember finished steps so nothing is done twice"
+      ],
+      "definition": "A way of running long jobs that saves each finished step, so a crash, restart or update does not lose the work. The job wakes up and continues from the last saved step instead of starting again.",
+      "sentence": "We moved the boat bookings to durable execution after a restart at 2 a.m. lost eleven half-finished orders.",
+      "method": "Save the result of every finished step, skip finished steps after a restart, and make each outside action safe to repeat without doing it twice.",
+      "prompt": "Our Node.js and TypeScript job imports 9,000 auction lots: download photos, write descriptions with a model, publish. It takes five hours, and any deploy kills it and sends it back to lot one. Redesign it for durable execution using only Postgres. Record each step per lot with its status and result, resume unfinished lots on boot, and use an idempotency key so no lot is published twice. Include the table definition, the worker loop, and a test that kills the worker halfway and restarts it.",
+      "use": "code",
+      "asks": [
+        "deploy killed a two hour job at 90 percent",
+        "wait three days for a reply and then go on",
+        "paid the supplier twice after the crash",
+        "laptop slept and everything began again",
+        "is temporal overkill for us"
+      ],
+      "listed": [
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Checkpoint",
+      "aka": [
+        "saved state",
+        "save point",
+        "restore point"
+      ],
+      "plain": [
+        "save where we are so we can come back later",
+        "a point to return to if the next change goes wrong",
+        "keep the progress so far before trying something risky"
+      ],
+      "definition": "A stored copy of progress at one moment, so a long task can continue from there or go back to it after a mistake. Long chats, coding agents, data jobs and model training all use them.",
+      "sentence": "Take a checkpoint before the agent touches the payment code, so we can roll back if the tests go red.",
+      "method": "Stop after each stage, record what is finished, what is decided and what comes next, and let me return to that point if a later step goes wrong.",
+      "prompt": "We're going to plan a cookbook for a community kitchen, probably over several chats, in four stages: audience, 20 recipes, page layout, printing budget of $600. At the end of each stage, write a checkpoint I can paste into a new chat: decisions, reasons, open questions, next action, under 120 words. Don't begin a new stage until I say \"go\". Start with stage one.",
+      "use": "chat",
+      "asks": [
+        "like saving a video game before the boss",
+        "undo what claude did to my files",
+        "continue the chat tomorrow at step 12",
+        "roll back to before the migration",
+        "phone backup prior to an update"
+      ],
+      "caution": "Keep passwords and private data out of saved progress, because it often gets copied and shared.",
+      "listed": [
+        "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns",
+        "https://arize.com/glossary/"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Coding agents and permissions"
+        }
+      ]
+    },
+    {
+      "title": "Compensating action",
+      "aka": [
+        "compensating transaction"
+      ],
+      "plain": [
+        "undo the earlier step when a later one fails",
+        "give the money back if the booking does not go through",
+        "clean up what was already done"
+      ],
+      "definition": "A step that makes up for an earlier, completed action when something after it fails, such as refunding a charge when the delivery falls through. It repairs the situation but can't always erase what happened.",
+      "sentence": "What's the compensating action if the label prints and then the payment bounces?",
+      "method": "For each step that changes something, define how to reverse or repair it, and run those repairs, usually in reverse order, when a later step fails.",
+      "prompt": "Plan a compensating action for every step of signing up for a repair subscription: 1) create the account, 2) charge $12, 3) reserve a technician, 4) send the welcome text. Step 3 fails about once in 50 signups. Say how to reverse each step, what can't be reversed, and in which order the repairs run. Then write the text a customer gets when step 3 fails, and say what happens if the refund itself fails.",
+      "use": "chat",
+      "asks": [
+        "flight is reserved but the hotel said no",
+        "we took the payment and then the shelf was empty",
+        "you cannot unsend a text so what now",
+        "half finished orders are piling up in the system"
+      ],
+      "source": "https://learn.microsoft.com/azure/architecture/patterns/compensating-transaction"
+    },
+    {
+      "title": "Human approval gate",
+      "aka": [
+        "approval step",
+        "sign-off step"
+      ],
+      "plain": [
+        "ask me before you send or delete anything",
+        "the agent must wait for a yes from a person",
+        "nothing goes out until someone has checked it"
+      ],
+      "definition": "A point where an automated job stops and waits for a person to say yes or no before it does something costly, public or hard to undo, such as sending, paying or deleting.",
+      "sentence": "Put a human approval gate in front of refunds over $100, and let the small ones go through by themselves.",
+      "method": "Before any action that sends, pays, publishes or deletes, stop and show me exactly what will happen, who it affects and whether it can be undone, then wait for my yes.",
+      "prompt": "Help me answer 26 emails from campers about a flooded trail. I'm a park ranger, and the trail is shut until further notice. Refund rule: full for stays in the next 14 days, none after that. Draft replies in batches of five. After each batch there is a human approval gate: list the recipient, refund amount and full reply, then stop. Only a reply I mark \"approved\" counts as final. If I say \"change\", redo that one and show it again before moving on. [paste the emails]",
+      "use": "chat",
+      "asks": [
+        "no email leaves without my ok",
+        "deploy only after the lead clicked yes",
+        "bot wants to refund 900 who confirms",
+        "slack button approve or reject",
+        "tweet waits for the press team"
+      ],
+      "also": [
+        {
+          "field": "productivity",
+          "topic": "Assistants and automation"
+        }
+      ]
+    },
+    {
+      "title": "Approval policy",
+      "aka": [
+        "approval rules",
+        "permission policy"
+      ],
+      "plain": [
+        "written rules for who has to say yes to what",
+        "what can the AI do alone and what needs the boss",
+        "a list of things that need a signature"
+      ],
+      "definition": "Rules that say which actions an agent or employee may take alone, which need approval, and from whom. A useful one also covers absences, deadlines and actions that are never allowed.",
+      "sentence": "The approval policy covers refunds up to $50, but it's silent about free replacements.",
+      "method": "Check each planned action against my approval rules, go ahead only where they allow it, and otherwise name the person who must decide.",
+      "prompt": "Write an approval policy for an agent in a funeral director's office. It drafts letters, orders flowers, changes appointment times and records costs. Siobhan decides about money, and Magnus about anything a family will read. Flowers usually cost $60 to $180. Make a table: action, allowed alone, who approves, how long to wait, what to do if nobody answers. Nothing reaches a family before a person has read it. Point out two cases these rules leave unclear.",
+      "use": "chat",
+      "asks": [
+        "it may answer emails but not promise discounts",
+        "who decides while the manager is on vacation",
+        "can the robot spend 30 dollars",
+        "staff bother me about every little purchase"
+      ]
+    },
+    {
+      "title": "Confirmation prompt",
+      "aka": [
+        "action confirmation",
+        "confirmation dialog"
+      ],
+      "plain": [
+        "are you sure you want to delete this",
+        "show me exactly what will happen before it happens",
+        "one last check before it sends"
+      ],
+      "definition": "A question shown just before an action runs, stating what will happen, to whom and for how much, so that the user can approve, change or cancel it. Vague ones get clicked without being read.",
+      "sentence": "The confirmation prompt says \"Proceed?\", and nobody can tell what they're proceeding with.",
+      "method": "Before any action that sends, pays, deletes or publishes, show the exact details and effect, and wait for my clear yes.",
+      "prompt": "Rewrite this confirmation prompt: \"Are you sure? OK / Cancel\". It appears when our agent is about to cancel 14 delivery slots for mosquito nets on Thursday and text those customers. In at most 40 words, show the number, the day, who gets a message and whether it can be undone. Start each button label with a verb that says what happens.",
+      "use": "chat",
+      "asks": [
+        "it emailed the whole list and i only meant grandma",
+        "a button that tells me what i am agreeing to",
+        "people hit ok out of habit",
+        "let me see the recipient right before my message goes"
+      ]
+    },
+    {
+      "title": "Approval fatigue",
+      "aka": [
+        "permission fatigue"
+      ],
+      "plain": [
+        "people click yes without reading because there are too many pop ups",
+        "so many requests that nobody checks them any more",
+        "tired of being asked so I agree to everything"
+      ],
+      "definition": "What happens when people are asked to approve so many small things that they stop reading and say yes to all of them, which is called rubber-stamping. The safety check still exists, but it no longer catches mistakes.",
+      "sentence": "Forty pop-ups a shift gave our guards approval fatigue, and the one real alarm was clicked away with the rest.",
+      "method": "Ask for approval only when an action is costly, public or hard to undo. Group small safe actions together and make the risky one look different.",
+      "prompt": "Approvals per night shift at our storage yard: 61 door openings, 14 visitor passes, 9 camera resets, 2 alarm overrides. The guards say yes to each in about three seconds, so I suspect approval fatigue. Which should be automatic, which batched hourly, and which must always interrupt a person? Aim for fewer than ten interruptions a shift, and tell me what could slip through.",
+      "use": "chat",
+      "asks": [
+        "80 popups a day and i just hit allow",
+        "nobody reads the cookie banner",
+        "claude asks for each little command",
+        "alarm bells all day in the ward",
+        "signed 200 forms blindly before lunch"
+      ],
+      "listed": [
+        "https://microsoft.com/en-us/security/blog/2026/06/04/updating-taxonomy-failure-modes-agentic-ai-systems-year-red-teaming-taught-us"
+      ]
+    },
+    {
+      "title": "Tiered approval",
+      "aka": [
+        "risk-based approval"
+      ],
+      "plain": [
+        "small things go through and big things need the boss",
+        "more careful checks for the dangerous stuff",
+        "let the safe ones pass quickly"
+      ],
+      "definition": "A system in which the strictness of sign-off depends on risk: harmless actions run at once, medium ones need one person, and costly or permanent ones need more. It saves attention for what matters.",
+      "sentence": "With tiered approval, the crew stopped asking about gloves and started asking about cranes.",
+      "method": "Sort the actions by possible harm and by whether they can be undone, then set lighter or stricter sign-off for each level.",
+      "prompt": "Design tiered approval for a crane rental office where an agent handles requests. Last month there were 210 calendar changes, 64 quotes under $2,000, 17 quotes above that, 9 refunds and 3 changes to a lifting plan. Today one person approves all 303 and is two days behind. Suggest three or four levels, give the rule for each, count the requests in each one, and show how many still need a human. Changes to lifting plans always need a qualified engineer.",
+      "use": "chat",
+      "asks": [
+        "why must i approve a 3 dollar refund",
+        "two signatures above ten thousand",
+        "sort the requests by how much damage they could do",
+        "it takes four days to get a yes for printer paper"
+      ]
+    },
+    {
+      "title": "Review queue",
+      "aka": [
+        "human review queue",
+        "exception queue",
+        "annotation queue"
+      ],
+      "plain": [
+        "a waiting list of things a person still has to check",
+        "put the doubtful ones aside for someone to look at",
+        "the pile of cases the computer was not sure about"
+      ],
+      "definition": "A list of items waiting for a person to check, correct or label. Software sends the doubtful or risky cases there and lets the clear ones pass without delay.",
+      "sentence": "Anything under 80 percent confidence lands in the review queue, and Kenji clears it before lunch.",
+      "method": "Let clear cases through and put doubtful ones in a list for a person, each with the reason, the evidence and a suggested decision, most urgent first.",
+      "prompt": "Add a review queue to our Django 5 app that translates museum labels. When the translation model's confidence is under 0.8, or the text contains a date or a person's name, save a ReviewItem instead of publishing. Fields: source text, draft, reason, confidence, assigned translator, status, due date. Build one admin page sorted by due date with Approve, Edit and Reject buttons, and stop two translators from opening the same item. Write tests for the routing rule and the lock.",
+      "use": "code",
+      "asks": [
+        "340 flagged photos waiting for a moderator",
+        "who takes the oldest first",
+        "two hour limit per doubtful invoice",
+        "app where staff clicks right or wrong",
+        "backlog grows each weekend"
+      ],
+      "caution": "Watch how long items wait; a list that nobody empties is worse than none.",
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://langfuse.com/docs/glossary.md"
+      ]
+    },
+    {
+      "title": "Exception handling",
+      "aka": [],
+      "plain": [
+        "what to do when a case does not fit the normal steps",
+        "plan for the odd ones that break the process",
+        "who deals with it when something is missing or strange"
+      ],
+      "definition": "The part of a workflow that decides what to do with cases the normal steps cannot deal with, such as a missing document or a strange amount: retry, ask, send to a person or stop safely.",
+      "sentence": "The normal path took a day to build, and the exception handling for torn labels and missing permits took two weeks.",
+      "method": "For each step, say what can go wrong, how it is noticed, who is told, and whether to retry, ask for more, send to a person or stop.",
+      "prompt": "Here is our normal process for barges at the river lock: the boat books online, pays, arrives in its slot, the lock keeper checks the permit, the boat passes. It works for nine boats out of ten. Write the exception handling for the tenth: late by over an hour, expired permit, failed payment, boat too wide, lock out of order, two boats in one slot. For each, give how we notice, what the system does, who decides, and the exact message the captain gets. Keep every message under 30 words.",
+      "use": "chat",
+      "asks": [
+        "invoice with no order number stops everything",
+        "customer with two addresses",
+        "5 percent weird cases eat half of our time",
+        "who gets the parcel with no label",
+        "bot froze since the pdf was locked"
+      ],
+      "caution": "Programmers use the same words for catching errors inside code, so say that you mean the process, not the program.",
+      "listed": [
+        "https://invoicedataextraction.com/blog/intelligent-document-processing-glossary"
+      ],
+      "also": [
+        {
+          "field": "productivity",
+          "topic": "Assistants and automation"
+        }
+      ]
+    },
+    {
+      "title": "Straight-through processing",
+      "aka": [
+        "STP",
+        "touchless processing"
+      ],
+      "plain": [
+        "the invoice gets paid without anyone touching it",
+        "easy cases finish by themselves",
+        "how many go all the way with no human"
+      ],
+      "definition": "Handling a case from arrival to finish automatically, with no manual work. The share of cases that manage it, called the straight-through rate, is a common measure of how well a process is automated.",
+      "sentence": "Our straight-through processing rate sits at 62%, and most of the rest is one supplier with crooked scans.",
+      "method": "Let clear, complete cases finish automatically, send unclear ones to a person with the reason, and report the share of each.",
+      "prompt": "Raise straight-through processing for our supplier invoices without letting errors through. Last month 480 of 800 finished with no human. The other 320 stopped for four reasons: no order number (150), a price difference under $5 (90), a new supplier (50), an unreadable scan (30). Which should we fix, relax or leave to people? Work out the new rate after each change.",
+      "use": "chat",
+      "asks": [
+        "clerks retype every order that comes in by email",
+        "what percent could run on its own",
+        "only bother my team with the odd ones",
+        "why do nine out of ten claims still land on a desk"
+      ]
+    },
+    {
+      "title": "Fallback",
+      "aka": [
+        "fallback path",
+        "fallback option"
+      ],
+      "plain": [
+        "what to use when the first choice does not work",
+        "a second way to get it done if the service is down",
+        "show something useful even when loading fails"
+      ],
+      "definition": "A second, simpler way to get the job done when the preferred one fails, such as another model, saved data or a person. On a web page, fallback content or a fallback UI is what people see instead.",
+      "sentence": "If the live bus times don't load, the fallback is the printed schedule with a note saying how old it is.",
+      "method": "Name the preferred method, what counts as failure, and the simpler method to use instead, and tell the person clearly when the backup is being used.",
+      "prompt": "Our React 18 app shows trail status from an API that goes down whenever it storms, exactly when hikers need it. Add a fallback in this order: live data, then the last saved copy from IndexedDB with \"updated 3 hours ago\", then a plain list of ranger phone numbers. Time out after four seconds. Never show old data without its age. Put the logic in useTrailStatus.ts, keep the components simple, and test all three states plus recovery when the API returns.",
+      "use": "code",
+      "asks": [
+        "claude is down use gpt for an hour",
+        "cached prices when the api is dead",
+        "plan b for a payment provider",
+        "paper forms if the tablets fail",
+        "font does not load use arial"
+      ],
+      "listed": [
+        "https://www.haptik.ai/blog/voice-ai-glossary",
+        "https://justcall.io/blog/voice-ai-glossary.html"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "Errors and edge cases"
+        },
+        {
+          "field": "productivity",
+          "topic": "Assistants and automation"
+        }
+      ]
+    },
+    {
+      "title": "Retry policy",
+      "aka": [
+        "automatic retry"
+      ],
+      "plain": [
+        "try again a few times if it fails",
+        "wait a bit longer before each new attempt",
+        "when to give up and tell someone"
+      ],
+      "definition": "Rules for repeating a failed step: which errors deserve another attempt, how many, how long to pause in between, and what follows the last one. Repeating is safe only if the action can't happen twice.",
+      "sentence": "Our retry policy tries three times in one second, which is just knocking faster on a locked door.",
+      "method": "Repeat only temporary failures, wait longer each time with a little randomness, cap the attempts, and never repeat an action that could happen twice.",
+      "prompt": "Write a retry policy for the courier API client in Go. Retry timeouts, 429 and 5xx errors, never 400 or 404. Allow four attempts, waiting about 1, 2 and 4 seconds with random jitter, and obey a Retry-After header. Creating a shipment must send an idempotency key, so a retry can't book it twice. After the last failure, save the job and alert Astrid. Test with a fake server that fails twice and then works.",
+      "use": "code",
+      "asks": [
+        "the website was down for a second and the whole job died",
+        "it hammered their server and we got blocked",
+        "a customer was charged double after a timeout",
+        "should it knock again after an hour or call me"
+      ]
+    },
+    {
+      "title": "No-code automation",
+      "aka": [
+        "visual automation",
+        "visual workflow builder"
+      ],
+      "plain": [
+        "connect my apps by dragging boxes without programming",
+        "build a little robot with arrows and blocks",
+        "when this happens in one app do that in another"
+      ],
+      "definition": "Building workflows by joining ready-made parts on a screen instead of writing code. Low-code tools also accept small scripts for the hard bits. Starting is quick, but large flows become hard to test and maintain.",
+      "sentence": "Chidi built the whole signup flow with no-code automation over one lunch break, and it still runs.",
+      "method": "Plan the flow as simple blocks: the start, each action, each decision and the error path, using ready-made connections where possible.",
+      "prompt": "Plan a no-code automation for a boxing trainer who hates computers. When someone fills in the trial form, they get a text with time and address, and a line appears in a spreadsheet. After a week without a visit, the trainer gets a reminder to call. List the blocks in order, with what each one receives and passes on. Where could it fail? Say what to do about wrong phone numbers, and which limits to check in any tool's free plan.",
+      "use": "chat",
+      "asks": [
+        "i copy names from sign-up sheets into a list all day",
+        "link my shop to my newsletter for free",
+        "should i hire a developer or can i manage alone",
+        "my diagram with 60 bubbles is impossible to understand"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Smart home"
+        },
+        {
+          "field": "productivity",
+          "topic": "Assistants and automation"
+        }
+      ]
+    },
+    {
+      "title": "Robotic process automation",
+      "aka": [
+        "RPA"
+      ],
+      "plain": [
+        "a software robot that clicks through old programs for me",
+        "record my mouse clicks and repeat them every day",
+        "copy data between two programs that cannot talk to each other"
+      ],
+      "definition": "Software robots that repeat fixed clicks and typing in existing programs, as a person would. It helps with old systems that offer no other way in, but it follows a script and breaks when a screen changes.",
+      "sentence": "The insurer's portal has no API, so RPA opens it every night and copies the claim numbers across.",
+      "method": "Write the task as exact clicks, fields and waits, check the screen before each step, and stop with a screenshot when something looks different.",
+      "prompt": "Write a robotic process automation script in Python with pywinauto for a Windows program from 2009 that our security office still uses. Each morning: open the program, go to Reports, choose yesterday's date, export the visitor list as CSV to a shared folder, close. Wait for each window by its title, never by fixed sleeps. If a window is missing after 20 seconds, save a screenshot, log the reason and exit with code 1. Read the login from Windows Credential Manager, never from the script. Add a dry-run option.",
+      "use": "code",
+      "asks": [
+        "sap has no api so imitate the clerk",
+        "copy from excel to an ancient green screen",
+        "macro broke because a button moved",
+        "uipath or power automate for our bank",
+        "600 address changes in a program from 1998"
+      ],
+      "caution": "Small screen changes break these scripts, so add alerts and give each one a named owner.",
+      "listed": [
+        "https://www.ipu.org/ai-guidelines/glossary-terms"
+      ],
+      "also": [
+        {
+          "field": "productivity",
+          "topic": "Assistants and automation"
+        }
+      ]
+    },
+    {
+      "title": "Intelligent automation",
+      "aka": [
+        "intelligent process automation",
+        "cognitive automation"
+      ],
+      "plain": [
+        "software robots plus AI that can read and judge",
+        "automate office work that needs a bit of thinking",
+        "mix fixed scripts with a smart helper"
+      ],
+      "definition": "Scripted automation combined with AI that reads, sorts or judges, so messier work can be automated. Hyperautomation means doing this across a whole company; agentic process automation lets agents choose some of the steps.",
+      "sentence": "Strip away the brochure, and their intelligent automation is a form reader plus twelve old macros.",
+      "method": "Separate the steps that follow fixed rules from those that need judgment, use scripts for the first and AI with checks for the second.",
+      "prompt": "Where would intelligent automation help here? Our old supplier closed, so 140 customers must move to a new one. For each we read the contract (12 minutes), compare prices, write a letter (8 minutes), handle the reply and update the records. Three people have two weeks. Mark every step as script, AI or person, with the reason and the risk if it goes wrong. Work out the hours that reading and writing take now, and what a realistic saving would be.",
+      "use": "chat",
+      "asks": [
+        "our old macro breaks when the letter looks different",
+        "claims arrive as photos and voicemails and emails",
+        "a vendor promises to run our entire billing department",
+        "what may a bot decide about a complaint"
+      ]
+    }
+  ]
+}

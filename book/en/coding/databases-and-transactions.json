@@ -1,0 +1,1181 @@
+{
+  "topic": "Databases and transactions",
+  "art": "data",
+  "entries": [
+    {
+      "title": "Database",
+      "aka": [
+        "DB"
+      ],
+      "plain": [
+        "a proper place to keep all our records so programs can search them",
+        "something better than a shared spreadsheet",
+        "where the app remembers customers and orders"
+      ],
+      "definition": "An organized store of data that programs can search, add to and change, even with many people using it at once. The software that runs it, such as PostgreSQL or MySQL, is a database management system.",
+      "sentence": "Keep the bookings in a database instead of a shared spreadsheet, so two people can't overwrite each other's work.",
+      "method": "List each kind of record with its fields, store the records where several people can edit safely, and plan daily backups that are tested by restoring one.",
+      "prompt": "A furniture restorer tracks 300 jobs in a spreadsheet: customer, phone, piece, wood, photos, quote, paid or not. Two helpers keep overwriting each other. Do they need a real database? Describe the records and how they connect, in plain words without code. Then compare a ready-made app, a no-code tool and a small custom app: effort, monthly cost as a rough estimate, and what could go wrong with each.",
+      "use": "chat",
+      "asks": [
+        "my excel file has 80000 lines and freezes every morning",
+        "where should my website store sign ups",
+        "three of us overwrite each other in the same google sheet",
+        "i need somewhere to save recipes for my cooking app",
+        "keep track of 5000 library books and who borrowed them"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://clutch.co/resources/app-development-glossary-64-essential-terms"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Data types and files"
+        }
+      ]
+    },
+    {
+      "title": "Relational database",
+      "aka": [
+        "RDBMS",
+        "SQL database",
+        "Relational database management system"
+      ],
+      "plain": [
+        "data kept in linked tables that share ID numbers",
+        "store customers and orders separately but connected",
+        "the classic kind with rows and strict rules"
+      ],
+      "definition": "A database that keeps data in tables linked by shared keys, such as a customer number that appears in both customers and orders. You question it with SQL, and it enforces rules about what may be stored.",
+      "sentence": "Bookings, drivers and vans all point to each other, so a relational database is the natural fit.",
+      "method": "Store each kind of thing in its own table, link them by identifiers, and let the data store enforce the rules between them.",
+      "prompt": "Design a relational database for a van rental with three branches. It must answer: which vans are free on a date, who had a van when a fine arrives, and which customers are still owed a deposit. Give me PostgreSQL CREATE TABLE statements with keys and constraints, a few sample rows, and one query per question. Vans can move between branches.",
+      "use": "code",
+      "asks": [
+        "should i use mysql or something like mongodb for my shop",
+        "how do i link pupils to their classes without retyping names",
+        "what do banks use to store accounts and payments",
+        "one list for patients and another for visits that belong together",
+        "is postgres the right pick for a booking site"
+      ],
+      "listed": [
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary",
+        "https://algomaster.io/roadmaps/backend"
+      ]
+    },
+    {
+      "title": "Database schema",
+      "aka": [
+        "DB schema"
+      ],
+      "plain": [
+        "the plan of all the tables and what goes in each",
+        "how the records in my app should be laid out",
+        "which fields are required and how the tables connect"
+      ],
+      "definition": "The defined structure of a database: its tables, their columns and types, and the rules that link them, such as keys and required fields. It describes the shape of the data, not the records themselves.",
+      "sentence": "Paste the database schema first, otherwise the assistant has to guess what your columns are called.",
+      "method": "Write out the tables with column names, types, required fields, keys and links, follow one naming style, and point out anything my description leaves undecided.",
+      "prompt": "Design a PostgreSQL database schema for an auctioneer. Sellers bring lots, each lot has photos, a reserve price and one sale date, registered bidders place bids, and the winner pays a 12% buyer's premium. Give CREATE TABLE statements with types, keys and checks. Then say which rules the tables can enforce by themselves and which need code, for example that each bid must beat the one before.",
+      "use": "code",
+      "asks": [
+        "where do i start before coding my rental business",
+        "should phone be text or a number",
+        "my spreadsheet has 40 tabs and i want a proper system",
+        "the ai keeps inventing names that do not exist in our sql",
+        "new hire asked how our customer information is organized"
+      ],
+      "caution": "In PostgreSQL, \"schema\" also means a named group of tables inside one database."
+    },
+    {
+      "title": "Entity-relationship diagram",
+      "aka": [
+        "ERD",
+        "ER diagram"
+      ],
+      "plain": [
+        "a drawing of my tables with lines between them",
+        "boxes and arrows that show how customers and orders connect",
+        "a map of the data to show the team"
+      ],
+      "definition": "A drawing that shows the kinds of things a system stores as boxes and their relationships as lines. Small marks at the line ends, often in crow's foot style, tell whether one or many can be linked.",
+      "sentence": "Can you put the ERD on the screen while we argue about where addresses belong?",
+      "method": "Draw the tables as boxes with their keys, connect them with lines labeled one or many at each end, and leave out minor columns so the picture stays readable.",
+      "prompt": "Turn this into an entity-relationship diagram in Mermaid syntax. A plumber has customers. A customer can have several addresses. Each job happens at one address, uses many parts and is done by one or two workers. A part can appear in many jobs, with a quantity. Show primary and foreign keys, use crow's foot marks, and list every relationship you had to guess.",
+      "use": "code",
+      "asks": [
+        "explain our system to a new developer on one screen",
+        "professor wants a picture before any sql",
+        "what does the three pronged fork symbol mean",
+        "generate a chart from these create statements",
+        "nobody understands how the 30 parts of our back office fit together"
+      ]
+    },
+    {
+      "title": "Table, row and column",
+      "aka": [
+        "Database table",
+        "Table row",
+        "Table column"
+      ],
+      "plain": [
+        "how records are laid out like a grid",
+        "one line for each item and one box for each detail",
+        "should every day be its own heading in my list"
+      ],
+      "definition": "A table holds one kind of thing, such as customers. Each row is one item, here one customer, and each column is one detail that every row has, such as name or phone.",
+      "sentence": "Make every ferry trip its own table row, instead of adding a new column for each day.",
+      "method": "Give each kind of thing its own table, one row per item and one fact per column, with clear names and a fixed type.",
+      "prompt": "Teach me table, row and column with this note from a hospital kitchen wall. \"Mon: 40 apple tarts (6 no sugar), 25 rolls. Tue: 38 tarts, 5 no sugar, rolls 30, Leilani off. Wed: no rolls, 44 tarts.\" Decide what one row should stand for, name each column and its type, and fill in the table. Why shouldn't Mon, Tue and Wed be column names? Tell me what the note leaves unclear.",
+      "use": "chat",
+      "asks": [
+        "i made a new heading for every month and now it is a mess",
+        "where do i put a second phone number for the same person",
+        "what goes across and what goes down in my inventory sheet",
+        "my little cousin asks how data is arranged inside an app",
+        "one person per line or one per visit"
+      ],
+      "listed": [
+        "https://component.gallery/components/",
+        "https://ui.shadcn.com/docs/components"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Spreadsheet basics"
+        }
+      ]
+    },
+    {
+      "title": "JSON column",
+      "aka": [
+        "JSONB column"
+      ],
+      "plain": [
+        "one flexible box in the table for details that differ per product",
+        "keep odd extra fields without changing the table each time",
+        "every item has different specs and i would get fifty empty columns"
+      ],
+      "definition": "A database column that stores a whole JSON document, so each row can hold different fields without a table change. PostgreSQL's JSONB type can be searched and indexed, but loose data is harder to check than ordinary columns.",
+      "sentence": "Put the supplier's extra specs in a JSON column and keep price and stock as real ones.",
+      "method": "Use normal columns for anything filtered, sorted or required, keep only the varying extras in one flexible field, and check the shape of that data before saving it.",
+      "prompt": "Our outdoor shop sells walking poles, swimming goggles and toddler rain boots, and each type has different details. In PostgreSQL, add one JSON column called attributes to products for the extras, and keep price, stock and maker as ordinary columns. Show how to find goggles with a UV lens under $30, which index makes that fast, and a check that every boot has a numeric size.",
+      "use": "code",
+      "asks": [
+        "tents have capacity, paint has volume, shoes have size, one shop",
+        "save the raw webhook payload for later",
+        "how do i filter by something inside the settings blob",
+        "form builder where clients make up their own questions",
+        "is this as bad as using mongo"
+      ]
+    },
+    {
+      "title": "Primary key",
+      "aka": [
+        "PK"
+      ],
+      "plain": [
+        "the one value that tells two records apart",
+        "a number no other row has",
+        "what should identify each customer for good"
+      ],
+      "definition": "The column, or set of columns, that uniquely identifies each row in a table. It can't be empty or repeated, and it should never need to change.",
+      "sentence": "Don't use the phone number as the primary key, because people change numbers and families share one.",
+      "method": "Give every table a unique, stable identifier that carries no meaning, and never use something people can edit, such as a name or email.",
+      "prompt": "Choose the primary key for each table of a weather service: stations(name, city, opened), readings(station, time, temperature), staff(name, badge_number, email), alerts(station, type, starts_at). Two stations are both called North Pier. For each table, weigh a counting number, a UUID and a key made from the existing columns. Pick one, say what could go wrong with the others, and write the PostgreSQL definitions.",
+      "use": "code",
+      "asks": [
+        "two people are both called maria garcia and their files got mixed up",
+        "can i use the email address to identify members",
+        "what should be the permanent code for every product",
+        "my sql says it needs something not null to identify rows",
+        "the same patient shows up under two files"
+      ],
+      "listed": [
+        "https://www.postgresql.org/docs/19/glossary.html"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Joins and matching"
+        }
+      ]
+    },
+    {
+      "title": "Composite key",
+      "aka": [
+        "Compound key",
+        "Composite primary key"
+      ],
+      "plain": [
+        "two columns together make each row unique",
+        "one student can join a class only once",
+        "no single field is enough to tell records apart"
+      ],
+      "definition": "A key made of two or more columns whose combination identifies a row, although each column alone may repeat. In a table of class sign-ups, the student and the class together form the key.",
+      "sentence": "Make the race and the bib number a composite key, since bib 212 turns up at every event we time.",
+      "method": "Where no single column is unique, use the smallest set of columns that is, put the most searched one first, and show an insert that gets rejected as a duplicate.",
+      "prompt": "A canal company logs every boat passage: lock number, date, running number for that day, vessel, direction. The running number starts again at 1 each morning at each lock. Write the MySQL table with a composite key, then show one insert that works and one that fails. Would a single generated ID be better here? Give your reasons in three sentences.",
+      "use": "code",
+      "asks": [
+        "the same runner got entered twice for saturday",
+        "seat 14 exists in every hall",
+        "how do i stop duplicate votes per member per poll",
+        "price depends on both product and country",
+        "does the order inside the constraint matter"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Joins and matching"
+        }
+      ]
+    },
+    {
+      "title": "Natural and surrogate keys",
+      "aka": [
+        "natural key",
+        "business key",
+        "surrogate key",
+        "synthetic key"
+      ],
+      "plain": [
+        "use the email as the id or make up a meaningless number",
+        "should a passport number identify a person in my table",
+        "what happens if the value i use as the id changes"
+      ],
+      "definition": "Two choices for what identifies a row. A natural key comes from real data, such as an email or a product code. A surrogate key is a generated value with no meaning, so it never has to change when the real data does.",
+      "sentence": "Which kind of surrogate key do we want here, a UUID or a plain counter?",
+      "method": "Give each record a generated identifier that never changes, keep the real-world code as a separate unique column, and warn me where a real code could change or repeat.",
+      "prompt": "Natural or surrogate key? Judge four tables for a tiny island school: pupils (school number given at enrollment), textbooks (ISBN, several copies of each), parents (email, sometimes shared by two parents), rooms (name painted on the door). For every table say which you'd choose, what could change or repeat, and which unique constraint should still protect the real-world value.",
+      "use": "chat",
+      "asks": [
+        "customer switched from yahoo to gmail and lost all her orders",
+        "two suppliers reuse the same sku",
+        "isbn or a random string for books",
+        "license plate as the main identifier, good or bad",
+        "merging two branches whose member codes clash"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Joins and matching"
+        }
+      ]
+    },
+    {
+      "title": "Auto-increment ID",
+      "aka": [
+        "Autoincrement",
+        "Serial ID",
+        "Identity column"
+      ],
+      "plain": [
+        "let the computer give each new record the next number",
+        "ticket numbers that count up by themselves",
+        "why are some numbers missing in my list"
+      ],
+      "definition": "An ID number the database assigns by itself, counting up with each new row: 1, 2, 3. It is short and simple, but gaps appear when inserts fail or rows are deleted.",
+      "sentence": "Let the table use an auto-increment ID, and stop asking the staff to invent the next ticket number.",
+      "method": "Let the database hand out the next number itself. Never calculate it from the highest existing one, and don't treat missing numbers as errors.",
+      "prompt": "Why does our repair list jump from ticket 1041 to 1075? Otto at the bus depot says nobody deleted anything. The tickets table uses an auto-increment ID in MySQL 8. Give me the harmless reasons for gaps, a way to check whether rows were really deleted, and why we shouldn't renumber. Then show how to make separate invoice numbers without gaps.",
+      "use": "chat",
+      "asks": [
+        "invoice numbers jump from 104 to 107 and my accountant is worried",
+        "competitors can guess how many orders we have from the link",
+        "how do i make mysql fill in the number for me",
+        "every new member should get the following badge number",
+        "is it bad that my user is number 5 in the url"
+      ],
+      "caution": "Counting IDs in public links let people guess the next one, so check permission on every record.",
+      "listed": [
+        "https://www.postgresql.org/docs/19/glossary.html"
+      ]
+    },
+    {
+      "title": "Foreign key",
+      "aka": [
+        "FK"
+      ],
+      "plain": [
+        "a field that must match a record in another list",
+        "link each lesson to a real student",
+        "what happens to the orders when I delete the customer"
+      ],
+      "definition": "A column that points to a row in another table, such as customer_id in orders. The database refuses a value that does not exist there, and you choose what happens when the original row is deleted.",
+      "sentence": "Add a foreign key from lessons to students, so nobody can book a lesson for someone who doesn't exist.",
+      "method": "Link related tables with enforced references, and state for each one whether deleting the parent is blocked, clears the link or deletes the children too.",
+      "prompt": "Add every missing foreign key to a zoo's PostgreSQL database: animals(id, name, enclosure_id), enclosures(id, name), feedings(id, animal_id, keeper_id, fed_at), keepers(id, name, left_on). For each link, choose what happens on delete and defend it. A zookeeper who leaves must not erase the feeding history. Write the migration, and before it a query that finds rows already pointing to nothing, because those will make it fail.",
+      "use": "code",
+      "asks": [
+        "cannot delete or update a parent row error in mysql",
+        "stop someone typing a client code that does not exist",
+        "every pet should belong to an owner in the vet system",
+        "insert fails because the category is not there yet",
+        "removing a teacher should also remove their timetable"
+      ],
+      "listed": [
+        "https://www.postgresql.org/docs/19/glossary.html"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Joins and matching"
+        }
+      ]
+    },
+    {
+      "title": "Referential integrity",
+      "aka": [],
+      "plain": [
+        "make sure every link between records leads somewhere real",
+        "find order lines whose order no longer exists",
+        "no record should point to something that was deleted"
+      ],
+      "definition": "The guarantee that every reference in a database points to a row that really exists. When it breaks you get orphan rows, such as order lines for an order that was deleted.",
+      "sentence": "We lost referential integrity in that import: 214 bookings point to customers who aren't there anymore.",
+      "method": "Check that every reference points to an existing record. List the ones that don't, suggest a repair for each group, and then prevent new ones.",
+      "prompt": "The lesson page of our tutoring service crashes for some students. The MySQL tables were made years ago without any rules, so check referential integrity first. Write one query per link that lists the orphans: lessons without a student, lessons without a tutor, payments without a lesson. Delete nothing. Suggest what to do with each group, remembering that payments must stay for our tax records, and give me the constraints to add once the data is clean.",
+      "use": "code",
+      "asks": [
+        "comments show up from users that were removed long ago",
+        "invoices belong to a client nobody can find anymore",
+        "after the import half the photos have no album",
+        "my report crashes because the product behind the sale is gone",
+        "how do i clean up leftovers after deleting accounts"
+      ],
+      "listed": [
+        "https://www.postgresql.org/docs/19/glossary.html"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Joins and matching"
+        }
+      ]
+    },
+    {
+      "title": "Cascading delete",
+      "aka": [
+        "ON DELETE CASCADE",
+        "Cascade delete"
+      ],
+      "plain": [
+        "when i remove a customer their orders disappear too",
+        "delete the parent and the children go with it",
+        "clean up everything attached to a record in one step"
+      ],
+      "definition": "A foreign key rule that makes the database delete dependent rows automatically when their parent row is deleted. It prevents orphans, but one careless delete can wipe out far more than you meant.",
+      "sentence": "There's a cascading delete from customers to invoices, so please don't tidy up old customers by hand.",
+      "method": "For every link between tables, choose whether deleting the parent removes, blocks or detaches the children, and never let records needed for law or accounting vanish automatically.",
+      "prompt": "A seamstress's app has customers, orders, order_items, measurements and invoices, all linked by foreign keys, and every one is set to ON DELETE CASCADE. For each link, say whether a cascading delete is right or whether it should block or set null. Write the PostgreSQL migration, plus a query that counts how many rows would vanish if I deleted customer 52 today.",
+      "use": "code",
+      "asks": [
+        "got rid of one category and 4000 products vanished",
+        "error says still referenced from table invoices",
+        "photos left behind after the album is gone",
+        "how do i erase a test company and all that belongs to it",
+        "should old bills survive if the client leaves"
+      ]
+    },
+    {
+      "title": "Database constraint",
+      "aka": [
+        "Integrity constraint"
+      ],
+      "plain": [
+        "rules that stop bad values from being saved",
+        "the price must never be below zero no matter who enters it",
+        "refuse a record when a required field is empty"
+      ],
+      "definition": "A rule the database itself enforces on stored data, such as not empty, greater than zero, or no duplicates. Bad data is refused no matter which app or script tries to save it.",
+      "sentence": "The form checks the date but the import script doesn't, so make it a database constraint as well.",
+      "method": "Turn the rules about valid data into checks inside the data store, not only in the form, and name each one clearly.",
+      "prompt": "These rules live only in our web form. Turn them into PostgreSQL database constraints with readable names: helmet size is S, M or L; price is above zero; sale price is below price; every rental has a customer. First write a query per rule that lists which of our 8,000 rows already break it, because Jamal has to correct those by hand.",
+      "use": "code",
+      "asks": [
+        "someone typed a birthday in the year 3024 and it was accepted",
+        "stock went to minus 12 and the system let it",
+        "how can i block negative ages even when a script does the import",
+        "the app checks the form but wrong data still gets in",
+        "end date saved earlier than the start date"
+      ],
+      "listed": [
+        "https://www.postgresql.org/docs/19/glossary.html"
+      ]
+    },
+    {
+      "title": "Unique constraint",
+      "aka": [
+        "Unique key"
+      ],
+      "plain": [
+        "never allow the same email twice",
+        "stop two people from getting the same locker",
+        "refuse a second copy of the same booking"
+      ],
+      "definition": "A database rule that refuses a second row with the same value in a column or combination of columns, such as one account per email. It holds even when two requests arrive at the same instant.",
+      "sentence": "Two people got the same locker because the check was only in the code and there was no unique constraint.",
+      "method": "Let the database refuse duplicates for any value that must exist only once, and turn that refusal into a clear message for the user.",
+      "prompt": "Two taxi dispatchers sometimes give the same car to two rides at 8:00. Our Django code checks first and saves second, so both get through. Add a unique constraint on car and time slot that ignores canceled rides. Write the model change and migration, catch the IntegrityError, and show the message \"Car 14 was just taken, pick another\". Test it with two saves at once. What do I do with the duplicates we already have?",
+      "use": "code",
+      "asks": [
+        "a customer clicked sign up twice and now has two accounts",
+        "same seat sold to two moviegoers",
+        "how to block double usernames in sql",
+        "duplicate entry error when i add a user",
+        "one vote per person for the school election"
+      ],
+      "listed": [
+        "https://www.postgresql.org/docs/19/glossary.html"
+      ]
+    },
+    {
+      "title": "Normalization",
+      "aka": [
+        "Database normalization"
+      ],
+      "plain": [
+        "store each fact in only one place",
+        "the supplier's phone number is copied into 400 lines",
+        "split one messy sheet into several clean lists"
+      ],
+      "definition": "Splitting data into tables so each fact is stored in one place only, which avoids contradictions such as two addresses for one customer. Its levels are called first, second and third normal form.",
+      "sentence": "The supplier's phone number sits in 400 rows; with some normalization you'd change it once.",
+      "method": "Store each fact once, move repeated details into their own table, and link them by ID. Keep past prices as they were at the time of sale.",
+      "prompt": "Walk me through normalization using my own mess. One sheet, one row per sale of dog raincoats: sale date, customer name, customer phone, size, color, supplier, supplier phone, unit price, quantity. Take it to third normal form in three visible steps. After each step, show the tables with two sample rows and say which problem just went away.",
+      "use": "chat",
+      "asks": [
+        "changed the address in one place but the old one still prints on letters",
+        "my order sheet repeats the client name on every line",
+        "how many tables do i need for a small library",
+        "the same teacher is spelled three ways in my list",
+        "one cell holds five phone numbers separated by commas"
+      ],
+      "listed": [
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary"
+      ]
+    },
+    {
+      "title": "Denormalization",
+      "aka": [],
+      "plain": [
+        "copy data on purpose so pages load faster",
+        "keep the total next to the item instead of counting every time",
+        "repeat some facts to avoid combining four tables"
+      ],
+      "definition": "Storing the same data in more than one place on purpose, so reading is faster because fewer tables must be combined. The price is extra work to keep the copies in step.",
+      "sentence": "That's deliberate denormalization: the comment count sits on the post, so we don't count a million rows on every visit.",
+      "method": "Copy frequently read values next to where they are shown, name the original source of each copy, and define how and when the copies are updated.",
+      "prompt": "Our bridge inspection app lists 12,000 bridges with the date of the last visit, the number of open defects and the worst rating. The query joins four tables and takes 3 seconds, although the indexes are right. Would denormalization help? If so, write the PostgreSQL migration that copies those three values onto bridges, update them when an inspector saves a visit, and add a nightly check that reports wrong copies. When would a materialized view be the better answer?",
+      "use": "code",
+      "asks": [
+        "the home page takes eight seconds because it adds up every like",
+        "store the comment count on the post itself",
+        "too many joins make my report crawl",
+        "is it ok to save the customer name on the invoice too",
+        "my dashboard recalculates everything whenever i open it"
+      ],
+      "listed": [
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary"
+      ]
+    },
+    {
+      "title": "One-to-many relationship",
+      "aka": [
+        "1:N relationship",
+        "has-many relationship"
+      ],
+      "plain": [
+        "one customer places lots of orders but each order comes from one customer",
+        "how to link many photos to a single album",
+        "which table should hold the id of the other"
+      ],
+      "definition": "A link where one row in a table can have many rows in another, while each of those has just one parent. The many side stores the parent's ID. In a one-to-one link, each side has at most one match.",
+      "sentence": "Model it as a one-to-many relationship, with the job number stored on every visit.",
+      "method": "Put the parent's identifier on each child row as a foreign key, index it, and make clear whether a child may exist without a parent.",
+      "prompt": "In Rails, a tile setter's app needs this one-to-many relationship: a project has many rooms, and a room belongs to one project. Write the migration and both models. A room can't exist without its project, room names must be unique within a project, and the project page should list rooms with square footage and a total. Add model tests for those rules.",
+      "use": "code",
+      "asks": [
+        "one landlord, several apartments, how do i store it",
+        "should i put phone1 phone2 phone3 in contacts",
+        "where do comments under a post go",
+        "list every driver with his trips",
+        "comma separated ids in one cell, is that fine"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Joins and matching"
+        }
+      ]
+    },
+    {
+      "title": "Many-to-many relationship",
+      "aka": [
+        "M:N relationship",
+        "N:M relationship"
+      ],
+      "plain": [
+        "a student takes many classes and each class has many students",
+        "a table in the middle that links two others",
+        "one recipe uses many ingredients and an ingredient is in many recipes"
+      ],
+      "definition": "A link where rows on both sides can match many rows on the other. It needs a third table, called a junction or join table, that holds one row per pair and any facts about that pair.",
+      "sentence": "Workers and certificates have a many-to-many relationship, and the expiry date lives in the table between them.",
+      "method": "Create a linking table with one row per pair, put facts about the pair there, prevent duplicate pairs, and show queries from both directions.",
+      "prompt": "Stage hands work many shows, and each show needs many stage hands. Model this many-to-many relationship in PostgreSQL. For every assignment we also record role, call time and hourly rate in dollars. Nobody may be booked twice for the same show in the same role. Then write two queries: the crew list for one show, and Leilani's shifts for the next seven days.",
+      "use": "code",
+      "asks": [
+        "products can sit in several categories at once",
+        "actors appear in lots of movies and movies have lots of actors",
+        "where do i store the quantity for each item in an order",
+        "how do i save tags on blog posts",
+        "nurses rotate between wards and wards share staff"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Joins and matching"
+        }
+      ]
+    },
+    {
+      "title": "Hierarchical data",
+      "aka": [
+        "Tree-structured data"
+      ],
+      "plain": [
+        "categories inside categories inside categories",
+        "a family tree or company chart kept in a table",
+        "folders within folders without a fixed depth"
+      ],
+      "definition": "Data shaped like a tree, such as nested categories or a company's reporting lines. The simplest storage is a parent ID on each row, called an adjacency list. Closure tables and nested sets make it faster to read a whole branch.",
+      "sentence": "Our catalog is hierarchical data, six levels deep in places, and the menu query was crawling.",
+      "method": "Store the tree in the simplest form that answers my real queries, show how to read a whole branch and move one, and prevent a row from becoming its own ancestor.",
+      "prompt": "A stone quarry's spare-parts catalog is hierarchical data: machine, assembly, sub-assembly, part, up to seven levels and about 20,000 rows. We mostly ask for everything under one assembly and sometimes move a branch. Compare a parent ID column, a closure table and PostgreSQL's ltree. Choose one, then write the table, the branch query, the move, and a guard against loops.",
+      "use": "code",
+      "asks": [
+        "show all replies under replies in a forum",
+        "how many staff are below this manager at any level",
+        "move a section of the menu under another heading",
+        "machines made of parts made of smaller parts",
+        "recursive sql makes my head hurt"
+      ]
+    },
+    {
+      "title": "Soft delete",
+      "aka": [
+        "Logical delete"
+      ],
+      "plain": [
+        "hide a record instead of really removing it",
+        "let people undo when they erase something by mistake",
+        "mark it as gone but keep it in the table"
+      ],
+      "definition": "Marking a row as deleted, often with a deleted_at time, instead of removing it. The data can be restored, but every normal query must remember to skip those rows.",
+      "sentence": "Are these rows really gone, or was that just a soft delete?",
+      "method": "Mark records as removed with a time and a user, hide them from every normal list and search, offer a restore, and erase them for real after the agreed period.",
+      "prompt": "Add soft delete to the clients table of our Django app. Deleting sets deleted_at and deleted_by, the default manager hides those rows, and admins get a trash page with a Restore button. A new client must be able to use the email of a deleted one, so change the unique constraint. After 90 days a nightly command removes the rows for good. Test hiding, restoring and email reuse.",
+      "use": "code",
+      "asks": [
+        "add a trash bin with a 30 day restore",
+        "clerk wiped the wrong client and we had no backup",
+        "old items still pop up in search after we got rid of them",
+        "cannot reuse a username since the former account is still there",
+        "gdpr says destroy it, is a flag enough"
+      ],
+      "caution": "A hidden row still holds the data, so it does not satisfy a legal request to erase someone's information."
+    },
+    {
+      "title": "Audit columns",
+      "aka": [
+        "Audit fields",
+        "created_at and updated_at"
+      ],
+      "plain": [
+        "note when each row was made and who changed it last",
+        "see which clerk edited the price and when",
+        "four extra fields every table should have"
+      ],
+      "definition": "Extra columns on each row that record when it was created, when it last changed and by whom. They show only the latest change. A full history of every edit needs a separate audit log.",
+      "sentence": "Does that table have audit columns, so we can at least see who touched the row last?",
+      "method": "Add created and updated times in UTC, plus the user responsible, to every table, fill them automatically rather than by hand, and keep existing rows valid.",
+      "prompt": "Add audit columns (created_at, created_by, updated_at, updated_by) to all 14 tables of a fish market's ordering system, built with PostgreSQL and SQLAlchemy. Store times in UTC and fill them automatically, also for bulk updates and for scripts that run without a signed-in user. For existing rows leave the dates empty and set the user to \"unknown\"; never invent a date. Give the migration, a shared mixin and two tests.",
+      "use": "code",
+      "asks": [
+        "the amount is different from friday and nobody admits touching it",
+        "i want to sort customers by newest",
+        "sync only what moved since yesterday evening",
+        "imports have no date so i cannot tell old from fresh",
+        "timestamps are two hours off for our paris office"
+      ]
+    },
+    {
+      "title": "History table",
+      "aka": [
+        "Temporal table",
+        "System-versioned table"
+      ],
+      "plain": [
+        "what did this record look like last March",
+        "keep the old values when somebody edits a row",
+        "look up the price on the day of the booking"
+      ],
+      "definition": "A table that keeps earlier versions of rows together with the time each one was valid, so you can see a record as it was on any past date. Some databases fill it automatically.",
+      "sentence": "Look in the history table and you'll see the daily rate was 48 dollars when that van was booked.",
+      "method": "Keep every earlier version of a record with its start and end time and who changed it, and let me look up any past date.",
+      "prompt": "One customer insists a van cost 48 dollars a day when they booked on March 3, not 62. We can't check, because prices get overwritten. Add a history table for van_prices in PostgreSQL that stores each old version with valid_from, valid_to and the staff member. Fill it with a trigger and write the query for \"price of van 9 on March 3 at noon\". How big will it get with 80 vans and weekly changes?",
+      "use": "code",
+      "asks": [
+        "auditor asks what the salary was before the raise",
+        "who had this apartment in 2023 according to our system",
+        "someone overwrote the discount and we need the former one",
+        "show the policy as it was on the day of the accident",
+        "undo a wrong edit from two weeks ago"
+      ],
+      "listed": [
+        "https://www.postgresql.org/docs/19/glossary.html"
+      ]
+    },
+    {
+      "title": "Double-entry ledger",
+      "aka": [
+        "Double-entry bookkeeping"
+      ],
+      "plain": [
+        "every payment is written down twice so the books must balance",
+        "money leaves one account and lands in another in the same record",
+        "stop balances that change and nobody knows why"
+      ],
+      "definition": "A record of money in which every movement is written as matching debits and credits, so the two sides always agree. Past entries are never edited. A mistake is fixed with a new reversing entry, so any total can be traced.",
+      "sentence": "With a double-entry ledger, a missing two dollars shows up the same day.",
+      "method": "Record every money movement as balanced entries between named accounts, use whole cents, never edit past entries, and correct mistakes with a reversing entry that says why.",
+      "prompt": "Build a double-entry ledger in PostgreSQL for a repair subscription marketplace. A customer pays $50: the platform keeps $6, the card fee is $1.75, and the repairer is owed $42.25. Create accounts, transactions and entries tables with amounts in whole cents, and reject any transaction whose debits and credits differ. Allow no updates or deletes. Show the entries for that payment and for a full refund where the card fee isn't returned.",
+      "use": "code",
+      "asks": [
+        "wallet in my app is off by 3 dollars and i cannot find it",
+        "refund, platform fee and tip in the same sale",
+        "how do banks keep their numbers right in code",
+        "investor wants proof of where customer funds went",
+        "gift card plus visa on one purchase"
+      ],
+      "caution": "Ask an accountant how these entries should feed your official books and taxes."
+    },
+    {
+      "title": "Schema migration",
+      "aka": [
+        "Database migration",
+        "DB migration"
+      ],
+      "plain": [
+        "change the table design without losing what is in it",
+        "numbered steps that update every copy of the database",
+        "add a column safely while people are using the app"
+      ],
+      "definition": "A numbered script that changes a database's structure or data, kept with the code so every copy goes through the same steps. A down migration undoes the change.",
+      "sentence": "You renamed that column by hand on staging, so write a schema migration or production will break on Thursday.",
+      "method": "Write each structure change as a small numbered script that can run while the old and new versions of the app are both live.",
+      "prompt": "Rename customers.phone to customers.mobile in our Rails 8 app without downtime. The table has 3 million rows, two app versions overlap during a deploy, and the warehouse pickers' scanner app reads the old column until next month. Plan it as several schema migrations: add the column, write to both, copy in batches, switch reads, drop. Give me each file, what to check before the next one, and how to go back at every stage.",
+      "use": "code",
+      "asks": [
+        "my coworker pulled the code and says the birthday field is missing",
+        "how to rename a field on the live site without breaking it",
+        "keep every developer laptop on the same table layout",
+        "alembic or prisma asks me to run something before starting",
+        "i need to split full name into first and last for existing users"
+      ]
+    },
+    {
+      "title": "Zero-downtime migration",
+      "aka": [
+        "Online schema change",
+        "Online migration"
+      ],
+      "plain": [
+        "change a huge table while customers keep using the app",
+        "rename a column without taking the site offline",
+        "update the database with no maintenance page"
+      ],
+      "definition": "Changing a live database without stopping the app, by taking small steps that work with both the old and the new code: add the new structure, copy the data, switch over, then remove the old part.",
+      "sentence": "Renaming that column calls for a zero-downtime migration, so plan on three small releases this week.",
+      "method": "Break the change into small reversible steps that old and new code can both live with, avoid long locks, copy data in batches, and remove the old structure last.",
+      "prompt": "Plan a zero-downtime migration in PostgreSQL 16. In orders (80 million rows), replace the text column status with a foreign key to a new order_statuses table. We deploy four times a day, and the old and new versions run side by side for ten minutes. List every step with its SQL, the code change it needs, how to check it and how to back out. Point out any command that would lock the table.",
+      "use": "code",
+      "asks": [
+        "alter command froze checkout for nine minutes",
+        "split full name into first and last on 60 million rows",
+        "half the servers run yesterday's release during a rollout",
+        "boss refuses to close the shop at 3 am",
+        "building an index blocked all our orders"
+      ]
+    },
+    {
+      "title": "Backfill",
+      "aka": [
+        "Data backfill"
+      ],
+      "plain": [
+        "fill in the new column for all the old rows",
+        "load last year's missing days into the report",
+        "go back and compute values for past records"
+      ],
+      "definition": "Filling in data for the past: giving existing rows a value for a new column, or loading history that was never collected. It usually runs in small batches, so the live system stays fast.",
+      "sentence": "The chart starts in June because nobody has run the backfill for the first half of the year.",
+      "method": "Process old rows in small batches, record progress so a stopped run can continue, leave rows that already have a value alone, and report how many were filled or skipped.",
+      "prompt": "I need a Python script to backfill the new postal_region column in a MySQL table with 9 million addresses. Take 2,000 rows at a time by primary key, pause when replication falls more than five seconds behind, save progress, and leave rows that already have a value untouched. Postal codes that can't be matched go to a CSV with the row ID and the reason. Include a dry run that only counts.",
+      "use": "code",
+      "asks": [
+        "we added country in may and earlier customers are blank",
+        "tracker was down march 3 to 9",
+        "one giant update killed the site",
+        "recalculate loyalty points from the very beginning",
+        "can the job continue where it stopped after a crash"
+      ]
+    },
+    {
+      "title": "Schema drift",
+      "aka": [
+        "Database drift"
+      ],
+      "plain": [
+        "the tables on the live site don't match what the code expects",
+        "somebody changed a column by hand and told nobody",
+        "it works on the test copy but not the real one"
+      ],
+      "definition": "A mismatch between a database's real structure and what the code or migration files expect, often because someone changed a table by hand. It causes errors that appear in one copy and not in another.",
+      "sentence": "It works on staging and fails in production, which smells like schema drift.",
+      "method": "Compare the real structure with what the code expects, list every difference, and propose a script for each instead of fixing anything by hand.",
+      "prompt": "Three branch offices run their own copy of our PostgreSQL database, and nobody is in charge of keeping them the same. Write a Bash script that dumps only the structure of each with pg_dump, compares it with a fresh database built from db/migrations, and prints the schema drift as a list: missing tables, extra columns, different types, missing indexes. It must never change anything. Run it nightly in our CI and fail the job on any difference.",
+      "use": "code",
+      "asks": [
+        "deploy failed because the column already exists",
+        "staging works but production says unknown column",
+        "a colleague added an index straight on the server last night",
+        "how do i compare the structure of two databases",
+        "my prisma says the db is not in sync"
+      ],
+      "listed": [
+        "https://www.modern-datatools.com/glossary"
+      ]
+    },
+    {
+      "title": "Object-relational mapping",
+      "aka": [
+        "ORM",
+        "Object-relational mapper"
+      ],
+      "plain": [
+        "work with database rows as if they were normal objects in my code",
+        "save and load records without writing sql by hand",
+        "the library that turns tables into classes"
+      ],
+      "definition": "A technique, and the kind of library that does it, for linking database tables to classes in code, so a row becomes an object you can read and save. Where tables and objects don't fit each other, people speak of an impedance mismatch.",
+      "sentence": "The ORM is fine for saving a booking, but I'd write that monthly report in plain SQL.",
+      "method": "Use the project's mapping library for ordinary reads and writes, show me the SQL it produces for each query, and write raw SQL only where that is clearly better.",
+      "prompt": "Introduce me to object-relational mapping with SQLAlchemy 2.0. I know basic SQL and Python classes. Use two tables from a wet market, stalls and sales. For each of these, show the ORM code and the SQL it sends: add a stall, find today's sales over $100, change a stall's owner. End with one task where plain SQL would be the better choice, and why.",
+      "use": "code",
+      "asks": [
+        "should i learn raw queries or just use prisma",
+        "django models versus typing select statements",
+        "my hibernate page fires 300 statements",
+        "how do i swap sqlite for postgres later with little pain",
+        "teammate says sqlalchemy is slow, is it"
+      ]
+    },
+    {
+      "title": "Eager loading",
+      "aka": [
+        "Preloading"
+      ],
+      "plain": [
+        "fetch the related records in the same go instead of one by one",
+        "get all orders with their customers up front",
+        "load everything the screen needs in advance and not bit by bit"
+      ],
+      "definition": "Fetching related rows together with the main ones, in one or two queries, instead of waiting until the code touches each of them. The waiting kind is called lazy loading, and inside a loop it can cause hundreds of small queries.",
+      "sentence": "Add eager loading for the photos and that page should drop from 212 queries to three.",
+      "method": "Find places where code fetches related records one at a time, load them together with the main query, and leave out relations the page never uses.",
+      "prompt": "Decide where eager loading belongs in our Laravel app for a mushroom farm. Three pages use the Order model: a calendar (date and customer name for 200 orders), a single order (items, driver, notes), and a nightly CSV of 60,000 orders with customer and total weight. For each, say what to load up front and what to leave lazy, then write the Eloquent queries. The export must run in chunks. Also switch on the setting that raises an error on lazy loading during development.",
+      "use": "code",
+      "asks": [
+        "blog index sends 101 selects to show 100 authors",
+        "detached instance error after the session closes",
+        "include versus joins in rails",
+        "api got slower with every nested object we added",
+        "why does it fly on my laptop and crawl in production"
+      ]
+    },
+    {
+      "title": "Data dictionary",
+      "aka": [
+        "Codebook"
+      ],
+      "plain": [
+        "a list that explains what every column means",
+        "what does this strange field name stand for",
+        "make sure everyone means the same thing by active customer"
+      ],
+      "definition": "A document that describes a table or dataset field by field: name, meaning, type, unit, allowed values and source. People and AI tools use it to read data correctly instead of guessing from short column names.",
+      "sentence": "According to the data dictionary that column is in cents, so divide before you add it up.",
+      "method": "Describe every field with its plain meaning, type, unit, allowed values, example and source, mark anything you had to guess, and list questions for the data's owner.",
+      "prompt": "Make a data dictionary from this row of a marathon timing file: bib=2041, cat=F40, gun_t=14523, net_t=14291, st=OK, club=NULL, wave=3. The times seem to be seconds. For each field give the likely meaning, type, unit, allowed values and how sure you are. Then list the questions I should send to the timing company, and warn me about fields that could identify a runner.",
+      "use": "chat",
+      "asks": [
+        "someone left and nobody knows what flg_3 is",
+        "is weight in kilos or pounds",
+        "the chatbot writes sql with wrong assumptions about our numbers",
+        "new analyst sends me the same questions every week",
+        "does revenue here contain tax or not"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Data preparation and features"
+        },
+        {
+          "field": "data",
+          "topic": "Sharing and documenting"
+        }
+      ]
+    },
+    {
+      "title": "Transaction",
+      "aka": [
+        "Database transaction"
+      ],
+      "plain": [
+        "save all of these changes or none of them",
+        "undo everything if one step fails halfway",
+        "people were charged but got no seat"
+      ],
+      "definition": "A group of database changes that succeed or fail as one. A commit makes them all permanent; a rollback undoes them all, so a crash halfway never leaves half an order behind.",
+      "sentence": "Wrap both updates in a transaction, or a crash between them will charge people without giving them a seat.",
+      "method": "Make all the related changes succeed together or not at all, keep that block short, and send emails only after everything is saved.",
+      "prompt": "Someone paid for two balcony tickets at our theater but got one seat, because the server restarted between the two writes. In src/booking.ts (Node, Prisma, PostgreSQL), put the payment record, the seats and the loyalty points in one transaction. The call to the card company must stay outside, so tell me what to do when the card is charged and our save fails. Send the email only after the commit. Add a test that fails halfway and proves nothing was stored.",
+      "use": "code",
+      "asks": [
+        "money left my account but never reached the other one",
+        "order was created but the stock did not go down",
+        "import stopped at line 300 and now half is in",
+        "how do i cancel everything when the last insert fails",
+        "the ticket shop took my cash and gave me nothing"
+      ],
+      "listed": [
+        "https://www.aced.io/courses/system-design-interviews/system-design-glossary",
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "ACID",
+      "aka": [
+        "Atomicity, consistency, isolation, durability"
+      ],
+      "plain": [
+        "four promises that keep saved money records safe",
+        "will my data survive a power cut in the middle",
+        "all or nothing and nothing gets lost"
+      ],
+      "definition": "Four promises of a reliable database transaction: all or nothing (atomicity), rules always hold (consistency), parallel work does not interfere (isolation), and saved data survives a crash (durability).",
+      "sentence": "For the ledger we want full ACID guarantees, even if every write takes a little longer.",
+      "method": "For every change to important records, state what happens if it stops halfway, breaks a rule, overlaps with another change, or loses power right after.",
+      "prompt": "Explain ACID with one story instead of four definitions. In a food court, Abdul and Ximena tap the same prepaid card at two counters in the same second. The balance is 20 dollars. Show what goes wrong when each of the four letters is missing, one at a time, with the numbers. Does my to-do list app need this? Under 250 words.",
+      "use": "chat",
+      "asks": [
+        "teacher asks what makes a bank system trustworthy for the exam",
+        "is mongodb safe enough for payments",
+        "the server died while saving and i worry about the invoices",
+        "four letters every sql interview asks about",
+        "why do people say real databases never half save"
+      ],
+      "listed": [
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md",
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Isolation level",
+      "aka": [
+        "Transaction isolation",
+        "Transaction isolation level"
+      ],
+      "plain": [
+        "how much two people saving at once can see of each other",
+        "both clerks sold the last cabin",
+        "make the database act as if changes happen one after another"
+      ],
+      "definition": "A setting that decides how much transactions running at the same time can see of each other's work. Stricter levels, up to serializable, prevent more odd results but cause more waiting or retries.",
+      "sentence": "At the default isolation level both clerks read the same number, so we sold the last cabin twice.",
+      "method": "Name the exact mix-up that must never happen when two people act at once, then choose the least strict setting that prevents it.",
+      "prompt": "An ice rink must always have at least one driver on duty. Last night Mei-Ling and Joaquin both pressed \"go off duty\" in the same second. Each check still saw two people working, so nobody was left. Show the timeline of both transactions and why PostgreSQL's default isolation level allows it. Fix it with SERIALIZABLE and a retry, then show a second fix with SELECT FOR UPDATE. Which one would you choose for a staff of 15?",
+      "use": "code",
+      "asks": [
+        "two people booked the same room at the same second",
+        "the total changed while my report was still running",
+        "what does read committed mean in postgres",
+        "stock count is wrong only when it is busy",
+        "could not serialize access error keeps popping up"
+      ]
+    },
+    {
+      "title": "Dirty read",
+      "aka": [],
+      "plain": [
+        "one user sees a change that another has not finished saving",
+        "the total was different when i looked twice in the same report",
+        "read numbers that were later taken back"
+      ],
+      "definition": "Reading data that another transaction has changed but not yet saved for good, so it may still be undone. Related surprises are the non-repeatable read, where a row changes between two looks, and the phantom read, where new rows appear.",
+      "sentence": "That ghost order was probably a dirty read, since the import was rolled back a second later.",
+      "method": "Check which isolation level the database uses, explain what a report could see in the middle of someone else's change, and suggest the weakest setting that is still safe.",
+      "prompt": "Show me a dirty read with two sessions in MySQL 8, using a table accounts(id, balance) with one row and a balance of 500. Use READ UNCOMMITTED for the first run, then repeat under READ COMMITTED and REPEATABLE READ and say which surprises remain. Put the two sessions side by side in time order so I can type along.",
+      "use": "code",
+      "asks": [
+        "stock showed 3, then the payment failed and it was 8 again",
+        "two queries in one job disagree by a few dollars",
+        "is nolock safe for our dashboard",
+        "an email went out about an order that never existed",
+        "which setting hides half done updates from other people"
+      ],
+      "caution": "PostgreSQL never allows dirty reads, even when you ask for READ UNCOMMITTED.",
+      "source": "https://www.postgresql.org/docs/current/transaction-iso.html"
+    },
+    {
+      "title": "MVCC",
+      "aka": [
+        "Multiversion concurrency control",
+        "Row versioning"
+      ],
+      "plain": [
+        "people can keep reading while someone else is writing",
+        "the database keeps the old copy until nobody needs it",
+        "a long report should not freeze the shop"
+      ],
+      "definition": "A technique where the database keeps several versions of a row, so readers see a steady picture while others write. Readers and writers don't block each other, and old versions are cleaned up later.",
+      "sentence": "Because of MVCC, the long report sees the data as it was when it started, while orders keep coming in.",
+      "method": "Let long reads work on a fixed snapshot while writes continue, keep those reads as short as you can, and make sure old versions get cleaned up.",
+      "prompt": "At 9:00 a weather forecaster starts a report that needs two minutes to read a million rows. At 9:01 a colleague corrects a temperature the report hasn't reached yet. Which value ends up in the report? Explain MVCC in PostgreSQL through this one example, with a small text drawing of both row versions, then tell me who cleans up the old one.",
+      "use": "chat",
+      "asks": [
+        "postgres table grows huge though i only edit rows",
+        "why do i need to vacuum my database",
+        "accounting runs a two hour query while cashiers keep selling",
+        "somebody is editing so does my page have to wait",
+        "what are dead tuples eating my disk"
+      ],
+      "source": "https://www.postgresql.org/docs/current/mvcc-intro.html"
+    },
+    {
+      "title": "Row lock and table lock",
+      "aka": [
+        "row lock",
+        "row-level lock",
+        "table lock"
+      ],
+      "plain": [
+        "hold one record so nobody else can change it while i work",
+        "the whole table is blocked and everyone waits",
+        "two people must not sell the last seat"
+      ],
+      "definition": "Ways a transaction reserves data so that others must wait. A row lock holds only the rows being changed, so most work continues. A table lock holds everything in the table, which is simpler but can stop the whole app.",
+      "sentence": "Somebody's script took a table lock at lunch, and no orders went through until it finished.",
+      "method": "Hold only the rows being changed, keep the transaction short, always take rows in the same order, and set a wait limit so nothing hangs forever.",
+      "prompt": "Two auction clerks can hand out the same paddle number at the same moment. We use PostgreSQL and Node with the pg library. Fix it with a row lock: inside a short transaction, take the next free paddle with SELECT ... FOR UPDATE SKIP LOCKED, mark it used and commit. Add a test that runs 50 assignments at once. What would a table lock do to the registration desk instead?",
+      "use": "code",
+      "asks": [
+        "checkout hangs when the accountant runs her big update",
+        "select for update, when do i need it",
+        "who is stuck behind whom in postgres right now",
+        "deadlock detected in the log every evening",
+        "payroll stands still while somebody edits a single employee"
+      ]
+    },
+    {
+      "title": "Write-ahead log",
+      "aka": [
+        "WAL",
+        "Redo log",
+        "Transaction log"
+      ],
+      "plain": [
+        "write down the change first and then do it",
+        "how the database recovers after the power goes out",
+        "a diary of every change kept before touching the real files"
+      ],
+      "definition": "A file where a database writes down every change before touching the main data files. After a crash it replays the log, so nothing that was confirmed gets lost.",
+      "sentence": "The disk filled up because the write-ahead log was being kept for a replica that died last week.",
+      "method": "Record each change in an append-only file and save that to disk before changing the main data, then replay it after a crash.",
+      "prompt": "Build a tiny key-value store in Python that teaches me how a write-ahead log works. One log file, one data file, commands set, get and delete. Every change is written to the log with fsync before it touches the data. On start, replay whatever is missing and use a checksum to skip a half-written last line. Include a test that kills the process between the two writes. Standard library only, under 120 lines, with comments.",
+      "use": "code",
+      "asks": [
+        "postgres filled the disk with 16 megabyte files",
+        "the shop computer lost electricity in the middle of a sale",
+        "can i bring the database back to 3 pm yesterday",
+        "how does sqlite survive when the phone battery dies",
+        "which folder can i not delete on the database server"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary",
+        "https://www.postgresql.org/docs/19/glossary.html"
+      ]
+    },
+    {
+      "title": "LSM tree",
+      "aka": [
+        "Log-structured merge-tree"
+      ],
+      "plain": [
+        "storage made for saving huge numbers of readings quickly",
+        "collect new entries in memory then merge sorted files later",
+        "fast to write but slower to look things up"
+      ],
+      "definition": "A storage design built for heavy writing: new data is collected in memory, saved as sorted files, and merged in the background. Writes are quick, while a read may have to check several files.",
+      "sentence": "We save 50,000 readings a second and rarely look them up, so an LSM tree suits us better than a B-tree.",
+      "method": "When writing far outweighs reading, choose storage that gathers writes in memory and merges sorted files later, and watch the cost of those merges.",
+      "prompt": "Compare an LSM tree with a B-tree for a wind farm. 300 turbines send 40 values each per second, we keep two years, and people mostly look at the last hour of one turbine. Explain memtable, compaction and Bloom filter in one sentence each when they first come up. Put write speed, read speed, disk space and nasty surprises in a table. Recommend one, and name two things I should measure before I believe you.",
+      "use": "chat",
+      "asks": [
+        "a million thermostats send temperatures every minute",
+        "why is cassandra so quick at inserts",
+        "what is rocksdb doing when it compacts at night",
+        "my logging system cannot keep up with incoming lines",
+        "choosing storage for clicks where we rarely read"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "Connection pool",
+      "aka": [
+        "Connection pooling",
+        "Database connection pool"
+      ],
+      "plain": [
+        "keep a few database lines open and share them between requests",
+        "stop dialing the database again for every visitor",
+        "the database refuses new clients at busy times"
+      ],
+      "definition": "A set of database connections that stay open and are lent to requests, then returned. Opening a connection is slow and databases allow only a limited number, so sharing them keeps the app quick and avoids running out.",
+      "sentence": "Our connection pool had ten slots and one slow report was holding eight of them.",
+      "method": "Share a limited set of open connections, always return each one even after an error, set a wait limit, and keep the total across all app servers under the database's maximum.",
+      "prompt": "Our FastAPI app runs on 6 servers with 4 worker processes each. PostgreSQL allows 100 connections, and at noon we get \"too many clients already\". Work out a safe connection pool size per process, leaving 10 connections free for admin work. Show the SQLAlchemy settings (pool_size, max_overflow, pool_timeout), look for code that forgets to release a connection, and say when PgBouncer would be the better answer.",
+      "use": "code",
+      "asks": [
+        "fatal sorry, remaining slots are reserved",
+        "serverless functions eat up all 100 sessions",
+        "api hangs after a few hours until i restart it",
+        "what should max size be with six machines",
+        "pgbouncer, do i need it"
+      ]
+    },
+    {
+      "title": "Connection string",
+      "aka": [
+        "Database URL",
+        "DSN",
+        "Data source name"
+      ],
+      "plain": [
+        "the long line with a password my app uses to open the database",
+        "what do i paste into the settings to link my app to postgres",
+        "where does my code find the database"
+      ],
+      "definition": "One line of text that tells a program how to reach a database: type, user, password, host, port, database name and options. An example is postgresql://user:password@host:5432/shop.",
+      "sentence": "Your connection string still points at staging, which is why none of today's orders show up.",
+      "method": "Read the address and login from an environment variable, escape special characters in the password, require an encrypted connection, and never print the full line in logs.",
+      "prompt": "Write a small Node module that checks DATABASE_URL before the app starts. Reject a missing value, a host of localhost in production, and a connection string that doesn't ask for SSL. Error messages may show the host and database name but never the password. Handle passwords containing @ and #. Add tests with made-up logins.",
+      "use": "code",
+      "asks": [
+        "secret has an at sign in it and now login fails",
+        "supabase gave me two, which is right",
+        "could not translate address error at startup",
+        "is it ok to commit this to github",
+        "switch between test and live without editing files"
+      ],
+      "caution": "It usually contains a password. Keep it out of code, chats, screenshots and logs."
+    },
+    {
+      "title": "Read replica",
+      "aka": [
+        "Read-only replica"
+      ],
+      "plain": [
+        "a second copy of the database just for looking things up",
+        "run the big reports without slowing down the shop",
+        "take some load off the main database"
+      ],
+      "definition": "A copy of the main database that receives its changes and answers read-only questions. It takes load off the main one, but it may be a moment behind.",
+      "sentence": "Point the monthly reports at the read replica, so they stop slowing down checkout.",
+      "method": "Send heavy read-only queries to a copy of the database, keep all writes on the main one, and read fresh data from there after a change.",
+      "prompt": "Set up our Django project to use a read replica. The reports and the public timetable may read from it; bookings and logins must use the main PostgreSQL database. Write the settings, the database router, and a helper that sends a person's reads to the main database for five seconds after they save something. If the replica is more than 30 seconds behind, stop using it until it catches up. Include tests for the router.",
+      "use": "code",
+      "asks": [
+        "the boss opens the yearly statistics and checkout gets sluggish",
+        "let analysts query without touching the live system",
+        "aws offers me another instance that only answers selects",
+        "most of our visitors only browse and never buy",
+        "where should the reporting tool connect"
+      ],
+      "listed": [
+        "https://developers.cloudflare.com/glossary/index.md",
+        "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-aws-environment/apg-gloss.md"
+      ]
+    },
+    {
+      "title": "Table partitioning",
+      "aka": [
+        "Partitioning",
+        "Partitioned table",
+        "Horizontal partitioning"
+      ],
+      "plain": [
+        "cut one giant table into monthly pieces",
+        "delete a whole old year in one second",
+        "searches should look only at this week's part"
+      ],
+      "definition": "Splitting one huge table into smaller parts inside the same database, for example one part per month. Queries touch only the parts they need, and old data goes away by dropping a whole part.",
+      "sentence": "With table partitioning by month, removing 2023 takes a second instead of all night.",
+      "method": "Split the largest table by the column that nearly every query filters on, create upcoming parts in advance, and remove old data one part at a time.",
+      "prompt": "gate_scans in our ferry terminal's database has 900 million rows, and nearly every query asks for one week. Move it to table partitioning by month in PostgreSQL 16 and keep 24 months. Show the new table, how to copy the existing rows without closing the gates at dawn, a job that creates next month's part early, and the command that removes the oldest. Today the primary key is only id, so tell me what has to change there.",
+      "use": "code",
+      "asks": [
+        "our log table has 900 million rows and cleanup takes all night",
+        "drop last year without locking everything",
+        "the query only needs march but scans ten years",
+        "how do i split a giant postgres table by date",
+        "old invoices slow down the new ones"
+      ],
+      "caution": "Sharding spreads data over several machines; this keeps every part on the same one.",
+      "listed": [
+        "https://www.postgresql.org/docs/19/glossary.html"
+      ]
+    },
+    {
+      "title": "Point-in-time recovery",
+      "aka": [
+        "PITR"
+      ],
+      "plain": [
+        "bring the database back to how it was just before lunch",
+        "undo a terrible mistake from an hour ago without losing the whole day",
+        "go back to the minute before the bad update"
+      ],
+      "definition": "Restoring a database to an exact earlier moment. It combines a full backup with a saved log of every later change, and replays that log up to the second you choose.",
+      "sentence": "Thanks to point-in-time recovery, we lost four minutes of orders and nothing else.",
+      "method": "Restore into a separate copy at the chosen moment, check it before touching the live system, bring back only what was lost, and write down each step with its time.",
+      "prompt": "At 14:32 someone ran DELETE FROM customers without a WHERE on our production PostgreSQL (AWS RDS, backups kept 7 days). It's 14:50 and new orders keep coming in. Write a calm checklist for point-in-time recovery: what to pause, which moment to restore to, how to restore into a new instance, how to copy the missing customers back without losing newer orders, and what to verify at the end.",
+      "use": "code",
+      "asks": [
+        "intern emptied the wrong table with no where clause",
+        "nightly dump is too old, we took 600 orders since",
+        "how far can aws rewind our rds",
+        "ransom note on our server this morning",
+        "prove to the insurer that we can rebuild"
+      ],
+      "caution": "It works only if log archiving was on before the accident. Practice a restore before you need one.",
+      "source": "https://www.postgresql.org/docs/current/continuous-archiving.html"
+    }
+  ]
+}

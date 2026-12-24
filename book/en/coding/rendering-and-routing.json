@@ -1,0 +1,602 @@
+{
+  "topic": "Rendering and routing",
+  "art": "browser",
+  "entries": [
+    {
+      "title": "Client-side rendering",
+      "aka": [
+        "CSR"
+      ],
+      "plain": [
+        "the browser builds the page after downloading the script",
+        "why is my page blank for a second before it appears",
+        "the screen is made on the visitor's own device"
+      ],
+      "definition": "The server sends a nearly empty HTML file, and JavaScript builds the page in the visitor's browser. It suits apps behind a login, but the first view is slower, and some search or link preview bots may see nothing.",
+      "sentence": "For the staff dashboard, client-side rendering is fine, because nobody finds it through a search engine.",
+      "method": "Build the interface in the browser after load. Show a useful placeholder at once, keep the first download small, and handle slow or failed requests.",
+      "prompt": "Harbor pilots will keep this tool open all day: a live list of arrivals, a tide chart and a notes panel. It sits behind a login, so client-side rendering is the right choice. Use Vite, React and TypeScript, with no server rendering. Show the frame of the screen within one second on a slow connection, and load the chart code only when its panel opens. After the build, tell me the size of the first download and what you would drop to halve it.",
+      "use": "code",
+      "asks": [
+        "view source shows only div id root",
+        "google does not index my react site",
+        "first visit is slow and then it is quick",
+        "vite app without next",
+        "admin panel behind a password is this fine"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Server-side rendering",
+      "aka": [
+        "SSR",
+        "server rendering"
+      ],
+      "plain": [
+        "the finished page comes from the server every time",
+        "make search engines and link previews see the content",
+        "send ready HTML instead of an empty shell"
+      ],
+      "definition": "The server builds the full HTML for each request, so visitors and search engines get real content at once. It costs server work on every visit, unlike static pages that are built once.",
+      "sentence": "The listings change every minute, so we went with server-side rendering instead of prebuilt pages.",
+      "method": "Send complete, readable HTML from the server on the first request, with the right title and preview data, and never expose private values in it.",
+      "prompt": "When someone shares one of our dance class pages in a chat, the preview is blank, because everything is built in the browser. Switch /classes/[slug] to server-side rendering in this Nuxt app. Title, teacher, next date, price and preview image must be in the first HTML. Spots left must be fresh on every request, while the teacher's biography may be cached for a day. Prove it with curl by showing the raw HTML that contains the price, and list any code that touches window and would crash on the server.",
+      "use": "code",
+      "asks": [
+        "next js page that is fresh on every visit",
+        "whatsapp preview of my link is empty",
+        "php did this all along right",
+        "window is not defined error",
+        "server cost goes up with visitors"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Static site generation",
+      "aka": [
+        "SSG",
+        "static generation",
+        "prerendering",
+        "build-time rendering"
+      ],
+      "plain": [
+        "make all the pages once before anyone visits",
+        "turn my text files into ready web pages",
+        "pages prepared ahead so they load instantly"
+      ],
+      "definition": "Turning every page into a finished HTML file when the site is built, before anyone visits. Pages load fast and need little server work, but new content appears only after the next build.",
+      "sentence": "We use static site generation for the help pages, so a spelling fix means a new build, about forty seconds.",
+      "method": "Build every page ahead of time as plain files from the content source, and fail the build if a page has missing data or a broken link.",
+      "prompt": "Set up static site generation with Astro for an archive of handmade puppets: 140 Markdown files, each with a title, maker, year and one photo. Make a page per puppet, a page per maker and a sitemap. If a file has no year or points to a missing photo, stop the build and name the file. Add a README for Mirela, who doesn't code.",
+      "use": "code",
+      "asks": [
+        "astro or hugo or eleventy for my blog",
+        "build takes 20 minutes with 50000 pages",
+        "documentation site from markdown",
+        "500 recipe pages written in advance as plain html",
+        "host my homepage on github for free"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Incremental static regeneration",
+      "aka": [
+        "ISR"
+      ],
+      "plain": [
+        "refresh one prebuilt page without rebuilding the whole site",
+        "ready-made pages that update themselves every hour",
+        "fix a price without a full new release"
+      ],
+      "definition": "Static pages that are rebuilt one at a time after the site is live, on a timer or on demand. Visitors may briefly get the old copy while a fresh one is made in the background.",
+      "sentence": "With incremental static regeneration, the olive oil page updates within ten minutes and the other 9,000 pages stay as they are.",
+      "method": "Keep pages prebuilt, refresh each one separately when its data changes or its time is up, and serve the old copy until the new one is ready.",
+      "prompt": "Full builds of our hardware shop take 26 minutes, because we have 12,000 product pages, mostly ladders and wall paint. Move them to incremental static regeneration in the Next.js App Router. Build the 300 best sellers up front and the rest on first visit. Refresh each page hourly, and at once when our stock system calls a webhook, which must check a secret. Explain what a customer sees in the minute after a price change, and whether the price at checkout could ever differ from the page.",
+      "use": "code",
+      "asks": [
+        "revalidate 3600 in next js",
+        "shop has 80000 products and a build takes hours",
+        "news article corrected but old text still shows",
+        "webhook from the cms should refresh one page",
+        "menu of the day should change at noon but the other pages stay"
+      ],
+      "caution": "Never trust a cached price or stock number at checkout; read the live value again there.",
+      "source": "https://nextjs.org/docs/app/guides/incremental-static-regeneration"
+    },
+    {
+      "title": "Streaming SSR",
+      "aka": [
+        "HTML streaming",
+        "streaming server rendering"
+      ],
+      "plain": [
+        "show the top of the page while the slow part is still coming",
+        "send the web page in pieces",
+        "visitors should not wait for the slowest database question"
+      ],
+      "definition": "Server rendering that sends the HTML in pieces as each part is ready, instead of waiting for the slowest one. Visitors see the header and main text first, with placeholders that fill in later.",
+      "sentence": "Streaming SSR got the header on screen in 200 milliseconds, even though the reviews still take two seconds.",
+      "method": "Send the parts that are ready first, hold a sized placeholder for each slow part, and fill it in later without moving the rest.",
+      "prompt": "Our border crossing page answers one question: how long is the wait? That number is ready in 50 ms, but a 30-day history takes four seconds, and people stare at nothing until both are done. Use streaming SSR in this React Router app, so the wait time and lane list arrive at once and the history chart follows. Check whether our nginx proxy holds the response back, and give me the setting if it does. Measure time to first byte before and after.",
+      "use": "code",
+      "asks": [
+        "suspense with a loading box in next app router",
+        "header shows after 100 ms and reviews later",
+        "time to first byte is awful because of recommendations",
+        "send the first bytes early",
+        "chunked html in node"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Server and client components",
+      "aka": [
+        "React Server Components",
+        "RSC",
+        "server component",
+        "client component"
+      ],
+      "plain": [
+        "which parts of my React app run on the server and which in the browser",
+        "when do I put use client at the top of the file",
+        "send less script to the visitor's phone"
+      ],
+      "definition": "In React, server components run only on the server and send no JavaScript to the browser, so they suit data and text. Client components also run in the browser, so they can handle clicks, typing and state.",
+      "sentence": "Keep the product page a server component and make only the quantity button a client component.",
+      "method": "Keep parts that only show data on the server. Send to the browser only the small parts that react to clicks or typing.",
+      "prompt": "Audit the server and client components in our Next.js shop for second-hand sewing machines. Someone put \"use client\" at the top of page.tsx, so everything ships to the phone. Push that line down to the smallest parts that need it, probably the photo zoom and the offer form, and keep data loading on the server. Give me the route's JavaScript size before and after.",
+      "use": "code",
+      "asks": [
+        "usestate is not allowed here error in next 15",
+        "my bundle is 900 kb",
+        "fetch data right inside the component with async",
+        "which file needs the browser",
+        "can i pass a click handler from top to child"
+      ],
+      "caution": "The name misleads: client components are usually rendered to HTML on the server first, then run again in the browser.",
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Server action",
+      "aka": [
+        "server function"
+      ],
+      "plain": [
+        "a form that calls my server code without building an API",
+        "save to the database straight from the button",
+        "run a function on the server when someone submits"
+      ],
+      "definition": "A function that runs on the server but can be called straight from a form or component, without writing a separate API route by hand. Behind the scenes it is still a public web request, so it needs checks.",
+      "sentence": "The save button calls a server action, so there's no route to write, but you still have to check who is asking.",
+      "method": "Treat every server function called from a page as public: check who is calling, validate each field, and return clear errors the form can show.",
+      "prompt": "Write a server action for the walk-in form at a tattoo studio, in Next.js with TypeScript. Fields: name, phone, body area, and one of four artists. On the server, validate everything with Zod, confirm that the artist works that day, and stop the same phone number from holding two open spots. Return errors the form can show next to each field, and keep what was typed. The form must still submit before JavaScript has loaded. Which of your checks would a stranger calling the action directly run into?",
+      "use": "code",
+      "asks": [
+        "use server directive in a next form",
+        "do i still need a route for the newsletter form",
+        "contact form in next that writes to my table without fetch",
+        "is it safe or can anybody call it",
+        "revalidate the list after adding an entry"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Hydration",
+      "aka": [
+        "rehydration"
+      ],
+      "plain": [
+        "the page is visible but the buttons do nothing yet",
+        "wake up the ready-made page with scripts",
+        "the browser says the server's text does not match"
+      ],
+      "definition": "The step where JavaScript attaches clicks and other behavior to HTML the server already sent. Until it finishes, the page looks ready but may not respond. Partial, progressive and lazy versions wake up only some parts, or do it later.",
+      "sentence": "The hydration error came from printing the current time, which is different on the server and in the browser.",
+      "method": "Make the server and browser produce the same first view, and load behavior first for the parts people touch first.",
+      "prompt": "\"Text content does not match server-rendered HTML.\" That warning shows up on our cable car timetable, and the page flickers. Find the cause of the hydration mismatch; I suspect the countdown to the next departure. Fix it so the server sends a neutral first version and the browser fills in the live part without a jump. Don't just silence the warning. Then list the parts of the page that need no JavaScript at all.",
+      "use": "code",
+      "asks": [
+        "text content did not match warning",
+        "date differs between server and browser",
+        "clicks in the first two seconds are lost",
+        "menu is there but tapping it on a slow phone has no effect",
+        "react attaches to existing html how"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Hydration mismatch",
+      "aka": [
+        "Hydration error"
+      ],
+      "plain": [
+        "the server and the browser disagree about what the page says",
+        "text flickers and the console complains after loading"
+      ],
+      "definition": "An error that appears when the HTML sent by the server differs from what the client code draws first, for example because of dates, random numbers or browser-only checks. The framework may discard that part and draw it again.",
+      "sentence": "It's a hydration mismatch: the server formats the date in UTC and your laptop doesn't.",
+      "method": "Make the first browser draw identical to the server's HTML. Move times, random values and browser-only checks to after the page has loaded.",
+      "prompt": "Only some visitors to our Next.js shop for noise meters trigger a hydration mismatch. My suspects: prices formatted in the visitor's language, a \"Good morning\" that depends on the clock, a random tip of the day, and a cart count read from localStorage. For each, say what the server prints and what the browser draws first. Then make them match, or fill the value in after loading with its space reserved. No suppressHydrationWarning. How do I recognize a mismatch that a browser extension caused?",
+      "use": "code",
+      "asks": [
+        "next.js red screen says text content did not match",
+        "departure board shows 14:02 for a second and then 9:02",
+        "works in dev, warns in production",
+        "a browser extension seems to break my site"
+      ],
+      "source": "https://react.dev/reference/react-dom/client/hydrateRoot.md"
+    },
+    {
+      "title": "Islands architecture",
+      "aka": [
+        "Component islands"
+      ],
+      "plain": [
+        "a mostly plain page with just a few live parts",
+        "don't send javascript for text that never moves"
+      ],
+      "definition": "Building a page as static HTML with a few separate interactive parts, each loading its own JavaScript only when needed. The rest ships none, which keeps content sites fast. Astro is a well-known example.",
+      "sentence": "With islands architecture, reading the article costs nothing and only the calculator loads a script.",
+      "method": "Send plain HTML for everything that doesn't react, and load JavaScript only for the few interactive parts, each on its own and only when needed.",
+      "prompt": "Rebuild our walking pole guide in Astro with islands architecture. The page has 2,000 words, 14 photos, a size calculator, a photo zoom and a newsletter form. Text, photos and form ship no JavaScript. The calculator loads when it scrolls into view, the zoom when the browser is idle. Target: under 30 KB of script in total. Report the size per island.",
+      "use": "code",
+      "asks": [
+        "my blog downloads 800 kb of script to show words",
+        "only the calculator on this article needs code",
+        "why do people like astro",
+        "phone users on slow data wait five seconds for a recipe"
+      ],
+      "source": "https://docs.astro.build/en/concepts/islands"
+    },
+    {
+      "title": "Single-page application",
+      "aka": [
+        "SPA"
+      ],
+      "plain": [
+        "a website that feels like an app and never fully reloads",
+        "one page that swaps its content as I click",
+        "should my site load again on every link or not"
+      ],
+      "definition": "A web app that loads one HTML page and then swaps views with JavaScript, without full reloads. A multi-page application, or MPA, loads a new page from the server for every link.",
+      "sentence": "It's a single-page application, so when you click Back you're not really leaving the page.",
+      "method": "Choose between one page that swaps views and separate pages that reload. Base it on how people arrive, how long they stay and what must stay on screen.",
+      "prompt": "Should this be a single-page application or a normal multi-page site? An upholsterer with three staff wants 60 photos of finished chairs, a price list and one request form. Most visitors come from a search, on a phone, and leave within two minutes. Staff also need a private screen, open all day, to move jobs between stages. My nephew Viktor wants to build all of it in React. Weigh both options for each half, tell me what I'd lose with his plan, and give one recommendation in plain words I can forward to him.",
+      "use": "chat",
+      "asks": [
+        "gmail never reloads how do they do it",
+        "react or classic pages for a shop",
+        "analytics counts only one visit",
+        "url stays the same as i click around",
+        "vue project for an internal tool"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "App shell",
+      "aka": [
+        "application shell",
+        "app shell model"
+      ],
+      "plain": [
+        "show the menu and frame at once even with no signal",
+        "the empty skeleton of the program that loads from the phone",
+        "keep the top bar ready while content comes"
+      ],
+      "definition": "The minimal frame of a web app, such as its header, menu and empty content area, saved on the device so it appears at once, even offline. The content then loads into it.",
+      "sentence": "Cache the app shell, so lifeguards see the menu straight away even where there's no signal.",
+      "method": "Save the frame of the interface on the device and show it at once, then load content into it with clear offline and loading messages.",
+      "prompt": "Lifeguards open our beach report app on sand with almost no signal and see white for ten seconds. Give it an app shell: a service worker stores the header, four menu buttons, styles and an empty report form on the first visit, then shows them from the device every time. Reports load afterwards; old ones carry a note such as \"from 14:20\". When a new version is out, show a small Refresh notice so nobody stays stuck on the old frame. Vanilla JavaScript, with steps to test it in airplane mode.",
+      "use": "code",
+      "asks": [
+        "twitter lite opens on a bad train connection",
+        "gray boxes in place of the articles first",
+        "cache header and sidebar in the phone",
+        "feels like installed because the frame is there",
+        "workbox precache of the outer html"
+      ],
+      "listed": [
+        "https://epub.sub.uni-hamburg.de/epub/volltexte/2023/162023/pdf/Meiert_The_Web_Development_Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Static site",
+      "aka": [
+        "static website"
+      ],
+      "plain": [
+        "a simple website made only of ready files",
+        "pages with no database or server program behind them",
+        "cheap hosting for a few pages that rarely change"
+      ],
+      "definition": "A website made of ready-built files that are sent to every visitor as they are, with no program running per request. It is fast, cheap and hard to break. Static hosting means storing and serving those files.",
+      "sentence": "You don't need a server for opening hours and a map, just a static site and cheap hosting.",
+      "method": "Build this with plain files only, no server code or database. Use an outside service for anything that needs one, such as a contact form.",
+      "prompt": "Make a static site for an ice rink: opening hours, prices, directions and a page about skate rental. Plain HTML, one CSS file and a few lines of JavaScript, nothing to install. The caretaker changes the hours each month, so keep them in a small hours.json that the page reads. If that file is broken, the phone number must still show.",
+      "use": "code",
+      "asks": [
+        "website for my plumber uncle with 4 pages",
+        "netlify or github pages",
+        "do i need wordpress for a menu and opening hours",
+        "can a contact form work without php",
+        "fast page that cannot be hacked easily"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Meta-framework",
+      "aka": [],
+      "plain": [
+        "something like next or nuxt that adds pages and server parts to react",
+        "react alone gives me no pages, so what do i add"
+      ],
+      "definition": "A framework built on top of an interface library such as React, Vue or Svelte that adds routing, server rendering, data loading and build setup. Next.js, Nuxt and SvelteKit are examples; many now call themselves full-stack frameworks.",
+      "sentence": "For one settings panel inside an old page, a meta-framework is far too much.",
+      "method": "Work out which routing, rendering, data loading and hosting features this project needs, then choose the lightest setup that covers them and leave the rest out.",
+      "prompt": "Do I need a meta-framework? The project: 40 public pages about renting mosquito nets and camping gear that must show up in search, a booking form, and a private screen for two staff. I know a little React, and hosting may cost $20 a month at most. Compare plain React with Vite, Next.js and Astro for exactly this: what each gives me for free, and what I'd be stuck with later. One recommendation, one runner-up.",
+      "use": "chat",
+      "asks": [
+        "do i need next.js or is vite enough for a small rental site",
+        "finished the beginner course and still can't make a second screen",
+        "google can't see my content",
+        "too many choices for a hobby club website, which one"
+      ]
+    },
+    {
+      "title": "Server-driven UI",
+      "aka": [
+        "Backend-driven UI",
+        "SDUI"
+      ],
+      "plain": [
+        "change the app screen from the server without a store update",
+        "the backend tells the phone which blocks to show"
+      ],
+      "definition": "A design where the server sends a description of the screen, such as which components, in what order, with what text, and the app draws it from parts it already knows. Layouts can change without a new app release.",
+      "sentence": "With server-driven UI we moved the recall notice to the top on a Sunday, no app review needed.",
+      "method": "Let the server send a list of known blocks with their content and order, draw each from a fixed set, and skip unknown ones safely on old app versions.",
+      "prompt": "Design a server-driven UI format for the home screen of an umbrella-sharing app, iOS and Android. Blocks: map, price notice, banner, trip history. Give me the JSON schema, one sample response, and the version rules: an app from last year must skip a block it doesn't know and still look complete. Say what the screen shows offline, how text gets translated, and what the server must never be able to send.",
+      "use": "code",
+      "asks": [
+        "apple review takes days and i need a holiday banner tonight",
+        "marketing wants to reorder the home page themselves",
+        "big booking apps look different overnight without me downloading anything",
+        "people on last year's release see a hole where the promo should be"
+      ]
+    },
+    {
+      "title": "HTML over the wire",
+      "aka": [],
+      "plain": [
+        "the server sends a finished piece of page and we swap it in",
+        "make a page feel live without writing much javascript"
+      ],
+      "definition": "Building interactive pages by having the server return ready-made HTML fragments that replace parts of the page, where other apps send JSON for client code to draw. Tools include htmx, whose users speak of hypermedia-driven apps, and Hotwire.",
+      "sentence": "We deleted 9,000 lines of front-end code when we moved the back office to HTML over the wire.",
+      "method": "Let the server return small finished pieces of HTML that replace the matching part of the page, and keep every link and form working without scripts.",
+      "prompt": "Add a live search to a Flask page that lists 600 door locks. Use HTML over the wire with htmx and no other script. After 300 ms without typing, the server returns only the table rows as a fragment. Without JavaScript the same form still works as a normal page load. Show a small busy sign, keep the search in the address, and announce the number of results to screen readers.",
+      "use": "code",
+      "asks": [
+        "i know python and don't want to learn react",
+        "what is htmx good for",
+        "can my search filter as i type using django alone",
+        "tired of npm and bundlers for a simple admin screen"
+      ]
+    },
+    {
+      "title": "Template engine",
+      "aka": [
+        "Templating engine"
+      ],
+      "plain": [
+        "one html page with blanks that get filled with names and prices",
+        "mix my data into a web page on the server"
+      ],
+      "definition": "Software that puts data into a template, usually HTML with marked gaps, loops and conditions, to produce finished pages or emails. Jinja, Blade, ERB and Handlebars are examples, and good ones escape unsafe text.",
+      "sentence": "Which template engine is this, Jinja or something a former colleague made up?",
+      "method": "Keep layout in templates and logic in code: fill marked gaps with prepared data, reuse shared parts, and escape every value that came from a person.",
+      "prompt": "Use the Jinja template engine to produce letters for an insurance adjuster from claims.csv. One base layout with the letterhead, and three types that extend it: approved, refused, more photos needed. Amounts print as $1,250.00, an empty field never prints \"None\", and names are escaped. Save one HTML file per claim in out/. Test each type with the longest record and the emptiest one.",
+      "use": "code",
+      "asks": [
+        "300 letters that differ only in name and amount",
+        "the footer is copied in 40 files and i must change the phone number",
+        "what do the double curly braces do",
+        "my email says hello none"
+      ]
+    },
+    {
+      "title": "Client-side routing",
+      "aka": [
+        "client-side navigation",
+        "soft navigation"
+      ],
+      "plain": [
+        "change the address without reloading the whole page",
+        "make the back button work inside my web app",
+        "clicking a link should not flash white"
+      ],
+      "definition": "Changing the view and the address in the browser with JavaScript instead of loading a new page. It feels quick, but the app itself must handle the Back button, scroll position, page titles and direct links.",
+      "sentence": "With client-side routing, refreshing /orders/42 gave a 404 until we told the server to send index.html.",
+      "method": "Change views without a full reload, keep the address correct, support Back and direct links, move focus to the new heading and update the page title.",
+      "prompt": "Add client-side routing to our job board for translators, a Vue 3 app that shows everything at one address. Routes: /jobs, /jobs/:id, /jobs/:id/apply, and a friendly not-found page. Filters such as the language pair belong in the query string, so people can share a search. Back returns to the same scroll position in the list. Warn before someone leaves a half-written application.",
+      "use": "code",
+      "asks": [
+        "react router or tanstack",
+        "refresh on /about gives 404",
+        "scroll position after going back",
+        "pushstate what does it do",
+        "page title does not change when i switch views"
+      ],
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary"
+      ]
+    },
+    {
+      "title": "Route",
+      "aka": [
+        "App route"
+      ],
+      "plain": [
+        "which page opens for which address",
+        "what should happen when someone goes to slash about"
+      ],
+      "definition": "A rule that connects a URL pattern, such as /orders/42, to the page or code that answers it. In an API the method counts too: GET and POST on one URL can lead to different code.",
+      "sentence": "The route exists, but it only accepts POST, so your browser gets a 405.",
+      "method": "Map every address to one page or handler, keep addresses short, lowercase and predictable, and give unknown ones a helpful not-found page.",
+      "prompt": "List every route in this Express app as a table: method, path, file and line, who may call it, and whether a test covers it. The app runs a village's tool-lending desk, and nobody remembers which parts are still used. Mark duplicates, routes that no page links to, and any GET that changes data. Change nothing yet.",
+      "use": "code",
+      "asks": [
+        "i get 404 on contact though the file is there",
+        "chrome loads it fine but my script gets refused",
+        "who can tell me all the addresses this old app listens to",
+        "i want my shop's hours to have their own link"
+      ]
+    },
+    {
+      "title": "File-based routing",
+      "aka": [
+        "File-system routing"
+      ],
+      "plain": [
+        "make a new file and get a new page",
+        "the folder names become the web address"
+      ],
+      "definition": "A system where files and folders in the project define the app's addresses: adding about/page.tsx creates /about. There is no separate list of pages, but some names carry a special meaning you have to learn.",
+      "sentence": "Thanks to file-based routing, I could guess where the refund page lives before opening the project.",
+      "method": "Lay out folders so that each address matches its file, keep helpers out of page folders, and print the resulting list of addresses for me to check.",
+      "prompt": "Show me the folder tree you'd create for a landscape gardener's site in the Next.js App Router, using file-based routing. Pages: home, about, gardens by town, one page per garden, a quote form with a thank-you page, and an admin area with its own layout. Next to every file, write the address it produces. Explain page, layout, not-found, square brackets and parentheses in one line each. Don't write any code inside the files yet.",
+      "use": "code",
+      "asks": [
+        "why are there square brackets in this filename",
+        "next says page not found, did i put it in the wrong place",
+        "what does (marketing) in parentheses do",
+        "coming from express, where is the list of urls"
+      ]
+    },
+    {
+      "title": "Dynamic route",
+      "aka": [
+        "Parameterized route"
+      ],
+      "plain": [
+        "one page design for every product id",
+        "an address with a changing part at the end"
+      ],
+      "definition": "A route with a variable part, such as /products/:id, so one page serves many items. A catch-all route, also called wildcard or splat, matches several parts at once, for example any depth of folders.",
+      "sentence": "One dynamic route covers all the repairs, so please don't make a page per customer.",
+      "method": "Use one page for all items of a kind, read the changing part of the address, check it before use, and show a proper not-found page for unknown values.",
+      "prompt": "Add the dynamic route /repairs/[ticket] to a clock repairer's Next.js site. A ticket looks like CR-2041. Reject any other shape before touching the database, and answer unknown tickets with a real 404. Tickets are easy to guess, so never show the owner's name or phone number, and suggest a safer address scheme. Test a valid, an unknown and a lowercase ticket.",
+      "use": "code",
+      "asks": [
+        "do i really create 800 files for 800 repairs",
+        "how do i get the 42 out of orders/42",
+        "someone typed a made-up number and saw a crash",
+        "blog posts should live at slash blog slash title"
+      ]
+    },
+    {
+      "title": "Nested route",
+      "aka": [
+        "Child route"
+      ],
+      "plain": [
+        "the menu on the side stays while only the middle changes",
+        "pages inside a page"
+      ],
+      "definition": "A route drawn inside its parent's layout. Going from /settings/team to /settings/billing swaps only the inner area; the surrounding part is called a layout route or shared layout.",
+      "sentence": "Make billing a nested route, so the account header doesn't reload with it.",
+      "method": "Put the shared frame in the parent route and only the changing part in the child, keep the frame in place while moving between children, and load their data separately.",
+      "prompt": "Our staff area for school nurses reloads the whole screen on every click. Use nested routes in React Router 7: /students/:id is the parent with name, photo and tabs; visits, contacts and notes are its children. Switching tabs keeps the header, loads only that tab's data, and shows errors inside the tab. /students/:id alone opens visits. Mark the current tab with aria-current.",
+      "use": "code",
+      "asks": [
+        "sidebar flashes every time i click a tab",
+        "what is that outlet tag for",
+        "settings has billing, team and profile under one header",
+        "list on the left, details on the right, each with its own link"
+      ]
+    },
+    {
+      "title": "Route guard",
+      "aka": [
+        "Navigation guard"
+      ],
+      "plain": [
+        "send people to the login page if they are not signed in",
+        "stop someone from opening the admin page"
+      ],
+      "definition": "A check that runs before a page is shown and decides whether to let the visitor through, redirect them or refuse. Sign-in and role checks are typical; a page behind one is called a protected route.",
+      "sentence": "The route guard sends you to log in, then forgets where you wanted to go.",
+      "method": "Check sign-in and role before showing a restricted page, send people to sign in and then back to where they were going, and repeat the check on the server.",
+      "prompt": "Add a route guard to our Vue Router app for a wind farm. Visitors may see /status, technicians also /turbines, managers everything. Not signed in: go to /login, then on to the page they wanted, but only if it's inside our own site. Signed in without the right role: a page that says so. Never flash the protected screen while checking. Then list every API call these pages make, and tell me which ones don't check the role on the server.",
+      "use": "code",
+      "asks": [
+        "anyone who types slash admin gets in",
+        "after logging in i land on the homepage and must search again",
+        "endless redirect between two screens",
+        "managers and technicians should see different areas"
+      ],
+      "caution": "A check in the browser only helps the experience; the server must enforce access."
+    },
+    {
+      "title": "Scroll restoration",
+      "aka": [],
+      "plain": [
+        "going back should land where i was in the list",
+        "the page jumps to the top after i press back"
+      ],
+      "definition": "Returning a page to its earlier scroll position when someone uses the back or forward button. Browsers do it for ordinary pages; apps that change pages with JavaScript, or fill lists late, often have to do it themselves.",
+      "sentence": "Scroll restoration broke when we switched to endless loading, and people are writing in about it.",
+      "method": "When someone goes back, return them to the same place in the list with the same items loaded. When they open a new page, start at the top.",
+      "prompt": "In our frozen food shop I scroll to the 70th bag of dumplings, open it, press back, and land at the top. Fix scroll restoration in this React Router app, which loads the list in batches of 20. Going back shows the same items at the same position without a visible jump; a fresh visit starts at the top; a link to #delivery goes to that section. Test with slow images, because the list grows as they load.",
+      "use": "code",
+      "asks": [
+        "looked at item 70, returned, and had to swipe through everything again",
+        "next link opens halfway down the new article",
+        "endless feed forgets my spot",
+        "customers complain they lose their place in the shop"
+      ]
+    },
+    {
+      "title": "View transition",
+      "aka": [
+        "Page transition"
+      ],
+      "plain": [
+        "the small photo grows into the big one when i open it",
+        "pages slide or fade instead of jumping"
+      ],
+      "definition": "An animated change between two pages, or two states of one page, so people see what moved where. The browser's View Transitions API captures the look before and after and animates between them.",
+      "sentence": "Add a view transition from the thumbnail to the large picture, short enough that nobody comments on it.",
+      "method": "Animate the change between two screens briefly, keep matching elements connected, never delay the content, and switch the movement off for people who prefer reduced motion.",
+      "prompt": "Add a view transition to a plain two-page site: a grid of 24 refillable pens and one page per pen. The clicked photo grows into the large one in 250 ms, the rest fades. Use CSS with @view-transition if that is enough, and give each pen its own transition name. Browsers without support simply load the page, and prefers-reduced-motion gets no movement. Tell me which browsers support this today, with a source.",
+      "use": "code",
+      "asks": [
+        "want my website to feel like a phone app",
+        "clicking a thumbnail is so abrupt",
+        "can plain css animate from one html file to the next",
+        "list reorders and nobody notices which card moved"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1308 @@
+{
+  "topic": "Computer vision and 3D",
+  "art": "eye",
+  "entries": [
+    {
+      "title": "Computer vision",
+      "aka": [
+        "CV",
+        "Machine vision"
+      ],
+      "plain": [
+        "make a computer understand what a camera sees",
+        "software that looks at pictures and tells you what is there",
+        "let the machine count or spot things in photos"
+      ],
+      "definition": "The field of getting useful information out of images and video, such as what is in them, where it is and how it moves. In factories, cameras that check products are usually called machine vision.",
+      "sentence": "Counting oysters by hand takes Kofi all morning; computer vision with one fixed camera could do it in a minute.",
+      "method": "Say exactly what must be seen in the pictures and what decision follows, then choose the simplest vision method and list the example photos needed.",
+      "prompt": "Could computer vision help an oyster farmer? Kofi sorts about 4,000 oysters a day into three sizes on a wet steel table and has a phone, a laptop and a budget of 600. Tell me what a first version should do and what it should leave to a person, where to put the camera and the light, how many example photos to take, and which three things (water, glare, stacked shells) will spoil the results. Suggest a one-day test that costs nothing.",
+      "use": "chat",
+      "asks": [
+        "raspberry pi cam that knows when the cat is on the table",
+        "which field do i study to make robots see",
+        "first project with a webcam and python",
+        "farm drone checks the health of corn",
+        "shop shelf empty alert from the security feed"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ]
+    },
+    {
+      "title": "Image classification",
+      "aka": [
+        "Image recognition"
+      ],
+      "plain": [
+        "put each photo into the right category",
+        "is this picture a cat or a dog",
+        "sort images into folders automatically"
+      ],
+      "definition": "Choosing a label for a whole picture, such as worn tire or good tire, without saying where anything is. In the multi-label version, often called image tagging, one picture can get several labels.",
+      "sentence": "Image classification is enough here: we only need to know which kind of boot it is, not where it stands.",
+      "method": "Assign each picture one label from my fixed list, add \"unsure\" for unclear ones, and name the visible detail that decided it.",
+      "prompt": "Do image classification on the 12 attached photos of winter tires. Labels: nearly new, half worn, worn out, cannot tell. One row per photo: file name, label, visible reason. Use \"cannot tell\" when the tread is dirty or out of focus. A mechanic will measure every tire before anyone drives on it, so never write that one is safe.",
+      "use": "chat",
+      "asks": [
+        "tell mushrooms edible or poisonous from a snapshot",
+        "auto tag my holiday pictures beach city snow",
+        "is the leaf healthy or sick",
+        "plant app how does it name the flower",
+        "receipts versus invoices versus letters in my scans"
+      ],
+      "listed": [
+        "https://www.knime.com/blog/data-science-glossary",
+        "https://probml.github.io/pml-book/toc1.pdf"
+      ]
+    },
+    {
+      "title": "Object detection",
+      "aka": [],
+      "plain": [
+        "find every person or car in a picture and mark where they are",
+        "count how many bags are in the photo",
+        "boxes around the things the computer found"
+      ],
+      "definition": "Finding each object of interest in an image, naming it and drawing a box around it. Unlike a single label for the whole picture, it tells you how many there are and where they stand.",
+      "sentence": "We need object detection, not classification, because two dogs and a cyclist can turn up in the same shot.",
+      "method": "Find every instance of the listed objects, give a label and a box for each, and count them per class.",
+      "prompt": "Build object detection for a park ranger's trail cameras in Python. Folder ./night holds 3,000 gray infrared photos, most of them empty. Start from a detector pretrained on COCO, keep the classes person, dog, bicycle and bird, and add deer from my 350 labeled pictures. Write one CSV row per detected object with the file, time, class, score and box. Test on two cameras that were never used in training, since backgrounds repeat, and report missed animals separately from false alarms.",
+      "use": "code",
+      "asks": [
+        "count cows from a drone",
+        "is there a helmet on each worker",
+        "parking lot which spots are taken",
+        "alert when a package lands on my porch",
+        "locate all the logos on a jersey"
+      ],
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf",
+        "https://www.lightly.ai/glossary/optimization-algorithms"
+      ]
+    },
+    {
+      "title": "Confidence score",
+      "aka": [
+        "Detection confidence",
+        "Prediction confidence"
+      ],
+      "plain": [
+        "how sure the computer says it is",
+        "a number between 0 and 1 next to each answer",
+        "only show me results it is certain about"
+      ],
+      "definition": "A number a model attaches to one output to show how sure it is, often between 0 and 1. It is only a true probability if it was checked against real results; many models are too sure of themselves.",
+      "sentence": "Anything with a confidence score under 0.6 goes to Ingrid, who decides by eye.",
+      "method": "Attach a certainty value to every result, send those below an agreed limit to a person, and check that the values match real accuracy.",
+      "prompt": "Our receipt reader returns a confidence score for each field, and staff trust everything above 0.9. Check whether they should. Using results.csv (field, score, correct yes or no, 5,200 rows), group the scores into ten bins and compare the average score with the real share correct in each bin, as a table and a plot. Then find, for each field, the lowest cutoff that keeps errors under 1%, and tell me how many of our 300 receipts a day would go to a person.",
+      "use": "code",
+      "asks": [
+        "camera says dog 0.43 should i trust it",
+        "hide guesses under 60 percent",
+        "send unclear receipts to a human",
+        "speech app marks words it is unsure of",
+        "0.99 and still wrong how"
+      ],
+      "caution": "A score of 0.9 does not mean 90% correct unless someone has tested it.",
+      "listed": [
+        "https://voxel51.com/glossary",
+        "https://soniox.com/wiki/glossary"
+      ]
+    },
+    {
+      "title": "Bounding box",
+      "aka": [
+        "Bounding box output",
+        "Bbox"
+      ],
+      "plain": [
+        "a rectangle around each thing in the picture",
+        "draw a box showing where the object is",
+        "corner numbers that mark an object's place"
+      ],
+      "definition": "The rectangle that marks where an object sits in an image, stored as four numbers, for example the left, top, right and bottom edges. It is quick to draw but always includes some background.",
+      "sentence": "The bounding box cuts off the handle of the backpack, so fix that label before we train on it.",
+      "method": "Mark each object with the tightest rectangle that contains all of it, and state the order and the units of the coordinates.",
+      "prompt": "Look at the attached photo of our hotel's lost-and-found shelf. Return one bounding box for every backpack, umbrella and pair of walking poles as JSON: label, x_min, y_min, x_max, y_max, in pixels, counted from the top left corner. Boxes should fit tightly. If something is half hidden, box only the visible part and add \"partial\": true. No text outside the JSON.",
+      "use": "chat",
+      "asks": [
+        "x1 y1 x2 y2 what does it mean",
+        "label 500 road signs by dragging a frame",
+        "is it width and height or the second corner",
+        "crop each face out of the group shot",
+        "ask gemini where the bottle is and get coordinates"
+      ],
+      "caution": "Tools disagree on the format: corners or center, pixels or fractions. Check before you mix data sets.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/",
+        "https://www.lightly.ai/glossary/optimization-algorithms"
+      ]
+    },
+    {
+      "title": "YOLO",
+      "aka": [
+        "You only look once"
+      ],
+      "plain": [
+        "the fast one that finds things in live video",
+        "spot objects in real time with a webcam",
+        "popular free tool that draws boxes on video"
+      ],
+      "definition": "A widely used family of fast object detectors that look at the whole image once and predict all boxes and labels in that single pass, which makes them quick enough for live video.",
+      "sentence": "Try a small YOLO model on the phone first; if it misses the rain boots, move up one size.",
+      "method": "Use a fast one-pass detector suited to live video, start with the smallest size, and move up only if the test results demand it.",
+      "prompt": "Train a small YOLO detector to find suitcases, school backpacks and boxes on an airport baggage belt from a camera above it. I have 1,100 labeled frames in YOLO format. Write the data.yaml, a training command for 640-pixel images on one 8 GB graphics card, and a script that runs the result on a live RTSP stream and prints frames per second. Split the data by day, not by frame, because frames that follow each other are nearly identical.",
+      "use": "code",
+      "asks": [
+        "ultralytics on a raspberry pi",
+        "detect wildlife from my trail cam at 30 fps",
+        "v8 v11 which should i take",
+        "train with my own bottle photos in colab",
+        "which detector is quick enough for a drone"
+      ],
+      "caution": "Licenses differ between versions. Some require a paid license for closed commercial products.",
+      "listed": [
+        "https://roboflow.com/blog/glossary",
+        "https://machinelearning.wtf/"
+      ]
+    },
+    {
+      "title": "Non-maximum suppression",
+      "aka": [
+        "NMS"
+      ],
+      "plain": [
+        "remove the extra boxes around the same thing",
+        "the computer drew five boxes on one dog",
+        "keep only the best of overlapping results"
+      ],
+      "definition": "A clean-up step after object detection. When several boxes cover the same object, it keeps the one with the highest score and deletes the others that overlap it too much.",
+      "sentence": "One suitcase shows up as three, so either non-maximum suppression is off or the overlap limit is too loose.",
+      "method": "When several results cover the same object, keep the most certain one, delete those that overlap it strongly, and treat each class separately.",
+      "prompt": "Write non-maximum suppression in NumPy. Input: boxes as corner coordinates, scores, class ids and an overlap limit. Output: the indexes to keep, highest score first. Boxes of different classes must never delete each other. Test an empty input, two identical boxes, and two people shoulder to shoulder who must both survive at a limit of 0.5.",
+      "use": "code",
+      "asks": [
+        "each car gets four frames instead of one",
+        "people standing close together get merged into one",
+        "iou threshold 0.45 in the settings",
+        "my detector counts 12 apples but there are 3",
+        "one apple gets three frames in torchvision"
+      ],
+      "caution": "If the limit is too strict, two real objects standing close together become one.",
+      "listed": [
+        "https://voxel51.com/glossary",
+        "https://roboflow.com/blog/glossary"
+      ]
+    },
+    {
+      "title": "Intersection over union",
+      "aka": [
+        "IoU",
+        "Jaccard index"
+      ],
+      "plain": [
+        "how well two boxes cover the same spot",
+        "shared area divided by the total area",
+        "score for how close the guess is to the right box"
+      ],
+      "definition": "The area two shapes share divided by the area they cover together, from 0 for no overlap to 1 for a perfect match. Averaged over all classes in segmentation, it is called mean IoU.",
+      "sentence": "At an IoU of 0.5 the box is roughly on the dog; at 0.9 you could cut him out with it.",
+      "method": "Score each predicted region by shared area divided by combined area, and report the results at a loose limit and at a strict one.",
+      "prompt": "Show me intersection over union with numbers small enough to draw on squared paper. True box: 10 wide, 10 high, starting at (0, 0). Three guesses: the same box moved 5 to the right, a box of 5 by 5 inside it, and one of 20 by 20 that contains it. Work out each score step by step. Two of them come out equal although the mistakes are opposite: explain what that means for someone who only reads the average.",
+      "use": "chat",
+      "asks": [
+        "map at 0.5 what is the 0.5 of",
+        "my frame overlaps half of the label is it a hit",
+        "formula intersection of rectangles in python",
+        "set similarity of two shopping baskets",
+        "grade annotators who drew frames differently"
+      ],
+      "listed": [
+        "https://voxel51.com/glossary",
+        "https://roboflow.com/blog/glossary"
+      ]
+    },
+    {
+      "title": "Open-vocabulary detection",
+      "aka": [
+        "Zero-shot object detection"
+      ],
+      "plain": [
+        "type any object name and it finds it in the picture",
+        "search photos for things nobody trained it on",
+        "find the red ladder just by describing it"
+      ],
+      "definition": "Finding objects that you name in ordinary words, instead of choosing from a fixed list learned in training. It needs no labeled examples, but it is usually slower and less exact than a detector trained for the job.",
+      "sentence": "We never labeled ukulele cases, so use open-vocabulary detection and just type the words.",
+      "method": "Find the objects I describe in plain words, try two or three wordings for each, and flag matches that look right for the wrong reason.",
+      "prompt": "Run open-vocabulary detection with the Hugging Face zero-shot-object-detection pipeline on 500 photos of a street musician's gigs. Look for \"ukulele\", \"open instrument case with coins\" and \"folding stool\". Try two wordings per object, keep the one that scores better on my 30 hand-labeled photos, and save the boxes in COCO format so that Mei-Ling only has to correct them.",
+      "use": "code",
+      "asks": [
+        "grounding dino or owl vit",
+        "look for a blue suitcase in airport footage without training",
+        "detect weird tools in my workshop by typing their name",
+        "no labels available but need to spot fire extinguishers",
+        "prompt a detector with words"
+      ],
+      "listed": [
+        "https://voxel51.com/glossary",
+        "https://huggingface.co/tasks"
+      ]
+    },
+    {
+      "title": "Image segmentation",
+      "aka": [
+        "Pixel segmentation"
+      ],
+      "plain": [
+        "color in every pixel that belongs to the road",
+        "cut the picture into exact areas",
+        "exact outlines instead of rough boxes"
+      ],
+      "definition": "Dividing an image into regions, pixel by pixel. Semantic segmentation labels the kind of thing, instance segmentation separates each single object, and panoptic segmentation does both.",
+      "sentence": "Boxes won't tell us how much of the wall is damp, so this has to be image segmentation.",
+      "method": "Outline the exact area of each region, say whether touching objects count as one or as several, and report each area as a share of the image.",
+      "prompt": "A greenhouse photographs its tomato beds every winter morning. We want three numbers: the share of leaves that are yellow, the number of ripe fruits, and how much floor is under water. For each number, tell me whether image segmentation is needed and which kind, semantic, instance or panoptic, or whether simple boxes would do. Give a rough guess of labeling time per photo for each, and suggest which one to build first if we have a week.",
+      "use": "chat",
+      "asks": [
+        "background replace behind hair in zoom how",
+        "measure tumor area on a scan",
+        "self driving where is street and where sidewalk",
+        "satellite photo which parts are forest",
+        "mark each grain of rice separately"
+      ],
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf",
+        "https://www.lightly.ai/glossary/optimization-algorithms"
+      ]
+    },
+    {
+      "title": "Promptable segmentation",
+      "aka": [
+        "Interactive segmentation",
+        "Click-to-segment"
+      ],
+      "plain": [
+        "click on something and it cuts it out exactly",
+        "tap the object and get its outline",
+        "tell the computer which part you mean with a dot"
+      ],
+      "definition": "Getting an exact outline of an object by pointing at it: a click, a rough box or a few words is enough. The model needs no training for that object, which makes labeling and photo editing much faster.",
+      "sentence": "With promptable segmentation Noor cuts out a puppet in two clicks instead of tracing it for ten minutes.",
+      "method": "Select the object I point to with an exact outline, let me add or remove areas with extra clicks, and leave everything else untouched.",
+      "prompt": "Make a small Gradio tool for promptable segmentation with a Segment Anything model. I load a photo of a hand-made puppet, click once to select it, click with \"remove\" switched on to take away the hand holding it, and save a PNG with a transparent background. Compute the image embedding only once per photo, so that further clicks react in well under a second. Add an undo button for the last click.",
+      "use": "code",
+      "asks": [
+        "hold a finger on the dog in an iphone photo and it lifts off",
+        "label medical scans quicker with one tap",
+        "pick the sofa in my room photo to recolor it",
+        "cut my product out without tracing by hand",
+        "meta demo website where you poke at things"
+      ],
+      "listed": [
+        "https://voxel51.com/glossary",
+        "https://huggingface.co/tasks"
+      ]
+    },
+    {
+      "title": "Segmentation mask",
+      "aka": [
+        "Pixel mask"
+      ],
+      "plain": [
+        "black and white picture showing which part is the object",
+        "stencil that covers only the shirt",
+        "a layer saying yes or no for every pixel"
+      ],
+      "definition": "An image-sized map that says for every pixel whether it belongs to an object or region. It may be stored as a black and white picture or as a polygon, a list of corner points around the outline.",
+      "sentence": "Send me the segmentation mask as well as the photo, so I can measure the rust without the background.",
+      "method": "Return an exact map of the pixels that belong to the object, the same size as the original, and check the edges at full zoom.",
+      "prompt": "labels.json has outlines of rust patches on 220 photos of steel gates, drawn as polygons. Write a script that turns each into a segmentation mask, a PNG of the same size with 0 for background and 255 for rust. One photo can have several patches, and some have holes. Report the rusty share of each gate in percent, and save ten overlays at 40% red, so that the welder can confirm the outlines before we trust any number.",
+      "use": "code",
+      "asks": [
+        "white where the person is and black elsewhere",
+        "inpaint only the sky which file do i give",
+        "alpha channel png for cutting a jacket",
+        "numpy array of zeros and ones",
+        "paint over the area that should be replaced"
+      ],
+      "caution": "Save masks as PNG. JPEG compression blurs the edges and invents in-between values.",
+      "listed": [
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Dice coefficient",
+      "aka": [
+        "Dice score",
+        "Dice similarity coefficient"
+      ],
+      "plain": [
+        "how well two outlines match each other",
+        "score for cutting out the right shape",
+        "compare the computer's drawing with the expert's"
+      ],
+      "definition": "A score from 0 to 1 for how well two masks match: twice the shared area divided by the sum of both areas. It is the same as F1 counted on pixels. One minus this score serves as the Dice loss in training.",
+      "sentence": "The Dice score is 0.91 overall but 0.55 on thin cracks, and the thin ones are what we care about.",
+      "method": "Compare the predicted outline with the reference by shared area, report small objects separately from large ones, and show the worst cases.",
+      "prompt": "Write dice.py with NumPy: a function that takes two binary masks and returns the Dice coefficient, plus the matching IoU, so I can see how the two relate. Decide what to return when both masks are empty and explain that choice in the docstring. Run it on ./pred and ./truth, print the average for cracks under 200 pixels and for larger ones, and save the five worst pairs side by side.",
+      "use": "code",
+      "asks": [
+        "kidney scan net 0.91 against the radiologist",
+        "why is this higher than overlap over union",
+        "loss for tiny lesions in unet",
+        "two doctors drew the tumor differently how much do they agree",
+        "2 times overlap over sum"
+      ],
+      "caution": "It is always at least as high as IoU for the same mask, so never compare one with the other.",
+      "listed": [
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Keypoint detection",
+      "aka": [
+        "Landmark detection"
+      ],
+      "plain": [
+        "find the exact spots like eyes or corners in a picture",
+        "mark the four corners of the board",
+        "dots on the important points"
+      ],
+      "definition": "Locating specific points in an image, such as the corners of a sheet of paper, the tip of a nose or a wrist. The points can then be measured, tracked, or used to straighten the picture.",
+      "sentence": "Get the four corners with keypoint detection, and flattening the chessboard photo is simple math after that.",
+      "method": "Locate the named points in every image, mark hidden ones as hidden instead of guessing, and report the distance error in pixels.",
+      "prompt": "A chess coach photographs boards at an angle from a chair. Use keypoint detection to find the four outer corners of the board, then warp the picture so that it looks as if taken from straight above and cut it into 64 squares. Python and OpenCV, starting from a small pretrained network and 300 photos I labeled. If a corner is hidden by a sleeve, say so and ask for a new photo instead of guessing.",
+      "use": "code",
+      "asks": [
+        "scan app finds the paper edges and straightens",
+        "selfie filter puts glasses on the nose correctly",
+        "where are the fingertips in this hand photo",
+        "tennis court lines from the broadcast",
+        "68 points on a face dlib"
+      ],
+      "listed": [
+        "https://roboflow.com/blog/glossary",
+        "https://huggingface.co/tasks"
+      ]
+    },
+    {
+      "title": "Pose estimation",
+      "aka": [
+        "Human pose estimation",
+        "Skeleton tracking"
+      ],
+      "plain": [
+        "stick figure drawn over a moving person",
+        "track arms and legs from video",
+        "tell how somebody is standing"
+      ],
+      "definition": "Finding a person's joints, such as shoulders, elbows and knees, in an image or video and linking them into a stick figure. It describes posture and movement without special suits or markers.",
+      "sentence": "Pose estimation on a phone is good enough to show if her elbow drops, but not to measure an angle to the degree.",
+      "method": "Track the main joints through the clip, ignore those with low certainty, smooth out the jitter, and describe the movement in plain words.",
+      "prompt": "I build marionettes and want a dancer to drive a digital puppet. In Python, run MediaPipe pose estimation on dance.mp4, smooth the joints over 5 frames, and export the angles of elbows, shoulders, hips and knees as CSV. When a joint's visibility drops below 0.5, hold the last good value and mark the row. Draw the stick figure on black as a check.",
+      "use": "code",
+      "asks": [
+        "is my squat deep enough using the webcam",
+        "mediapipe or openpose for a dance app",
+        "animate a cartoon from my movements",
+        "physiotherapy app measures the knee angle",
+        "detect if grandma lies on the floor from joints"
+      ],
+      "caution": "Do not use it for medical judgments without a professional and a method tested for that purpose.",
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf",
+        "https://www.lightly.ai/glossary/optimization-algorithms"
+      ]
+    },
+    {
+      "title": "Face detection",
+      "aka": [],
+      "plain": [
+        "find where the faces are in a photo",
+        "blur everyone's face automatically",
+        "is there a person looking at the camera"
+      ],
+      "definition": "Finding whether an image contains faces and where they are, without knowing whose they are. Cameras use it to focus, and photo tools use it to blur people.",
+      "sentence": "It's only face detection: it knows there are nine faces in the hall, not whose they are.",
+      "method": "Find every face, including small and turned ones, mark its position only, and store nothing that could identify a person.",
+      "prompt": "Before we publish 600 photos of a village hall party, blur every face. Write a Python script that runs face detection on ./party, adds 20% around each box and applies a blur that cannot be reversed. Keep the originals untouched. Children in the background are small, so prefer false alarms to misses, and list low-certainty photos for Soraya to check by eye.",
+      "use": "code",
+      "asks": [
+        "camera frames green around people before the snap",
+        "google street view hides pedestrians how",
+        "count how many visitors look at the shop window",
+        "count heads in a crowd picture with opencv",
+        "crop portraits for id cards"
+      ],
+      "listed": [
+        "https://machinelearning.wtf/"
+      ]
+    },
+    {
+      "title": "Face recognition",
+      "aka": [
+        "Facial recognition",
+        "Face identification"
+      ],
+      "plain": [
+        "the computer knows who you are from your face",
+        "unlock a door by looking at a camera",
+        "match a photo against a list of people"
+      ],
+      "definition": "Matching a face to an identity. Identification searches a list to answer \"who is this?\", while verification answers only \"is this the person on the card?\" Both handle biometric data, which many laws protect strictly.",
+      "sentence": "The landlord calls it a smart lock, but it's face recognition, and he needs our consent for that.",
+      "method": "Explain who would be matched against what, which consent and storage rules apply, what happens on a wrong match, and what simpler option exists.",
+      "prompt": "A caravan park wants face recognition at its gate, so that 180 guests need no key cards. Write a two-page note that helps the owner, Abdul, decide. Cover which data would be stored, what a wrong match means for a family arriving at night, error rates that differ between groups of people, children who never agreed, and three alternatives with rough costs. Assume the park is in the EU, name the laws a lawyer should check, and mark every point where you are not certain.",
+      "use": "chat",
+      "asks": [
+        "airport gate without showing the passport",
+        "phone opens when i look at it",
+        "google photos groups pictures of my son",
+        "school wants attendance by camera is it legal",
+        "police search a suspect from a street camera"
+      ],
+      "caution": "Test results by skin tone, age and sex. Error rates can differ a lot between groups.",
+      "listed": [
+        "https://machinelearning.wtf/"
+      ]
+    },
+    {
+      "title": "Liveness detection",
+      "aka": [
+        "Anti-spoofing",
+        "Presentation attack detection"
+      ],
+      "plain": [
+        "check that a real person is at the camera and not a photo",
+        "stop someone holding up a picture to fool the face scan",
+        "the app makes me blink or turn my head first"
+      ],
+      "definition": "A check that a live human is in front of the camera, not a printed photo, a replayed video or a mask. It runs beside face matching, which only says whose face it is.",
+      "sentence": "The face match itself is fine, but with no liveness detection a color printout got my nephew into the gym.",
+      "method": "Check that the design proves a live person is present, cover printed photos, replayed video and masks, and report missed attacks and wrongly rejected people separately.",
+      "prompt": "We are choosing liveness detection for the staff door of a courthouse lobby. Vendor A let 3 of 500 fake attempts through and turned away 40 of 1,000 real people. Vendor B: 12 of 500 and 8 of 1,000. We expect 220 entries a day. Work out both error rates for each vendor, the staff wrongly refused per day, and which one fits if a guard sits next to the door. Then list the attack types each vendor should show test results for.",
+      "use": "chat",
+      "asks": [
+        "a thief unlocked the account with my selfie from facebook",
+        "could somebody hold a phone screen up to our door scanner",
+        "deepfakes keep getting past our signup step",
+        "why does the bank want me to move closer then smile"
+      ],
+      "caution": "Ask for error rates by skin tone, age and camera type, because an average can hide a group that keeps being refused."
+    },
+    {
+      "title": "Gaze estimation",
+      "aka": [
+        "Gaze tracking"
+      ],
+      "plain": [
+        "figure out where a person is looking from the camera",
+        "know which part of the screen someone's eyes are on",
+        "tell if the driver has stopped watching the road"
+      ],
+      "definition": "Working out the direction or the exact point someone is looking at, from pictures of the eyes and head. Eye tracking is the wider field, which also uses special infrared hardware and is far more precise than a webcam.",
+      "sentence": "Gaze estimation from the dashboard camera is what triggers that little beep when you look at your phone too long.",
+      "method": "Calibrate for each person before use, report the average error in degrees, treat close calls as uncertain, and process the video on the device without saving faces.",
+      "prompt": "Build the calibration step for our webcam gaze estimation in JavaScript. Show nine dots one at a time, collect 30 frames per dot, and fit a mapping from eye features to screen position. Then show five new dots and report the average error in pixels and in degrees, assuming the viewer sits 60 cm from a screen that is 34 cm wide and 1920 pixels across. Ask the user to recalibrate above 3 degrees. Keep all video on the device and save no frames.",
+      "use": "code",
+      "asks": [
+        "do visitors notice the sign or walk past it",
+        "which button did testers stare at the longest",
+        "can my laptop make a heat map of attention",
+        "my dad can't move his hands and wants to type by staring"
+      ]
+    },
+    {
+      "title": "Gesture recognition",
+      "aka": [
+        "Gesture detection"
+      ],
+      "plain": [
+        "control something by waving or making hand signs",
+        "let the computer understand a thumbs up",
+        "use my hands in the air instead of a mouse"
+      ],
+      "definition": "Software that reads hand or body movements from a camera or sensor and matches them to a known set of commands. It often starts with hand tracking, which finds the fingers and joints; the recognizer then decides what the sign means.",
+      "sentence": "The kiosk's gesture recognition thinks my mother is swiping left every time she talks to the nurse.",
+      "method": "Limit the controls to a few signs that look clearly different, act only when one is held steadily, and ignore ordinary movement such as talking with the hands.",
+      "prompt": "A radio host can't click while talking. Write gesture recognition in Python with MediaPipe hand landmarks from the desk webcam: open palm mutes the microphone, two fingers play the next jingle. Trigger only after 0.8 seconds held above 0.85 confidence, then ignore input for 2 seconds. Test it on recorded clips, including a host who waves a lot while speaking.",
+      "use": "code",
+      "asks": [
+        "my gloves are wet so i can't touch the tablet",
+        "a surgeon wants to flip through scans without contact",
+        "can the tv pause when i raise my palm",
+        "make the game react when a kid claps or points"
+      ]
+    },
+    {
+      "title": "Object tracking",
+      "aka": [
+        "Multi-object tracking",
+        "MOT"
+      ],
+      "plain": [
+        "follow the same person through the whole video",
+        "do not count the same car twice",
+        "keep a number on each moving thing"
+      ],
+      "definition": "Following objects from frame to frame in a video and keeping the same identity number on each, even when they cross or vanish for a moment. It turns single detections into paths and counts.",
+      "sentence": "The detector finds bags in every frame, but without object tracking we counted one suitcase forty times.",
+      "method": "Follow every object through the clip with a stable number, count each once when it crosses a line, and report where identities were lost.",
+      "prompt": "Count the sheep that run through a farm gate in gate.mp4, and never count one twice. Use a detector for the boxes and ByteTrack for object tracking. A sheep counts once, when its center crosses a line drawn across the gate. Some turn around and cross again, which must not add to the count. Show the running total on the output video, and test it on the two clips in ./truth, where the correct totals are 63 and 118.",
+      "use": "code",
+      "asks": [
+        "count customers entering and leaving",
+        "which add on keeps ids for my car counter",
+        "football player number 7 path on the pitch",
+        "id changes when two people cross",
+        "follow my drone target after it goes behind a tree"
+      ],
+      "listed": [
+        "https://www.lightly.ai/glossary/optimization-algorithms",
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Action recognition",
+      "aka": [
+        "Activity recognition",
+        "Human action recognition"
+      ],
+      "plain": [
+        "tell what someone is doing in the video",
+        "label a clip as running or jumping",
+        "find the moment when a person falls"
+      ],
+      "definition": "Naming what happens in a video clip, such as jumping, lifting or waving. A single frame is often not enough, since sitting down and standing up can look the same, so the model looks at motion over time.",
+      "sentence": "A still can't tell loading from unloading, so this needs action recognition over a few seconds of video.",
+      "method": "Label what happens in each part of the clip with start and end times, using only my list of actions plus \"none of these\".",
+      "prompt": "Watch the attached 90-second video from a skate park and do action recognition with this list: push, ollie, kickflip, grind, fall, none of these. Return a table with start time, end time, action, skater (by clothing, not by name) and how sure you are. If the camera moves away in the middle of a trick, write \"cut off\". Then tell me which two tricks you mix up most easily and which camera angle would fix that.",
+      "use": "chat",
+      "asks": [
+        "gym app counts pushups versus situps",
+        "camera in the care home notices falls",
+        "tell shoplifting from just browsing on cctv",
+        "tag wave clap and point in my sign clips",
+        "which part of the match video has the goals"
+      ],
+      "listed": [
+        "https://www.ultralytics.com/glossary"
+      ]
+    },
+    {
+      "title": "Object counting",
+      "aka": [
+        "Visual counting"
+      ],
+      "plain": [
+        "tell me how many of something are in a photo",
+        "count people or things from a picture",
+        "get a number from a crowded image without pointing at each one"
+      ],
+      "definition": "Estimating the number of items or people in an image or video. A model either finds each one and adds them up, or, for dense scenes such as crowd counting, estimates how many there are per area.",
+      "sentence": "We tried object counting on the egg trays, and it was right until two trays overlapped.",
+      "method": "Divide the image into a grid, count each cell separately, count items on a line only once, and give a total with a low and a high estimate.",
+      "prompt": "Here is a photo of pen 6 at a cattle auction [attach photo]. Do an object counting pass: split it into a 3 by 3 grid, count heads, not bodies, and give an animal that crosses a line to the square holding its nose. Show the nine numbers, the total, and a low and high estimate for animals hidden behind others.",
+      "use": "chat",
+      "asks": [
+        "do i really have 300 seedlings on these trays",
+        "how big was the turnout at the parade",
+        "inventory of pipes stacked on the truck",
+        "bird flock on the pond too many to tally by hand",
+        "is the bus full or are there seats left"
+      ],
+      "caution": "Chat assistants often miscount past about ten items, so check a sample by hand before the number matters."
+    },
+    {
+      "title": "Image captioning",
+      "aka": [
+        "Automatic image captioning",
+        "Auto-captioning"
+      ],
+      "plain": [
+        "write a sentence that says what is in the picture",
+        "describe a photo for someone who cannot see it",
+        "make text descriptions for a thousand images"
+      ],
+      "definition": "Producing a sentence that describes an image or video. Captions help blind readers, make photo archives searchable, and serve as training text for picture models. Dense captioning describes many regions one by one.",
+      "sentence": "Run image captioning over the archive first, then we can search for \"boat\" and not just \"IMG_4471\".",
+      "method": "Describe what is visible in one plain sentence, main subject first, without guessing names, feelings or places, and note any text in the picture.",
+      "prompt": "Do image captioning for the ten attached product photos from our camping shop. For each, write two versions. Version A is alt text for a blind customer: one sentence, under 20 words, starting with the item, with no \"image of\". Version B is a training caption for an image model: subject, material, angle, background and light, separated by commas. Do not guess brand, size or price. If a photo shows two items, say which one is probably for sale.",
+      "use": "chat",
+      "asks": [
+        "alt text for my whole webshop",
+        "blip model on 5000 training pics",
+        "blind friend wants to know what i posted",
+        "instagram text ideas from a snapshot",
+        "txt file beside every image for my lora"
+      ],
+      "caution": "Read captions before publishing. Models sometimes describe objects that are not in the picture.",
+      "listed": [
+        "https://voxel51.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Generating and editing with AI"
+        }
+      ]
+    },
+    {
+      "title": "Visual question answering",
+      "aka": [
+        "VQA"
+      ],
+      "plain": [
+        "ask a question about a photo and get an answer",
+        "show it a picture and say what is wrong here",
+        "how many chairs are in this image"
+      ],
+      "definition": "Answering a question about an image in words, for example \"Is the valve open?\" The model has to combine what it sees with what the question means, so it can fail on counting, small text and left or right.",
+      "sentence": "We tested visual question answering on 200 meter photos, and it read most dials but kept mixing up left and right.",
+      "method": "Answer only from what is visible in the picture, name the detail you relied on, and say \"not visible\" when it cannot be seen.",
+      "prompt": "Visual question answering on the attached photo of the street where I left my van. Reply yes, no or not visible, and name what shows it. Are all four wheels inside the painted bay? Is there a hydrant, a crossing or a driveway in the frame? Does the sign allow vans after 6 pm? Copy the words on the sign exactly, and where you cannot read them, say so. Finish with the one thing I should walk back and check.",
+      "use": "chat",
+      "asks": [
+        "is the stove off in this snapshot",
+        "read the gauge and tell me the pressure",
+        "what breed is the puppy in my photo",
+        "does the shelf still have milk",
+        "homework diagram ask which angle is bigger"
+      ],
+      "caution": "Double-check counts, small print and left or right. These are common mistakes.",
+      "listed": [
+        "https://voxel51.com/glossary",
+        "https://huggingface.co/tasks"
+      ]
+    },
+    {
+      "title": "Visual search",
+      "aka": [
+        "Search by image",
+        "Search by photo"
+      ],
+      "plain": [
+        "find where to buy something from a photo of it",
+        "look something up with my camera instead of typing",
+        "i don't know what it's called but i have a picture"
+      ],
+      "definition": "Searching with a picture instead of words. The system turns the photo into numbers and returns the products, objects or pages that look most alike. Reverse image search is the close cousin that hunts for copies of the same picture.",
+      "sentence": "Half our visual search requests are screenshots of a competitor's sofa, which tells you what people actually want.",
+      "method": "Use the attached picture as the search query, describe the shape, material and color you matched on, and rank results by likeness, marking exact matches apart from lookalikes.",
+      "prompt": "Shoppers photograph trail shoes on strangers' feet and ask our store if we sell them. Write a one-screen spec for visual search in our app: upload, crop, twelve closest products, a filter for sizes in stock, and what appears when nothing is close. Our 2,400 shoes have only white-background photos, while shoppers' pictures are muddy and taken from above. Name three problems this gap will cause, and design a test with 100 customer photos and a pass mark.",
+      "use": "chat",
+      "asks": [
+        "saw a jacket on the train and want the same one",
+        "what is this plant growing by my fence",
+        "replacement knob for an old dresser no brand on it",
+        "customers send us screenshots and ask do you have this",
+        "identify the tile in my grandmother's kitchen"
+      ],
+      "also": [
+        {
+          "field": "gtm",
+          "topic": "Search results and local SEO"
+        }
+      ]
+    },
+    {
+      "title": "Automatic number-plate recognition",
+      "aka": [
+        "ANPR",
+        "License plate recognition",
+        "ALPR",
+        "LPR"
+      ],
+      "plain": [
+        "a camera that reads car plates by itself",
+        "open the gate when it sees my registered car",
+        "how does the toll road know who drove through"
+      ],
+      "definition": "Software that finds a vehicle's license plate in an image and turns it into text, used for tolls, parking and policing. A read is a best guess with a confidence score, so dirt, angle and similar characters cause mistakes.",
+      "sentence": "Before you fight the fine, ask for the photo, because ALPR mixes up B and 8 all the time.",
+      "method": "Treat every plate reading as a guess with a confidence score, compare it with the picture before any penalty, and keep plate data only as long as the purpose requires.",
+      "prompt": "Our underground parking garage uses automatic number-plate recognition. It reads 97 of 100 plates correctly, 1,400 cars come in daily, and a wrong read can send a $60 charge to a stranger. How many misreads is that a day? What should a person check before any charge goes out? Flag what depends on our state's privacy law and belongs with a lawyer.",
+      "use": "chat",
+      "asks": [
+        "got a ticket for a lot i never parked in",
+        "the barrier lifts for residents without a sticker",
+        "could it mix up a zero and the letter o",
+        "police scanner on a pole logging everyone who passes",
+        "how long do they store where my truck was"
+      ]
+    },
+    {
+      "title": "Visual inspection",
+      "aka": [
+        "Defect detection",
+        "Automated optical inspection",
+        "AOI"
+      ],
+      "plain": [
+        "a camera that spots scratches on the products",
+        "find the broken ones on the line",
+        "check every item for flaws by picture"
+      ],
+      "definition": "Checking products for flaws from pictures: scratches, missing parts, bad seams. Defects are rare, so systems often learn what good items look like and flag anything that differs.",
+      "sentence": "Since visual inspection went live, the camera catches missing screws and Rafael only looks at the doubtful cases.",
+      "method": "Compare every item with approved examples, mark where it differs and how badly, and send doubtful cases to a person instead of passing them.",
+      "prompt": "Plan a visual inspection station for a small factory that makes camping stoves, 700 a day. Flaws: scratched lid, crooked leg, missing rubber foot, bad weld on the frame. We have 5,000 photos of good stoves and only 40 of bad ones. Explain which flaws a camera can judge and which need a pressure or strength test by a qualified person. Suggest light and camera positions, a method that copes with so few bad examples, and what one missed flaw costs compared with one false alarm.",
+      "use": "chat",
+      "asks": [
+        "bottles with crooked labels should be kicked out",
+        "check the solder on a circuit board",
+        "weaving fault in cloth found by photo",
+        "factory boss wants fewer returns",
+        "train with only photos of perfect parts"
+      ],
+      "listed": [
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Image quality assessment",
+      "aka": [
+        "IQA"
+      ],
+      "plain": [
+        "automatically tell if a picture is too blurry or dark to use",
+        "give every photo a score for how good it looks",
+        "sort the bad shots out of a big folder"
+      ],
+      "definition": "Scoring a picture's technical quality by software: sharpness, noise, exposure, compression marks. Some methods compare it with a perfect original; no-reference methods judge the picture alone, which is what you need for photos people upload.",
+      "sentence": "Run image quality assessment at upload, while the person is still standing in front of the thing they photographed.",
+      "method": "Rate each image for sharpness, exposure, noise and compression, sort them into use, retake or human check, and give the reason in words a non-expert understands.",
+      "prompt": "Claim photos of roof damage reach our insurance adjuster too blurry to judge. Write an image quality assessment step in Python with OpenCV: sharpness by variance of the Laplacian, exposure by the share of pure black and pure white pixels, and a minimum of 1200 pixels on the long side. Return pass, retake or review, plus a short reason such as \"Too dark, try again in daylight\". Set the cutoffs from 200 photos already marked usable or not, and report how often the script disagrees with those marks.",
+      "use": "code",
+      "asks": [
+        "applicants keep sending unreadable copies of their id",
+        "which of these 900 vacation pictures should i delete",
+        "the vet can't see the rash in what i sent",
+        "did the export settings ruin our catalog shots",
+        "warn the user to retake it before they submit"
+      ]
+    },
+    {
+      "title": "Medical imaging analysis",
+      "aka": [
+        "Medical image analysis"
+      ],
+      "plain": [
+        "ai that looks at x-rays and scans for doctors",
+        "software that marks spots on a scan for a second look",
+        "measure a lump from one scan to the next"
+      ],
+      "definition": "Using software to find, outline or measure things in scans such as X-rays, CT and MRI. Computer-aided detection, one common form, marks suspicious areas for a clinician, who still makes the diagnosis.",
+      "sentence": "The hospital's medical imaging analysis tool moves likely bleeds to the top of the reading list, and a radiologist still reads every scan.",
+      "method": "Report how many real cases were caught and how many healthy ones were wrongly flagged, say who was in the test data, and leave the diagnosis to a clinician.",
+      "prompt": "A small clinic was offered medical imaging analysis software that marks possible wrist fractures on X-rays. The vendor tested it on 1,000 images: 100 had a fracture and it caught 92; of the 900 without one, it marked 90. Work out the sensitivity, the specificity, and the share of its marks that were real fractures. Then list what to ask about the patients in the test, regulatory clearance in our country, and who is responsible when it misses one. We won't use your answer to read any scan.",
+      "use": "chat",
+      "asks": [
+        "the mammogram letter says a machine read it as well",
+        "can a program spot a broken wrist before the specialist does",
+        "is it safe to show my knee pictures to a chatbot",
+        "our radiologists have a three week backlog",
+        "how good are machines at catching early lung cancer"
+      ],
+      "caution": "A chatbot's reading of your scan isn't a diagnosis. Take the images and your questions to a clinician.",
+      "also": [
+        {
+          "field": "health",
+          "topic": "Tests, scans and vital signs"
+        }
+      ]
+    },
+    {
+      "title": "Remote sensing analysis",
+      "aka": [
+        "Earth observation analysis"
+      ],
+      "plain": [
+        "learn about land from pictures taken from space",
+        "use satellite photos to see how fields or forests changed",
+        "measure flooding or crops from above"
+      ],
+      "definition": "Drawing facts about the ground out of images taken by satellites, planes or drones: what covers the land, how much, and what changed. It often uses light people can't see, such as near-infrared, which healthy plants reflect strongly.",
+      "sentence": "The remote sensing analysis put the illegal clearing at 40 acres, and the ranger's walk with a GPS came out close to that.",
+      "method": "State the image dates, pixel size and cloud cover first, measure change between dates in real area units, and name what is too small for these images to show.",
+      "prompt": "Using Python and rasterio, run a remote sensing analysis of a valley of rice terraces from two satellite images with 10-meter pixels, one from April and one from June. Compute NDVI for each date, near-infrared minus red divided by their sum, mask the clouds, and map where it rose by more than 0.2. Report the area in hectares: one pixel is 100 square meters, so 100 pixels make a hectare. Save the map and a CSV, and warn that terraces narrower than one pixel will blur together.",
+      "use": "code",
+      "asks": [
+        "did the neighbor's quarry spread past its permit",
+        "which acres were burned in last month's wildfire",
+        "is the reservoir smaller than it was ten summers ago",
+        "can i check on my vineyard without flying a drone",
+        "how fast is the town growing outward"
+      ]
+    },
+    {
+      "title": "Occlusion",
+      "aka": [],
+      "plain": [
+        "something is hiding part of the object",
+        "the person walked behind a pillar and got lost",
+        "half the bag is covered by another bag"
+      ],
+      "definition": "One object partly or fully hiding another from the camera. It makes detectors miss things and trackers swap identities, and in augmented reality it decides whether a virtual object looks as if it really stands behind the sofa.",
+      "sentence": "Most misses come from occlusion: the second suitcase lies half under the first one.",
+      "method": "Handle objects that are partly hidden by others: use the visible parts, keep their identity until they reappear, and mark uncertain cases.",
+      "prompt": "Our detector works on single backpacks but fails when they are piled up. Help me measure the effect of occlusion. Write a script that pastes cut-out bags from ./cutouts over test photos so that 0, 20, 40, 60 or 80% of the target bag is covered, then plots recall against the hidden share. Make sure the pasted bags match the scale and brightness. Next, add the same trick to training, with random coverage up to 50%, and show the new curve beside the old one.",
+      "use": "code",
+      "asks": [
+        "tracker swaps two players when they pass",
+        "tree branch covers the licence plate",
+        "virtual sofa shows in front of my real cat",
+        "detector misses pedestrians behind parked vans",
+        "hand in front of face ruins my avatar"
+      ],
+      "listed": [
+        "https://roboflow.com/blog/glossary"
+      ]
+    },
+    {
+      "title": "Image preprocessing",
+      "aka": [],
+      "plain": [
+        "get pictures ready before the ai looks at them",
+        "make all my photos the same size and brightness first",
+        "what happens to an image between upload and the model"
+      ],
+      "definition": "The steps applied to pictures before a model sees them: resizing, cropping, straightening, and scaling the pixel values to a standard range. The same steps must run in training and in real use, or accuracy drops without any error message.",
+      "sentence": "Nothing was wrong with the model; somebody had changed the image preprocessing from center crop to stretch.",
+      "method": "Apply the same resizing, cropping, color order and pixel scaling to every image in training and in use, and keep these steps in one shared function.",
+      "prompt": "Our classifier for toddler rain boots scores 94 percent in the notebook and 71 percent in the app. Compare the image preprocessing in train.py and serve.py: resize method, crop, color order, pixel scaling, mean and standard deviation. List every mismatch, move the steps into one shared function, and add a test that the same photo gives matching arrays, within 1e-5, on both paths.",
+      "use": "code",
+      "asks": [
+        "it was great on my laptop and terrible on the phone",
+        "colors look swapped with blue faces after loading",
+        "do i need to shrink huge 4000 wide files beforehand",
+        "ocr fails on crooked receipts",
+        "my dataset mixes portrait and landscape shots"
+      ]
+    },
+    {
+      "title": "Edge detection",
+      "aka": [
+        "Canny edge detection",
+        "Canny edge map",
+        "Find edges"
+      ],
+      "plain": [
+        "turn a photo into a line drawing of its outlines",
+        "keep the shapes but change everything else",
+        "white lines on black where things begin and end"
+      ],
+      "definition": "Finding the lines where brightness changes sharply, which usually trace the outlines of things. Canny and Sobel are classic methods. Image tools can use such a line map to keep a composition while everything else changes.",
+      "sentence": "Run edge detection on the sketch, feed the lines to the image model, and the sewing machine keeps its exact shape.",
+      "method": "Keep the outlines of my reference picture exactly where they are, and change only the materials, colors and light inside those lines.",
+      "prompt": "Use the Canny edge map of my attached photo as the structure guide and follow its lines closely. Turn the old iron sewing machine into carved pale birch wood with visible grain and small brass screws. Plain dark green wall, one soft window light from the left, gentle shadow on the table. Same framing and angle, no added objects, product photo look.",
+      "use": "image",
+      "asks": [
+        "controlnet keep my building but make it snowy",
+        "coloring page from a family photo",
+        "image homework with the sobel filter",
+        "trace the logo outline for my cutter",
+        "detect lane markings from a dashcam"
+      ],
+      "caution": "Remove busy backgrounds first, or every leaf and brick turns into a line that must be followed.",
+      "listed": [
+        "https://github.com/willwulfken/MidJourney-Styles-and-Keywords-Reference/blob/main/Pages/MJ_V4/Style_Pages/Just_The_Style/SFX_and_Shaders.md",
+        "https://www.lightly.ai/glossary/optimization-algorithms"
+      ],
+      "also": [
+        {
+          "field": "image",
+          "topic": "Layers and editing tools"
+        }
+      ]
+    },
+    {
+      "title": "Image registration",
+      "aka": [
+        "Image alignment"
+      ],
+      "plain": [
+        "line up two pictures of the same thing so they overlap exactly",
+        "put before and after photos on top of each other",
+        "match an old map to a new aerial photo"
+      ],
+      "definition": "Finding the shift, turn, scaling or bend that makes one picture sit exactly on another of the same thing, taken at another time, angle or by another device. Only then can the two be compared point by point.",
+      "sentence": "You can't subtract those two scans yet; do the image registration first or every edge will look like a change.",
+      "method": "Match points that did not move between the two images, warp one onto the other, show the overlay, and report the remaining misalignment in pixels.",
+      "prompt": "Did the crack in this wind turbine blade grow? Write Python with OpenCV that lines up last year's drone photo with this year's by image registration: ORB feature points, a homography fitted with RANSAC, then the new photo warped onto the old one. Save an overlay and a difference image. Stop with a clear message if fewer than 30 point pairs agree. Add a comment on when a homography is the wrong choice, for example on a strongly curved part of the blade.",
+      "use": "code",
+      "asks": [
+        "my timelapse jumps around because the tripod moved",
+        "the handheld burst doesn't stack properly",
+        "did this crack get longer since spring",
+        "january's scan is tilted compared with today's",
+        "the red and blue layers of the print are off"
+      ]
+    },
+    {
+      "title": "Upsampling and downsampling",
+      "aka": [
+        "Upsampling",
+        "Downsampling",
+        "Resampling"
+      ],
+      "plain": [
+        "make the picture bigger or smaller",
+        "change how many samples there are",
+        "shrink the data so it runs faster"
+      ],
+      "definition": "Upsampling raises the resolution or the number of samples, and downsampling lowers it, in images, sound or data sets. Going down throws detail away for good; going up only fills in likely values.",
+      "sentence": "Watch the upsampling and downsampling in the pipeline: we shrink the photo to 512 pixels, then wonder where the cracks went.",
+      "method": "Resize with a method that fits the data, filter before making it smaller, and compare fine detail before and after.",
+      "prompt": "Write resize_pair(image, mask, size) with OpenCV, covering both upsampling and downsampling. Shrink photos with area averaging, enlarge them with cubic interpolation, and always use nearest neighbor for the mask, because class numbers must never be blended. Keep the aspect ratio and pad with zeros. Test that a mask of 0 and 3 still holds only 0 and 3 after going down and up.",
+      "use": "code",
+      "asks": [
+        "enlarge an old 640 px picture for a poster",
+        "sensor logs every second but i want minutes",
+        "48k audio to 16k for whisper",
+        "pytorch interpolate nearest or bilinear",
+        "majority class has too many rows cut it"
+      ],
+      "caution": "Enlarging does not bring back lost detail. Anything new was guessed.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/"
+      ]
+    },
+    {
+      "title": "Image denoising",
+      "aka": [
+        "Photo noise reduction",
+        "Image noise removal"
+      ],
+      "plain": [
+        "clean up a grainy photo taken in the dark",
+        "get rid of the speckles in my picture",
+        "make a night shot smooth without losing detail"
+      ],
+      "definition": "Removing the random specks a camera adds in dim light, while keeping real edges and texture. Push it too far and skin turns to plastic; AI versions may also invent detail that was never there.",
+      "sentence": "Go easy on the image denoising, because the knit in the sweater is already starting to look like felt.",
+      "method": "Remove random speckle from the dark and flat areas only, keep skin pores, hair, fabric and lettering as they are, and leave a trace of fine grain.",
+      "prompt": "Clean up this night photo of a tugboat captain at the wheel [attach photo]. Image denoising only: take out the colored speckle in the dark window and the jacket, but keep the beard, the rope fibers and the numbers on the instruments as they are. Leave a little fine grain in the skin. No sharpening, no relighting, same crop.",
+      "use": "image",
+      "asks": [
+        "concert pictures from my old phone look sandy",
+        "high iso ruined the reception shots",
+        "colored dots all over the black sky",
+        "the doorbell still from 2 am is too fuzzy",
+        "how do i fix a scan of an old slide with grit in it"
+      ],
+      "caution": "Don't use an AI-cleaned picture as evidence; keep the original file."
+    },
+    {
+      "title": "SSIM, PSNR and LPIPS",
+      "aka": [
+        "Structural similarity index",
+        "Peak signal-to-noise ratio",
+        "PSNR",
+        "SSIM",
+        "LPIPS",
+        "Learned perceptual image patch similarity"
+      ],
+      "plain": [
+        "put a number on how close a copy is to the original picture",
+        "measure how much the compression damaged my image",
+        "compare two upscalers with scores instead of by eye"
+      ],
+      "definition": "Three scores for how close an image is to a reference. PSNR measures pixel error in decibels, SSIM compares local brightness, contrast and structure, and LPIPS uses a neural network's features to approximate human judgment. Higher is better for the first two, lower for LPIPS.",
+      "sentence": "The blurry version won on PSNR and lost badly on LPIPS, which is what our eyes had been telling us.",
+      "method": "Compare each result with the same reference at the same size, report a pixel score, a structure score and a perceptual score together, and say which direction is better.",
+      "prompt": "Two compression settings were tested on 50 product photos of hot sauce bottles. Setting A: PSNR 34.1 dB, SSIM 0.93, LPIPS 0.21. Setting B: PSNR 31.8 dB, SSIM 0.91, LPIPS 0.08. In side-by-side pairs, people preferred B for 41 of the 50. Explain what SSIM, PSNR and LPIPS each measure, how A can win two of the three and still look worse, and which setting to ship. Then name one kind of damage on a label that none of the three would clearly show.",
+      "use": "chat",
+      "asks": [
+        "the paper's table lists db values and arrows up or down",
+        "which jpeg setting can i get away with",
+        "my enlarged output looks better but its result is worse",
+        "is 32 db good for a restored frame",
+        "test if the new video encoder harms the footage"
+      ]
+    },
+    {
+      "title": "Optical flow",
+      "aka": [
+        "Optical flow estimation"
+      ],
+      "plain": [
+        "little arrows showing which way each pixel moves",
+        "see the direction things are moving between two frames",
+        "measure movement in a video without tracking objects"
+      ],
+      "definition": "An estimate of how far and in which direction each pixel moves from one video frame to the next, often drawn as arrows or colors. It is used to stabilize video, add in-between frames and detect motion.",
+      "sentence": "Optical flow shows the belt moving left at a steady speed while that one bag stands still, so it's stuck.",
+      "method": "Estimate the motion between frames, separate camera movement from object movement, and show the direction and speed of what remains.",
+      "prompt": "Bags get stuck on our baggage belt. The camera is fixed. With OpenCV, compute dense optical flow (Farneback) between frames, mask out everything but the belt, and work out its normal speed from the first minute of belt.mp4. Raise a flag when a region larger than a suitcase stays still for two seconds while the rest moves. Draw the arrows on every tenth frame, so that I can check it.",
+      "use": "code",
+      "asks": [
+        "smooth slow motion from 30 fps how does software know the motion",
+        "which way is the crowd walking",
+        "measure how much my camera shakes",
+        "warp the previous image onto the next for stable ai video",
+        "is the river flowing faster on the left side"
+      ],
+      "caution": "Smooth, shiny or flickering surfaces confuse it, because it follows brightness and not objects.",
+      "listed": [
+        "https://www.lightly.ai/glossary/optimization-algorithms",
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Depth estimation",
+      "aka": [
+        "Monocular depth estimation",
+        "Depth prediction"
+      ],
+      "plain": [
+        "guess how far away everything in a photo is",
+        "gray picture where near is bright and far is dark",
+        "know what is in front and what is behind"
+      ],
+      "definition": "Working out how far each pixel is from the camera, giving a depth map. Monocular methods guess from a single photo; stereo vision compares two cameras side by side, like a pair of eyes.",
+      "sentence": "Depth estimation says the shelf is behind the pillar, but don't ask it for centimeters.",
+      "method": "Estimate near and far for every part of the picture, state whether the values are real distances or only an order, and check against one measurement.",
+      "prompt": "Furniture movers want to know from one phone photo whether a sofa fits through a hallway. Test how far monocular depth estimation gets us. In Python, run a model trained for metric indoor depth from the transformers library on hall.jpg and show the depth map beside the photo. Read the focal length from the photo's EXIF data, and correct the scale with one known length: the door frame is 201 cm high. Print the estimated hallway width with an honest error range, and warn when the margin is under 10 cm.",
+      "use": "code",
+      "asks": [
+        "portrait blur from an old picture",
+        "turn my flat picture into a 3d looking one",
+        "3d parallax effect from my wedding photo",
+        "how far is the pedestrian with only one dashcam",
+        "controlnet keep the room layout"
+      ],
+      "caution": "From a single photo, most models give relative depth and not real distances.",
+      "source": "https://huggingface.co/docs/transformers/tasks/monocular_depth_estimation"
+    },
+    {
+      "title": "Structure from motion",
+      "aka": [
+        "SfM"
+      ],
+      "plain": [
+        "turn a bunch of ordinary photos into a rough 3d layout",
+        "work out where each photo was taken from",
+        "build a cloud of points by walking around something with a phone"
+      ],
+      "definition": "Recovering both the camera positions and a sparse set of 3D points from overlapping photos, by matching the same spots across pictures. The result has no real-world size until you add a known distance.",
+      "sentence": "Structure from motion gave up on the glass case, since it couldn't find the same point in two photos.",
+      "method": "Match points across overlapping photos, recover the camera positions, report how many photos could not be placed, and set the scale from one known distance.",
+      "prompt": "I took 64 phone photos while walking around a stone lantern in a temple garden. Structure from motion found positions for only 23 of them. List the likely causes in order, such as gaps in overlap, smooth wet stone, leaves moving in the wind or mixed zoom, and how to check each one in COLMAP. Then write a plan for a second try: number of photos, spacing, heights, lens setting, and one measurement to take on site for scale.",
+      "use": "chat",
+      "asks": [
+        "my statue scan came out in two separate halves",
+        "how many shots do i need of the car",
+        "drone survey software gave me an odd file full of arrows",
+        "why did it fail on the white wall and the glass",
+        "do i need gps for photogrammetry"
+      ],
+      "source": "https://colmap.github.io/tutorial.html"
+    },
+    {
+      "title": "3D reconstruction",
+      "aka": [],
+      "plain": [
+        "make a 3d model of a real object from photos or a scan",
+        "copy a real thing into the computer so i can print it",
+        "rebuild a room or statue as a digital model"
+      ],
+      "definition": "Building a digital 3D model of a real object or place from photos, depth sensors or laser scans. The output may be points, a surface mesh or a scene you can view from any side, with gaps wherever nothing was captured.",
+      "sentence": "The 3D reconstruction of the chapel is good enough to walk through, though the ceiling is a guess in two corners.",
+      "method": "Build the model from the captured images only, leave unseen areas marked as missing rather than filling them in, and report the expected error in real units.",
+      "prompt": "A puppet maker needs a 3D reconstruction of a carved wooden head, 14 cm tall, to print a spare. Compare three ways for a beginner with a phone and $150: many overlapping photos, the phone's depth sensor, and renting a handheld scanner for a day. For each, give the detail to expect in millimeters, marked as an estimate, and what glossy paint and deep eye sockets will do to it. Pick one, then explain how to check that the print comes out at the right size.",
+      "use": "chat",
+      "asks": [
+        "the hinge is broken and nobody sells the part anymore",
+        "crash investigators want the scene saved before the road reopens",
+        "i want a duplicate of my grandmother's figurine on my desk",
+        "how do museums put pottery online that you can spin around",
+        "can my phone capture the whole kitchen for the remodel"
+      ]
+    },
+    {
+      "title": "Simultaneous localization and mapping",
+      "aka": [
+        "SLAM"
+      ],
+      "plain": [
+        "a robot that draws the map while finding its way",
+        "vacuum cleaner that learns the rooms",
+        "know where you are without GPS"
+      ],
+      "definition": "Building a map of an unknown place while working out your own position in it, both at once, from a camera, laser or other sensors. Robot vacuums, drones and augmented reality headsets rely on it.",
+      "sentence": "The SLAM map drifts in the long corridor because every meter of wall looks the same.",
+      "method": "Build the map and the position estimate together, recognize places seen before to correct drift, and report how far the two ends disagree.",
+      "prompt": "Set up SLAM for a small wheeled robot that must map a storm shelter with four long, nearly identical corridors. ROS 2, a 2D laser scanner, wheel encoders, slam_toolbox. Give me the launch file and the parameters worth changing for places that look alike, with a comment on each. Then describe a driving route that closes loops early, and a test: return to the start and measure how far the estimated position is from the real one.",
+      "use": "code",
+      "asks": [
+        "roomba knows my flat how",
+        "drone inside a mine with no satellite signal",
+        "ar glasses keep the hologram on the table",
+        "hobby rover should learn my garden by itself",
+        "warehouse cart lost its position"
+      ],
+      "listed": [
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Camera calibration",
+      "aka": [
+        "Geometric camera calibration",
+        "Camera resectioning"
+      ],
+      "plain": [
+        "correct the bend my wide lens puts on straight lines",
+        "find out the exact lens numbers so i can measure from photos",
+        "teach the software where the camera sits and how it sees"
+      ],
+      "definition": "Measuring how a particular camera maps the world onto its image. Intrinsic parameters describe the camera itself: focal length, image center, lens distortion. Extrinsic parameters describe where it stands and points. Needed before measuring anything from pictures.",
+      "sentence": "Somebody bumped the lens over the weekend, so redo the camera calibration before you trust a single measurement.",
+      "method": "Estimate the lens and position parameters from several pictures of a known pattern, report the reprojection error in pixels, and correct the distortion before measuring anything.",
+      "prompt": "Write a camera calibration script in Python with OpenCV for the inspection camera an elevator technician lowers into shafts. Input: 20 photos of a checkerboard with 9 by 6 inner corners and 25 mm squares. Print the focal length, image center, distortion values and overall reprojection error. Drop any photo whose own error is above 1 pixel and fit again. Save the result as YAML and show one photo before and after correction.",
+      "use": "code",
+      "asks": [
+        "the robot arm reaches two centimeters beside the box",
+        "walls look curved in the footage",
+        "print a chessboard and photograph it from many sides why",
+        "the ball speed we got from video is wrong",
+        "the left and right lens disagree about the distance"
+      ],
+      "source": "https://docs.opencv.org/4.0.1/dc/dbb/tutorial_py_calibration.html"
+    },
+    {
+      "title": "Point cloud",
+      "aka": [
+        "3D point cloud"
+      ],
+      "plain": [
+        "thousands of dots in space that form a shape",
+        "3D scan of a room made of tiny points",
+        "what a laser scanner gives you"
+      ],
+      "definition": "A set of points in 3D space, often millions, that together describe the surfaces of an object or place. Scanners produce it; it has no solid faces until someone turns it into a mesh.",
+      "sentence": "The point cloud of the hall has a big hole where somebody parked a van during the scan.",
+      "method": "Clean the stray points, thin the rest evenly, mark gaps where nothing was scanned, and keep the original units and orientation.",
+      "prompt": "hall.ply is a scan of a village hall, 38 million points, in meters. With Open3D, load the point cloud, thin it to one point per centimeter, remove stray points, and find the floor and the ceiling as planes. Report the height between them at all four corners, because we suspect that the floor sinks toward the east.",
+      "use": "code",
+      "asks": [
+        "ply or las file what do i open it with",
+        "iphone scan of my flat looks like floating dust",
+        "convert scan to mesh for printing",
+        "heritage church captured in millions of coordinates",
+        "load my room scan in python and spin it"
+      ],
+      "listed": [
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "LiDAR",
+      "aka": [
+        "Light detection and ranging",
+        "Laser scanning"
+      ],
+      "plain": [
+        "laser that measures how far away everything is",
+        "spinning sensor on top of robot cars",
+        "3D scan from a plane that sees under the trees"
+      ],
+      "definition": "A sensor that sends out laser pulses and times their return to measure distances, thousands to millions of times a second. The result is a precise 3D picture of the surroundings that works in the dark.",
+      "sentence": "The camera sees a dark patch, but the LiDAR says it's a ditch forty centimeters deep.",
+      "method": "Measure distances with laser returns, separate the ground from what stands on it, and mark areas where glass, water or rain disturbed the scan.",
+      "prompt": "I am a park ranger, and our region has released free aerial LiDAR data for the forest, about four points per square meter. Explain step by step how to get tree heights from it with free software: which file type to look for, what first and last returns mean, how to subtract the ground from the treetops, and how to spot mistakes on steep slopes. We also want to find old paths under the trees. Tell me honestly whether four points per square meter is enough for that.",
+      "use": "chat",
+      "asks": [
+        "waymo thing whirling on the roof",
+        "does the iphone pro have it",
+        "archaeologists found maya city under jungle",
+        "measure my room with the ipad",
+        "tesla refuses to use it why"
+      ],
+      "caution": "Glass, mirrors, water, heavy rain and fog can weaken or fake the readings.",
+      "listed": [
+        "https://voxel51.com/glossary",
+        "https://roboflow.com/blog/glossary"
+      ]
+    },
+    {
+      "title": "Voxel",
+      "aka": [
+        "Volumetric pixel",
+        "Volume pixel"
+      ],
+      "plain": [
+        "a tiny cube that 3d pictures are built from",
+        "like a pixel but with depth",
+        "the little blocks in a blocky 3d world"
+      ],
+      "definition": "The 3D version of a pixel: one small box in a regular grid that fills a volume, holding a value such as density, color or empty. Halving its size makes eight times as many, so memory grows fast.",
+      "sentence": "Each voxel in that scan is half a millimeter wide, so don't ask it about a hairline crack.",
+      "method": "Divide the volume into an even 3D grid, choose the cell size from the smallest detail that matters, and work out the number of cells and the memory first.",
+      "prompt": "I'm mapping a room of 6.4 by 6.4 by 3.2 meters for a cleaning robot, with 4 bytes stored per voxel. How many voxels and how much memory do I need with 5 cm cubes, and with 1 cm cubes? Show the arithmetic. Most of the room is empty air, so explain how storing only the occupied cubes would change the answer.",
+      "use": "chat",
+      "asks": [
+        "my ct data is 512 slices and what does one dot hold",
+        "how detailed should the robot's map be",
+        "sculpting a character out of small dice shapes",
+        "the file explodes when i double the resolution",
+        "convert a mesh to something like stacked bricks"
+      ]
+    },
+    {
+      "title": "Novel view synthesis",
+      "aka": [
+        "View synthesis",
+        "NVS"
+      ],
+      "plain": [
+        "show a scene from an angle nobody photographed",
+        "make a moving camera shot out of still photos",
+        "see around the side of something from a few pictures"
+      ],
+      "definition": "Creating images from camera positions that were never photographed, using a set of real photos or even one. Between nearby photos the result can be faithful; behind objects, the model has to guess.",
+      "sentence": "For the apartment tour we shot 80 stills, and novel view synthesis did the camera move that our budget couldn't.",
+      "method": "Plan or create the missing camera angles from the supplied pictures, stay close to positions that were really photographed, and mark any area no picture shows as invented.",
+      "prompt": "We have 30 photos of a fishing hut on a frozen lake and want one smooth camera pass that nobody filmed. Compare two routes to novel view synthesis: a Gaussian splat trained on the photos, and a video model that starts from one of them. For each, say which parts would be real and which guessed, and what shiny ice and blowing snow will do. Our team has one gaming PC and four days. Explain how to hold back 5 photos and use them to score the result.",
+      "use": "chat",
+      "asks": [
+        "the realtor has no drone but wants a fly through",
+        "rotate the armchair in this resale listing",
+        "what do nerf and gaussian splatting actually give me",
+        "turn my trip snapshots into something i can orbit",
+        "the back of the generated chair looks made up"
+      ]
+    },
+    {
+      "title": "Sensor fusion",
+      "aka": [
+        "Multi-sensor fusion"
+      ],
+      "plain": [
+        "combine the camera with other sensors for a better answer",
+        "use several measurements so one bad one does not matter",
+        "radar plus camera plus laser together"
+      ],
+      "definition": "Combining several sensors into one estimate that is better than any of them alone, as when a camera supplies color and a LiDAR supplies distance. It also helps when one sensor fails or disagrees.",
+      "sentence": "Rain blinds the camera and wind fools the microphone, so sensor fusion is what makes the alarm usable.",
+      "method": "Combine the sources by how reliable each is right now, line them up in time and position, and say what happens when one fails.",
+      "prompt": "Design sensor fusion for a cart that drives itself through a freight elevator and a warehouse. It has one camera (30 frames a second), one LiDAR (10 sweeps a second) and wheel encoders. In Python, write the part that matches each camera frame with the nearest sweep, projects the laser points into the picture and adds a distance to every detected box. Refuse pairs more than 50 milliseconds apart. Add a test in which the camera goes dark for three seconds and the cart must slow down.",
+      "use": "code",
+      "asks": [
+        "gps drifts in tunnels combine it with the wheel speed",
+        "kalman filter for my drone",
+        "phone compass gyro and accelerometer in one",
+        "fog blinds the camera what helps",
+        "smartwatch heart rate wrong while running mix signals"
+      ],
+      "listed": [
+        "https://probml.github.io/pml-book/toc1.pdf",
+        "https://www.wikiwand.com/en/Glossary_of_artificial_intelligence"
+      ]
+    }
+  ]
+}

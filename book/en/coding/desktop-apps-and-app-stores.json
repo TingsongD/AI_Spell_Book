@@ -1,0 +1,616 @@
+{
+  "topic": "Desktop apps and app stores",
+  "art": "browser",
+  "entries": [
+    {
+      "title": "App store submission",
+      "aka": [
+        "Store submission"
+      ],
+      "plain": [
+        "send my app to Apple and Google so people can download it",
+        "why was my app rejected",
+        "what do I have to fill in before it can go on sale"
+      ],
+      "definition": "Sending a finished app to a store such as Apple's App Store or Google Play, with its description, screenshots and privacy answers. Automatic checks and human reviewers look at it and can reject it before it goes public.",
+      "sentence": "Plan a full week for the app store submission; the first review often comes back with questions.",
+      "method": "Prepare the description, screenshots, privacy answers, age rating and a working test account, and check the store's rules for the usual reasons for rejection.",
+      "prompt": "\"We could not sign in.\" That was Apple's answer to our first app store submission, for a language course app with paid lessons. Make a checklist for the second try, for Apple and Google separately: test account, review notes, privacy answers, payment rules for digital lessons, account deletion inside the app. Mark what blocks approval and what only improves the listing. Then write the note to the reviewer in under 120 words. Which rules should I read again at the source, because they change?",
+      "use": "chat",
+      "asks": [
+        "apple said guideline 4.3 and refused my program",
+        "how long does google take to review a new game",
+        "need privacy policy and icons before my program goes live",
+        "do i pay 99 dollars a year to be listed on iphones",
+        "how do i get my school project into google play"
+      ]
+    },
+    {
+      "title": "Beta distribution",
+      "aka": [
+        "Beta release"
+      ],
+      "plain": [
+        "give twenty people the new version before everyone else",
+        "let friends try my app before it is in the store",
+        "send out an unfinished build and collect complaints"
+      ],
+      "definition": "Giving a test version of an app to a chosen group before the public release, for example through TestFlight on Apple devices or a testing track on Google Play. Problems then hit twenty people, not twenty thousand.",
+      "sentence": "Put it out through beta distribution on Monday, and give the night nurses a week with it.",
+      "method": "Invite a small, varied group, say what changed and what to try, make feedback one tap away, and set an end date.",
+      "prompt": "We have 25 night nurses willing to try our shift-swap app, half on iPhone, half on Android. Automate the beta distribution with fastlane and GitHub Actions: every merge to the beta branch builds, raises the build number, and uploads to TestFlight and Google Play's internal testing track. Release notes come from the merged titles, and signing keys stay in encrypted secrets. Add a \"Report a problem\" button that exists only in beta builds and sends the version and device model.",
+      "use": "code",
+      "asks": [
+        "how do i share an iphone build with my cousins using testflight",
+        "find bugs with a small crowd before launch day",
+        "invite our best customers to try the next version early",
+        "my game is half done and i want players to give feedback",
+        "google wants 12 testers for two weeks"
+      ]
+    },
+    {
+      "title": "APK and IPA files",
+      "aka": [
+        "APK",
+        "IPA file",
+        "App binary"
+      ],
+      "plain": [
+        "the actual file you install on a phone",
+        "which file do I upload to the store",
+        "send my test app to someone's android"
+      ],
+      "definition": "The installable packages for phone apps: APK for Android and IPA for iPhone. For its store, Android now uses an App Bundle (AAB), from which the store builds a smaller APK for each device.",
+      "sentence": "Send me the APK and I'll put it on the old tablet tonight; the iPhone build has to go through TestFlight.",
+      "method": "Produce a signed, installable package for each platform, with a version number, and say exactly how a tester installs it.",
+      "prompt": "Script the release builds for our React Native app, which beekeepers use to log hive checks. One command should give me an APK that testers install directly, an AAB for the Play store and an IPA for TestFlight, with version and build number in each file name. Read signing passwords from environment variables, never from the repository.",
+      "use": "code",
+      "asks": [
+        "how do i sideload my game on a samsung phone",
+        "android studio made a file and i want to email it to my brother",
+        "is it safe to install an android program from a website",
+        "google play wants aab and i only have the other one",
+        "where does xcode put the finished iphone file"
+      ],
+      "caution": "Install an APK only from a source you trust; it skips the store's checks.",
+      "listed": [
+        "https://clutch.co/resources/app-development-glossary-64-essential-terms"
+      ]
+    },
+    {
+      "title": "Bundle identifier",
+      "aka": [
+        "Bundle ID",
+        "Application ID",
+        "Package name"
+      ],
+      "plain": [
+        "the unique name like com.company.app",
+        "which ID do I type when I set up the app in the store",
+        "can I rename it after publishing"
+      ],
+      "definition": "The unique name that identifies an app to the system and the stores, usually written backward like a web address, such as com.example.kennel. Once published, it can't be changed without becoming a new app.",
+      "sentence": "Settle the bundle identifier before the first upload, because we can rename the app later but not that.",
+      "method": "Choose one permanent, lower-case ID based on a domain I control, use separate endings for test versions, and keep it the same everywhere.",
+      "prompt": "Three versions of a dog groomer's booking app should sit side by side on one phone: development, beta and the real one. It's Flutter. Set the bundle identifier on iOS and the application ID on Android to com.example.groomer for now (we'll swap in our own domain, since Google Play refuses com.example), with .dev and .beta added for the other two, and give each its own name and icon color. Which outside services need the new IDs?",
+      "use": "code",
+      "asks": [
+        "xcode says no profiles for com something were found",
+        "firebase asks for the android name of my project",
+        "two versions of my program on one phone at the same time",
+        "is the reversed web address in my project settings permanent",
+        "id already in use error when i upload to google play"
+      ]
+    },
+    {
+      "title": "Minimum OS version",
+      "aka": [
+        "Minimum SDK",
+        "Deployment target"
+      ],
+      "plain": [
+        "what is the oldest iPhone my app still runs on",
+        "can we drop Android 8",
+        "people with old phones can't find us in the store"
+      ],
+      "definition": "The oldest version of iOS, Android, Windows or macOS that an app will run on. Raising it lets developers use newer features and test less, but shuts out people with older devices.",
+      "sentence": "If we raise the minimum OS version to iOS 17, we lose about three percent of our users.",
+      "method": "Decide the oldest supported version from real usage numbers, list what dropping it would simplify, and tell affected users before the change.",
+      "prompt": "Should we raise the minimum OS version of our Android app from 8 to 10? Facts: 41,000 monthly users, 2.1 percent on 8 or 9, but those are mostly farm vets on rugged company phones who bring in 11 percent of the income. Dropping them saves about two days of testing per release. Give the case for and against in a short table, name the number that should settle it, and draft the notice those customers would get.",
+      "use": "chat",
+      "asks": [
+        "grandpa has an iphone 6 and it says not compatible with this device",
+        "should we stop supporting windows 7",
+        "android studio asks which api level to choose for a new project",
+        "how many customers would we lose if we require ios 17",
+        "your device is not supported by this version"
+      ],
+      "caution": "On Android, don't mix it up with the target SDK, the version the app is built and tested for."
+    },
+    {
+      "title": "Over-the-air update",
+      "aka": [
+        "OTA",
+        "OTA update",
+        "Hot code push"
+      ],
+      "plain": [
+        "fix the app without waiting for store approval",
+        "users get the new code next time they open it",
+        "update phones or devices from far away"
+      ],
+      "definition": "New code or content delivered straight to installed apps or devices over the internet. For phone apps it covers scripts, text and images; changes to the native part still need a normal store release.",
+      "sentence": "It's a typo in the JavaScript, so an over-the-air update will reach everyone by lunch.",
+      "method": "Send the fix to a small share of users first, watch for crashes, keep the previous version ready, and roll back automatically if startup fails.",
+      "prompt": "Set up over-the-air updates with EAS Update for our Expo app, which camp counselors use for attendance on slow mountain Wi-Fi. I want a staging and a production channel, a release to 10% first, and automatic return to the last good version if the app crashes at start. Download in the background and apply at the next launch, never in the middle of a roll call. Write down which kinds of change still need a store build.",
+      "use": "code",
+      "asks": [
+        "push a javascript fix to react native phones today",
+        "expo update without going through apple review",
+        "how do car makers send new software to parked cars",
+        "500 smart lamps need a patch and i cannot visit each home",
+        "correct a typo in my phone program tonight"
+      ],
+      "caution": "Store rules limit what may change this way. Do not use it to add features reviewers never saw.",
+      "listed": [
+        "https://developer.mozilla.org/docs/Glossary",
+        "https://clutch.co/resources/app-development-glossary-64-essential-terms"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Phones and tablets"
+        }
+      ]
+    },
+    {
+      "title": "Forced update",
+      "aka": [
+        "Mandatory update"
+      ],
+      "plain": [
+        "make everyone install the new version before they go on",
+        "old copies of the app must stop working",
+        "a screen that says you must update now"
+      ],
+      "definition": "Blocking an app until the user installs a newer version, because the old one is unsafe or no longer works with the server. A softer update prompt only suggests it and can be closed.",
+      "sentence": "Save the forced update for the security fix; for the new icons, a friendly reminder is enough.",
+      "method": "Let the server state the oldest allowed version, block only below that, explain why in one sentence, link to the store, and never lock out people offline.",
+      "prompt": "Version 3.1 of our insurance adjusters' app saves claims in the wrong currency, so nobody may keep using it. Build a forced update in React Native: at start and once an hour, ask /app-config for the minimum and recommended versions. Below minimum: a full-screen message with the reason and a store button, but unsent reports can still be uploaded. Below recommended: a banner people can close. No answer means carry on. Test 3.9.0 against 3.10.0.",
+      "use": "code",
+      "asks": [
+        "customers still use a two year old release and it breaks our server",
+        "block people on version 1 because of a security hole",
+        "the bank program will not let me in until i go to the store",
+        "how do i kill support for ancient installs",
+        "popup that cannot be skipped until they download the latest"
+      ]
+    },
+    {
+      "title": "In-app purchase",
+      "aka": [
+        "IAP",
+        "In-app billing"
+      ],
+      "plain": [
+        "sell extra features inside my phone app",
+        "let people pay for the pro version through the app store",
+        "buyers got a new phone and lost what they paid for"
+      ],
+      "definition": "Buying digital items, such as extra features or a subscription, through the app store's own payment system. The store takes a share. Apps should verify each purchase on a server and let buyers restore it on a new phone.",
+      "sentence": "Lessons in the app are an in-app purchase, but the printed workbook has to go through normal checkout.",
+      "method": "Sell the digital item through the store's payment system, verify each purchase on the server, and add a clear way to restore past purchases.",
+      "prompt": "Add one in-app purchase to our SwiftUI weather journal: a one-time \"Full history\" unlock. Use StoreKit 2. Show the price from the store, never a typed one. Handle bought, canceled, waiting for a parent's approval, and refunded. Include a Restore purchases button in settings. Verify the transaction before unlocking, and keep the unlock working offline. Give me a StoreKit configuration file and tests for all four outcomes.",
+      "use": "code",
+      "asks": [
+        "how much does apple take when i sell coins in my game",
+        "my kid spent 80 dollars on gems",
+        "restore the premium unlock on a new phone",
+        "can i use stripe to sell a subscription inside an iphone program",
+        "one time payment to remove the ads"
+      ],
+      "caution": "Rules on outside payment links differ by country and change often. Check the current store policy.",
+      "listed": [
+        "https://clutch.co/resources/app-development-glossary-64-essential-terms"
+      ]
+    },
+    {
+      "title": "Crash-free rate",
+      "aka": [
+        "Crash-free users",
+        "Crash-free sessions"
+      ],
+      "plain": [
+        "how many people use the app without it closing on them",
+        "is 99 percent good or bad for stability",
+        "one number that says how stable this release is"
+      ],
+      "definition": "The share of users, or of sessions, that went without a crash in a given period. Teams often aim well above 99 percent, because with many users even half a percent means thousands of failures.",
+      "sentence": "The crash-free rate dropped from 99.8 to 98.9 after the release, so pause the rollout and look at the new reports.",
+      "method": "Report the share of sessions without a crash per release and device type, compare it with the previous version, and list the top causes.",
+      "prompt": "Is this crash-free rate good enough to go from 10 to 100 percent of users? Version 5.4: 99.2 percent of sessions, 96.8 percent of users, 6,200 sessions in two days. Version 5.3: 99.7 and 98.9, over 300,000 sessions. Nearly all the new crashes happen on one tablet when the camera opens. Why do users and sessions give such different numbers, are two days enough, and what would you decide? Give me one sentence to post to the team.",
+      "use": "chat",
+      "asks": [
+        "what is a normal stability score for a phone game",
+        "firebase shows 98.7 and my boss asks if that is ok",
+        "did our last release make things worse for android people",
+        "how many visits ended with the program suddenly closing",
+        "stability target before we roll out to everybody"
+      ]
+    },
+    {
+      "title": "Symbolication",
+      "aka": [
+        "Crash symbolication"
+      ],
+      "plain": [
+        "the crash report shows only numbers and not function names",
+        "turn 0x0045f2 into a line in my code",
+        "make an error from a user's phone readable"
+      ],
+      "definition": "Turning the raw memory addresses in a crash report back into function names and line numbers. It needs the symbol file saved from exactly that build or, for obfuscated Android code, its mapping file.",
+      "sentence": "I can't read this crash because symbolication failed: somebody forgot to upload the debug symbols for build 812.",
+      "method": "Save and upload the symbol files for every released build automatically, and stop the release if they are missing.",
+      "prompt": "Every crash from our Mac accounting app looks like \"0x00000001045f2a10 Ledger + 403984\", which helps nobody. Set up symbolication. First show me how to decode this one by hand with atos and the dSYM file. Then change our GitHub Actions release job so each dSYM goes to Sentry, and the job stops if the upload fails.",
+      "use": "code",
+      "asks": [
+        "xcode crash log is full of hex and i cannot tell where it died",
+        "missing dsym warning in firebase",
+        "upload the mapping file so google play shows real method names",
+        "tester sent me a crash log nobody can understand",
+        "stack trace says unknown on every row"
+      ]
+    },
+    {
+      "title": "Application not responding",
+      "aka": [
+        "ANR",
+        "App hang",
+        "UI freeze"
+      ],
+      "plain": [
+        "the app freezes and the phone asks whether to wait or close it",
+        "nothing happens when I tap because it is busy",
+        "the screen locks up while it loads a file"
+      ],
+      "definition": "Android's warning when an app has not reacted to touches for about five seconds, usually because slow work is blocking the main thread that draws the screen. The same freeze on iPhones is called a hang.",
+      "sentence": "We're getting an ANR on cheap phones, because the whole catalog loads on the main thread.",
+      "method": "Move file, network and database work off the thread that draws the screen, show progress, and log any freeze longer than a second.",
+      "prompt": "Baggage staff tap \"Load flight\" and our Android app freezes; some see the \"Application not responding\" message. The Play Console trace shows the main thread waiting in SQLiteDatabase.query, called by FlightListFragment.onResume. Explain that in two sentences. Move the query to a coroutine with Room, show the previous list with a thin progress bar while it loads, and cancel when the user leaves. Switch on StrictMode in debug builds so this can't sneak back in.",
+      "use": "code",
+      "asks": [
+        "android popup says my program isn't responding close or wait",
+        "the button stays pressed and the phone does nothing for ten seconds",
+        "my program goes white while it downloads pictures",
+        "google play console warns about freezes",
+        "spinner stops spinning when i read the database"
+      ],
+      "source": "https://developer.android.com/topic/performance/anrs/diagnose-and-fix-anrs",
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Errors, crashes and slowdowns"
+        }
+      ]
+    },
+    {
+      "title": "Emulator and simulator",
+      "aka": [
+        "Emulator",
+        "Simulator",
+        "Android emulator",
+        "iOS simulator"
+      ],
+      "plain": [
+        "a pretend phone on my computer screen",
+        "test my app without owning ten devices",
+        "see how it looks on a small phone I don't have"
+      ],
+      "definition": "Virtual phones that run on a computer for testing apps. Android's emulator copies the phone's hardware and system; Apple's simulator only imitates iOS on a Mac, so speed, camera and some features can differ from a real phone.",
+      "sentence": "It's smooth on the simulator and choppy on a real phone, so stop testing on your fast laptop only.",
+      "method": "Test on several virtual screen sizes and system versions, then repeat the important steps on at least one real device.",
+      "prompt": "Write test-devices.sh: boot an Android emulator, then an iOS simulator, install our Flutter app for ice rink drivers on each, run the integration tests, and save a screenshot of every main screen. If a virtual device is missing, print the command that creates it. At the end, list what these runs can't prove, such as Bluetooth and battery use.",
+      "use": "code",
+      "asks": [
+        "can i try my iphone program without buying an iphone",
+        "android studio virtual pixel is terribly slow",
+        "how do i fake gps location while testing",
+        "will the camera work in the fake phone",
+        "preview my layout on a tablet i do not own"
+      ],
+      "listed": [
+        "https://en.wikipedia.org/wiki/Glossary_of_computer_science",
+        "https://clutch.co/resources/app-development-glossary-64-essential-terms"
+      ]
+    },
+    {
+      "title": "Code obfuscation",
+      "aka": [
+        "Obfuscation"
+      ],
+      "plain": [
+        "make my program hard for others to copy or read",
+        "scramble the names in the code before shipping",
+        "can people see my source in the app they download"
+      ],
+      "definition": "Rewriting code before release so it still works but is hard for people to read, for example by replacing names with single letters. It slows down copying and snooping, but it does not protect secrets.",
+      "sentence": "Turn on code obfuscation if you want, but the API key has to come out of the app first.",
+      "method": "Scramble names and strip debug information in release builds only, keep the mapping file for crash reports, and move real secrets to the server.",
+      "prompt": "Turn on code obfuscation with R8 for the release build of our door lock app (Kotlin, Gradle). We use Gson and Retrofit, so write the keep rules for data classes that are read by name. Save mapping.txt with every release. Then open our finished APK with jadx and tell me what a stranger could still read, especially keys and server addresses.",
+      "use": "code",
+      "asks": [
+        "someone decompiled my android game and stole it",
+        "proguard renamed everything to a and b",
+        "stop rivals from reading my javascript",
+        "is it possible to hide my api password in the shipped program",
+        "protect unity game from being cracked"
+      ]
+    },
+    {
+      "title": "Desktop app",
+      "aka": [
+        "Desktop application",
+        "Desktop program"
+      ],
+      "plain": [
+        "a program you install on a computer instead of opening in the browser",
+        "turn my website into something with its own window",
+        "software for Windows and Mac"
+      ],
+      "definition": "A program installed on a computer that runs in its own window and can use files, printers and other hardware directly. Some are native; others wrap web pages in a small browser, as Electron does.",
+      "sentence": "The courthouse lobby has terrible Wi-Fi, so a desktop app that keeps its own data is safer than a website.",
+      "method": "Give the program its own window, keyboard shortcuts, offline data and normal file open and save, and remember window size and position.",
+      "prompt": "Should our stage lighting planner become a desktop app or stay a website? Stage hands use it backstage on old Windows laptops, often offline, open 200 MB plan files and print on large paper. Compare Electron, Tauri and an installable web app for a team of two who know TypeScript: download size, memory, file access, printing, updates. Recommend one, and name the first thing to build to find out whether you're wrong.",
+      "use": "chat",
+      "asks": [
+        "should i build with electron or tauri",
+        "i want to sell software people download and double click",
+        "our cashier needs something that works without internet and prints",
+        "how do i make an exe from my python script",
+        "my photo tool should open local folders directly"
+      ]
+    },
+    {
+      "title": "System tray app",
+      "aka": [
+        "Menu bar app",
+        "Tray app"
+      ],
+      "plain": [
+        "a tiny program with just an icon next to the clock",
+        "runs all day without a window",
+        "small symbol in the top bar of my Mac"
+      ],
+      "definition": "A small program that keeps running with only an icon near the clock on Windows or in the menu bar on a Mac. Clicking the icon opens a short menu or panel instead of a full window.",
+      "sentence": "Make it a system tray app, since all they need is one click to see whether the studio is free.",
+      "method": "Show the current state in a simple icon, put the main actions in a short menu, start quietly at login if allowed, and include Quit.",
+      "prompt": "Radio hosts need to see, from any program, whether the microphone is live. Write a system tray app with Tauri 2 for Windows and macOS: a gray ring for off, a filled red dot for on air, readable in light and dark bars. It checks http://studio.local/status every second. The menu shows who is on air, \"Open schedule\", \"Start at login\" and Quit. No main window. What does the icon show when the studio can't be reached?",
+      "use": "code",
+      "asks": [
+        "like how dropbox and discord hide near the clock",
+        "closing the window should not quit my music player",
+        "show battery percent up by the clock on my mac",
+        "how do i keep my reminder tool running in the background",
+        "right click the little symbol to get exit"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Systems, apps and updates"
+        }
+      ]
+    },
+    {
+      "title": "Application menu",
+      "aka": [
+        "Menu bar",
+        "Native menu"
+      ],
+      "plain": [
+        "the file and edit words at the top of a program",
+        "where people look for save and print and quit",
+        "add keyboard shortcuts people can find"
+      ],
+      "definition": "The File, Edit, View and similar menus of a desktop program, at the top of the screen on a Mac and usually at the top of the window on Windows and Linux. It lists the commands and their keyboard shortcuts.",
+      "sentence": "If Undo isn't in the application menu, half our volunteers will never find it.",
+      "method": "List every main command in standard top menus, use each system's usual names, order and shortcuts, and gray out what cannot be used now.",
+      "prompt": "Our Electron app for planning theater rehearsals still ships with the default application menu, including Reload and Developer Tools. Build a proper one: File, Edit, Scene, View, Help, plus the app-name menu on macOS. Save uses Cmd+S on a Mac and Ctrl+S elsewhere. Scene commands stay gray until a scene is selected. Keep the menu in its own file, build it from one list of commands, and test that no shortcut is used twice.",
+      "use": "code",
+      "asks": [
+        "users cannot find where to export in my electron program",
+        "put undo and copy and paste in the usual spot",
+        "about and preferences belong under the program name on mac",
+        "why does ctrl s not do anything in my program",
+        "that row of words at the top where help is"
+      ],
+      "listed": [
+        "https://www.nngroup.com/articles/ui-elements-glossary",
+        "https://ui.shadcn.com/docs/components"
+      ]
+    },
+    {
+      "title": "Global hotkey",
+      "aka": [
+        "System-wide shortcut",
+        "Global shortcut"
+      ],
+      "plain": [
+        "a key combination that works even when another program is open",
+        "press two keys anywhere to start recording",
+        "call up my tool without touching the mouse"
+      ],
+      "definition": "A key combination that triggers your program even while another one is in use. Two programs can want the same combination, so it should be unusual and easy to change.",
+      "sentence": "The stenographers' hands never leave the keyboard, so give them a global hotkey to mark a passage.",
+      "method": "Register one unusual key combination, let the user change it, say clearly when it is already taken, and release it when the program closes.",
+      "prompt": "In the courtroom, a stenographer types in one program while ours records the sound. Add a global hotkey to our Electron app, Ctrl+Shift+M at first, that drops a time marker without taking focus from the other window. Show a short visual sign, but play no sound. People can record another combination in the settings, and taken ones are refused.",
+      "use": "code",
+      "asks": [
+        "start a screenshot from inside any game",
+        "mute my microphone with one press while in a meeting window",
+        "my shortcut clashes with spotify",
+        "open my notes with ctrl shift space no matter what is on screen",
+        "how does alfred or raycast pop up instantly"
+      ]
+    },
+    {
+      "title": "Frameless window",
+      "aka": [
+        "Borderless window"
+      ],
+      "plain": [
+        "remove the bar with the close button at the top",
+        "a program that is only my design with no edges",
+        "how can people move it if there is no top bar"
+      ],
+      "definition": "A program window without the standard title bar and border, so the design can fill all of it. You then have to rebuild dragging, resizing and the close button yourself.",
+      "sentence": "The frameless window looks great, but nobody can move it until you mark a drag area.",
+      "method": "Remove the standard frame but keep dragging, resizing, double-click to maximize and working close buttons in the place each system expects.",
+      "prompt": "Black panel, big white digits, nothing else: a floating timer for the screen at a marathon finish line. Build it in Electron as a frameless window that stays on top. The whole panel is the drag area, but its two buttons must stay clickable. Keep resizing from the edges, remember the position, and bring the timer back into view if its monitor was unplugged.",
+      "use": "code",
+      "asks": [
+        "how does spotify get rid of the white windows strip on top",
+        "electron window without borders cannot be dragged",
+        "i want a round floating clock on the desktop",
+        "custom minimize and close icons in my own colors",
+        "splash screen with no outline around it"
+      ]
+    },
+    {
+      "title": "Graphical user interface",
+      "aka": [
+        "GUI"
+      ],
+      "plain": [
+        "windows and buttons instead of typing commands",
+        "give my script something people can click",
+        "a version for those who are scared of the black screen"
+      ],
+      "definition": "A way to control a program with windows, buttons, menus and a pointer instead of typed commands. It shows people what is possible, while a command line is quicker to repeat and automate.",
+      "sentence": "The script works, but Philippa won't touch a terminal, so it needs a simple graphical user interface.",
+      "method": "Put the few common actions on screen with plain labels, hide rare options, show progress and results, and explain errors in everyday words.",
+      "prompt": "My Python script resize_labels.py takes a folder, a width and an output format, and only I can use it. Put a graphical user interface on it with PySide6 for the people who pack our hot sauce: drop a folder in, pick one of three sizes by picture, press one button, see a progress bar and then \"48 labels ready\". Keep the command line version working by sharing the same function. Errors read like \"This file is not a picture\".",
+      "use": "code",
+      "asks": [
+        "my dad cannot use a command prompt",
+        "how do i add a screen with a start button to my python script",
+        "tkinter or qt for my small tool",
+        "coworkers want to click and not type",
+        "make a form for my backup script so the office can use it"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Systems, apps and updates"
+        }
+      ]
+    },
+    {
+      "title": "Installer",
+      "aka": [
+        "Setup program",
+        "Setup package"
+      ],
+      "plain": [
+        "the file you double-click to put a program on the computer",
+        "how do I give my software to people who are not technical",
+        "the window where I press next until it is done"
+      ],
+      "definition": "A file that puts a program on a computer: it copies the files, creates shortcuts and registers a way to uninstall. Windows programs often come as .exe or .msi files, Mac programs as .pkg or .dmg files.",
+      "sentence": "Send them the installer, not the zip file, otherwise half of them will run it straight from Downloads.",
+      "method": "Install for the current user without admin rights where possible, create a shortcut, offer a clean uninstall, and keep the user's data on updates.",
+      "prompt": "Build a Windows installer with Inno Setup for our kennel accounting program, a .NET desktop app of 80 MB. One page only: language, English or Spanish, and Install. No admin rights. Updates keep the database in AppData. Uninstalling removes everything else and asks once about the data. It must also run silently for IT departments. Give me the .iss file and six things to test on a fresh virtual machine.",
+      "use": "code",
+      "asks": [
+        "how do i make a setup exe with inno setup",
+        "the customer should not have to copy files by hand",
+        "which is better msi or dmg",
+        "i want a desktop shortcut created when they add my tool",
+        "leftovers stay on the pc after uninstalling"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Systems, apps and updates"
+        }
+      ]
+    },
+    {
+      "title": "Code signing",
+      "aka": [
+        "App signing"
+      ],
+      "plain": [
+        "stop the warning that says unknown publisher",
+        "prove this program really comes from us",
+        "why does my Mac refuse to open the app"
+      ],
+      "definition": "Adding a digital signature to a program that shows who published it and that nobody changed it since. Systems warn about unsigned programs; Apple also expects an automatic check, called notarization, for Mac apps sold outside its store.",
+      "sentence": "Without code signing, Windows shows a blue warning, and half of our customers stop right there.",
+      "method": "Sign every released file in the build pipeline, keep the private key in protected storage, add a timestamp, and verify the result before publishing.",
+      "prompt": "Customers of our label program see \"Windows protected your PC\", and on a Mac it won't open at all. Explain what code signing a small company needs for each system, how long approval takes and roughly what it costs, and mark the figures I should check. Then add signing and Apple's notarization to our electron-builder setup in GitHub Actions, with keys only in secrets, and a last step that verifies both files.",
+      "use": "code",
+      "asks": [
+        "windows protected your pc message scares my customers",
+        "app is damaged and cannot be opened on mac",
+        "do i need to buy a certificate for my exe",
+        "smartscreen blocks my download",
+        "notarize my mac program for apple"
+      ],
+      "caution": "Guard the signing key. Whoever has it can publish harmful software in your name."
+    },
+    {
+      "title": "Auto-update",
+      "aka": [
+        "Automatic update",
+        "Self-update"
+      ],
+      "plain": [
+        "the program gets the new version by itself",
+        "nobody installs my fixes unless I remind them",
+        "download quietly and restart later"
+      ],
+      "definition": "A program's ability to find, download and install its own new versions. Good ones check the signature, wait for a convenient moment to restart, and can return to the old version if something breaks.",
+      "sentence": "Since we added auto-update, Renzo no longer drives out to the container office with a USB stick.",
+      "method": "Check for new versions in the background, verify the signature, install at the next restart, never interrupt work, and release to a few users first.",
+      "prompt": "Add auto-update to the Tauri program on the 30 check-in desks of our storm shelters. It must never restart during opening hours: download in the background, install at the next start or after 2 a.m. Verify the signature, keep the last version for going back, and roll out to two desks for three days first. Write the release script and the update file our server has to offer. What happens to a desk that has been switched off for six months?",
+      "use": "code",
+      "asks": [
+        "customers still run last years copy of my tool",
+        "how does chrome always stay current without asking",
+        "electron program should fetch fixes from github",
+        "ask to restart when a newer build is ready",
+        "i do not want to email a new setup file every month"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Systems, apps and updates"
+        }
+      ]
+    },
+    {
+      "title": "ANSI escape code",
+      "aka": [
+        "ANSI escape sequence",
+        "ANSI color code"
+      ],
+      "plain": [
+        "make words red or green in the terminal",
+        "weird characters like [31m in my log file",
+        "move the cursor and redraw the progress line"
+      ],
+      "definition": "A short sequence of hidden characters that tells a terminal to change color, move the cursor or clear a line instead of printing text. Red, for example, starts with ESC[31m and ends with ESC[0m.",
+      "sentence": "Those odd [32m bits in the log are ANSI escape codes, so switch colors off when the output goes to a file.",
+      "method": "Color only what matters, never rely on color alone, reset after each use, and switch it off when output goes to a file or NO_COLOR is set.",
+      "prompt": "Color our Go command-line tool that tests door locks, with one small file of ANSI escape codes and no library. Passed in green with a check mark, failed in red with a cross, skipped in gray, plus one progress line that rewrites itself. Turn it all off if the output isn't a terminal or NO_COLOR is set. Always reset, even after Ctrl+C.",
+      "use": "code",
+      "asks": [
+        "my python print shows green text on my pc but junk on windows",
+        "how do i make a warning yellow in bash",
+        "strip the colors out of my jenkins output",
+        "progress bar prints a hundred rows when i want it to stay on one",
+        "what does backslash 033 mean"
+      ]
+    }
+  ]
+}

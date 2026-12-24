@@ -1,0 +1,722 @@
+{
+  "topic": "Segments, cohorts and funnels",
+  "art": "funnel",
+  "entries": [
+    {
+      "title": "Segment rule",
+      "aka": [
+        "Segment definition",
+        "Segment criteria"
+      ],
+      "plain": [
+        "who exactly counts as being in this group",
+        "the conditions someone must meet to go on the list",
+        "how to pick the same people again next month"
+      ],
+      "definition": "The exact, testable conditions that put someone in a group, such as two or more orders in the last 90 days. Written down, they let anyone rebuild the same group later.",
+      "sentence": "Send me the segment rule along with the count, because last quarter three people had three versions of \"regular\".",
+      "method": "Define each group with testable conditions, including a time window, a threshold and exclusions, and apply them the same way every time the group is counted.",
+      "prompt": "\"Regular\" means something different to everyone at our second-hand uniform shop. Write one segment rule I can test in a spreadsheet, with a time window, a minimum number of orders and the exclusions. Then show how it treats three cases: a parent with two orders in August, a school with one $900 order, and an employee who used the staff code five times.",
+      "use": "chat",
+      "asks": [
+        "my coworker pulled a different number of loyal shoppers than i did",
+        "what makes a buyer a vip in our reports",
+        "which clients should get the thank you card and which not",
+        "nobody agrees on what inactive means at our gym"
+      ]
+    },
+    {
+      "title": "Overlapping segments",
+      "aka": [
+        "Non-exclusive segments",
+        "Overlapping groups"
+      ],
+      "plain": [
+        "one person sits in two groups at once",
+        "the group numbers add up to more than everybody",
+        "lists that share some of the same people"
+      ],
+      "definition": "Groups with members in common, such as weekend shoppers and gift buyers, so one person can appear in both. Their counts add up to more than the real total and cannot simply be summed.",
+      "sentence": "Those are overlapping segments, so please don't put them in a pie chart that pretends to reach 100 percent.",
+      "method": "Check whether the groups share members, then show the count in each, the count in more than one, and the true total without repeats.",
+      "prompt": "A mobile clinic saw 410 patients. Its report lists 260 seniors, 190 people with diabetes and 90 who needed an interpreter, which sums to 540, and a donor thinks we made a mistake. Explain in two sentences why these are overlapping segments. Then draft a table with each group as a share of 410 and a footnote that stops readers from adding the rows.",
+      "use": "chat",
+      "asks": [
+        "why do my customer types total 130 percent",
+        "some parents at the school are also teachers there",
+        "the same subscriber got our newsletter twice from two mailings",
+        "categories sum to 690 but we only have 500 clients"
+      ]
+    },
+    {
+      "title": "Acquisition cohort",
+      "aka": [
+        "Signup cohort",
+        "Join-month cohort",
+        "Start cohort"
+      ],
+      "plain": [
+        "everyone who joined in the same month, followed together",
+        "group people by when they first bought",
+        "do newer customers stay as long as older ones"
+      ],
+      "definition": "People grouped by when they first bought, joined or signed up, such as everyone who started in March. Following each group over time shows whether newer starters stay better or worse than earlier ones.",
+      "sentence": "The May acquisition cohort came from the trade fair, and half of them never placed a second order.",
+      "method": "Group people by the month they started, follow each group for the same number of months, and compare the groups at equal ages.",
+      "prompt": "Write a PostgreSQL query for a library app. Table loans has member_id, loan_date and branch. Put each member in an acquisition cohort by the month of their first loan, then count distinct members active in months 0, 1, 2 and 3 after it. Return one row per cohort: cohort_month, cohort_size, m0, m1, m2, m3. A member who borrows from two branches counts once. Add a test with four members and the expected result.",
+      "use": "code",
+      "asks": [
+        "did the folks who came in january stick around better than the summer crowd",
+        "are this year's subscribers worse than last year's",
+        "compare members by registration date",
+        "the spring promo brought lots of buyers but did they last"
+      ]
+    },
+    {
+      "title": "Behavioral cohort",
+      "aka": [
+        "Action-based cohort",
+        "Cohort by behavior"
+      ],
+      "plain": [
+        "group people by something they did early on",
+        "do users who try this feature stay longer",
+        "compare people who took an action with those who did not"
+      ],
+      "definition": "People grouped by something they did, such as finishing a profile in the first week, and then followed over time. It differs from grouping people only by the date they joined.",
+      "sentence": "Build a behavioral cohort of people who invited a friend in week one, and put their renewals beside everyone else's.",
+      "method": "Group people by whether they took a chosen action early on, compare later results for both groups, and list other explanations for any gap.",
+      "prompt": "Of 300 new students at our tutoring service, 90 booked a second lesson within seven days, and 63 of those were still learning after three months. Among the other 210, also 63 were. Treat the early bookers as a behavioral cohort. Work out both retention rates, then argue against me: give three reasons the quick booking may not be the cause, and design one small test that would settle it.",
+      "use": "chat",
+      "asks": [
+        "kids who came to the summer camp seem to renew more",
+        "does uploading a photo in the first week matter",
+        "buyers who called support, are they still with us",
+        "which early habit do our best players have in common"
+      ],
+      "caution": "People who choose an action already differ from the rest, so a better result does not prove the action caused it."
+    },
+    {
+      "title": "Cohort triangle",
+      "aka": [
+        "Retention triangle",
+        "Cohort grid"
+      ],
+      "plain": [
+        "a grid with start months down the side and months later across",
+        "the table with steps missing in the bottom right corner",
+        "see how many from each month are still here"
+      ],
+      "definition": "A grid with each starting month as a row, months since the start across the top, and the share still active in each cell. Newer rows have fewer cells, which gives it the shape.",
+      "sentence": "Read the cohort triangle down the month-one column first, because that's where the new welcome call should show up.",
+      "method": "Arrange starting groups in rows and time since start in columns, show the share remaining in each cell, and leave future cells blank.",
+      "prompt": "Lay out a cohort triangle for a seed packet club from these counts. January: 80 joined, then 48, 40 and 36 active in months 1 to 3. February: 100 joined, then 65 and 55. March: 120 joined, then 84. Show each cell as a percentage of its starting group, keep future cells blank instead of zero, and add a row with averages weighted by group size. Then tell me in two sentences whether first-month retention is improving.",
+      "use": "chat",
+      "asks": [
+        "how do i read that staircase our analyst sent me",
+        "half of it is empty, did something break",
+        "layout for tracking whether january sign ups came back in february and march",
+        "which rows are getting greener in this heat table of members"
+      ]
+    },
+    {
+      "title": "Cohort layer cake",
+      "aka": [
+        "Layer cake chart",
+        "Stacked cohort chart"
+      ],
+      "plain": [
+        "stacked colored bands showing which year our customers came from",
+        "how much of today's sales still comes from older clients",
+        "a hill made of layers, one for each starting year"
+      ],
+      "definition": "A stacked area chart in which each band is one starting group, such as customers who joined in 2023. It shows how much of every period's total still comes from earlier groups.",
+      "sentence": "On the layer cake chart, the oldest band has barely thinned in three years, which is why the bank liked our numbers.",
+      "method": "Stack each period's total by starting group, oldest at the bottom, so readers can see how much earlier groups still contribute.",
+      "prompt": "With Python, pandas and matplotlib, read revenue.csv (customer_id, order_date, amount) and draw a cohort layer cake. Group customers by the year of their first order, put months on the x axis, and stack monthly revenue with the oldest group at the bottom. Label each band at its right edge instead of using a legend. Before plotting, compare the stacked totals with plain monthly totals and raise an error if they differ by more than one cent.",
+      "use": "code",
+      "asks": [
+        "are we living off people who found us in 2021",
+        "revenue is up but is it all from brand new folks",
+        "picture for investors that shows old accounts keep paying",
+        "what part of this month's rides comes from last year's sign ups"
+      ]
+    },
+    {
+      "title": "Immature cohort",
+      "aka": [
+        "Unfinished cohort"
+      ],
+      "plain": [
+        "this group is too new to judge yet",
+        "they only joined last month so of course the number is low",
+        "wait before comparing recent people with older ones"
+      ],
+      "definition": "A recent starting group that has not had enough time to show its later results. Its low figures may only mean it is early, so compare it at an equal age or leave it out.",
+      "sentence": "Gray out the last two rows, they're immature cohorts, and somebody will panic if we leave them in.",
+      "method": "Mark every group too recent for the measure, compare groups only at equal ages, and give the date when each will be ready to judge.",
+      "prompt": "Is our recent work really this bad? Share of camping stove buyers who bought again within 12 months, by quarter of first purchase: Q1 last year 41 percent, Q2 39, Q3 28, Q4 17, Q1 this year 6. Today is April 15. Point out every immature cohort, give the date each can be judged, and suggest a fairer comparison at the same age.",
+      "use": "chat",
+      "asks": [
+        "november buyers look terrible but it is only december",
+        "is it fair to rate the latest class against last year's",
+        "our repeat rate falls off a cliff at the right side of the table",
+        "when can i trust the repeat rate of the fall crowd"
+      ]
+    },
+    {
+      "title": "Day N retention",
+      "aka": [
+        "D1, D7 and D30 retention",
+        "D7 retention",
+        "N-day retention",
+        "Classic retention"
+      ],
+      "plain": [
+        "how many people come back exactly one week later",
+        "share of new users active on one particular day after joining",
+        "the numbers app makers quote for day one, seven and thirty"
+      ],
+      "definition": "The share of a starting group that is active on exactly one given day after joining, such as day 7. Someone who returns on days 6 and 8 but not on day 7 is not counted.",
+      "sentence": "Our D7 retention is 21 percent, but by day 30 it's down to 6, so the first month needs work.",
+      "method": "Calculate the share of each starting group active on exactly the chosen day, leave out people who joined too recently, and show the counts.",
+      "prompt": "Check my understanding of day N retention with a tiny log. Day 0 is the install day. Kwame opened the app on days 0, 1 and 7. Tuyet: days 0, 6 and 8. Freya: days 0, 1, 2, 7 and 30. Hector: day 0 only. Work out D1, D7 and D30, list who counts each time, and explain why somebody who came back twice is missing from D7.",
+      "use": "chat",
+      "asks": [
+        "what percent of players open the game again the next morning",
+        "investor asked for our d7 and i have no idea",
+        "they download it, then do they return after a month",
+        "how is the comeback rate on the thirtieth calculated"
+      ],
+      "caution": "Tools differ on whether the join day is day 0 or day 1, which shifts every figure; say which you use.",
+      "source": "https://amplitude.com/docs/api/content/analytics/charts/retention-analysis/retention-analysis-interpret"
+    },
+    {
+      "title": "Rolling retention",
+      "aka": [
+        "Unbounded retention"
+      ],
+      "plain": [
+        "came back on that day or any day after it",
+        "how many people have not left for good",
+        "count someone as kept if they ever return later"
+      ],
+      "definition": "The share of a starting group active on a given day or on any later day. It is at least as high as the exact-day figure, and it can rise as absent people return.",
+      "sentence": "For a tax app, rolling retention makes more sense, since nobody opens the thing on exactly day 30.",
+      "method": "Count someone as retained if they were active on the chosen day or any time after it, and show the exact-day figure beside it.",
+      "prompt": "In my Google Sheet, the Visits tab has one row per visit: user ID in column A, join date in B, visit date in C. I want rolling retention for day 14: everyone whose latest visit came 14 or more days after joining, divided by everyone who joined at least 14 days ago. Give me the formulas step by step, with one line on each. Then show the result for three invented users, including one who joined yesterday and must not be counted.",
+      "use": "chat",
+      "asks": [
+        "people skip a week and then show up again, are they lost",
+        "our hikers only log in on weekends so daily numbers look awful",
+        "fraction of guests still around after two weeks or more",
+        "why does an old figure climb when nobody new has joined"
+      ],
+      "caution": "Never set it beside another product's exact-day figure; this way of counting alone pushes the number up.",
+      "source": "https://amplitude.com/docs/api/content/analytics/charts/retention-analysis/retention-analysis-interpret"
+    },
+    {
+      "title": "Period since start",
+      "aka": [
+        "Months since signup",
+        "Time since signup",
+        "Relative period"
+      ],
+      "plain": [
+        "count time from each person's own first day",
+        "month one means the first month for everybody",
+        "line people up by age instead of by calendar date"
+      ],
+      "definition": "Time counted from each person's own starting date instead of from the calendar, so month 1 is the first month for everyone. It lets people who started at different times be compared at the same age.",
+      "sentence": "Swap the calendar months for months since signup, and the two launches suddenly line up.",
+      "method": "Replace calendar dates with the time elapsed since each person or item started, label the first period clearly, and compare everything at equal ages.",
+      "prompt": "Column A holds the date each member joined our boxing gym and column B the date of a visit. Write one formula, for Excel and Google Sheets, that returns the period since start in whole months: a person who joined on January 20 stays in month 0 through February 19 and enters month 1 on February 20. Try it on someone who joined January 31 with visits on February 28, March 30 and March 31, and explain any odd result.",
+      "use": "chat",
+      "asks": [
+        "some joined our gym in may, others in november, who is doing better",
+        "how do i turn two dates into week 1, week 2, week 3",
+        "seedlings went into the ground weeks apart, which variety grows faster",
+        "new hires began in june, august and october, how is each progressing"
+      ]
+    },
+    {
+      "title": "Step conversion rate",
+      "aka": [
+        "Stage-by-stage conversion",
+        "Step-to-step conversion"
+      ],
+      "plain": [
+        "of those who got this far, how many went on",
+        "percent moving from one stage to the next",
+        "which part of the process works well and which does not"
+      ],
+      "definition": "The share of people who move from one step of a process to the next. The base is everyone who reached the previous step, not everyone who started.",
+      "sentence": "Forget the overall number for now; the step conversion rate from trial to paid is what the new pricing should change.",
+      "method": "For every step, divide the people who reached it by those who reached the previous step, and show counts beside the percentages.",
+      "prompt": "Our electric cargo bike page had 2,000 visitors. 1,200 started the test ride form, 900 finished it, 720 turned up and 180 bought a bike. Make a table with the step conversion rate and the rate from the very first step side by side. Which step loses the most people, which loses the largest share, and why are those two different answers?",
+      "use": "chat",
+      "asks": [
+        "720 showed up for a test ride and only 180 paid",
+        "how many applicants pass from phone call to interview",
+        "everyone fills the cart but the payment page scares them",
+        "percentages at each point in our hiring pipeline"
+      ]
+    },
+    {
+      "title": "Drop-off point",
+      "aka": [
+        "Biggest drop-off",
+        "Funnel leak"
+      ],
+      "plain": [
+        "the exact place where most people give up",
+        "where do we lose them along the way",
+        "they start but do not finish, at which screen"
+      ],
+      "definition": "The step in a process where the largest share of people stop and go no further. It shows where to look first, but not why they left.",
+      "sentence": "The drop-off point is the page that asks for a phone number, and frankly I'd leave there too.",
+      "method": "Find the step that loses the largest share of people, then list likely reasons and a quick way to check each one.",
+      "prompt": "People sign up for a library app but never borrow anything. Last month: 1,400 accounts created, 1,260 emails confirmed, 504 library cards linked, 430 searches made, 390 loans. Find the drop-off point and show the arithmetic. Then list four possible reasons at that step, each with a check we could finish this week without a developer.",
+      "use": "chat",
+      "asks": [
+        "visitors begin the application and vanish",
+        "customers abandon the cart before paying",
+        "listeners quit my course around lesson three",
+        "something on page two of the form makes everyone close the tab"
+      ]
+    },
+    {
+      "title": "Funnel completion window",
+      "aka": [
+        "Conversion window for a funnel",
+        "Time allowed to convert"
+      ],
+      "plain": [
+        "how many days someone has to finish and still count",
+        "the deadline used when counting who bought in the end",
+        "how long do we wait before calling it a no"
+      ],
+      "definition": "The time people have to finish all the steps and still be counted as converted, such as 7 or 30 days from the first step. A longer limit raises the rate without anyone behaving differently.",
+      "sentence": "Both teams use the same events, but one has a 24-hour funnel completion window and the other has 30 days.",
+      "method": "Fix one time limit for finishing the process, count only people who had that long, and show how the rate changes with a shorter limit.",
+      "prompt": "Office chairs are rarely an impulse buy. Of our eventual buyers, 60 percent pay within 2 days of their first visit, 85 percent within 14 days and 96 percent within 45. The analytics tool is set to a funnel completion window of 1 day. Explain what that hides, recommend a better setting, and tell me how long to wait before judging last week's visitors.",
+      "use": "chat",
+      "asks": [
+        "she looked in march and paid in june, does that sale count",
+        "one report says 4 percent bought and another says 9",
+        "our furniture shoppers think for weeks before ordering",
+        "the tool only credits purchases made within an hour"
+      ]
+    },
+    {
+      "title": "Time to convert",
+      "aka": [
+        "Days to purchase",
+        "Time to purchase",
+        "Time to conversion"
+      ],
+      "plain": [
+        "how long from first look to finally paying",
+        "how many days do buyers usually need to decide",
+        "slow deciders and fast deciders, what is typical"
+      ],
+      "definition": "How long people take to get from the first step to the last, such as from first visit to payment. It is usually reported as a median, because a few very slow people stretch the average.",
+      "sentence": "Median time to convert is six days, so a reminder on day three isn't pushy, it's about halfway.",
+      "method": "Measure the time from first step to last for each person, report the median and the range, and count those who have not finished.",
+      "prompt": "Days from first inquiry to signed order for a puppet maker's last nine commissions: 3, 4, 4, 6, 7, 9, 12, 30, 105. Report time to convert as an average and as a median. Which one belongs in a reply to a theater that asks how long clients usually take? Draft that one-sentence reply.",
+      "use": "chat",
+      "asks": [
+        "clients ask for a quote and then go silent for weeks",
+        "does it take a month before someone signs with us",
+        "when should i stop chasing a lead that has not answered",
+        "average is 20 days but most seem to say yes in a week"
+      ],
+      "caution": "People who have not finished yet are missing from the figure, so recent months can look faster than they are."
+    },
+    {
+      "title": "Path analysis",
+      "aka": [
+        "User flow analysis",
+        "Path exploration"
+      ],
+      "plain": [
+        "what do people click just before they leave",
+        "the usual order of things users do",
+        "which pages come right after this one"
+      ],
+      "definition": "Looking at the usual sequences of actions before or after a chosen event, such as opening the help page. Unlike a funnel, it does not fix the expected steps in advance.",
+      "sentence": "Run a path analysis backward from the refund page, because I'd like to know what people tried before asking for money.",
+      "method": "Start from one chosen event, find the most common sequences before or after it, and compare them with the sequences of people who did otherwise.",
+      "prompt": "Load events.csv (user_id, event_name, event_time) with pandas and run a path analysis that ends at cancel_plan. For each cancellation, take up to five events from the 24 hours before it, merge immediate repeats, and count the ten most common sequences with the share of cancellations they cover. Do the same for renew_plan. Print both lists side by side and mark sequences that appear at least twice as often before canceling. Add a test with three small users.",
+      "use": "code",
+      "asks": [
+        "where do shoppers wander after the size chart",
+        "what were they doing five minutes before canceling",
+        "most common route through our museum website",
+        "do they read the reviews first or go straight to checkout"
+      ]
+    },
+    {
+      "title": "Quantile groups",
+      "aka": [
+        "Decile groups",
+        "Quartile groups",
+        "Quintile groups",
+        "Equal-sized groups"
+      ],
+      "plain": [
+        "rank everyone and cut the list into equal parts",
+        "top ten percent, next ten percent and so on",
+        "how much do the best fifth of customers bring in"
+      ],
+      "definition": "Groups made by ranking everyone on one number and cutting the list into equal-sized parts: four quartiles, five quintiles or ten deciles. They show how much of a total sits at the top.",
+      "sentence": "Split the donors into decile groups, and you'll see the top one gives more than the bottom seven together.",
+      "method": "Rank everything on one measure, cut the ranking into groups of equal size, and show each group's average, total and share.",
+      "prompt": "Ten restaurants bought olive oil from us last year, in EUR: 9,000, 6,000, 2,400, 1,800, 1,500, 1,300, 1,100, 900, 600, 400. Sort them into quintile groups. Return a table with the group, its two members, its total and its share of the 25,000. Then write an Excel formula that assigns the group from the amounts in B2:B11, and say what it does when two restaurants tie at a border.",
+      "use": "chat",
+      "asks": [
+        "sort my clients by spending and make four piles of the same number",
+        "what do the biggest 20 percent of accounts bring in",
+        "divide students into five levels by exam score",
+        "is the bottom tenth of our stores worth keeping"
+      ]
+    },
+    {
+      "title": "Equal-width and equal-count bins",
+      "aka": [
+        "Equal interval and equal frequency bins",
+        "Equal-width bins",
+        "Equal-count bins"
+      ],
+      "plain": [
+        "cut the numbers every ten, or put ten cases in each",
+        "same size ranges or same number of people per range",
+        "how should i divide prices into groups for a chart"
+      ],
+      "definition": "Two ways to cut a number into ranges. Equal-width bins all span the same size, such as every 10 years, while equal-count bins each hold the same number of cases, so their widths differ.",
+      "sentence": "Use equal-count bins for the map, or nineteen towns will share one color and the capital will get the rest.",
+      "method": "Group the values once into ranges of the same size and once into ranges with the same number of cases, then compare what each shows.",
+      "prompt": "Twelve lots at a cattle auction sold for these prices in dollars: 900, 950, 1,000, 1,050, 1,100, 1,150, 1,200, 1,300, 1,500, 1,900, 2,600, 4,500. Sort them into four equal-width bins, then into four equal-count bins, and draw each version as rows of text blocks with ranges and counts. In three sentences, say what each picture hides and which one an ordinary seller should see.",
+      "use": "chat",
+      "asks": [
+        "nearly all my houses land in the first price bucket",
+        "one huge order makes the other bars tiny",
+        "should my map use steps of 100 or equally many towns per color",
+        "i want four salary ranges that are not empty"
+      ]
+    },
+    {
+      "title": "Band",
+      "aka": [
+        "Banding"
+      ],
+      "plain": [
+        "put numbers into named ranges like 25 to 34",
+        "small, medium and large with clear limits",
+        "ranges that do not leave holes between them"
+      ],
+      "definition": "A named range that groups numbers, such as the age band 25 to 34 or a price band from $50 to $99.99. A good set has no gaps and no overlaps, so every value falls into exactly one range.",
+      "sentence": "Keep the same age bands as last year's survey, or we can't compare a single row.",
+      "method": "Group the numbers into named ranges with no gaps or overlaps, say which range owns each limit, and count how many values fall in each.",
+      "prompt": "Our price bands are broken: $0 to $50, $50 to $100, $100 to $250, over $300. Which amounts fall into two bands, and which into none? Propose five clean ones for camping gear priced from $4.50 to $620, and write a formula for Excel and Google Sheets that returns the band name for the price in A2, including $49.99 and $250.01.",
+      "use": "chat",
+      "asks": [
+        "is a 35 year old in the first or the second bracket",
+        "turn exact incomes into brackets for a survey",
+        "shipping fee by weight, under 2 kilos, 2 to 5, above 5",
+        "someone paid exactly 50 dollars and shows up in both rows"
+      ]
+    },
+    {
+      "title": "New versus returning",
+      "aka": [
+        "New and returning customers",
+        "First-time versus repeat"
+      ],
+      "plain": [
+        "split sales into first timers and people who came back",
+        "are these buyers strangers or people we know",
+        "is growth coming from fresh faces or old friends"
+      ],
+      "definition": "Splitting a total by whether it was the person's first time or not. The two groups usually behave differently, so a combined average can move only because their mix changed.",
+      "sentence": "Traffic doubled after the radio interview, but new versus returning tells you it was almost all people passing through once.",
+      "method": "Split every total into first-time and repeat people, show counts and averages for both, and say how much of the change comes from their mix.",
+      "prompt": "Average order at our fish market stall fell from $38.00 in March to $34.40 in April, and the owner blames the new prices. March had 200 orders from first-timers at $20 and 300 from repeat customers at $50. April had 520 at $20 and 480 at $50. Do the new versus returning split, check both averages, and write the owner two plain sentences about what really changed.",
+      "use": "chat",
+      "asks": [
+        "more orders but each one is smaller, what happened",
+        "how many guests at the hotel had stayed with us before",
+        "do regulars spend more than someone who just found us",
+        "busy month, but was it only curious one time visitors"
+      ]
+    },
+    {
+      "title": "First and last activity date",
+      "aka": [
+        "First and last purchase date",
+        "First seen and last seen date"
+      ],
+      "plain": [
+        "when did each person show up for the first time and the last",
+        "the oldest and newest record for every customer",
+        "one row per person with their start and latest visit"
+      ],
+      "definition": "The earliest and latest record for each person, such as first and last purchase. From these two dates come starting groups, length of relationship and time since the last visit.",
+      "sentence": "Add first and last purchase dates to the customer table, and half of your churn questions answer themselves.",
+      "method": "Reduce the records to one row per person with the earliest date, the latest date and the number of records, and check that nobody is missing.",
+      "prompt": "My Orders sheet has a customer ID in column A and an order date in column B, about 8,000 rows. On a sheet named People, I want each ID once, its first and last activity date, and the days between the last order and November 30, 2026. Write the formulas for Excel, then for Google Sheets where they differ. Tell me how blank dates or dates stored as text would break them, and add a check that no ID was lost.",
+      "use": "chat",
+      "asks": [
+        "which patients have we not seen since spring",
+        "list every member once with the day they began",
+        "how long ago did this client buy something",
+        "one name appears forty times, keep just its debut and most recent entry"
+      ]
+    },
+    {
+      "title": "Customer tenure",
+      "aka": [
+        "Length of relationship",
+        "Time as a customer",
+        "Tenure"
+      ],
+      "plain": [
+        "how long someone has been with us",
+        "compare newcomers with newcomers and old hands with old hands",
+        "years since a person first bought here"
+      ],
+      "definition": "The time since someone first joined or bought, in days, months or years. Comparing people with a similar length of relationship is fairer than mixing last week's starters with ten-year regulars.",
+      "sentence": "Check tenure before you praise the premium plan, since most people on it have been with us since the start.",
+      "method": "Group people by how long ago they started, compare results only within those groups, and show how many people are in each.",
+      "prompt": "Does our loyalty card make people spend more? At the optician's, card holders have spent $410 each in total and everyone else $170. But 80 percent of card holders have been coming for over five years, against 20 percent of the others. Explain how customer tenure alone could create that gap. Then design a fair comparison: the tenure groups, a spending measure per year, a minimum number of people per group, and an empty table I can fill in.",
+      "use": "chat",
+      "asks": [
+        "clients from way back naturally spent more, how do i correct for that",
+        "do subscribers cancel mostly in their first ninety days",
+        "is the loyalty card working or are those just our oldest clients",
+        "reward for shoppers who stayed since 2019"
+      ]
+    },
+    {
+      "title": "Thin segment",
+      "aka": [
+        "Low base",
+        "Small base size",
+        "Small cell"
+      ],
+      "plain": [
+        "too few people in this group to say anything",
+        "only five answers but the chart shows 80 percent",
+        "one extra person would change the whole result"
+      ],
+      "definition": "A group with so few people or cases that its average or percentage says little. One more case can swing the result, so it is flagged, merged with another group or left out.",
+      "sentence": "The left-handed golfers are a thin segment, eleven people, so I'd fold them into the main group.",
+      "method": "Show the number of cases behind every percentage, flag groups below a set minimum, and merge or remove them instead of drawing conclusions.",
+      "prompt": "Review this survey table before it goes to a hospital board. Day shift: 84 answers, 61 percent satisfied. Evening: 47 answers, 57 percent. Night: 5 answers, 80 percent. Weekend relief: 3 answers, 33 percent. The draft headline says night nurses are the happiest. Mark each thin segment, show what one changed answer would do to its percentage, and write a headline that the numbers can carry.",
+      "use": "chat",
+      "asks": [
+        "three of four dentists said yes, can i put that in a headline",
+        "our smallest branch jumped to 100 percent",
+        "can i trust the score when just a handful replied",
+        "the board loves a number that comes from six families"
+      ],
+      "caution": "No single minimum fits every case; choose your cutoff before looking at the results and print it under the table.",
+      "listed": [
+        "https://datapulseweekly.substack.com/p/dont-be-fooled-17-common-data-traps"
+      ]
+    },
+    {
+      "title": "Segment profile",
+      "aka": [
+        "Segment comparison table",
+        "Group profile"
+      ],
+      "plain": [
+        "describe each customer type next to the average",
+        "what makes this group different from the rest",
+        "a table with size, spending and habits for every group"
+      ],
+      "definition": "A side-by-side table that describes each group by its size, value and habits against the overall average. It shows what makes a group different, not only how large it is.",
+      "sentence": "Put the segment profile on one page, with the whole customer base as the first column, so we see who stands out.",
+      "method": "Describe each group on the same measures beside the overall average, highlight the largest differences, and avoid traits that the data does not contain.",
+      "prompt": "Give a chimney sweep's three customer groups proper names, based on a segment profile. All 600 customers: 1.1 visits a year, $140 per visit, 22 percent book online. Group A, 120 people: 2.0 visits, $100, 10 percent online. Group B, 180: 1.0, $220, 50 percent. Group C, 300: 0.8, $120, 10 percent. Build one table that marks each value as above, near or below average, choose a plain name for each group, and say what we still don't know about them.",
+      "use": "chat",
+      "asks": [
+        "marketing gave me three clusters called a, b and c, who are they",
+        "which of our member types spends most and which is just big",
+        "i need a one page picture of each kind of buyer",
+        "how are weekend visitors unlike everyone else"
+      ]
+    },
+    {
+      "title": "Support, confidence and lift",
+      "aka": [
+        "Association rule measures",
+        "Association rule metrics"
+      ],
+      "plain": [
+        "numbers for things that land in the same basket",
+        "do people who buy this also buy that, or is it luck",
+        "how strong is the link between two products"
+      ],
+      "definition": "Three numbers for items bought together. Support is how common the pair is, confidence is how often buyers of the first also take the second, and lift is how far that beats chance.",
+      "sentence": "Don't quote confidence alone; put support, confidence and lift in the same row, because 70 percent of everyone buys milk anyway.",
+      "method": "For each pair, calculate how common it is, how likely the second item is given the first, and how that compares with chance.",
+      "prompt": "Teach me support, confidence and lift with real arithmetic. Out of 2,000 receipts at a farm store, 400 include cheese, 500 include crackers and 240 include both. Work through the rule \"cheese, then crackers\", one line of math and one plain sentence per measure. Now reverse the rule and show which of the three changes. Last, describe a pair with an exciting lift that we should still ignore.",
+      "use": "chat",
+      "asks": [
+        "chips and salsa are always in the same order, does it mean something",
+        "which items should i put next to each other on the shelf",
+        "a third of tent buyers add a sleeping bag, is that a lot",
+        "recommend a second product at checkout based on old receipts"
+      ],
+      "caution": "Lift near 1 means no link beyond chance, however high the confidence looks."
+    },
+    {
+      "title": "Whale curve",
+      "aka": [
+        "Cumulative profit curve",
+        "Customer profitability curve"
+      ],
+      "plain": [
+        "some customers earn us money and some eat it up",
+        "line that climbs, peaks and then falls as we add clients",
+        "how much more would we make without the costly accounts"
+      ],
+      "definition": "A chart that ranks customers from most to least profitable and adds up their profit. The line climbs above the final total, then bends down where the loss-making customers begin.",
+      "sentence": "On the whale curve we peak at 140 percent, so the last few accounts give back more than a quarter of what the others earn.",
+      "method": "Rank customers by profit, add the profit up one at a time, mark the peak, and show how much the loss-making ones take away.",
+      "prompt": "A customs warehouse made $100,000 last year from ten clients. Profit by client: $60,000, $45,000, $30,000, $15,000, $8,000, $2,000, -$5,000, -$10,000, -$20,000, -$25,000. Work out the running total for a whale curve, in dollars and as a percentage of the final profit, and mark the peak. Then list three things to check before anyone talks about dropping a client.",
+      "use": "chat",
+      "asks": [
+        "our largest account orders a lot but returns everything",
+        "are a few clients carrying all the others",
+        "which ones cost us more than they pay",
+        "profit is 100k though five buyers alone made 150k"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Customer_profitability_analysis"
+    },
+    {
+      "title": "Sessionization",
+      "aka": [
+        "Sessionizing",
+        "Sessionize"
+      ],
+      "plain": [
+        "group clicks into separate visits",
+        "how long a pause before it counts as a new visit",
+        "turn a long list of actions into sittings"
+      ],
+      "definition": "Grouping a person's separate actions into visits. A new visit starts after a set quiet time, often 30 minutes, so one busy evening and the next morning count as two.",
+      "sentence": "The two tools disagree on visits because their sessionization differs: one cuts everybody off at midnight, the other doesn't.",
+      "method": "Order each person's actions by time, start a new visit after a set quiet gap, and return start, end and action count per visit.",
+      "prompt": "Sessionize the clicks table in PostgreSQL 16. Columns: user_id, clicked_at, page. Start a new visit after more than 30 minutes without a click, number the visits per user from 1, and return the start, end, click count and first page of each. A gap of exactly 30 minutes stays in the same visit, and midnight never splits one. Keep the cutoff in one place so I can change it. Include a small test that covers both edge cases.",
+      "use": "code",
+      "asks": [
+        "he left for lunch and came back, do i count him twice",
+        "raw web log with 90000 lines, how often did anyone stop by",
+        "someone keeps the tab open all night, how do we count it",
+        "split taxi gps points into separate trips"
+      ]
+    },
+    {
+      "title": "Event property and user property",
+      "aka": [
+        "Event attributes and user attributes",
+        "Event property",
+        "User property",
+        "Event parameters"
+      ],
+      "plain": [
+        "details about the click or details about the person",
+        "where do i store price and where do i store country",
+        "what to save when someone presses a button"
+      ],
+      "definition": "Two kinds of detail in tracking data. An event property describes one action, such as the price paid, while a user property describes the person, such as country or subscription plan.",
+      "sentence": "Make coupon code an event property, not a user property, or everyone will look like a coupon shopper forever.",
+      "method": "Sort every tracked detail by whether it describes one action or the person, name it consistently, and drop details that nobody will use.",
+      "prompt": "Plan the tracking for one action in an app for street musicians: a fan sends a tip. Sort these details into event property and user property: amount, currency, song playing, city of the performance, fan's home country, app language, first tip or not, total tipped so far. Discuss the two trickiest, especially ones that change over time. Return a table with snake_case names, data types and an example value, and strike anything we don't need for paying the musician or counting tips.",
+      "use": "chat",
+      "asks": [
+        "should plan type go with the purchase or with the account",
+        "setting up analytics and it asks me for parameters",
+        "he moved to spain, do his old orders now say spain",
+        "what info do we attach when a song is played"
+      ]
+    },
+    {
+      "title": "Lifecycle state",
+      "aka": [
+        "Customer state",
+        "Activity status",
+        "New, active, dormant, returned"
+      ],
+      "plain": [
+        "is this person new, active, asleep or back again",
+        "label people by how recently they used it",
+        "how many went quiet and how many woke up"
+      ],
+      "definition": "A label given to each person by recent activity, such as new, active, dormant or returned. Counting the moves between labels shows where a total gains and loses people.",
+      "sentence": "Plot lifecycle states by month and you'll see that dormant is growing faster than new, which the total hides.",
+      "method": "Give each person exactly one activity label per period, using written rules, and count how many moved from each label to another.",
+      "prompt": "A physiotherapist's exercise app had 800 active users in June and 860 in July. Of the June users, 620 were active again in July; 150 July users were brand new, and 90 returned after at least a month away. Write a rule for each lifecycle state, so that nobody can be in two at once. Fill a small table with the movements between June and July, check that it adds up to 860, and tell me whether the rise is good news.",
+      "use": "chat",
+      "asks": [
+        "total members look steady but everyone seems different",
+        "who drifted off in july and who walked in after ages",
+        "what do i call a client who shows up after a year away",
+        "gym says 860 members, how many really come"
+      ]
+    },
+    {
+      "title": "Cut of the data",
+      "aka": [
+        "Subset of the data",
+        "Data subset"
+      ],
+      "plain": [
+        "look at just one part of the numbers",
+        "only phone users in canada, for example",
+        "the same figure again but for one group"
+      ],
+      "definition": "One part of the data looked at separately, such as weekend sales or phone users in Canada. To cut a number by region means to show it once for each region.",
+      "sentence": "Can I get one more cut of the data, just the branches that opened before 2020?",
+      "method": "Show the same measure for the chosen part only, keep the definition unchanged, and give the number of records beside the overall figure.",
+      "prompt": "Bookings on our site for wedding seamstresses dropped 18 percent in May. We have city, type of job, price, days booked ahead, phone or laptop, and first-time or repeat client. Suggest the next three cuts of the data, no more. For each, say which pattern would clear it, which would send us deeper, and the fewest bookings per group you'd accept.",
+      "use": "chat",
+      "asks": [
+        "can you show me that chart for women only",
+        "how does it look if we leave out the big cities",
+        "boss asked for sales by region instead of the total",
+        "which breakdown should i try next to explain the dip"
+      ],
+      "caution": "Try enough subsets and one will look odd by luck; treat a surprise as a question, not a finding.",
+      "listed": [
+        "https://developers.google.com/machine-learning/guides/good-data-analysis"
+      ]
+    },
+    {
+      "title": "Drill path",
+      "aka": [
+        "Drill-down path",
+        "Drill-down order"
+      ],
+      "plain": [
+        "what to break the total down by first, then next",
+        "from the year to the month to the shop to the product",
+        "steps for finding where a number went wrong"
+      ],
+      "definition": "The order in which a total is broken down, for example by month, then region, then product, then customer. A fixed order lets anyone follow a number from the top to its cause.",
+      "sentence": "Our drill path goes region, store, department, so don't start with single receipts or we'll be here all night.",
+      "method": "Break the total down one dimension at a time in a fixed order, and check that the parts add back to the total at every level.",
+      "prompt": "Revenue at a scrapyard fell by $24,000 in October. Design a drill path with four levels for finding where it went, using the fields we have: week, site, metal type, supplier, buyer and truck ticket. Give a reason for each position in the order, what to note at each stop, and when to stop. Then walk down it once with invented figures that add back to $24,000 at every level.",
+      "use": "chat",
+      "asks": [
+        "sales fell 24,000 dollars and i don't know where to begin looking",
+        "click on europe, then france, then lyon",
+        "every analyst here digs in a different sequence",
+        "report should open from company to team to person"
+      ]
+    }
+  ]
+}

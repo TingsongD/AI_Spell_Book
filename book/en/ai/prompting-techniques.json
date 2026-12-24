@@ -1,0 +1,1370 @@
+{
+  "topic": "Prompting techniques",
+  "art": "terminal",
+  "entries": [
+    {
+      "title": "Chain-of-thought prompting",
+      "aka": [
+        "CoT",
+        "chain of thought",
+        "step-by-step reasoning",
+        "CoT prompting"
+      ],
+      "plain": [
+        "make the ai show its working before the answer",
+        "have it reason on paper first and conclude last",
+        "get the steps written out like in a math class"
+      ],
+      "definition": "Asking the model to write out its intermediate reasoning before it gives the final answer. The written steps help on problems with several stages, such as math, schedules or rules, and let you spot where it slipped.",
+      "sentence": "Use chain-of-thought prompting on the lifeguard schedule, so we can see at which hour it loses count.",
+      "method": "Work through the problem in written steps, one conclusion per step, and only then give the final answer on its own line.",
+      "prompt": "Solve this with a chain of thought: write each step before you conclude. A beach is open from 9:00 to 19:00. One lifeguard must always be on duty, and two between 12:00 and 16:00. Nobody works more than six hours or comes in twice in a day. Can Ravi, Leilani and Kenji cover it alone? Add up the hours needed first, then the hours available, then try to build the shifts. End with \"Yes\" plus the schedule, or \"No\" plus the first rule that breaks.",
+      "use": "chat",
+      "asks": [
+        "train puzzle comes out wrong unless it explains itself",
+        "show the intermediate sums for this mortgage",
+        "it jumps to a conclusion too quickly",
+        "logic riddle with three boxes",
+        "let me see how you arrived at 42"
+      ],
+      "caution": "The written steps can look convincing and still be wrong; check the ones that matter.",
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/generative",
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "Zero-shot chain of thought",
+      "aka": [
+        "let's think step by step",
+        "zero-shot CoT",
+        "think step by step"
+      ],
+      "plain": [
+        "add one little phrase that makes the ai slow down",
+        "tell it to go one step at a time without samples",
+        "a magic sentence for math puzzles"
+      ],
+      "definition": "Getting stepwise reasoning from a single phrase, such as \"let's think step by step\", instead of supplying worked examples. It became famous because that one line raised scores on math puzzles for older models.",
+      "sentence": "On that small older model, plain \"let's think step by step\" still fixes about half of the wrong totals.",
+      "method": "Think step by step before you answer, keep each step to one line, and put the result last.",
+      "prompt": "It's midnight in the laundromat and a hostel drops off 14 loads. There are 14 washers, 35 minutes each, and only 6 dryers, 50 minutes each. A dryer takes one load. Ignore the time needed to move clothes. How long until the last load is dry? Think step by step, then give the time in hours and minutes.",
+      "use": "chat",
+      "asks": [
+        "which sentence did that famous paper add at the end",
+        "quick fix for wrong sums without writing samples",
+        "short nudge for a riddle",
+        "does this trick still help with new models",
+        "five words that raise the score on word problems"
+      ],
+      "caution": "Reasoning models already do this; there it adds little and can even hurt.",
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://arxiv.org/html/2402.07927v2"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Few-shot chain of thought",
+      "aka": [
+        "few-shot CoT",
+        "manual CoT"
+      ],
+      "plain": [
+        "show solved problems with the working written out",
+        "examples that explain how the answer was reached",
+        "teach the ai my way of calculating"
+      ],
+      "definition": "Giving the model a few examples that include the reasoning as well as the answer, so it copies the method. In the automatic version, Auto-CoT, a model writes those worked examples itself.",
+      "sentence": "The answers alone didn't teach it to round up; with few-shot chain of thought it copied our reasoning and got the bags right.",
+      "method": "Follow the reasoning style of my worked examples: the same order of steps and the same checks, then give the answer in the same form.",
+      "prompt": "Use my example as few-shot CoT and solve the new case with the same kind of reasoning.\n\nQ: A floor is 3 by 4 meters. One bag of tile adhesive covers 5 square meters. How many bags?\nReasoning: 3 x 4 = 12 square meters. 12 / 5 = 2.4. I can't buy part of a bag, so round up.\nA: 3 bags\n\nQ: A wall is 2.5 by 6 meters, with a door of 2 square meters that gets no tiles. One bag covers 4 square meters. How many bags?",
+      "use": "chat",
+      "asks": [
+        "two solved tax cases with every step so it copies my way",
+        "it gives right results by a strange route",
+        "worked solutions as a pattern for the bot",
+        "teach it how our lab converts units",
+        "samples include the why and not just the outcome"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://arxiv.org/html/2402.07927v2"
+      ]
+    },
+    {
+      "title": "Contrastive chain of thought",
+      "aka": [
+        "contrastive CoT",
+        "contrastive CoT prompting"
+      ],
+      "plain": [
+        "show the right way and the wrong way to work it out",
+        "let the ai see a typical mistake next to the correct steps",
+        "teach by comparing good and bad reasoning"
+      ],
+      "definition": "A prompt whose examples show both correct reasoning and a wrong version of it. Seeing the typical mistake beside the right path helps the model avoid that same mistake on the new problem.",
+      "sentence": "Everyone trips on the percentages here, so I'd use contrastive chain of thought and show the trap next to the right steps.",
+      "method": "For the example problem, compare the correct reasoning with the tempting wrong one, name the exact step where they part, then solve mine the correct way.",
+      "prompt": "Here is a contrastive CoT example, so you don't fall into the same trap.\nQuestion: a price goes up 20 percent, then down 20 percent. What happened?\nWrong: plus 20 and minus 20 cancel, so it's unchanged.\nRight: 100 becomes 120, and 20 percent of 120 is 24, so 96. It fell 4 percent.\nNew question: our volunteer list had 80 people. It shrank by 25 percent in spring and grew by 25 percent in fall. How many now, and what would the wrong reasoning say?",
+      "use": "chat",
+      "asks": [
+        "it keeps making the same slip so show it that slip",
+        "right and wrong solution side by side in my request",
+        "example of how not to compute the discount",
+        "pupils learn from marked errors too can ai",
+        "wrong path labelled as wrong"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ]
+    },
+    {
+      "title": "Tabular chain of thought",
+      "aka": [
+        "Tab-CoT"
+      ],
+      "plain": [
+        "put the working out in a grid with rows and columns",
+        "one row for each step of the calculation",
+        "reason in a table so i can scan it"
+      ],
+      "definition": "Having the model lay out its reasoning as a table, usually with columns for step, subquestion, process and result. Rows keep long calculations tidy and make a wrong step easy to spot.",
+      "sentence": "I asked for a tabular chain of thought, and row four shows it added the walking time twice.",
+      "method": "Reason in a table with columns for step, subquestion, process and result. Fill one row at a time, then give the final answer under the table.",
+      "prompt": "Greta needs the 7:40 bus. Trams leave every 12 minutes from 6:05, the ride takes 18 minutes, and the walk to the bus takes 7. Which is the last tram she can catch? Use a tabular chain of thought with the columns step, subquestion, process and result, working backward from 7:40. Put her spare minutes under the table.",
+      "use": "chat",
+      "asks": [
+        "break the budget puzzle into lines with step and result columns",
+        "long calculation is hard to audit in prose",
+        "checklist style grid for each deduction",
+        "compare routes with one line per leg",
+        "show the working like a ledger"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ]
+    },
+    {
+      "title": "Thread of thought",
+      "aka": [
+        "ThoT",
+        "thread-of-thought prompting"
+      ],
+      "plain": [
+        "go through a long messy text piece by piece before answering",
+        "sum up each part as you read",
+        "find the answer in a pile of mixed notes"
+      ],
+      "definition": "A technique from a 2023 research paper for long, jumbled input. The model walks through it in manageable parts, summarizing and analyzing each one, and only then replies, so that unrelated passages are less likely to mislead it.",
+      "sentence": "Try thread of thought on that email pile, since half the messages are about parking.",
+      "method": "Walk through the material in manageable parts, step by step, noting after each part what matters for my question, then answer from your notes.",
+      "prompt": "When did the village hall's heating first fail, and who was told? Use thread of thought: walk me through the messages in manageable parts, step by step, summarizing and analyzing as we go, and mark parts that have nothing to do with the heating. Then answer in two sentences and quote the lines you relied on, including any that disagree about the date.\n\n[paste the messages]",
+      "use": "chat",
+      "asks": [
+        "thirty emails about one complaint and only two of them matter",
+        "it got lost in all the search hits i pasted",
+        "my chat export jumps between five topics",
+        "how do i get it to sift carefully through a chaotic group conversation"
+      ],
+      "source": "https://arxiv.org/abs/2311.08734"
+    },
+    {
+      "title": "Chain of draft",
+      "aka": [
+        "CoD"
+      ],
+      "plain": [
+        "think in very short notes to save tokens",
+        "reasoning with only a few words per step",
+        "cheaper and faster working out"
+      ],
+      "definition": "A way to make a model reason in terse notes, about five words at a time, instead of full sentences. In the 2025 paper that introduced it, accuracy on several tests stayed close to full reasoning with far fewer tokens.",
+      "sentence": "Chain of draft cut our bill for the price estimates, and the totals still came out right.",
+      "method": "Reason step by step, but write only a few words for each step, then give the final answer on its own line.",
+      "prompt": "Chain of draft: think step by step, but keep only a minimum draft for each step, five words at most, and put the answer after ####. A tile setter covers a floor of 4.2 by 3.5 meters with 30 cm square tiles, adds 10 percent for cuts, and buys boxes of 11 tiles at $26. How many boxes, and what do they cost?",
+      "use": "chat",
+      "asks": [
+        "its long explanations before the total cost me a fortune",
+        "i need it quick but still correct on sums",
+        "tell it to jot and not to lecture",
+        "my app feels slow because it writes paragraphs of logic"
+      ],
+      "caution": "Results were weaker without examples and on small models, so test it first. CoD also stands for chain of density, a summary method.",
+      "source": "https://arxiv.org/abs/2502.18600"
+    },
+    {
+      "title": "Analogical prompting",
+      "aka": [
+        "analogical reasoning prompt"
+      ],
+      "plain": [
+        "ask the ai to remember similar problems before solving mine",
+        "how have others fixed something like this",
+        "borrow an idea from a comparable case"
+      ],
+      "definition": "Asking the model to recall a few similar solved problems first, then use what they teach on the new one. The model writes its own examples, so you don't have to prepare any.",
+      "sentence": "With analogical prompting it remembered a queueing problem from a clinic, and that gave us the idea for the dressing rooms.",
+      "method": "Before solving my problem, describe three different solved problems that resemble it, say what each one teaches, then apply the most useful lesson to mine.",
+      "prompt": "Nine farms share one water channel on a rice terrace, and the lowest two run dry in August. Try analogical prompting: recall three problems from other fields where whoever is first in line takes too much of a shared supply, and say how each was solved. Then propose a rule for the farms and point out where the comparison breaks down.",
+      "use": "chat",
+      "asks": [
+        "have you seen a puzzle like this before then use it",
+        "what did airlines do about queues that my clinic could copy",
+        "recall three related geometry exercises first",
+        "my case resembles which famous one",
+        "solve by likeness without me giving samples"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ]
+    },
+    {
+      "title": "Step-back prompting",
+      "aka": [
+        "step back question",
+        "take a step back"
+      ],
+      "plain": [
+        "ask for the general rule before the specific problem",
+        "look at the bigger principle first",
+        "start wide and then zoom in on my case"
+      ],
+      "definition": "Asking a broader question first, such as which principle or rule applies here, and then answering the specific one with it. The general answer brings the right knowledge into view before the details distract.",
+      "sentence": "Take a step back: before asking why this one pole snaps, ask what makes any walking pole fail.",
+      "method": "First answer the general question behind mine, stating the principle that governs it, then use that principle to answer my specific case.",
+      "prompt": "My pickled cucumbers came out soft again: thin slices, hot brine, three weeks in the cupboard. Use step-back prompting. First explain what keeps any pickled vegetable crisp and what keeps it safe to store. Then say which of those things my method broke, whether this jar should be thrown away, and what kind of tested recipe source to follow next time.",
+      "use": "chat",
+      "asks": [
+        "what physical law is behind this before you calculate",
+        "first tell me how tenancy law works in general and then my flat",
+        "too deep in the weeds",
+        "which principle covers this chess position",
+        "history question start with the era"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Least-to-most prompting",
+      "aka": [],
+      "plain": [
+        "solve the easy part first and build up to the hard one",
+        "use each small answer to work out the next",
+        "climb from simple questions to the big one"
+      ],
+      "definition": "Splitting a hard problem into subproblems ordered from easiest to hardest, then solving them in turn, with each answer fed into the next. It helps when the real question is tougher than any example you could show.",
+      "sentence": "Least-to-most prompting suits this estimate, because you can't work out the paint until you know the number of coats.",
+      "method": "List the subproblems from easiest to hardest, solve them in that order, and carry each answer forward until the original question is answered.",
+      "prompt": "A park ranger has to repaint 46 trail signs with two coats each. One liter covers 8 signs once. About a tenth of the paint is lost in the tray. Cans hold 5 liters. How many cans? Use least-to-most prompting: write the smaller questions from easiest to hardest, answer each one using the answers above it, and finish with the number of cans and how much paint is left over.",
+      "use": "chat",
+      "asks": [
+        "teach long division from tiny sums upward",
+        "first count the apples then the baskets then the total",
+        "stairs of subproblems for a proof",
+        "hard puzzle fails but its simple bits work",
+        "feed the earlier result into the harder one"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Plan-and-solve prompting",
+      "aka": [],
+      "plain": [
+        "make a plan first and then carry it out in the same answer",
+        "write the steps before doing them",
+        "stop the ai from skipping part of the problem"
+      ],
+      "definition": "Telling the model to understand the problem, write a plan, and then carry it out step by step, all in one prompt. The plan reduces skipped steps compared with a plain \"think step by step\".",
+      "sentence": "It kept forgetting the news slot until we switched to plan-and-solve prompting, and now the plan lists it first.",
+      "method": "Write a short numbered plan for the whole problem, then carry it out step by step, ticking off each part so nothing is skipped.",
+      "prompt": "Plan-and-solve prompting, please: list what you know, write the plan, then follow it. A radio host has a 60-minute phone-in show. Three songs of 4 minutes, two ad breaks of 3 minutes, one news bulletin of 5 minutes on the half hour, a 2-minute opening. Five callers get equal time. How long is each call? Then give a running order with clock times starting at 20:00 that keeps the news at exactly 20:30.",
+      "use": "chat",
+      "asks": [
+        "it forgot the tax in the word problem",
+        "tell me what you intend to do and then do it",
+        "understand devise carry out in one message",
+        "skips a step in long exercises",
+        "work out a route for the calculation before calculating"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://aman.ai/primers/ai/context-engineering/"
+      ]
+    },
+    {
+      "title": "Self-ask prompting",
+      "aka": [
+        "follow-up question prompting",
+        "self-ask"
+      ],
+      "plain": [
+        "the ai asks itself smaller questions and answers them",
+        "break a puzzle into follow up questions",
+        "find the missing facts one by one before the answer"
+      ],
+      "definition": "The model writes its own follow-up questions, answers each one, and then combines them into a final answer. It suits questions that need two or three facts joined, and each follow-up can be sent to a search tool.",
+      "sentence": "Self-ask prompting works well here because the question hides two dates, and nobody notices the second one.",
+      "method": "Before answering, write the follow-up questions you need, answer each from the material, and then combine them into one final answer.",
+      "prompt": "Is the oldest readable grave in our hillside cemetery older than the town's first tram? Use self-ask prompting: write \"Follow up:\" and \"Intermediate answer:\" lines, then \"So the final answer is:\". Only these notes count. The mill opened in 1874. The first tram ran twelve years later. The oldest stone belongs to a woman born in 1821 who died at 61.",
+      "use": "chat",
+      "asks": [
+        "who was president when the inventor of the telephone was born",
+        "needs two lookups before it can reply",
+        "trivia with several hops",
+        "are further questions needed here yes",
+        "how old was the director of that film when his son was born"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Skeleton of thought",
+      "aka": [
+        "SoT"
+      ],
+      "plain": [
+        "outline first and then fill in all the points at once",
+        "get a long answer faster by writing the parts together",
+        "bare bones before the full text"
+      ],
+      "definition": "Drafting a short outline first, then expanding every point at the same time in separate requests. The main gain is speed, and it suits answers whose points do not depend on each other.",
+      "sentence": "With skeleton of thought the eight-section guide comes back in 6 seconds instead of 25, but the sections repeat each other a little.",
+      "method": "Write a skeleton of short points first, then expand each point on its own, without relying on details from the others.",
+      "prompt": "Speed up the guide writer in our library app with skeleton of thought. Today write_guide(topic) makes one long, slow call. Change it: one call returns 5 to 8 points of at most six words each as JSON, then asyncio.gather expands all points in parallel, 60 to 80 words each, and we join them in order. Pass the full skeleton to every call so they don't overlap. Limit it to four calls at once, retry a failed point once, and add a test with a fake client that checks order and timing.",
+      "use": "code",
+      "asks": [
+        "long reply takes a minute can the pieces be written side by side",
+        "ten headings and then flesh on each",
+        "speed up a 2000 word guide",
+        "bullet stubs expanded in separate calls",
+        "blog article where all paragraphs start together"
+      ],
+      "caution": "Avoid it for reasoning or stories, where a later part depends on an earlier one.",
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Tree of thoughts",
+      "aka": [
+        "ToT"
+      ],
+      "plain": [
+        "try several paths and drop the bad ones",
+        "explore different starts and go back when stuck",
+        "compare branches before choosing a solution"
+      ],
+      "definition": "Exploring several partial solutions like branches of a tree: the model proposes next steps, scores them, continues the best and goes back when one fails. It suits puzzles and plans where the first idea often leads to a dead end.",
+      "sentence": "For the dressing-room puzzle a single pass keeps getting stuck, so let's try a tree of thoughts with three branches.",
+      "method": "Propose three different first steps, score how promising each is, continue the best two, and go back if one breaks a rule.",
+      "prompt": "Two dressing rooms, six actors, one stage. Kenji and Shirin can't share a room. Leilani has a two-minute costume change and needs the room beside the stage. Each room fits three. Viktor needs the big mirror, which is in the far room. Birgit helps Leilani change. Solve it as a tree of thoughts: propose three different first placements, rate each one as sure, maybe or impossible, extend the promising ones, and step back when a rule breaks. Gustavo is the sixth actor. Show the dead ends in one line each, then the final room list.",
+      "use": "chat",
+      "asks": [
+        "game of 24 with numbers 4 9 10 13",
+        "crossword where the first guess blocks everything",
+        "consider three opening moves and rate them",
+        "backtrack when a route is a dead end",
+        "brainstorm wide then prune the silly directions"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "Graph of thoughts",
+      "aka": [
+        "GoT"
+      ],
+      "plain": [
+        "merge the best pieces of several drafts into one",
+        "combine half finished ideas and improve them",
+        "let separate lines of thinking join up again"
+      ],
+      "definition": "Handling partial ideas as a network, where they can be split, merged, improved or reused, instead of following one line or one branch. Its special move is joining several partial results into a better one.",
+      "sentence": "A tree would pick one of the three drafts; a graph of thoughts lets us merge the good opening with the good ending.",
+      "method": "Create several partial answers, score each one, merge the strongest parts into a new version, and refine that version once more.",
+      "prompt": "Our wind farm's neighbors sent 40 comments, and I need one page for the council. Work as a graph of thoughts. Split them into four batches and list the concerns in each. Score how well each list is backed by the comments. Merge the four lists, joining concerns that are the same in different words and keeping the count. Refine the merged list once by checking it against the batches for anything lost. Give me only the final page and a note of what was merged.\n\nComments: [paste the comments]",
+      "use": "chat",
+      "asks": [
+        "take the intro from draft a and the ending from b",
+        "sort halves separately and then merge",
+        "ideas should flow together like rivers",
+        "join five partial schedules into a better one",
+        "not a line and not a branch but a web of notes"
+      ],
+      "listed": [
+        "https://aman.ai/primers/ai/context-engineering/"
+      ]
+    },
+    {
+      "title": "Program-aided language model",
+      "aka": [
+        "PAL",
+        "program-aided reasoning",
+        "program of thoughts",
+        "PoT"
+      ],
+      "plain": [
+        "let the ai write a small program to do the sums",
+        "use code for the arithmetic and words for the thinking",
+        "stop wrong calculations by running them"
+      ],
+      "definition": "The model turns the problem into a short program, and a real interpreter runs it to get the answer. The model handles the understanding while the computer does the arithmetic, so calculation slips mostly disappear.",
+      "sentence": "Don't let it add up 300 rows in its head; use PAL and have it write the ten lines of Python.",
+      "method": "Turn the calculation into a short program with a comment for each step, run it, and report the result from the output, not from memory.",
+      "prompt": "Use program-aided reasoning: write Python with clearly named variables, run it, and answer from its output. A scrapyard buys a car of 1,140 kg. By weight it is 64 percent steel, 9 percent aluminum and 1.5 percent copper; the rest is worth nothing. Prices per kilo: $0.19, $1.35 and $6.80. Towing costs $85. What is left after towing, and how does it change if steel drops to $0.12? If you can't run code here, say so and give me the script to run.",
+      "use": "chat",
+      "asks": [
+        "it cannot multiply big numbers so let python do it",
+        "compound interest over 30 years came out wrong",
+        "count days between two dates reliably",
+        "write a script for the word problem and run it",
+        "use a calculator rather than guessing digits"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Self-consistency",
+      "aka": [
+        "majority-vote reasoning",
+        "CoT voting"
+      ],
+      "plain": [
+        "ask the same thing several times and keep the most common answer",
+        "let the ai vote with itself",
+        "repeat the calculation and trust what comes up most"
+      ],
+      "definition": "Sampling several separate reasoning attempts at the same question and keeping the answer that appears most often. In a variant for free text, universal self-consistency, the model picks the most typical response instead of counting votes.",
+      "sentence": "One run said 14 days and the next said 12, so turn on self-consistency and take the majority of seven.",
+      "method": "Solve the problem several separate times by different routes, list the final answers, and report the most common one with how often it appeared.",
+      "prompt": "Add self-consistency to extract_deadline() in our Python contract reader. Call the model seven times at temperature 0.7 with the same prompt, parse each answer into a date, and return the most frequent one with its share of votes. Fewer than four votes for the winner means \"needs review\" plus all candidates. Test a clear win, a tie, and seven unusable answers with mocked replies.",
+      "use": "code",
+      "asks": [
+        "three runs gave 18 18 and 21 so which one",
+        "ask five times and take the winner",
+        "results differ every time i press regenerate",
+        "costs more but is steadier for math",
+        "how many repeats are enough"
+      ],
+      "caution": "Agreement is not proof; a model can make the same mistake every time.",
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://arxiv.org/html/2402.07927v2"
+      ]
+    },
+    {
+      "title": "Prompt ensembling",
+      "aka": [
+        "prompt voting"
+      ],
+      "plain": [
+        "ask the same question in different words and combine the replies",
+        "use several versions of a request and take a vote",
+        "don't rely on one phrasing"
+      ],
+      "definition": "Giving the same question to a model through several different prompts, or different example sets, and combining the answers. Self-consistency repeats one prompt; here the wording itself varies, which evens out the quirks of any single version.",
+      "sentence": "Prompt ensembling with three wordings caught the sarcastic reviews that our favorite prompt kept calling positive.",
+      "method": "Write three differently worded prompts for my task, answer with each, combine the answers by majority, and mark any item where they disagree.",
+      "prompt": "Try prompt ensembling on these reviews of a cat scratching post. Prompt A: \"Is the buyer happy?\" Prompt B: \"Would the buyer order it again?\" Prompt C: \"List the praise and the complaints, then judge.\"\n1. \"Cat ignores it. Lovely ornament for the hallway.\"\n2. \"Wobbles, but she sleeps on top every night.\"\n3. \"Third one we've bought.\"\nAnswer each review with all three prompts in a small table, add the majority result, and explain any review where they split.",
+      "use": "chat",
+      "asks": [
+        "does the verdict change if i word it as a legal question instead",
+        "four phrasings of the spam check and majority decides",
+        "one template is moody so mix several",
+        "different sample sets for the same ticket",
+        "average the scores from my three templates"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Metacognitive prompting",
+      "aka": [],
+      "plain": [
+        "have the ai check its own understanding before deciding",
+        "first guess then doubt then decide",
+        "make it say how sure it is and why"
+      ],
+      "definition": "A five-stage prompt modeled on how people reflect: understand the text, make a first judgment, question it, decide with reasons, then rate confidence. It targets understanding of meaning more than arithmetic.",
+      "sentence": "For sarcasm we use metacognitive prompting, because the second look at its first judgment is where it catches the joke.",
+      "method": "Restate what the text means, give a first judgment, challenge it, decide with your reasons, then rate how confident you are.",
+      "prompt": "Is this review of toddler rain boots praise or a complaint? \"Fantastic boots. My son has never been so good at carrying water into the house.\" Use metacognitive prompting in five numbered lines: what the text says, your first judgment, a reason that judgment could be wrong, your final decision with the words that settled it, and your confidence from 0 to 100.",
+      "use": "chat",
+      "asks": [
+        "let it question its first impression of the poem",
+        "first gut feeling then second look then verdict",
+        "is this sentence sarcastic and how certain are you",
+        "reflect like a careful student would",
+        "restate the passage judge it doubt it settle it"
+      ],
+      "source": "https://arxiv.org/html/2308.05342v4"
+    },
+    {
+      "title": "Maieutic prompting",
+      "aka": [],
+      "plain": [
+        "ask why it is true and why it is false and compare",
+        "question each explanation again",
+        "throw out reasons that contradict each other"
+      ],
+      "definition": "A technique for true-or-false questions. The model explains why a claim could be true and why it could be false, then explains those explanations in turn. Reasons that clash are dropped, and the most consistent set decides.",
+      "sentence": "For one tricky yes-or-no rule, maieutic prompting is worth the extra calls; for sorting mail it's overkill.",
+      "method": "Argue why the claim is true and why it is false, test each reason one level deeper, drop reasons that contradict each other, and answer from what remains.",
+      "prompt": "Claim: \"A desk fan cools an empty room.\" Use maieutic prompting. Give the best reason it's true and the best reason it's false. For each, ask \"is that so, and why?\" and go one level deeper. Draw a small tree, cross out every branch that contradicts itself or another one, and decide from what is left. Name the physical fact that settled it.",
+      "use": "chat",
+      "asks": [
+        "it gave a convincing argument for both sides",
+        "how do i tell which of its justifications is solid",
+        "yes or no puzzles where it flip flops",
+        "dig under every statement like a stubborn kid"
+      ],
+      "caution": "The original method uses many model calls and a logic solver. Asking for it in one chat is a light version.",
+      "source": "https://arxiv.org/abs/2205.11822"
+    },
+    {
+      "title": "Extended thinking",
+      "aka": [
+        "thinking mode",
+        "reasoning mode"
+      ],
+      "plain": [
+        "give the ai more time to think before it answers",
+        "switch on the slow and careful setting",
+        "let it work quietly on a hard problem first"
+      ],
+      "definition": "A setting that lets a model spend extra tokens reasoning before it writes its reply. It helps with hard math, code and planning, but it is slower and costs more, so simple questions rarely need it.",
+      "sentence": "Turn on extended thinking for the tax rules question, and leave it off for renaming the files.",
+      "method": "Think this through at length before replying: consider alternatives, test your answer against every condition, and give me only the conclusion with the key reasons.",
+      "prompt": "With extended thinking on, plan the move of a hillside cemetery's records from paper cards to a phone-friendly database. 3,200 cards, water damage on about 400, two volunteers for six hours a week, a public search page wanted by October 1, and names of people buried in the last 50 years must stay private until the families agree. Consider at least two orders of work before choosing. Give me the plan, the risk that worries you most, and what you'd check with a lawyer.",
+      "use": "chat",
+      "asks": [
+        "where is the toggle for deep thought in claude",
+        "budget tokens setting how high",
+        "my schedule puzzle fails in quick mode",
+        "is it worth paying for the longer pondering",
+        "api option for more brain time on a tough proof"
+      ],
+      "listed": [
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Interleaved thinking",
+      "aka": [],
+      "plain": [
+        "stop and think again after each lookup or tool result",
+        "plan the next move using what it just found",
+        "not all the thinking done up front"
+      ],
+      "definition": "A way of working in which an agent reasons again whenever a tool answers, instead of only once at the beginning. It can notice a surprise, change its plan and pick the next call on fresh evidence.",
+      "sentence": "With interleaved thinking on, it saw that the second source contradicted the first and went to check a third.",
+      "method": "After each tool result, think about what it changes before you act again: confirm the plan, adjust it, or stop and report.",
+      "prompt": "Our agent orders spare parts for a crane operator. It plans once and then fires six tool calls, even when the first says \"part discontinued\". Switch agent.py to interleaved thinking: after every tool result the model reasons before the next call, and its thinking blocks go back unchanged if our API requires that. Cap it at 12 calls. Add a test with a fake catalog in which the first part is discontinued, and assert that the agent looks for a replacement and orders nothing.",
+      "use": "code",
+      "asks": [
+        "my bot runs five searches in a row without reading the first",
+        "it sticks to the original route even when the file says otherwise",
+        "option that lets it reflect between steps",
+        "it ignored the error message and carried on"
+      ],
+      "caution": "It costs extra tokens and waiting time, so leave it off for simple one-call tasks."
+    },
+    {
+      "title": "Answer extraction",
+      "aka": [
+        "answer extractor",
+        "final answer tag"
+      ],
+      "plain": [
+        "pick the final result out of a long explanation",
+        "get only the number and not the whole story",
+        "let my program find the answer in the reply"
+      ],
+      "definition": "Pulling the final answer out of a longer piece of model text, by a marked line, a pattern or a second model call. Answer engineering is the wider job of deciding what shape the answer has and how to extract it.",
+      "sentence": "The model was right all along; our answer extraction just grabbed the first number, which was the year.",
+      "method": "Explain your reasoning first, then write the final answer alone on the last line after the words \"Final answer:\", with no units or extra text.",
+      "prompt": "Fix the answer extraction in score_quiz.js. The model reasons in a paragraph and we take the first number we see, so \"In 2019 there were 3 boats, so 12 seats\" is read as 2019. Ask for a last line in the form \"Final answer: <value>\", read the last match only, strip units and commas, and return null when the line is absent. Then send one follow-up asking just for that line. Write tests for a reply with two such lines, a negative number, \"1,250 kg\", and no line at all.",
+      "use": "code",
+      "asks": [
+        "reply is a page long and my script needs only 42",
+        "put the result after four hash marks",
+        "regex to grab the last figure",
+        "benchmark marks it wrong because of additional words",
+        "wrap the verdict in tags so excel can read it"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ]
+    },
+    {
+      "title": "Meta prompting",
+      "aka": [
+        "prompt generator"
+      ],
+      "plain": [
+        "ask the ai to write the request for me",
+        "get help wording my question to an ai",
+        "have one chatbot improve what i will send to another"
+      ],
+      "definition": "Using a model to write or improve a prompt instead of doing the task itself. You describe the job, the material and what good looks like, and get back a prompt to test and reuse.",
+      "sentence": "I was stuck on the wording, so I tried meta prompting and it asked for two things I'd never thought to include.",
+      "method": "Do not do the task yet. Write the best prompt for it, explain the choices you made, and list what I still need to fill in.",
+      "prompt": "I want your help with meta prompting: write a prompt I can reuse, don't do the job itself. The job: a tattoo artist gets long, dreamy emails from clients and needs a one-screen brief with size, body area, colors, meaning and open questions. It must never comment on the client's body or taste. Test the prompt on an email you make up.",
+      "use": "chat",
+      "asks": [
+        "i am bad at asking so help me ask",
+        "write instructions for a bot that sorts complaints",
+        "turn my rough wish into a proper request for midjourney",
+        "what should i paste into gpt to get a meal plan",
+        "claude please draft orders for another claude"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Automatic prompt optimization",
+      "aka": [
+        "APO",
+        "automated prompt engineering",
+        "automatic prompt engineering",
+        "prompt optimizer"
+      ],
+      "plain": [
+        "let software try many wordings and keep the best one",
+        "a program that improves the request against a score",
+        "stop tuning the words by hand"
+      ],
+      "definition": "Software that generates many versions of a prompt, scores each on a test set, and keeps improving the winners. Known methods include APE, which writes instructions from examples, and OPRO, which shows the model earlier prompts with their scores.",
+      "sentence": "Automatic prompt optimization gained six points on the test set, but the winning prompt reads like nonsense, so we checked it on new data.",
+      "method": "Generate varied candidate prompts, score each one on my test cases, keep the best few, vary those, and confirm the winner on cases it never saw.",
+      "prompt": "Write optimize_prompt.py, a small automatic prompt optimization loop for our complaint sorter. Split data/labeled.csv (300 rows) into 60 percent search, 20 percent choose and 20 percent final. Start from prompts/base.txt. Each round, ask the model for eight rewrites after showing it the best three prompts and five mistakes, score them by macro F1 on the search set, and keep the top three. Stop after six rounds or two with no gain. Pick the winner on the choose set, then report it once on the final set beside the base prompt.",
+      "use": "code",
+      "asks": [
+        "run 100 wordings against my test cases overnight",
+        "machine that finds the best instruction for my classifier",
+        "i have labelled data and hate fiddling with phrasing",
+        "evolve my instruction like breeding dogs",
+        "is dspy worth learning"
+      ],
+      "caution": "Keep a held-out test set, or it will find a prompt that only fits your samples.",
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://arxiv.org/html/2402.07927v2"
+      ]
+    },
+    {
+      "title": "Textual gradient",
+      "aka": [
+        "natural-language gradient",
+        "prompt gradient descent"
+      ],
+      "plain": [
+        "written feedback on mistakes used to edit the request",
+        "tell the prompt what went wrong and fix it bit by bit",
+        "learn from errors in words rather than numbers"
+      ],
+      "definition": "A written criticism of what a prompt got wrong, used to edit it a little, then test again. The name borrows from model training, where a numeric gradient shows which way to adjust; the method ProTeGi made it known.",
+      "sentence": "The textual gradient was one line, \"the prompt never says what counts as urgent\", and adding that fixed seven of nine errors.",
+      "method": "Study the mistakes my prompt made, write one criticism that explains most of them, then make the smallest edit that answers it.",
+      "prompt": "Current prompt: \"Mark the vet's message as urgent or not urgent.\" It got these wrong. \"Dog ate a whole pack of raisins an hour ago\" was marked not urgent. \"Please call back about the invoice today!!!\" was marked urgent. \"Cat hasn't peed since yesterday\" was marked not urgent. Write the textual gradient: a short criticism of the prompt that explains all three errors. Then edit the prompt to answer it, changing as little as possible, and predict one new message it might still get wrong.",
+      "use": "chat",
+      "asks": [
+        "it failed on these six tickets say why and edit the instruction accordingly",
+        "textgrad what is it",
+        "criticism turned into small edits round after round",
+        "no weights to train only words",
+        "coach writes comments and the wording gets revised"
+      ],
+      "source": "https://arxiv.org/abs/2305.03495v2"
+    },
+    {
+      "title": "Evolutionary prompt optimization",
+      "aka": [
+        "prompt evolution",
+        "evolutionary prompt search"
+      ],
+      "plain": [
+        "breed better instructions by keeping the winners",
+        "let a program mutate my wording and test every version",
+        "survival of the fittest for ai requests"
+      ],
+      "definition": "Improving a prompt the way breeders improve plants: make many variants, score them on test cases, keep the best, then change or combine them and repeat. Newer methods such as GEPA also have a model read the failures and propose the changes.",
+      "sentence": "We left prompt evolution running overnight, and the winner was shorter than the version Hana had polished for a week.",
+      "method": "Create several varied versions of my prompt, score each on my test cases, keep the best two, combine and change them, and repeat.",
+      "prompt": "Play one generation of evolutionary prompt optimization with me by hand. Job: sort notes from an optician's front desk. Parent A: \"What kind of note is this?\" Parent B: \"Answer with one word: order, repair or question.\" Make four children, two mutations and two crosses. Try all six on these notes: \"Left arm snapped again\" (repair), \"Same lenses as last year, two pairs\" (order), \"Do you fix scratched lenses?\" (question). Show the scores, keep the best two, and say why three notes are far too few for a real run.",
+      "use": "chat",
+      "asks": [
+        "hand tweaking the text got me stuck at 71 percent",
+        "can a script try hundreds of variations overnight",
+        "mix the strongest halves of two drafts together",
+        "something that studies its own mistakes and rewrites itself"
+      ],
+      "caution": "It learns to please your scorer. With few test cases or a crude score, the winner may fail on real input.",
+      "source": "https://arxiv.org/abs/2507.19457"
+    },
+    {
+      "title": "Declarative prompt programming",
+      "aka": [
+        "programming not prompting"
+      ],
+      "plain": [
+        "describe inputs and outputs in code and let software write the instructions",
+        "stop hand editing long ai messages inside my app",
+        "swap the model without rewriting all the wording"
+      ],
+      "definition": "Building AI features by declaring what goes in, what comes out and how to score it, then letting a tool generate and tune the actual prompts, a step called compiling. DSPy, a Python library that began at Stanford, is the best-known example.",
+      "sentence": "After the third model change broke our strings, we gave in and moved to declarative prompt programming.",
+      "method": "Define typed inputs, typed outputs and a score for each AI step in my code, and keep hand-written prompt text out of the business logic.",
+      "prompt": "Replace the 90-line prompt string in quote_reader.py with declarative prompt programming in DSPy. Input: a customer's message to a winter tire shop. Outputs: tire size, number of tires, car model, date wanted, each empty if not stated. Write the signature, a module, and a metric that counts correct fields. Compile it on the 80 examples in train.json, then report its score on the 40 in dev.json next to the old string's score. Check the current DSPy docs first, since names change between versions.",
+      "use": "code",
+      "asks": [
+        "each time we change providers our carefully phrased text breaks",
+        "is there a package that adjusts the phrasing for you",
+        "i want typed fields and not giant strings",
+        "how do teams manage two hundred of these in one repo"
+      ]
+    },
+    {
+      "title": "Prompt chaining",
+      "aka": [
+        "sequential prompting",
+        "chained prompts"
+      ],
+      "plain": [
+        "use the first answer as the start of the next request",
+        "pass the work along in stages",
+        "one small request after another instead of a giant one"
+      ],
+      "definition": "Linking several prompts so that the output of one becomes the input of the next. Each link has one job, and you can check or fix the result before it moves on.",
+      "sentence": "We moved to prompt chaining, so when the translation is odd we can see whether the summary before it was already wrong.",
+      "method": "Split the work into a sequence of prompts, say exactly what each passes to the next, and add a check between them that can stop the chain.",
+      "prompt": "Design a chain of three prompts for a hotel receptionist who gets guest reviews in many languages. Link 1 turns a review into facts: room, praise, problem, tone. Link 2 decides whether the reply needs a manager. Link 3 drafts the reply in the guest's language. For this prompt chaining to work, write each prompt in full, show the exact text handed from one to the next, and say what should make the chain stop. Run it once on: \"Zimmer 9, tolles Bett, aber die Heizung pfeift die ganze Nacht.\"",
+      "use": "chat",
+      "asks": [
+        "outline goes in and the chapter comes out and then the title",
+        "find the quotes first and in a second call write the answer",
+        "zapier flow with three ai steps",
+        "big request fails halfway so string smaller calls",
+        "output of one box feeds the following box"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "AI-assisted coding"
+        }
+      ]
+    },
+    {
+      "title": "Batch prompting",
+      "aka": [],
+      "plain": [
+        "put many small questions in a single request",
+        "answer all of these at once to save money",
+        "do ten items in one go"
+      ],
+      "definition": "Putting several independent questions into one request and getting numbered answers back. The shared instructions are paid for only once, but very large batches can cause skipped items or answers that influence each other.",
+      "sentence": "Batch prompting twenty reviews at a time cut the bill by more than half, and accuracy only dropped once we went past thirty.",
+      "method": "Answer every numbered item separately, in order, one line each, without letting one item influence another, and finish by confirming how many you answered.",
+      "prompt": "Batch prompting: six separate questions from a walking pole buyer. One numbered line each, under 15 words, and no answer may lean on another.\n1. How do I pick the right length?\n2. Cork or foam in hot weather?\n3. Do I need rubber tips on pavement?\n4. Can I take them in carry-on luggage?\n5. Twist lock or lever lock?\n6. How do I dry them?\nMark what depends on the airline or model with (check).",
+      "use": "chat",
+      "asks": [
+        "classify 30 reviews in a single call",
+        "number the questions and get numbered replies",
+        "is quality worse if i send 50 at a time",
+        "save on the fixed instructions by grouping rows",
+        "ten word translations per message"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ]
+    },
+    {
+      "title": "Generated knowledge prompting",
+      "aka": [],
+      "plain": [
+        "have the ai list useful facts first and then answer",
+        "warm it up with background before the real question",
+        "two rounds where it recalls things and then decides"
+      ],
+      "definition": "Asking a model to write down relevant facts before it answers, then answering with those facts in view. It draws on what the model learned in training, so it suits general questions more than recent or private ones.",
+      "sentence": "I used generated knowledge prompting for the quiz round: five facts about tides first, then the question.",
+      "method": "First list the general facts that bear on my question, mark any you are unsure of, then answer using only the facts you kept.",
+      "prompt": "Question: should Tuyet, a tea grower, open the greenhouse vents on a sunny winter morning when it's 2 C outside? Use generated knowledge prompting. First write six facts about humidity, leaf temperature, condensation and fungal disease in winter greenhouses, and mark any you'd want checked. Then answer for her, citing the facts by number, and say which local details would change your advice.",
+      "use": "chat",
+      "asks": [
+        "it blurts a wrong reply when it clearly understands the topic",
+        "get it to say what it remembers about magnets before solving",
+        "quiz scores got better after i asked for some basics",
+        "it overlooked an obvious rule of physics"
+      ],
+      "caution": "The facts come from the model itself and can be wrong. When it matters, supply trusted sources instead.",
+      "source": "https://arxiv.org/abs/2110.08387"
+    },
+    {
+      "title": "Directional stimulus prompting",
+      "aka": [
+        "hint prompting"
+      ],
+      "plain": [
+        "add a few keywords to nudge the answer the right way",
+        "drop small clues about what to mention",
+        "steer a summary with a handful of words"
+      ],
+      "definition": "Adding a short hint to a prompt, such as keywords or a theme, that points the answer where you want it without writing it yourself. In the original research, a small trained model produced the hint for each input.",
+      "sentence": "Hint prompting worked on the meeting recaps: four keywords, and the budget decision was finally in there.",
+      "method": "Use the hint words I give as a guide to what matters, work each one in where the source supports it, and skip any that it does not.",
+      "prompt": "Summarize this letter in 40 words for a technician's phone, with directional stimulus prompting. Hint: armrest, third time, Thursday, replacement. Letter: \"I have bought office chairs from you for years and always liked the colors. The armrest on the latest one came loose again, the third time since May. Your technician was polite. I work from home on Thursday, which would suit me for a visit, though frankly I'd rather have a replacement than another repair.\"",
+      "use": "chat",
+      "asks": [
+        "the recap left out the one item my boss cares about",
+        "push it toward noise and warranty without dictating the sentence",
+        "how do i get the headline to touch on speed",
+        "it should guess what matters from a little tip"
+      ],
+      "source": "https://arxiv.org/abs/2302.11520"
+    },
+    {
+      "title": "Rephrase and respond",
+      "aka": [
+        "RaR"
+      ],
+      "plain": [
+        "have the ai say my question in clearer words and then answer it",
+        "reword what i asked before solving it",
+        "make sure it understood me first"
+      ],
+      "definition": "Asking the model to reword and expand your question before it answers, in the same reply. It brings hidden ambiguity into the open, and you can see at once whether it understood you.",
+      "sentence": "Rephrase and respond showed me that \"early shift\" could mean 4 a.m. to the ranger and 7 a.m. to me.",
+      "method": "First rewrite my question in fuller, clearer words, adding details I probably meant and marking them as guesses. Then answer the rewritten question.",
+      "prompt": "Rephrase and respond. My question: \"Will the car seat fit?\" We have a small three-door car, the seat faces backward, the driver is tall, and another child sits in a booster. First rewrite the question so it covers what I really need to find out, marking what you guessed. Then answer it, with the measurements to take before we buy and what only the seat maker's fit list can confirm.",
+      "use": "chat",
+      "asks": [
+        "was i born in an even month confuses it",
+        "say it back to me clearly and then reply",
+        "my wording is vague let it expand the question",
+        "typo filled question from my phone",
+        "restate then solve in the same go"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ]
+    },
+    {
+      "title": "Re-reading prompting",
+      "aka": [
+        "RE2"
+      ],
+      "plain": [
+        "repeat the question so the ai pays more attention",
+        "make it look at the problem twice",
+        "say it again before the answer"
+      ],
+      "definition": "Writing the question twice in the prompt, usually joined by \"Read the question again\". Because these models process text from left to right, the second pass can use what came later in the first.",
+      "sentence": "RE2 sounds silly, but repeating that tangled seating question got us from three wrong tries to a right one.",
+      "method": "Read my question twice, list every condition it contains, and only then answer. Check the answer against that list.",
+      "prompt": "Q: At a match, the referee stops the clock twice, for 4 minutes and for 90 seconds. The half lasts 40 minutes of playing time and started at 15:10. When does it end?\nRead the question again: At a match, the referee stops the clock twice, for 4 minutes and for 90 seconds. The half lasts 40 minutes of playing time and started at 15:10. When does it end?\nI'm using re-reading prompting on purpose, so answer once, with the time to the second.",
+      "use": "chat",
+      "asks": [
+        "paste the riddle twice does that help",
+        "it overlooks the word not in my exam question",
+        "read this once more before replying",
+        "trick question where a detail is missed",
+        "double the question to raise accuracy"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ]
+    },
+    {
+      "title": "System 2 attention",
+      "aka": [
+        "S2A"
+      ],
+      "plain": [
+        "strip out the chatter before answering the question",
+        "ignore my opinion and look only at the facts",
+        "clean the request of useless details first"
+      ],
+      "definition": "Having the model rewrite the input first, keeping only what matters for the question and dropping opinions and side details, then answer from the clean version. It reduces answers bent by leading hints or unrelated facts.",
+      "sentence": "Run system 2 attention first, because the customer's rant about parking is what's steering the refund answer.",
+      "method": "First rewrite my message with only the facts needed for the question, leaving out opinions and side stories. Then answer from the rewritten version.",
+      "prompt": "Apply system 2 attention: rewrite the text with only what the question needs, no opinions, then answer from that version alone.\n\"I'm pretty sure it's 7 crates, my cousin works in shipping and agrees. Lovely weather at the container office today. We have 118 kids' microscopes and 14 fit in a crate. The posters went out on Monday. How many crates do we need?\"",
+      "use": "chat",
+      "asks": [
+        "it agrees with me because i hinted at my view",
+        "remove the gossip from this case and then judge",
+        "story contains the price of the hat which does not matter",
+        "my rant hides the actual question",
+        "neutral version first and verdict after"
+      ],
+      "source": "https://arxiv.org/abs/2311.11829v1"
+    },
+    {
+      "title": "Emotion prompting",
+      "aka": [
+        "emotional stimulus",
+        "tipping prompt",
+        "incentive prompt",
+        "this is very important to my career",
+        "my career depends on this",
+        "I'll tip you $200"
+      ],
+      "plain": [
+        "tell the ai it really matters to me",
+        "promise a reward so it tries harder",
+        "put pressure on the chatbot"
+      ],
+      "definition": "Adding feelings, stakes or rewards to a prompt, such as \"this is very important to my career\" or the offer of a tip, in the hope of better answers. Early studies reported gains; later tests found little reliable effect.",
+      "sentence": "Skip the emotion prompting about your career and tell it who reads the report and what would make it fail.",
+      "method": "Replace any pressure, praise or promised reward in my prompt with the real reason the result matters and how it will be checked.",
+      "prompt": "Help me check whether emotion prompting is worth it. Write three versions of a request for ten radio quiz questions about rivers. A is plain. B adds \"This is very important to my career\" and a promised tip. C drops the drama and states the real needs: listeners mostly over sixty, one-word answers, and no fact without a source. Tell me how to compare the three fairly without knowing which is which.",
+      "use": "chat",
+      "asks": [
+        "does offering 200 dollars make chatgpt better",
+        "my grandmother will be so sad if this fails trick",
+        "should i write please and urgent in capitals",
+        "threaten the bot does it work",
+        "pep talk for an ai"
+      ],
+      "caution": "Small, inconsistent gains in tests on older models; clear requirements help more.",
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://arxiv.org/html/2402.07927v2"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Self-refine",
+      "aka": [
+        "critique and revise",
+        "draft-critique-revise",
+        "recursive criticism and improvement",
+        "RCI",
+        "critique it, then revise it",
+        "critique your answer, then improve it"
+      ],
+      "plain": [
+        "let the ai improve its own draft in a few rounds",
+        "write then judge then rewrite",
+        "make it better twice before showing me"
+      ],
+      "definition": "A loop in which the model writes a draft, gives itself specific feedback, and rewrites the draft using that feedback, for a set number of rounds. The feedback must name exact faults, or the rewrite only shuffles words.",
+      "sentence": "Give it two rounds of self-refine on the eulogy, with the feedback aimed at length and at that borrowed-sounding ending.",
+      "method": "Draft, then list the three most serious faults with the exact words at fault, then rewrite to fix them. Do two rounds and show the final version.",
+      "prompt": "Write a 70-word sign for a lake where rangers keep finding people feeding bread to the ducks. Self-refine it twice. In each round, judge the draft on three points only: does a hurried walker get the message in the first five words, does it give a true reason, does it avoid scolding. Quote the weak words, then rewrite. Our last sign was too long, so cut before you add.",
+      "use": "chat",
+      "asks": [
+        "first draft of the toast is meh let it polish it by itself",
+        "give yourself feedback and redo it three times",
+        "how many self made revisions are useful",
+        "write a slogan rate it and beat it",
+        "keep sharpening until nothing is left to fix"
+      ],
+      "caution": "Two or three rounds usually help; endless loops can make text blander.",
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://aman.ai/primers/ai/context-engineering/"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Reflexion",
+      "aka": [
+        "verbal reinforcement learning"
+      ],
+      "plain": [
+        "after failing the ai writes down why and tries again",
+        "learn a lesson from the last attempt",
+        "keep notes on mistakes between tries"
+      ],
+      "definition": "A method where an agent that fails a task writes a short lesson about what went wrong, keeps it in memory, and reads it on the next try. It needs a real signal of success or failure, such as a test result.",
+      "sentence": "Reflexion helped the coding agent here: its note, \"the date column is text\", stopped it from repeating the same crash.",
+      "method": "After each failed attempt, write one or two sentences on the cause and what to do differently, then use those notes when you try again.",
+      "prompt": "Get tests/test_tides.py passing, using Reflexion. After each failed run, add an entry to notes/lessons.md before touching any code: what you tried, what the test output really showed, and the one thing you'll do differently. Read the whole file at the start of every attempt. Up to four attempts, changing only src/tides.py. Never edit the tests or hard-code the expected values. If the fourth attempt fails, stop and give me the lessons with your best guess at the real cause.",
+      "use": "code",
+      "asks": [
+        "bot failed the level so it should write a note to itself",
+        "diary of failed attempts read before the next go",
+        "coding agent repeats the same wrong fix",
+        "what did you learn from that crash",
+        "tests failed so think about why and retry"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "Self-critique prompt",
+      "aka": [
+        "self-review",
+        "self-reflection prompt",
+        "self-criticism"
+      ],
+      "plain": [
+        "ask the ai what is wrong with its own answer",
+        "make it look for its own mistakes",
+        "have it argue against what it just wrote"
+      ],
+      "definition": "Asking the model to look for faults in the answer it just gave: wrong facts, gaps, weak logic. A related check, self-verification, works backward from the answer to see whether it fits the facts in the question.",
+      "sentence": "Add a self-critique prompt after the draft, and ask for the three weakest claims so it can't just say \"looks good\".",
+      "method": "Review your last answer as a strict outsider: name the three weakest points, say how each could be wrong, and tell me which one to check first.",
+      "prompt": "Your earlier advice was that my evening class is behind because the homework is too long, so I should halve it. Now a self-critique prompt: argue against that. What else could explain it, given that the class moved from 6 p.m. to 8 p.m. in October? Find the weakest link in the reasoning, say what I should ask the students to test it, and tell me whether you still stand by the advice.",
+      "use": "chat",
+      "asks": [
+        "play devils advocate on your own reply",
+        "are you sure about that",
+        "list three weaknesses in what you just told me",
+        "proofread your logic before i send it",
+        "where could you be mistaken"
+      ],
+      "caution": "Models sometimes defend errors or invent faults, so check serious points elsewhere.",
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ]
+    },
+    {
+      "title": "Chain-of-verification",
+      "aka": [
+        "CoVe"
+      ],
+      "plain": [
+        "write the answer then fact check it with separate questions",
+        "make a list of things to check and answer them fresh",
+        "catch made up facts before i use them"
+      ],
+      "definition": "A four-step routine: draft an answer, write questions that would test its facts, answer each one separately without looking at the draft, then revise. Answering separately matters, because it stops the first mistake from being repeated.",
+      "sentence": "With chain-of-verification, two of the eight claims in the draft failed their own check questions and were cut.",
+      "method": "Draft the answer, write one check question per fact, answer each on its own without rereading the draft, then correct or remove whatever failed.",
+      "prompt": "Ravi will read this on air, so use chain-of-verification. Draft six facts about how a wind turbine works, one sentence each. Then write a check question for each fact, and answer those questions one at a time as if you'd never seen the draft. Compare. Fix or drop any fact that doesn't match, and label each survivor \"well known\" or \"look this up\". If you can search, search for the check questions, not for the draft sentences. Show me the final six with labels.",
+      "use": "chat",
+      "asks": [
+        "biography has five dates and i suspect two are invented",
+        "make test questions from the draft and look at each on its own",
+        "list of politicians born in new york came out half wrong",
+        "check without peeking at the first text",
+        "correct the article after the cross examination"
+      ],
+      "caution": "Without a search tool, it checks itself against the same memory that made the mistake.",
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://sureprompts.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Research with AI"
+        }
+      ]
+    },
+    {
+      "title": "Self-calibration prompt",
+      "aka": [
+        "confidence elicitation",
+        "self-calibration",
+        "rate your confidence"
+      ],
+      "plain": [
+        "ask the ai how sure it is",
+        "get a percentage of certainty for each answer",
+        "know which answers to double check first"
+      ],
+      "definition": "Asking the model, after it answers, how likely that answer is to be correct. The rating helps you decide what to check first, but it is an estimate by the same model and not a measured probability.",
+      "sentence": "The self-calibration prompt gave the 1962 date only 40 percent, so that's the first one Shirin looked up.",
+      "method": "After each answer, give your confidence as a percentage with a one-line reason, and list the answers from least to most certain.",
+      "prompt": "Below are five plant notes a volunteer wrote for our nature walk. Say whether each is right, then add a self-calibration prompt step: ask yourself \"how likely is my verdict to be correct?\" and give a percentage with a reason. Sort them so the ones I must look up come first.\n1. Ivy flowers in autumn.\n2. All ferns make spores, not seeds.\n3. Holly trees always carry berries.\n4. Bamboo is a grass.\n5. Mistletoe grows from the ground.",
+      "use": "chat",
+      "asks": [
+        "say high medium or low after each claim",
+        "it sounds just as certain when it is wrong",
+        "how likely is that from 0 to 100",
+        "which of these ten dates would you bet on",
+        "i need to know when to call a real expert"
+      ],
+      "caution": "Stated confidence is often too high; use it to rank checks, not as proof.",
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://learnaiwithmariah.com/guides/5-claude-cheat-codes/"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Chain of density",
+      "aka": [],
+      "plain": [
+        "keep rewriting a summary so it holds more facts at the same length",
+        "pack more names and numbers into the short version",
+        "make it tighter without making it longer"
+      ],
+      "definition": "Rewriting a summary several times at the same length, each time adding one to three important names, numbers or facts that were missing. The filler gets squeezed out, so the text grows denser and not longer.",
+      "sentence": "Stop at the third round of the chain of density; the fifth is so packed that nobody could read it aloud.",
+      "method": "Summarize in a fixed number of words, then rewrite it four times at the same length, each time working in the most important facts still missing.",
+      "prompt": "Summarize the inspection report below by chain of density. Start with a loose 70-word summary. Then do four rounds: name one to three important details that are missing, such as a part, a date, a measurement or who is responsible, and rewrite at exactly 70 words so that they fit, dropping filler and never a fact you already added. Number the five versions, and tell me which one you'd give to someone reading on a phone.\n\n[paste the report]",
+      "use": "chat",
+      "asks": [
+        "recap is fluffy and contains no names",
+        "same 80 words but squeeze in more",
+        "news digest that carries everything important",
+        "replace filler with facts five times over",
+        "my abstract is vague yet may not grow"
+      ],
+      "listed": [
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Quote-first prompting",
+      "aka": [
+        "quote extraction",
+        "extract-then-summarize",
+        "quote first, then answer",
+        "quote the exact lines you're using"
+      ],
+      "plain": [
+        "show me the lines in the document before you answer",
+        "pull out the relevant sentences first",
+        "prove it from the text"
+      ],
+      "definition": "Having the model copy out the passages that matter before it answers from them. It keeps the answer tied to the document, helps with long texts, and lets you check each point against its source.",
+      "sentence": "Use quote-first prompting on the lease, so we can see which sentence it thinks allows the early exit.",
+      "method": "First copy the exact passages that bear on my question, word for word. Then answer using only those, and say so if they don't settle it.",
+      "prompt": "Quote first, then answer: can a guest check in at 1 a.m. with a dog? Copy the sentences that matter, word for word, and answer only from them.\n\n\"Reception closes at 23:00. Late arrivals collect a key from the box by the side door. Dogs are welcome in ground-floor rooms by arrangement with reception. The key box holds keys for rooms 1 to 24. Ground-floor rooms are 25 to 30.\"",
+      "use": "chat",
+      "asks": [
+        "which sentences of the lease are you relying on",
+        "copy the passage and then explain it",
+        "it answers about my 80 page policy from thin air",
+        "highlight evidence before the verdict",
+        "prove from the transcript that she said so"
+      ],
+      "listed": [
+        "https://learnaiwithmariah.com/guides/5-claude-cheat-codes/",
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Map-reduce prompting",
+      "aka": [
+        "map-reduce chain"
+      ],
+      "plain": [
+        "split a huge text and sum up each piece and then combine",
+        "handle a document too long for one message",
+        "same question to every part and then merge the replies"
+      ],
+      "definition": "Handling input that's too long for one call: the same prompt runs on each chunk separately, then another prompt merges the partial results. Merging in several rounds, summaries of summaries, is also called hierarchical or recursive summarization.",
+      "sentence": "The inspection archive runs to 900 pages, so it's map-reduce prompting or a very long night.",
+      "method": "Process each part of my long input separately with the same questions, then merge the partial answers, remove repeats, and keep a note of where each came from.",
+      "prompt": "Write summarize_log.py, which uses map-reduce prompting on a scrapyard's daily log, about 180,000 words. Map: split by week, and for each week extract accidents, near misses and broken machines as JSON with the date and a short quote. Run up to 8 calls at once and retry failures. Reduce: merge the weeks, count by type, join duplicates, and write a trend report that cites dates. If the merged JSON is over 30,000 tokens, reduce month by month first.",
+      "use": "code",
+      "asks": [
+        "a six hundred page report will not fit in the chat",
+        "i have 300 survey comments and need an overview",
+        "can it work on many chapters at the same time",
+        "a year of council minutes boiled down for the mayor"
+      ],
+      "caution": "No single call sees everything, so links between distant parts can get lost."
+    },
+    {
+      "title": "Refine chain",
+      "aka": [
+        "refine method"
+      ],
+      "plain": [
+        "read a long text bit by bit and keep updating one answer",
+        "improve the same summary with every new page",
+        "one running draft that grows as it reads"
+      ],
+      "definition": "A way to handle long text in order: the model answers from the first chunk, then sees each next chunk together with its current answer and corrects it. It follows a story well but can't work on chunks in parallel.",
+      "sentence": "The refine method suits a trial diary, because what happens in June changes how you read April.",
+      "method": "Read my text part by part in order, keep one current answer, and after each part change only what the new part corrects or adds.",
+      "prompt": "We'll use a refine chain on a puppet maker's workshop diary, which I'll paste in four parts. After each part, show the current version of one 100-word account of how the dragon puppet was built, then a line called \"Changed\" that says what the new part corrected or added. Never drop a fact unless a later part contradicts it. Part one: \"March 2. Head carved in lime wood, far too heavy. March 5. Started again in foam, half the weight.\"",
+      "use": "chat",
+      "asks": [
+        "early chapters mean something else once you know the ending",
+        "minutes from twelve meetings that build on each other",
+        "the merged result felt like separate scraps",
+        "keep a single up to date note while going through the files"
+      ],
+      "caution": "Late chunks can push early facts out, so compare the final version with the beginning of the text."
+    },
+    {
+      "title": "Dynamic few-shot prompting",
+      "aka": [
+        "kNN few-shot prompting",
+        "k-nearest-neighbor examples",
+        "retrieved examples"
+      ],
+      "plain": [
+        "pick the most similar past cases for each new question",
+        "show different samples each time depending on the input",
+        "examples chosen on the fly"
+      ],
+      "definition": "Few-shot prompting in which the examples aren't fixed. For every incoming item, a search finds the closest solved cases, usually with embeddings, and puts only those in the prompt.",
+      "sentence": "Since we switched to dynamic few-shot prompting, the odd tickets finally get examples that look like them.",
+      "method": "For each new input, find the most similar solved cases in my collection, use those as examples, and tell me which ones you picked.",
+      "prompt": "Do dynamic few-shot prompting by hand. Solved cases from an electric cargo bike shop. 1. \"Battery dead after a week\": free check, bring the charger. 2. \"Can I pay in parts?\": yes, three payments. 3. \"Do you fit child seats?\": yes, by appointment. 4. \"Range has halved\": free check. 5. \"You took the money twice\": sorry, refund in three days. New message: \"It used to do 60 km, now it barely gets me home.\" Pick the two closest cases by meaning, say why, and write the reply in their pattern.",
+      "use": "chat",
+      "asks": [
+        "my five standard ones never fit the weird requests",
+        "pull up old tickets that resemble this one",
+        "why give it a password problem when the customer has a billing one",
+        "we have thousands of approved replies sitting in a database"
+      ]
+    },
+    {
+      "title": "Prompt paraphrasing",
+      "aka": [
+        "paraphrase augmentation"
+      ],
+      "plain": [
+        "say the same request in several other ways",
+        "check if the answer survives different wording",
+        "make extra versions of a question for testing"
+      ],
+      "definition": "Making several rewordings of a prompt that keep its meaning, to see whether results hold up or to have variants whose answers can be combined. It tests the wording, not the facts.",
+      "sentence": "After prompt paraphrasing, five of the six versions agreed, so the odd result came from the word \"sanction\".",
+      "method": "Write several versions of my prompt with the same meaning but different wording and sentence order, and flag any that shift the meaning slightly.",
+      "prompt": "Create tests/paraphrase_check.py for the question answering in our library app. For each of the 20 questions in questions.yaml, use prompt paraphrasing to generate five rewordings: formal, casual, very short, with a spelling mistake, and as a statement. Ask the model all six versions and compare the answers with the expected one. Print a table of question, share correct, and the rewording that failed. Save the generated versions to disk so that reruns use the same set, and exit with an error if any question falls below 80 percent.",
+      "use": "code",
+      "asks": [
+        "write my survey question in five other ways",
+        "does the bot reply the same if i use slang",
+        "same meaning new words for robustness",
+        "build 200 variants of customer questions",
+        "is my result luck of the phrasing"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ]
+    },
+    {
+      "title": "Verbalized sampling",
+      "aka": [],
+      "plain": [
+        "ask for several answers with how likely each one is",
+        "get unusual ideas instead of the same obvious one",
+        "make the ai show its less common choices"
+      ],
+      "definition": "Asking for several answers at once, each with the model's own estimate of its probability. In the 2025 paper that named it, this gave more varied ideas than asking for a single answer again and again.",
+      "sentence": "Every name it gave us was Sunny something, until I tried verbalized sampling and asked for the unlikely ones.",
+      "method": "Give me several different answers, each with your estimate of how likely it is as your reply, and include some from the unlikely end.",
+      "prompt": "I need a name for toddler rain boots with a loop at the back, so children can pull them on alone. Use verbalized sampling: generate eight names, each with the probability that you'd give it as your only answer. Take at least four from the tail, below 0.10. Easy to say at age three, no animal names. Mark your favorite from the tail.",
+      "use": "chat",
+      "asks": [
+        "it suggests three identical names whenever i start over",
+        "every joke about cats is the same joke",
+        "i want slogans nobody else would come up with",
+        "brainstorming felt samey even with a higher temperature"
+      ],
+      "caution": "The probabilities are rough guesses, not measurements. Use them for variety, not as facts.",
+      "source": "https://arxiv.org/abs/2510.01171"
+    },
+    {
+      "title": "Translate-first prompting",
+      "aka": [
+        "cross-lingual prompting"
+      ],
+      "plain": [
+        "turn the text into english before working on it",
+        "have the ai think in its strongest language",
+        "answer in my language but reason in another"
+      ],
+      "definition": "Translating the input into English, or another language the model handles well, before doing the task, then giving the answer in the language you need. Cross-lingual thought prompting, or XLT, packs these steps into one prompt.",
+      "sentence": "For the Swahili tickets, translate-first prompting beat asking directly, though it lost one joke along the way.",
+      "method": "Translate my text into English first and show it, do the task on the translation, then answer in the original language, noting any word that lost meaning.",
+      "prompt": "A visiting student in our residence hall wrote: \"O chuveiro do quarto 14 está pingando e não consegui dormir. Posso trocar de quarto ou receber um desconto?\" Use translate-first prompting: show the English version, then list what the student reports and what they ask for, then draft a reply in Portuguese from Wanjiru at the front desk offering a room change tonight. She can't promise a discount, only pass on the request. Add an English copy of the reply so that she knows what she's sending.",
+      "use": "chat",
+      "asks": [
+        "my tamil questions get poor replies",
+        "convert the arabic complaint first and then sort it",
+        "does chatgpt reason better in english",
+        "reply in polish but do the logic in whatever suits you",
+        "dialect notes from my clinic"
+      ],
+      "caution": "Newer models often do as well directly; test both, since translation can lose tone and local terms.",
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5"
+      ],
+      "also": [
+        {
+          "field": "languages",
+          "topic": "Machine and AI translation"
+        }
+      ]
+    },
+    {
+      "title": "Multimodal chain of thought",
+      "aka": [
+        "multimodal CoT"
+      ],
+      "plain": [
+        "describe the picture before answering a question about it",
+        "list what the photo shows and then reason",
+        "look carefully first and conclude later"
+      ],
+      "definition": "Reasoning in steps over a picture and text together: the model first writes down what it sees, then argues from those observations to the answer. Splitting the two shows whether a mistake came from the looking or the logic.",
+      "sentence": "The multimodal chain of thought showed it read the gauge as 40 instead of 70, so the reasoning was fine and the reading wasn't.",
+      "method": "First list only what is visible in the image, with anything unclear marked. Then reason from that list to the answer, naming the detail behind each step.",
+      "prompt": "I've attached a photo of my folding canoe, set up in the yard, and one side sags. Use a multimodal chain of thought. First write down only what you can see: frame parts, straps, gaps, and what is hidden or blurry. Then reason from that list to the two likeliest causes, and tell me which other photo would settle it.",
+      "use": "chat",
+      "asks": [
+        "geometry exercise with a drawing goes wrong",
+        "say what is in the photo before you decide if the fridge is broken",
+        "it answers about the graph too hastily",
+        "note each sign you see and then tell me who has right of way",
+        "xray observations first and opinion second"
+      ],
+      "listed": [
+        "https://arxiv.org/html/2402.07927v2"
+      ]
+    }
+  ]
+}

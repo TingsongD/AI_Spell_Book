@@ -1,0 +1,429 @@
+{
+  "topic": "NoSQL, search and data stores",
+  "art": "data",
+  "entries": [
+    {
+      "title": "NoSQL",
+      "aka": [
+        "Non-relational database",
+        "NoSQL database"
+      ],
+      "plain": [
+        "a database without fixed tables and columns",
+        "where do I store data that has no regular shape",
+        "something other than rows and columns for huge traffic"
+      ],
+      "definition": "A family of databases that do not store everything in fixed, related tables. Document, key-value, wide-column and graph stores belong to it; most give up some joins or strict rules in return for flexible data or easy scaling.",
+      "sentence": "We picked NoSQL because it was fashionable, and now we're writing joins by hand in the app.",
+      "method": "Compare a relational and a non-relational option against my real queries, data size and consistency needs, and recommend one with its main drawback.",
+      "prompt": "Should a caravan park's booking system use NoSQL or an ordinary relational database? Facts: 160 pitches, 9,000 bookings a year, card payments, one part-time developer, and a wish for flexible extra fields such as dog, awning or boat trailer. Give your recommendation in the first line, then the strongest argument against it. Show how the extra fields would look in the option you pick, and say what would have to change for you to choose the other.",
+      "use": "chat",
+      "asks": [
+        "mongodb or postgres for my new idea",
+        "products have totally different attributes each",
+        "do big sites really give up joins",
+        "schema changes slow us down",
+        "cassandra redis neo4j what do they have in common"
+      ]
+    },
+    {
+      "title": "Document database",
+      "aka": [
+        "Document store",
+        "Document-oriented database"
+      ],
+      "plain": [
+        "save each customer as one flexible file with everything inside",
+        "every record can have different fields",
+        "store lists inside a record without fixed columns"
+      ],
+      "definition": "A database that stores each record as a flexible, JSON-like document with nested lists and fields, instead of fixed rows. Two documents in the same collection can have different fields.",
+      "sentence": "Every tailor writes down different measurements, so a document database saves us from ninety mostly empty columns.",
+      "method": "Keep everything that is read together in one record, allow optional fields, check the required ones before saving, and stop any list from growing forever.",
+      "prompt": "Model a tailor's records for a document database (MongoDB), then argue against your own design. For each customer we keep contact details, between 8 and 30 dated measurements, fabrics they dislike, and orders with photos. Show one example document for a customer called Ines, say what belongs inside it and what gets its own collection, and write the validation for required fields. In what case would PostgreSQL with a JSONB column be simpler?",
+      "use": "code",
+      "asks": [
+        "mongodb or firestore for my recipe collection",
+        "blog post with tags and comments in one json",
+        "some products have sizes and others have voltage",
+        "what is a collection",
+        "couchdb for syncing notes"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "Key-value store",
+      "aka": [
+        "Key-value database"
+      ],
+      "plain": [
+        "give it a name and it hands back what was saved there",
+        "a giant dictionary kept on a server",
+        "remember login sessions and look them up instantly"
+      ],
+      "definition": "A database that works like a giant dictionary: you save a value under a unique key and get it back by that key. It is fast and simple, but you cannot easily search inside the values.",
+      "sentence": "The carts can live in a key-value store, since we only ever look them up by session ID.",
+      "method": "Save each item under one predictable, readable key, set an expiry time where the data is temporary, and never scan all keys on the live system.",
+      "prompt": "The parking app must know within a few milliseconds whether a license plate has a valid ticket. Use Redis as a key-value store: keys like ticket:{zone}:{plate}, small JSON values, and an expiry equal to the end of the ticket. Write buy, extend and check in TypeScript, and clean up plates typed with spaces or lower case. How do we list every valid ticket in one zone without running KEYS? Say in two sentences what is lost if Redis restarts.",
+      "use": "code",
+      "asks": [
+        "redis get and set",
+        "where do i keep shopping carts for a short time",
+        "dynamodb as a simple cache",
+        "look up a short link in a millisecond",
+        "s3 is it something like a big hash map"
+      ]
+    },
+    {
+      "title": "Wide-column store",
+      "aka": [
+        "Column-family database",
+        "Column-family store"
+      ],
+      "plain": [
+        "billions of readings spread over many servers",
+        "a table where every row can have its own columns",
+        "write nonstop from thousands of devices without slowing down"
+      ],
+      "definition": "A database that groups rows by a key and spreads them across many machines, where each row can have different columns. It takes huge write loads, but tables must be designed around the exact reads.",
+      "sentence": "At two million positions a minute, a wide-column store like Cassandra makes sense; at two thousand it's just extra work.",
+      "method": "Design one table per query, spread rows evenly across machines with the key, sort them by time inside each group, and limit how big a group can grow.",
+      "prompt": "Four thousand school buses report their position every five seconds, and we keep two years of it. Design tables for a wide-column store, Cassandra. The app asks only two things: where bus 118 was between 7:00 and 8:00 on a given day, and the last known position of every bus at one depot. Give me the CQL with partition and clustering keys, the expected size of one partition, and an expiry for old rows. Which likely question can this design not answer?",
+      "use": "code",
+      "asks": [
+        "cassandra or bigtable or scylladb",
+        "messages of a chat with a billion users",
+        "clustering column what is it",
+        "store each click of 50 million players for years",
+        "every meter in the country sends a value each minute"
+      ],
+      "caution": "Not the same as a columnar database, which stores each column together to speed up big reports."
+    },
+    {
+      "title": "Graph database",
+      "aka": [
+        "Graph DB"
+      ],
+      "plain": [
+        "store who is connected to whom",
+        "find friends of friends of friends quickly",
+        "follow links between people without combining many tables"
+      ],
+      "definition": "A database that stores things as nodes and the links between them as relationships, both with their own details. It suits questions that follow many links, such as finding a friend of a friend.",
+      "sentence": "Finding every part connected to that valve took nine joins; in the graph database it's one short query.",
+      "method": "Describe the things as points and their links as named, directed relationships, then write the questions that follow several links in a row.",
+      "prompt": "Would a graph database suit the family records of a hillside cemetery? We have 14,000 graves and two typical questions: which relatives of Hector Vale within four generations are buried here, and which families are linked by marriage. Draw the nodes and relationships as text and write both queries in Cypher. Then write the first one as a recursive query in PostgreSQL. One volunteer will look after this, so which would you choose?",
+      "use": "chat",
+      "asks": [
+        "neo4j for my social network",
+        "who could have introduced alice to bob",
+        "fraud ring shares phones and addresses",
+        "family tree with cousins",
+        "recommend films liked by people near me in taste"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary"
+      ]
+    },
+    {
+      "title": "Time-series database",
+      "aka": [
+        "TSDB"
+      ],
+      "plain": [
+        "save sensor readings with the time they happened",
+        "keep temperatures every ten seconds for years",
+        "turn old measurements into hourly averages to save space"
+      ],
+      "definition": "A database built for measurements with a time stamp, such as sensor readings. It writes them quickly, answers questions by time range, and can shrink old data into hourly or daily summaries.",
+      "sentence": "Move the meter readings into a time-series database, and leave the customer records where they are.",
+      "method": "Store each reading with its time and source, keep full detail for recent data only, and replace older data with hourly minimum, average and maximum values.",
+      "prompt": "Twelve sensors in a public swimming pool report temperature, chlorine and pH every 10 seconds. Set up TimescaleDB as our time-series database: the table, raw data kept for 30 days, and hourly minimum, average and maximum kept for five years. Write one query for the last 24 hours of one pool, and one for every hour outside the limits in our settings table. How much disk will a year need? Show the math.",
+      "use": "code",
+      "asks": [
+        "where do i store the power use of 300 machines minute by minute",
+        "store solar panel output for ten years",
+        "keep last week in detail and older months only roughly",
+        "grafana graph over 90 days loads forever",
+        "stock ticks per second"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026",
+        "https://dagster.io/glossary"
+      ]
+    },
+    {
+      "title": "In-memory database",
+      "aka": [
+        "In-memory data store"
+      ],
+      "plain": [
+        "keep the data in fast memory instead of on disk",
+        "get answers in under a millisecond",
+        "will I lose everything if the server restarts"
+      ],
+      "definition": "A database that keeps its working data in the computer's memory instead of reading it from disk, so answers come in a millisecond or less. Memory costs more, and a crash can lose data unless copies are saved.",
+      "sentence": "Put the live tram times in an in-memory database, because nobody cares about them an hour later anyway.",
+      "method": "Keep only small, short-lived, often-read data in memory, set a size limit and what to drop when full, and keep the permanent copy on disk.",
+      "prompt": "Screens at our tram stops ask for the next departures 3,000 times a second, always the same few numbers. Put an in-memory database, Valkey, between the Go API and PostgreSQL. Show how times are stored per stop, how they expire, and what a screen displays when Valkey is down. Include a test that stops it halfway through.",
+      "use": "code",
+      "asks": [
+        "auction site must show the current bid without touching the disk",
+        "sap hana what is special",
+        "leaderboard must update in real time",
+        "server rebooted and the cache is empty",
+        "ram is expensive so what goes in there"
+      ]
+    },
+    {
+      "title": "Embedded database",
+      "aka": [
+        "In-process database"
+      ],
+      "plain": [
+        "a small database that lives inside my app with no server",
+        "store everything in one file next to the program",
+        "save records on the phone itself"
+      ],
+      "definition": "A database that runs as a library inside your program instead of as a separate server. SQLite is the best-known one: the whole database is one file, with nothing to install or administer.",
+      "sentence": "It's one person on one laptop, so use an embedded database like SQLite and skip the server.",
+      "method": "Store the data in a local file with proper tables, wrap related changes in a transaction, and give the user an easy way to back it up.",
+      "prompt": "Write a small Python desktop tool for Sigrid, a piano tuner who keeps 600 customers on paper cards. Use SQLite as an embedded database with customers, pianos and visits. Sigrid must be able to find a piano by street, see its last three tunings and add a visit in under a minute, without internet. Turn on foreign keys, which SQLite leaves off by default, and copy the file to a backups folder at every start. Tkinter is fine.",
+      "use": "code",
+      "asks": [
+        "sqlite for a phone program",
+        "do i need a mysql server for my little desktop tool",
+        "query a big csv from a notebook without setting up a server",
+        "database is locked error",
+        "ship a file with 5000 words in my dictionary program"
+      ]
+    },
+    {
+      "title": "Columnar database",
+      "aka": [
+        "Column store",
+        "Column-oriented database"
+      ],
+      "plain": [
+        "make yearly totals over millions of sales fast",
+        "storage that keeps all the prices together",
+        "a separate system for big reports only"
+      ],
+      "definition": "A database that keeps all values of one column together instead of whole rows. Adding up one column over millions of rows is very fast, while saving or changing single records is slow.",
+      "sentence": "The yearly totals came back in two seconds once we copied the sales into a columnar database.",
+      "method": "Copy the data for big reports into storage organized by column, load it in batches, and select only the columns each report needs.",
+      "prompt": "Why would a columnar database find the average price per month over 80 million sales faster than PostgreSQL? Use a made-up list of five frozen dumpling sales to show both ways of laying the data out on disk. Then give me a DuckDB command that runs that question on sales.parquet on my laptop, and name one job this kind of database would do badly. Under 200 words.",
+      "use": "chat",
+      "asks": [
+        "clickhouse or bigquery or redshift",
+        "average over 2 billion rows",
+        "why is mysql bad for reports",
+        "parquet what is it",
+        "loading single rows is slow but sums are quick"
+      ],
+      "listed": [
+        "https://www.mintlify.com/ps06756/Designing-Data-Intensive-Applications/resources/glossary",
+        "https://www.modern-datatools.com/glossary"
+      ]
+    },
+    {
+      "title": "Geospatial index",
+      "aka": [
+        "Geo index",
+        "Spatial index"
+      ],
+      "plain": [
+        "find everything within two kilometers of me",
+        "which shop is closest to this address",
+        "search places on a map quickly"
+      ],
+      "definition": "An index built for positions and shapes, so a database can quickly find what lies near a point or inside an area. Without it, a \"nearest to me\" search has to measure the distance to every row.",
+      "sentence": "Without a geospatial index, \"movers near me\" measures the distance to all 90,000 addresses first.",
+      "method": "Store positions as proper geographic points, index them, search within a radius before sorting by exact distance, and always name the unit.",
+      "prompt": "Which three furniture movers are closest to the customer? movers(id, name, lat, lng) has 90,000 rows in PostgreSQL. Add PostGIS, turn lat and lng into a geography(Point, 4326) column, create a geospatial index, and write the query with ST_DWithin at 25 km, ordered by distance. Test it with two places whose distance I can check on a map.",
+      "use": "code",
+      "asks": [
+        "postgis for my delivery zones",
+        "show restaurants around the visitor",
+        "geohash or r tree",
+        "is this address inside our delivery area",
+        "sort by distance from latitude and longitude"
+      ],
+      "caution": "PostGIS and GeoJSON expect longitude first, then latitude. Swapped values put your customers in the wrong ocean."
+    },
+    {
+      "title": "Search index",
+      "aka": [
+        "Inverted index",
+        "Full-text index"
+      ],
+      "plain": [
+        "make the search box find things even with spelling mistakes",
+        "a word list that says which pages contain each word",
+        "new products don't appear when people look them up"
+      ],
+      "definition": "A structure prepared in advance that lists, for every word, which documents contain it, so a text search answers in milliseconds. Many also handle word endings, typos and ranking.",
+      "sentence": "The new listings don't show up because nobody rebuilt the search index after the import.",
+      "method": "Prepare the text for fast searching: choose which fields count most, handle word endings and typos, and update it whenever the content changes.",
+      "prompt": "Customers of a mail-order seed seller type \"tomatos\" and get nothing, because our search is a LIKE query. Build a proper search index in PostgreSQL: full-text search, plus pg_trgm for typos. The plant name counts most, then the Latin name, then the description. Keep it up to date when a product changes and return the ten best matches. Write eight test searches with the result that should come first, including two misspelled ones.",
+      "use": "code",
+      "asks": [
+        "elasticsearch or meilisearch for my shop",
+        "like percent word percent is slow",
+        "plural and singular should both match",
+        "search through 2 million pdf pages",
+        "reindex after changing the products"
+      ],
+      "listed": [
+        "https://xlinux.nist.gov/dads/terms.html"
+      ]
+    },
+    {
+      "title": "Relevance score",
+      "aka": [
+        "Search score"
+      ],
+      "plain": [
+        "a number that says how well a result fits the search",
+        "why does the wrong article come first",
+        "put the best match at the top"
+      ],
+      "definition": "The number a search engine gives each result to say how well it matches the query. Results are sorted by it; rare words, matches in the title and your own boosts push it up.",
+      "sentence": "The buying guide gets a higher relevance score than the office chair itself, just because it says \"chair\" forty times.",
+      "method": "Explain why each top result scored as it did, give titles more weight than body text, and test changes against a list of real searches.",
+      "prompt": "Searching our help center for \"cancel repair subscription\" puts a 2019 blog post first and the cancel page seventh. We run OpenSearch. Show me how to read the relevance score with the explain option. Then write a query that weighs title over body three to one, slightly favors pages updated this year, and requires at least two of the three words. Before anything changes, set up ten test searches with the page that should win each, so we notice if others get worse.",
+      "use": "code",
+      "asks": [
+        "bm25 and tf idf explained",
+        "searching shoe shows socks on top",
+        "boost title matches over body",
+        "what does score 7.3 mean in elastic",
+        "newest articles should rank higher"
+      ]
+    },
+    {
+      "title": "Embedding versus referencing",
+      "aka": [
+        "Embedded versus referenced documents",
+        "Embed or reference"
+      ],
+      "plain": [
+        "put the comments inside the post or keep them separately",
+        "should the address live in the order or in its own list",
+        "store it together or just point to it"
+      ],
+      "definition": "A choice in document databases: nest related data inside one document, or keep it in its own document and store its ID. Nesting makes reads quick; linking avoids stale copies and documents that grow without limit.",
+      "sentence": "To settle embedding versus referencing, ask one thing: do we ever read the comments without the post?",
+      "method": "Nest data that is always read together and stays small, link data that is shared or keeps growing, and give the reason for each choice.",
+      "prompt": "Help me decide on embedding versus referencing in MongoDB for a knitwear designer's app. A pattern has 5 to 12 sizes, up to 60 chart images, one designer, and possibly thousands of customer comments. The pattern page shows everything, but only the ten newest comments. For each of the four relations, say nest or link, with the reason in one line. Then show a sample document and the queries for the page. What breaks when a designer changes their shop name?",
+      "use": "code",
+      "asks": [
+        "mongodb order with line items inside or not",
+        "16 mb limit reached because of comments",
+        "author name changed in 3000 posts",
+        "populate and lookup when",
+        "user with a few phone numbers where do they go"
+      ],
+      "caution": "One MongoDB document can hold at most 16 MB, so lists that keep growing need their own collection."
+    },
+    {
+      "title": "Access pattern",
+      "aka": [
+        "Data access pattern",
+        "Query pattern"
+      ],
+      "plain": [
+        "list every question the app will ask before designing the storage",
+        "how will this data be read and written",
+        "who looks up what and how often"
+      ],
+      "definition": "A specific way an app reads or writes its data, such as \"the latest ten orders of one customer\". NoSQL designers list these first and build the keys around them, because other questions may be slow or impossible later.",
+      "sentence": "Before anyone creates a table, write down every access pattern, how often it happens and how fast it has to be.",
+      "method": "List each read and write the app needs, with its inputs, sort order, frequency and speed, before you propose any tables or keys.",
+      "prompt": "Interview me before you design any storage. The app is for insurance adjusters who photograph storm damage and send reports, often with no phone signal. Ask one question at a time, eight at most. Then list every access pattern in a table: who asks, what they know at that moment, what comes back, times per day, acceptable delay. No database product names yet.",
+      "use": "chat",
+      "asks": [
+        "dynamodb tutorial says think about queries first",
+        "which screens load what from storage",
+        "read heavy or write heavy",
+        "we need orders by customer and by date",
+        "choose indexes from the real questions"
+      ]
+    },
+    {
+      "title": "Partition key",
+      "aka": [
+        "Hash key",
+        "Shard key"
+      ],
+      "plain": [
+        "the field that decides which machine a record lives on",
+        "spread customers evenly over the servers",
+        "how does the system know where to look for this item"
+      ],
+      "definition": "The field a distributed database uses to decide which partition, and so which machine, stores an item. In DynamoDB or Cassandra, a second key, called the sort or clustering key, orders the items inside that partition.",
+      "sentence": "If country is the partition key, nearly everything lands in one place, so use the customer ID.",
+      "method": "Choose a key with many different, evenly used values that every main query already knows, and use a second key for order inside the group.",
+      "prompt": "Rate these candidates for the partition key of a DynamoDB table that stores parcel scans from 1,200 rural post offices, about 4 million a day: scan date, post office ID, or parcel ID with the scan time as sort key. The app mostly shows one parcel's full history; once a day, a report lists everything one office scanned. For each candidate: how evenly the load spreads, which question it answers, and what goes wrong. Pick one and add an index for the report.",
+      "use": "code",
+      "asks": [
+        "dynamodb asks for one when i create a table",
+        "should i take customer id or date",
+        "cosmos db logical groups",
+        "pk and sk what to put there",
+        "low variety field such as country is bad why"
+      ],
+      "caution": "In DynamoDB you can't change it later without copying the data into a new table, so test it against real queries first."
+    },
+    {
+      "title": "Single-table design",
+      "aka": [
+        "One-table design"
+      ],
+      "plain": [
+        "customers and orders in the same place with clever keys",
+        "get a customer and all their orders in one request",
+        "why do people put everything into one big collection"
+      ],
+      "definition": "A way to model DynamoDB and similar stores: different kinds of items, such as customers and orders, share one table with general-purpose keys. Related items sit together, so one request fetches them all.",
+      "sentence": "Single-table design gets us the claim, its photos and its notes in one read, but new people need a day to understand the keys.",
+      "method": "Put item types that are read together under the same partition key, mark each with its type, and document every key pattern with an example.",
+      "prompt": "Model a zoo's feeding app in DynamoDB with single-table design. Items: animals, keepers, feeding plans, feedings. Reads: one animal with its plan and last ten feedings; everything one keeper must feed today; all animals in one enclosure. Show the keys for every item type with two sample rows each. Finish with a question this table answers badly.",
+      "use": "code",
+      "asks": [
+        "alex debrie style dynamodb",
+        "pk user#1 sk order#7",
+        "how do i avoid five calls to dynamodb",
+        "one table per entity or everything together",
+        "is it too clever for a small team"
+      ],
+      "caution": "It suits apps whose questions are known and stable. If reports keep changing, a relational database is easier."
+    },
+    {
+      "title": "Hot partition",
+      "aka": [
+        "Hot shard"
+      ],
+      "plain": [
+        "one server is overloaded while the others do nothing",
+        "all of today's traffic lands in the same place",
+        "requests get refused although we pay for plenty of capacity"
+      ],
+      "definition": "One partition of a distributed database that gets far more reads or writes than the rest. It slows down or refuses requests while other machines sit idle, usually because the key spreads the data badly.",
+      "sentence": "Everything from today goes under the same date key, so we've built ourselves a hot partition.",
+      "method": "Find the key values that take most of the traffic, spread their writes over several sub-keys or cache their reads, and alert on uneven load.",
+      "prompt": "Dariusz sells smart bike lights: 90,000 of them send a position once a minute, and our DynamoDB table refuses a third of the writes although we use a fraction of its capacity. The partition key is today's date. Explain why that makes a hot partition and why buying more capacity won't help. Compare two fixes: light ID as the key with time as the sort key, or the date plus a suffix from 1 to 20. We only ever read one light's day.",
+      "use": "code",
+      "asks": [
+        "throughput exceeded although average is low",
+        "a pop star joins our platform and one machine melts",
+        "all writes go to the current date",
+        "add a random suffix to the key",
+        "one shard at 100 percent cpu others idle"
+      ],
+      "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html"
+    }
+  ]
+}

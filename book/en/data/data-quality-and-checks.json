@@ -1,0 +1,1109 @@
+{
+  "topic": "Data quality and checks",
+  "art": "check",
+  "entries": [
+    {
+      "title": "Data quality dimensions",
+      "aka": [
+        "Dimensions of data quality",
+        "Six dimensions of data quality"
+      ],
+      "plain": [
+        "a checklist for judging if a table is good enough",
+        "the different ways data can be bad",
+        "how to score how healthy a spreadsheet is"
+      ],
+      "definition": "A standard checklist for judging data, usually accuracy, completeness, consistency, timeliness, uniqueness and validity. Scoring each one separately shows what kind of problem you have. Some lists use more or fewer points.",
+      "sentence": "Go through the data quality dimensions one by one, because \"the list is bad\" doesn't tell us what to fix.",
+      "method": "Judge the data separately on accuracy, completeness, consistency, timeliness, uniqueness and validity, with one example and one score for each.",
+      "prompt": "Rate a taxi dispatcher's trip log against the six dimensions of data quality. What I know: 8,200 trips in May. 410 have no drop-off time. 96 trip numbers appear twice. The pickup zone is typed as Airport, AIRPORT and APT. Three trips of 20 miles cost $0. The file always arrives two days late. Make a table with the dimension, the evidence, a score from 1 to 5 and the first fix, and say which dimension you can't judge from these facts.",
+      "use": "chat",
+      "asks": [
+        "what should i look at before i rely on this file",
+        "need a report card for our customer file",
+        "manager asks how our records are and i only say fine",
+        "missing is one thing but what else can go wrong",
+        "compare price files from two suppliers fairly"
+      ],
+      "source": "https://www.gov.uk/government/news/meet-the-data-quality-dimensions"
+    },
+    {
+      "title": "Data accuracy",
+      "aka": [
+        "Data correctness",
+        "Accuracy of the data"
+      ],
+      "plain": [
+        "does the record match what really happened",
+        "are these numbers true",
+        "compare what is written down with the real thing"
+      ],
+      "definition": "How closely recorded values match what really happened. You can only test it by comparing a sample with a trusted outside source, such as a signed form or a count on the shelf.",
+      "sentence": "Every field is filled in and beautifully formatted, and the data accuracy is still terrible: half the phone numbers are dead.",
+      "method": "Compare a sample of values with a trusted source, report the share that match, and never call a value right only because it looks plausible.",
+      "prompt": "A beekeeper's register lists 212 hives at 14 places, with the queen's age, the hive's strength and the last inspection. It is neat and complete, but is it true? Design a data accuracy check I can finish in one day: how many hives to visit, how to pick them so I don't choose only the easy ones, what to write down at each hive, and how to report the result with an honest margin of error.",
+      "use": "chat",
+      "asks": [
+        "sheet says 40 boxes but i found 37 in the back",
+        "how do i prove the addresses are right",
+        "weight was typed as 18 when it should be 81",
+        "looks neat and is still false",
+        "our gps log versus where the vans were"
+      ],
+      "source": "https://www.gov.uk/government/news/meet-the-data-quality-dimensions"
+    },
+    {
+      "title": "Data completeness",
+      "aka": [
+        "Fill rate",
+        "Populated rate"
+      ],
+      "plain": [
+        "how much of the table is filled in",
+        "are any days or whole groups missing",
+        "count the blanks in every column"
+      ],
+      "definition": "How much of the expected data is really there: the share of fields filled in, and whether whole records, days or groups are absent. Missing rows are harder to spot than empty cells.",
+      "sentence": "Data completeness looks great at 98 percent, until you notice that the Tucson branch never sent a file.",
+      "method": "Report the filled share of each column, then list the dates, places or groups that should be present but have no rows at all.",
+      "prompt": "Write PostgreSQL queries for data completeness on the table pool_visits (visit_date, pool_id, visitors, lifeguards, water_temp). Each of our six public swimming pools in the table pools should send one row a day. I need the filled share of every column, the pools and dates with no row at all in April 2026, and a ranking of pools by days received. A water_temp of 0 means missing, so note that in a comment. Read only, no changes to the tables.",
+      "use": "code",
+      "asks": [
+        "emails are there for only 6 of 10 members",
+        "no entries at all from the north branch",
+        "did every store send its numbers this week",
+        "half the members never gave a birthday",
+        "sunday never shows up in the log"
+      ],
+      "source": "https://www.gov.uk/government/news/meet-the-data-quality-dimensions"
+    },
+    {
+      "title": "Data consistency",
+      "aka": [
+        "Consistency of the data"
+      ],
+      "plain": [
+        "the same fact is different in two files",
+        "one system says 40 and the other says 42",
+        "things in a row contradict each other"
+      ],
+      "definition": "Whether the same fact agrees everywhere it appears: across columns, files, systems and dates. A mismatch proves that something is wrong, but not which side is right.",
+      "sentence": "Before we argue about growth, let's fix data consistency: sales and finance count customers in different ways.",
+      "method": "Compare the same facts across the columns and files I give you, list every contradiction, and don't decide which side is right without evidence.",
+      "prompt": "Two lists of our tool belts disagree. Warehouse: TB-1 140, TB-2 75, TB-3 0, TB-4 62. Online store: TB-1 140, TB-2 57, TB-3 12, TB-5 30. Check the data consistency between them: what matches, what contradicts, and what exists on one side only. For each problem, give the most likely cause, how I could confirm it, and which list to trust until then.",
+      "use": "chat",
+      "asks": [
+        "age 12 but born in 1980",
+        "accounting and the shop disagree about june",
+        "customer is marked closed and still gets orders",
+        "office list has her old surname while payroll has the new",
+        "height in feet here and in meters there"
+      ],
+      "source": "https://www.gov.uk/government/news/meet-the-data-quality-dimensions"
+    },
+    {
+      "title": "Data uniqueness",
+      "aka": [
+        "Uniqueness",
+        "No duplicates"
+      ],
+      "plain": [
+        "every person is in the list only once",
+        "nobody is counted two times",
+        "one row for each real thing"
+      ],
+      "definition": "Whether each real person, order or item appears once, and only once. Exact copies are easy to find; the same customer entered under two spellings is the harder case.",
+      "sentence": "We don't have 1,000 subscribers, we have a data uniqueness problem and about 870 people.",
+      "method": "Say what makes one record the same as another, count the repeats, and show suspected pairs side by side before anything is merged.",
+      "prompt": "How many first-aid kits do we really own? The Google Sheet has 64 rows: A kit number, B building, C floor, D last checked. Some kits were entered again after a move, and one kit can appear as FA-018 and FA-18. Build me a data uniqueness test: a formula that marks repeats, including that kind, and a rule for which row to keep.",
+      "use": "chat",
+      "asks": [
+        "mrs lopez got two letters from us",
+        "payroll shows more heads than we have staff",
+        "how many of these 900 members are truly different people",
+        "bob smith and robert smith with one phone number",
+        "everything doubled after the import"
+      ],
+      "source": "https://www.gov.uk/government/news/meet-the-data-quality-dimensions"
+    },
+    {
+      "title": "Data validity",
+      "aka": [
+        "Validity",
+        "Valid values"
+      ],
+      "plain": [
+        "values follow the rules for that field",
+        "no letters in the phone number and no 31st of february",
+        "only the allowed codes are used"
+      ],
+      "definition": "Whether values follow the rules set for their field: right type, format, range and list of permitted entries. A valid value can still be wrong, such as a real zip code that belongs to someone else.",
+      "sentence": "The zip code passes our data validity rules, but it belongs to an apartment the customer left in 2021.",
+      "method": "Check each column against its rules for type, format, range and allowed codes, and report the broken rule next to every failing value.",
+      "prompt": "Write the data validity rules for a crop diary app as a JSON Schema (draft 2020-12). An entry has field_id (F plus three digits), crop (maize, beans, squash or fallow), sown_on (a date), rain_in (inches of rain that day) and an optional note. Choose sensible limits for rain and explain them. Add one entry that passes and four that fail, each for a different reason. Which rule, such as no sowing dates in the future, has to be checked in code instead?",
+      "use": "code",
+      "asks": [
+        "someone put tbd where the price goes",
+        "state column contains texas and tx and 75",
+        "minus three children in the household",
+        "how can i stop nonsense in my form",
+        "half of the emails have no @"
+      ],
+      "source": "https://www.gov.uk/government/news/meet-the-data-quality-dimensions"
+    },
+    {
+      "title": "Data integrity",
+      "aka": [
+        "Integrity of the data"
+      ],
+      "plain": [
+        "data stays whole and nobody changes it by accident",
+        "nothing got lost or altered when we moved the files",
+        "can i trust that this is still the original"
+      ],
+      "definition": "Data staying whole, correctly linked and unaltered from entry through every copy, edit and transfer. It depends on access rights, a record of changes, backups and links that never point to deleted records.",
+      "sentence": "The auditor isn't asking whether the numbers look good, it's data integrity: who could have changed them, and would we know?",
+      "method": "Protect the data from silent changes: limit who can edit, record every change, keep an untouched original, and test links after each transfer.",
+      "prompt": "Water levels at a river lock go into a shared spreadsheet that 11 people can edit. In October an old value changed, and nobody knows who did it. The log matters when a boat is damaged. Suggest data integrity measures that a small team will really keep up: who may edit what, how corrections are recorded, backups, and one monthly test. Rank them by effort, and mark the record-keeping questions we should take to a lawyer.",
+      "use": "chat",
+      "asks": [
+        "last year's figures are different now and no one admits it",
+        "orders belong to a client that no longer exists",
+        "upload was cut off halfway",
+        "lab needs proof the readings were not touched",
+        "computer crashed during a save"
+      ],
+      "listed": [
+        "https://www.coursera.org/resources/data-analysis-terms"
+      ]
+    },
+    {
+      "title": "Range check",
+      "aka": [
+        "Bounds check",
+        "Minimum and maximum check",
+        "Limit check"
+      ],
+      "plain": [
+        "flag numbers that are too big or too small to be true",
+        "set the lowest and highest value allowed",
+        "catch an age of 200"
+      ],
+      "definition": "A test that flags values below or above set limits. Use hard limits for the impossible, such as 25 hours in a day, and soft limits for the merely unusual, which a person should look at.",
+      "sentence": "Put a range check on the hours column, since nobody works 88 hours on a Tuesday.",
+      "method": "Set a lowest and highest possible value for each numeric field, separate impossible values from unusual ones, and list both without deleting anything.",
+      "prompt": "Soil sensors on a tea plantation report moisture (0 to 100 percent), temperature in F and battery voltage every ten minutes. Write a range check in Python with pandas: check_ranges(df, limits), where limits holds a hard and a soft minimum and maximum per column. Return the failing readings with row, column, value and the label \"impossible\" or \"unusual\". Missing readings get their own label. Add pytest tests for a value exactly on a limit, moisture of -1 and an empty battery value.",
+      "use": "code",
+      "asks": [
+        "somebody wrote 980 degrees for a fever",
+        "shift length came out as 31",
+        "stop negative prices from getting in",
+        "alert me if the tank reading is more than the tank holds",
+        "children listed with a weight of 900 pounds"
+      ]
+    },
+    {
+      "title": "Format check",
+      "aka": [
+        "Pattern check"
+      ],
+      "plain": [
+        "make sure the code has two letters and then six digits",
+        "does it look like a real email or phone number",
+        "catch values written in the wrong shape"
+      ],
+      "definition": "A test that text follows an expected shape, such as two letters followed by six digits. It proves only that a value looks right, not that the code really exists.",
+      "sentence": "The format check passed, but badge AB-123456 was never issued to anyone.",
+      "method": "Write the expected shape of each code as a pattern, test every value against it, and list the failures with the reason.",
+      "prompt": "Invoice numbers in our accounting app should look like INV-2026-00417: the prefix, a year from 2019 to this one, five digits. Make a format check for A2 in Google Sheets that shows OK or names the problem: prefix, year, digits or extra spaces. Show what it says for INV-2026-417, inv-2026-00417 and INV-2062-00417. Explain it piece by piece, because I'll have to change it myself next year.",
+      "use": "chat",
+      "asks": [
+        "some order ids are missing the dash",
+        "dates come as 5/6 and june 5th and 2026-06-05",
+        "license plates typed with spaces",
+        "how to spot badge ids that are one character short",
+        "is k1a0b6 okay for a canadian address"
+      ]
+    },
+    {
+      "title": "Cross-field check",
+      "aka": [
+        "Cross-field validation",
+        "Consistency rule between fields"
+      ],
+      "plain": [
+        "compare two columns in the same row",
+        "end date must come after the start date",
+        "parts have to add up to the total"
+      ],
+      "definition": "A test that compares fields within one record, such as an end date that must follow the start date, or parts that must add up to a sum. Each value may look fine alone and be impossible beside the others.",
+      "sentence": "Every date passed on its own, and only the cross-field check caught the guests who left before they came.",
+      "method": "Write rules that compare fields within the same record, run them on every row, and report which two fields disagree.",
+      "prompt": "A translator's job list in Excel: A received, B due, C delivered, D words, E rate in USD, F fee in USD, G status (open, delivered or paid). Suggest six cross-field checks, each in plain English and as a formula for row 2 that shows TRUE when something is wrong. One of them: the fee must equal words times rate, within one cent. Open jobs have no delivery date yet, so don't flag those. Which check would you run first?",
+      "use": "chat",
+      "asks": [
+        "left the hospital before he arrived",
+        "married since 2001 and aged nine",
+        "net plus tax is not the amount at the bottom",
+        "delivered but no shipping day",
+        "status says paid while the balance is 300"
+      ]
+    },
+    {
+      "title": "Unique key check",
+      "aka": [
+        "Duplicate key test",
+        "Primary key test"
+      ],
+      "plain": [
+        "make sure the id column never repeats",
+        "no two rows share the same number and none are empty",
+        "test the column that is supposed to identify each row"
+      ],
+      "definition": "A test that the column meant to identify each row never repeats and is never blank. Run it before any join, because one repeated key can multiply rows and inflate totals.",
+      "sentence": "Run a unique key check on the product file first, or every repeated code will double its sales.",
+      "method": "Count the rows, the different keys and the blank keys, and list every key that appears more than once, before joining anything.",
+      "prompt": "Before I join order_items to customers in PostgreSQL, write a unique key check for both tables. customers should have one row per customer_id, order_items one row per order_id and line_no together. For each table, return the row count, the number of distinct keys, rows with a null in the key, and the ten most repeated keys. Then show with a tiny example what a join does to a $50 order when its customer appears three times.",
+      "use": "code",
+      "asks": [
+        "invoice 1044 exists three times",
+        "connected two tables and got more lines than i started with",
+        "some employees have no badge yet",
+        "can i rely on email to tell people apart",
+        "load failed because the same code came twice"
+      ]
+    },
+    {
+      "title": "Control total",
+      "aka": [
+        "Batch total",
+        "Check total"
+      ],
+      "plain": [
+        "add it up before and after to prove nothing got lost",
+        "compare the sum at the start with the sum at the end",
+        "count the rows on both sides of a transfer"
+      ],
+      "definition": "A sum or count taken at the source and compared again after each step, to prove that nothing was lost, added or doubled. When the two figures differ, you know in which step to look.",
+      "sentence": "Write down the control total before the import, 1,204 invoices and $88,310.45, and we'll compare it on Monday.",
+      "method": "Record the row count and the sum of key amounts before each step, compare them afterward, and stop when they don't match.",
+      "prompt": "Over one weekend we move to a new accounting app: 3,418 invoices, 611 customers, open balance $127,904.16. Make a control total sheet that two people can fill in: which figures to take from the old system, then the same ones after export, after cleanup and after import, with the difference and initials. What else should we count, so that two mistakes can't cancel each other out? And where do we look first if we end up $90 short?",
+      "use": "chat",
+      "asks": [
+        "sent 500 payments and want to be sure 500 arrived",
+        "old system and new system should have the same balance",
+        "did the import skip anything",
+        "bank asks for the amount of the whole file",
+        "some lines vanished between the export and the report"
+      ]
+    },
+    {
+      "title": "Totals that differ from published figures",
+      "aka": [
+        "Totals differ from published aggregates",
+        "Total does not match the report"
+      ],
+      "plain": [
+        "my sum is not the same as the official number",
+        "our count disagrees with the annual report",
+        "why do i get another answer than the website"
+      ],
+      "definition": "A mismatch between your own sum and an official or earlier number. Usual reasons are different dates, filters or definitions, later corrections, or missing rows, so find the reason before you use either one.",
+      "sentence": "If our total does not match the report from the city, say so on page one and explain the gap.",
+      "method": "Compare my total with the official one, list the differences in dates, filters and definitions, and estimate how much each explains.",
+      "prompt": "The city yearbook says its ferries carried 1,284,000 passengers in 2025. My ticket export adds up to 1,197,300. That's a case of totals that differ from published figures, by 86,700 or almost 7 percent. My file holds only paid tickets, children under six ride free, and the export starts on January 3. Build a step-by-step list of what could explain the gap, with a rough size for each, and write three questions for the yearbook's editors. Don't force it to match.",
+      "use": "chat",
+      "asks": [
+        "census page says 18400 and my file gives 17950",
+        "newspaper printed a higher figure than i calculated",
+        "head office has 2.1 million and i have 1.9",
+        "same source but mine is off by 3 percent",
+        "who is right me or the ministry"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data"
+      ]
+    },
+    {
+      "title": "Reasonableness check",
+      "aka": [
+        "Plausibility check",
+        "Sanity check of an answer"
+      ],
+      "plain": [
+        "could this number be true",
+        "compare the answer with a rough guess",
+        "does this result make sense at all"
+      ],
+      "definition": "Comparing a result with a quick estimate or a known fact to see whether it could be right. It can't prove a number correct, but it quickly exposes wrong units, doubled rows and misplaced decimals.",
+      "sentence": "Quick reasonableness check: that's 70 pizzas an hour from one oven, so something got counted twice.",
+      "method": "Estimate each main result roughly from known facts, compare it with the calculated one, and flag anything that is far off.",
+      "prompt": "A report claims that our window cleaners did 96,000 windows in June. We have 9 cleaners and 21 working days of eight hours, and 12 windows an hour is good work. Do a reasonableness check: show the rough estimate, how far off the claim is, and the three most likely mistakes behind it.",
+      "use": "chat",
+      "asks": [
+        "report says each visitor spent 900 dollars at the snack bar",
+        "got 4 million customers in a town of 20000",
+        "is 11 coffees per person per day possible",
+        "the ai gave me a figure and i wonder if it is crazy",
+        "average salary came out at 12 dollars"
+      ],
+      "also": [
+        {
+          "field": "learning",
+          "topic": "Numbers and math learning"
+        }
+      ]
+    },
+    {
+      "title": "Known-answer check",
+      "aka": [
+        "Test with a known answer",
+        "Hand calculation check"
+      ],
+      "plain": [
+        "try the formula on a case where i already know the result",
+        "work out three rows on paper and compare",
+        "prove the calculation is right before using it"
+      ],
+      "definition": "Running a formula or script on a few rows whose results you have already worked out by hand. If it gets those right, including the odd cases, you can trust it more on the rest.",
+      "sentence": "Run a known-answer check with last month's three invoices before you let it loose on the whole year.",
+      "method": "Work out a few ordinary and a few awkward cases by hand, run the calculation on them, and compare every result.",
+      "prompt": "Turn my hand calculations into a pytest known-answer check for shift_pay(hours, rate, night). By day, 8 hours at $20 pay $160. Hours above 8 pay time and a half, so 10 hours pay $220. A night shift pays 15 percent more, so 8 hours pay $184. For 10 hours at night, there are two readings of our rule, $253 or $250. Show how each comes about and leave that test skipped until I decide. Add a test for 0 hours, and don't write the function itself.",
+      "use": "code",
+      "asks": [
+        "how do i know the spreadsheet does the commission properly",
+        "new macro gives numbers but are they any good",
+        "test my overtime sheet on my own paycheck",
+        "put 100 in and see if the tax comes out as i expect",
+        "the ai wrote this and i cannot read it"
+      ]
+    },
+    {
+      "title": "Spot check",
+      "aka": [
+        "Random row check",
+        "Sample check",
+        "Random check"
+      ],
+      "plain": [
+        "pick a few rows at random and check them against the source",
+        "look closely at ten and not all thousand",
+        "follow one record back to the paper form"
+      ],
+      "definition": "Picking a small number of records by chance and comparing each one with its source, field by field. It is quick and finds common errors, but a clean sample doesn't prove that the rest is clean.",
+      "sentence": "Do a spot check of twenty forms tonight, and pick them by dice, not by which ones look neat.",
+      "method": "Choose a few records at random, compare every field with its source, and report how many had an error and of what kind.",
+      "prompt": "A temp typed 2,300 paper sign-up sheets for the public swimming pool into Google Sheets. I have two hours and need three minutes per sheet. Plan a spot check: a formula that picks 40 rows at random, and how to keep that selection from changing. If all 40 are right, what can I honestly say about the other 2,260?",
+      "use": "chat",
+      "asks": [
+        "no time to verify 4000 entries",
+        "which of these people should i phone to confirm",
+        "temp typed all day and i want to know if it is ok",
+        "boss wants proof that someone looked at the scans",
+        "choose 20 lines fairly and not my favorites"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Fact-checking"
+        },
+        {
+          "field": "productivity",
+          "topic": "Checklists and procedures"
+        }
+      ]
+    },
+    {
+      "title": "Check cell",
+      "aka": [
+        "Error flag cell",
+        "Integrity check cell",
+        "Check column"
+      ],
+      "plain": [
+        "a cell that says ok or error by itself",
+        "show zero when both totals agree",
+        "a warning light inside my spreadsheet"
+      ],
+      "definition": "A cell that compares two figures that should agree, such as rows added across and columns added down. It shows zero or OK when they do, and the difference or an error when they don't.",
+      "sentence": "Look at the check cell before you print: it says 14.50, so something below row 60 isn't in the total.",
+      "method": "Add a small test next to each important total that shows OK when two independent calculations agree and the difference when they don't.",
+      "prompt": "Shared costs of a food court are split among 11 stalls in Excel: stalls in rows 2 to 12, cost types in columns B to F, row totals in G, column totals in row 13. Write a check cell for G14 that compares both grand totals and shows OK or the difference. Mine is =IF(SUM(G2:G12)=SUM(B13:F13),\"OK\",\"ERROR\"), and it sometimes says ERROR although both look identical. Why? What mistake would even a good check here never catch?",
+      "use": "chat",
+      "asks": [
+        "want to notice right away if my budget stops balancing",
+        "sideways and downward sums should match",
+        "turn red when money in is not money out",
+        "colleague breaks my sheet and i find out weeks later",
+        "put a green tick beside the final amount"
+      ]
+    },
+    {
+      "title": "Formula audit",
+      "aka": [
+        "Spreadsheet audit",
+        "Spreadsheet review",
+        "Formula auditing"
+      ],
+      "plain": [
+        "go through the whole workbook and look for mistakes",
+        "check every calculation before we rely on the file",
+        "find hidden errors in an inherited spreadsheet"
+      ],
+      "definition": "A systematic review of a spreadsheet's formulas, inputs and links to find errors before people depend on it. It looks for odd formulas in a pattern, typed-over numbers, short ranges and broken links.",
+      "sentence": "Nobody signs the loan papers until that workbook has had a formula audit from someone who didn't build it.",
+      "method": "Review every formula, input and link, list each problem with its cell, its effect and its severity, and change nothing yet.",
+      "prompt": "Plan a formula audit of the quoting workbook that a drywall installer has used since 2017: 6 tabs, about 1,900 formulas, two links to files that no longer exist. I have one day and plain Excel, no add-ins. Give me the order of work, the Excel tool to use at each step, and an empty findings table with cell, problem, effect in dollars and severity. Start where a mistake would cost the most.",
+      "use": "chat",
+      "asks": [
+        "got a giant excel from the person who quit",
+        "bank wants our model looked at by somebody",
+        "where do i start with 40 tabs of math",
+        "price tool has been used since 2014 and nobody opened the hood",
+        "what would a professional test in my sheet"
+      ]
+    },
+    {
+      "title": "Trace precedents and dependents",
+      "aka": [
+        "Trace arrows",
+        "Tracer arrows",
+        "Precedents",
+        "Dependents"
+      ],
+      "plain": [
+        "arrows that show which cells a formula uses",
+        "see what will break if i delete this column",
+        "find where this number comes from and where it goes"
+      ],
+      "definition": "Two Excel tools that draw arrows between cells. Precedents are the cells a formula reads, and dependents are the cells that use its result, so you see a number's source and what a change will affect.",
+      "sentence": "Trace the dependents before you delete column K, because the payroll tab may be reading it.",
+      "method": "List every cell this formula reads and every cell that uses its result, across all tabs, before suggesting any change.",
+      "prompt": "Excel can trace precedents and dependents only one cell at a time, and I have 3,000 formulas. Write a Python script with openpyxl that does it for a whole workbook: for every formula, list the cells it reads, with ranges like B2:B9 expanded and other tabs included. Turn that around to get the dependents. Print the ten cells that most formulas depend on, and typed numbers that nothing uses. INDIRECT and OFFSET can't be resolved this way, so list where they occur. Include a small test workbook.",
+      "use": "code",
+      "asks": [
+        "scared to remove row 5 because something may need it",
+        "blue lines on my sheet what are they",
+        "this cost appears in which reports",
+        "0.19 sits in z99 and i wonder who reads it",
+        "follow the grand total back to the raw entries"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary"
+      ]
+    },
+    {
+      "title": "Inconsistent formula",
+      "aka": [
+        "Broken formula pattern",
+        "Odd one out formula"
+      ],
+      "plain": [
+        "one cell in the column calculates differently from the ones around it",
+        "little green triangle in the corner",
+        "the pattern breaks in the middle of the row"
+      ],
+      "definition": "A cell in a filled row or column whose formula differs from its neighbors, often because someone changed or repaired just that one. Excel marks many such cells with a small green triangle.",
+      "sentence": "There's an inconsistent formula in H22: everyone else gets the new rate, and Zoltan still gets the old one.",
+      "method": "Compare each formula with the ones beside it, list every cell that breaks the pattern, and ask whether the exception was intended.",
+      "prompt": "Find the inconsistent formulas in this column from a night bus cost sheet: F2 =D2*E2*1.08, F3 =D3*E3*1.08, F4 =D4*E4*1.8, F5 =D5*E5, F6 =(D6+E6)*1.08, F7 =D7*E7*1.08. What was probably meant in each odd cell? With 120 miles at $2.50, how far off is F4? Then show me how to find such cells in Excel when there are 900 rows.",
+      "use": "chat",
+      "asks": [
+        "october is worked out another way than the other months",
+        "e14 has a warning that it does not match",
+        "someone fixed a single line and forgot the rest",
+        "how to compare 500 calculations quickly",
+        "amount per shop is right for all but one"
+      ]
+    },
+    {
+      "title": "Overwritten formula",
+      "aka": [
+        "Typed-over formula",
+        "Hardcoded override",
+        "Pasted-over formula"
+      ],
+      "plain": [
+        "someone typed a number on top of the calculation",
+        "a cell that stopped updating because it is now just a number",
+        "the formula is gone and a plain value sits there"
+      ],
+      "definition": "A cell where someone replaced a formula with a typed number. It looks normal, but it no longer reacts when the inputs change, so its neighbors update and it stays behind.",
+      "sentence": "April didn't move when we changed the wage, so I bet there's an overwritten formula in that column.",
+      "method": "Find cells that hold a typed number where their neighbors hold a formula, show both values, and ask before restoring anything.",
+      "prompt": "Prices went up twice this year, and each time somebody typed a \"quick fix\" over the calculated prices of our cast-iron pans. In Excel, D2:D180 should be =B2*(1+C2) all the way down. Show me two ways to find every overwritten formula, one with a built-in command and one with ISFORMULA in a helper column. Some typed prices may be deliberate discounts, so what do I do with those? Last, how do I lock column D and leave B and C open?",
+      "use": "chat",
+      "asks": [
+        "it says 1200 no matter what i enter",
+        "who wiped my sum and put 900 there",
+        "one month ignores the new price",
+        "protect the answer boxes from my team",
+        "sheet worked until the temp touched it"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data"
+      ]
+    },
+    {
+      "title": "Incomplete range",
+      "aka": [
+        "Range that stops short",
+        "Partial range",
+        "New rows not included"
+      ],
+      "plain": [
+        "the sum misses the newest rows",
+        "formula ends at row 50 but my list goes to 62",
+        "chart does not show the last entries"
+      ],
+      "definition": "A formula or chart whose range ends before the data does, so rows added later are left out. The result still looks normal, which is why this mistake can go unnoticed for months.",
+      "sentence": "You have an incomplete range: the sum ends at row 50, and the July invoices start at row 51.",
+      "method": "Compare where the range of each formula and chart ends with the last filled row, and list every one that stops too early.",
+      "prompt": "Every evening Anders adds one line to the passenger count for a tram stop, and for the third time the total has an incomplete range: =SUM(C2:C31), with data down to C58. Explain why Excel sometimes stretches a range by itself and sometimes doesn't. Then compare two permanent cures, an Excel table and a whole-column sum, for someone who also inserts rows in the middle.",
+      "use": "chat",
+      "asks": [
+        "added three sales and the amount did not change",
+        "january fine and february too low",
+        "graph ends in may although june is typed in",
+        "average ignores the people i hired last week",
+        "put a line right above the total and it is not counted"
+      ]
+    },
+    {
+      "title": "Daisy chain",
+      "aka": [
+        "Link to a link",
+        "Chained reference",
+        "Chain of links"
+      ],
+      "plain": [
+        "a cell points to a cell that points to another cell",
+        "cannot find where the number really starts",
+        "copy of a copy of a number across tabs"
+      ],
+      "definition": "Cells that each point to the one before, so the source of a number hides several links back. One change or break in the middle affects everything after it. Linking straight to the source avoids this.",
+      "sentence": "Summary reads Q4, Q4 reads Costs, Costs reads Inputs: cut that daisy chain and point Summary at Inputs.",
+      "method": "Follow every link back to its original source, show the path, and point each cell straight at that source.",
+      "prompt": "The euro rate in my puppet workshop's order book travels like this: Report!B2 =March!F1, March!F1 =Feb!F1, Feb!F1 =Jan!F1, and Jan!F1 holds 1.09. What happens to Report if somebody types 1.12 into Feb!F1? What if the Feb tab is deleted? Rewrite the formulas without this daisy chain. The rate really may differ by month, so plan for that.",
+      "use": "chat",
+      "asks": [
+        "clicked through six sheets to reach one price",
+        "summary reads the draft which reads the notes",
+        "corrected the original and the last page is still old",
+        "ten equals signs just to show the tax rate",
+        "which page holds the true figure"
+      ],
+      "listed": [
+        "https://www.stl-training.co.uk/download/forum/40296_FAST-Standard-02c-July-2019.pdf"
+      ]
+    },
+    {
+      "title": "Silent error",
+      "aka": [
+        "Silent failure",
+        "Plausible but wrong result"
+      ],
+      "plain": [
+        "the answer is wrong but nothing warns me",
+        "looks normal so nobody checks it",
+        "no error message and still a bad number"
+      ],
+      "definition": "A mistake that returns a believable number instead of a warning. An error message stops you, but a total that leaves out a few rows seems fine, so nobody goes looking.",
+      "sentence": "I'd rather have a loud #N/A than a silent error that goes straight into the board slides.",
+      "method": "Make problems visible: stop or show a warning when rows are dropped, types don't match or a lookup finds nothing, and never return a guess.",
+      "prompt": "Where can a silent error hide in this pandas code? df = orders.merge(prices, on=\"sku\", how=\"inner\"); df[\"price\"] = pd.to_numeric(df[\"price\"], errors=\"coerce\").fillna(0); total = (df[\"qty\"] * df[\"price\"]).sum(). Explain each danger with a small order of bicycle helmets. Then rewrite it so that lost rows, repeated SKUs and unreadable prices stop the script with a clear message, and add one pytest test per danger.",
+      "use": "code",
+      "asks": [
+        "report was off for five months and no one saw",
+        "it picked the price of the neighbor product",
+        "import finished and quietly dropped 200 lines",
+        "how can i catch slips that do not turn red",
+        "the sum skipped cells that were text"
+      ]
+    },
+    {
+      "title": "Spreadsheet risk",
+      "aka": [
+        "Spreadsheet error risk"
+      ],
+      "plain": [
+        "what could go wrong because our business runs on one excel file",
+        "danger of a homemade spreadsheet nobody checked",
+        "how bad would a mistake in this sheet be"
+      ],
+      "definition": "The chance that an unchecked, homemade spreadsheet leads to a costly wrong decision. It grows with the money involved, the complexity and the number of editors. Banks often file it under end-user computing risk.",
+      "sentence": "The quoting file is our biggest spreadsheet risk: one author, no tests, and every offer goes through it.",
+      "method": "List the files we depend on, rate each by money at stake, complexity and number of editors, and suggest controls for the riskiest first.",
+      "prompt": "Help me rank the spreadsheet risk in a firm of 35 people. File A: payroll, two editors, macros, no backup. File B: quotes worth about $2 million a year, one author who retires in June. File C: lunch orders. File D: a cash forecast that our bank reads each quarter. Score each for impact and likelihood from 1 to 5, give your reasons, and plan free first steps for the top two. Which questions belong with our accountant?",
+      "use": "chat",
+      "asks": [
+        "only one colleague understands the pricing workbook",
+        "payroll depends on something an intern made in 2015",
+        "auditors ask which documents matter most",
+        "one bad cell could lose us a contract",
+        "should we replace it with real software"
+      ]
+    },
+    {
+      "title": "Double data entry",
+      "aka": [
+        "Two-pass entry",
+        "Double keying"
+      ],
+      "plain": [
+        "two people type the same forms and we compare",
+        "enter everything twice to catch typing mistakes",
+        "find where the second typist wrote something else"
+      ],
+      "definition": "A method in which two people key in the same paper records separately, and every difference is checked against the original. It catches random typing slips, not mistakes already on the paper.",
+      "sentence": "With 90 forms, double data entry costs us one more afternoon and catches nearly every typo.",
+      "method": "Compare the two typed versions field by field, list every difference with both values, and leave the decision to a person with the original.",
+      "prompt": "Salma and Teo each typed the same 240 paper forms into their own CSV file with form_id, age, visits and comment. Write the Python script for our double data entry: match on form_id, list forms found in only one file, then every field that differs, with both values and an empty column for the right one. Ignore capitals and extra spaces in comments. Finish with the share of fields that agreed.",
+      "use": "code",
+      "asks": [
+        "300 handwritten questionnaires must go in the computer correctly",
+        "how careful are my helpers at the keyboard",
+        "study requires proof that entries were verified",
+        "one says 17 and the other 71 for patient 12",
+        "is it worth paying somebody to do the job again"
+      ]
+    },
+    {
+      "title": "Controlled vocabulary",
+      "aka": [
+        "Allowed values list",
+        "Standard terms list",
+        "Controlled terms",
+        "Authority list"
+      ],
+      "plain": [
+        "a fixed list of words people may use in a field",
+        "everyone should call the same thing by the same name",
+        "stop ten spellings of one category"
+      ],
+      "definition": "An agreed set of the only words permitted in a field, so that everyone records the same thing in the same way. A good one gives each term a short meaning and says what to do when nothing fits.",
+      "sentence": "Nobody can count \"leak\", \"leaking\" and \"water damage\" together, so we need a controlled vocabulary for repair reasons.",
+      "method": "Choose one standard word for each meaning, list the variants it replaces, and define every word in one short line.",
+      "prompt": "The crew speaks three languages, and these are the reasons they wrote for delays last month: rain, lluvia, wet walls, no material, kein Material, waiting for boards, truck late, sick, enfermo, other job, humid. Turn them into a controlled vocabulary of at most six English terms, each with Spanish, German and the words it replaces. What should people choose when two reasons fit?",
+      "use": "chat",
+      "asks": [
+        "one nurse writes flu and another influenza",
+        "our tags are a mess of synonyms",
+        "what may go into the material box",
+        "search misses half because they typed sofa and couch",
+        "teams in three cities label things their own way"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Databases and library searching"
+        }
+      ]
+    },
+    {
+      "title": "Data audit",
+      "aka": [
+        "Data quality audit",
+        "Data health check"
+      ],
+      "plain": [
+        "a full inspection of our database with a list of what to fix",
+        "find out how messy our records are",
+        "check sources and rules and gaps all together"
+      ],
+      "definition": "A planned inspection of a dataset: where it comes from, what is missing or wrong, which rules it breaks and who uses it. It ends in a ranked set of repairs, not just a score.",
+      "sentence": "Give me three days for a data audit before you promise the client a dashboard.",
+      "method": "Inspect the dataset's sources, gaps, duplicates, broken rules and uses, then return a ranked list of fixes with effort and benefit.",
+      "prompt": "The deadline moved up by two weeks: on March 1, our list of 14,500 members goes into a new system. Plan a data audit that one person can finish in four days. We already know of old addresses, members without an email, and 600 people marked both \"active\" and \"left\". Give me the questions and counts for each day, and a one-page result with green, yellow or red per field. Separate what must be fixed before the move from what can wait.",
+      "use": "chat",
+      "asks": [
+        "new crm starts in may and our contacts are in unknown shape",
+        "no one has looked at these tables since 2019",
+        "what do we even collect and why",
+        "donor names before the big campaign",
+        "want a grade for our files and next steps"
+      ]
+    },
+    {
+      "title": "Data issue log",
+      "aka": [
+        "Data quality issue log",
+        "Known issues list"
+      ],
+      "plain": [
+        "keep a list of data problems and who is fixing them",
+        "write down what is wrong with the numbers and since when",
+        "a notebook for errors we already know about"
+      ],
+      "definition": "A running record of the data problems found: what is wrong, since when, which reports it affects, who owns it and whether it is solved. It stops people from chasing the same problem twice.",
+      "sentence": "Check the data issue log first, because that February dip was explained back in March.",
+      "method": "Record each problem with its date, affected period, affected reports, owner, status and workaround, and keep solved items in the list.",
+      "prompt": "Set up a data issue log for a team of five, and fill in the first three rows from this message: \"Since November 3 the ferry counts from gate 2 are zero, Ravi called the supplier. October's ticket file was loaded twice, fixed on Friday. And nobody knows why the Sunday staff hours look low.\" Choose the columns, mark what is missing as a question for us, and suggest three levels of severity.",
+      "use": "chat",
+      "asks": [
+        "i hear about the same bad figure every monday",
+        "did anybody ever repair the store 12 feed",
+        "three of us investigated an identical thing",
+        "need one place to note broken things we spot",
+        "when was that bug in the prices and which pages had it"
+      ]
+    },
+    {
+      "title": "Digit preference",
+      "aka": [
+        "Heaping",
+        "End-digit preference",
+        "Terminal digit preference"
+      ],
+      "plain": [
+        "too many answers end in 0 or 5",
+        "people round when they tell you a number",
+        "strange spikes at 10 and 20 in my chart"
+      ],
+      "definition": "The habit of reporting or reading off rounded figures, such as ages that end in 0 or 5. It creates false peaks in the data and shows that values were estimated, not measured exactly.",
+      "sentence": "Half the walks lasted exactly 30 minutes, and that's digit preference, not a very disciplined town.",
+      "method": "Count how often each last digit appears, point out piles at round numbers, and warn where group limits fall on such a pile.",
+      "prompt": "Drivers wrote down 400 waiting times by hand: 5 minutes 88 times, 10 minutes 121, 15 minutes 74, 20 minutes 52, 30 minutes 35, any other number 30. Explain what digit preference does here. Assume half of the \"other\" waits were over 10 minutes: what share waited \"more than 10\", and what share \"10 or more\"? Then suggest a better way to record waits.",
+      "use": "chat",
+      "asks": [
+        "survey says everyone commutes 30 minutes",
+        "blood pressure values are nearly all full tens",
+        "ages 40 and 50 are oddly popular",
+        "did the staff use a ruler or just guess",
+        "cigarettes per day jumps at one pack"
+      ],
+      "caution": "Don't start a group exactly at a popular round number, because that group swallows the whole pile.",
+      "evidence": "A",
+      "source": "https://www.bmj.com/content/337/bmj.a2950"
+    },
+    {
+      "title": "Tracking gap",
+      "aka": [
+        "Tracking break",
+        "Logging outage",
+        "Broken tracking"
+      ],
+      "plain": [
+        "the numbers dropped because nothing was being recorded",
+        "the counter was off for a few days",
+        "a hole in the log and not a real fall"
+      ],
+      "definition": "A period when events were not recorded, or only partly, for example after a site update or a sensor failure. The chart shows a drop or jump that never happened in real life.",
+      "sentence": "Don't celebrate the jump in March: it's the end of a tracking gap, not a wave of new customers.",
+      "method": "Compare the recorded events with an independent source for the same days, mark the gap in every chart, and never fill it without saying so.",
+      "prompt": "Sign-up events in our crop diary app fell from about 90 a day to 11 on October 6, when an update went out, and jumped back on October 10. New accounts in the database stayed near 90 all week. Is this a tracking gap? Say what would settle it, how October should look in the monthly chart, and whether I may fill in the missing days. Then write a two-sentence note for the report.",
+      "use": "chat",
+      "asks": [
+        "website visitors went to zero on the 4th and came back on the 9th",
+        "battery at the door beam died last week",
+        "sales are fine but clicks disappeared after the redesign",
+        "cookie banner went live and traffic halved overnight",
+        "should i leave those days out of the monthly report"
+      ]
+    },
+    {
+      "title": "Break in series",
+      "aka": [
+        "Series break",
+        "Break in the time series",
+        "Discontinuity in the data",
+        "Change in methodology"
+      ],
+      "plain": [
+        "they changed how they count so old and new years do not compare",
+        "a jump caused by a new definition and not by real life",
+        "before and after were measured in different ways"
+      ],
+      "definition": "The point where the method of measuring changed, such as another definition, survey or device. Figures from the two sides can't be compared directly, unless both methods were run side by side for a while.",
+      "sentence": "There's a break in series in 2024, when we started counting online orders, so don't quote a ten-year trend.",
+      "method": "Mark where the method or definition changed, report the periods before and after separately, and don't calculate growth across that point without an adjustment.",
+      "prompt": "Injuries in our workshops: 48 in 2021, 51 in 2022, 47 in 2023, 83 in 2024, 79 in 2025. Until 2023 we counted only injuries that needed a doctor; since January 2024, small cuts count too. A board member wants to write \"injuries up 77 percent\". Explain this break in series, rewrite the sentence, and say how the chart should show it.",
+      "use": "chat",
+      "asks": [
+        "unemployment went up the year they redid the questionnaire",
+        "since 2024 we include online orders too",
+        "can i draw one line through both periods",
+        "dotted line on a government chart with a small footnote",
+        "new scale at the gym and everybody gained two pounds"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/guides/good-data-analysis"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Fact-checking"
+        }
+      ]
+    },
+    {
+      "title": "Preliminary figures",
+      "aka": [
+        "Provisional data",
+        "Preliminary data"
+      ],
+      "plain": [
+        "early numbers that will still change",
+        "not final yet because late entries are coming",
+        "this month looks low only because reports are not all in"
+      ],
+      "definition": "Numbers published before all records, returns or corrections have arrived. They are useful when labeled as such, but the newest period usually changes, so it shouldn't be compared with finished ones.",
+      "sentence": "Those are preliminary figures, Otto: a fifth of the stores don't report until the second week.",
+      "method": "Label the newest periods as not final, say how much such numbers usually change, and keep them out of trend claims.",
+      "prompt": "Claims reach our office late. In a normal month, 60 percent have arrived 10 days after the month ends, 85 percent after 30 days, and all of them after 90. It's December 10, and we have 132 claims for November; August ended at 240. Are claims falling, or are these just preliminary figures? Estimate November's final number and write the caption for the chart.",
+      "use": "chat",
+      "asks": [
+        "yesterday's sales grew by 8 percent when i looked again today",
+        "government corrected the jobs figure weeks later",
+        "refunds have not come back so profit seems great",
+        "how long should i wait before i trust a week",
+        "latest point on my graph always falls"
+      ]
+    },
+    {
+      "title": "Data as of",
+      "aka": [
+        "As-of date",
+        "Snapshot date",
+        "Data cut-off date",
+        "Information cutoff"
+      ],
+      "plain": [
+        "say up to which day and time the numbers go",
+        "how fresh is this figure",
+        "write the date the data was pulled under the chart"
+      ],
+      "definition": "The exact date and time that a set of figures covers up to, printed beside the result. It explains why two correct reports can differ, and it isn't the same as the day the report was made.",
+      "sentence": "Write \"Data as of June 30, 6 PM\" under the chart, and half the questions will stop.",
+      "method": "State the date, time and time zone up to which the data is complete, directly beside every table, chart or headline number.",
+      "prompt": "Rafael reports 318 open repair orders, Nadia reports 342, and both are right: one list was pulled on Monday at 8 AM, the other at 5 PM. Our database runs on UTC, and we work in Denver. Write a \"data as of\" line for each report with the time zone, and a short reply to the manager who thinks somebody made a mistake.",
+      "use": "chat",
+      "asks": [
+        "two people have different totals because one looked on monday",
+        "is tuesday included in here",
+        "put a small line with the hour below the table",
+        "a paper list from the spring is still going around",
+        "when was this customer count taken"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Reporting findings"
+        }
+      ]
+    },
+    {
+      "title": "Tolerance threshold",
+      "aka": [
+        "Acceptable difference",
+        "Tolerance limit"
+      ],
+      "plain": [
+        "how big a mismatch is still okay",
+        "small gaps we agree to ignore",
+        "when is it far enough off to investigate"
+      ],
+      "definition": "The size of a difference that is small enough to accept, agreed before anyone checks. Above it, somebody must look into it. Choosing it afterward tempts people to pick a limit that lets their numbers pass.",
+      "sentence": "Set the tolerance threshold before the stock count, or we'll decide that whatever we find is fine.",
+      "method": "Propose a limit for acceptable differences in both amount and percent, give the reason, and list only the cases that exceed it.",
+      "prompt": "We count tent pegs by weight, so shelf and system never agree exactly. Box A: system 2,000, counted 1,988. Box B: 500 and 471. Box C: 12,000 and 12,090. Box D: 60 and 57. A peg costs $0.35, and a recount takes 20 minutes. Propose a tolerance threshold with a percentage and a minimum number of pieces, apply it to all four boxes, and explain in two lines why zero is the wrong limit.",
+      "use": "chat",
+      "asks": [
+        "books are off by 40 cents do i care",
+        "stock count never matches exactly",
+        "scale in the kitchen and scale in the store vary a bit",
+        "alarm goes off for each penny",
+        "who decides if two percent is fine"
+      ]
+    },
+    {
+      "title": "Trusted dataset",
+      "aka": [
+        "Certified dataset",
+        "Endorsed dataset"
+      ],
+      "plain": [
+        "the official table everyone should use",
+        "a table that has been checked and approved",
+        "which of the five sales files is the right one"
+      ],
+      "definition": "A table that has been tested, documented and approved for others to build on, with a named owner. A badge or label in the data tool tells people to use it instead of private copies.",
+      "sentence": "Build it on the trusted dataset with the green badge, not on the export in Jamal's folder.",
+      "method": "Use only the approved table for each topic, name it in the answer, and warn me when a figure comes from anywhere else.",
+      "prompt": "Five customer tables, one company: crm_customers (updated daily, no owner), customers_final_v2 (untouched since 2024), dim_customer (tested every night, owned by the data team), marketing_list (only people who agreed to email) and a private spreadsheet. Which one should become our trusted dataset, and what must be true before it gets that label? Write a checklist of eight points, a short catalog description, and a friendly note about what to do with the other four.",
+      "use": "chat",
+      "asks": [
+        "new hire does not know where to start her reports",
+        "four versions of the customer list on the drive",
+        "mark the good one so people stop asking",
+        "numbers disagree since each team has its own export",
+        "who says these figures are ok to use"
+      ],
+      "listed": [
+        "https://passingbi.com/glossary"
+      ]
+    },
+    {
+      "title": "Analysis peer review",
+      "aka": [
+        "Analysis review",
+        "Second pair of eyes on the analysis"
+      ],
+      "plain": [
+        "have someone else check my numbers before i send them",
+        "a colleague looks for holes in the report",
+        "ask another person to try to prove me wrong"
+      ],
+      "definition": "Rechecking of the question, data, logic and conclusions by another person before results are shared. A good reviewer reruns the key numbers and looks for other explanations, not only for typos.",
+      "sentence": "Book an hour of analysis peer review on Wednesday, because I've stared at this too long to see mistakes.",
+      "method": "Review the work as a skeptical colleague: recheck the question, the data, the logic and the conclusion, and sort findings by how much they matter.",
+      "prompt": "Do an analysis peer review of this claim before the director sees it: \"Drivers who took our safety course had 33 percent fewer accidents, so the course works.\" The facts: 45 of 310 drivers took it, all volunteers, mostly on day shifts. In the next six months, that group had 4 accidents and the other 265 drivers had 35. Check the arithmetic, list other explanations for the gap, ask me three questions, and suggest a sentence I can defend.",
+      "use": "chat",
+      "asks": [
+        "presenting on thursday and scared i missed something",
+        "what should i get my teammate to look at",
+        "last time the client found the mistake",
+        "how to give feedback on somebody's sql without being rude",
+        "two of us should sign off the forecast"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/guides/good-data-analysis",
+        "https://best-practice-and-impact.github.io/aqua_book_revision/definitions_and_key_concepts.html"
+      ]
+    },
+    {
+      "title": "Provenance not documented",
+      "aka": [
+        "Unknown data source",
+        "Undocumented source",
+        "Mystery data"
+      ],
+      "plain": [
+        "nobody knows where this file came from",
+        "a table with no author and no date",
+        "found a spreadsheet and cannot tell who made it"
+      ],
+      "definition": "Data with no record of who made it, when, how or from what. You can't judge its errors or what you are allowed to do with it, so treat its figures as leads to check, not as facts.",
+      "sentence": "That file is mystery data: no author, no date, and a column that is just called val2.",
+      "method": "Write down what is known about where the data came from, list what is missing, and keep undocumented figures out of firm conclusions.",
+      "prompt": "In a map maker's archive I found elevations.csv: 40,000 points, columns x, y, z and q, no author, no date. Our catalog says only \"provenance not documented\". What can the file itself still tell me? List tests for the coordinate system, the units, the likely age and the meaning of q, easiest first. Then write the warning label to store beside it, and name uses that would be fine, such as a school poster, and uses that would not.",
+      "use": "chat",
+      "asks": [
+        "inherited a usb stick full of lists",
+        "is it safe to quote something i am unable to trace",
+        "column called val2 and the person left",
+        "where did the 7.3 on this slide originate",
+        "downloaded last year from i forget which website"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data"
+      ]
+    },
+    {
+      "title": "Too coarse or too granular",
+      "aka": [
+        "Data too coarse",
+        "Data too granular",
+        "Wrong level of detail"
+      ],
+      "plain": [
+        "the table is not detailed enough for my question",
+        "far too many tiny rows for what i need",
+        "i need it by street and only have it by city"
+      ],
+      "definition": "Data supplied at the wrong level for the question. If it is too coarse, detail is missing and can't be recovered. If it is too granular, there is far more than you need, but you can add it up.",
+      "sentence": "Monthly totals are the wrong level of detail if you want to know what happens between 7 and 9 in the morning.",
+      "method": "Say which level of detail the question needs, compare it with what the data offers, and ask for finer data instead of inventing it.",
+      "prompt": "I have monthly water use for each of six buildings, and a light sensor in one apartment stairwell that writes a line every 30 seconds. My questions: Which building uses the most water per year? On which weekday is water use highest? How many hours a night is the stairwell light on? For each one, is my data too coarse or too granular, what should I add up, and what can't be answered at all?",
+      "use": "chat",
+      "asks": [
+        "only yearly numbers but i want to see the christmas rush",
+        "log with one line per second for five years",
+        "state averages hide my neighborhood",
+        "80 million clicks and i just want weekly counts",
+        "can i split monthly figures into days"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data"
+      ]
+    },
+    {
+      "title": "Types of spreadsheet error",
+      "aka": [
+        "Mechanical, logic and omission errors",
+        "Spreadsheet error classification"
+      ],
+      "plain": [
+        "the different kinds of mistakes people make in excel",
+        "typing slips versus wrong thinking versus things left out",
+        "how do spreadsheets usually go wrong"
+      ],
+      "definition": "A common grouping of mistakes. Mechanical errors are typing or pointing slips, logic errors come from a formula that follows the wrong reasoning, and omission errors leave out something that belongs in the sheet.",
+      "sentence": "Of the three types of spreadsheet error, omissions worry me most, because there's nothing on the screen to look at.",
+      "method": "Sort every mistake you find into typing or pointing slips, wrong reasoning, and missing items, and say how to catch each kind.",
+      "prompt": "Teach the types of spreadsheet error with a small class trip budget: 28 students, bus $420, museum $9 per student, lunch $6 per student, so the right total is $840. Show me a faulty version with exactly three planted mistakes, one mechanical, one logic and one omission, including the formulas. Half the class is behind, so keep it to eight rows. Put the answer key after it, with the question that would have exposed each mistake.",
+      "use": "chat",
+      "asks": [
+        "training my team on what to watch for",
+        "i always search for typos but what else is there",
+        "budget forgot the insurance altogether",
+        "did i click badly or misunderstand the math",
+        "sort the problems we found by cause"
+      ],
+      "source": "https://arxiv.org/pdf/0809.3613"
+    },
+    {
+      "title": "Spreadsheet compare",
+      "aka": [
+        "Compare two spreadsheets",
+        "Spreadsheet diff"
+      ],
+      "plain": [
+        "show me every cell that changed between two files",
+        "what is different from last week's version",
+        "put old and new side by side and mark the changes"
+      ],
+      "definition": "Listing every cell that differs between two versions of a workbook, including formulas that changed while the result stayed the same. Some Office editions for Windows include a tool called Spreadsheet Compare.",
+      "sentence": "Run a spreadsheet compare on both versions before you sign, even if they swear nothing has changed.",
+      "method": "Compare the two versions by row key, not by position, and list added rows, removed rows and changed values with old and new.",
+      "prompt": "Write compare_workbooks.py with openpyxl, a spreadsheet compare for two versions of our sewing machine price list. Match rows by the code in column A, because rows get moved. Report added codes, removed codes, changed values and changed formulas, old beside new, and ignore colors and fonts. Print one line such as \"12 changed, 3 added, 1 removed\" and save the details to a CSV file. If a code appears twice in one version, stop and say which.",
+      "use": "code",
+      "asks": [
+        "colleague sent it back and says only small edits",
+        "budget_v3 and budget_v3_final what happened in between",
+        "did anyone alter the prices after i approved",
+        "two exports should be identical",
+        "supplier returned our order form with something new in it"
+      ]
+    },
+    {
+      "title": "Check sheet",
+      "aka": [
+        "Checks tab",
+        "Control sheet",
+        "Master check"
+      ],
+      "plain": [
+        "one page that shows if all tests in the workbook passed",
+        "a single green or red light for the whole file",
+        "collect all the warnings in one place"
+      ],
+      "definition": "One tab in a workbook that gathers the result of every test and gives a single overall pass or fail at the top. Before sending the file, you look at one cell instead of hunting through all tabs.",
+      "sentence": "Open the check sheet first, and if the top cell isn't green, nothing leaves the building.",
+      "method": "Collect every test on one page with its name, result and link to the cell it checks, and show one overall pass or fail at the top.",
+      "prompt": "Design a check sheet for the Excel cost file of a hospital kitchen, where a pastry cook, two buyers and a planner all type. Tabs: Prices, Menu, Staff, Costs. Suggest eight tests, such as no blank prices, or meals planned equal to meals costed, each with an example formula and an allowed difference. Then write the formula for the top cell, which shows PASS only if all eight pass and doesn't break when a test itself returns an error.",
+      "use": "chat",
+      "asks": [
+        "14 schedules and i never know whether everything still adds up",
+        "want a quick look before i email the model",
+        "controls are scattered all over my model",
+        "just tell me if the model is fine today",
+        "which of my twenty rules broke this time"
+      ],
+      "caution": "In quality control, a check sheet is something else: a tally form for counting defects.",
+      "listed": [
+        "https://www.stl-training.co.uk/download/forum/40296_FAST-Standard-02c-July-2019.pdf"
+      ]
+    }
+  ]
+}

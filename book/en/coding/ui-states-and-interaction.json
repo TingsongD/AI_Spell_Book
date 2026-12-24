@@ -1,0 +1,882 @@
+{
+  "topic": "UI states and interaction",
+  "art": "state",
+  "entries": [
+    {
+      "title": "Interactive states",
+      "aka": [
+        "interaction states",
+        "component states",
+        "button states"
+      ],
+      "plain": [
+        "how a button looks when I point at it or press it or can't use it",
+        "every look one control needs",
+        "it doesn't react when I tap"
+      ],
+      "definition": "The set of looks one control needs: default, hover, focus, active (while pressed), disabled and sometimes loading. Together they tell people what can be used, where they are, and whether a press was noticed.",
+      "sentence": "The mockup shows one button, so please add the interactive states before we build it.",
+      "method": "Give every control a clear look for normal, pointed at, keyboard focus, pressed, disabled and busy, and don't rely on color alone.",
+      "prompt": "Our library app's Button component has a default look and nothing else. Add all interactive states (hover, keyboard focus, pressed, disabled, loading) for the primary and the quiet variant, in light and dark. While loading, the width stays the same and a second click does nothing. Then make one Storybook page that shows every combination side by side.",
+      "use": "code",
+      "asks": [
+        "my designer only sent one picture of the button what about the others",
+        "figma variants for normal pressed greyed out and busy",
+        "clients click twice because nothing changes when they press",
+        "tab key moves around but i cannot see where i am",
+        "checklist of looks for a text box before handing over"
+      ]
+    },
+    {
+      "title": "Hover state",
+      "aka": [
+        "hover effect"
+      ],
+      "plain": [
+        "what happens when the mouse is over it",
+        "the button gets darker when I point at it",
+        "show more when the cursor rests on the picture"
+      ],
+      "definition": "The look an element takes while the mouse pointer is over it. It hints that something can be clicked. Touch screens have no real hovering, so nothing important should appear only there.",
+      "sentence": "The delete icon shows up only in the hover state, so nobody on a tablet has ever found it.",
+      "method": "Change the look slightly when the pointer is over something clickable, and never hide information or actions that touch users need.",
+      "prompt": "On our mattress shop's product cards, the price and \"Add to cart\" appear only in the hover state, so phone buyers never see them. Show both all the time. On devices with a real mouse, let the photo switch to the side view and the border darken a little. Keyboard focus triggers the same change. The card must not move by a single pixel.",
+      "use": "code",
+      "asks": [
+        "product photo should zoom a bit when you go over it on a laptop",
+        "my links do nothing under the cursor and feel dead",
+        "card lifts up when i move onto it how is that done",
+        "tooltip works on my pc but not on my phone",
+        "css to change colour when pointer lands on menu item"
+      ]
+    },
+    {
+      "title": "Disabled state",
+      "aka": [
+        "disabled control",
+        "disabled button"
+      ],
+      "plain": [
+        "the button is gray and nothing happens",
+        "you can see it but not press it yet",
+        "block sending until the form is filled in"
+      ],
+      "definition": "A control that is visible but can't be used right now, usually shown pale or gray. It saves people from impossible actions, but leaves them stuck if nothing explains why it is off or how to turn it on.",
+      "sentence": "Don't just show the disabled state, tell me which field is still missing.",
+      "method": "When an action isn't possible yet, show the control as unavailable and say right beside it what is needed to use it.",
+      "prompt": "Swimmers call us because the \"Book lane\" button is gray and they don't know why. Review every disabled state in this booking form. For each one, choose: keep it disabled with a short reason next to it, or leave it active and show the problem after the click. Use aria-disabled where people should still be able to reach it with the keyboard and hear the reason. Explain your choice for each button in one line.",
+      "use": "code",
+      "asks": [
+        "customers email me because they cannot press pay and dont know why",
+        "stop people from ordering twice while it processes",
+        "submit stays pale until terms are ticked",
+        "screen reader skips my unavailable option is that ok",
+        "sold out size should show but not be selectable"
+      ]
+    },
+    {
+      "title": "Read-only mode",
+      "aka": [
+        "view-only mode",
+        "read-only field"
+      ],
+      "plain": [
+        "people can look but not change anything",
+        "lock the form after it is sent",
+        "I can copy the text but not edit it"
+      ],
+      "definition": "A mode in which content can be seen, selected and copied but not changed. Unlike a disabled field, a read-only one stays easy to read and can still be reached with the keyboard.",
+      "sentence": "Send the auditor a link in read-only mode, so nobody can accidentally change last year's numbers.",
+      "method": "Show the content in full and let people select and copy it, remove every editing control, and say clearly why it can't be changed.",
+      "prompt": "Once a wind farm safety report is signed, nobody may edit it. Build a read-only mode for the report page in our Angular app. Show values as normal text, not as gray boxes, hide all save and delete buttons, and add a line on top saying who signed it and when. Text and tables must still be selectable. Most important: the server has to refuse changes too, so add a test that sends an edit directly to the API.",
+      "use": "code",
+      "asks": [
+        "accountant should see the invoices but not touch them",
+        "give my client a link where they cannot mess up the sheet",
+        "user must copy the api key but never change it",
+        "lock the exam answers after the student hands them in",
+        "contract page visible to staff without editing"
+      ],
+      "caution": "Hiding the buttons is not protection, so the server must reject changes as well."
+    },
+    {
+      "title": "Empty state",
+      "aka": [
+        "Zero state",
+        "Blank slate"
+      ],
+      "plain": [
+        "what to show when the list has nothing in it yet",
+        "the first screen before someone adds anything",
+        "no results page that helps instead of looking broken"
+      ],
+      "definition": "What a screen shows when there is nothing to display yet, such as no orders, no messages or no search results. A good one says why it is empty and what to do next.",
+      "sentence": "New groomers open the app to nothing on day one, so write an empty state that points them to \"Add your first dog\".",
+      "method": "When there is nothing to show, say why in one friendly sentence and offer one clear button for the next step.",
+      "prompt": "People sign up for our dog grooming calendar and never come back, and I suspect the bare first screen. Write and build three empty states in React: no appointments yet, no search results for a dog's name, and a finished day with nothing left. Each gets a heading of six words or fewer, one sentence, and at most one button. The first leads to adding a dog. The last shouldn't nag; it only says the day is done.",
+      "use": "code",
+      "asks": [
+        "new shop owner opens orders and sees a blank white page",
+        "cart with zero items what should i write there",
+        "my todo app looks broken before the first task",
+        "friendly picture and a button when there are no messages",
+        "search found nothing how do i keep them from leaving"
+      ],
+      "listed": [
+        "https://component.gallery/components/",
+        "https://mobbin.com/glossary.md"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Digital and interface graphics"
+        }
+      ]
+    },
+    {
+      "title": "Loading state",
+      "aka": [
+        "pending state",
+        "loading screen"
+      ],
+      "plain": [
+        "what people see while they wait for the page",
+        "show that something is happening",
+        "is it broken or just slow"
+      ],
+      "definition": "What the interface shows while data is on its way: a spinner, gray outlines of the content, a progress bar or a short text. It tells people that the app is working and roughly what will come.",
+      "sentence": "There's no loading state on that page, so people press \"Pay\" three times.",
+      "method": "Show within a moment that work is going on, keep the layout steady, and after a longer wait explain the delay and offer a way out.",
+      "prompt": "Add a loading state to the timetable page of our cable car app, where the connection is often slow. Under 300 ms show nothing, so it doesn't flicker. After that, gray rows in the shape of the timetable. After eight seconds, say \"Still loading, the signal is weak up here\" and offer the last saved timetable. Simulate a slow network so I can see each step.",
+      "use": "code",
+      "asks": [
+        "customers tap pay again because they think it froze",
+        "dashboard blank for five seconds then pops in",
+        "what do i put on screen while the api is fetching",
+        "my app looks dead when the wifi is slow",
+        "say hang on we are getting your bookings"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Digital and interface graphics"
+        }
+      ]
+    },
+    {
+      "title": "Skeleton screen",
+      "aka": [
+        "Skeleton loader",
+        "Shimmer",
+        "Skeleton",
+        "Loading placeholder"
+      ],
+      "plain": [
+        "gray boxes where the text and pictures will be",
+        "show the shape of the page before the content is ready",
+        "pale blocks that pulse until the real thing comes"
+      ],
+      "definition": "Gray shapes that stand in for text and images while the real content loads. They show the layout at once, so the wait can feel shorter and nothing jumps when the content arrives.",
+      "sentence": "Use a skeleton screen for the list, and match the real row height so nothing jumps.",
+      "method": "While content loads, show plain gray shapes in the same size and place as the real text and images, then swap them in without movement.",
+      "prompt": "On a weak signal in the storm shelter, our forecast page stays white for two seconds. Add a skeleton screen to Forecast.tsx that copies the real layout: one large number, a row of six hourly boxes, three lines of text, all at their true heights. Wait 200 milliseconds before showing it, so fast loads don't flash. If loading fails, replace it with an error and a Retry button.",
+      "use": "code",
+      "asks": [
+        "facebook feed shows gray bars before the posts how do i copy that",
+        "my product grid jumps when the photos arrive",
+        "tailwind pulse blocks for cards",
+        "make youtube style blank thumbnails while fetching",
+        "instead of a white page show an outline of the article"
+      ],
+      "listed": [
+        "https://www.nngroup.com/articles/ui-elements-glossary",
+        "https://component.gallery/components/"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Digital and interface graphics"
+        }
+      ]
+    },
+    {
+      "title": "Spinner",
+      "aka": [
+        "Loading spinner",
+        "Loader",
+        "Activity indicator",
+        "Wait animation"
+      ],
+      "plain": [
+        "little circle going round while I wait",
+        "turning wheel that says the app is working",
+        "show something moving until the answer comes back"
+      ],
+      "definition": "A small turning icon that says work is happening but not how long it will take. It suits waits of a few seconds; for longer ones, a progress bar or a message tells people more.",
+      "sentence": "Put a spinner inside the Save button and disable it, so nobody clicks four times.",
+      "method": "Show a small turning icon where the result will appear while short work runs, and explain in words if it takes longer than expected.",
+      "prompt": "After someone taps \"Find parking\" in our app, nothing visible happens for one to eight seconds. In FindButton.swift (SwiftUI), put a spinner inside the button, change the label to \"Looking nearby\" and block a second tap. After eight seconds, add the line \"Still looking, the signal is weak here\". At 20 seconds, stop and offer Try again. Keep the button the same width the whole time.",
+      "use": "code",
+      "asks": [
+        "css for the round thing that rotates when you press save",
+        "how long can it turn before people give up",
+        "gif of a rotating ring looks blurry on retina",
+        "put a tiny whirl inside the pay button",
+        "whole page covered by a twirling icon annoys customers"
+      ],
+      "listed": [
+        "https://www.nngroup.com/articles/ui-elements-glossary",
+        "https://component.gallery/components/"
+      ]
+    },
+    {
+      "title": "Progress bar",
+      "aka": [
+        "Loading bar"
+      ],
+      "plain": [
+        "line that fills up as the upload goes",
+        "show how much is done and how much is left",
+        "step 3 of 5 shown as a filling line"
+      ],
+      "definition": "A bar that fills as a task moves toward done, showing how much is finished and how much is left. A progress ring does the same job in a circle and takes less space.",
+      "sentence": "The upload takes a minute on the pier's wifi, so give it a progress bar with the megabytes left.",
+      "method": "For work that takes more than a few seconds, show how much is done and left, based on real counts, and never let it go backward.",
+      "prompt": "Map makers upload scans of 200 to 900 megabytes from a shipping container office with slow internet. Add a progress bar to Upload.jsx, driven by real upload events and not by a timer. Show the percent and the megabytes left, and a time estimate only after the first ten seconds. Let people pause, resume and cancel. If the connection drops, keep the bar where it was and say \"Waiting for internet\". Then tell Ximena how to test that by switching the wifi off halfway.",
+      "use": "code",
+      "asks": [
+        "video export says nothing for ten minutes is it at 5 or 95 percent",
+        "let customers see how far along the checkout they are",
+        "file sending to the client shows percent complete",
+        "my game download needs a gauge",
+        "fundraiser meter showing 700 of 1000 dollars"
+      ],
+      "listed": [
+        "https://www.nngroup.com/articles/ui-elements-glossary",
+        "https://component.gallery/components/"
+      ]
+    },
+    {
+      "title": "Error state",
+      "aka": [
+        "error screen"
+      ],
+      "plain": [
+        "what should the page say when it goes wrong",
+        "red message that nobody understands",
+        "tell people how to fix it and try again"
+      ],
+      "definition": "What the interface shows when something fails. A good one says in plain words what happened, what is safe, and what to do next, and it keeps everything the person already typed.",
+      "sentence": "Our error state says \"Something went wrong\", which is true and no help at all.",
+      "method": "Say in plain words what failed and what is still safe, offer the next step, and never delete what the person has typed.",
+      "prompt": "Write and build the error states for our border crossing appointment form. Cases: no connection, slot just taken, wrong passport number format, server down, session expired. For each, one sentence on what happened and one on what to do, next to the place where it occurred. Never blame the visitor, never show a code without words, and always keep the filled-in form. Give me a page where I can trigger all five by hand.",
+      "use": "code",
+      "asks": [
+        "my shop just says something went wrong and customers leave",
+        "payment declined what should i write on the page",
+        "form turns red but does not say which box is bad",
+        "server is down show a friendly message with a retry",
+        "error code 0x80 means nothing to my mom"
+      ],
+      "also": [
+        {
+          "field": "design",
+          "topic": "Digital and interface graphics"
+        }
+      ]
+    },
+    {
+      "title": "404 page",
+      "aka": [
+        "not-found page",
+        "404 Not Found",
+        "404 error page"
+      ],
+      "plain": [
+        "the page that comes up when a link is dead",
+        "what people see when they type the address wrong",
+        "this page doesn't exist anymore"
+      ],
+      "definition": "The page a site shows when an address doesn't exist, named after the web's status code 404 for \"not found\". A helpful one says so plainly and offers search or links to likely pages.",
+      "sentence": "Half the visits to our 404 page come from one old flyer, so let's redirect that address.",
+      "method": "Say plainly that the page isn't there, offer a search and a few useful links, and keep the site's normal menu.",
+      "prompt": "Make a friendly 404 page for our street music festival site in Astro. One line: \"This stage is empty.\" Below it a search field, links to today's program and the map, and the normal menu. The server has to answer with a real 404 status, not 200. Then list the ten most requested missing addresses from access.log and suggest a redirect for each.",
+      "use": "code",
+      "asks": [
+        "renamed my product links and now google visitors land on nothing",
+        "make a funny not here page with a search box",
+        "someone shared an old blog url and it is broken",
+        "deleted an item and people still have it bookmarked",
+        "custom oops page for my shopify store"
+      ]
+    },
+    {
+      "title": "Success state",
+      "aka": [
+        "Confirmation screen",
+        "Confirmation page"
+      ],
+      "plain": [
+        "tell people it worked after they press send",
+        "thank you page after the form",
+        "green check and what happens next"
+      ],
+      "definition": "What a screen shows when an action has worked: a clear message, the details that matter, such as a booking number, and what happens next. Without it, people wonder and try again.",
+      "sentence": "The form just goes blank after sending; give it a success state with the appointment time and a way to change it.",
+      "method": "After an action works, say so plainly, repeat the details that matter, and tell the person what happens next.",
+      "prompt": "Write the success state for a swim class sign-up, shown right after a parent presses \"Reserve a place\". They've just spent eleven minutes on the form, so give them calm, not confetti. Facts: Tuesday 4:30 p.m., Beatriz teaches, bring goggles and a towel, payment is due at the first class, free changes until the day before. I need a heading under eight words, two short sentences, the details as a small list, and labels for two buttons. Many parents read English as a second language.",
+      "use": "chat",
+      "asks": [
+        "customer asked did my booking go through because nothing appeared",
+        "what goes on the page after someone pays",
+        "show order number and delivery date after checkout",
+        "newsletter signup just clears the box and leaves people wondering",
+        "confetti when they finish the course"
+      ],
+      "listed": [
+        "https://design-system.service.gov.uk/sitemap/"
+      ]
+    },
+    {
+      "title": "Offline state",
+      "aka": [
+        "offline screen",
+        "offline indicator",
+        "offline banner"
+      ],
+      "plain": [
+        "what happens when the internet is gone",
+        "tell people they have no connection and what still works",
+        "a small bar that says you are not connected"
+      ],
+      "definition": "What an app shows and allows when there is no connection. It says so calmly, keeps saved content readable, holds new entries until the network returns, and makes clear what hasn't been sent yet.",
+      "sentence": "In the offline state, the deckhands can still tick off cars, and it syncs when we reach the harbor.",
+      "method": "Say clearly when there is no connection, keep saved content usable, queue changes, and show which ones haven't been sent.",
+      "prompt": "Ferry deckhands scan tickets on tablets, and twenty minutes out there's no signal. Design and build the offline state for our web app: a thin gray bar with \"Offline, 14 scans waiting\", scanning that keeps working from a local list, and a small clock icon on every unsent row. When the signal returns, send them in order and turn the clocks into check marks. A ticket scanned on two tablets must be flagged, not silently merged.",
+      "use": "code",
+      "asks": [
+        "field worker in a basement loses signal while filling in a report",
+        "train tunnel kills my app and the text i typed is gone",
+        "plane mode should still let me read saved recipes",
+        "delivery driver needs the address list without mobile data",
+        "toast telling users wifi dropped"
+      ]
+    },
+    {
+      "title": "Optimistic UI",
+      "aka": [
+        "Optimistic update"
+      ],
+      "plain": [
+        "show the like right away before the server answers",
+        "make the click feel instant and fix it later if it fails",
+        "act as if it saved and undo it when it didn't"
+      ],
+      "definition": "Showing the expected result of an action at once, before the server confirms it, then keeping it or undoing it if the request fails. It makes small actions feel instant.",
+      "sentence": "Checking off a chore feels slow, so make it an optimistic update and roll it back if the save fails.",
+      "method": "Update the screen immediately when someone acts, save in the background, and put the old value back with a short message if saving fails.",
+      "prompt": "Camp counselors tick kids off the canoe list beside a lake with poor signal, and every tap freezes for two seconds. Make the toggle in CheckInList.tsx an optimistic UI with TanStack Query (onMutate, onError, onSettled). The tick shows at once. If the save fails, undo it, mark the row \"Not saved\" and offer Retry. Because this is a safety list, show the number of unsaved rows at the top. Test success, failure and two quick taps on the same child.",
+      "use": "code",
+      "asks": [
+        "heart icon on instagram turns red instantly how do they do that",
+        "todo checkbox lags half a second because of the server",
+        "message appears sent then shows failed to deliver",
+        "moving cards on my board feels sluggish on hotel wifi",
+        "react query roll back when request errors"
+      ],
+      "caution": "Do not use it for payments, the last free seat, or anything where a wrong first answer does harm.",
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ]
+    },
+    {
+      "title": "Infinite scroll",
+      "aka": [
+        "endless scroll",
+        "infinite scrolling"
+      ],
+      "plain": [
+        "more posts keep coming as I go down",
+        "the list never ends and loads by itself",
+        "no page numbers at the bottom"
+      ],
+      "definition": "A list that loads more items by itself when the reader gets near the end. It suits browsing for fun. For searching and comparing, page numbers are often better, because people can return to a place and reach the footer.",
+      "sentence": "Take the infinite scroll off the search results, because nobody can find the rain boots they saw a minute ago.",
+      "method": "Load the next items shortly before the end is reached, keep the reader's place when they come back, and show when there is nothing more.",
+      "prompt": "Add infinite scroll to the photo feed of our tattoo studio, in React with TanStack Query. Fetch the next 20 when the reader is about one screen from the end. When someone opens a photo and goes back, they land exactly where they were. If a request fails, show a retry button instead of trying forever. At the end say \"That's all of them\". The footer has our address, so move that into the menu.",
+      "use": "code",
+      "asks": [
+        "make my photo blog work like tiktok and never stop",
+        "people can never reach the footer on my site",
+        "pressed back and lost my place among hundreds of posts",
+        "fetch the next batch when they are near the bottom",
+        "is it bad for my shop to load products forever"
+      ]
+    },
+    {
+      "title": "Auto-scroll",
+      "aka": [
+        "autoscroll",
+        "stick to bottom"
+      ],
+      "plain": [
+        "the chat jumps to the newest message",
+        "keep the last line of the log in view",
+        "stop pulling me down while I'm reading older messages"
+      ],
+      "definition": "The view moves by itself to keep the newest content in sight, for example in a chat or a log. It should stop as soon as the reader scrolls up, and offer a way back to the latest.",
+      "sentence": "Auto-scroll keeps yanking me to the bottom while I'm trying to copy an old message.",
+      "method": "Follow new content only while the reader is at the end, stop when they scroll away, and offer a button back to the newest.",
+      "prompt": "Fix the auto-scroll in our call center chat. New messages stay in view only if the agent is already within 80 pixels of the bottom. If they've scrolled up to read, leave them there and show a small button: \"3 new messages\". Images that load late must not shift the view. Write a Playwright test for the scrolled-up case.",
+      "use": "code",
+      "asks": [
+        "terminal output runs off the bottom and i have to keep dragging",
+        "whatsapp style chat should land on the latest text",
+        "i scroll up to copy something and it yanks me back",
+        "react chat window does not follow new replies",
+        "live commentary should keep moving down on its own"
+      ]
+    },
+    {
+      "title": "Streaming text",
+      "aka": [
+        "streamed response",
+        "token streaming"
+      ],
+      "plain": [
+        "the answer appears word by word",
+        "show the text while the AI is still writing",
+        "don't make me wait for the whole reply"
+      ],
+      "definition": "Showing an answer piece by piece while a model is still writing it, instead of waiting for the end. The total time is the same, but reading can start almost at once and people can stop early.",
+      "sentence": "With streaming text the first words arrive in half a second, so nobody notices that the full answer takes ten.",
+      "method": "Show text as it arrives, keep the layout calm, offer a stop button, and handle a connection that breaks halfway.",
+      "prompt": "Add streaming text to the help chat in our SvelteKit app for rice cooker owners. The server route passes on the model's stream, and the page adds words as they come. Half-finished Markdown must not flicker, so format a paragraph only when it is complete. Include a stop button that also cancels the request on the server. If the stream dies, keep what arrived and offer \"Continue\". Screen readers hear the finished answer once, not every word.",
+      "use": "code",
+      "asks": [
+        "how does chatgpt make the words trickle out",
+        "my bot sits silent for twenty seconds then dumps a wall of text",
+        "sse from openai to my react page",
+        "users think my assistant is stuck because nothing shows",
+        "print tokens as they arrive in python"
+      ]
+    },
+    {
+      "title": "Load more button",
+      "aka": [
+        "show more button"
+      ],
+      "plain": [
+        "a button at the end that brings the next ten",
+        "I want to decide when to see more",
+        "keep the old items and add new ones below"
+      ],
+      "definition": "A button at the end of a list that adds the next batch below the items already shown. The reader stays in control, the footer can be reached, and nothing loads that nobody asked for.",
+      "sentence": "Let's try a load more button with \"24 of 131 shown\", so people know what they're getting into.",
+      "method": "Add the next batch below the current items on request, say how many are shown out of the total, and keep the reader's place.",
+      "prompt": "Replace the page numbers under our walking poles with a load more button in plain JavaScript. It reads \"Show 12 more (24 of 131)\". New items go below, and keyboard focus moves to the first new one. Keep the count in the address, so reload and back restore the same list. Without JavaScript it is a normal link to page 2.",
+      "use": "code",
+      "asks": [
+        "keep people able to reach my footer but still show extra products",
+        "blog shows six posts and i want a see older posts link",
+        "press for further comments under a video",
+        "my visitors hate endless feeds and page numbers alike",
+        "append twelve items each time they press"
+      ]
+    },
+    {
+      "title": "Virtualized list",
+      "aka": [
+        "list virtualization",
+        "virtual scrolling",
+        "windowing"
+      ],
+      "plain": [
+        "my table with fifty thousand rows freezes the browser",
+        "only draw the lines that are on the screen",
+        "scroll through a huge list without waiting"
+      ],
+      "definition": "A long list that keeps only the rows you can see, plus a few extra, in the page and swaps them as you scroll. Ten thousand rows then feel as light as thirty.",
+      "sentence": "The parts table needs a virtualized list, because the browser is choking on 40,000 rows.",
+      "method": "Draw only the visible rows plus a small buffer, keep the scroll bar honest, and check that search and keyboard use still work.",
+      "prompt": "Our rail yard inventory page lists 40,000 parts and takes nine seconds to open. Turn it into a virtualized list with TanStack Virtual. Rows have different heights, because some descriptions run to three lines. Keep the header fixed and the selected rows selected when they leave the screen. The browser's own find function will no longer see hidden rows, so add a search field above. Measure opening time and memory before and after.",
+      "use": "code",
+      "asks": [
+        "rendering 100k contacts in react kills my laptop",
+        "chat history of ten years makes the phone hot",
+        "excel like grid in the browser stutters when i drag the scrollbar",
+        "react window or tanstack for a giant log",
+        "dom has too many nodes warning in lighthouse"
+      ],
+      "caution": "Rows outside the view don't exist in the page, so browser search, printing and some screen readers miss them."
+    },
+    {
+      "title": "In-place editing",
+      "aka": [
+        "inline editing",
+        "edit in place",
+        "click to edit"
+      ],
+      "plain": [
+        "click on the name and change it right there",
+        "no extra page just to fix one word",
+        "edit the price directly in the table"
+      ],
+      "definition": "Changing a value exactly where it is displayed, instead of opening a separate form. You click the text, it turns into a field, and Enter saves while Escape cancels.",
+      "sentence": "Make the hive names in-place editing, nobody wants a pop-up to fix one letter.",
+      "method": "Let people change a value right where it is shown, save with Enter, cancel with Escape, and show clearly whether it was saved.",
+      "prompt": "Our beekeepers' list has a separate edit page just to change a hive's name or queen year. Replace it with in-place editing in Vue. A click or Enter turns the text into a field of the same size, Enter saves, Escape restores the old value, and leaving the field saves too. Show a small \"Saved\" for two seconds. If the server refuses, put the field back with the typed text and the reason. A visible pencil icon tells people it's possible.",
+      "use": "code",
+      "asks": [
+        "rename a file like in finder without a popup",
+        "fix a typo in the task title without opening another screen",
+        "double tap a cell and type like excel",
+        "stock quantity should be changeable right in the product list",
+        "staff waste time opening every customer to alter one phone number"
+      ]
+    },
+    {
+      "title": "Live preview",
+      "aka": [
+        "real-time preview",
+        "instant preview"
+      ],
+      "plain": [
+        "see the result while I'm still changing it",
+        "my text on the left and the finished page on the right",
+        "show how it looks before I save"
+      ],
+      "definition": "The finished result shown next to the controls and updated while you edit, so you don't have to save and check. Useful for text, colors, layouts and anything made to order.",
+      "sentence": "Without a live preview they order the engraving, see it in the box, and send it back.",
+      "method": "Show the finished result beside the controls, update it as I edit, and mark clearly what is a preview and what is saved.",
+      "prompt": "Build the editor for our tenant association newsletter: Markdown on the left, live preview on the right in the real email width of 600 pixels. Update 150 ms after the last key press, keep both sides scrolled to the same section, and clean the HTML so pasted scripts can't run. On a phone, use two tabs instead of two columns.",
+      "use": "code",
+      "asks": [
+        "markdown editor with split screen",
+        "want to see my tshirt print while i type the name",
+        "theme colors should change as i move the slider",
+        "invoice template shows the pdf while filling it in",
+        "codepen style box that refreshes on each keystroke"
+      ]
+    },
+    {
+      "title": "Drag and drop",
+      "aka": [
+        "drag-and-drop",
+        "drag to reorder",
+        "drag to sort"
+      ],
+      "plain": [
+        "grab a row and move it up",
+        "change the order with my finger",
+        "pull the photo from my desktop into the page"
+      ],
+      "definition": "Moving something by grabbing it with the mouse or a finger and letting go where it belongs, to reorder a list, change columns or upload a file. It always needs a second way for keyboard users.",
+      "sentence": "Add a drag handle, because on phones people start a drag and drop when they only want to scroll.",
+      "method": "Let people reorder by grabbing a clear handle, show where the item will land, and offer buttons or keys that do the same.",
+      "prompt": "Choir leaders plan each rehearsal by ordering the songs. Add drag and drop to that list with dnd-kit. Each row gets a handle with a 44 pixel touch area, so scrolling with a thumb still works. While dragging, a line shows the landing spot. With the keyboard, Space picks a row up and the arrow keys move it, and a screen reader says \"Evening Round, position 3 of 8\". Save the order once, on drop, and put the row back if saving fails.",
+      "use": "code",
+      "asks": [
+        "trello cards that i can haul between lists",
+        "let customers drop a cv onto the upload box",
+        "playlist songs rearranged by holding and sliding",
+        "seating plan where i shove guests around tables",
+        "calendar event stretch to another day with the mouse"
+      ]
+    },
+    {
+      "title": "Undo",
+      "aka": [
+        "undo and redo",
+        "undo stack",
+        "undo-redo history"
+      ],
+      "plain": [
+        "I deleted it by mistake and want it back",
+        "take back the last thing I did",
+        "Control and Z in my own app"
+      ],
+      "definition": "Letting people reverse an action after doing it, often several steps back, with redo to go forward again. It is usually kinder than asking \"Are you sure?\" each time, because work isn't interrupted.",
+      "sentence": "Kill the confirmation box and give them an undo for ten seconds instead.",
+      "method": "Make actions reversible: act at once, show what changed with a way to take it back, and warn first only when that's impossible.",
+      "prompt": "Our ukulele tab editor needs undo and redo for at least 100 steps, in TypeScript. Give every action (add note, delete bar, change tempo) a command object that knows how to reverse itself. Typing within 500 ms counts as one step, and a new action clears the redo list. Bind Control+Z and Command+Z, but leave them alone inside text fields.",
+      "use": "code",
+      "asks": [
+        "gmail gives you ten seconds to get an email back can my app do that",
+        "my kid erased the drawing how do we restore it",
+        "are you sure popups annoy my staff what else can i do",
+        "drawing program needs ctrl z and ctrl y",
+        "accidentally archived a customer and there is no way back"
+      ]
+    },
+    {
+      "title": "Revision history",
+      "aka": [
+        "document version history"
+      ],
+      "plain": [
+        "see what the text said last Tuesday",
+        "go back to the version before she changed it",
+        "a list of who changed what and when"
+      ],
+      "definition": "A list of earlier versions of a document or record, with who changed what and when, that can be opened, compared and restored. Undo only covers the current session, while this lasts.",
+      "sentence": "Open the revision history and restore Friday's version, before the client changed their mind again.",
+      "method": "Keep each saved version with its author and time, let people compare two of them, and restore by adding a new version on top.",
+      "prompt": "The rules page of our small-town library gets changed by five people, and nobody knows who removed the fee table. Add a revision history to our Rails app: every save stores the full text, author, time and an optional note. Show a list, a side-by-side comparison with changes marked, and a \"Restore\" button that creates a new version instead of erasing later ones. Only editors may see it. After a year, keep one version per day.",
+      "use": "code",
+      "asks": [
+        "coworker overwrote my paragraph who did it and when",
+        "google docs lets you look at old drafts how do i build that",
+        "restore the contract as it was in march",
+        "recipe page changed and customers complain i need the original wording",
+        "wiki where every edit is kept"
+      ]
+    },
+    {
+      "title": "Type-to-confirm",
+      "aka": [
+        "typed confirmation",
+        "type to confirm"
+      ],
+      "plain": [
+        "write the name before you can delete it",
+        "make it hard to destroy something by accident",
+        "an extra step before there is no way back"
+      ],
+      "definition": "A safety step in which people must type a word or a name, such as the project's title, before a permanent action runs. It forces a pause and shows exactly what is about to be lost.",
+      "sentence": "Deleting one photo doesn't need a type-to-confirm, but closing the whole account does.",
+      "method": "Before anything permanent, say exactly what will be lost and require the item's name to be typed. Use this only for rare, irreversible actions.",
+      "prompt": "Yesterday someone deleted a whole campground with 3,000 bookings, thinking it was a test entry. Add type-to-confirm to the \"Delete campground\" dialog. List what disappears, with counts, and keep the red button inactive until the campground's name is typed. Allow pasting, ignore upper and lower case. The server checks the name again. Small deletions elsewhere keep a simple undo.",
+      "use": "code",
+      "asks": [
+        "github makes me write the repo title to remove it how do i copy that",
+        "employee wiped a whole customer database with one click",
+        "enter DELETE in capitals before closing the account",
+        "are you sure box is ignored because everybody just hits ok",
+        "protect our production server from a careless finger"
+      ]
+    },
+    {
+      "title": "Keyboard shortcut",
+      "aka": [
+        "Hotkey",
+        "Key binding"
+      ],
+      "plain": [
+        "press two keys instead of clicking the menu",
+        "control and S to save",
+        "let fast users work without the mouse"
+      ],
+      "definition": "A key or combination of keys that runs an action directly, such as Ctrl+S to save. It speeds up people who repeat the same work, and a small hint beside the menu item teaches it.",
+      "sentence": "Call agents press \"Next ticket\" 200 times a day, so give it a keyboard shortcut.",
+      "method": "Give the most repeated actions key combinations, show them beside the menu items, avoid ones the browser already uses, and ignore them while someone types.",
+      "prompt": "Agents at our call center close about 200 tickets a day with the mouse. Add keyboard shortcuts to the Angular ticket screen: J and K move down and up, E closes the ticket, R replies, and ? opens a list of all of them. Ignore them while the cursor is in a text field, and let people switch them off, because single letters can clash with speech input. Keep the bindings in one file, shortcuts.ts, with a test that fails if two actions share a key.",
+      "use": "code",
+      "asks": [
+        "gmail j and k to move between emails i want that",
+        "our cashiers do the same five clicks all day long",
+        "press slash to jump into search",
+        "ctrl p prints the browser instead of my own thing",
+        "list of all the key combos in my app"
+      ],
+      "listed": [
+        "https://digitalapplied.com/blog/web-development-glossary-300-terms-2026"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Printers and accessories"
+        },
+        {
+          "field": "productivity",
+          "topic": "Assistants and automation"
+        }
+      ]
+    },
+    {
+      "title": "Live search",
+      "aka": [
+        "search-as-you-type",
+        "instant search"
+      ],
+      "plain": [
+        "results show up while I'm still typing",
+        "no need to press enter",
+        "the list gets shorter with every letter"
+      ],
+      "definition": "A search that updates its results with every few letters typed, without pressing Enter. It has to wait briefly between requests and ignore late answers to older words, or the list jumps around.",
+      "sentence": "The live search fires on every letter, so typing \"swimming\" sends eight requests.",
+      "method": "Update results shortly after the typing stops, drop answers to outdated queries, and say how many results there are.",
+      "prompt": "Our opticians look up customers by name while the customer is standing there. Build a live search in React: start at two letters, wait 200 ms after the last key, cancel the previous request, and never let a slow old answer replace a newer one. Arrow keys move through results and Enter opens one. Match \"Uma\" when someone types \"uma\" or a phone number's last four digits. Show the old list slightly faded while the new one loads.",
+      "use": "code",
+      "asks": [
+        "my search only works when they press go",
+        "algolia style results under the box as you type",
+        "request goes out for every letter and server melts",
+        "type car and see cars immediately in a contact list",
+        "old results replace newer ones when i type quickly"
+      ]
+    },
+    {
+      "title": "Faceted search",
+      "aka": [
+        "faceted navigation",
+        "faceted filters",
+        "filter sidebar"
+      ],
+      "plain": [
+        "tick size and color and price to narrow the list",
+        "checkboxes on the left of the shop",
+        "show how many are left for each choice"
+      ],
+      "definition": "Narrowing a result list with several kinds of filters at once, such as size, color and price, each showing how many items remain. Chosen filters usually appear as small removable labels called chips.",
+      "sentence": "With faceted search a parent can pick size 24, waterproof and under 30 euros, and see nine pairs instead of 400.",
+      "method": "Offer filters by category with a count for each choice, show the active ones with a way to remove each, and avoid dead ends.",
+      "prompt": "Add faceted search to our toddler rain boots shop: size, color, price range and lining. We have 600 products in PostgreSQL. Choices within one group mean \"or\", different groups mean \"and\". Show a count beside every option, updated after each click, and gray out those with zero. Active filters appear as chips above the results with \"Clear all\". Keep everything in the address so it can be shared. On phones, use a panel with a button that says \"Show 23 results\".",
+      "use": "code",
+      "asks": [
+        "shoe shop where people pick brand and heel height together",
+        "airbnb style options for price rooms and pets",
+        "used car site narrow by mileage year and fuel",
+        "library catalogue limit by author and language",
+        "customers scroll through 900 products and give up"
+      ]
+    },
+    {
+      "title": "Saved view",
+      "aka": [
+        "saved filter",
+        "saved search"
+      ],
+      "plain": [
+        "remember my filters so I don't set them every morning",
+        "one click to my usual list",
+        "give this selection a name and keep it"
+      ],
+      "definition": "A named combination of filters, sorting and visible columns that people can open again with one click. It stores the question, not the answer, so the results are always up to date.",
+      "sentence": "I made a saved view called \"Waiting over 48 hours\" and I open it before anything else.",
+      "method": "Let people name and keep their current filters, sorting and columns, reopen them with one click, and share them if they like.",
+      "prompt": "Every morning Siobhan sets the same five filters in our call center's ticket list. Add saved views: a \"Save this view\" button that stores filters, sorting and columns under a name, tabs on top to switch between them, and one that opens by default. Views are private unless shared with the team. If I change a filter, show \"Edited\" with \"Save\" and \"Reset\". If a saved filter uses a category that was deleted, say so instead of showing an empty list.",
+      "use": "code",
+      "asks": [
+        "every monday i pick the same region status and sort again",
+        "tab for overdue invoices assigned to me",
+        "support team wants shared queues like unanswered over two days",
+        "crm list with my own columns stored under a title",
+        "share my usual selection with a colleague via link"
+      ],
+      "also": [
+        {
+          "field": "data",
+          "topic": "Spreadsheet basics"
+        },
+        {
+          "field": "productivity",
+          "topic": "Task lists and capture"
+        }
+      ]
+    },
+    {
+      "title": "Relative timestamp",
+      "aka": [
+        "relative time",
+        "time ago label"
+      ],
+      "plain": [
+        "show five minutes ago instead of a date",
+        "how old is this message",
+        "just now and yesterday and last week"
+      ],
+      "definition": "Time shown as a distance from now, such as \"5 minutes ago\", instead of a date and hour. It is quick to read for recent things, but vague for old ones, so the exact time should stay one tap away.",
+      "sentence": "A relative timestamp is fine for today's messages, but \"2 years ago\" is useless on an invoice.",
+      "method": "Show recent times as distance from now, switch to a full date after about a week, and keep the exact time available.",
+      "prompt": "Write a relative timestamp component in TypeScript using Intl.RelativeTimeFormat, for our lost property list. Under a minute says \"just now\", then minutes, hours and \"yesterday\", and after seven days the normal date. It updates by itself, but one shared timer serves all rows. Put the exact time in a time tag, visible on hover and focus. Test around midnight, for a clock that is two minutes wrong, and in French.",
+      "use": "code",
+      "asks": [
+        "comments say 2026-12-01T14:03Z and nobody can read that",
+        "instagram shows 3h next to a post how",
+        "posted 2 days ago in javascript",
+        "feed says 0 minutes and never updates",
+        "exact date when i hold my finger on 5 min ago"
+      ]
+    },
+    {
+      "title": "Presence indicator",
+      "aka": [
+        "online status",
+        "online status indicator"
+      ],
+      "plain": [
+        "a green dot shows who is there",
+        "see who else is looking at this page",
+        "is my colleague online right now"
+      ],
+      "definition": "A sign that shows who is online, viewing or editing right now, such as a colored dot, a row of faces or named cursors moving on the page. It helps people avoid getting in each other's way.",
+      "sentence": "The presence indicator says Teo is in this file, so ask him before you move anything.",
+      "method": "Show who is here now and what they are viewing, let people hide themselves, and clear someone quickly when their connection drops.",
+      "prompt": "Two people keep answering the same complaint in our laundromat's shared inbox. Add a presence indicator over WebSockets: a small face with initials on every ticket someone has open, and \"Dmitri is replying\" while they type. Remove a person 20 seconds after their last heartbeat, since phones lose signal without saying goodbye. Someone with three tabs counts once. Add a setting to appear offline, and store no history of who was where.",
+      "use": "code",
+      "asks": [
+        "whatsapp last seen how do i add it to my chat",
+        "know if the doctor is available before i message",
+        "two agents answer the same ticket because they cannot tell the other is in it",
+        "show little avatars of who has the file open",
+        "grey bubble when teammate is away"
+      ]
+    },
+    {
+      "title": "Real-time collaboration",
+      "aka": [
+        "collaborative editing",
+        "multiplayer editing",
+        "real-time co-editing"
+      ],
+      "plain": [
+        "we both write in the same document at once",
+        "see her letters appear while she types",
+        "two people changed it and one version got lost"
+      ],
+      "definition": "Several people edit the same document at the same moment and see each other's changes at once. Behind it, special data structures or a server merge the edits, so that nobody's words are lost.",
+      "sentence": "Do we really need real-time collaboration, or would it be enough to lock the page while someone edits?",
+      "method": "Let several people edit at once, merge changes without losing any, show who is where, and keep working through a dropped connection.",
+      "prompt": "Add real-time collaboration to the packing list in our mountain hut app. Up to eight hikers edit one list, often with a bad signal. Use Yjs with a small WebSocket server and keep the data in our existing database. Two people adding items at the same moment must both succeed, and someone who was offline for an hour can merge back in. Start with a plain list, no rich text. Show me a test with two browsers, one of them cut off halfway.",
+      "use": "code",
+      "asks": [
+        "google docs but for my own app how hard is it",
+        "my partner and i plan a trip and overwrite each other",
+        "students fill in one whiteboard from home",
+        "figma shows other cursors flying around how does that work",
+        "crdt or websocket for shared notes"
+      ],
+      "also": [
+        {
+          "field": "tech",
+          "topic": "Email, browsers and cloud"
+        }
+      ]
+    },
+    {
+      "title": "Scroll lock",
+      "aka": [
+        "body scroll lock"
+      ],
+      "plain": [
+        "the page behind the pop-up keeps moving",
+        "stop the background while the menu is open",
+        "it jumps to the top when I close the window"
+      ],
+      "definition": "Stopping the page behind an open dialog or menu from scrolling, so only the thing in front moves. When it closes, the page should be exactly where it was, without a sideways jump from the vanished scroll bar.",
+      "sentence": "The scroll lock works on Android, but on iPhone the page still slides behind the menu.",
+      "method": "While something is open on top, keep the page behind it still, and restore the exact position when it closes.",
+      "prompt": "When the size guide opens on our shower grab rail shop, the page behind it scrolls, and on closing it jumps to the top. Add a proper scroll lock as a small React hook. It must work in iPhone Safari, avoid the sideways jump when the scroll bar vanishes, and still let the guide itself scroll. With two dialogs open, unlock only when both are closed.",
+      "use": "code",
+      "asks": [
+        "my modal is open but on iphone the stuff underneath slides",
+        "overflow hidden on body makes the layout jump by the scrollbar width",
+        "hamburger navigation open and i can still swipe the site",
+        "closing the cart drawer sends me back up to the header",
+        "lightbox gallery lets the article move behind it"
+      ]
+    }
+  ]
+}

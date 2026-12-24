@@ -1,0 +1,815 @@
+{
+  "topic": "Math and counting formulas",
+  "art": "ledger",
+  "entries": [
+    {
+      "title": "SUM function",
+      "aka": [
+        "SUM",
+        "Sum formula"
+      ],
+      "plain": [
+        "add up a whole column of numbers",
+        "one total for all the amounts in this list",
+        "put the grand total under my expenses"
+      ],
+      "definition": "Adds all the numbers in the cells or ranges you give it, such as =SUM(B2:B40). Cells that hold text are left out without a warning, including numbers that were stored as text.",
+      "sentence": "Use the SUM function instead of fifteen plus signs, and a row you add in the middle gets counted too.",
+      "method": "Add up the whole range with one function, count how many cells hold text that looks like a number, and report both.",
+      "prompt": "A shoe repairer's Excel sheet has 38 jobs in C2:C39. =SUM(C2:C39) shows $1,140, but adding the tickets by hand gives $1,212. Two prices, $35 and $37, sit on the left side of their cells. Explain what the SUM function does with those two, give me a formula that counts such cells, and show a way to repair them all at once.",
+      "use": "chat",
+      "asks": [
+        "it says 0 but there are prices above it",
+        "how much did i spend on groceries altogether",
+        "my pocket calculator gives a bigger answer than excel",
+        "plus plus plus over 40 boxes is driving me crazy",
+        "figures pasted from a website are skipped"
+      ],
+      "caution": "SUM also counts rows hidden by a filter; use SUBTOTAL when the total should follow the filter.",
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category",
+        "https://support.google.com/docs/table/25273?hl=en"
+      ]
+    },
+    {
+      "title": "COUNT, COUNTA and COUNTBLANK",
+      "aka": [
+        "COUNT",
+        "COUNTA",
+        "COUNTBLANK",
+        "Count non-empty cells"
+      ],
+      "plain": [
+        "how many cells have something in them",
+        "how many boxes are still empty",
+        "how many of these are really numbers"
+      ],
+      "definition": "Three counting functions. COUNT counts only numbers and dates, COUNTA counts every cell that isn't empty, and COUNTBLANK counts cells that are empty or only look empty because a formula returns \"\".",
+      "sentence": "COUNT says 0 because they're names, so use COUNTA for the guest list.",
+      "method": "Count numbers, filled cells and empty cells separately for each column, and explain any column where the results look odd.",
+      "prompt": "A dance studio's sheet has 60 students in B2:B61 and their fees in C2:C61. Column C holds 44 amounts, 5 cells with the word \"later\", 3 formulas that return \"\" and 8 untouched cells. What will COUNT, COUNTA and COUNTBLANK each return for C, and why do the last two add up to more than 60? Then write one formula for Google Sheets that counts students who have no amount yet.",
+      "use": "chat",
+      "asks": [
+        "30 invited and who has not answered yet",
+        "it gives 0 though the column is full of names",
+        "how many signed up for saturday so far",
+        "rows with a price in them",
+        "a blank looking one is still being included"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category",
+        "https://support.google.com/docs/table/25273?hl=en"
+      ]
+    },
+    {
+      "title": "Distinct count",
+      "aka": [
+        "Count unique values",
+        "Unique count",
+        "Count distinct",
+        "COUNTUNIQUE"
+      ],
+      "plain": [
+        "how many different customers and not how many orders",
+        "count each name only once",
+        "number of separate people in a list with repeats"
+      ],
+      "definition": "The number of different values in a column, such as 340 customers behind 900 orders. Google Sheets has COUNTUNIQUE for it; in Excel 365, =ROWS(UNIQUE(A2:A901)) does the same if there are no blank cells.",
+      "sentence": "We shipped 900 orders, but the distinct count of customers is 340, so people do come back.",
+      "method": "Count each different value once, say which column decides what counts as the same, and never add such counts across days or groups.",
+      "prompt": "Orders of a second-hand uniform shop, Excel 365, 1,150 rows: A date, B parent's email, C school. Write formulas for the distinct count of parents overall, per school and per month. Skip empty cells, and treat an email with stray spaces as the same one. The twelve monthly counts will add up to more than the yearly figure, so write two sentences that explain why to the school board.",
+      "use": "chat",
+      "asks": [
+        "700 visits but by how many persons",
+        "same parent signed up three kids",
+        "how many cities do we deliver to",
+        "weekly visitors added together come to more than our members",
+        "anna shows up five times and i want 1"
+      ],
+      "caution": "Distinct counts can't be added across days or groups, because the same person or item may appear in several.",
+      "source": "https://support.google.com/docs/table/25273?hl=en"
+    },
+    {
+      "title": "AVERAGEIFS",
+      "aka": [
+        "AVERAGEIF",
+        "Conditional average",
+        "Average with conditions"
+      ],
+      "plain": [
+        "average for only one store or one month",
+        "mean of the rows that fit my rule",
+        "typical value for just the weekend days"
+      ],
+      "definition": "Averages only the rows that meet one or more conditions, such as repairs in March above $50. The range to average comes first, then pairs of a range and its condition. Without a match, it returns #DIV/0!.",
+      "sentence": "AVERAGEIFS gives me the usual wait on Mondays without touching the filter.",
+      "method": "Average only the rows that meet every condition, say how many rows that was, and show a short message when none fit.",
+      "prompt": "A rural post office logs how long people wait, in Google Sheets: A date, B minutes, C window (1 to 3), D weekday as Mon to Sat, 8,600 rows. Write AVERAGEIFS formulas for window 2 on Mondays, for all windows in December 2026, and for window 1 without the rows where someone typed 0. Put the number of rows beside each average, and show \"no data\" instead of an error.",
+      "use": "chat",
+      "asks": [
+        "what do students in group b score",
+        "usual bill at table 4 in july",
+        "leave the zeros out when working it out",
+        "it says div/0 for the town with no sales",
+        "wait for new patients alone"
+      ],
+      "caution": "The order differs: AVERAGEIFS takes the range to average first, while AVERAGEIF, without the S, takes it last.",
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category"
+      ]
+    },
+    {
+      "title": "MAXIFS and MINIFS",
+      "aka": [
+        "MAXIFS",
+        "MINIFS",
+        "Conditional maximum",
+        "Highest value per group"
+      ],
+      "plain": [
+        "the biggest number for each customer",
+        "latest visit date for every person",
+        "lowest price among the red ones only"
+      ],
+      "definition": "Return the largest or smallest value among rows that meet one or more conditions. Dates count as numbers, so MAXIFS also finds each customer's most recent order and MINIFS the first.",
+      "sentence": "Put MAXIFS next to each name and sort by it, then you'll see who hasn't called since spring.",
+      "method": "Find the highest and lowest value for each group, show the matching row beside it, and leave the cell empty when the group has no rows.",
+      "prompt": "A crane operator keeps an inspection log in Excel, 2,400 rows: A crane number, B date, C load in tons. On a second tab, A2:A31 lists the 30 cranes. Use MAXIFS and MINIFS to show each crane's latest inspection, its first one, and its heaviest load in 2026. A crane that was never inspected should say \"never\", not January 0, 1900. A colleague still has Excel 2016: what can work there?",
+      "use": "chat",
+      "asks": [
+        "when did each client last buy something",
+        "best score of all eight teams",
+        "first day each child came to class",
+        "cheapest flight that leaves after noon",
+        "record temperature of every city"
+      ],
+      "caution": "When nothing matches, both return 0 rather than an error, and a date cell then shows January 0, 1900.",
+      "source": "https://support.microsoft.com/en-us/excel/functions/maxifs-function"
+    },
+    {
+      "title": "SUMPRODUCT",
+      "aka": [
+        "Sum of products",
+        "Weighted total formula"
+      ],
+      "plain": [
+        "multiply each quantity by its price and add it all up in one step",
+        "weighted average without an extra column",
+        "total cost from two lists side by side"
+      ],
+      "definition": "Multiplies matching cells in two or more ranges of the same size and adds up the results, such as quantity times price for every row. Divided by the sum of the weights, it gives a weighted average.",
+      "sentence": "Skip the extra column: SUMPRODUCT of boxes and prices gives you the value of the whole shelf.",
+      "method": "Multiply the matching rows and add them in one formula, check that the ranges have the same size, and confirm the result on three rows by hand.",
+      "prompt": "Last week an oyster farmer sold 400 oysters at $0.90, 250 at $1.10 and 1,200 at $0.65. Quantities are in B2:B4, prices in C2:C4. Show me SUMPRODUCT for the income, which should be $1,415, and for the average price per oyster sold. Why is the plain average of the three prices, $0.88, misleading? Then add a condition: only rows where column D says \"restaurant\".",
+      "use": "chat",
+      "asks": [
+        "grade where the exam counts for 60 percent",
+        "hours here and wages there how much do i owe",
+        "value of everything on the shelf",
+        "mean price but big orders should matter more",
+        "do i really need a helper for each line"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category"
+      ]
+    },
+    {
+      "title": "SUBTOTAL and AGGREGATE",
+      "aka": [
+        "SUBTOTAL",
+        "AGGREGATE",
+        "Sum visible rows only",
+        "Filtered total"
+      ],
+      "plain": [
+        "total only what the filter shows",
+        "add up the rows i can see",
+        "a sum that ignores the error cells"
+      ],
+      "definition": "Functions that total only what a filter leaves visible. SUBTOTAL takes a code, such as 9 for a sum, and skips other SUBTOTAL cells, which prevents double counting. Excel's AGGREGATE can also ignore errors.",
+      "sentence": "Swap the SUM under the list for a SUBTOTAL, and the total will follow whatever you filter.",
+      "method": "Make the totals follow the filter, count no subtotal twice, and say whether rows hidden by hand are included.",
+      "prompt": "When I filter my scrapyard list to copper, the total still shows everything: =SUM(D2:D499). Column D is dollars paid, and a few cells show #N/A. Replace it with SUBTOTAL and AGGREGATE in Excel. What is the difference between codes 9 and 109? Which AGGREGATE option skips both errors and hidden rows? Give me the finished formulas for sum, average and count, and say which one Google Sheets doesn't have.",
+      "use": "chat",
+      "asks": [
+        "picked march from the arrow menu but the amount below did not change",
+        "grand figure includes my section amounts twice",
+        "one #n/a ruins the entire column",
+        "hid some lines by hand and want them left out",
+        "mean of what is on the screen"
+      ],
+      "source": "https://support.microsoft.com/en-us/excel/functions/subtotal-function"
+    },
+    {
+      "title": "ROUND, ROUNDUP and ROUNDDOWN",
+      "aka": [
+        "ROUND",
+        "ROUNDUP",
+        "ROUNDDOWN",
+        "Rounding function"
+      ],
+      "plain": [
+        "really change 3.14159 to 3.14",
+        "cut the extra decimals off",
+        "always go up to the next cent",
+        "make it the nearest thousand"
+      ],
+      "definition": "Functions that change the number itself to a chosen count of digits, not just its look. ROUND goes to the nearest value, ROUNDUP always away from zero, and ROUNDDOWN always toward zero.",
+      "sentence": "Put the tax inside a ROUND with 2 digits, or the invoice will be a cent off from the register.",
+      "method": "Round only where the rule requires it, say how many digits and in which direction, and keep the unrounded value in its own column.",
+      "prompt": "Make a small practice table for ROUND, ROUNDUP and ROUNDDOWN in Excel. Values: 12.345, 12.351, -12.345 and 48652. Settings: 2, 0 and -3 digits. Fill in every result, and point out what happens to the negative number. A tax preparer will use it, so remind the reader that the form's own instructions decide how to round.",
+      "use": "chat",
+      "asks": [
+        "invoice line says 12.3333 and that looks silly",
+        "2.5 people does not work so take 3",
+        "want 48,700 instead of 48,652",
+        "drop everything after the point without going higher",
+        "form says full dollars only"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category",
+        "https://support.google.com/docs/table/25273?hl=en"
+      ]
+    },
+    {
+      "title": "MROUND, CEILING and FLOOR",
+      "aka": [
+        "MROUND",
+        "CEILING",
+        "FLOOR",
+        "Round to the nearest 5",
+        "Round to a multiple"
+      ],
+      "plain": [
+        "go to the next full box of 12",
+        "closest quarter hour",
+        "prices that end on a multiple of 5"
+      ],
+      "definition": "Functions that round to a step you choose, such as 5, 12 or 15 minutes. MROUND goes to the nearest step, CEILING up to the next one, and FLOOR down to the one before.",
+      "sentence": "Use CEILING with 12, because the supplier sells full boxes, not 37 pairs.",
+      "method": "Round each value to the step I give, say whether it goes up, down or to the nearest, and show how much the rounding adds in total.",
+      "prompt": "Toddler rain boots come in cartons of 12 pairs, but stores order 37, 48, 5 and 130 pairs. In a table, show what MROUND, CEILING and FLOOR make of each order with a step of 12. Which one decides how much to buy, and which one tells me how many full cartons I can ship? Then the Excel formulas for clock times in steps of 15 minutes, tried on 8:07 and 8:08.",
+      "use": "chat",
+      "asks": [
+        "staff clock in at 8:07 and should be paid from 8:00 or 8:15",
+        "tiles come in packs of 10 and i need 143",
+        "make 13.37 into 13.50 on the price tag",
+        "how many buses for 212 people",
+        "snap meeting times to :00 or :30"
+      ],
+      "caution": "Rounding work time can affect pay, and rules differ by country and state, so check them first.",
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category",
+        "https://support.google.com/docs/table/25273?hl=en"
+      ]
+    },
+    {
+      "title": "Rounding difference",
+      "aka": [
+        "Penny difference",
+        "Rounding discrepancy"
+      ],
+      "plain": [
+        "the parts add up to 99.9 and not 100",
+        "invoice is one cent off",
+        "shares in the table do not quite match the total"
+      ],
+      "definition": "The small mismatch that appears when parts are rounded one by one and then no longer match the rounded whole. It isn't a miscalculation, but it needs a rule or a footnote.",
+      "sentence": "It's a rounding difference of one cent, so put the note under the table and move on.",
+      "method": "Calculate with full values, show where rounded parts and the total disagree, and add one short note that explains the gap.",
+      "prompt": "Three hikers split a $50 camping stove. $16.67 each makes $50.01, and one of them thinks I can't add. Explain the rounding difference in two friendly sentences, suggest a fair rule for who pays a cent less, and write Excel formulas for B2, B3 and B4 that always add up to the amount in B1, whatever it is.",
+      "use": "chat",
+      "asks": [
+        "customer complains that three lines make 9.99 and we charge 10.00",
+        "pie chart numbers give 101",
+        "tax per item versus tax on everything",
+        "accountant wonders where $0.02 went",
+        "what do i write underneath so nobody emails me"
+      ]
+    },
+    {
+      "title": "Largest remainder method",
+      "aka": [
+        "Hamilton method",
+        "Hare-Niemeyer method"
+      ],
+      "plain": [
+        "make the percentages add up to exactly 100",
+        "hand out the leftover seats fairly",
+        "share whole items so none is left"
+      ],
+      "definition": "A way to round shares so that they add up exactly to the whole. Every share is first rounded down, then the missing units go one by one to the shares with the largest leftover fractions.",
+      "sentence": "Use the largest remainder method for the chart labels, so nobody asks why it says 101 percent.",
+      "method": "Round all shares so they add exactly to the whole, giving the leftover units to the largest fractions, and show which shares were raised.",
+      "prompt": "Write round_to_total(shares, total=100, digits=0) in Python with the largest remainder method. The shares 45.7, 27.6 and 26.7 must give 46, 27 and 27; normal rounding would add up to 101. Settle ties by the order of the input and use Decimal, so that floating-point errors can't move a unit. Add pytest tests for a tie, seven equal shares and digits=1.",
+      "use": "code",
+      "asks": [
+        "my chart labels give 101",
+        "17 laptops for 3 schools by number of pupils",
+        "keep the sum right after getting rid of decimals",
+        "who gets the extra point",
+        "10 tickets between teams of 13 9 and 4"
+      ]
+    },
+    {
+      "title": "MOD and INT",
+      "aka": [
+        "MOD",
+        "INT",
+        "Remainder formula",
+        "Modulo"
+      ],
+      "plain": [
+        "what is left over after dividing",
+        "how many full packs and how many loose ones",
+        "do something on every third line"
+      ],
+      "definition": "Two functions for taking a division apart. INT keeps the whole-number part, and MOD gives the remainder: 50 bottles in crates of 12 are 4 full crates and 2 bottles more.",
+      "sentence": "MOD of 200 and 60 is 20, so the film runs three hours and twenty minutes.",
+      "method": "Split each amount into full units and what is left over, show both in separate columns, and check that they add back to the original.",
+      "prompt": "A long-haul trucker's trips are stored in minutes, in B2:B40 of a Google Sheet: 1505, 640, 59 and so on. Use MOD and INT to show them like \"25 h 5 min\". Then use MOD again to label the rows A, B, C, A, B, C for a rotation of three drivers. Explain both formulas in plain words.",
+      "use": "chat",
+      "asks": [
+        "200 minutes as hours and minutes",
+        "47 eggs in cartons of 6",
+        "color each 5th entry on my sheet",
+        "night shift from 22 to 6 gives a minus",
+        "which day in a 4 day cycle are we on"
+      ],
+      "caution": "INT always rounds down, so -2.5 becomes -3. Use TRUNC to cut the decimals off a negative number.",
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category",
+        "https://support.google.com/docs/table/25273?hl=en"
+      ]
+    },
+    {
+      "title": "Absolute value",
+      "aka": [
+        "ABS",
+        "ABS function",
+        "Modulus"
+      ],
+      "plain": [
+        "ignore the minus sign",
+        "how far off no matter in which direction",
+        "distance from the target and not plus or minus"
+      ],
+      "definition": "A number without its negative sign, so both 8 and -8 become 8. It measures the size of an error, so that misses in opposite directions don't cancel each other out. Spreadsheets have the function ABS for it.",
+      "sentence": "Take the absolute value first, or the misses above and below the target cancel out and we look perfect.",
+      "method": "Measure the size of each difference without its sign, report the average size, and show separately how often it was above or below.",
+      "prompt": "An optician's lenses should be 2.00 mm thick at the center. Six measurements: 2.04, 1.95, 2.01, 1.97, 2.06, 1.97. The average is exactly 2.00, so the supplier calls the batch perfect. Use the absolute value to show what that hides: each deviation with and without its sign, both averages, and one Excel formula that does it without a helper column. Which lenses are more than 0.03 mm off?",
+      "use": "chat",
+      "asks": [
+        "forecast was 10 too high then 10 too low and the mean says zero",
+        "sort by biggest change up or down",
+        "5 late and 5 early should be treated alike",
+        "flag anything more than 5 away",
+        "gap between two dates whichever is first"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category",
+        "https://support.google.com/docs/table/25273?hl=en"
+      ],
+      "also": [
+        {
+          "field": "learning",
+          "topic": "Algebra, geometry and calculus"
+        }
+      ]
+    },
+    {
+      "title": "Rank formula",
+      "aka": [
+        "RANK",
+        "RANK.EQ",
+        "Ranking function"
+      ],
+      "plain": [
+        "who is first second and third without sorting",
+        "give each score its place",
+        "what position is this store in"
+      ],
+      "definition": "Gives each value its place in a list without moving any rows, as in =RANK.EQ(B2,$B$2:$B$20). Equal values share a place and the next place is skipped, unless you build a dense rank, which skips none.",
+      "sentence": "Two teams tie for second, so the rank formula shows no third place at all.",
+      "method": "Give every row its place, say whether high or low is best, and explain how ties are handled.",
+      "prompt": "Ukulele contest, points in B2:B7: Katya 88, Soraya 93, Keiko 88, Hana 79, Bogdan 93, Freya 71. Write a rank formula for Excel, then a version that leaves no gaps after ties. List the places each one gives, side by side, so I can choose before the certificates are printed. Would either formula change in Google Sheets?",
+      "use": "chat",
+      "asks": [
+        "two runners finished together and then what",
+        "leaderboard beside the names in their original order",
+        "1 should be the lowest price",
+        "winner within each class and not overall",
+        "after two golds comes bronze or silver"
+      ],
+      "caution": "Lock the list with dollar signs before you copy down, or each row is ranked against a different list.",
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category"
+      ]
+    },
+    {
+      "title": "LARGE and SMALL",
+      "aka": [
+        "LARGE",
+        "SMALL",
+        "Nth largest",
+        "Nth smallest"
+      ],
+      "plain": [
+        "the second biggest number in my list",
+        "the three lowest prices",
+        "third best time without sorting"
+      ],
+      "definition": "Functions that return the first, second or any later value counted from the top or bottom of a range. =LARGE(B2:B50,2) gives the second highest, and SMALL works the same way from the lowest.",
+      "sentence": "MAX only shows the outlier, so take LARGE with a 2, and you get the best normal day.",
+      "method": "Return the top and bottom few values in order, show which row each belongs to, and handle equal values without repeating a name.",
+      "prompt": "One big customer brings in most of our money, and I want to see what comes after it. Names are in A2:A41, yearly dollars in B2:B41. With LARGE and SMALL in Excel, give me the second to sixth biggest amounts with their names, and the sum of the three smallest. What happens to the names if two customers have exactly the same amount?",
+      "use": "chat",
+      "asks": [
+        "who came runner up and with what score",
+        "total of my five strongest results",
+        "drop the worst two grades and average the rest",
+        "ignore the single giant order and show the next",
+        "earliest 3 dates out of forty appointments"
+      ]
+    },
+    {
+      "title": "Percentile and quartile functions",
+      "aka": [
+        "PERCENTILE",
+        "QUARTILE",
+        "PERCENTRANK",
+        "PERCENTILE.INC"
+      ],
+      "plain": [
+        "the value that 90 percent of people stay under",
+        "which number splits off the top quarter",
+        "is my result better than most others"
+      ],
+      "definition": "Functions that work with positions in ordered data. PERCENTILE and QUARTILE return the value below which a chosen share falls, such as three quarters, and PERCENTRANK gives the position of a value you already have.",
+      "sentence": "Use PERCENTILE at 0.9 for delivery days, because the average hides the people who waited two weeks.",
+      "method": "Report the middle value and the 90th percentile next to the average, say which calculation method you used, and mark results from very few rows.",
+      "prompt": "The form takes eleven minutes on average, yet people keep complaining. Minutes for twelve people: 4, 5, 5, 6, 6, 7, 8, 9, 12, 18, 24, 28. Use the percentile and quartile functions in Excel to get the median, both quartiles and the 90th percentile, once with the INC and once with the EXC versions. Why do they differ, and which should I report? With only twelve people, how carefully should I word it?",
+      "use": "chat",
+      "asks": [
+        "where does a salary of 52000 sit in our team",
+        "cutoff to be in the best tenth",
+        "nine out of ten calls are answered within how many seconds",
+        "child is bigger than 80 in 100 kids",
+        "middle half of the rents"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category",
+        "https://jack2000-dev.github.io/DAB/glossary/"
+      ]
+    },
+    {
+      "title": "STDEV.S and STDEV.P",
+      "aka": [
+        "STDEV",
+        "STDEV.S",
+        "STDEV.P",
+        "Standard deviation formula"
+      ],
+      "plain": [
+        "how spread out are the numbers in excel",
+        "do i have everybody or just some of them",
+        "which of the two spread formulas do i pick"
+      ],
+      "definition": "Two formulas for standard deviation, which shows how widely values lie around their average. STDEV.S is for a sample, STDEV.P for a complete group. The fewer values you have, the more the results differ.",
+      "sentence": "Those ten bolts are a sample from a whole crate, so it's STDEV.S, not STDEV.P.",
+      "method": "Say whether the data is a sample or the whole group, use the matching formula, and report the spread with the average and the count.",
+      "prompt": "Eight batteries from a delivery of 5,000 ran our noise meters for 41, 44, 39, 47, 42, 45, 40 and 46 hours. Should I use STDEV.S or STDEV.P? Calculate both, and explain why one divides by 7 and the other by 8 in everyday words. What question about the same eight batteries would call for the other formula?",
+      "use": "chat",
+      "asks": [
+        "readings jump around and i want one figure for it",
+        "there are two versions and which is mine",
+        "five test parts from a batch of thousands",
+        "whole class of 24 and nobody missing",
+        "statistics homework says 4.2 and mine says 3.8"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category"
+      ]
+    },
+    {
+      "title": "FREQUENCY function",
+      "aka": [
+        "FREQUENCY",
+        "Histogram counts formula",
+        "Count per bin"
+      ],
+      "plain": [
+        "how many values fall into each range",
+        "count ages by ten year groups",
+        "how many orders were under 20 and 20 to 50 and over 50"
+      ],
+      "definition": "Counts the numbers in a range by group, using a list of upper limits that you supply. A value exactly on a limit belongs to the group below it, and one extra result covers everything above the last limit.",
+      "sentence": "Feed FREQUENCY the upper limits 20, 50 and 100, and it hands back four counts, not three.",
+      "method": "Count how many values fall in each range, say on which side a value exactly on a limit lands, and check that the counts add up to the total.",
+      "prompt": "Minutes that cars stayed in an underground parking garage are in C2:C2701. I need counts for up to 30, 31 to 60, 61 to 120, 121 to 240 and more than 240 minutes. Explain the FREQUENCY function in Excel with the limits in F2:F5: what to type, where the five results appear, and where a stay of exactly 60 minutes lands. Add a check that the counts make 2,700.",
+      "use": "chat",
+      "asks": [
+        "need the figures behind a bar chart of test scores",
+        "300 delivery times into buckets",
+        "how often did it take 0 to 5 minutes",
+        "salaries in steps of 10000",
+        "too lazy to write nine countifs"
+      ],
+      "caution": "In Excel 2019 and older, select all the result cells first and finish with Ctrl+Shift+Enter."
+    },
+    {
+      "title": "CORREL function",
+      "aka": [
+        "CORREL",
+        "Correlation formula"
+      ],
+      "plain": [
+        "do these two columns move together",
+        "one number for how strongly two things are linked",
+        "does more rain go with fewer visitors"
+      ],
+      "definition": "Returns a value from -1 to 1 that shows how closely two sets of data follow a straight line. Near 1 they rise together, near -1 one falls as the other rises, and near 0 there is no straight-line link.",
+      "sentence": "CORREL gives 0.7 for rain and late buses, but look at the scatter chart before you tell anyone.",
+      "method": "Calculate the strength of the straight-line link, describe the scatter, point out outliers, and don't claim that one causes the other.",
+      "prompt": "For our boat rental, I have the temperature in F in B2:B9 and the bookings in C2:C9: 30 and 41, 34 and 52, 45 and 63, 55 and 74, 65 and 78, 74 and 66, 80 and 45, 78 and 42. The CORREL function returns about 0.08. My partner reads that as \"weather doesn't matter\". Look at the pairs in order, explain what CORREL can't see here, and suggest a better way to describe the pattern in one sentence.",
+      "use": "chat",
+      "asks": [
+        "taller kids bigger shoes how tight is it",
+        "is advertising related to sales in my sheet",
+        "result is -0.8 good or bad",
+        "compare temperature with ice cream",
+        "got 0.02 so is there nothing there"
+      ],
+      "caution": "A strong result doesn't prove that one thing causes the other, and one extreme point can create or hide it.",
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category"
+      ]
+    },
+    {
+      "title": "SLOPE, INTERCEPT and LINEST",
+      "aka": [
+        "SLOPE",
+        "INTERCEPT",
+        "LINEST",
+        "Regression formula"
+      ],
+      "plain": [
+        "how much does y go up for each extra x",
+        "draw the best straight line with formulas",
+        "starting value and increase per step"
+      ],
+      "definition": "Formulas that fit a straight line to two columns. SLOPE is the change in y for each step in x, INTERCEPT is y when x is zero, and LINEST returns both, plus error figures on request. TREND gives the predictions.",
+      "sentence": "SLOPE says each extra guest costs us $14, and INTERCEPT says $600 is gone before anyone arrives.",
+      "method": "Fit a straight line, state the change per unit and the starting value with their units, and warn when predicting outside the data.",
+      "prompt": "Six old invoices from a furniture mover, miles in A2:A7 and dollars in B2:B7: 5 and 143, 12 and 171, 20 and 218, 31 and 266, 40 and 317, 8 and 158. With SLOPE, INTERCEPT and LINEST in Excel, find the hidden fixed fee and the price per mile, and predict 25 miles. I get about $240 there. Which LINEST setting shows how sure the slope is, and why shouldn't I use this line for 400 miles?",
+      "use": "chat",
+      "asks": [
+        "each additional mile costs how much",
+        "find the fixed fee and page price from old bills",
+        "weight by height as a simple equation",
+        "numbers of the dotted trendline on my chart",
+        "what does one degree colder cost in heating"
+      ],
+      "listed": [
+        "https://jack2000-dev.github.io/DAB/glossary/"
+      ]
+    },
+    {
+      "title": "FORECAST functions",
+      "aka": [
+        "FORECAST",
+        "FORECAST.LINEAR",
+        "FORECAST.ETS"
+      ],
+      "plain": [
+        "guess next month from the past two years in excel",
+        "continue the sales line into the future",
+        "predict with the busy season included"
+      ],
+      "definition": "Spreadsheet functions that project later values from past ones. FORECAST.LINEAR extends a straight line, and Excel's FORECAST.ETS also follows seasons. Excel's Forecast Sheet button builds the table and chart for you.",
+      "sentence": "FORECAST.LINEAR missed the whole holiday peak, so switch to FORECAST.ETS with a season of 12.",
+      "method": "Project the next periods with a method that fits the data, show a likely range, and test it on past months that you hold back.",
+      "prompt": "Monthly bird feeder sales from January 2023 to November 2026 are in Excel, dates in A2:A48 and units in B2:B48, with a clear peak every fall. Write the FORECAST functions for the next six months: the straight-line one, and the seasonal one with a likely range. How do I test both on the last 12 months I already know? Finish with two things that could make even the better one badly wrong.",
+      "use": "chat",
+      "asks": [
+        "how many units for march if i have 24 months of history",
+        "christmas peak vanishes when i stretch my graph",
+        "what will the power bill be in december",
+        "upper and lower limit for next quarter",
+        "one click prediction in the data tab"
+      ],
+      "listed": [
+        "https://passingbi.com/glossary"
+      ]
+    },
+    {
+      "title": "RAND and RANDBETWEEN",
+      "aka": [
+        "RAND",
+        "RANDBETWEEN",
+        "RANDARRAY",
+        "Random number formula"
+      ],
+      "plain": [
+        "let excel pick a winner",
+        "shuffle a list of names",
+        "make up numbers between 1 and 100"
+      ],
+      "definition": "Functions that create random numbers: RAND gives a decimal between 0 and 1, RANDBETWEEN a whole number between two limits you set, and RANDARRAY many random numbers at once. They change at every recalculation unless you paste the results as values.",
+      "sentence": "Fill a column with RAND, paste it as values, sort by it, and the first twenty rows are your sample.",
+      "method": "Pick the random sample with a formula, freeze the result so it can't change, and note how and when it was drawn.",
+      "prompt": "A hillside cemetery wants 25 of its 480 headstones checked for safety this month, and nobody should be able to say that the easy ones were picked. The grave numbers are in A2:A481 in Google Sheets. Show me the draw with RAND and with RANDBETWEEN. Which one can choose the same grave twice? Then explain how to freeze the result, and write one line for the report on how it was drawn.",
+      "use": "chat",
+      "asks": [
+        "draw three raffle tickets fairly",
+        "choose 50 customers to call without playing favorites",
+        "it jumps around every time i press enter",
+        "put the kids into teams by luck",
+        "fake data to test my sheet"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/excel-functions-by-category",
+        "https://support.google.com/docs/table/25273?hl=en"
+      ]
+    },
+    {
+      "title": "Growth rate formula",
+      "aka": [
+        "CAGR formula",
+        "RRI",
+        "Average growth per period formula"
+      ],
+      "plain": [
+        "steady yearly increase from the first number to the last",
+        "went from 200 to 500 in six years how much per year",
+        "average percent growth over several years"
+      ],
+      "definition": "Calculates the steady rate that turns a first value into a last one over several periods: =(last/first)^(1/periods)-1. The function RRI does the same. It says nothing about the ups and downs between.",
+      "sentence": "The growth rate formula gives 4.8 percent a year, although one year was up 19 and another was down 6.",
+      "method": "Calculate the steady rate between first and last value, state the number of periods, and show the real yearly changes beside it.",
+      "prompt": "A print shop owner's sales from 2020 to 2025: $310,000, $265,000, $340,000, $395,000, $388,000, $452,000, in B2:B7. Write the growth rate formula for Excel, once with a power and once with RRI. Is that five periods or six? Measured from 2021 instead, the rate jumps from about 8 to 14 percent. Is it fair to show the bank only that one?",
+      "use": "chat",
+      "asks": [
+        "rent was 900 in 2019 and is 1250 now what is that a year",
+        "investor wants one percentage for our five years",
+        "my savings doubled in nine years",
+        "adding up all the rises feels wrong",
+        "how fast is the town getting bigger"
+      ]
+    },
+    {
+      "title": "Cumulative percentage",
+      "aka": [
+        "Cumulative percent",
+        "Running percentage",
+        "Cumulative share"
+      ],
+      "plain": [
+        "how much of the total is reached after each item",
+        "top few products and their share added together",
+        "keep adding the percents down the list"
+      ],
+      "definition": "A running total divided by the grand total, so each row shows how much of the whole has been covered so far. Sorted from largest to smallest, it shows how few items account for most of it.",
+      "sentence": "Look at the cumulative percentage: four of our 60 parts cause half the returns.",
+      "method": "Sort from largest to smallest, add each item's share and the running share so far, and mark where it passes 80 percent.",
+      "prompt": "What broke, out of 240 things people brought to our repair table last year: cords 96, zippers 61, batteries 38, switches 22, hinges 12, glue joints 8, other 3. Lay out an Excel table with count, share and cumulative percentage, and give me the formulas for row 2 so that I can copy them down. How many causes cover 80 percent, and which spare parts should the volunteers buy first?",
+      "use": "chat",
+      "asks": [
+        "do ten customers really make up most of our income",
+        "80 20 chart needs that curved line",
+        "after how many weeks had half the people signed up",
+        "which complaints make three quarters of all calls",
+        "want a column that ends at 100"
+      ]
+    },
+    {
+      "title": "Pro rata split",
+      "aka": [
+        "Proportional allocation",
+        "Pro rata allocation",
+        "Allocate by share"
+      ],
+      "plain": [
+        "divide the bill by how much each one used",
+        "share the cost by floor size",
+        "give everyone a part that matches their hours"
+      ],
+      "definition": "Dividing a total between groups in the same proportion as a chosen measure, such as rent by square feet or a tip pool by hours. Each group pays or gets the total times its share of the measure.",
+      "sentence": "Do a pro rata split of the heating by square feet, then nobody can say it was a guess.",
+      "method": "Divide the total in proportion to the measure I give, show each share in percent and money, and make the parts add up exactly.",
+      "prompt": "Four apartments share a $2,940 bill for cleaning the rooftop water tank. Sizes in square feet: 1A 640, 1B 480, 2A 880, 2B 800. Apartment 2B stood empty for two of the twelve months. Do a pro rata split by size, then a second one by size times months lived in. Give the Excel formulas, and make the cents add up to exactly $2,940. Which version is easier to defend, and what should I look up in the lease first?",
+      "use": "chat",
+      "asks": [
+        "roommate moved in halfway through the month",
+        "three companies in one building and a single water invoice",
+        "tips for the waiters by shifts worked",
+        "shipping fee spread over the items",
+        "bonus for four people who worked unequal days"
+      ]
+    },
+    {
+      "title": "Running count",
+      "aka": [
+        "Nth occurrence",
+        "Occurrence number",
+        "Number within group"
+      ],
+      "plain": [
+        "number the visits of each person one two three",
+        "is this the first time this name appears",
+        "counter that starts again for every customer"
+      ],
+      "definition": "A formula that numbers each repeat of a value as it comes up down a list: first, second, third order of the same customer. A common version is =COUNTIF(A$2:A2,A2), copied down.",
+      "sentence": "Add a running count by license plate, and the trucks with a fourth flat tire jump right out.",
+      "method": "Number each repeat of the same value in date order, starting again at 1 for every new value, and mark the first ones.",
+      "prompt": "Our clinic booking tool exports 6,300 visits, newest first: A patient code, B date, C visit type. I need a running count in D that calls each patient's oldest visit 1, without changing the row order. Give me one formula that works in both Excel and Google Sheets. What does it do when someone came twice on the same day? Then a formula for how many patients ever reached their fifth visit.",
+      "use": "chat",
+      "asks": [
+        "send a gift with each client's 3rd purchase",
+        "same part replaced for the 4th time",
+        "mark only newcomers in my register",
+        "invoice lines 1 2 3 per invoice",
+        "which double to delete and which to keep"
+      ]
+    },
+    {
+      "title": "Conditional median",
+      "aka": [
+        "Median by group",
+        "MEDIAN IF"
+      ],
+      "plain": [
+        "the middle value for only one group",
+        "typical price in this town without the crazy ones",
+        "half above and half below but just for new customers"
+      ],
+      "definition": "The middle value of only those rows that meet a condition. Excel and Google Sheets have no MEDIANIF, so you put a filter inside the median, as in =MEDIAN(FILTER(B2:B90,A2:A90=\"North\")).",
+      "sentence": "Use a conditional median per region, because one $2 million house drags up the average in the north.",
+      "method": "Find the middle value for each group, show the number of rows beside it, and mark groups that are too small to trust.",
+      "prompt": "Support tickets for an accounting app, 1,700 rows in Excel: A plan (free or paid), B topic, C hours until the first answer, empty while nobody has answered. Build a conditional median of the hours for each plan, then for paid plans on the topic \"invoices\" only. Leave open tickets out, and tell me how that could make us look faster than we are. A coworker has Excel 2016 without FILTER, so add a version for that.",
+      "use": "chat",
+      "asks": [
+        "house costs per neighborhood with two mansions messing it up",
+        "averageifs is skewed what else is there",
+        "usual wait for walk ins only",
+        "pay in the sales team and not the whole firm",
+        "age of the members who quit"
+      ]
+    },
+    {
+      "title": "PMT function",
+      "aka": [
+        "PMT",
+        "Loan payment formula"
+      ],
+      "plain": [
+        "monthly payment for a car loan",
+        "how much do i pay each month for this amount and rate",
+        "what will borrowing 20000 cost me"
+      ],
+      "definition": "Returns the regular payment on a fixed-rate loan from the rate per period, the number of payments and the amount borrowed. IPMT and PPMT split any single payment into interest and repayment.",
+      "sentence": "PMT says $412 a month, but ask the bank what it adds for insurance and fees.",
+      "method": "Calculate the regular payment, the total paid and the total interest, state every assumption, and show what a higher rate would change.",
+      "prompt": "A used forklift for our scrapyard would mean an $18,000 loan at 7.5 percent a year. Use the PMT function in Excel, with the yearly rate, months and amount in B1:B3, and compare 36, 48 and 60 months: monthly payment and total interest. Why is the result negative? Assume a fixed rate, payments at the end of each month and no fees. Then list what a real offer may contain that this leaves out, so I know what to ask the lender.",
+      "use": "chat",
+      "asks": [
+        "truck is 38000 at 7 percent for five years what leaves my account",
+        "excel shows my installment in red with a minus",
+        "how much of the first bill goes to the bank",
+        "15 or 30 years for the house",
+        "can i afford it if the bank goes up one point"
+      ],
+      "caution": "Match the rate to the payment period, such as the annual rate divided by 12 for monthly payments."
+    },
+    {
+      "title": "NPV and IRR functions",
+      "aka": [
+        "NPV function",
+        "IRR function",
+        "XNPV",
+        "XIRR"
+      ],
+      "plain": [
+        "is it worth paying now for money that comes later",
+        "what is future income worth today",
+        "yearly return on a machine that pays back slowly"
+      ],
+      "definition": "Formulas for money that arrives over time. NPV adds up future amounts at today's value for a rate you choose, and IRR finds the yearly return they imply. XNPV and XIRR do the same with exact dates.",
+      "sentence": "The IRR function says 11 percent, but two of those five years are pure hope.",
+      "method": "Put the cash flows on a timeline, calculate today's value and the yearly return, state the rate used, and test a weaker case.",
+      "prompt": "An oyster farmer can buy a grading machine for $42,000 today and expects to save $11,000 a year for five years. In Excel, B2 holds -42000, B3:B7 hold 11000 each, and E1 holds a yearly rate of 8 percent. Write the NPV and IRR functions with today's cost outside the NPV, then redo it with savings of only $9,000. State your assumptions, and list what an accountant should look at before anyone signs, such as taxes.",
+      "use": "chat",
+      "asks": [
+        "spend 40000 on solar and save 6000 each year",
+        "two investments with different timing",
+        "bank wants to see what the project earns",
+        "payments come in at odd moments",
+        "my answer differs from the textbook by one year"
+      ],
+      "caution": "In common spreadsheets, NPV treats the first amount as one period away, so add today's cost separately.",
+      "listed": [
+        "https://support.microsoft.com/en-us/excel/npv-function"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,604 @@
+{
+  "topic": "Analysis mistakes",
+  "art": "bug",
+  "entries": [
+    {
+      "title": "Average of averages",
+      "aka": [
+        "Averaging averages",
+        "Mean of means"
+      ],
+      "plain": [
+        "tiny shop counted as much as the giant one",
+        "add up the class results and divide by the number of classes",
+        "overall score is wrong because the groups are not the same size"
+      ],
+      "definition": "Averaging the results of several groups without looking at their size. A stall with 10 ratings then has as much say as one with 590, and the overall figure can be far off.",
+      "sentence": "That's an average of averages, so the branch with nine customers is dragging the whole score up.",
+      "method": "Calculate overall averages from the totals or weight each group by its size, and warn me if I only gave you group averages without counts.",
+      "prompt": "Food ratings from a county fair: pie tent 4.9 from 10 visitors, corn stand 4.2 from 400, lemonade 3.8 from 590. The committee wants to print \"our food scored 4.3\". That is an average of averages. Work out the correct overall score, then give me the Google Sheets formula for next year, with ratings in B2:B30 and visitor counts in C2:C30.",
+      "use": "chat",
+      "asks": [
+        "head office boiled five stores down to one and it came out too good",
+        "school of 30 pupils and school of 900 weigh equally in the district figure",
+        "can i just use the monthly results to get the year",
+        "pivot table grand figure disagrees with mine"
+      ],
+      "listed": [
+        "https://datapulseweekly.substack.com/p/dont-be-fooled-17-common-data-traps"
+      ]
+    },
+    {
+      "title": "Double counting",
+      "aka": [
+        "Counted twice",
+        "Duplicate counting"
+      ],
+      "plain": [
+        "same person is in two lists and gets added both times",
+        "total is bigger than it should be",
+        "some orders show up again after joining two tables"
+      ],
+      "definition": "Letting the same item add to a total more than once, through repeated rows, overlapping groups or joined tables. The sum looks fine line by line, but it is too high.",
+      "sentence": "We're double counting anyone who came on both days, so 640 visitors is really about 500.",
+      "method": "Look for items that could enter the total more than once, tell me how you found them, and give the total with and without the repeats.",
+      "prompt": "Our language exchange club has 40 people in the Spanish group, 35 in French and 22 in Arabic, so the grant form says 97 members. But 18 people are in exactly two groups and 3 are in all three. Show me where the double counting happens and how many people we really are. Then suggest a sign-up sheet with one row per person, so that Colette never has to do this math again.",
+      "use": "chat",
+      "asks": [
+        "choir plus drama group comes to more people than our town has",
+        "money moved between my accounts looks like income",
+        "my sales sum jumped after i merged files",
+        "how many different kids came if some take two classes"
+      ]
+    },
+    {
+      "title": "Shifting denominator",
+      "aka": [
+        "Changing base",
+        "Denominator change",
+        "Base moved"
+      ],
+      "plain": [
+        "percentage went up though the same number of people did it",
+        "the group we divide by got smaller",
+        "bottom part of the fraction changed between the two years"
+      ],
+      "definition": "A rate that rises or falls because the group it is divided by has changed, while the thing being counted has not. Always look at both numbers, the part and the whole, before explaining the move.",
+      "sentence": "Nobody new signed up, the denominator changed when we removed the inactive accounts.",
+      "method": "For every rate that moved, show the top and bottom number for each period and say which of the two caused the movement.",
+      "prompt": "\"Standing desks are catching on: 45 percent of staff now use one, up from 30.\" That is the line for our office newsletter. The counts: 60 users among 200 employees last year, 60 among 133 now, after one department moved out. Explain the shifting denominator to Kofi, who wrote it and is proud of it, in three friendly sentences.",
+      "use": "chat",
+      "asks": [
+        "our success got better after we ignored everyone who quit",
+        "staff was cut and suddenly a bigger share likes the canteen",
+        "unemployment fell because folks gave up looking",
+        "same ten complaints yet the rate doubled"
+      ]
+    },
+    {
+      "title": "Percentages of small numbers",
+      "aka": [
+        "Small-count percentages",
+        "Small-number percentages"
+      ],
+      "plain": [
+        "up 100 percent but it was one and now it is two",
+        "two out of three people is not most of the country",
+        "big scary percent from a handful of cases"
+      ],
+      "definition": "Percentages worked out from only a few cases. One more or one fewer moves them wildly, so they sound more important than they are. With small groups, give the counts instead.",
+      "sentence": "Skip the small-count percentages here: with five customers you're only describing one unhappy person.",
+      "method": "Give counts instead of percentages wherever a group is small, tell me what cutoff you used, and flag claims that rest on a handful of cases.",
+      "prompt": "Edit this paragraph for our board. \"Complaints about the folding canoe rose 100 percent. Satisfaction in Norway is a perfect 100 percent. Wholesale buyers are down by a third.\" The facts: complaints went from 1 to 2 while sales rose from 45 to 52, one customer in Norway answered, and wholesale buyers went from 3 to 2. These are percentages of small numbers, so replace them with something calmer, and keep it as short as it was.",
+      "use": "chat",
+      "asks": [
+        "accidents tripled says the paper, from one to three",
+        "half of the testers hated it and there were four of them",
+        "one bad week makes our rate look terrible",
+        "how many answers do i need before quoting a share"
+      ]
+    },
+    {
+      "title": "Adding percentages",
+      "aka": [
+        "Averaging percentages",
+        "Summing percentages"
+      ],
+      "plain": [
+        "20 percent off and then 10 more is not 30 off",
+        "you can't sum shares taken from different totals",
+        "ten percent of men plus ten percent of women"
+      ],
+      "definition": "Summing or averaging percentages that are taken from different totals, which gives a meaningless result. A 20 percent discount followed by another 10 percent is 28 percent off, not 30. Go back to the amounts first.",
+      "sentence": "Careful, you're adding percentages: the second discount comes off a price that is already lower.",
+      "method": "Turn every percentage back into the amount it stands for, do the adding there, and convert to a percentage only at the end.",
+      "prompt": "Umbrella sale: 20 percent off everything, and newsletter readers get another 10 percent at the register. The poster says \"30 percent off for readers\". The umbrella costs $30. Show Abdul why adding percentages goes wrong here and what readers actually save. Does the order of the two discounts matter? Suggest a poster line that would survive an angry customer with a calculator.",
+      "use": "chat",
+      "asks": [
+        "rent rose 5 percent twice so is that ten",
+        "two sales on the same item, what do i really save",
+        "one survey says 40 the other 60 so i wrote 50",
+        "tax goes on after the coupon, does the order matter"
+      ]
+    },
+    {
+      "title": "Percentage asymmetry",
+      "aka": [
+        "Down 50 then up 50",
+        "Percent loss and gain"
+      ],
+      "plain": [
+        "fell by half and grew by half but we are not back",
+        "how much must it climb to recover",
+        "same percent down and up does not cancel out"
+      ],
+      "definition": "A fall and an equal percentage rise do not cancel, because the rise starts from a smaller number. After losing 50 percent, you need a gain of 100 percent to get back to where you were.",
+      "sentence": "Remember the percentage asymmetry: after a 25 percent drop, we need 33 percent just to be level again.",
+      "method": "Work out the actual levels before and after each change, and state how large the rise must be to return to the starting level.",
+      "prompt": "A temple garden had 5,000 visitors in 2024. Numbers fell 40 percent in 2025, then rose 40 percent in 2026, and the yearly report says \"we are back to normal\". Use the percentage asymmetry to correct that. I need the visitor count for each year, the rise that a full recovery would have taken, and one replacement sentence that stays kind to the volunteers.",
+      "use": "chat",
+      "asks": [
+        "my savings dropped 20 and then gained 20, why am i still short",
+        "visitors crashed in spring and the chief says we made it all back",
+        "price cut then price rise by the same figure",
+        "how much better must next year be to undo this one"
+      ],
+      "listed": [
+        "https://datapulseweekly.substack.com/p/dont-be-fooled-17-common-data-traps"
+      ]
+    },
+    {
+      "title": "Convenient start date",
+      "aka": [
+        "Cherry-picked time frame",
+        "Manipulating timeframes"
+      ],
+      "plain": [
+        "the graph begins in the worst year so everything looks like growth",
+        "they picked the months that make them look good",
+        "what happens if you start two years earlier"
+      ],
+      "definition": "Choosing the first or last date of a comparison so that the trend looks as good or as bad as possible. Starting in a low year makes almost anything look like growth.",
+      "sentence": "Why does your chart begin in March 2020? That's a very convenient start date.",
+      "method": "Show the longest period available, test whether the conclusion survives other start and end dates, and say why the chosen period is a fair one.",
+      "prompt": "A wind farm brochure claims \"output up 23 percent since 2021\". Yearly output in GWh, 2017 to 2025: 96, 104, 110, 108, 82, 90, 97, 103, 101. Is 2021 a convenient start date? In a table, compare the change from every start year to 2025, say how many show growth, and list two innocent reasons for 2021 to ask about before I accuse anyone.",
+      "use": "chat",
+      "asks": [
+        "politician says crime is down since 2021, what about before",
+        "fund brochure only shows the last eighteen months",
+        "is this record high just because the line begins in a slump",
+        "how far back should my chart go"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data",
+        "https://datapulseweekly.substack.com/p/dont-be-fooled-17-common-data-traps"
+      ]
+    },
+    {
+      "title": "Unit mix-up",
+      "aka": [
+        "Units error",
+        "Thousands and millions mixed up",
+        "Off by 1,000",
+        "Unit check",
+        "Units check"
+      ],
+      "plain": [
+        "one table is in thousands and the other in plain dollars",
+        "miles were read as kilometers",
+        "answer is a thousand times too big"
+      ],
+      "definition": "Combining or misreading numbers in different units, such as thousands with millions or miles with kilometers. The formula works and gives a neat answer, only 1,000 times too large, or wrong by some other fixed factor.",
+      "sentence": "Finance reports in thousands and we don't, so I'd bet on a unit mix-up.",
+      "method": "Write the unit next to every number, convert everything to one unit before calculating, and test the result against a rough real-world estimate.",
+      "prompt": "Three tables describe the same wind farm, 12 turbines of 3 megawatts each. Table one says it makes 90 million kWh a year, table two says 90,000 kWh, table three says 90 GWh. Which ones agree, and which has a unit mix-up? Convert all three to MWh, check the answer against what 12 such turbines could make at about 30 percent of full power, and write a correction note I can send to the author.",
+      "use": "chat",
+      "asks": [
+        "budget says our school spends 4 million on pencils",
+        "column header has usd k in tiny letters",
+        "recipe in ounces but the scale shows grams",
+        "two departments report the same bill with different zeros",
+        "tank volume makes no sense"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Fact-checking"
+        }
+      ]
+    },
+    {
+      "title": "False precision",
+      "aka": [
+        "Spurious precision",
+        "Unrealistic precision",
+        "Too many decimals"
+      ],
+      "plain": [
+        "36.585 percent of forty one people sounds silly",
+        "a rough guess written with three decimals",
+        "numbers that look more exact than they can be"
+      ],
+      "definition": "Showing more digits than the data can support, such as 36.585 percent of 41 people. The extra digits come from the calculator, not from knowledge, and they make a guess look like a measurement.",
+      "sentence": "Drop the decimals, it was forty people and a show of hands, so that's false precision.",
+      "method": "Round each number to what the data can support, use \"about\" or a range for estimates, and tell me which digits you removed and why.",
+      "prompt": "From a chess coach's report: \"42.5 percent of my 40 students prefer puzzles, they practice 47.3846 minutes a day by their own guess, and their ratings will rise by 63.7 points by June.\" Remove the false precision. For each number, tell me what it can honestly support: a count, a round figure or a range. If one may stay as it is, defend it.",
+      "use": "chat",
+      "asks": [
+        "forecast says we will sell 1,284.6 pens in may",
+        "gps sign tells me 213 feet to the waterfall",
+        "estimate came back as 47.3846 minutes",
+        "is it honest to print the calculator's whole answer",
+        "my grade report has four digits after the point"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data"
+      ]
+    },
+    {
+      "title": "Counts instead of rates",
+      "aka": [
+        "Raw count comparison",
+        "Ignoring group size"
+      ],
+      "plain": [
+        "big city has more of everything so of course it comes first",
+        "compare per thousand and not the plain total",
+        "largest team wins only because it is largest"
+      ],
+      "definition": "Comparing plain totals from groups of different sizes, so the bigger group comes out on top automatically. Dividing by the size, for example per 1,000 people, shows who is really above average.",
+      "sentence": "You're ranking the towns by counts instead of rates, so the largest one will always look worst.",
+      "method": "Before comparing groups, divide each total by the size of its group, show both figures, and point out where the order changes.",
+      "prompt": "Airport belts last quarter. Belt 1: 96,000 bags, 48 damaged. Belt 4: 60,000 bags, 27 damaged. Belt 7: 12,000 bags, 19 damaged. The memo says \"Belt 1 is our worst belt\" and asks for a new motor there. Is that counts instead of rates? Rank the belts by damaged bags per 10,000 and tell me where to send the mechanic first.",
+      "use": "chat",
+      "asks": [
+        "most accidents happen to the drivers who drive most",
+        "our branch gets blamed for having many returns but we sell the most",
+        "which school really has a lateness problem",
+        "map of cases looks exactly like a map of where people live"
+      ]
+    },
+    {
+      "title": "McNamara fallacy",
+      "aka": [
+        "Quantitative fallacy"
+      ],
+      "plain": [
+        "if it can't be measured they act as if it doesn't matter",
+        "we only look at the numbers and forget the people",
+        "the score is great and everyone is unhappy"
+      ],
+      "definition": "Judging only by what can be measured, and treating everything else as unimportant or not real. It is named after Robert McNamara, the US defense secretary criticized for steering the Vietnam War by numbers.",
+      "sentence": "Kindness has no column on this scorecard, and leaving it out of the review would be the McNamara fallacy.",
+      "method": "List the things that matter here but do not show up in the numbers, suggest how to learn about each one, and include them in the conclusion.",
+      "prompt": "Rosa runs the pastry kitchen in a hospital. Her yearly review has three figures: desserts per hour, cost per portion, waste in pounds. All are green. Meanwhile two cooks have quit, and nurses say that patients on soft diets get the same pudding every day. Read the review as a critic of the McNamara fallacy. What is missing, how could we learn about it without inventing a fake score, and which of the three figures should count for less?",
+      "use": "chat",
+      "asks": [
+        "hospital is judged by minutes per patient and kindness never comes up",
+        "what does our dashboard leave out",
+        "call center hits every target and customers still leave",
+        "manager says no metric so no problem",
+        "how do i argue for quality without data"
+      ],
+      "listed": [
+        "https://geckoboard.com/best-practice/statistical-fallacies/"
+      ]
+    },
+    {
+      "title": "Same summary, different data",
+      "aka": [
+        "Anscombe's quartet",
+        "Datasaurus dozen"
+      ],
+      "plain": [
+        "averages match but the graphs look nothing alike",
+        "always draw the points before you trust the numbers",
+        "four sets with equal statistics and different pictures"
+      ],
+      "definition": "Datasets can share the same averages, spreads and correlation and still look completely different when plotted. Anscombe's quartet, four small sets from 1973, is the classic proof. The Datasaurus dozen is a newer version with a dinosaur.",
+      "sentence": "The averages match, but think of Anscombe's quartet and plot both before you sign anything.",
+      "method": "Plot the raw points before reporting averages or correlations, and say whether the picture supports the summary or shows curves, groups or single odd points.",
+      "prompt": "Python 3.12 with pandas and matplotlib, for a school laptop that has no internet. Write quartet.py with the 44 points of Anscombe's quartet typed in, not downloaded. It prints a table with mean and variance of x and y, correlation and fitted line for each of the four sets, rounded to two decimals, then saves one PNG with four plots on equal axes. Add a pytest test that the four correlations agree within 0.01, and a comment per plot on what the numbers hide.",
+      "use": "code",
+      "asks": [
+        "two machines report identical means and one is clearly broken",
+        "r is 0.8 so why does my scatter bend",
+        "that example where the dots form a t-rex",
+        "my class should see why you look before you calculate"
+      ],
+      "listed": [
+        "https://geckoboard.com/best-practice/statistical-fallacies/"
+      ]
+    },
+    {
+      "title": "Streetlight effect",
+      "aka": [
+        "Looking where the light is",
+        "Drunkard's search"
+      ],
+      "plain": [
+        "we study what is easy to count and not what we need to know",
+        "searching for keys under the lamp because it is bright there",
+        "the answer is somewhere we have no records"
+      ],
+      "definition": "Studying what is easy to see or measure instead of what would answer the question. The name comes from a joke about a man who looks for his keys under a streetlight because that is where the light is.",
+      "sentence": "We keep analyzing clicks because we have them, which is the streetlight effect in its purest form.",
+      "method": "Start from the question, list the evidence that would really answer it, and tell me where the available data covers only the easy part.",
+      "prompt": "Why do people quit our language exchange club after a month? So far I have analyzed app logins, message counts and time of day, because that is what the app exports. Am I a victim of the streetlight effect? Separate what this data can tell me from what it can't. Then suggest three cheap ways to look in the dark, such as five phone calls, with the first question to ask in each.",
+      "use": "chat",
+      "asks": [
+        "we only have app logins so the report is all about logins",
+        "everyone researches the disease with the nice database",
+        "why did people leave when we can only ask those who stayed",
+        "analysis answers a question nobody had"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Research questions and planning"
+        }
+      ]
+    },
+    {
+      "title": "Areal unit problem",
+      "aka": [
+        "Modifiable areal unit problem",
+        "MAUP"
+      ],
+      "plain": [
+        "map looks different when the borders are drawn another way",
+        "by zip code it is a problem and by county it is not",
+        "same dots but other districts give another answer"
+      ],
+      "definition": "Map results that change when the same data is grouped by different boundaries or by larger and smaller areas. The pattern may come from the lines on the map rather than from the places.",
+      "sentence": "Before we publish by zip code, check for the areal unit problem by running it by census tract too.",
+      "method": "Repeat the analysis with at least one other set of boundaries or area size, compare the results, and report which findings hold in both.",
+      "prompt": "I'm a map maker working on noise complaints around a scrapyard. Four blocks, 100 homes each: A 30 complaints, B 2, C 28, D 4. If I draw the districts as A+B and C+D, there is no difference at all. With A+C and B+D there is a huge one. Explain this as the areal unit problem, with the percentages for both maps. What should I print on the map, and what do I write in the note below it?",
+      "use": "chat",
+      "asks": [
+        "neighborhood results flip when i use school zones",
+        "how big should the squares on my heat map be",
+        "why does our street count as poor in one version only",
+        "why do two maps of the same complaints disagree"
+      ],
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data",
+        "https://geckoboard.com/best-practice/statistical-fallacies/"
+      ]
+    },
+    {
+      "title": "Filter left on",
+      "aka": [
+        "Stale filter",
+        "Forgotten filter",
+        "Hidden filter"
+      ],
+      "plain": [
+        "half the rows are hidden and i didn't notice",
+        "total is too low because last week's choice is still switched on",
+        "the report only shows one region"
+      ],
+      "definition": "A total, chart or copy that is silently based on only part of the data, because somebody's earlier filter is still active. Row numbers that jump and a funnel icon give it away.",
+      "sentence": "Check for a forgotten filter first, since the total is low by exactly the size of the Kenya orders.",
+      "method": "Tell me which filters, date ranges and hidden rows are active before you report any number, and show the row count next to the total.",
+      "prompt": "Friday's report said we have 236 dish racks in stock, but the warehouse counted 380. I suspect a filter left on. How can I tell in Excel in ten seconds? Our total uses =SUBTOTAL(9,C2:C900). What would =SUM(C2:C900) have shown, and which of the two is safer in a report? Give me a warning cell that says \"FILTER ON\" whenever a filter hides rows.",
+      "use": "chat",
+      "asks": [
+        "my colleague sees 380 and i see 236 in the same file",
+        "the left side goes 11, 12, 57, what happened",
+        "numbers were right yesterday and nobody touched them",
+        "copied the table and a lot of orders are gone",
+        "everything before june vanished from my graph"
+      ]
+    },
+    {
+      "title": "Partial sort",
+      "aka": [
+        "Scrambled rows",
+        "Sorted one column only",
+        "Rows no longer line up"
+      ],
+      "plain": [
+        "i put the names in abc order and the phone numbers stayed put",
+        "every customer now has somebody else's address",
+        "only one part of the table moved"
+      ],
+      "definition": "Sorting one column without its neighbors, so each value ends up beside the wrong row. Nothing looks broken, and once the file is saved and closed, the right order may be gone for good.",
+      "sentence": "Somebody did a partial sort on the member list, so don't mail anything until we restore Tuesday's version.",
+      "method": "Always sort whole rows together, keep a column with the original row number, and check a few known records after sorting.",
+      "prompt": "Two hours and 30 edits ago, a tattoo artist sorted the client names in Google Sheets from A to Z, but not the phone numbers, allergies and appointment dates beside them. An allergy note on the wrong person is dangerous. Walk Viktor through this partial sort: what to stop doing now, how to get the rows back from the version history without losing the new edits, how to test that it worked, and what to do about today's clients until then.",
+      "use": "chat",
+      "asks": [
+        "birthdays belong to the wrong kids since this morning",
+        "hit save before i saw that the prices don't fit the items",
+        "excel asked about expanding the selection and i clicked no",
+        "how do i keep records together when ordering them"
+      ]
+    },
+    {
+      "title": "Conflicting numbers",
+      "aka": [
+        "Two versions of the truth",
+        "Numbers do not match between reports",
+        "Mismatched metrics"
+      ],
+      "plain": [
+        "finance says 214 and support says 298 for the same month",
+        "two dashboards show different sales",
+        "which report should i believe"
+      ],
+      "definition": "Two reports give different values for what looks like the same thing. The cause is usually a difference in definitions, filters, dates or time of update, and not a mistake in arithmetic.",
+      "sentence": "We have conflicting numbers for November, so let's compare definitions before we compare spreadsheets.",
+      "method": "Put the two figures side by side, compare what each counts, its dates, filters and source, and explain the gap piece by piece until it is closed.",
+      "prompt": "Refunds doubled in a month, but nobody agrees on how many there were. Finance says 214 in November, support says 298. Finance counts the day the money left, support counts requests, and support calls exchanges \"refunds\" as well. Help me settle these conflicting numbers. List the possible reasons for the gap of 84, the exact question to ask each team, and a small table that walks from 298 down to 214. Finally, propose one definition and one name that both could live with.",
+      "use": "chat",
+      "asks": [
+        "website counts more visitors than the ad company does",
+        "every meeting starts with a fight over whose spreadsheet is right",
+        "the bank and our books are 84 apart",
+        "my figure and the boss's figure for new members differ"
+      ]
+    },
+    {
+      "title": "Mixed grain",
+      "aka": [
+        "Grain mismatch",
+        "Mixed levels of detail"
+      ],
+      "plain": [
+        "order total is repeated on every item line and then added up",
+        "rows about whole orders next to rows about single products",
+        "daily and monthly figures in the same sum"
+      ],
+      "definition": "Combining rows that stand for different things, such as whole orders beside single items, in one calculation. Values from the higher level get repeated on each lower-level row, so sums come out too big.",
+      "sentence": "Watch the grain mismatch: the budget is per school, but this table has one row per class.",
+      "method": "State what one row stands for in each table, bring all tables to the same level before joining or adding, and compare the total before and after.",
+      "prompt": "PostgreSQL 16. orders(order_id, ordered_on, shipping_fee) and order_items(order_id, sku, qty, price). My monthly report joins them and sums everything, and shipping income is far too high: order 881 has a $12 fee and three items, so it counts $36. Explain the mixed grain in two sentences, then rewrite the query so that item revenue and shipping are each summed at their own level before the join. Include orders without items. Add a check query that compares both totals with the raw tables.",
+      "use": "code",
+      "asks": [
+        "delivery fee got multiplied by three after i joined the tables",
+        "my file has the city and right below it each street",
+        "does one row mean a customer or a visit",
+        "revenue doubled when i brought in the item list"
+      ]
+    },
+    {
+      "title": "Average hiding two groups",
+      "aka": [
+        "Misleading average",
+        "Useless average"
+      ],
+      "plain": [
+        "nobody in the data is anywhere near the average",
+        "half take twenty minutes and half take all day",
+        "one number for two very different kinds of customers"
+      ],
+      "definition": "An overall average that describes nobody, because two different groups were pooled. Half the jobs take 30 minutes and half take a day, yet the average says about four hours. Split the groups and report each one.",
+      "sentence": "The three-star rating is a misleading average: people gave it either one star or five.",
+      "method": "Check whether the data falls into separate groups, and if it does, report a figure for each group instead of one for all.",
+      "prompt": "My tailor shop tells customers that \"a job takes about three hours on average\", and almost everybody complains. Last week: 24 hems at half an hour each and 12 suits at 8 hours each. Show that the three hours is correct arithmetic and still an average hiding two groups. Then write the new sign for the counter, and a rule that tells Ama when a third kind of job deserves a line of its own.",
+      "use": "chat",
+      "asks": [
+        "mean age at our event is 34 but it was toddlers with grandparents",
+        "guests either love it or hate it and the score says three stars",
+        "quoted time is wrong for every single job",
+        "when should i give two figures and not one"
+      ],
+      "listed": [
+        "https://datapulseweekly.substack.com/p/dont-be-fooled-17-common-data-traps",
+        "https://blog.asmartbear.com/data-interpretation-mistakes/"
+      ]
+    },
+    {
+      "title": "Aggregating over missing values",
+      "aka": [
+        "Average over blanks",
+        "Totals with missing data"
+      ],
+      "plain": [
+        "monthly mean is based on only nine days",
+        "empty cells were skipped and nobody said so",
+        "sum looks low because half the reports never came in"
+      ],
+      "definition": "Working out totals or averages while many values are absent, without saying so. Most software skips the gaps silently, so a sum comes out too low and an average rests on whatever happens to be there.",
+      "sentence": "The July mean looks fine until you see that it's an average over blanks: only nine days reported.",
+      "method": "Next to every total or average, show how many values it is based on and how many are missing, and hold back results with too many gaps.",
+      "prompt": "A wind sensor on a construction crane should send one reading every 10 minutes, 144 a day, but often goes silent in storms. Our pandas code does df.resample(\"D\")[\"speed\"].mean() and happily reports a calm day from 9 readings. Write daily_wind(df, min_share=0.8) that returns mean, max, count and share present, and sets mean and max to NaN when too few came in. Aggregating over missing values must never be silent. Add pytest cases: full day, stormy day with gaps, day with no data at all.",
+      "use": "code",
+      "asks": [
+        "three branches haven't sent theirs and the slide looks complete anyway",
+        "sensor was dead for a week and july still looks normal",
+        "does the program treat nothing as zero",
+        "how much can be absent before a mean is worthless"
+      ],
+      "caution": "Missing values are often not random: a sensor that fails in storms makes the weather look calm.",
+      "listed": [
+        "https://gijn.org/stories/the-quartz-guide-to-bad-data"
+      ]
+    },
+    {
+      "title": "Hallucinated figure",
+      "aka": [
+        "Made-up number",
+        "Invented statistic",
+        "Fabricated data point",
+        "Made-up statistic",
+        "Fabricated number"
+      ],
+      "plain": [
+        "the bot gave me a percentage that is nowhere in my file",
+        "where did it get 87 percent from",
+        "assistant invents facts with digits"
+      ],
+      "definition": "A number that an AI states with confidence although it is not in your data or in any source. It usually looks reasonable, which makes it harder to spot than a spelling mistake.",
+      "sentence": "The 87 percent on slide four is a hallucinated figure, because nobody ever ran that survey.",
+      "method": "Use only numbers from the material I give you, show where each one comes from, and write \"not in the data\" where a number is missing.",
+      "prompt": "Audit this text for any hallucinated figure. My facts: 1,240 kids' microscopes sold in 2026, 62 returned, 310 reviews, average 4.4 stars. The draft an AI wrote: \"With over 1,200 sold and a return rate of just 5 percent, 9 out of 10 parents recommend our microscope. Its 4.4-star rating beats the category average of 3.9.\" Mark each number as given, correctly calculated or invented. Then rewrite the text with the supported ones only.",
+      "use": "chat",
+      "asks": [
+        "my article quotes a study that i cannot find",
+        "chat tool said our churn was 12 but i never told it that",
+        "how do i make it admit it doesn't know the amount",
+        "check every digit in this summary against my notes"
+      ],
+      "also": [
+        {
+          "field": "research",
+          "topic": "Research with AI"
+        }
+      ]
+    },
+    {
+      "title": "AI mental arithmetic",
+      "aka": [
+        "AI math slip",
+        "Model guessed the sum",
+        "Unexecuted calculation"
+      ],
+      "plain": [
+        "the bot added up my list and got it wrong",
+        "it writes an answer without really calculating",
+        "make it use code for the math"
+      ],
+      "definition": "A total or percentage that an AI wrote as text without running a calculation. Language models predict likely words and digits, so a long sum can look right and be slightly wrong. Code or a formula avoids this.",
+      "sentence": "That total is AI mental arithmetic, so paste the column into a sheet and let it add.",
+      "method": "Do every calculation with code or a spreadsheet formula, not in your head, show it to me, and say so if you cannot run it.",
+      "prompt": "No AI mental arithmetic, please. These are the cash box entries from our club evening, in dollars: 14.50, 7.25, 32.00, 9.75, 18.40, 6.60, 41.15, 12.90, 5.35, 27.80, 11.45, 23.05. Run code to get the total, the average and the share of the three largest, and show me the code with its output. If you can't run code in this chat, say so in your first line and give me Google Sheets formulas instead.",
+      "use": "chat",
+      "asks": [
+        "i asked twice and got two different amounts for the same receipts",
+        "percentages in the reply don't add up",
+        "is it safe to let a chatbot do my budget",
+        "how can i see if it used a calculator or just typed something"
+      ],
+      "caution": "Ask for a formula or code that computes the number, then run it."
+    },
+    {
+      "title": "Partial read by AI",
+      "aka": [
+        "Partial read",
+        "Silent truncation",
+        "Only the first rows were read",
+        "File too long for the model"
+      ],
+      "plain": [
+        "it looked at 200 lines and talked as if it saw them all",
+        "my document was too big and the end got ignored",
+        "did the bot really go through the whole spreadsheet"
+      ],
+      "definition": "An AI analyzes only part of a long file but writes as if it had seen everything. The cause is a size limit or a preview that shows only the first rows, and often there is no warning.",
+      "sentence": "It missed the whole of December, so I suspect a partial read: ask it for the last row.",
+      "method": "Before analyzing, report the number of rows or pages you read, the first and last entry and the column totals, and stop if anything was cut off.",
+      "prompt": "I'm attaching scale_log.csv, one year of weighings at a scrapyard. Don't analyze yet. To rule out a partial read, first give me the number of data rows, the date in the first and the last row, and the sum of the net_lb column, all computed with code, not estimated. I have the correct values from the scale's own software and will compare. Only when I say \"match\" should you go on to the question: which weekday brings the most copper?",
+      "use": "chat",
+      "asks": [
+        "summary never mentions anything from the last chapters",
+        "it says there are no december sales but there are",
+        "uploaded 18 thousand records and got an answer in two seconds",
+        "how do i test that nothing was skipped",
+        "pdf of 300 pages, only the beginning shows up"
+      ],
+      "caution": "Ask for the row count, first row, last row and column totals before accepting results."
+    }
+  ]
+}

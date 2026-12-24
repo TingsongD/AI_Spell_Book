@@ -1,0 +1,923 @@
+{
+  "topic": "Evaluation",
+  "art": "check",
+  "entries": [
+    {
+      "title": "Eval",
+      "aka": [
+        "AI evaluation",
+        "LLM evaluation",
+        "model evaluation",
+        "auto-eval"
+      ],
+      "plain": [
+        "test if the AI really does the job well",
+        "a set of checks I can run again after each change",
+        "how do I know the new prompt is better than the old one"
+      ],
+      "definition": "A repeatable test of how well a model, prompt or agent does a task: the same cases and the same scoring, run every time something changes. It turns \"it seems better\" into a number with examples.",
+      "sentence": "Don't swap the model on a hunch; run the eval tonight and look at the cases that got worse.",
+      "method": "Before changing anything, define what a good answer is, test it on the same fixed cases every time, and report the score with the failures.",
+      "prompt": "Help me write my first eval. My prompt turns a solar panel installer's voice notes into customer quotes. Good means: the right panel count, a total that matches the price list, no promises about savings, under 200 words. Write 12 test notes, normal and nasty (two roofs in one note, a changed mind, a missing price). For each, say what a correct quote must contain and whether a rule or a person checks it. Keep it small enough to rerun in ten minutes after every prompt change.",
+      "use": "chat",
+      "asks": [
+        "my boss asks how we know our chatbot is good",
+        "swapped to a cheaper model did quality fall",
+        "50 sample questions with marks for my recipe helper",
+        "score the summariser at each release",
+        "is version 7 of the assistant worse than version 6"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/generative",
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ],
+      "also": [
+        {
+          "field": "coding",
+          "topic": "AI code quality and risks"
+        }
+      ]
+    },
+    {
+      "title": "Eval-driven development",
+      "aka": [
+        "evaluation-first development",
+        "test-driven prompting"
+      ],
+      "plain": [
+        "write the tests first and then improve the prompt",
+        "decide what good looks like before changing anything",
+        "let the test score guide each change"
+      ],
+      "definition": "Building an AI feature by writing the tests first, then changing prompts, models or tools and keeping only the changes that raise the score. The idea comes from test-driven development in software.",
+      "sentence": "We're doing eval-driven development on this one, so no prompt edits until Folake has the twenty cases ready.",
+      "method": "Write the test cases and passing rule first, then make one change at a time, rerun everything, and keep the change only if results improve.",
+      "prompt": "Work on this feature with eval-driven development. Goal: read van rental emails and return vehicle size, dates and pickup place as JSON. Step 1: from the 30 emails in /samples, write evals/cases.jsonl and evals/run.py, then stop and show me the cases. Step 2: write the simplest prompt that could work and record its score. Step 3: improve one thing per commit, with the score before and after in the message, and undo anything that lowers it. Stop at 27 of 30 or after eight tries, and tell me what still fails.",
+      "use": "code",
+      "asks": [
+        "first collect 30 failing chats and then tweak",
+        "team keeps fiddling with the wording blindly",
+        "define success for the email writer up front",
+        "only merge if the number goes up",
+        "build the assistant like programmers who write checks beforehand"
+      ],
+      "listed": [
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Evaluation set",
+      "aka": [
+        "eval set",
+        "eval dataset"
+      ],
+      "plain": [
+        "a collection of example questions with the right answers",
+        "enough varied cases to judge the AI fairly",
+        "a list of tests from easy to tricky"
+      ],
+      "definition": "A collection of test cases, each with an input and the expected result or rule, used to measure quality. A good one covers common requests, rare ones and tricky near matches in realistic proportions.",
+      "sentence": "The evaluation set is all polite, well-spelled questions, so of course it scores 98 percent.",
+      "method": "Include common requests, rare ones, missing information and tricky look-alikes, and write the expected result for each before testing.",
+      "prompt": "Build an evaluation set of 24 cases for an assistant at a small-town library: 14 everyday questions, 4 with missing details, 4 that sound alike but need different answers (renewing a card, renewing a book), 2 it must refuse, such as what another reader has borrowed. Write them as people type on a phone, typos included. Give input, expected behavior and difficulty.",
+      "use": "chat",
+      "asks": [
+        "100 customer mails with ideal replies",
+        "how many samples do i need to rate my bot",
+        "include angry users typos and french",
+        "spreadsheet with question and expected",
+        "where do i get cases for my legal assistant"
+      ],
+      "listed": [
+        "https://langfuse.com/docs/glossary.md"
+      ]
+    },
+    {
+      "title": "Holdout set",
+      "aka": [
+        "held-out set",
+        "held-out data"
+      ],
+      "plain": [
+        "keep some examples hidden until the final test",
+        "do not practice on the exam questions",
+        "check it on cases it has never seen"
+      ],
+      "definition": "Examples put aside and never used for training or tuning, so that the final score shows how well the system handles new cases. Once you adjust anything after looking at them, they no longer do that job.",
+      "sentence": "Nobody opens the holdout set until the prompt is frozen, and that includes you, Dmitri.",
+      "method": "Set aside a random part of the examples, do not look at them while improving, and test on them once at the end.",
+      "prompt": "Split our 1,180 labeled customs descriptions into a work set and a holdout set in Python with pandas. The catch: one importer sends nearly identical lines, so keep all rows from an importer on the same side. Hold out about 20 percent, keep the share of each tariff group similar in both parts, and fix the random seed. Save holdout.parquet in its own folder with a README on who may open it and when. Then check for leaks: importers in both parts, exact duplicates, and near duplicates by text similarity.",
+      "use": "code",
+      "asks": [
+        "forecast 2025 with data up to 2024 and compare",
+        "split rows 80 20 before i begin",
+        "keep back photos from one hospital",
+        "did it memorise or understand how do i find out",
+        "put 50 essays in a drawer until the grader is ready"
+      ],
+      "listed": [
+        "https://roboflow.com/blog/glossary"
+      ]
+    },
+    {
+      "title": "Golden dataset",
+      "aka": [
+        "gold set",
+        "golden set"
+      ],
+      "plain": [
+        "a small set of answers everyone agrees are right",
+        "checked by experts and used to judge everything else",
+        "hidden test questions to see if the labelers pay attention"
+      ],
+      "definition": "A small set of cases whose answers were carefully checked by experts and are trusted as correct, so everything else is measured against it. Gold questions, mixed secretly into labeling work, use it to check the labelers.",
+      "sentence": "Before a phrase goes in the golden dataset, two stenographers and Basil have to agree on the wording.",
+      "method": "Use only cases checked by at least two knowledgeable people, record who approved each and why, and keep a dated version.",
+      "prompt": "We want a golden dataset of 50 court phrases for testing transcription software. Two stenographers labeled them separately and disagree on nine, for example: \"uh-huh\" written as yes or left as said; \"sixteen hundred\" as 1,600 or in words; a false start kept or removed. Propose a rule for each, with one borderline example. Then write the process for the rest: who decides, how we record it, how often we recheck. One page that a busy court office would follow.",
+      "use": "chat",
+      "asks": [
+        "three doctors agree on 200 scans use those as truth",
+        "sneak known answers in among the crowd workers",
+        "what counts as the correct label and who decides",
+        "senior lawyer verified these contracts as a sample",
+        "catch lazy annotators who click at random"
+      ],
+      "listed": [
+        "https://voxel51.com/glossary",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Test case",
+      "aka": [
+        "eval example",
+        "eval item"
+      ],
+      "plain": [
+        "one question with the answer we hope to get",
+        "a single sample to try the ai on",
+        "an input written down with what should happen"
+      ],
+      "definition": "One input for an AI system together with a description of what a good result must do. Collected in numbers, such pairs show whether a new prompt or model helped or hurt.",
+      "sentence": "Every complaint we get this week becomes a test case, even the silly ones.",
+      "method": "Turn each requirement in my text into one input with the expected behavior beside it, including one tricky input and one that should be refused.",
+      "prompt": "Write eight test cases for a chatbot that sells tile adhesive. Facts: one 20 kg bag covers 5 square meters, it dries in 24 hours, it must not be used below 5 degrees Celsius, and returns need an unopened bag. Each test case has the customer's message, what a correct answer must contain, and what it must never say. Include one message with typos, one that asks two things at once, and one the facts cannot answer.",
+      "use": "chat",
+      "asks": [
+        "how do i make sure my bot handles a return request",
+        "it passed when i played with it but customers found bugs",
+        "what do i send the developer so he can repeat my complaint",
+        "want to feed thirty typical emails to the assistant"
+      ],
+      "caution": "Write down the expected behavior before you look at the model's answer, or you will accept whatever it says."
+    },
+    {
+      "title": "Must-pass test",
+      "aka": [
+        "critical test case"
+      ],
+      "plain": [
+        "if it gets this one wrong we do not ship",
+        "the few checks that are never allowed to fail",
+        "one miss here stops everything"
+      ],
+      "definition": "A check so serious that a single failure blocks the release, however high the overall score is. It is kept for harm, privacy, money and legal mistakes.",
+      "sentence": "We have two hundred checks but only nine must-pass tests, and those nine run every night.",
+      "method": "Pick out the checks where one failure would cause real harm, keep that list short, and report them separately from the average score.",
+      "prompt": "Our assistant for a public swimming pool answers questions about opening hours, lane bookings, lost locker keys, water depth for toddlers, chlorine smells, lightning, and birthday parties. Choose the must-pass tests, four topics at most. For each, write the visitor's question, what counts as a pass, and the harm if it fails. A lifeguard will review the safety answers.",
+      "use": "chat",
+      "asks": [
+        "the average looks great but it gave a bad poison hotline number",
+        "which questions should our assistant be perfect at",
+        "can i launch with only one dangerous reply left",
+        "my boss says 97 percent is fine and i am not so sure"
+      ]
+    },
+    {
+      "title": "Reference-free evaluation",
+      "aka": [],
+      "plain": [
+        "judge the answer when there is no answer key",
+        "rate a text by rules instead of comparing it with a sample solution",
+        "score it when many replies could be fine"
+      ],
+      "definition": "Scoring an output on its own, by criteria or against its source material, because no ideal answer has been written. It suits advice, summaries and creative text.",
+      "sentence": "Nobody has written the perfect reply to a complaint, so we're stuck with reference-free evaluation for those.",
+      "method": "Score the text against clear criteria, quote the words behind each score, and admit where the criteria cannot settle the matter.",
+      "prompt": "Do a reference-free evaluation of this reply from a mattress store. Customer: \"My mattress sags after four months, and you missed two delivery windows.\" Reply: \"We're sorry for the trouble. Please read our warranty page.\" Score 1 to 5 on three criteria: deals with both problems, gives a next step with a time, sounds human. Quote the words that earned each score. No perfect answer is on file, so don't invent one to compare with.",
+      "use": "chat",
+      "asks": [
+        "how do i grade poems my assistant writes",
+        "hundreds of book blurbs and nobody made an official one",
+        "is this newsletter any good and who decides",
+        "marking open questions with no textbook"
+      ],
+      "caution": "Give the judge narrow criteria; a bare \"how good is this?\" produces scores that wander."
+    },
+    {
+      "title": "Baseline",
+      "aka": [
+        "baseline model"
+      ],
+      "plain": [
+        "what do we get if we just do the simple thing",
+        "the old result to compare the new one with",
+        "is this better than always guessing the same answer"
+      ],
+      "definition": "The result a new method has to beat: the current system, or a very simple rule. A majority baseline, also called zero rule, always guesses the most common answer; a model that can't beat it has learned nothing useful.",
+      "sentence": "Ninety percent sounds great until you see the baseline: ninety percent of parcels arrive on time anyway.",
+      "method": "Compare the new method with the simplest reasonable alternative on the same cases, and report the difference, not only the new score.",
+      "prompt": "Our AI predicts which bike courier jobs will be late: 88 percent correct on 2,000 jobs. Before the board sees it, check it against a baseline. Facts: 1,720 of the 2,000 were on time. The old rule, \"late if it rains or the trip is over 9 km\", gets 83 percent right and finds 140 of the 280 late jobs; the AI finds 90. Work out what always guessing \"on time\" scores, compare all three in a small table, and tell me plainly whether we should be proud.",
+      "use": "chat",
+      "asks": [
+        "weather tomorrow same as today beat that",
+        "nobody churns guess gives 95 percent",
+        "keyword filter versus fancy net",
+        "what was the number before our change",
+        "paper needs something to compare against"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://langfuse.com/docs/glossary.md"
+      ]
+    },
+    {
+      "title": "Acceptance threshold",
+      "aka": [
+        "quality bar",
+        "pass mark"
+      ],
+      "plain": [
+        "how good is good enough to launch",
+        "lowest score we will accept",
+        "the number it has to reach before people may use it"
+      ],
+      "definition": "The minimum result a system must show before anyone ships it, agreed on before testing starts. It depends on what an error costs, so a joke generator and a drug label reader need very different numbers.",
+      "sentence": "Agree on the acceptance threshold with the client now, before anyone sees a score and starts bargaining.",
+      "method": "Suggest the lowest acceptable score for each measure from the cost of a mistake, and explain what would justify raising or lowering it.",
+      "prompt": "A camera with AI sorts bottles from trash at a recycling plant: 20,000 items a day, about 40 of them glass. A plastic bottle lost in the trash costs $0.08. One piece of glass in a plastic bale can spoil the whole $900 bale. Workers now catch 94 percent of the glass. Suggest an acceptance threshold for each kind of mistake, show the arithmetic, state your assumptions, and say how many glass items we must test before we trust the number.",
+      "use": "chat",
+      "asks": [
+        "is 85 correct out of 100 okay for customers",
+        "when can we stop improving the bot",
+        "investor wants perfection and we never open",
+        "who decides what our sorting robot may get wrong"
+      ]
+    },
+    {
+      "title": "Pass rate",
+      "aka": [
+        "success rate"
+      ],
+      "plain": [
+        "how many of the tests were good enough",
+        "out of a hundred tries how many worked",
+        "share of answers that meet the rule"
+      ],
+      "definition": "The share of test cases that meet a stated acceptance rule, such as 43 of 50, or 86 percent. It means little without the rule, the number of cases and the failures behind it.",
+      "sentence": "The pass rate went from 82 to 86 percent, but that's two cases out of fifty, so don't celebrate yet.",
+      "method": "Report how many passed out of how many, the exact rule for passing, and what the failures have in common.",
+      "prompt": "Write one fair paragraph about these pass rates for the owner of a shop that sells raincoats for dogs, who decides on Monday. Old prompt: 41 of 50 customer emails answered correctly; new prompt: 45 of 50. An answer passes if the refund amount and date are both right. Four of the five new failures are emails with two orders in them. Say how sure we can be.",
+      "use": "chat",
+      "asks": [
+        "43 of 50 good is that enough to ship",
+        "bot solved how many of the errands",
+        "unit tests 92 percent green",
+        "pass mark for our assistant",
+        "success share last week versus this"
+      ],
+      "listed": [
+        "https://developers.google.com/machine-learning/glossary/generative"
+      ]
+    },
+    {
+      "title": "Offline evaluation",
+      "aka": [
+        "pre-deployment evaluation"
+      ],
+      "plain": [
+        "test it on saved examples before anyone uses it",
+        "try the new version in private first",
+        "replay last month's questions through the new system"
+      ],
+      "definition": "Testing a system on saved, fixed data before real users see the change. It is safe, fast and repeatable, but it only shows how the system handles past cases, not how people will react.",
+      "sentence": "It passed offline evaluation easily, so next week ten percent of callers get it and we watch what they do.",
+      "method": "Replay saved real cases through the old and new versions, compare them side by side, and list what this test cannot show.",
+      "prompt": "Write replay.py for an offline evaluation of our new ticket router. Read the 5,000 tickets in tickets_may.csv, send each text through router_v1 and router_v2 (both in routers.py), and compare with the team that finally solved the ticket. Output accuracy per team, the tickets where the versions differ, and average time per ticket. Strip names and emails before logging anything. Never call the live ticket API: raise an error if the code tries. End the report with a short section called \"What this doesn't tell us\".",
+      "use": "code",
+      "asks": [
+        "replay last years orders before we switch",
+        "run 1000 stored tickets through it before launch",
+        "does a better lab score mean happier users",
+        "try the recommender on old clicks",
+        "test the new version where no customer can see it"
+      ],
+      "listed": [
+        "https://langfuse.com/docs/glossary.md"
+      ]
+    },
+    {
+      "title": "Online evaluation",
+      "aka": [
+        "live evaluation",
+        "production evaluation"
+      ],
+      "plain": [
+        "check the quality while real customers are using it",
+        "watch how it does after launch",
+        "score a few real conversations every day"
+      ],
+      "definition": "Measuring quality on real use after release, by scoring a sample of live answers, running an A/B test or watching signals such as repeated questions. It catches problems that saved test cases never contained.",
+      "sentence": "Our online evaluation scores two hundred real chats a day, and it caught the wrong holiday hours before we did.",
+      "method": "Score a random sample of real uses every day with the same rule, protect personal data, and raise an alert when quality drops.",
+      "prompt": "Set up online evaluation for a help chat at a desert gas station chain: fuel cards, opening hours, broken pumps. About 900 chats a day; two people can review for 30 minutes each. Decide how many chats to sample and how to pick them (some random, some risky), what a machine checks on every chat, and what people check. Choose three signs that a customer wasn't helped, such as asking again within an hour. Add alert levels, what to do when one fires, and how to remove card numbers before review.",
+      "use": "chat",
+      "asks": [
+        "thumbs and re asked questions as signs",
+        "ab test two bots on real traffic",
+        "after launch how do i see quality",
+        "sample 20 chats each morning",
+        "users retype the question means bad answer"
+      ],
+      "listed": [
+        "https://langfuse.com/docs/glossary.md"
+      ]
+    },
+    {
+      "title": "Regression evaluation",
+      "aka": [
+        "regression suite",
+        "regression eval"
+      ],
+      "plain": [
+        "make sure old problems did not come back",
+        "test everything again after a small change",
+        "did fixing one thing break another"
+      ],
+      "definition": "Rerunning a fixed set of cases that already worked, or bugs that were already fixed, after every change to catch anything newly broken. Each fixed failure becomes a new case in the set.",
+      "sentence": "Swapping the model broke two old cases in the regression evaluation, both about bookings that cross midnight.",
+      "method": "After every change, rerun all earlier cases including past bugs, and show anything that used to pass and now fails before listing improvements.",
+      "prompt": "Every time someone edits prompts/booking.md, an old bug returns. Add a regression evaluation in Python that runs in our CI on each pull request. Cases live in regressions/*.yaml: input, what must appear, what must not, link to the old bug. The model varies, so run each case three times and pass it only if all three pass. Fail the build if a case that passes on main now fails, and print old and new answers side by side. Start with three cases: the overnight booking, the missing price, the seat sold twice.",
+      "use": "code",
+      "asks": [
+        "bug from march came back in june",
+        "tweak for french broke english",
+        "run 200 chats on each merge automatically",
+        "list of once solved complaints to try each time",
+        "upgrading the model what got worse"
+      ]
+    },
+    {
+      "title": "Capability evaluation",
+      "aka": [
+        "capability eval"
+      ],
+      "plain": [
+        "find out the most the ai can do when it really tries",
+        "can it do this at all with the best setup",
+        "see how strong a new model is before trusting it"
+      ],
+      "definition": "A measurement of what a model can do under the best conditions, with good prompts, tools and several attempts. It asks whether an ability is there, including a dangerous one, not how the model behaves on an ordinary day.",
+      "sentence": "The capability evaluation says it can read a wiring diagram, but only with the image cut into four parts.",
+      "method": "Look for the strongest result possible: use your best method, several attempts and every tool you have, then report the ceiling and how often you reached it.",
+      "prompt": "Plan a small capability evaluation: can a vision model judge the wear on an elevator cable from phone photos? We have 120 photos that a technician already rated good, worn or replace. Give the model a fair chance: two prompt styles, example photos, zoomed crops, three attempts each. Explain how to measure the best it can do, how to keep the example photos out of the test, and which conclusions about daily safety work the result would not support.",
+      "use": "chat",
+      "asks": [
+        "could a chatbot pass the electrician exam",
+        "is the newest version smart enough to plan a train timetable",
+        "what is the hardest job i can hand over",
+        "scared that it might help hackers"
+      ],
+      "caution": "A weak prompt underestimates the model, so a low score doesn't prove that the ability is missing."
+    },
+    {
+      "title": "Vibe check",
+      "aka": [
+        "vibes-based evaluation"
+      ],
+      "plain": [
+        "just try a few questions and see how it feels",
+        "a quick look before proper testing",
+        "judge it by gut feeling"
+      ],
+      "definition": "Judging an AI system by trying a handful of prompts and deciding by feel whether the answers seem good. It is quick and finds obvious problems, but it misses rare failures and favors what you already expect.",
+      "sentence": "It passed my vibe check on the night bus, so now let's run the real cases before we promise anything.",
+      "method": "Try a few varied prompts quickly, write down what felt wrong and why, and turn each of those into a proper test.",
+      "prompt": "Give me a 15-minute vibe check for a chatbot that helps knitwear designers write patterns. Ten prompts to type in: four easy, three tricky, two rude, one far off topic. For each, one warning sign to look for. Then show me how to turn my notes into five test cases with a clear pass rule, so next week we aren't still deciding by mood.",
+      "use": "chat",
+      "asks": [
+        "played with it for five minutes and it seemed fine",
+        "demo wowed the ceo is that evidence",
+        "twitter says new gpt feels dumber",
+        "my first impression of the translator",
+        "quick poke at the bot before lunch"
+      ],
+      "caution": "Fine for a first look; too weak to justify a release.",
+      "listed": [
+        "https://oreilly.com/radar/what-we-learned-from-a-year-of-building-with-llms-part-ii"
+      ],
+      "also": [
+        {
+          "field": "ai",
+          "topic": "Common directions"
+        }
+      ]
+    },
+    {
+      "title": "Error analysis",
+      "aka": [
+        "failure analysis",
+        "Mistake analysis"
+      ],
+      "plain": [
+        "read the wrong answers one by one and find out why",
+        "sort the mistakes into groups",
+        "what should we fix first"
+      ],
+      "definition": "Reading failures one at a time, writing down what went wrong, and sorting them into groups by cause, a step called error bucketing. The biggest or most harmful group shows what to fix first.",
+      "sentence": "We did error analysis on sixty bad answers, and half of them came from one outdated price list.",
+      "method": "Read the failures one by one, name the cause of each in a few words, group them, count the groups, and suggest the fix that removes the most harm.",
+      "prompt": "Do an error analysis on eight bad replies from a picnic table shop's assistant: 1 old price. 2 old price, in euros. 3 ignored the second question. 4 said \"in stock\" when it wasn't. 5 wrong assembly time. 6 ignored the second question. 7 correct but very long. 8 old price. Group them by likely cause, count, and say what evidence would confirm each cause. Then pick one fix to make first, and tell me how many more replies to read before I trust that order.",
+      "use": "chat",
+      "asks": [
+        "80 wrong transcripts what do they have in common",
+        "hamel husain spreadsheet of failures",
+        "half of the mistakes are dates",
+        "students errors in the maths test by type",
+        "pivot table of why the bot failed"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://voxel51.com/glossary"
+      ],
+      "also": [
+        {
+          "field": "learning",
+          "topic": "Explaining and tutoring"
+        }
+      ]
+    },
+    {
+      "title": "Failure taxonomy",
+      "aka": [
+        "error taxonomy"
+      ],
+      "plain": [
+        "a list of named kinds of mistakes",
+        "sort what goes wrong into groups",
+        "give each type of problem a label so we can count them"
+      ],
+      "definition": "A set of named categories for the ways a system goes wrong, each with a definition and an example. Once errors are counted by category, a team can see which one to fix first.",
+      "sentence": "You can't write \"bad answer\" on the ticket; pick a label from the failure taxonomy or propose a new one.",
+      "method": "Group the errors in my material into a few named categories that don't overlap, define each in one line, and count how many fall in each.",
+      "prompt": "Build a failure taxonomy from these notes on a hotel reception chatbot: \"quoted last year's rate\", \"answered a French guest in German\", \"said the pool is open, it's closed\", \"never mentioned the deposit\", \"gave room 214's bill to room 241\", \"same paragraph twice\", \"rate without tax\". Make four to six categories with a name, a one-line definition and the notes that belong there. Mark the one that could hurt a guest most.",
+      "use": "chat",
+      "asks": [
+        "customers complain about fifty things and i can't see the pattern",
+        "my notes on bad replies are a mess",
+        "which bug should we repair before the others",
+        "coworkers describe the same trouble in different terms"
+      ]
+    },
+    {
+      "title": "Criteria drift",
+      "aka": [],
+      "plain": [
+        "the reviewer gets stricter or softer as they read more answers",
+        "my idea of good changed halfway through scoring",
+        "early and late grades do not mean the same thing"
+      ],
+      "definition": "The gradual change in what a reviewer counts as good or bad while working through many outputs. Some of it is honest learning, but old and new scores can no longer be compared.",
+      "sentence": "I think we've got criteria drift: a polite refusal passed in the morning and failed after lunch.",
+      "method": "Compare my earliest and latest judgments side by side, point out where the standard changed, and propose one written rule to apply to all of them again.",
+      "prompt": "Soraya rated 40 apology emails written by an AI. Check her notes for criteria drift. No. 3: \"Short, fine. Pass.\" No. 9: \"Short but polite. Pass.\" No. 24: \"Too short, no refund date. Fail.\" No. 31: \"Has a date, but cold. Fail.\" No. 38: \"Warm, no date. Pass.\" Which ratings clash, and what changed? Then write one standard for rating all 40 again.",
+      "use": "chat",
+      "asks": [
+        "i marked 300 essays and the beginning ones now look too kind",
+        "judged photos last week and today i disagree with myself",
+        "should i go back and redo monday's ratings",
+        "picky at the start and tired by the end"
+      ],
+      "caution": "Improving the standard halfway is fine, as long as the earlier items are scored again with it."
+    },
+    {
+      "title": "Open and axial coding",
+      "aka": [
+        "Open coding",
+        "Axial coding"
+      ],
+      "plain": [
+        "write free notes on each problem first and group them later",
+        "let the categories come out of the comments",
+        "read feedback line by line and then sort it into themes"
+      ],
+      "definition": "Two steps from qualitative research. Open coding gives every item a short note without fixed labels; axial coding then links those notes into named categories, until new items add nothing.",
+      "sentence": "We did open and axial coding on a hundred failed chats, and \"ignored the deadline\" turned out to be the biggest group.",
+      "method": "First write a short free note on each item in my material, then link the notes into named categories, and tell me when new items stop adding any.",
+      "prompt": "Ten comments about a choir rehearsal app: can't slow the recording down; lost my place after a call; love the piano track; alto line too quiet; text is tiny; crashed during the break; can't hear my part; button hidden on my phone; recordings take ages to load; my eyes hurt by the end. Use open and axial coding. Show one open code per comment, then the categories and what links them, and name the two comments that were hardest to place.",
+      "use": "chat",
+      "asks": [
+        "200 survey replies and no idea where to begin",
+        "how do researchers turn interviews into findings",
+        "don't want to guess the headings before reading",
+        "what to do with a pile of chat logs full of odd mistakes"
+      ],
+      "caution": "Ten items is only practice; real categories need many more, until nothing new turns up.",
+      "also": [
+        {
+          "field": "research",
+          "topic": "Fieldwork and qualitative analysis"
+        }
+      ]
+    },
+    {
+      "title": "Trace review",
+      "aka": [
+        "transcript review"
+      ],
+      "plain": [
+        "read the whole log of what the agent did step by step",
+        "follow the run from start to end and find the wrong turn",
+        "look at every move the ai made and not just the result"
+      ],
+      "definition": "Reading complete records of AI runs, including prompts, tool calls and replies, to find where things first went off course. Scores say how many runs failed; this reading shows why.",
+      "sentence": "Block an hour on Thursday for trace review, twenty runs, and everyone reads the same ones.",
+      "method": "Go through the record of the run in order, mark the first step that went wrong, and separate that cause from the errors that followed it.",
+      "prompt": "Do a trace review of this agent run. Task: reorder work gloves, size L, under $200. Step 1: checked stock, 3 pairs of L left. Step 2: searched supplier, found \"L (9)\" at $6.40 and \"XL (10)\" at $6.10. Step 3: chose XL as \"cheapest match\". Step 4: ordered 30 pairs, $183. Step 5: told Bogdan \"30 pairs of L ordered.\" Which step went wrong first, what did it lead to, and what one check would have stopped it?",
+      "use": "chat",
+      "asks": [
+        "it reserved a bus when i wanted a train and nobody can explain it",
+        "it used six apps and then gave nonsense",
+        "how do i study what happened behind the screen",
+        "it needed forty clicks for something simple"
+      ]
+    },
+    {
+      "title": "Trajectory evaluation",
+      "aka": [
+        "path evaluation",
+        "process evaluation"
+      ],
+      "plain": [
+        "check how the agent got there and not just the final answer",
+        "did it take strange or risky steps on the way",
+        "grade the route it took"
+      ],
+      "definition": "Judging the whole path an agent took, which tools it called, in what order and with what detours, not only the final answer. A right result reached by a risky or wasteful route still counts as a problem.",
+      "sentence": "The refund was correct, but the trajectory evaluation shows it opened three other customers' files on the way.",
+      "method": "Check every step as well as the result: needed or not, right tool, right order, safe, and list wasted or risky steps.",
+      "prompt": "Grade this agent run with a trajectory evaluation. Task: move Lupita's van rental from Friday to Saturday. Steps: 1 searched customers for \"Lupita\", three results; 2 opened all three profiles; 3 found the booking; 4 canceled Friday; 5 checked Saturday, one van left; 6 booked Saturday; 7 emailed a confirmation. The result is correct. Mark each step fine, wasteful or risky, with the reason. Then write the better order, and turn the step that could have left the customer with no van into a rule.",
+      "use": "chat",
+      "asks": [
+        "it found the hotel but searched 40 pages first",
+        "right result yet it opened private files",
+        "agent took a detour through the shell",
+        "compare expected tool list with the actual",
+        "teacher marks the working not the result"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "Outcome evaluation",
+      "aka": [
+        "end-state evaluation"
+      ],
+      "plain": [
+        "only check if the job got done in the end",
+        "grade the final result and ignore how it got there",
+        "did the booking really land in the system"
+      ],
+      "definition": "Grading an agent only by the state it leaves behind, such as the right record in the database, and not by the path it took. That leaves room for clever paths, but it can miss lucky or risky ones.",
+      "sentence": "For bookings we use outcome evaluation: open the database and look, never mind what the bot claims.",
+      "method": "Check the final state against what was asked, item by item, and ignore both the steps taken and any claim that the job is finished.",
+      "prompt": "Write outcome evaluation for our booking agent as pytest tests in tests/test_outcomes.py. The agent gets a message such as \"Move my ski lesson from Tuesday to Thursday at 5 pm\" and works on a SQLite database with the tables lessons and payments. After each run, assert that exactly one lesson exists on the right day, the old slot is free, and no payment row changed. Ignore the agent's text and tool calls. Cover a move, a cancellation, and a full class where nothing should change.",
+      "use": "code",
+      "asks": [
+        "the assistant swears it changed my address but did it",
+        "i don't care which route it picks",
+        "how to verify a helper that moves files around",
+        "it says finished and the calendar is still empty"
+      ],
+      "caution": "Add a separate check for forbidden steps; a right end state can hide a dangerous route."
+    },
+    {
+      "title": "Component evaluation",
+      "aka": [
+        "unit eval",
+        "component-level evaluation"
+      ],
+      "plain": [
+        "check one piece of the system alone",
+        "is the search part bad or the writing part",
+        "find which link in the chain is weak"
+      ],
+      "definition": "Testing a single part of an AI system by itself, such as the search step, the classifier or one prompt, with inputs made for that part. It shows where a poor overall result comes from.",
+      "sentence": "Component evaluation cleared the translator; it's the speech step that hears \"fifty\" when callers say fifteen.",
+      "method": "Split the system into its parts, propose a separate measure for each one, and say which part to test first given the failures so far.",
+      "prompt": "Our help bot for storage crates answers one question in four wrongly. Before anyone touches the prompt, set up component evaluation for the search step alone. In Python, write eval_search.py: read questions.jsonl, where each line has a question and the ids of the pages that answer it, call search(question, k=5), and print the share of questions with at least one right page, plus the ten worst misses with the titles returned instead. No language model calls. Add a test with three fake pages.",
+      "use": "code",
+      "asks": [
+        "the bot talks nonsense, is it picking useless pages",
+        "how do i try out only the voice recognition bit",
+        "we changed everything at once and it got worse",
+        "which engineer should look at this mess"
+      ]
+    },
+    {
+      "title": "End-to-end evaluation",
+      "aka": [
+        "full-pipeline evaluation",
+        "system evaluation",
+        "E2E evaluation"
+      ],
+      "plain": [
+        "try the whole thing from the first question to the last result",
+        "does it work when all the parts run together",
+        "judge what the customer really gets"
+      ],
+      "definition": "Testing a complete AI system from the user's input to the final output, with every part connected as in real use. It shows whether the whole works, though not which part broke.",
+      "sentence": "Each of the five steps scored about 95, and the end-to-end evaluation still came out at 78.",
+      "method": "Judge the complete path from the first input to what the user finally receives, under real conditions, and count a run as passed only if everything worked.",
+      "prompt": "Plan an end-to-end evaluation of the phone line at a mountain hut with 24 beds. A hiker calls, speech becomes text, an AI checks beds and weather, a booking is made, and a text message confirms it. Write ten test calls: the caller's words, the beds free at that moment, and what must be true at the end. Include wind noise, a group of 25, February 30, and a call that drops halfway.",
+      "use": "chat",
+      "asks": [
+        "every piece passed and users are still unhappy",
+        "want to pretend to be a client and see what arrives",
+        "how to prove the entire machine does its job before opening day",
+        "search is great, writing is great, reply is poor"
+      ]
+    },
+    {
+      "title": "Multi-turn evaluation",
+      "aka": [
+        "conversation evaluation",
+        "conversation-level evaluation"
+      ],
+      "plain": [
+        "judge the whole chat and not a single reply",
+        "does it remember what i said five messages ago",
+        "score how it behaves over a long back and forth"
+      ],
+      "definition": "Testing an assistant over a complete dialogue, often with a simulated user, to see whether it keeps facts, follows changes of mind and reaches the goal. Every reply can look fine while the conversation fails.",
+      "sentence": "In multi-turn evaluation it lost the customer's budget by message six, which no single-reply score had shown.",
+      "method": "Judge the entire conversation: what was remembered, lost, repeated or contradicted, whether the goal was reached, and in which message it started to go wrong.",
+      "prompt": "Grade this chat in a multi-turn evaluation. Goal: toddler rain boots, size 7, under $30. 1 User: size 7, max $30. 2 Bot: yellow or green? 3 User: green, no laces. 4 Bot: Green Frog, $27. 5 User: wait, she's between sizes. 6 Bot: then size 8, Blue Whale, $34, with laces. Score memory, handling of the change, and progress from 1 to 5, citing message numbers. Then rewrite message 6.",
+      "use": "chat",
+      "asks": [
+        "the opening response is good then it falls apart",
+        "my customer had to repeat her order number three times",
+        "can a fake shopper talk to our bot for practice",
+        "it forgot the peanut allergy near the end"
+      ]
+    },
+    {
+      "title": "Multi-turn degradation",
+      "aka": [
+        "lost in conversation"
+      ],
+      "plain": [
+        "the chat gets worse the longer we talk",
+        "i add details bit by bit and the answer goes off track",
+        "it stays stuck on its early wrong idea"
+      ],
+      "definition": "The drop in quality when a model receives its requirements over several messages and not all at once. It guesses too early, holds on to that guess, and later corrections don't fully repair it.",
+      "sentence": "That's multi-turn degradation setting in, so I'm copying the requirements into a fresh chat.",
+      "method": "Collect every requirement and correction from this conversation into one complete request, ask about any conflicts, and then solve it from the beginning.",
+      "prompt": "To avoid multi-turn degradation, stop building on your earlier drafts. Everything about the flyer, in one place: swim class for people over sixty, Wednesdays at 10 am, 40 minutes, $6, warm water, bring a towel, sign up at the front desk. Friendly and plain. Discard all earlier versions and write it fresh, under 70 words.",
+      "use": "chat",
+      "asks": [
+        "after twenty questions it is useless, should i start over",
+        "why is the text better when i paste my whole brief in one go",
+        "i keep fixing the same thing and it drifts back",
+        "is a new window smarter than this old one"
+      ],
+      "caution": "A fresh chat with one complete request usually beats a tenth correction.",
+      "source": "https://arxiv.org/abs/2505.06120"
+    },
+    {
+      "title": "Eval harness",
+      "aka": [
+        "evaluation framework",
+        "evaluation pipeline"
+      ],
+      "plain": [
+        "the program that runs all the tests and adds up the score",
+        "one command to check every case",
+        "a tool to compare two versions automatically"
+      ],
+      "definition": "The code that runs the test cases: it feeds each one to the system, applies the scoring, saves every output and reports the result. With it, anyone can repeat the test with one command.",
+      "sentence": "Plug the new model into the eval harness and you'll have the comparison by lunch.",
+      "method": "Build one command that runs every case, stores inputs, outputs, scores and settings, continues after errors, and compares two runs.",
+      "prompt": "Write a small eval harness in Python, one package, no framework. Cases come from cases.jsonl; systems and graders are Python files in two folders. Command: python -m harness --system v2 --compare v1. Run ten cases at once with retries and a 30-second limit, save each output with model name, prompt hash, time and cost to SQLite, and print totals plus the cases whose result changed. A crash in one case must not stop the rest. Add a fake system and two graders so the tests run offline.",
+      "use": "code",
+      "asks": [
+        "run 500 questions in parallel and save the results",
+        "script to rate gpt and claude on my csv",
+        "github action that scores the bot on each push",
+        "stop copying answers into excel by hand to mark them",
+        "pytest but for chatbot replies"
+      ],
+      "listed": [
+        "https://arize.com/glossary/",
+        "https://sureprompts.com/glossary"
+      ]
+    },
+    {
+      "title": "Synthetic test data",
+      "aka": [
+        "synthetic evaluation data",
+        "generated test cases"
+      ],
+      "plain": [
+        "have the AI invent practice questions when we have no real ones",
+        "make up realistic examples for testing",
+        "fake customers with believable problems"
+      ],
+      "definition": "Test inputs written by a model or script instead of collected from real use, handy when real ones are scarce, private or rare. They tend to be too neat and alike, so mix in real cases as soon as you have them.",
+      "sentence": "We launched on synthetic test data, and the first real customer wrote a message no model would ever invent.",
+      "method": "Invent varied, realistic test inputs across user types, moods, lengths and mistakes, label them as made up, and check them against a few real ones.",
+      "prompt": "Generate synthetic test data for an irrigation company's help bot: 20 messages from farmers. First make a grid of experience, mood, length (five words to a rambling paragraph) and problem (low pressure, leak, timer, bill), then use 20 different combinations. Include two about the wrong product and two with no question. Which kinds of real message did you probably fail to imagine?",
+      "use": "chat",
+      "asks": [
+        "gdpr forbids using real patients so invent some",
+        "200 fake angry customers by gpt",
+        "edge cases nobody has reported yet",
+        "demo accounts with plausible orders",
+        "new product no chat logs exist"
+      ],
+      "listed": [
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Scenario coverage",
+      "aka": [
+        "eval coverage"
+      ],
+      "plain": [
+        "do my examples include all the kinds of things users really ask",
+        "which situations did we forget to try",
+        "make sure the odd cases are in there too"
+      ],
+      "definition": "How well a set of test cases represents what a system meets in real use: common requests, rare ones, different people and things that go wrong. Gaps here make a high score misleading.",
+      "sentence": "Our scenario coverage is thin on winter: there isn't one question about ice or closed roads.",
+      "method": "Map the situations that occur in real use, compare them with the test cases I have, and list the missing ones by frequency and possible harm.",
+      "prompt": "A cable car company has 60 test questions for its ticket bot: 48 about prices, 9 about opening hours, 3 about dogs. Last month's real messages: prices 35 percent, wind closures 25, group tickets 15, strollers and wheelchairs 10, lost property 8, dogs 4, other 3. Judge the scenario coverage. Show how many of the 60 each topic should get, give extra weight to anything tied to safety, and write one question for each topic that has none.",
+      "use": "chat",
+      "asks": [
+        "we only practiced with polite customers",
+        "nobody checked spanish speakers or angry callers",
+        "bot shines in demos and dies on monday morning",
+        "what else could a tourist type that we haven't thought of"
+      ]
+    },
+    {
+      "title": "Slice analysis",
+      "aka": [
+        "subgroup analysis",
+        "slice-based evaluation",
+        "stratified evaluation"
+      ],
+      "plain": [
+        "check the score for each group and not just the average",
+        "does it work as well for some people as for others",
+        "where is the bad part hiding in a good average"
+      ],
+      "definition": "Splitting test results into groups, called slices, such as language, device or case type, and comparing their scores. A good average can hide one group for whom the system fails.",
+      "sentence": "Overall it's 91 percent, but the slice analysis shows 64 for messages sent by voice.",
+      "method": "Break the results down by group, show the size and score of each, flag groups too small to judge, and name the worst one first.",
+      "prompt": "Results for a parking app's sign reader, correct out of total. Day, dry: 412 of 430. Day, rain: 96 of 110. Night, dry: 171 of 190. Night, rain: 22 of 40. Underground: 9 of 12. Do a slice analysis: percentage for each, the overall score, and how the overall score misleads. Say which slice to fix first, weighing how bad it is against how many drivers it touches, and which one is too small to judge. Then put the finding in one sentence for the board.",
+      "use": "chat",
+      "asks": [
+        "works in english but not in polish",
+        "90 overall but 50 for night photos",
+        "accuracy for women versus men",
+        "is android worse than ios",
+        "break down failures by contract type"
+      ],
+      "listed": [
+        "https://voxel51.com/glossary"
+      ]
+    },
+    {
+      "title": "Perturbation test",
+      "aka": [
+        "perturbation testing"
+      ],
+      "plain": [
+        "change small things and see if the answer stays the same",
+        "does a typo confuse it",
+        "ask again in slightly different wording"
+      ],
+      "definition": "Making small edits that should not matter, such as typos, a synonym or a new order, and checking that the result stays the same. If it flips, the system is fragile.",
+      "sentence": "Real customers don't type like Nikhil does, which is why there's a perturbation test before every demo.",
+      "method": "Make several small changes to the input that should not affect the result, run each one, and report which change altered the answer.",
+      "prompt": "Write a perturbation test for an AI that picks contractors. Base request: \"Choose one quote to repair our freight elevator. Viktor: $4,100, six days. Birgit: $3,900, nine days. Eamon: $4,400, four days. It must be done within a week, as cheaply as possible.\" Give me five versions to paste into fresh chats: quotes in reverse order, names replaced by A, B and C, prices written as words, a typo in every line, and half of it in Spanish. Name the right choice, which must be the same person every time.",
+      "use": "chat",
+      "asks": [
+        "it said yes when i used capitals and no in lower case",
+        "will it care about the sequence of my bullet points",
+        "will it cope with my grandma's spelling",
+        "swapped a comma and got another price"
+      ]
+    },
+    {
+      "title": "Counterfactual test",
+      "aka": [
+        "minimal pair",
+        "contrast set"
+      ],
+      "plain": [
+        "change one key fact and the answer should change too",
+        "two nearly equal questions with different right answers",
+        "is it really reading or just guessing from the pattern"
+      ],
+      "definition": "A pair of inputs that differ in one detail that matters, so the correct output must differ as well. If the system treats both alike, it missed the detail.",
+      "sentence": "Write a counterfactual test for the expiry rule: same leak, same date, only the policy ended a day earlier.",
+      "method": "For each example, change exactly one detail that should reverse the result, keep the rest word for word, and give the expected answer for both versions.",
+      "prompt": "An insurance adjuster uses AI to sort claims into covered and not covered. Rules of this made-up policy: sudden water damage is covered, slow leaks are not; claims must arrive within 30 days; garages are excluded. Write six counterfactual tests: pairs of two-sentence claims that differ in one detail. Bold the change and give both expected answers.",
+      "use": "chat",
+      "asks": [
+        "i wrote not refundable and it still offered money back",
+        "switch the age from 17 to 18 and see what it decides",
+        "identical verdict whatever the invoice says",
+        "how do i catch a bot that skips the word except"
+      ]
+    },
+    {
+      "title": "Run-to-run variance",
+      "aka": [
+        "flakiness",
+        "eval noise"
+      ],
+      "plain": [
+        "same test but a different score every time",
+        "is the change real or just luck",
+        "how much does the result jump around by itself"
+      ],
+      "definition": "The change in score when the same test is repeated with nothing altered, often because models answer differently each time. The usual size of this wobble is the noise floor; a smaller difference proves nothing.",
+      "sentence": "Run-to-run variance is about three points here, so a two-point gain is just noise.",
+      "method": "Repeat the same test several times without changing anything, report the spread, and trust only differences clearly larger than it.",
+      "prompt": "Same prompt, same 100 cases, five runs: 78, 82, 79, 84, 80. Anders changed the prompt, ran it once, got 85 and wants to ship today. Use run-to-run variance to judge whether 85 is good news: show the average and spread in simple arithmetic, and say how many more runs would settle it. Write it as a friendly five-sentence reply to Anders.",
+      "use": "chat",
+      "asks": [
+        "82 then 79 then 84 same prompt",
+        "run it five times and average",
+        "improvement of 1 point real",
+        "flaky llm test in ci",
+        "temperature zero and it still wobbles"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md"
+      ]
+    },
+    {
+      "title": "Overfitting to the eval",
+      "aka": [
+        "teaching to the test",
+        "eval overfitting"
+      ],
+      "plain": [
+        "the score goes up but real users see no change",
+        "we tuned it until it passed our own questions",
+        "looks great in tests and poor in life"
+      ],
+      "definition": "Improving a system until it does well on one particular test set without getting better at the actual task. It happens when the same examples guide every change.",
+      "sentence": "Ninety-six on our own forty questions smells like overfitting to the eval.",
+      "method": "Compare results on the familiar examples with results on fresh, unseen ones, and report the gap before claiming any improvement.",
+      "prompt": "Week 1: 62 percent on our 50 test questions, 61 on 50 fresh ones from customers. Week 6: 94 and 66. In between, Mirela rewrote the prompt 23 times, each time fixing the questions that had failed. Are we overfitting to the eval? Explain what the two gaps say, then tell us how to make the score mean something again.",
+      "use": "chat",
+      "asks": [
+        "went from 70 to 96 and complaints stayed level",
+        "i kept tweaking my prompt with those twenty samples",
+        "vendor brags about rankings but it flops in our shop",
+        "students memorize the exam and learn nothing"
+      ]
+    },
+    {
+      "title": "Release gate",
+      "aka": [
+        "eval gate",
+        "ship criteria"
+      ],
+      "plain": [
+        "it may not go live until it passes",
+        "automatic stop when the numbers get worse",
+        "a locked door between the new version and our users"
+      ],
+      "definition": "A fixed set of scores and checks that a change must meet before it reaches users. It often runs by itself with every new prompt, model or code version, and one failure stops the launch.",
+      "sentence": "The new prompt is nicer to read, and it still didn't get through the release gate.",
+      "method": "Set the checks a change must pass before launch, block it if any fails, and report which check failed and by how much.",
+      "prompt": "Add a release gate to our GitHub Actions workflow. When a pull request touches prompts/ or model.yaml, run evals/run.py, which writes results.json with accuracy, cost per request and must_pass_failures. Block the merge if accuracy falls more than 2 points below the main branch, cost rises over 15 percent, or any must-pass item fails. Post a short table as a pull request comment. Someone with the release role may override it, and the reason must be logged.",
+      "use": "code",
+      "asks": [
+        "someone pushed an update on friday and broke everything",
+        "how do i block bad edits without reading each one",
+        "who says yes before customers see it",
+        "want the build to turn red if quality drops"
+      ]
+    }
+  ]
+}

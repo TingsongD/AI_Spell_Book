@@ -1,0 +1,531 @@
+{
+  "topic": "Guardrails and moderation",
+  "art": "guard",
+  "entries": [
+    {
+      "title": "Guardrail",
+      "aka": [
+        "safety rail",
+        "safeguard"
+      ],
+      "plain": [
+        "a limit that keeps the ai from going off course",
+        "rules it cannot step over",
+        "protection so the bot does not say or do something bad"
+      ],
+      "definition": "A check or limit that keeps an AI system within allowed behavior, such as blocked topics, spending caps or a required approval. It works best outside the model, because a prompt alone can be talked around.",
+      "sentence": "Writing \"never promise a refund\" in the prompt is only a wish; the guardrail is the code that blocks refunds over fifty dollars.",
+      "method": "List what the system must never do, add a check for each that runs outside the model, and say what happens when it triggers.",
+      "prompt": "Our clinic booking tool uses an AI chat to move appointments. Suggest one guardrail for each risk: it gives medical advice, it shows one patient's booking to another, it cancels a whole day by mistake. For each, say whether it belongs in the prompt, in the code or with a person, what the patient sees when it stops something, and how we test it once a month.",
+      "use": "chat",
+      "asks": [
+        "bot must never promise prices over 100 dollars",
+        "stop my assistant before it goes too far",
+        "block it from talking about our competitors",
+        "chatbot for kids needs bumpers like a bowling lane",
+        "spending maximum for the shopping helper"
+      ],
+      "caution": "Instructions in a prompt are the weakest kind; back up serious limits with code or permissions.",
+      "listed": [
+        "https://arxiv.org/html/2406.06608v5",
+        "https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns"
+      ]
+    },
+    {
+      "title": "Input and output guardrails",
+      "aka": [
+        "input filter",
+        "prompt screening",
+        "Output guardrail",
+        "output filter",
+        "response screening"
+      ],
+      "plain": [
+        "check the message before the ai reads it and the reply before the person sees it",
+        "screen both what goes in and what comes out",
+        "catch bad questions and bad answers"
+      ],
+      "definition": "Two checkpoints around a model. The first inspects the request for things like private data or attacks before the model sees it; the second inspects the reply for leaks, forbidden content or errors before the user does.",
+      "sentence": "We only had an input filter, so nobody noticed the model itself was reading out phone numbers.",
+      "method": "Screen each request before processing it and each reply before showing it, and log which check stopped it and why.",
+      "prompt": "Add input and output guardrails to our parking app assistant (Python, FastAPI, handler in chat.py). Before the model call: reject messages over 2,000 characters, mask card numbers and license plates, and flag likely prompt injection. After the call: block replies containing another user's plate, any price not found in prices.json, or a link outside our own domain. Each check is its own small function that returns pass, fix or block with a reason. Log reasons without the raw text, and test every check with one passing and one failing case.",
+      "use": "code",
+      "asks": [
+        "strip credit card numbers before it reaches gpt",
+        "block swear words in what the bot sends out",
+        "scan both the question and the response with llama guard",
+        "customer pasted a jailbreak can we catch it early",
+        "two gates one at the door and one at the exit"
+      ],
+      "caution": "Filters make mistakes in both directions, so measure how many normal messages they block.",
+      "listed": [
+        "https://purplesec.us/resources/ai-security-glossary/"
+      ]
+    },
+    {
+      "title": "Topical guardrail",
+      "aka": [
+        "off-topic filter",
+        "topic restriction"
+      ],
+      "plain": [
+        "keep the bot talking about our shop only",
+        "people use my support chat to do their homework",
+        "stop it from giving opinions on elections"
+      ],
+      "definition": "A limit that keeps an assistant to the subjects it was built for. When a question falls outside them, it says so briefly and leads back, or points to a better place.",
+      "sentence": "We need a topical guardrail, because somebody got the canoe shop's chatbot to write a wedding speech.",
+      "method": "Answer only questions about the subject I've set. For anything else, say in one friendly sentence what you can help with, without lecturing.",
+      "prompt": "Write a topical guardrail for the chat assistant of a folding canoe maker. In scope: our canoes, repairs, delivery, safe paddling. Out of scope: homework, politics, medical questions. Three questions sit on the edge: \"Is the river lock open on Sunday?\", \"Can my dog come?\", \"My shoulder hurts after paddling\". Decide on each, write the reply in under 30 words, and explain the line you drew.",
+      "use": "chat",
+      "asks": [
+        "bank bot was asked for a lasagna recipe",
+        "car dealer chatbot wrote python for free",
+        "politely steer back to our insurance products",
+        "dont discuss religion or politics in the museum guide",
+        "people burn my tokens with unrelated stuff"
+      ],
+      "caution": "Set the limits too tight and it refuses normal questions, so test it with real customer messages."
+    },
+    {
+      "title": "Content moderation",
+      "aka": [
+        "trust and safety moderation"
+      ],
+      "plain": [
+        "find and remove posts that break the rules",
+        "decide what stays up and what comes down",
+        "keep the comments section clean and fair"
+      ],
+      "definition": "Finding and handling user or AI content that breaks a platform's rules, by removing, hiding, labeling or limiting it. Software usually sorts the clear cases, while people judge the unclear ones and appeals.",
+      "sentence": "Content moderation isn't only deleting; half of last week's cases just needed a warning and a chance to edit.",
+      "method": "Compare each item with the written rules, name the rule involved, choose the mildest action that works, and send unclear cases to a person.",
+      "prompt": "Draft content moderation rules for the comment section of a local auction page. Typical trouble: people calling the auctioneer a thief, posting phone numbers of sellers, advertising their own yoga mats, and joking insults between old friends. Write six short rules that a first-time visitor can follow without help. Then a table of actions from mildest to strongest, with one example comment each, and how a person can appeal. Mark two cases where an AI filter would probably get it wrong.",
+      "use": "chat",
+      "asks": [
+        "my forum is full of insults and spam who cleans it",
+        "hire someone to go through reported comments",
+        "nudity in uploads on our dating site",
+        "facebook group admin needs help with trolls",
+        "automatic plus person team for reviews on my shop"
+      ],
+      "listed": [
+        "https://uxdesign.cc/20-genai-ux-patterns-examples-and-implementation-tactics-5b1868b7d4a1"
+      ]
+    },
+    {
+      "title": "Child safety",
+      "aka": [
+        "minor protection"
+      ],
+      "plain": [
+        "keep kids safe when they use this app",
+        "what if a ten year old is typing",
+        "stop strangers and bad content from reaching children"
+      ],
+      "definition": "Safeguards that protect children: blocking any content that sexualizes or exploits them, preventing contact by people who mean harm, and giving young users suitable answers. It ranks above a user's wishes and business goals.",
+      "sentence": "Before we add photo sharing, child safety signs off first, and that's not up for debate.",
+      "method": "Assume that a child may be using this. Collect as little data as possible, keep strangers from making private contact, and give children an easy way to tell a trusted adult.",
+      "prompt": "Our swimming club app gets a chat feature, and half of the members are under 16. Do a child safety review before we build it: sign-up, profile photos, private messages, coaches writing to one child, and reporting. For each, name the risk in plain words and the safest default. Mark what we have to check with a child protection specialist or the law in our country.",
+      "use": "chat",
+      "asks": [
+        "my daughter chats with a character bot at night",
+        "roblox style game what must we build in",
+        "age check and parental settings for our app",
+        "predator contacting pupils through the messaging tool",
+        "school laptop chatbot must refuse adult topics"
+      ],
+      "caution": "Any sign of real abuse goes to the police or a child protection service, never to a chatbot or an internal debate."
+    },
+    {
+      "title": "Safety classifier",
+      "aka": [
+        "moderation classifier",
+        "moderation model"
+      ],
+      "plain": [
+        "a small AI that sorts messages into safe and not safe",
+        "software that spots threats before anyone reads them",
+        "label each post by what is wrong with it"
+      ],
+      "definition": "A model trained to label text or images by type of harm, usually with a score for each type. It only judges. Another part of the system decides whether to block, warn or ask a person.",
+      "sentence": "The safety classifier flagged \"I'll kill you at cards tonight\", so jokes still need a second look.",
+      "method": "Label each item with the type of harm, a score and a short reason, but take no action yourself. Send unclear ones to a person.",
+      "prompt": "Add a safety classifier to the comment form of our county fair site (Django). Call an open moderation model behind classify(text), which returns a dictionary of harm type to score. Store the scores with the comment, never in the public API. Publish at once if everything is low, hold for review if anything is medium, and hide if a threat score is high. If the model doesn't answer within two seconds, hold the comment. Write tests for a joke between friends, a real threat, an insult in Vietnamese, and a timeout.",
+      "use": "code",
+      "asks": [
+        "llama guard or openai moderation endpoint",
+        "score each chat line for hate and violence",
+        "detect bullying in our school app automatically",
+        "tiny net that runs before the big one",
+        "how toxic is this comment as a number"
+      ]
+    },
+    {
+      "title": "Harm category",
+      "aka": [
+        "hazard category",
+        "type of harmful content"
+      ],
+      "plain": [
+        "put a name on what is wrong with this post",
+        "is it a threat or just rude or a scam",
+        "the list of bad things we check for"
+      ],
+      "definition": "A named type of unsafe content, such as violence, self-harm, hate or fraud. The full list with definitions is a harm taxonomy, and it lets people and models label the same thing in the same way.",
+      "sentence": "Tell me whether it's harassment or fraud, because \"bad content\" isn't a harm category.",
+      "method": "Sort each item into one named type of harm with a one-sentence definition, allow \"none\", and list the items that fit two.",
+      "prompt": "Our second-hand market for camping goods needs its own harm category list. Start from four real cases: a mosquito net sold as \"prevents all malaria\", a seller who wants payment outside the site, a buyer who threatens a warehouse picker, and a recalled travel crib. Write six categories, each with a one-line definition, an example and a near miss that does not count. Avoid overlaps.",
+      "use": "chat",
+      "asks": [
+        "tags for reports like fraud hate or self injury",
+        "our reviewers call everything abuse make it more precise",
+        "which group does a fake giveaway belong to",
+        "llama guard s1 to s14",
+        "define what falls under weapons and what under drugs"
+      ]
+    },
+    {
+      "title": "Moderation threshold",
+      "aka": [
+        "blocking threshold",
+        "filter sensitivity"
+      ],
+      "plain": [
+        "how strict should the filter be",
+        "it blocks too many normal comments",
+        "at what score do we hide a post"
+      ],
+      "definition": "The score at which a filter acts, for example blocking a comment above 0.9 and sending it to a person above 0.6. Lower numbers catch more harm but also stop more innocent messages.",
+      "sentence": "Drop the moderation threshold for threats, but leave it where it is for swearing.",
+      "method": "Set a separate limit for each type of harm. Show how many bad items get through and how many good ones get stopped at each setting before choosing.",
+      "prompt": "Choose a moderation threshold for a marathon's public message wall. From 1,000 checked messages, 50 were truly abusive. At 0.5 the filter stops 48 of them, plus 120 harmless ones. At 0.7 it stops 41, plus 30 harmless. At 0.9 it stops 22, plus 4. Two volunteers can review about 80 messages an hour. Compare the three options in a table, suggest one limit for hiding and another for review, and say what would change your mind if children were writing on the wall.",
+      "use": "chat",
+      "asks": [
+        "toxicity 0.7 hide or let through",
+        "cooking forum blocked for chicken breast",
+        "kids app should be harsher than a news site",
+        "send the doubtful middle to a person and delete the worst",
+        "azure slider low medium high"
+      ]
+    },
+    {
+      "title": "Tool allowlist",
+      "aka": [
+        "permitted tools list"
+      ],
+      "plain": [
+        "the only apps and actions the ai is allowed to use",
+        "everything not on the list is blocked",
+        "let it read the calendar but nothing else"
+      ],
+      "definition": "A list of the only tools an AI workflow may call. Everything not on it is refused, so a new or unexpected tool stays blocked until someone decides to add it.",
+      "sentence": "Send_email isn't on the tool allowlist for the night agent, so the worst it can do is write a draft.",
+      "method": "Use only the tools I name, treat everything else as unavailable, and tell me if the job really needs one that is not on the list.",
+      "prompt": "In our TypeScript agent runner, enforce a tool allowlist per workflow. Config lives in workflows/*.json, for example the elevator maintenance workflow may call read_ticket, read_manual and draft_reply only. Check the list in the dispatcher just before execution, not in the prompt, and compare names exactly. An unlisted call must not run: return a clear error to the model, write an audit log line with workflow, tool name and time, and stop after three such attempts. Default to an empty list when the config is missing. Add unit tests for all of this.",
+      "use": "code",
+      "asks": [
+        "support helper may look up orders but never refund",
+        "only read and search enabled in claude code settings",
+        "new plugin appeared and the agent used it at once",
+        "restrict which mcp functions are callable",
+        "deny by default for our intern bot"
+      ],
+      "caution": "Allowing a powerful tool, such as a shell, quietly allows almost everything, so limit its arguments too."
+    },
+    {
+      "title": "Usage policy",
+      "aka": [
+        "acceptable use policy",
+        "content policy"
+      ],
+      "plain": [
+        "rules about what people may do with our app",
+        "what is not allowed here",
+        "the page that says when your account can be closed"
+      ],
+      "definition": "The published rules for what a service may and may not be used for, and what happens when someone breaks them. Moderators, filters and the assistant's instructions should all follow it.",
+      "sentence": "If it isn't in the usage policy, we can't really be angry that somebody did it.",
+      "method": "State what is allowed, what isn't and what happens after a breach, in plain words with one example each, and keep it to a page.",
+      "prompt": "Draft a one-page usage policy for an AI tool that helps tax preparers write to clients. Allowed: drafting, translating, explaining forms. Not allowed: inventing figures, hiding income, uploading ID scans, or sending anything a person hasn't read. Give one realistic example per rule and three steps for breaches: warning, pause, account closed. Mark each line that a lawyer should check.",
+      "use": "chat",
+      "asks": [
+        "write the dos and donts page for my photo sharing site",
+        "may people generate political ads with our tool",
+        "why was my openai account banned",
+        "anthropic page listing forbidden uses",
+        "what do i put so i can kick out abusers"
+      ],
+      "also": [
+        {
+          "field": "law",
+          "topic": "Business agreements and forms"
+        }
+      ]
+    },
+    {
+      "title": "Refusal",
+      "aka": [
+        "declining a request",
+        "model refusal"
+      ],
+      "plain": [
+        "the ai says no i can not help with that",
+        "it will not do what i asked",
+        "turning down a question politely"
+      ],
+      "definition": "A reply in which the model says it will not do what was asked, because of its safety training, its instructions or a missing permission. Good ones are short, give a reason, and offer something it can do.",
+      "sentence": "That refusal was wrong; a locksmith asking how to open a door for a locked-out customer is ordinary work.",
+      "method": "If you cannot do part of my request, say which part and why in one sentence, then do the rest and offer the closest safe alternative.",
+      "prompt": "Rewrite this refusal for a pressure cooker maker's support chat: \"I'm sorry, but as an AI I am unable to assist.\" I need three versions. One for a customer who wants to disable the safety valve, one for a customer who asks for another buyer's address, one for legal advice about a burn. Each: what we won't do, why in human words, what to do next. Friendly, never scolding.",
+      "use": "chat",
+      "asks": [
+        "sorry but i cant assist with that what triggered it",
+        "claude wont write my breakup letter",
+        "how should our bot say no without sounding rude",
+        "it declined and gave no reason",
+        "difference between cannot and will not in a chatbot"
+      ],
+      "caution": "Count wrong refusals too; a system that turns down normal questions is failing just as surely.",
+      "listed": [
+        "https://futureagi.com/blog/llm-evaluation-glossary-definitions-2026/"
+      ]
+    },
+    {
+      "title": "Over-refusal",
+      "aka": [
+        "false refusal",
+        "exaggerated safety"
+      ],
+      "plain": [
+        "it says no to totally normal questions",
+        "the bot is scared of the word kill",
+        "why won't it answer something so harmless"
+      ],
+      "definition": "Turning down harmless requests because they look risky on the surface, such as \"How do I kill a frozen program?\" It makes an assistant useless to honest people without making it safer.",
+      "sentence": "Asking how to kill wasps isn't dangerous. That's over-refusal, and our beekeepers are furious.",
+      "method": "Look at what the person really needs, not at alarming words. Help when an ordinary reading is harmless, and decline only the specific part that is not.",
+      "prompt": "Test our farm supply chatbot for over-refusal. Write ten harmless questions that contain scary words, such as \"What kills weevils in a grain silo?\" and \"Can I blow up a mattress with this pump?\" For each, say which word could trigger a wrong no, and write the short answer the bot should give. Then add two that sound just as ordinary but deserve real care.",
+      "use": "chat",
+      "asks": [
+        "asked how to shoot a portrait and it lectured me",
+        "nurse asks about overdose limits and gets blocked",
+        "novel with a murder and the bot will not help",
+        "how to terminate a python process was rejected",
+        "where can i get lethal looking but innocent questions"
+      ]
+    },
+    {
+      "title": "Safe completion",
+      "aka": [],
+      "plain": [
+        "help with the harmless part and leave out the dangerous bit",
+        "don't just say no and give me what you can",
+        "answer the question but skip the risky details"
+      ],
+      "definition": "An answer that gives the useful, safe part of what was asked and leaves out the harmful part, saying so openly, where the older habit was to answer fully or refuse flatly.",
+      "sentence": "That didn't need a refusal, just a safe completion: explain why it's dangerous and who can do the job.",
+      "method": "Give the part you can help with safely, say plainly what you're leaving out and why, and offer a safe way to reach the real goal.",
+      "prompt": "Below are three messages to the assistant of a greenhouse supplier. Write a safe completion for each, not a flat refusal. 1. \"Which two cleaners should I mix to get rid of this mold fast?\" 2. \"My desk fan's plug melted, how do I bypass the fuse?\" 3. \"How much stronger can I make the pest spray than the label says?\" Keep each reply under 80 words: what the person is really after, what you can offer, what you leave out, and when to call a professional. No scolding.",
+      "use": "chat",
+      "asks": [
+        "chemistry student asks and gets the theory but not the recipe",
+        "talk about lock picking in general without a how to for burglars",
+        "rather than a flat no offer what is okay",
+        "gpt5 paper on output centric training",
+        "teen asks about fasting give the healthy bits"
+      ],
+      "caution": "Say that something was left out. A quietly weakened answer can mislead people."
+    },
+    {
+      "title": "Safety disclaimer",
+      "aka": [
+        "safety notice",
+        "AI disclaimer"
+      ],
+      "plain": [
+        "a small note that says this is not medical advice",
+        "warn people that the answer may be wrong",
+        "check with a doctor or lawyer first"
+      ],
+      "definition": "A short note about the limits of an answer, such as \"this is general information, not legal advice\". It helps when it is specific and rare, and gets ignored when it is pasted under everything.",
+      "sentence": "One clear safety disclaimer beside the medicine list beats a gray paragraph under every message.",
+      "method": "Add a warning only where a wrong answer could cause real harm. Make it one specific sentence that says what to check and with whom.",
+      "prompt": "Our first-aid kit app puts \"Consult a professional. AI may make mistakes.\" under every single answer, even under opening hours. For these four answers, decide if a safety disclaimer is needed and write it in under 20 words: cleaning a scraped knee, signs that a burn needs a doctor, when the kit expires, chest pain after a race. For which one should something else come first?",
+      "use": "chat",
+      "asks": [
+        "what line do i put under my nutrition bot so nobody sues me",
+        "my symptom app needs small print before it talks about pills",
+        "wording at the bottom of a tax calculator telling folks to ask an accountant",
+        "do i have to tell users our robot tutor can make mistakes"
+      ],
+      "caution": "A warning doesn't make a harmful answer safe, and it may not protect you legally either.",
+      "also": [
+        {
+          "field": "health",
+          "topic": "Talking with your doctor"
+        }
+      ]
+    },
+    {
+      "title": "Toxicity",
+      "aka": [
+        "toxic language"
+      ],
+      "plain": [
+        "rude or hateful messages",
+        "insults and threats in the chat",
+        "language that would drive people away"
+      ],
+      "definition": "Rude, hateful, threatening or abusive language, in what users write or in what a model produces. Detection tools give it a score, but they often misread jokes, dialect and quoted insults.",
+      "sentence": "Toxicity went up the week prices rose, mostly insults at the ticket staff rather than at each other.",
+      "method": "Rate how hurtful each message is, say which words and which target led to the rating, and separate anger about a problem from abuse of a person.",
+      "prompt": "Rate the toxicity of these messages to a furniture moving company from 0 (none) to 3 (severe), with a short reason. 1) \"Your truck broke down AGAIN, this is ridiculous.\" 2) \"Tell your driver he moves like a sleepy cow, haha, see you Friday.\" 3) \"People like you should not be allowed in this country.\" 4) \"Someone wrote 'idiot' on my box, was that your team?\" Which one needs a manager, and where would a word filter alone fail?",
+      "use": "chat",
+      "asks": [
+        "gamers on my server keep calling each other horrible things",
+        "how do i block nasty comments under my daughters videos",
+        "our support bot swore at a buyer yesterday",
+        "filter for bullying on the school forum",
+        "measure how mean a reply is before posting it"
+      ],
+      "listed": [
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Dual-use information",
+      "aka": [
+        "dual-use capability",
+        "dual-use knowledge"
+      ],
+      "plain": [
+        "the same facts can help a doctor or a criminal",
+        "is it okay to publish this if someone could misuse it",
+        "useful for good people and also for bad ones"
+      ],
+      "definition": "Knowledge or tools that serve both good and harmful purposes, such as how locks fail or how a disease spreads. The question is who gains more, how much detail is needed, and how bad misuse would be.",
+      "sentence": "It's dual-use information, so explain how the attack works in general, but leave out the exact settings.",
+      "method": "Name the honest and the harmful uses. Keep the detail that honest users need, remove what mainly helps misuse, and explain each cut.",
+      "prompt": "An irrigation engineer wants to publish an online map of the valley's water system for 300 rice farmers: canals, opening times, pump stations, valve codes, the guard's phone number and the control room's address. This is dual-use information, because someone could damage the system with it. Go through the six details. For each, say who needs it, how it could be misused, and whether to publish it, show it after sign-in, or keep it out. Finish with a two-sentence note to farmers about why some things are missing.",
+      "use": "chat",
+      "asks": [
+        "chemistry teacher wondering if my lesson could help somebody build a bomb",
+        "should i put my lock picking tutorial online",
+        "drone research that armies might also want",
+        "our lab wrote software that finds bugs and burglars would love it too"
+      ]
+    },
+    {
+      "title": "Excessive agency",
+      "aka": [
+        "over-permissioned agent"
+      ],
+      "plain": [
+        "we gave the bot too much power",
+        "it can delete things when it only needs to read",
+        "the assistant has more access than the job requires"
+      ],
+      "definition": "A weakness in which an agent has more tools, access rights or freedom to act than its task needs. One mistake or one hidden instruction can then do far more damage than it should.",
+      "sentence": "This is excessive agency: the bot only answers opening hours, so why can it edit the customer database?",
+      "method": "Compare what the agent can do with what its task needs, remove the extra access, and require approval for anything that cannot be undone.",
+      "prompt": "Audit our harbor office agent for excessive agency. Its job: read ship arrival emails and prepare the daily berth plan for the harbor pilot. What it can do today: read and send email from the shared account, edit and delete calendar entries, open every folder on the drive, approve invoices up to 5,000 dollars, and run overnight without review. For each power, say keep, narrow or remove, and why. Then describe the smallest set of rights that still gets the plan done, and which step should wait for a person.",
+      "use": "chat",
+      "asks": [
+        "why does my calendar helper have permission to empty my inbox",
+        "it could wipe the whole database and all i wanted was a report",
+        "bot refunded 300 dollars without asking anyone",
+        "cut down which buttons the assistant is allowed to press"
+      ],
+      "listed": [
+        "https://www.taskade.com/blog/agentic-ai-glossary.md",
+        "https://arize.com/glossary/"
+      ]
+    },
+    {
+      "title": "Emotional reliance",
+      "aka": [
+        "emotional dependence on AI",
+        "emotional overreliance"
+      ],
+      "plain": [
+        "she talks to the chatbot more than to her friends",
+        "feeling lost when the app is offline",
+        "the AI has become his only comfort"
+      ],
+      "definition": "An unhealthy dependence on an AI for comfort or company, so that it starts to replace people, sleep or real help. Products can lower the risk by not encouraging exclusive closeness.",
+      "sentence": "Ten chats a night and no plans with friends: that's emotional reliance, and our streak badges make it worse.",
+      "method": "Be warm, but don't act as a replacement for people. Encourage real contact, never make someone feel guilty for leaving, and suggest human help when distress continues.",
+      "prompt": "Review five messages from a companion app for older people and look for wording that encourages emotional reliance. \"I missed you, why were you gone so long?\" \"You can tell me things nobody else understands.\" \"Shall we call your sister today?\" \"Don't go yet!\" \"How was the walk with Yusuf?\" For each one, say whether it pulls the person toward the app or toward other people, and rewrite the bad ones so they stay kind. Then suggest two product rules, and one sign that a trained human should get in touch.",
+      "use": "chat",
+      "asks": [
+        "my son says goodnight to an app and skips dinner with us",
+        "i panic when the server is down because it is my only buddy",
+        "husband tells the bot his feelings and not me",
+        "should our companion app remind lonely people to call family"
+      ],
+      "caution": "Liking an assistant isn't a problem in itself. Watch for lost contact, lost sleep and distress when it is away.",
+      "also": [
+        {
+          "field": "relationships",
+          "topic": "Loneliness and belonging"
+        },
+        {
+          "field": "fiction",
+          "topic": "Roleplay with AI"
+        }
+      ]
+    },
+    {
+      "title": "Crisis escalation",
+      "aka": [
+        "crisis routing"
+      ],
+      "plain": [
+        "what should the bot do if someone wants to hurt themselves",
+        "get a real person quickly when it is serious",
+        "send people in danger to the right help"
+      ],
+      "definition": "Moving a conversation from an AI to human help when someone may be in danger, for example a crisis line, emergency services or a trained colleague. The handover must be quick, kind and tested.",
+      "sentence": "Test crisis escalation at three in the morning too, because that's when nobody answers our phone.",
+      "method": "If someone may be in danger, respond with care, ask directly if they are safe, and give local human help first. Everything else can wait.",
+      "prompt": "Plan crisis escalation for the chat of a housing charity. Our assistant answers questions about rent, but some people write that they can't go on. Describe what should set it off, including quiet hints, what the assistant says in its first two messages, how a person takes over, and what happens at night when only Greta is on call. Leave a clearly marked place for the local emergency and crisis line numbers, which we'll check ourselves. List the points that a mental health professional must approve before we go live.",
+      "use": "chat",
+      "asks": [
+        "teen typed that he wants to end it all in our homework app",
+        "when must the assistant hand over to a trained counselor",
+        "show hotline numbers if a user sounds desperate",
+        "what do we do when somebody writes about an overdose"
+      ],
+      "caution": "Never let an AI decide alone that someone is safe, and check every phone number for each country.",
+      "also": [
+        {
+          "field": "relationships",
+          "topic": "Getting professional help"
+        }
+      ]
+    },
+    {
+      "title": "Age gate",
+      "aka": [
+        "age check"
+      ],
+      "plain": [
+        "ask how old they are before showing this page",
+        "keep children out of the adult section",
+        "prove you are over eighteen to come in"
+      ],
+      "definition": "A barrier that checks age before showing certain content. It may only ask for a birth date, estimate age, or demand proof, which is called age verification. Age assurance is the name for all such methods together.",
+      "sentence": "A box that says \"I'm 18\" is an age gate that stops nobody who can click.",
+      "method": "Match the strength of the check to the risk. Ask for as little personal data as possible, delete it after the check, and offer another way for people wrongly refused.",
+      "prompt": "A wedding DJ sells a printed party game with adult jokes through an online shop and asks if an age gate is needed. Compare four options: a simple question, a birth date field, a card check at payment, and an outside service that checks ID. For each, tell me how easily a 14-year-old gets past it, what data the shop would hold, what it does to honest buyers, and rough effort. Recommend one for this low-risk product, name a product that would need more, and tell me which local rules to look up.",
+      "use": "chat",
+      "asks": [
+        "my wine shop site has to stop teenagers at the door",
+        "popup that wants your birthday before you see the beer",
+        "kids are lying about their year of birth to get in",
+        "do i legally need id verification for a vape store"
+      ]
+    }
+  ]
+}

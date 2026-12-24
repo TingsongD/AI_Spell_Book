@@ -1,0 +1,999 @@
+{
+  "topic": "Spreadsheet basics",
+  "art": "grid",
+  "entries": [
+    {
+      "title": "Workbook and worksheet",
+      "aka": [
+        "Workbook",
+        "Worksheet",
+        "Spreadsheet file",
+        "Sheet tab"
+      ],
+      "plain": [
+        "the whole file and the separate pages inside it",
+        "the little pages along the bottom of my excel file"
+      ],
+      "definition": "A workbook is the whole spreadsheet file; a worksheet is one page of cells inside it, opened from a tab at the bottom. One workbook can hold many worksheets that read from each other.",
+      "sentence": "Send me the whole workbook, not just the worksheet you changed, or the totals will point at nothing.",
+      "method": "Organize the file so that each page has one job and a clear name, and list the pages in the order they should be read.",
+      "prompt": "I rent out wool blankets and camping stoves at a campground, and I keep one spreadsheet file per month: 18 files so far, all with the same columns. Should this become one workbook and worksheet tabs per month, or a single worksheet with a month column? Compare both for yearly totals, finding one customer, and copying mistakes. Recommend one, then give me the steps to bring the old files across.",
+      "use": "chat",
+      "asks": [
+        "one document per month or all months together",
+        "i have 14 copies called budget final",
+        "how do i add another page for next year",
+        "where did my other grid go after i clicked down there"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary",
+        "https://www.coursera.org/collections/excel-terms"
+      ]
+    },
+    {
+      "title": "Cell reference",
+      "aka": [
+        "Cell address",
+        "A1 notation"
+      ],
+      "plain": [
+        "the letter and number that name one box in the grid",
+        "how to point a formula at a particular square"
+      ],
+      "definition": "The name of one box in the grid, made of its column letter and row number, such as B7. A formula that uses it reads whatever is in that box, so the result updates when the box changes.",
+      "sentence": "Give me the cell reference, not \"the yellow one near the top\", and I'll find the mistake in a minute.",
+      "method": "Name the exact cell for every value you mention or use, and point formulas at cells instead of typing the numbers into them.",
+      "prompt": "Explain what a cell reference is to my father, who adds up his food truck sales by hand. Use this sheet: A1 Item, B1 Price, C1 Sold, D1 Sales; row 2 Fish taco, 4.50, 62. Show what goes in D2, what happens when he changes B2 to 5.00, and why typing 279 into D2 would be worse. Short sentences, no other functions.",
+      "use": "chat",
+      "asks": [
+        "what does b7 mean in my sister's budget",
+        "type a box name so the price changes by itself",
+        "my sum looks at the wrong square",
+        "how do i tell someone where exactly to look in the file"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary",
+        "https://www.coursera.org/collections/excel-terms"
+      ]
+    },
+    {
+      "title": "Cell range",
+      "aka": [
+        "Range",
+        "Range of cells"
+      ],
+      "plain": [
+        "a group of boxes from one corner to the other",
+        "everything between this square and that square"
+      ],
+      "definition": "A rectangular group of cells used together, written as its top-left and bottom-right corners with a colon between, such as A2:D100. Functions like SUM and COUNT take one, so you need not list every cell.",
+      "sentence": "Your cell range stops at row 80, so the last two weeks of orders never made it into the average.",
+      "method": "State the exact block of cells each formula covers, check that it includes the last row of data, and leave out headings and totals.",
+      "prompt": "I log daily rain for our community garden: dates run from A2 to A366 and millimeters from B2 to B366. I want June's total, the wettest day, and the number of dry days. Write one formula for each, spell out the cell range it uses, and tell me what to change when I add next year's rows underneath. The formulas should work in both Excel and Google Sheets.",
+      "use": "chat",
+      "asks": [
+        "add up the whole column but not the title",
+        "how to write from a2 down to d100",
+        "formula misses the last ten lines i typed",
+        "pick several numbers at once and use them together"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary",
+        "https://jack2000-dev.github.io/DAB/glossary/"
+      ]
+    },
+    {
+      "title": "Cross-sheet reference",
+      "aka": [
+        "Sheet reference",
+        "Reference to another tab"
+      ],
+      "plain": [
+        "a formula that reads a number from another tab",
+        "add up the same box on twelve monthly pages"
+      ],
+      "definition": "A formula that reads cells from a different tab of the same file, written with the tab name and an exclamation mark, such as =Rates!B2. In Excel, =SUM(Jan:Dec!B5) adds the same cell across a run of tabs.",
+      "sentence": "Use a cross-sheet reference to the Rates tab, so when the fee changes we edit one cell and not nine pages.",
+      "method": "Pull shared values from the sheet where they live instead of retyping them, and put quotes around sheet names that contain spaces.",
+      "prompt": "My Excel file has a tab for each month, Jan to Dec in order, and a Summary tab. Every month's boat fuel cost sits in F20. Write three formulas for Summary: March alone, the whole year with one cross-sheet reference that spans all twelve tabs, and the yearly total in Google Sheets, where that spanning trick does not work. What breaks if I drag the Nov tab to the right of Dec?",
+      "use": "chat",
+      "asks": [
+        "january has the rent and the summary needs it",
+        "total of every month in one place",
+        "how do i stop retyping figures from the other page",
+        "my overview does not change when i edit march"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary"
+      ]
+    },
+    {
+      "title": "External link",
+      "aka": [
+        "External reference",
+        "Workbook link",
+        "Link to another workbook"
+      ],
+      "plain": [
+        "a formula that reads a number from a different file",
+        "a cell in this file that depends on another file somewhere else"
+      ],
+      "definition": "A formula that pulls a value from another file, such as =[Prices.xlsx]List!$B$4 in Excel or IMPORTRANGE in Google Sheets. It saves retyping, but the value can go stale or break if that file is moved or not shared.",
+      "sentence": "There's an external link to Renzo's price list in here, so don't rename his file until the quote goes out.",
+      "method": "List every value that comes from another file, show which file and cell it comes from, and warn me before one of those sources changes.",
+      "prompt": "A two-person print shop quotes jobs from an Excel workbook that reads paper prices through an external link to a file on the owner's laptop. When the laptop is off, quotes still open but may show last month's prices. Explain how to tell when the values were last refreshed. Then compare three safer setups, copied values with a date, a shared online sheet, or a price tab inside the same file, and recommend one for people with no IT support.",
+      "use": "chat",
+      "asks": [
+        "excel asks me to update something each time i open it",
+        "pull the price from my partner's list into mine",
+        "coworker opened my budget and saw old numbers",
+        "is it safe to email a sheet that reads from the server"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary"
+      ]
+    },
+    {
+      "title": "Broken workbook link",
+      "aka": [
+        "Broken external link",
+        "Dead workbook link"
+      ],
+      "plain": [
+        "my file still points to another file that was moved or deleted",
+        "a warning that says the source cannot be found"
+      ],
+      "definition": "A formula that still points to a file, tab or folder that has been moved, renamed or deleted. The cell may show an error, or quietly keep its last saved value, which is harder to notice.",
+      "sentence": "That warning at startup is a broken workbook link, probably to the 2023 price file we archived.",
+      "method": "Find every formula that points to a missing file or sheet, list the cell and old path, and suggest a new source or a fixed value for each.",
+      "prompt": "Excel warns me about links every time I open accounts_2026.xlsx, and I suspect a broken workbook link to a folder that went away with our old server. Give me a step-by-step hunt: the workbook links list first, then a search of formulas for .xls, then named ranges, conditional formatting, data validation and charts. For each place, say what I will see and how to repoint it or keep only the value. Make me save a copy first.",
+      "use": "chat",
+      "asks": [
+        "popup says some sources could not be updated",
+        "old laptop died and the budget complains at startup",
+        "changed the directory name and now half the numbers are errors",
+        "how do i find where it still reads last year's version"
+      ]
+    },
+    {
+      "title": "Header row",
+      "aka": [
+        "Column headers",
+        "Column headings"
+      ],
+      "plain": [
+        "the top line that names each column",
+        "give every column a title in the first line"
+      ],
+      "definition": "The single top row that names each column. Sorting, filtering, pivot tables and imports all rely on it to know what each field is, so every name should be unique, short and filled in.",
+      "sentence": "Row 3 is the real header row, so delete the logo and the blank line above it before you import.",
+      "method": "Keep one row of names at the top, make each name short and unique, and put units in the name where they matter.",
+      "prompt": "Turn the two-line heading of a bridge inspector's sheet into one header row that survives a CSV import. Row 1 reads: Bridge, blank, Crack, blank, Date. Row 2 reads: name, no., width, length, blank. Widths and lengths are in millimeters. Use lower case, no spaces, and units in the name. Then list what each name means, for my notes tab.",
+      "use": "chat",
+      "asks": [
+        "sorting moved my titles into the middle of the list",
+        "the program wants to know if my data has titles",
+        "two lines of labels and the upload went wrong",
+        "what should i call the fields so i remember in a year"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary",
+        "https://support.microsoft.com/en-gb/excel/guidelines-for-organizing-and-formatting-data-on-a-worksheet"
+      ]
+    },
+    {
+      "title": "Total row",
+      "aka": [
+        "Totals row",
+        "Grand total row"
+      ],
+      "plain": [
+        "the line at the bottom that adds everything up",
+        "keep the sum apart from the list so it is not counted twice"
+      ],
+      "definition": "A row that sums the columns of a table. It belongs apart from the records, for instance above them or in the table's own total feature, so that nobody sorts it into the data or counts it twice.",
+      "sentence": "Your average is off because the total row got sorted into the middle and treated like a customer.",
+      "method": "Keep the sums visually and physically separate from the records, use a function that ignores other subtotals, and make the range include new rows.",
+      "prompt": "My scrap metal sheet has the date in A, metal in B, kilos in C and dollars in D, from row 2 to row 310, and grows by about ten rows a week. Where should the total row go so that I never have to move it or count it twice? Write formulas for kilos, dollars and average price per kilo that also respect a filter, and explain why you chose SUBTOTAL or SUM.",
+      "use": "chat",
+      "asks": [
+        "my chart has one giant bar that dwarfs the rest",
+        "answer came out exactly double",
+        "where should i put the final amount on an invoice list",
+        "typed new lines and the bottom figure did not change"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary"
+      ]
+    },
+    {
+      "title": "Spreadsheet table",
+      "aka": [
+        "Excel table",
+        "Table object",
+        "Format as table"
+      ],
+      "plain": [
+        "turn my block of data into something that grows by itself",
+        "a named list that copies its formulas down when i add a line"
+      ],
+      "definition": "A data range turned into a named object. In Excel it grows as you add rows, carries formulas and formatting along, and can be used by name in other formulas. Google Sheets has a similar feature, also called tables.",
+      "sentence": "Press Ctrl+T to make it a spreadsheet table, and the chart will pick up March without you touching it.",
+      "method": "Turn the data range into a named table, so that new rows are picked up by every formula, chart and summary that uses it.",
+      "prompt": "Every Monday I add about 40 rows to a repair log in Excel, then spend ten minutes stretching formulas, borders and the chart range. Walk me through turning A1:G612 into a spreadsheet table named Repairs. Say what to check first (blank headings, merged cells, an old total row), what will look different, and how to paste next week's rows so that they land inside it.",
+      "use": "chat",
+      "asks": [
+        "each time i type another order i must stretch the math",
+        "colors and sums stop at the old last entry",
+        "chart ignores the newest week",
+        "how do i give my list a name and little arrows on top"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary",
+        "https://assets.datacamp.com/production/repositories/6317/datasets/2cfd3e0b6dcc39fc26f0f7823173d6e082e56031/Data%20Preparation%20in%20Excel%20-%20Course%20Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Structured reference",
+      "aka": [
+        "Table reference",
+        "Structured table reference"
+      ],
+      "plain": [
+        "formulas that use the column's name instead of letters",
+        "write price times quantity with real words in it"
+      ],
+      "definition": "A formula that points to a table column by name, such as =SUM(Sales[Amount]), instead of by cell letters. It is easier to read, and it keeps covering the whole column as rows are added.",
+      "sentence": "Switch that to a structured reference, because Jobs[Hours] tells me more at midnight than $H$2:$H$487.",
+      "method": "Refer to table columns by their names instead of by cell addresses, so that the formula reads clearly and follows new rows.",
+      "prompt": "Rewrite these Excel formulas in structured reference style for a table named Fittings, an optician's list with the columns Frame, Lens, Cost, Price and Fitted in A to E, rows 2 to 410:\n=SUM(D2:D410)\n=D2-C2, filled down\n=SUMIFS(D2:D410,B2:B410,\"Progressive\")\n=COUNTIF(E2:E410,\"Yes\")/ROWS(E2:E410)\nPut old and new side by side, and explain when I need the @ sign.",
+      "use": "chat",
+      "asks": [
+        "i can never remember what column q was",
+        "the math looks like gibberish with d2 and f2",
+        "want the sum to read like a sentence",
+        "someone inserted a field and i cannot tell if it still works"
+      ]
+    },
+    {
+      "title": "Rectangular data layout",
+      "aka": [
+        "Make it a rectangle",
+        "Keep it rectangular",
+        "Contiguous data range"
+      ],
+      "plain": [
+        "one solid block of data with no gaps or notes around it",
+        "every line is a record and every column is one detail"
+      ],
+      "definition": "One unbroken block of data: a single header row, one record per row, one field per column, and no blank rows, side notes or second tables in between. Software can then read the whole thing correctly.",
+      "sentence": "Put the survey into a rectangular data layout first; right now there are four little islands and a sketch on one sheet.",
+      "method": "Rearrange the data into one solid block with a single header row, one record per row, and notes and totals moved elsewhere.",
+      "prompt": "Turn this into a rectangular data layout that I can filter. A community garden volunteer typed it with the title \"Plot visits\", then \"Week 1\" above three lines (Colette, plot 4, 2 hours; Mateo, plot 9, 1 hour; Colette, plot 4, 3 hours), a blank line, \"Week 2\" above two lines (Mateo, plot 9, 2 hours; Wanjiru, plot 2, half an hour), and \"ask about the hose\" in the margin. Return a CSV block, and tell me where the hose note should go.",
+      "use": "chat",
+      "asks": [
+        "three little lists side by side and a map drawn next to them",
+        "program only reads half of what i typed",
+        "remarks in the margin mess up the upload",
+        "empty line between each week stops the sort"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary",
+        "https://support.microsoft.com/en-gb/excel/guidelines-for-organizing-and-formatting-data-on-a-worksheet"
+      ]
+    },
+    {
+      "title": "Merged cells",
+      "aka": [
+        "Merge and center",
+        "Merging cells"
+      ],
+      "plain": [
+        "several boxes joined into one big box for looks",
+        "one wide box across the top that stops me from sorting"
+      ],
+      "definition": "Several cells joined into one large cell, usually to center a heading or label a group. Only the top-left value survives, and sorting, filtering, copying and pivot tables often stop working properly.",
+      "sentence": "Whoever made this used merged cells for the region names, so the filter finds one row where there should be twelve.",
+      "method": "Split any joined cells, fill the value into every row it applied to, and keep headings centered without joining columns.",
+      "prompt": "The schedule I inherited from another stage hand has merged cells: each theater name in column A spans six to ten shifts beside it, 214 shifts in all. I need to sort by start time and count shifts per theater. Give me the clicks to unmerge in Excel and in Google Sheets, a quick way to fill the name into every empty row under it, and a check that proves no shift was lost.",
+      "use": "chat",
+      "asks": [
+        "excel says they must all be the same size before i can order them",
+        "paste does not fit the selection",
+        "title spans four columns and now i cannot pick just one",
+        "search only shows the first person of each team"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary",
+        "https://www.coursera.org/collections/excel-terms"
+      ]
+    },
+    {
+      "title": "Center across selection",
+      "aka": [],
+      "plain": [
+        "put a title in the middle of several columns without joining them",
+        "looks like one wide heading but the boxes underneath stay separate"
+      ],
+      "definition": "An Excel alignment setting that centers a title over several columns while leaving the cells separate. It looks like merging but does not block sorting, filtering or selecting a single column.",
+      "sentence": "Use center across selection for the quarter headings, and you can still select one column without grabbing all three.",
+      "method": "Center headings over their columns with an alignment setting instead of joining cells, so that the columns underneath stay independent.",
+      "prompt": "I prepare tax summaries in which \"Income\" sits over columns B to D and \"Expenses\" over E to H. A colleague merged those cells, and now I cannot select column C on its own. Show me how to get the same look in Excel with center across selection, including where it hides in the Format Cells window. Then give the closest workaround in Google Sheets, which has no such setting.",
+      "use": "chat",
+      "asks": [
+        "want a nice heading over four months but still be able to sort",
+        "how to line up the report name with the figures below",
+        "boss likes it pretty and i need it to work",
+        "alternative to that big button that breaks my sheet"
+      ],
+      "caution": "It works across columns only; there is no matching setting for centering a label down several rows.",
+      "source": "https://kb.wisc.edu/saferbadgers/119089"
+    },
+    {
+      "title": "Freeze panes",
+      "aka": [
+        "Freeze rows",
+        "Freeze the header",
+        "Lock the top row"
+      ],
+      "plain": [
+        "keep the titles visible while i scroll down",
+        "make the first column stay put when i move sideways"
+      ],
+      "definition": "A view setting that keeps chosen rows or columns in place while the rest of the sheet scrolls. You never lose the headings in a long or wide table, and nothing in the data changes.",
+      "sentence": "Freeze panes under the header and after the name column, or by row 200 nobody knows whose hours these are.",
+      "method": "Keep the heading row and the label column fixed on screen while the rest of the sheet scrolls, without changing any data.",
+      "prompt": "Write a short Python script with openpyxl that opens schedule.xlsx and uses freeze panes on every sheet so that the top two rows and the first column stay visible. Skip sheets with fewer than 30 rows, print the names of the ones you changed, and save the result as schedule_frozen.xlsx so the original stays untouched.",
+      "use": "code",
+      "asks": [
+        "by line 300 i forget which figure is which",
+        "names disappear when i go right to see december",
+        "top part should stick on my phone",
+        "how to keep two lines stuck and the others moving"
+      ]
+    },
+    {
+      "title": "Hidden rows and columns",
+      "aka": [
+        "Hidden column",
+        "Hidden rows"
+      ],
+      "plain": [
+        "parts of a file that are there but out of sight",
+        "numbers you cannot see that are still being added"
+      ],
+      "definition": "Rows, columns or whole sheets kept out of view without being deleted. Most formulas still count them, and anyone who gets the file can bring them back, so hiding is tidying, not privacy.",
+      "sentence": "Check for hidden rows and columns before you email that quote, because our cost price was in column F last time.",
+      "method": "List every hidden row, column and sheet, say what each contains and which formulas use it, and ask before deleting anything.",
+      "prompt": "Before I send a ladder price list to a customer, give me a checklist for hidden rows and columns in Excel: how to spot skipped letters and numbers, show everything at once, find hidden sheets and the \"very hidden\" kind, and run the document inspector. Then explain why a PDF or a fresh copy with only the needed cells is safer than hiding my cost column again.",
+      "use": "chat",
+      "asks": [
+        "letters at the top jump from d to g",
+        "sent the price list and they found our margin",
+        "total is bigger than the lines on my screen",
+        "where is the secret page my coworker mentioned"
+      ],
+      "listed": [
+        "https://www.stl-training.co.uk/download/forum/40296_FAST-Standard-02c-July-2019.pdf"
+      ]
+    },
+    {
+      "title": "Row and column grouping",
+      "aka": [
+        "Collapsible rows",
+        "Grouped rows",
+        "Outline"
+      ],
+      "plain": [
+        "fold the detail away behind a little plus sign",
+        "show only the totals and open the rest when needed"
+      ],
+      "definition": "A feature that folds detail rows or columns under a small plus sign, so readers see the totals first and open the detail when they want it. Unlike plain hiding, the sign shows that something is there.",
+      "sentence": "Put row and column grouping on the months, so the director sees four quarters and can still open March.",
+      "method": "Fold detail rows under their subtotal and detail columns under their period, collapsed by default, so that readers meet the totals first.",
+      "prompt": "A community kitchen's yearly budget has eight categories, each with eleven detail lines followed by a subtotal, and twelve month columns with a total after each quarter. Explain how to set up row and column grouping in Google Sheets so that the file opens with only the eight subtotals and four quarters showing. Should the plus sign sit above or below the detail, and what will a printed copy show while the groups are collapsed?",
+      "use": "chat",
+      "asks": [
+        "report is 400 lines and the director wants 10",
+        "make months tuck under each quarter",
+        "want to click something to expand the wages part",
+        "clean way to keep the working lines but not display them"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary"
+      ]
+    },
+    {
+      "title": "Banded rows",
+      "aka": [
+        "Zebra striping",
+        "Alternating row colors",
+        "Striped rows"
+      ],
+      "plain": [
+        "light shading on every other line",
+        "stripes that help my eye stay on the same line"
+      ],
+      "definition": "Light shading on every other row of a table, meant to help the eye follow one line across many columns. Built-in versions keep the pattern right after sorting; stripes painted by hand do not.",
+      "sentence": "Add banded rows to the parts list, very pale, and take out those heavy black borders.",
+      "method": "Shade alternate rows very lightly, keep the text contrast high, and make the pattern survive sorting and filtering.",
+      "prompt": "Our harbor pilots' fuel log is 14 columns wide, printed in black and white, and read on a rocking boat. Would banded rows help, or is more space between lines better? Give me settings for a pale version that survives sorting and a cheap printer, one alternative with a thin line after every fifth row, and a five-minute reading test for my three pilots.",
+      "use": "chat",
+      "asks": [
+        "i keep reading the wrong person's hours across a wide page",
+        "gray and white like old printer paper",
+        "colors get jumbled after i sort",
+        "make the price list easier to follow with a finger"
+      ],
+      "caution": "Studies found small or mixed gains in speed and accuracy, though many readers prefer the look, so keep the shading very light.",
+      "evidence": "C",
+      "source": "https://alistapart.com/article/zebrastripingmoredataforthecase/"
+    },
+    {
+      "title": "Sheet protection",
+      "aka": [
+        "Worksheet protection",
+        "Protected sheet",
+        "Locked cells"
+      ],
+      "plain": [
+        "stop people from typing over my formulas",
+        "let others fill in some boxes but not the rest"
+      ],
+      "definition": "A setting that locks chosen cells against edits while leaving others open, so formulas are not typed over by accident. In Excel every cell starts out marked as locked, but the lock works only once protection is switched on.",
+      "sentence": "Turn on sheet protection before the clinic gets it, and leave only the blue cells open for typing.",
+      "method": "Lock formulas and headings, leave input cells open and clearly marked, and tell users what they can and cannot change.",
+      "prompt": "Seven branch offices fill in my expenses template, and every month at least one of them kills a formula. Explain how to set up sheet protection in Excel so that only B5:B20 can be typed in and the Tab key jumps between those cells. Include the step people forget, unlocking the input cells first. Then tell me honestly what this does not protect against.",
+      "use": "chat",
+      "asks": [
+        "temps keep deleting the sum",
+        "share the timesheet but only the white squares can change",
+        "someone overwrote the tax percentage again",
+        "how do i make part of a page read only"
+      ],
+      "caution": "Sheet protection prevents accidents, not snooping; it is weak security for confidential data.",
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary",
+        "https://assets.datacamp.com/production/repositories/6317/datasets/2cfd3e0b6dcc39fc26f0f7823173d6e082e56031/Data%20Preparation%20in%20Excel%20-%20Course%20Glossary.pdf"
+      ]
+    },
+    {
+      "title": "Input cell",
+      "aka": [
+        "Assumption cell",
+        "Parameter cell",
+        "Driver cell"
+      ],
+      "plain": [
+        "one marked box where you type a value and everything uses it",
+        "change the percentage in a single place"
+      ],
+      "definition": "A clearly marked cell where a value, such as a tax rate or a price, is typed once and read by every formula that needs it. Change it there and the whole sheet follows.",
+      "sentence": "Put the fuel price in an input cell at the top, then we can argue about it without rewriting anything.",
+      "method": "Move every typed-in rate or assumption to its own labeled, colored cell with units, and make all formulas read it from there.",
+      "prompt": "These formulas have numbers baked in: =C5*1.0825, =C9*1.0825+12, =D5*0.15 and =(E5+12)*1.0825. The 1.0825 adds 8.25% sales tax, 12 is the delivery charge in dollars, and 0.15 is the deposit. Rebuild them with one input cell per assumption in B1 to B3, each with a label and unit. Then count how many edits a tax change needs before and after.",
+      "use": "chat",
+      "asks": [
+        "sales tax went up and i had to fix 60 formulas",
+        "what if i try 3 instead of 2 all over the file",
+        "where do i change the hourly wage",
+        "same number typed in ten spots and one of them is old"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary"
+      ]
+    },
+    {
+      "title": "Inputs, calculations and outputs",
+      "aka": [
+        "Separate inputs from calculations",
+        "Inputs, workings and outputs"
+      ],
+      "plain": [
+        "keep what you type apart from the sums and the results",
+        "three areas for typing and working and reading"
+      ],
+      "definition": "A layout that keeps typed values, working formulas and finished results in separate places, often three tabs. Readers can find what they may change, and checkers can follow how the answer was made.",
+      "sentence": "Split it into inputs, calculations and outputs, because right now the tax rate is hiding inside the summary table.",
+      "method": "Put typed values, working formulas and final results in three separate areas, with formulas flowing one way from the first to the last.",
+      "prompt": "My quote sheet for welding jobs is one tab: hours and steel cost typed in the middle, a markup of 1.3 buried in a formula, and the customer's price at the bottom beside my private notes. Redesign it as inputs, calculations and outputs on three tabs. List what goes on each, a color for typed cells, and which tab is safe to print. Use this example: 6 hours at $70, $180 of steel, markup on both, price $780.",
+      "use": "chat",
+      "asks": [
+        "my pricing file is a maze and only i understand it",
+        "where did you enter that and where is it worked out",
+        "handing the budget to a new colleague who will break it",
+        "customer page should have nothing you can edit"
+      ],
+      "listed": [
+        "https://www.stl-training.co.uk/download/forum/40296_FAST-Standard-02c-July-2019.pdf"
+      ]
+    },
+    {
+      "title": "Raw data tab",
+      "aka": [
+        "Raw tab",
+        "Raw data sheet"
+      ],
+      "plain": [
+        "an untouched copy of the original numbers on its own page",
+        "a page i never edit so i can always go back"
+      ],
+      "definition": "A sheet that holds the source data exactly as it arrived, never edited, sorted or mixed with formulas. All cleaning happens on other tabs, so you can always compare with the original or start again.",
+      "sentence": "Paste the new export into the raw data tab and nowhere else; the cleaned version will rebuild itself.",
+      "method": "Keep the original data untouched on its own sheet, make all changes on another one, and record the source and export date separately.",
+      "prompt": "Each week I export appointments from a clinic booking tool and clean them right on the page, so last week's mistake is now permanent. Set me up with a raw data tab routine in Google Sheets: where the export goes, how to lock it, how a second tab can read it and fix dates and duplicate bookings with formulas, and where to note the export date. No scripts. What should I do when the tool adds a new column?",
+      "use": "chat",
+      "asks": [
+        "deleted some rows last week and cannot undo it",
+        "want to start over from what the bank sent",
+        "how do i prove i did not change the figures",
+        "tidied it up and now wonder what it looked like before"
+      ],
+      "listed": [
+        "https://kbroman.org/Paper_DataOrg/manuscript.html"
+      ]
+    },
+    {
+      "title": "Scratch sheet",
+      "aka": [
+        "Scratch tab",
+        "Sandbox tab"
+      ],
+      "plain": [
+        "a throwaway page for trying things out",
+        "test the formula somewhere it cannot hurt the real file"
+      ],
+      "definition": "A throwaway tab for trying formulas, checks and rough sums away from the real work. Nothing important should depend on it, and it should be deleted or clearly labeled before the file is shared.",
+      "sentence": "Work it out on a scratch sheet first, and move the formula over only once it matches your calculator.",
+      "method": "Try the new formula on a small separate copy with known answers first, and move it into the real sheet only after it passes.",
+      "prompt": "Build me a scratch sheet exercise so I can learn SUMIFS without touching the shared file. Give me eight invented rows to paste (date, item, buyer, amount). Add three questions that get harder, the formula for each, and the answers I should see. Finish with how to check that nothing in the real file depends on the tab before I delete it.",
+      "use": "chat",
+      "asks": [
+        "afraid to break the budget everyone uses",
+        "want to play around before i touch the live numbers",
+        "where do i put my messy sums",
+        "try three ways of doing it and keep the best"
+      ]
+    },
+    {
+      "title": "Calculated column",
+      "aka": [
+        "Computed column",
+        "Derived column"
+      ],
+      "plain": [
+        "a column the sheet works out for you on every line",
+        "price times quantity filled in for each row"
+      ],
+      "definition": "A column filled by one formula applied to every row, such as price times quantity or days since the last visit. Keeping the same formula all the way down makes the column easy to check and trust.",
+      "sentence": "Make profit a calculated column, not something you type, and then a price correction fixes itself.",
+      "method": "Add a column that works out the value for every row with the same formula, and flag any row where a typed number has replaced it.",
+      "prompt": "My orders sheet has the date in A, pairs of swimming goggles sold in B, unit price in C, shipping we paid in D and refund in E, rows 2 to 1480. Add one calculated column for net sale (pairs times price, minus shipping and refund) and another for net sale per pair. Handle empty refunds and rows where B is 0. Give me formulas that work in Excel and Google Sheets, and a quick test that every row still holds the formula.",
+      "use": "chat",
+      "asks": [
+        "show profit beside each order without typing 900 sums",
+        "need the age from the birthday for everybody on the list",
+        "days between sent and paid for each bill",
+        "some lines have a typed number where the math should be"
+      ],
+      "listed": [
+        "https://learn.microsoft.com/en-us/DAX/dax-glossary",
+        "https://support.microsoft.com/en-US/Excel/excel-glossary"
+      ]
+    },
+    {
+      "title": "Whole-column formula",
+      "aka": [
+        "ARRAYFORMULA",
+        "Array formula for a column"
+      ],
+      "plain": [
+        "one formula at the top that fills the entire column",
+        "new lines get worked out without dragging anything down"
+      ],
+      "definition": "One formula, placed at the top of a column, that fills every row below it and covers new rows as they arrive. In Google Sheets this is usually done with ARRAYFORMULA; in current Excel, a formula on a range spills by itself.",
+      "sentence": "Put one whole-column formula in D2, so form answers that arrive overnight are already worked out by morning.",
+      "method": "Write one formula at the top that covers every row, returns a blank for empty rows, and needs no copying when data is added.",
+      "prompt": "In Google Sheets, answers from a volunteer form land in columns A to C: timestamp, name, hours. G1 holds the dollar value of one volunteer hour. I want D to show hours times G1 for all current and future rows, and stay blank where there is no answer. Write the whole-column formula for D2, explain each part, and tell me what causes the error \"Array result was not expanded\".",
+      "use": "chat",
+      "asks": [
+        "replies from my form come in with no total next to them",
+        "tired of copying the sum to each fresh entry",
+        "put it once in the first box and be done",
+        "why does mine say it cannot expand"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary",
+        "https://support.google.com/docs/table/25273?hl=en"
+      ]
+    },
+    {
+      "title": "Volatile function",
+      "aka": [
+        "Volatile formula"
+      ],
+      "plain": [
+        "a formula that works itself out again every time you touch anything",
+        "numbers that change by themselves whenever i type"
+      ],
+      "definition": "A function that recalculates whenever anything in the file changes, not only when its own inputs do. NOW, TODAY, RAND, OFFSET and INDIRECT are common ones in Excel. Thousands of them slow a big file.",
+      "sentence": "There are 4,000 INDIRECT calls in here, and every volatile function wakes up each time you press Enter.",
+      "method": "Replace functions that recalculate on every edit with fixed or direct references, and tell me where a result may change on its own.",
+      "prompt": "Our Excel stock file pauses for six seconds after each entry, and I suspect a volatile function used thousands of times. Column H has =OFFSET($A$1,MATCH(B2,$A:$A,0)-1,3) in 5,200 rows, and column J has =TODAY()-G2. Explain why these slow things down, rewrite H with INDEX so it returns the same column, move today's date to a single cell, and tell me how to time the file before and after.",
+      "use": "chat",
+      "asks": [
+        "random winners keep shuffling each time i press enter",
+        "it freezes for a few seconds after every edit",
+        "the date keeps moving on my old invoices",
+        "it asks to save though i did nothing"
+      ],
+      "source": "https://learn.microsoft.com/en-us/office/client-developer/excel/excel-recalculation"
+    },
+    {
+      "title": "Recalculation",
+      "aka": [
+        "Recalc"
+      ],
+      "plain": [
+        "when the sheet updates its answers",
+        "the numbers do not change until i press a key"
+      ],
+      "definition": "The moment when a spreadsheet works out its formulas again. Normally this follows every change; in Excel's manual mode it waits for F9, so old results stay on screen and can be printed or sent by mistake.",
+      "sentence": "Someone left the file on manual recalculation, so everything Ayesha printed on Tuesday showed Monday's prices.",
+      "method": "Check whether the file updates automatically, refresh every formula before reporting a result, and tell me if anything on screen may be out of date.",
+      "prompt": "I change a number in Excel and the total doesn't move, and a formula copied down shows the same answer in every row. Is recalculation set to manual? How do I check that and switch it back, and why can one open file change the setting for the others? Give me two other causes to rule out if this is not it.",
+      "use": "chat",
+      "asks": [
+        "typed a new price and the sum stayed the same",
+        "dragging down gives the same result on each line",
+        "pressing f9 fixes it but why",
+        "my totals were old on paper"
+      ],
+      "source": "https://learn.microsoft.com/en-us/office/troubleshoot/excel/current-mode-of-calculation"
+    },
+    {
+      "title": "Bloated workbook",
+      "aka": [
+        "File bloat",
+        "Heavy workbook"
+      ],
+      "plain": [
+        "a spreadsheet that became huge and slow",
+        "takes ages to open even though there is not much in it"
+      ],
+      "definition": "A spreadsheet file that has grown far larger and slower than its data needs, through leftover formatting, formulas on entire columns, pasted pictures, old copies of tabs and forgotten links.",
+      "sentence": "It's a bloated workbook: 48 MB, and 40 of those are formatted empty rows and a photo of the clock tower.",
+      "method": "Find what makes the file large, list the causes from biggest to smallest, and suggest fixes in order, starting with a backup copy.",
+      "prompt": "Write a VBA macro that reports on a bloated workbook without changing it. For every sheet, including hidden ones, write one line to a new workbook: name, visibility, last used cell, count of filled cells, formulas, conditional formatting rules, and pictures or shapes. Sort by the gap between the used area and the filled cells. Add the number of named ranges and external links at the end, and comment each section so I can explain it to our auditor.",
+      "use": "code",
+      "asks": [
+        "60 megabytes for 900 lines what is going on",
+        "email rejects my excel because of its size",
+        "fan spins and it says not responding",
+        "pasted photos and old versions into it over the years"
+      ]
+    },
+    {
+      "title": "Used range",
+      "aka": [
+        "UsedRange"
+      ],
+      "plain": [
+        "the area the program thinks i have filled",
+        "the scroll bar goes down thousands of lines past my data"
+      ],
+      "definition": "The block of cells a spreadsheet treats as in use, from the first cell to the last one ever filled or formatted. It can run far past the real data, which makes files big and printouts long.",
+      "sentence": "Press Ctrl+End: if you land at row 60,000, the used range is wrong and those empty rows need deleting.",
+      "method": "Find the last row and column that hold real data, compare them with what the file treats as filled, and clear the excess after a backup.",
+      "prompt": "My list of 230 volunteers prints on 41 pages, and Ctrl+End jumps to cell AF9800. Explain the used range in two sentences, then give me the Excel steps to shrink it: which rows and columns to delete instead of clear, why I must save afterward, and how to confirm it worked. I keep a small lookup list in column AA, so warn me about anything that could wipe it.",
+      "use": "chat",
+      "asks": [
+        "prints 80 empty pages after my table",
+        "ctrl and end takes me to row 50000",
+        "tiny slider for a list of 200 names",
+        "import shows lots of nulls at the end"
+      ]
+    },
+    {
+      "title": "Row limit",
+      "aka": [
+        "Spreadsheet size limit",
+        "Excel row limit"
+      ],
+      "plain": [
+        "the most lines a spreadsheet can hold",
+        "my big file gets cut off at the bottom"
+      ],
+      "definition": "The most rows a spreadsheet can hold. A current Excel sheet stops at 1,048,576 rows and the old .xls format at 65,536, while Google Sheets caps the total cells per file. Rows past the limit are left out, sometimes with only a brief warning.",
+      "sentence": "The export has exactly 1,048,576 rows, so I'd bet it hit the row limit and the rest is gone.",
+      "method": "Count the rows in the source before and after loading, and warn me if the total sits at or near the maximum the tool can hold.",
+      "prompt": "Write a Python script for sensor.csv, which has 3.4 million rows, far over the Excel row limit. The columns are sensor_id, reading_time and temp_c. Without loading the whole file into memory, write an Excel-friendly summary: average, minimum and maximum per sensor per day. Print the rows read, the rows used and the rows skipped because temp_c was blank, and stop with an error if they do not add up.",
+      "use": "code",
+      "asks": [
+        "excel says not loaded completely",
+        "csv has two million records and i see half",
+        "the list ends at 65536 which looks suspicious",
+        "how large can it get before it refuses more"
+      ],
+      "caution": "A file with exactly 65,536 or 1,048,576 rows has probably lost data on export or import.",
+      "source": "https://support.microsoft.com/en-us/excel/what-to-do-if-a-data-set-is-too-large-for-the-excel-grid"
+    },
+    {
+      "title": "Spreadsheet or database",
+      "aka": [
+        "Spreadsheet versus database",
+        "When to use a database"
+      ],
+      "plain": [
+        "is my list too big for a simple grid",
+        "should we move this to a proper system"
+      ],
+      "definition": "The choice between a grid that anyone can edit freely and a system with fixed fields, linked tables, permissions and a change history. Size matters less than the number of editors, the links between lists and the cost of a mistake.",
+      "sentence": "The spreadsheet or database question came up the day two clerks overwrote each other's orders.",
+      "method": "Ask about editors, linked lists, growth, history and the cost of errors, then recommend staying with a grid or moving, with reasons and a cheap first step.",
+      "prompt": "Spreadsheet or database? We are a rural post office with three clerks logging held parcels: about 90 a day, each with a recipient, shelf, arrival date and pickup signature. Two clerks often type at once, old rows get overwritten, and once a month we must show who handed out what. Nobody here can code, and the budget is $40 a month. Weigh both in a short table, recommend one, and say what would change your mind.",
+      "use": "chat",
+      "asks": [
+        "five of us edit the orders and things go missing",
+        "need to know who altered the address and when",
+        "customers in one page and visits in another keep drifting apart",
+        "excel is fine now but for how long"
+      ]
+    },
+    {
+      "title": "Spreadsheet database",
+      "aka": [
+        "Relational spreadsheet",
+        "Spreadsheet-database hybrid"
+      ],
+      "plain": [
+        "a tool that looks like a grid but links lists together",
+        "a smart list with forms and calendar views and photos"
+      ],
+      "definition": "A grid-style tool whose rows are records with typed fields, linked to rows in other tables and shown as a grid, form, calendar or board. It sits between a plain spreadsheet and a full database.",
+      "sentence": "We moved the prop list into a spreadsheet database, so each prop now links to the show that borrowed it.",
+      "method": "Design separate linked tables with one record per row, typed fields and a few saved views, so that no fact has to be typed twice.",
+      "prompt": "I draw and sell maps, and my single sheet repeats the client's address on every order. Plan a spreadsheet database with three linked tables: Clients, Maps and Orders. For each, list the fields and their types, how it links to the others, and one example record. Then suggest one view for packing this week's orders and one for seeing which maps sell at fairs. A beginner should be able to build it in an evening.",
+      "use": "chat",
+      "asks": [
+        "one client has many jobs and i want to click through",
+        "same information as cards and as a schedule",
+        "pick a supplier from a menu instead of typing the name",
+        "track equipment and who borrowed it without coding"
+      ]
+    },
+    {
+      "title": "Spreadmart",
+      "aka": [
+        "Shadow spreadsheet",
+        "Shadow data system"
+      ],
+      "plain": [
+        "an unofficial file that a whole department secretly runs on",
+        "one team's private version of the company numbers"
+      ],
+      "definition": "An unofficial spreadsheet that has grown into a department's private database, with its own copies, rules and version of the numbers. It usually appears because the official system did not give people what they needed.",
+      "sentence": "Nobody planned a spreadmart, but the official report was two weeks late, so logistics built their own.",
+      "method": "Look for important decisions that rest on one person's private file, list the risks, and suggest which parts should move into the shared system.",
+      "prompt": "I keep the books for a scrapyard that runs on a spreadmart: Gustavo's own file holds supplier prices, weights and credit limits, and its totals are 3% to 8% off the accounting system. Officially nobody owns the problem, and Gustavo retires in April. Write a plan: questions to ask him now, how to find the reasons for the gap, what to move first, and a kind way to raise it so that he does not feel accused.",
+      "use": "chat",
+      "asks": [
+        "sales brings own excel to the meeting and it never agrees with ours",
+        "what happens when dave leaves and only he knows how it works",
+        "everyone trusts pauls sheet more than the real system",
+        "found a hidden list that payroll depends on"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Spreadmart"
+    },
+    {
+      "title": "Spreadsheet template",
+      "aka": [
+        "Template",
+        "Starter spreadsheet"
+      ],
+      "plain": [
+        "a ready-made sheet you copy and fill in",
+        "headings and sums already set up and waiting for numbers"
+      ],
+      "definition": "A ready-made sheet with headings, formulas, formats and checks in place but no data. You copy it for each new month, job or client, so every copy works the same way and can be compared.",
+      "sentence": "Copy the spreadsheet template for each new job, and never type into the original.",
+      "method": "Build a blank, reusable version with headings, formulas, sample values in gray, an instructions line, and checks that show when something is missing.",
+      "prompt": "I repaint parking lots, mostly for motels, and start every quote from an old one, which is how a customer once saw another customer's name. Design a spreadsheet template for my quotes: client details, line items (striping per foot, arrows each, wheel stops each), sales tax rate, total and expiry date. Give me the cell-by-cell layout, the formulas, which cells I type in, and a check that turns red while the client name is blank.",
+      "use": "chat",
+      "asks": [
+        "i rebuild the same invoice page each month",
+        "want something blank i can reuse for every job",
+        "all branches should hand in the same form",
+        "last month's figures were still in my version"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary"
+      ]
+    },
+    {
+      "title": "Tracker",
+      "aka": [
+        "Tracking sheet",
+        "Spreadsheet tracker"
+      ],
+      "plain": [
+        "a simple list with a status and a date for every item",
+        "one place to see what is done and what is stuck"
+      ],
+      "definition": "A simple table with one row per item and columns for owner, status and key dates, updated as the work moves. It answers two questions at a glance: what is finished, and what is stuck.",
+      "sentence": "If it isn't in the tracker with a name and a date, it isn't happening, and that includes my own jobs.",
+      "method": "Make a table with one row per item, an owner, a fixed list of statuses, a due date and a last-updated date, and highlight anything overdue.",
+      "prompt": "I'm a freelance translator with 26 open jobs from nine agencies, and I lose money when I forget to invoice. Build me a tracker in Google Sheets with agency, words, rate per word, due date, delivered, invoiced and paid. Suggest at most five statuses, the formula for the amount, and a rule that highlights jobs delivered over 7 days ago but not invoiced.",
+      "use": "chat",
+      "asks": [
+        "lost count of which parents have paid for the trip",
+        "job applications everywhere and i forget who replied",
+        "who is doing what by when for the wedding",
+        "repairs get forgotten after the first phone call"
+      ]
+    },
+    {
+      "title": "Data entry form",
+      "aka": [
+        "Input form",
+        "Spreadsheet form"
+      ],
+      "plain": [
+        "questions people fill in that land as neat lines in my sheet",
+        "so nobody types straight into the table"
+      ],
+      "definition": "A fill-in form that saves each answer as a new row in a table, so people never type directly into the grid. Choices, required fields and checks on the form keep the rows consistent.",
+      "sentence": "Give the night crew a data entry form on their phones; the last time they opened the sheet, a whole column vanished.",
+      "method": "Collect new records through a short form with required fields, fixed choices and checks, and store each answer as one clean row.",
+      "prompt": "Plan a data entry form for logging fish catches on a windy pier, filled in on a phone with cold hands. The sheet behind it needs date, time, species, length in centimeters, kept or released, and name. For each field, choose the input type, whether it is required, the allowed range or list, and the error message. Say which fields can fill themselves in.",
+      "use": "chat",
+      "asks": [
+        "volunteers write dates in six different ways",
+        "staff on phones should send in meter readings",
+        "someone deleted a whole line while adding theirs",
+        "how can the crew report damage without opening the file"
+      ],
+      "listed": [
+        "https://kbroman.org/Paper_DataOrg/manuscript.html"
+      ]
+    },
+    {
+      "title": "Checkbox column",
+      "aka": [
+        "Check box column",
+        "Checkbox cell"
+      ],
+      "plain": [
+        "little squares to tick in every row",
+        "click when it is done and the line goes gray"
+      ],
+      "definition": "A column of clickable boxes that store TRUE when ticked and FALSE when not. Formulas can count the ticks, filters can hide finished items, and formatting can gray out a row once its box is checked.",
+      "sentence": "Add a checkbox column for \"returned\", so we see at a glance which costumes are still missing.",
+      "method": "Add a true-or-false box to each row, show how many are ticked out of the total, and gray out the finished rows.",
+      "prompt": "I send 45 storage crates to a festival and want to tick them off on a tablet as they are loaded. In Google Sheets, crate numbers sit in A2:A46. Give me the steps to put a checkbox column in C, a cell that reads like \"12 of 45 loaded\", and a rule that grays out a whole row once its box is ticked. Why does the count look for TRUE and not for a check mark?",
+      "use": "chat",
+      "asks": [
+        "packing list i can cross off on my phone",
+        "count how many guests said yes without writing yes",
+        "strike through chores as the kids finish them",
+        "show percent finished from the ones i clicked"
+      ]
+    },
+    {
+      "title": "Cell comment",
+      "aka": [
+        "Spreadsheet comment"
+      ],
+      "plain": [
+        "a little message stuck to one box",
+        "explain a strange number without changing it"
+      ],
+      "definition": "A remark attached to one cell that explains a number or asks a question without changing the data. In Excel and Google Sheets, comments are for conversations with replies, and notes are plain remarks.",
+      "sentence": "Leave a cell comment on the March figure, or next year someone will \"fix\" the gap you already explained.",
+      "method": "Attach a short remark to any value that was estimated, corrected or unusual, giving the reason, the source, the date and who decided.",
+      "prompt": "Write a cell comment of under 25 words for each odd value in my pressure log, clear to a stranger in two years. C14 is blank because the gauge froze from March 3 to 9. C31 says 410 but the paper form said 4,100. C52 was read by a trainee, Agnieszka, and never double-checked. If a fact is missing, ask me instead of guessing.",
+      "use": "chat",
+      "asks": [
+        "ask my coworker about line 40 inside the file",
+        "want to remember why i typed 1800 there",
+        "leave a reminder that only shows when you hover",
+        "who decided this figure and when"
+      ],
+      "source": "https://support.microsoft.com/en-us/excel/the-difference-between-threaded-comments-and-notes"
+    },
+    {
+      "title": "Print area",
+      "aka": [
+        "Print range"
+      ],
+      "plain": [
+        "choose which boxes come out on paper",
+        "make the table fit the page with titles on every page"
+      ],
+      "definition": "The cells set to print or export as a PDF, leaving the rest out. It is usually set together with the page scale, page breaks and header rows that repeat on every page.",
+      "sentence": "Set the print area to A1:H60, so my notes in column K don't go out with the invoice again.",
+      "method": "Print only the finished table, fit its width to one page, repeat the heading row on every page, and leave working notes out.",
+      "prompt": "An optician's price list prints badly from Excel: 180 rows under one heading row, columns A to J, with the last two columns alone on extra pages. Give me the steps to set the print area to A1:J181, fit it one page wide and as many pages tall as needed, repeat row 1, and add page numbers. How do I get the same PDF from Google Sheets?",
+      "use": "chat",
+      "asks": [
+        "last column always lands alone on a second sheet",
+        "pdf of my price list cuts the right side off",
+        "headings vanish after the first page",
+        "only want the top table in the handout not my notes"
+      ],
+      "listed": [
+        "https://support.microsoft.com/en-US/Excel/excel-glossary"
+      ]
+    },
+    {
+      "title": "Solver",
+      "aka": [
+        "Excel Solver",
+        "Optimization solver"
+      ],
+      "plain": [
+        "let the computer find the best mix within my limits",
+        "try many combinations and pick the cheapest that works"
+      ],
+      "definition": "A spreadsheet tool that changes several input cells at once to find the best result, such as the highest profit or lowest cost, while respecting limits you set. Goal Seek, by contrast, changes one cell to hit one value.",
+      "sentence": "Give Solver the hours, the steel and the margins, and it will tell you how many gates and benches to build.",
+      "method": "Set this up as an optimization: list the cells to change, the result to maximize or minimize, and every limit, then check the answer by hand.",
+      "prompt": "Set up Solver in Excel for my small metal workshop. A ladder earns $45 and takes 3 hours and 8 kg of steel. A frame for a cat scratching post earns $20 and takes 1 hour and 2 kg. Each week I have 40 hours and 90 kg, and I can sell at most 18 frames. Say what goes in each cell, the objective, the limits (whole numbers only), and which options to pick. Work out the best mix yourself too, so that I can compare.",
+      "use": "chat",
+      "asks": [
+        "how many of each product should i make with 40 hours of labor",
+        "lowest price way to load two vans",
+        "split staff across shifts so nobody does more than five",
+        "biggest earnings from limited wood and time"
+      ]
+    },
+    {
+      "title": "Analysis add-in",
+      "aka": [
+        "Spreadsheet add-in",
+        "Spreadsheet add-on"
+      ],
+      "plain": [
+        "extra tool you install to do more math in the sheet",
+        "a plug-in that brings extra buttons for number work"
+      ],
+      "definition": "An extra tool installed into a spreadsheet to add functions, statistics or connections it lacks. Excel's Analysis ToolPak, for instance, adds regression, t-tests and histograms; Google Sheets calls such extras add-ons.",
+      "sentence": "Before you buy statistics software, switch on the analysis add-in that already comes with Excel.",
+      "method": "Check whether the built-in features can already do this, and if an extra tool is needed, explain what access it asks for and what it costs.",
+      "prompt": "For a class report I must compare quiz scores from two different groups of 15 students, and my notes say to use an analysis add-in in Excel, the ToolPak. Explain how to switch it on in Windows and on a Mac, which of its three t-tests fits two separate groups, and how to read the output. Then show how to get the same p-value with the T.TEST function, and why the ToolPak result stays put when I change a score.",
+      "use": "chat",
+      "asks": [
+        "my textbook says click data analysis but the button is missing",
+        "how to do a trend test without paying for software",
+        "hook my file up to our accounting program",
+        "is it safe to download this thing that wants to read my files"
+      ],
+      "caution": "Third-party add-ons may be able to read your whole file, so check permissions and your company's rules before installing one.",
+      "listed": [
+        "https://www.oreilly.com/library/view/excel-data-analysis/9781119844426/a01.xhtml"
+      ]
+    },
+    {
+      "title": "Calculation block",
+      "aka": [
+        "Calc block"
+      ],
+      "plain": [
+        "put all the ingredients of a sum right above the sum",
+        "a small area that shows each number used and then the answer"
+      ],
+      "definition": "A small area of a model that lists every input a formula uses, one per row, directly above the formula itself. A reader can check the calculation in one place without chasing references across the file.",
+      "sentence": "Build each step as a calculation block, so the bank can see the hours, the pay and the result on one screen.",
+      "method": "For each calculation, repeat its inputs as labeled rows with units directly above it, then write one short formula that uses only those rows.",
+      "prompt": "Rewrite this formula as a calculation block: =Staff!C8*Staff!C9*52/12*(1+Rates!B3). C8 is weekly hours (30), C9 is hourly pay ($22), and B3 is the employer's payroll cost (9%). Show the layout row by row with label, unit and value, the links that bring each input in, and the one short formula underneath. Add the monthly answer so that I can test it.",
+      "use": "chat",
+      "asks": [
+        "i have to click through six tabs to see how rent was worked out",
+        "make my model easy for the bank to follow",
+        "long equation nobody can check without hunting",
+        "show the pieces next to the result"
+      ],
+      "source": "https://www.stl-training.co.uk/download/forum/40296_FAST-Standard-02c-July-2019.pdf"
+    }
+  ]
+}
